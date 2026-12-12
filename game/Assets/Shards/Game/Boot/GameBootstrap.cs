@@ -13,7 +13,8 @@ namespace Shards.Game.Boot
 {
     /// <summary>
     /// 启动对象:<c>Main.unity</c> 里唯一的物体(design.md D2)。
-    /// 它在运行时用代码创建其余的一切,并持有全局服务:时间控制器、流程状态机、主镜头。
+    /// 它在运行时用代码创建其余的一切,并持有全局服务:时间控制器、流程状态机、主镜头、
+    /// 输入、调节数值、位移入口、可交互物登记表、设置、视角档位和鼠标状态。
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-10000)]
