@@ -20,6 +20,9 @@ namespace Shards.Tests
         protected override IEnumerator OnSceneReady()
         {
             Arena = TestArena.Build(interactions: Bootstrap.Interactions);
+            // 批处理模式没有游戏窗口,镜头的宽高比不确定;固定成目标分辨率 1920×1080 的比例,
+            // 与画面范围有关的断言(角色是否在画面内、俯视镜头是否越出房间)才有意义。
+            Bootstrap.MainCamera.aspect = 16f / 9f;
             GameInput.SetMode(InputMode.Gameplay);
             yield return null;
         }
