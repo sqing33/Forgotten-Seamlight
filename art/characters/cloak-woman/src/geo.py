@@ -246,6 +246,7 @@ class Part:
         solidify  dict(thickness=, mat_offset=) gives open sheets a back face.
         """
         bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-6)
+        bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=1e-6)
         stray = [v for v in bm.verts if not v.link_faces]
         if stray:
             bmesh.ops.delete(bm, geom=stray, context="VERTS")
@@ -298,6 +299,17 @@ class Part:
         for e in self.bm.edges:
             if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > math.radians(SHARP_ANGLE):
                 e.smooth = False
+        # UVs: box projection in metres (1 UV unit = 1 m, the texture must repeat). Each face is
+        # projected along the axis its normal is closest to. That gives the same texel density
+        # on every part, which is what a tiling paper-grain / wash texture needs; it is not a
+        # layout for painted detail.
+        uv = self.bm.loops.layers.uv.new("UVMap")
+        for f in self.bm.faces:
+            n = f.normal
+            ax = max(range(3), key=lambda i: abs(n[i]))
+            iu, iv = ((1, 2), (0, 2), (0, 1))[ax]
+            for lp in f.loops:
+                lp[uv].uv = (lp.vert.co[iu], lp.vert.co[iv])
         self.bm.to_mesh(me)
         for m in self._materials():
             me.materials.append(m)

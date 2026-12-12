@@ -92,6 +92,8 @@ def report(root, staff):
             ok_scale = False
         quads = sum(1 for p in ob.data.polygons if len(p.vertices) == 4)
         dg, lo_, nm, oe, inw = mesh_checks(ob)
+        if not ob.data.uv_layers:
+            print(f"REPORT  WARNING {ob.name} has no UV layer")
         print(f"REPORT  {ob.name:10s} tris={n:6d}  verts={len(ob.data.vertices):6d}  quads={quads:6d}/"
               f"{len(ob.data.polygons):6d}  mats={len(ob.data.materials)}  scale={sc}  "
               f"degenerate={dg} loose={lo_} nonmanifold={nm} open_edges={oe} inward_islands={inw}")

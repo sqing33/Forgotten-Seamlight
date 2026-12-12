@@ -22,7 +22,7 @@ import palette  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "out")
-ROUND = "round2"                      # review round; each round keeps its own folder for before/after
+ROUND = "round3"                      # review round; each round keeps its own folder for before/after
 RENDERS = os.path.join(ROOT, "renders", ROUND)
 REF = os.path.join(ROOT, "reference", "turnaround.jpg")
 
@@ -374,6 +374,22 @@ def render_all(views=None):
             os.remove(tmp + ".png")
         sep = np.full((1024, 6, 3), 0.35, dtype=np.float32)
         save_px(np.concatenate([halves[0], sep, halves[1]], axis=1), os.path.join(RENDERS, "face_closeup.png"))
+
+    if want("head_turnaround"):
+        # head and shoulders from front, three-quarter, side and back, in one row
+        import tempfile
+        cam.data.type = "ORTHO"
+        cam.data.ortho_scale = 0.66
+        tiles = []
+        for nm, loc in (("front", (0, -10, 1.46)), ("q34", (5.7, -8.2, 1.46)),
+                        ("side", (10, 0.02, 1.46)), ("back", (0, 10, 1.46))):
+            aim(cam, loc, (0, 0.02, 1.46), "Y")
+            tmp = os.path.join(tempfile.gettempdir(), f"cw_turn_{nm}")
+            shoot(tmp, (640, 800))
+            tiles.append(load_px(tmp + ".png"))
+            os.remove(tmp + ".png")
+            tiles.append(np.full((800, 6, 3), 0.35, dtype=np.float32))
+        save_px(np.concatenate(tiles[:-1], axis=1), os.path.join(RENDERS, "head_turnaround.png"))
 
     if views and "debug_head" in views:
         import tempfile

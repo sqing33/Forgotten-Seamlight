@@ -20,23 +20,25 @@ NR = 20           # rows of the back panel below the mantle
 CLEAR = 0.012     # how far the cloth floats above the tunic
 WING_R = 0.068    # radius of the mantle's lower edge around the upper arm
 ELBOW_D = 0.245   # ... and where along the arm it sits (the elbow is at 0.28)
-RIM_TOP, RIM_END = 1.30, 1.194
+RIM_TOP, RIM_END = 1.17, 1.146   # where the mantle becomes the panel: back centre / behind the arms
 
 # back panel cross-sections: z -> (half width, depth, centre y, end angle deg)
 # end angle > 0: the side edge stays behind the arm; < 0: it wraps forward.
+# It only has to clear the arms where the arms are: wide at elbow height, then it falls in
+# closer to the body.
 PROFILE = Spline([
-    (0.26, (0.336, 0.240, 0.000, -24.0)),
-    (0.50, (0.342, 0.222, 0.004, -22.0)),
-    (0.75, (0.348, 0.200, 0.010, -16.0)),
-    (0.95, (0.352, 0.174, 0.015, -6.0)),
-    (1.10, (0.354, 0.150, 0.020, 6.0)),
-    (1.20, (0.354, 0.136, 0.024, 14.5)),
+    (0.26, (0.285, 0.240, 0.000, -24.0)),
+    (0.50, (0.280, 0.222, 0.004, -22.0)),
+    (0.75, (0.285, 0.200, 0.010, -16.0)),
+    (0.95, (0.305, 0.174, 0.015, -6.0)),
+    (1.05, (0.332, 0.158, 0.018, 4.0)),
+    (1.146, (0.352, 0.143, 0.022, 14.0)),
     (1.31, (0.354, 0.128, 0.025, 15.0)),
 ])
 
 
 def _rim_z(u):
-    """Top row of the panel: high on the back, down to elbow height behind the arms."""
+    """Top row of the panel: it dips lower across the back than the mantle's edge sits on the arms."""
     return RIM_TOP - (RIM_TOP - RIM_END) * abs(2 * u - 1) ** 2.2
 
 
@@ -97,6 +99,8 @@ def _wing_rim(side):
         hang = smoothstep(200.0, 285.0, psi)
         p.z -= 0.022 * hang
         p.y -= 0.006 * hang
+        # behind the arm the edge curves down into the panel's side edge: no corner where they meet
+        p.z -= 0.050 * smoothstep(178.0, 125.0, psi)
         pts.append(p)
     return pts
 
@@ -137,8 +141,10 @@ def build_cloak(ctx):
             wi = wing_index(c)
             if wi is not None and wi < 4:
                 # the front edges hang from the clasp and sag before the arm lifts them
-                sag = 0.045 * (1 - wi / 4)
-                p.z = lerp(neck[c].z, rim[c].z, s) - sag * math.sin(math.pi * s)
+                # (sag plus a counter-swing: a slight S-curve from clasp to elbow)
+                sag = 0.040 * (1 - wi / 4)
+                p.z = (lerp(neck[c].z, rim[c].z, s) - sag * math.sin(math.pi * s)
+                       - 0.6 * sag * math.sin(TAU * s))
             else:
                 # elsewhere the cloth stays up near the neck, then rests on whatever is below
                 p.z = lerp(neck[c].z, rim[c].z, s ** 1.6)
@@ -202,13 +208,18 @@ def _outward(c):
 
 
 # ---------------------------------------------------------------- hood (down)
+HOOD_COL_STEP = 2      # the hood uses every second cloak column
+HOOD_BAG_ROWS = 10
+
+
 def _build_hood(part, mant, hang, ncols, ground):
     """The lowered hood, as a second layer of cloth laid on the cloak.
 
     It is defined in the cloak's own grid coordinates (column, distance from the neck edge)
-    and offset along the cloak's normal, so it follows the shoulders and never cuts through:
-    a dark floor inside the opening, a lighter rolled band along the opening's edge, and
-    outside that a collar on the shoulders that swells into the hanging bag at the back."""
+    and offset along the cloak's normal, so it follows the shoulders and never cuts through.
+    From the neck outwards: a dark floor inside a wide U-shaped opening (with a few soft
+    folds), a lighter rolled band along the edge of the opening, then a collar on the
+    shoulders that becomes one rounded, slightly pointed bag hanging down the back."""
     GREEN, INNER, RIM = 0, 1, 2
     c0 = (ncols - 1) / 2.0
 
@@ -236,7 +247,7 @@ def _build_hood(part, mant, hang, ncols, ground):
         return pts[i].lerp(pts[i + 1], (dist - d[i]) / max(d[i + 1] - d[i], 1e-9))
 
     def normal(c, dist):
-        cl, cr = max(c - 1, 0), min(c + 1, ncols - 1)
+        cl, cr = max(c - 2, 0), min(c + 2, ncols - 1)
         du = surf(cr, dist) - surf(cl, dist)
         dv = surf(c, dist + 0.012) - surf(c, max(dist - 0.012, 0.0))
         n = du.cross(dv)
@@ -245,48 +256,74 @@ def _build_hood(part, mant, hang, ncols, ground):
         n.normalize()
         return n if n.dot(_outward(surf(c, dist))) > 0 else -n
 
-    BAND = 0.034
-    bm = part.new()
+    hcols = list(range(0, ncols, HOOD_COL_STEP))
     inner, base, nrm, off, bagws = [], [], [], [], []
-    for c in range(ncols):
+    for c in hcols:
         q = abs(c - c0) / c0                                   # 0 at the back centre, 1 at the clasp
-        bagw = max(0.0, 1 - q / 0.42)                          # the bag lives on the back
+        bagw = smoothstep(0.40, 0.10, q)                       # 1 across the middle of the back
         taper = 0.30 + 0.70 * smoothstep(1.0, 0.86, q)         # everything narrows toward the clasp
-        lip = (0.020 + 0.085 * max(0.0, 1 - q / 0.72) ** 1.3) * taper     # opening edge: a V down the back
-        band = BAND * taper
-        outer = 0.036 * taper + 0.125 * bagw ** 1.1            # collar width / length of the bag
-        crest = 0.011 + 0.022 * bagw                           # how far the rolled edge stands off
+        ushape = 1.0 - smoothstep(0.24, 0.70, q)               # the opening: a wide U, flat at the bottom
+        lip = (0.020 + 0.095 * ushape) * taper
+        band = 0.034 * taper
+        bag_len = 0.0
+        if q < 0.40:
+            bag_len = 0.130 * (1 - (q / 0.40) ** 2) ** 0.75 + 0.020 * max(0.0, 1 - q / 0.12)   # rounded, slight point
+        outer = 0.036 * taper + bag_len
+        crest = 0.012 + 0.030 * ushape                         # the edge stands off the back: bulk behind the neck
+        ridge = max(0.0, 1 - abs(q - 0.115) / 0.036) + max(0.0, 1 - abs(q - 0.27) / 0.036)
         # inner row: reaches in over the tunic collar so no gap shows around the neck
         n0 = mant[0][c]
         pin = Vector((n0.x * 0.80, 0.004 + (n0.y - 0.004) * 0.80, n0.z))
         pin.z = max(pin.z - 0.004, ground(pin.x, pin.y) - 0.004)
         inner.append(pin)
-        samples = [(0.0, 0.007), (lip * 0.5, 0.007), (lip, 0.007),
-                   (lip + band * 0.5, crest * 0.75), (lip + band, crest)]
-        for i in range(1, 7):
-            t = i / 6
-            h = crest * (1 - t) ** 0.8 + 0.066 * bagw ** 0.7 * math.sin(math.pi * t ** 1.5) ** 0.9 + 0.003
+        samples = []
+        for i in range(4):                                     # floor of the opening, with soft folds
+            f = i / 3
+            h = 0.008 + (0.018 * ridge + 0.014 * ushape * f) * math.sin(math.pi * min(f, 0.92))
+            samples.append((lip * f, h))
+        samples[-1] = (lip, 0.008 + 0.010 * ushape)
+        samples.append((lip + band * 0.5, crest * 0.80))
+        samples.append((lip + band, crest))
+        for i in range(1, HOOD_BAG_ROWS + 1):
+            t = i / HOOD_BAG_ROWS
+            h = crest * (1 - t) ** 0.7 + 0.060 * bagw ** 0.8 * math.sin(math.pi * t ** 1.35) ** 0.9 + 0.003
+            # two or three gentle drape folds swagging across the bag
+            h += 0.007 * bagw * math.sin(TAU * (2.4 * t - 0.9 * (q / 0.40) ** 2) + 0.6) * math.sin(math.pi * t)
             samples.append((lip + band + outer * t, h))
         base.append([surf(c, dist) for dist, _h in samples])
         nrm.append([normal(c, dist) for dist, _h in samples])
         off.append([h for _d, h in samples])
         bagws.append(bagw)
-    # the bag stands well off the cloak, so its offset direction must not follow every fold
-    for _it in range(6):
-        sm = [[n.copy() for n in col] for col in nrm]
-        for c in range(1, ncols - 1):
-            if bagws[c] > 0.0:
-                for j in range(len(nrm[c])):
-                    sm[c][j] = (nrm[c - 1][j] + nrm[c][j] * 2 + nrm[c + 1][j]).normalized()
-        nrm = sm
-    grid = [[inner[c]] + [base[c][j] + nrm[c][j] * off[c][j] for j in range(len(base[c]))]
-            for c in range(ncols)]
+    nh, ns = len(hcols), len(base[0])
+    # Where the hood stands well off the cloak (the bag) it must not follow every fold below it:
+    # smooth both the surface it is measured from and the direction it is pushed in.
+    for _it in range(8):
+        sb = [[p.copy() for p in col] for col in base]
+        sn = [[n.copy() for n in col] for col in nrm]
+        for i in range(1, nh - 1):
+            for j in range(ns):
+                w = bagws[i] * min(1.0, off[i][j] / 0.03)
+                if w > 0.0:
+                    sb[i][j] = base[i][j].lerp((base[i - 1][j] + base[i][j] * 2 + base[i + 1][j]) / 4, w)
+                    sn[i][j] = nrm[i][j].lerp((nrm[i - 1][j] + nrm[i][j] * 2 + nrm[i + 1][j]) / 4, w).normalized()
+        base, nrm = sb, sn
+    grid = []
+    for i in range(nh):
+        col = [inner[i]]
+        for j in range(ns):
+            n = nrm[i][j]
+            w = 0.75 * bagws[i] * smoothstep(0.015, 0.045, off[i][j])
+            if w > 0.0:      # the bag swells straight back (and a little sideways), as one pouch
+                n = n.lerp(Vector((base[i][j].x * 2.2, 0.92, 0.25)).normalized(), w).normalized()
+            col.append(base[i][j] + n * off[i][j])
+        grid.append(col)
+    bm = part.new()
     nrow = len(grid[0])
     vg = [[bm.verts.new(p) for p in col] for col in grid]
-    for c in range(ncols - 1):
+    for i in range(nh - 1):
         for j in range(nrow - 1):
-            mat = INNER if j < 3 else (RIM if j < 5 else GREEN)
-            quad(bm, vg[c][j], vg[c + 1][j], vg[c + 1][j + 1], vg[c][j + 1], mat)
+            mat = INNER if j < 4 else (RIM if j < 6 else GREEN)
+            quad(bm, vg[i][j], vg[i + 1][j], vg[i + 1][j + 1], vg[i][j + 1], mat)
     part.add(bm, orient=_outward)
 
 

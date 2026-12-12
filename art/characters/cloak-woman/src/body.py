@@ -4,15 +4,16 @@ import math
 from mathutils import Vector
 
 import dims
-from geo import (TAU, Part, Spline, bridge, bvh_from_bm, dome, fan, quad, ring,
+from geo import (TAU, Part, Spline, bridge, bvh_from_bm, fan, quad, ring,
                  smoothstep, superellipse)
 
 ZC, HH = dims.Z_CHIN, dims.HEAD_H
 
 # ---- head profile tables, keyed by h = (z - chin) / head height -------------
 # A soft oval: widest at the cheekbones, tapering through a narrow jaw to a small chin.
-FRONT = Spline([(0.0, -0.0700), (0.035, -0.0815), (0.10, -0.0850), (0.16, -0.0885),
-                (0.24, -0.0900), (0.31, -0.0910), (0.45, -0.0900), (0.53, -0.0925),
+FRONT = Spline([(0.0, -0.0700), (0.045, -0.0835), (0.095, -0.0825), (0.135, -0.0872),
+                (0.165, -0.0880), (0.20, -0.0885), (0.24, -0.0895), (0.31, -0.0905),
+                (0.40, -0.0895), (0.47, -0.0885), (0.55, -0.0945),
                 (0.68, -0.0960), (0.80, -0.0900), (0.88, -0.0760), (0.94, -0.0570),
                 (0.98, -0.0340)])
 BACK = Spline([(0.0, 0.050), (0.10, 0.058), (0.20, 0.068), (0.32, 0.078), (0.45, 0.085),
@@ -22,8 +23,8 @@ HALFW = Spline([(0.0, 0.0400), (0.06, 0.0460), (0.12, 0.0510), (0.20, 0.0560), (
                 (0.36, 0.0645), (0.46, 0.0675), (0.56, 0.0690), (0.66, 0.0700), (0.74, 0.0690),
                 (0.82, 0.0640), (0.88, 0.0550), (0.94, 0.0400), (0.98, 0.0240)])
 EFRONT = Spline([(0.0, 1.05), (0.08, 1.00), (0.20, 0.94), (0.35, 0.88), (0.60, 0.86), (1.0, 0.88)])
-NOSE = Spline([(0.215, 0.0), (0.245, 0.0050), (0.275, 0.0160), (0.305, 0.0195),
-               (0.335, 0.0140), (0.40, 0.0060), (0.47, 0.0020), (0.52, 0.0)])
+NOSE = Spline([(0.215, 0.0), (0.238, 0.0030), (0.258, 0.0120), (0.278, 0.0225), (0.298, 0.0235),
+               (0.33, 0.0160), (0.39, 0.0080), (0.45, 0.0030), (0.50, 0.0)])
 HEAD_YC = 0.004
 EYE_H = 0.47           # eye line at about half the head height
 EYE_X = 0.0320
@@ -35,10 +36,13 @@ NORMAL_C = Vector((0.0, 0.085, ZC + 0.46 * HH))   # face shading normals radiate
 def _bumps(x, h):
     """Forward (-Y) displacement of face features at lateral x, height h."""
     d = 0.0
-    if 0.215 < h < 0.52:
-        w = 0.0125 if h < 0.34 else 0.0125 - (h - 0.34) / 0.18 * 0.004
+    if 0.215 < h < 0.50:
+        w = 0.0125 if h < 0.33 else 0.0125 - (h - 0.33) / 0.17 * 0.004
         d += NOSE(h) * math.exp(-(x / w) ** 2)
-    d += 0.0025 * math.exp(-(x / 0.018) ** 2 - ((h - MOUTH_H) / 0.035) ** 2)       # lips
+    # lips and chin: these only shape the profile, the face normals keep the front view flat
+    d += 0.0040 * math.exp(-(x / 0.017) ** 2 - ((h - 0.186) / 0.020) ** 2)        # upper lip
+    d += 0.0052 * math.exp(-(x / 0.016) ** 2 - ((h - 0.142) / 0.022) ** 2)        # fuller lower lip
+    d += 0.0022 * math.exp(-(x / 0.020) ** 2 - ((h - 0.050) / 0.040) ** 2)        # chin
     for sx in (-1, 1):                                                              # eye sockets
         d -= 0.0020 * math.exp(-((x - sx * EYE_X) / 0.018) ** 2 - ((h - EYE_H + 0.01) / 0.06) ** 2)
     return d
@@ -65,7 +69,10 @@ def face_y(x, z):
 
 HEAD_COLS = 32
 TOP_ROWS = [0.36, 0.40, 0.44, 0.48, 0.53, 0.59, 0.66, 0.73, 0.80, 0.86, 0.91, 0.95, 0.98]
-FACE_ROWS = 10        # rings between the jawline and the first planar ring
+# rings between the jawline and the first planar ring, as heights at the face centre:
+# closely spaced through chin, lips and nose so the profile has definition
+FACE_ROWS = [0.0, 0.030, 0.060, 0.090, 0.115, 0.135, 0.150, 0.165, 0.178, 0.192, 0.210,
+             0.232, 0.250, 0.265, 0.280, 0.295, 0.312, 0.335]
 
 
 def head_thetas(n=HEAD_COLS, warp=0.38):
@@ -111,15 +118,17 @@ def build_head(part):
     rings.append(ring(bm, [Vector((n.x, n.y, n.z + 0.006)).lerp(
         Vector((j.x, j.y, n.z + 0.006)), 0.22) for j, n in zip(jaw, neck)]))
     shelf = []
-    for j, n in zip(jaw, neck):
-        # underside of the jaw: runs back to the neck and rises a little, so the jawline is a
-        # true contour (it gets an outline and the neck below it falls into shadow)
+    for th, j, n in zip(thetas, jaw, neck):
+        # underside of the jaw, running back to the neck. Under the chin it rises a little, which
+        # makes the front of the jawline a true contour (outline + shadow on the neck); toward
+        # the jaw angle it turns down instead, so that line fades out before it reaches the ear.
         p = j.lerp(n, 0.55)
-        p.z = j.z + 0.003
+        front = smoothstep(0.15, 0.45, max(0.0, -math.sin(th)))
+        p.z = j.z + 0.003 * front - 0.012 * (1 - front)
         shelf.append(p)
     rings.append(ring(bm, shelf))
-    for k in range(FACE_ROWS):
-        f = k / FACE_ROWS
+    for hf in FACE_ROWS:
+        f = hf / TOP_ROWS[0]
         rings.append(ring(bm, [head_point(th, jaw_h(th) + (TOP_ROWS[0] - jaw_h(th)) * f) for th in thetas]))
     for h in TOP_ROWS:
         rings.append(ring(bm, [head_point(th, h) for th in thetas]))
@@ -134,15 +143,16 @@ def build_head(part):
 
 def face_normal(co, n):
     """Toon-face trick: bend the shading normals of the face toward a sphere so cheek, jaw and
-    forehead shade as one soft form. Downward faces (under the jaw, under the nose) keep their
-    real normals, which is what leaves the small nose shadow and the shadow on the neck."""
+    forehead shade as one soft form, whatever the nose and lips do in profile. Only the
+    underside of the jaw keeps its real normals, which is what puts the neck in shadow."""
     h = (co.z - ZC) / HH
     if h < -0.02 or h > 1.1 or abs(co.x) > 0.11:
         return None
-    if n.z < -0.64:
-        return None
     th = math.atan2(co.y - HEAD_YC, co.x)
-    w = smoothstep(-0.012, 0.012, h - jaw_h(th)) * smoothstep(0.050, 0.005, co.y)
+    above = h - jaw_h(th)
+    if n.z < -0.64 and above < 0.03:
+        return None
+    w = smoothstep(-0.012, 0.012, above) * smoothstep(0.050, 0.005, co.y)
     if w <= 0.0:
         return None
     s = (co - NORMAL_C).normalized()
@@ -150,16 +160,40 @@ def face_normal(co, n):
 
 
 def build_ears(part):
-    bm = part.new()
-    skin = part.mi("CW_Skin")
+    skin, dark = part.mi("CW_Skin"), part.mi("CW_EyeDark")
     for side in (-1, 1):
         zc = ZC + 0.385 * HH
         base = Vector((side * (HALFW(0.385) - 0.004), 0.016, zc))
         out = Vector((side * 0.92, 0.38, 0.0)).normalized()
         up = Vector((0.0, 0.22, 1.0)).normalized()
-        fwd = up.cross(out).normalized()
-        dome(bm, base, out, fwd, up, 0.015, 0.0105, 0.025, n=10, rings_n=3, mat=skin)
-    part.add(bm)
+        fwd = (up.cross(out) * -side).normalized()          # toward the face
+        ra, rv = 0.014, 0.026
+
+        def ear_pt(frac, psi, lift=0.0, base=base, out=out, up=up, fwd=fwd):
+            """frac 0 = crown of the ear .. 1 = where it meets the head; psi 0 = toward the face, 90 deg = up."""
+            phi = (math.pi / 2) * frac
+            ru = 0.0105 * (1.0 + 0.25 * math.sin(psi))       # wider at the top, narrow at the lobe
+            return (base + out * (ra * math.cos(phi) + lift) + fwd * (ru * math.sin(phi) * math.cos(psi))
+                    + up * (rv * math.sin(phi) * math.sin(psi)))
+
+        bm = part.new()
+        n = 12
+        rr = [ring(bm, [ear_pt(i / 3, TAU * k / n) for k in range(n)]) for i in (3, 2, 1)]
+        for a_, b_ in zip(rr, rr[1:]):
+            bridge(bm, a_, b_, skin)
+        fan(bm, rr[-1], ear_pt(0.0, 0.0), skin)
+        part.add(bm)
+        # one inner line: the fold of the ear, a C that opens toward the face
+        bm = part.new()
+        prev = None
+        for i in range(13):
+            psi = math.radians(55 + 200 * i / 12)
+            wdt = 0.06 * math.sin(math.pi * i / 12) ** 0.5   # tapers to a point at both ends
+            cur = [bm.verts.new(ear_pt(0.58 - wdt, psi, 0.0009)), bm.verts.new(ear_pt(0.58 + wdt, psi, 0.0009))]
+            if prev:
+                quad(bm, prev[0], prev[1], cur[1], cur[0], dark)
+            prev = cur
+        part.add(bm, orient=lambda c, o=out: o)
 
 
 # ---- flat face features -------------------------------------------------------

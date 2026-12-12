@@ -29,6 +29,8 @@ def summarize(label):
     scales = {tuple(round(s, 4) for s in o.scale) for o in bpy.context.scene.objects}
     print(f"VERIFY {label}: meshes={sorted(o.name for o in meshes)} empties={empties}")
     print(f"VERIFY {label}: tris={tris} materials={len(mats)} object scales={sorted(scales)}")
+    print(f"VERIFY {label}: UV layers per mesh = {sorted({len(o.data.uv_layers) for o in meshes})}, "
+          f"custom normals on {sum(1 for o in meshes if o.data.has_custom_normals)} mesh(es)")
     print(f"VERIFY {label}: bbox min=({lo.x:.3f},{lo.y:.3f},{lo.z:.3f}) max=({hi.x:.3f},{hi.y:.3f},{hi.z:.3f})")
     return meshes
 
