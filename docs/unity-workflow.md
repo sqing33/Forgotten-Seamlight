@@ -95,6 +95,7 @@ pwsh tools/unity.ps1 compile -TimeoutSeconds 3600             # 覆盖默认超�
 | `game/Assets/Shards/Game/TestFixtures/` | `Shards.Game` | 测试夹具:几何体搭的测试场地、测试用可交互物、视角档位的截图场景点。不是游戏内容 |
 | `game/Assets/Generated/` | — | 生成脚本产出的资产,**不手改** |
 | `game/Assets/Settings/` | — | URP 模板带来的管线与渲染器资产 |
+| `game/Assets/Authored/` | — | 第三方素材原件(模型、贴图、许可原文)。导入设置由代码给出,不在编辑器里手工改;来源与许可见 `docs/third-party.md` |
 
 ## 资产即代码
 
@@ -103,6 +104,7 @@ pwsh tools/unity.ps1 compile -TimeoutSeconds 3600             # 覆盖默认超�
 - `Shards.Editor.Generation.GenerateAll.Run` 是总入口(`tools/unity.ps1 generate`)。新增的生成脚本都挂到这里。
 - `MainSceneGenerator` 生成唯一的场景 `Assets/Generated/Scenes/Main.unity`,里面只有一个挂着 `GameBootstrap` 的启动对象。主镜头、时间控制器、流程状态机都由启动对象在运行时用代码创建。
 - `ProjectSetup` 用代码落实工程设置:产品名与公司名(`Shards`)、构建场景列表(只有 `Main.unity`)。
+- 第三方素材的导入设置由 `Shards.Editor.Characters.CharacterAssetPostprocessor` 给出(缩放、骨架、剪辑切分、循环标记、抹平位移);`CharacterRigGenerator` 生成角色绑定数据 `Assets/Generated/Resources/Characters/PlayerRig.asset`。改了动作表之后把 `CharacterAssetPostprocessor.Version` 加一让 Unity 重新导入,再运行 `generate`。
 
 生成结果要入库。改了生成脚本之后运行 `generate` 并把 `Assets/Generated/` 的变化一起提交;没改生成脚本就不用重跑(场景每次重新生成,对象的 fileID 会变,平白制造 diff)。
 EditMode 测试 `ProjectBaselineTests` 会检查:编辑器版本、URP、依赖包、构建场景列表、`Assets/` 下只有这一个场景、场景里只有启动对象。
@@ -135,8 +137,13 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
   | `view-ots-wall` | 越肩第三人称:角色背靠南墙,镜头避让墙体后的画面(任务 7.2) |
   | `view-first-person` | 第一人称:身体不渲染,手持武器挂在视图锚点上(任务 7.3) |
   | `view-topdown-2d` | 2D 俯视:正上方的正交镜头 |
+  | `character-stand` | 带动画的角色站立,配 1.7 米标尺和指向 +Z 的地面箭头(任务 6.7) |
+  | `character-swing` | 带动画的角色挥砍中(连击第一段,生效窗口中间) |
+  | `character-gun` | 带动画的角色持枪开火(举枪到位的一刻) |
+  | `character-sheet` | 一个动作的 8 格分镜;种子填 `CharacterMotion` 的数值(如 30 = 第一段挥砍),用来核对「出手」标记 |
 
   `view-*` 由 `Shards.Game.TestFixtures.ViewModeScreenshotPoint` 登记,用的是测试场地夹具(`TestArena`),不是游戏房间。
+  `character-*` 由 `Shards.Game.TestFixtures.CharacterScreenshotPoint` 登记,同样用 `TestArena`。
 - 新增场景点:在 `Shards.Game` 里实现 `IScreenshotPoint`(`Id`、`Description`、`Setup` 协程),并在某个 `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]` 方法里调用 `ScreenshotPoints.Register(...)`。`Setup` 拿到种子和主镜头,负责把画面摆成要验收的样子。登记要用 `BeforeSceneLoad`:截图流程在启动对象的 `Awake` 里就去查场景点,默认的 `AfterSceneLoad` 来不及。
 - 截图运行期间输入停在界面模式(战斗动作表没有启用),画面不受开发机上真实键鼠的影响;要等画面稳定时按游戏时间等,不要按帧数等(批处理模式的帧率不固定)。
 - 限制:截图是把主镜头渲染到离屏纹理再读回,只包含镜头渲染的内容。屏幕空间的 UI Toolkit 界面要进截图时,需要在界面任务里把面板的目标纹理接到截图流程(见 `ScreenshotRunner` 的注释)。
