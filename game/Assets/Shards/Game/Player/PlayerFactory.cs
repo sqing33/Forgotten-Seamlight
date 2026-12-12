@@ -1,4 +1,5 @@
 using System;
+using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Interaction;
 using Shards.Game.Movement;
@@ -17,6 +18,9 @@ namespace Shards.Game.Player
         /// <summary>统一的位移入口。</summary>
         public DisplacementEntry Displacement { get; set; }
 
+        /// <summary>游戏层与规则核心之间的桥:玩家的战斗单位从这里创建并登记。</summary>
+        public CombatWorld Combat { get; set; }
+
         /// <summary>场上可交互物的登记表。</summary>
         public InteractionRegistry Interactions { get; set; }
 
@@ -25,7 +29,7 @@ namespace Shards.Game.Player
     }
 
     /// <summary>
-    /// 用代码创建玩家角色(design.md D2:不用预制体):角色控制器、马达、移动控制、交互器和占位外观。
+    /// 用代码创建玩家角色(design.md D2:不用预制体):角色控制器、马达、战斗单位、移动控制、交互器和占位外观。
     /// </summary>
     public static class PlayerFactory
     {
@@ -33,6 +37,9 @@ namespace Shards.Game.Player
         public const string PlayerTag = "Player";
 
         public const string ObjectName = "Player";
+
+        /// <summary>玩家在规则核心里的单位标识。</summary>
+        public const string UnitId = "player";
 
         public static PlayerCharacter Create(PlayerDependencies dependencies, Vector3 position, float yawDegrees)
         {
@@ -45,6 +52,7 @@ namespace Shards.Game.Player
             var input = dependencies.Input ?? throw new ArgumentException("缺少输入。", nameof(dependencies));
             var displacement = dependencies.Displacement ?? throw new ArgumentException("缺少位移入口。", nameof(dependencies));
             var interactions = dependencies.Interactions ?? throw new ArgumentException("缺少可交互物登记表。", nameof(dependencies));
+            var combat = dependencies.Combat ? dependencies.Combat : throw new ArgumentException("缺少战斗环境。", nameof(dependencies));
             var body = config.Body;
 
             var root = new GameObject(ObjectName) { tag = PlayerTag };
@@ -65,9 +73,14 @@ namespace Shards.Game.Player
 
             var avatar = PlayerAvatar.Build(root, body);
             var character = root.AddComponent<PlayerCharacter>();
+
+            // 玩家的战斗单位:生命来自角色配置,闪避、受击保护、韧性等规则参数由规则核心从 combat.json 取。
+            var actor = combat.AttachPlayer(root, UnitId, config.Vitals.MaxHealth, new Vector3(0f, body.Height * 0.5f, 0f));
+            actor.AimSource = () => character.View != null ? character.View.Aim : default;
+
             var playerController = root.AddComponent<PlayerController>();
             var interactor = root.AddComponent<Interactor>();
-            character.Initialize(config, input, motor, playerController, avatar, interactor, dependencies.View);
+            character.Initialize(config, input, motor, playerController, avatar, interactor, actor, dependencies.View);
             playerController.Initialize(character, motor);
             interactor.Initialize(character, interactions, config.Interaction);
             return character;

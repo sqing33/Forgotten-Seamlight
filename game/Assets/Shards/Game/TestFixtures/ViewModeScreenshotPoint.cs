@@ -81,6 +81,7 @@ namespace Shards.Game.TestFixtures
                     Config = bootstrap.Tuning.Player,
                     Input = bootstrap.Input,
                     Displacement = bootstrap.Displacement,
+                    Combat = bootstrap.Combat,
                     Interactions = bootstrap.Interactions,
                     View = bootstrap.Views,
                 },
