@@ -180,7 +180,7 @@ namespace Shards.Core.Tests.Run
         {
             BuildHarness run = RunFixtures.StartingBuild();
             MaxOut(run, "boon.max_health");
-            Own(run, "boon.dodge_cooldown");
+            Own(run, "boon.dodge_recovery");
 
             bool upgradeSeen = false;
             for (ulong seed = 1; seed <= SeedCount; seed++)
@@ -189,7 +189,7 @@ namespace Shards.Core.Tests.Run
                 CollectionAssert.DoesNotContain(Ids(offer), "boon.max_health");
                 foreach (RewardCandidate candidate in offer.Candidates)
                 {
-                    if (candidate.Def.Id == "boon.dodge_cooldown")
+                    if (candidate.Def.Id == "boon.dodge_recovery")
                     {
                         upgradeSeen = true;
                         ItemCard card = candidate.CreateCard(run.Build);
