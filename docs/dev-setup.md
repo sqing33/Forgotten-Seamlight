@@ -66,10 +66,16 @@ roguelike-game/
 | `Shards.Core.Data` | 内容定义 `ContentDef` 及各表的定义类、`ContentDatabase`、加载 `ContentLoader`、校验 `ContentValidator`、行为注册表 `BehaviorRegistry` |
 | `Shards.Core.Localization` | 文本表 `LocalizationTable`、查表 `Localizer`、带分段信息的文本 `LocalizedText` |
 | `Shards.Core.Stats` | 属性表 `StatSheet`、带来源的修正器 `StatModifier`、属性标识 `StatIds` |
+| `Shards.Core.Weapons` | 武器实例 `WeaponInstance`、武器库存 `WeaponInventory`(携带、切换、拾取与替换)、武器比较 `WeaponComparer` |
+| `Shards.Core.Build` | 一局的全部携带物 `PlayerBuild`:模组 `ModLoadout`、遗物、加成、主动技能槽、标签与共鸣 `ResonanceTracker`;"获得—待决定—替换或放弃"流程 `AcquireResult` / `PendingAcquisition`;物品卡片 `ItemCards`;请求事件 `SpawnProjectileRequest` / `AreaEffectRequest`;各物品的行为类 |
 | `Shards.Core.Events` | 战斗事件总线 `CombatEventBus`、来源的生效范围 `EffectScope` |
 | `Shards.Core.Combat` | 战斗环境 `CombatContext`、战斗单位 `CombatUnit`、命中结算 `HitResolver`、伤害管线 `DamagePipeline`、冷却、状态效果与附魔、韧性与硬直、无敌标记、格挡与弹反、闪避、攻击时间轴 `AttackTimelineDef` / `AttackRunner`、连击 `ComboController`、热量 `HeatState` |
 | `Shards.Core.Enemies` | 敌人与 Boss 的定义 `EnemyDef`、词缀定义 `AffixDef` 与词缀规则(护盾量、分裂产生的个体)、敌人实际生效的数值 `EnemyRules.Resolve` / `EnemyStats`、敌人数据的跨表校验 `EnemyDataRules` |
 | `Shards.Core.Difficulty` | 难度参数 `DifficultyConfig`、难度倍率与房间预算 `DifficultyCalculator`、预算式编组器 `EncounterBuilder` 与编组结果 `EncounterPlan`、一站式入口 `EncounterPlanner`、敌人池 `EnemyPool`,以及房间功能类型 `RoomFunction`、难度档 `DifficultyTier`、视角档位 `ViewMode`、房间位置 `RoomPosition` |
+
+武器与构筑的用法:一局建一个 `PlayerBuild(context, player)`,每帧在 `player.Tick(dt)` 之后调用 `build.Tick(dt)`。武器通过 `build.Weapons` 拾取、切换和出招;物品通过 `build.Acquire(def)` 获得,返回 `NeedsDecision` 时把 `Pending.Candidates` 交给替换确认界面,由玩家选择 `Replace` 或 `Abandon`。敌人出现和清房时设置 `build.EnemiesAlive`(为 true 时不能拆装模组),清房时往总线上发一个 `RoomClearedEvent`,离开房间时调用 `build.LeaveRoom()`。需要在场景里生成东西的效果(子弹、蓄能弹、剑气、分裂弹、飞刃、冲击波、爆炸)都以 `SpawnProjectileRequest` 或 `AreaEffectRequest` 发到总线上,游戏层按缺省优先级订阅并实现,不需要知道是哪件物品引起的。
+
+作用范围的约定:模组的效果加在它所在武器的属性表上(武器的属性表挂在角色的属性表下),所以只影响这一把武器;加成和遗物的效果加在角色这一层,对携带的所有武器生效;共鸣的效果随标签件数生灭。每件物品的修正器、订阅和附魔都记在它自己的 `ItemEffects` 名下,物品被卸下、替换或失效时一并撤销。写新的行为类时只通过行为环境里的 `Effects` 添加效果,不要自己记账。
 
 游戏层的基本用法:启动时 `ContentLoader.LoadFromDirectory(数据目录).ThrowIfInvalid()` 得到内容数据;每场战斗建一个 `CombatContext`,从它创建 `CombatUnit`;每帧对每个单位调用 `Tick(受缩放的 dt)`;物理检测确认"这次攻击碰到了这个单位"之后填一份 `HitRequest` 交给 `context.Hits.Resolve`,按返回的 `HitResult` 和总线上的事件做表现。
 
@@ -115,11 +121,13 @@ dotnet test tools/core-dotnet
 
 | 文件 | 内容 | 定义类 |
 |---|---|---|
-| `tags.json` | 标签 | `TagDef` |
+| `weapons.json` | 武器(连击、射击与热量、武器技能;品质不写在这里) | `WeaponDef` |
+| `tags.json` | 标签及各档共鸣 | `TagDef` |
 | `mods.json` | 武器模组 | `ModDef` |
 | `relics.json` | 被动遗物 | `RelicDef` |
 | `boons.json` | 三选一加成 | `BoonDef` |
 | `skills.json` | 角色主动技能 | `SkillDef` |
+| `build.json` | 武器与构筑的规则参数(单个对象,不是数组):携带上限、换武时长、各品质的槽数与数值倍率、模组储备与遗物上限、主动技能槽数、稀有度的出现权重 | `BuildConfig` |
 | `statuses.json` | 状态效果(燃烧、冰冻、失衡) | `StatusDef` |
 | `combat.json` | 战斗调优参数(单个对象,不是数组;所有字段必填) | `CombatConfig` |
 | `enemies.json` | 敌人与 Boss:生命、韧性、移动、攻击时间轴(起手即预警时长)、弱点、编组成本、可出现的世界与视角档位、成群提示、精英版本、Boss 阶段表 | `EnemyDef` |
@@ -129,7 +137,7 @@ dotnet test tools/core-dotnet
 
 后续任务会继续往这个目录加表(武器、敌人等),本表随之补充。
 
-规格里写明"起始默认值"的战斗数字(暴击倍率、弹反窗口、闪避无敌时间等)都在 `combat.json` 里,代码里不写这些数字;调手感改这个文件即可。
+规格里写明"起始默认值"的战斗数字(暴击倍率、弹反窗口、闪避无敌时间等)都在 `combat.json` 里,武器与构筑的(携带上限 2、换武 0.25 秒、储备上限 4、遗物上限 8 等)都在 `build.json` 里,代码里不写这些数字;调手感改这两个文件即可。
 
 ### 一条定义长什么样
 
@@ -139,7 +147,8 @@ dotnet test tools/core-dotnet
 {
   "id": "mod.sample",
   "nameKey": "mod.sample.name",
-  "descKey": "mod.sample.desc",
+  "meleeDescKey": "mod.sample.melee",
+  "rangedDescKey": "mod.sample.ranged",
   "rarity": "rare",
   "tags": ["tag.fire"],
   "behavior": "mod.sample",
@@ -148,11 +157,11 @@ dotnet test tools/core-dotnet
 ```
 
 - `id`:稳定的字符串标识,全部表共用一个 id 空间,不能重复。
-- `nameKey`、`descKey`:名称与说明的本地化键,文字本身写在文本表里。
+- `nameKey`、`descKey`:名称与说明的本地化键,文字本身写在文本表里。模组的说明按武器类别分开写:`meleeDescKey`(近战)和 `rangedDescKey`(远程)必填,不用 `descKey`。
 - `rarity`:`common`、`rare`、`epic`、`legendary` 之一。
 - `tags`:引用 `tags.json` 里的标签 id。
 - `behavior`:行为标识,对应规则核心里注册的一个行为类(`CoreBehaviors.RegisterAll`)。
-- `values`:数值字段,行为类按名字读取。
+- `values`:数值字段,行为类按名字读取。加成另有 `levels`:每一项是一个等级的数值,项数就是最高等级;标签的每一档共鸣有自己的 `values`。
 
 ### 文本表
 
@@ -180,7 +189,9 @@ dotnet test tools/core-dotnet
 - `behavior` 已在规则核心注册;
 - 各类定义自己的取值规则(例如模组和遗物必须带一到两个标签);
 - 行为类需要的数值字段齐全(例如燃烧需要 `tickInterval` 和 `damagePerTick`);
-- 说明文本里的每个参数占位符都能在这条定义的 `values`(或它的通用字段)里找到,保证说明里的数字始终来自数据。
+- 说明文本里的每个参数占位符都能在这条定义的 `values`(或它的通用字段)里找到,保证说明里的数字始终来自数据。有多段说明的定义(模组的近战与远程、加成的每一级、标签的每一档共鸣、武器的三种操作)每一段都检查。
+
+物品的说明必须写出全部效果和数值:单元测试会检查模组、遗物、加成、主动技能的每一个数值字段都出现在说明里(只影响表现的飞行速度、判定粗细除外,清单在测试的 `RealContent.PresentationOnlyValues` 里)。
 
 游戏启动时会执行这套校验,有问题就列出全部问题并拒绝启动。同一套校验也是一个单元测试,所以**改完数据表后跑一遍测试就是校验**:
 

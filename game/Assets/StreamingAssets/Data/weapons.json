@@ -1,0 +1,152 @@
+[
+  {
+    "id": "weapon.iron_blade",
+    "nameKey": "weapon.iron_blade.name",
+    "descKey": "weapon.iron_blade.desc",
+    "type": "sword",
+    "baseDamage": 20,
+    "normalDescKey": "weapon.sword.normal",
+    "specialDescKey": "weapon.sword.special",
+    "skillDescKey": "weapon.sword.skill",
+    "combo": {
+      "resetInterval": 0.8,
+      "inputBuffer": 0.3,
+      "stages": [
+        {
+          "id": "iron_blade.slash1", "windup": 0.1, "active": 0.1, "recovery": 0.3, "chainFrom": 0.1,
+          "damageScale": 1.0, "stagger": 10, "knockback": 0.2, "moveSpeedScale": 0.5,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 2.2, "angle": 100 }
+        },
+        {
+          "id": "iron_blade.slash2", "windup": 0.1, "active": 0.1, "recovery": 0.3, "chainFrom": 0.1,
+          "damageScale": 1.1, "stagger": 10, "knockback": 0.2, "moveSpeedScale": 0.5,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 2.2, "angle": 110 }
+        },
+        {
+          "id": "iron_blade.finisher", "windup": 0.15, "active": 0.15, "recovery": 0.45,
+          "damageScale": 1.6, "stagger": 25, "knockback": 1.0, "moveSpeedScale": 0.3,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 2.8, "angle": 160 }
+        }
+      ]
+    },
+    "skill": {
+      "cooldown": 6,
+      "timeline": {
+        "id": "iron_blade.dash", "windup": 0.1, "active": 0.2, "recovery": 0.35,
+        "damageScale": 2.2, "stagger": 30, "knockback": 1.0, "moveSpeedScale": 0, "lunge": 5,
+        "dodgeCancel": ["recovery"],
+        "shape": { "kind": "box", "length": 5, "width": 1.6 }
+      }
+    }
+  },
+  {
+    "id": "weapon.rapier",
+    "nameKey": "weapon.rapier.name",
+    "descKey": "weapon.rapier.desc",
+    "type": "sword",
+    "baseDamage": 13,
+    "normalDescKey": "weapon.sword.normal",
+    "specialDescKey": "weapon.sword.special",
+    "skillDescKey": "weapon.sword.skill",
+    "combo": {
+      "resetInterval": 0.7,
+      "inputBuffer": 0.25,
+      "stages": [
+        {
+          "id": "rapier.thrust1", "windup": 0.06, "active": 0.08, "recovery": 0.22, "chainFrom": 0.06,
+          "damageScale": 0.9, "stagger": 6, "knockback": 0.1, "moveSpeedScale": 0.6,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 2.5, "angle": 50 }
+        },
+        {
+          "id": "rapier.thrust2", "windup": 0.06, "active": 0.08, "recovery": 0.22, "chainFrom": 0.06,
+          "damageScale": 0.9, "stagger": 6, "knockback": 0.1, "moveSpeedScale": 0.6,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 2.5, "angle": 50 }
+        },
+        {
+          "id": "rapier.thrust3", "windup": 0.06, "active": 0.08, "recovery": 0.22, "chainFrom": 0.06,
+          "damageScale": 1.0, "stagger": 6, "knockback": 0.1, "moveSpeedScale": 0.6,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 2.5, "angle": 60 }
+        },
+        {
+          "id": "rapier.finisher", "windup": 0.1, "active": 0.12, "recovery": 0.35,
+          "damageScale": 1.5, "stagger": 18, "knockback": 0.8, "moveSpeedScale": 0.4,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 3.0, "angle": 110 }
+        }
+      ]
+    },
+    "skill": {
+      "cooldown": 4,
+      "timeline": {
+        "id": "rapier.dash", "windup": 0.06, "active": 0.18, "recovery": 0.25,
+        "damageScale": 1.8, "stagger": 20, "knockback": 0.6, "moveSpeedScale": 0, "lunge": 7,
+        "dodgeCancel": ["recovery"],
+        "shape": { "kind": "box", "length": 7, "width": 1.2 }
+      }
+    }
+  },
+  {
+    "id": "weapon.rifle",
+    "nameKey": "weapon.rifle.name",
+    "descKey": "weapon.rifle.desc",
+    "type": "gun",
+    "baseDamage": 6,
+    "normalDescKey": "weapon.gun.normal",
+    "specialDescKey": "weapon.gun.special",
+    "skillDescKey": "weapon.gun.skill",
+    "shot": {
+      "id": "rifle.shot", "windup": 0, "active": 0, "recovery": 0.125,
+      "damageScale": 1.0, "stagger": 3, "moveSpeedScale": 0.8,
+      "dodgeCancel": ["recovery"],
+      "shape": { "kind": "line", "length": 30, "radius": 0.05 }
+    },
+    "heat": { "maxHeat": 100, "heatPerShot": 6, "coolDelay": 0.4, "coolPerSecond": 40, "overheatDuration": 2 },
+    "projectile": { "visual": "bullet", "speed": 60, "range": 30, "radius": 0.05 },
+    "spread": 2.5,
+    "aim": { "weakPointDamageMultiplier": 1.5, "moveSpeedScale": 0.5, "spreadScale": 0.2 },
+    "skill": {
+      "cooldown": 8,
+      "timeline": {
+        "id": "rifle.charged", "windup": 0.35, "active": 0, "recovery": 0.3,
+        "damageScale": 5.0, "stagger": 25, "knockback": 0.5, "moveSpeedScale": 0.5,
+        "shape": { "kind": "line", "length": 40, "radius": 0.25 }
+      },
+      "projectile": { "visual": "charged", "speed": 50, "range": 40, "radius": 0.25, "pierce": 4 }
+    }
+  },
+  {
+    "id": "weapon.hand_cannon",
+    "nameKey": "weapon.hand_cannon.name",
+    "descKey": "weapon.hand_cannon.desc",
+    "type": "gun",
+    "baseDamage": 22,
+    "normalDescKey": "weapon.gun.normal",
+    "specialDescKey": "weapon.gun.special",
+    "skillDescKey": "weapon.gun.skill",
+    "shot": {
+      "id": "hand_cannon.shot", "windup": 0, "active": 0, "recovery": 0.5,
+      "damageScale": 1.0, "stagger": 12, "knockback": 0.3, "moveSpeedScale": 0.7,
+      "dodgeCancel": ["recovery"],
+      "shape": { "kind": "line", "length": 25, "radius": 0.12 }
+    },
+    "heat": { "maxHeat": 100, "heatPerShot": 22, "coolDelay": 0.6, "coolPerSecond": 30, "overheatDuration": 2.5 },
+    "projectile": { "visual": "bullet_heavy", "speed": 45, "range": 25, "radius": 0.12 },
+    "spread": 1.5,
+    "aim": { "weakPointDamageMultiplier": 1.6, "moveSpeedScale": 0.5, "spreadScale": 0.2 },
+    "skill": {
+      "cooldown": 9,
+      "timeline": {
+        "id": "hand_cannon.charged", "windup": 0.45, "active": 0, "recovery": 0.4,
+        "damageScale": 3.5, "stagger": 40, "knockback": 1.5, "moveSpeedScale": 0.4,
+        "shape": { "kind": "line", "length": 35, "radius": 0.5 }
+      },
+      "projectile": { "visual": "charged_heavy", "speed": 40, "range": 35, "radius": 0.5, "pierce": 4 }
+    }
+  }
+]

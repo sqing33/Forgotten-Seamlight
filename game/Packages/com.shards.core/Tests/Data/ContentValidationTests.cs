@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using Shards.Core.Build;
 using Shards.Core.Data;
 
 namespace Shards.Core.Tests.Data
@@ -7,24 +8,29 @@ namespace Shards.Core.Tests.Data
     /// <summary>任务 1.5:D4 的内容定义模型、JSON 加载与启动校验。</summary>
     public class ContentValidationTests
     {
-        private interface ISampleBehavior
+        /// <summary>样例模组的行为:什么都不做,只用来通过"behavior 已注册且种类正确"的校验。</summary>
+        private sealed class SampleBehavior : ModBehavior
         {
-        }
+            protected override void InstallMelee(ModContext context)
+            {
+            }
 
-        private sealed class SampleBehavior : ISampleBehavior
-        {
+            protected override void InstallRanged(ModContext context)
+            {
+            }
         }
 
         private const string SampleTags = @"[
-            { ""id"": ""tag.fire"", ""nameKey"": ""tag.fire.name"", ""descKey"": ""tag.fire.desc"" },
-            { ""id"": ""tag.frost"", ""nameKey"": ""tag.frost.name"" }
+            { ""id"": ""tag.fire"", ""nameKey"": ""sample.fire.name"", ""descKey"": ""sample.fire.desc"" },
+            { ""id"": ""tag.frost"", ""nameKey"": ""sample.frost.name"" }
         ]";
 
         private const string SampleMods = @"[
             {
                 ""id"": ""mod.sample"",
                 ""nameKey"": ""mod.sample.name"",
-                ""descKey"": ""mod.sample.desc"",
+                ""meleeDescKey"": ""mod.sample.desc"",
+                ""rangedDescKey"": ""mod.sample.ranged"",
                 ""rarity"": ""rare"",
                 ""tags"": [""tag.fire""],
                 ""behavior"": ""sample.behavior"",
@@ -33,13 +39,13 @@ namespace Shards.Core.Tests.Data
         ]";
 
         private const string SampleLocalizationEntries =
-            @", ""tag.fire.name"": ""火焰"", ""tag.fire.desc"": ""持有 2 件火焰物品时激活共鸣"", ""tag.frost.name"": ""冰霜"""
-            + @", ""mod.sample.name"": ""样例模组"", ""mod.sample.desc"": ""样例说明""";
+            @", ""sample.fire.name"": ""火焰"", ""sample.fire.desc"": ""持有 2 件火焰物品时激活共鸣"", ""sample.frost.name"": ""冰霜"""
+            + @", ""mod.sample.name"": ""样例模组"", ""mod.sample.desc"": ""样例说明"", ""mod.sample.ranged"": ""样例说明(远程)""";
 
         private static BehaviorRegistry SampleBehaviors()
         {
             BehaviorRegistry registry = CoreBehaviors.CreateRegistry();
-            registry.Register<ISampleBehavior>("sample.behavior", () => new SampleBehavior());
+            registry.Register<IModBehavior>("sample.behavior", () => new SampleBehavior());
             return registry;
         }
 
@@ -155,7 +161,7 @@ namespace Shards.Core.Tests.Data
             Assert.AreEqual(1, issues.Count, Describe(result));
             Assert.AreEqual("mods", issues[0].Table);
             Assert.AreEqual("mod.sample", issues[0].Id);
-            Assert.AreEqual("descKey", issues[0].Field);
+            Assert.AreEqual("meleeDescKey", issues[0].Field);
             StringAssert.Contains("mod.sample.desc", issues[0].Message);
             StringAssert.Contains("zh-Hans", issues[0].Message);
         }
@@ -186,7 +192,7 @@ namespace Shards.Core.Tests.Data
                 fields.Add(issue.Field);
             }
 
-            CollectionAssert.AreEquivalent(new[] { "rarity", "descKey", "tags" }, fields, Describe(result));
+            CollectionAssert.AreEquivalent(new[] { "rarity", "meleeDescKey", "rangedDescKey", "tags" }, fields, Describe(result));
         }
 
         [Test]
@@ -241,9 +247,9 @@ namespace Shards.Core.Tests.Data
         {
             BehaviorRegistry registry = SampleBehaviors();
             Assert.IsTrue(registry.Contains("sample.behavior"));
-            Assert.IsNotNull(registry.Create<ISampleBehavior>("sample.behavior"));
-            Assert.Throws<KeyNotFoundException>(() => registry.Create<ISampleBehavior>("sample.other"));
-            Assert.Throws<System.InvalidOperationException>(() => registry.Register<ISampleBehavior>("sample.behavior", () => new SampleBehavior()));
+            Assert.IsNotNull(registry.Create<IModBehavior>("sample.behavior"));
+            Assert.Throws<KeyNotFoundException>(() => registry.Create<IModBehavior>("sample.other"));
+            Assert.Throws<System.InvalidOperationException>(() => registry.Register<IModBehavior>("sample.behavior", () => new SampleBehavior()));
         }
 
         [Test]

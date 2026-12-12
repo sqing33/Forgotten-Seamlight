@@ -57,6 +57,9 @@ namespace Shards.Core.Data
             database.Combat = ReadConfig<CombatConfig>(source, CombatConfig.FileName, serializer, issues);
             database.Difficulty = ReadConfig<DifficultyConfig>(source, DifficultyConfig.FileName, serializer, issues);
 
+            // 武器与构筑(任务组 3)
+            database.Build = ReadConfig<BuildConfig>(source, BuildConfig.FileName, serializer, issues);
+
             LocalizationTable localization = LoadFallbackLocalization(source, issues);
             ContentValidator.Validate(database, localization, behaviors, issues);
             return new ContentLoadResult(database, localization, issues);

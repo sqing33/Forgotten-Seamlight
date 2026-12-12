@@ -105,6 +105,9 @@ namespace Shards.Core.Data
 
             StatusBehaviors.Register(registry);
             Shards.Core.Enemies.AffixBehaviors.Register(registry);
+
+            // 武器与构筑(任务组 3)
+            Shards.Core.Build.BuildBehaviors.Register(registry);
         }
     }
 }
