@@ -137,6 +137,7 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
   | `view-topdown-2d` | 2D 俯视:正上方的正交镜头 |
 
   `view-*` 由 `Shards.Game.TestFixtures.ViewModeScreenshotPoint` 登记,用的是测试场地夹具(`TestArena`),不是游戏房间。
+- 房间模板的场景点:每个模板一个,id 是 `room-<模板 id>`(例如 `room-pastoral.ots.combat.orchard`),由启动对象在读完模板之后登记。画面是从南侧上方俯瞰的整个房间,带出生点、出现点、门位、道具位置的标记;标记的含义见 `docs/room-layout-format.md`。
 - 新增场景点:在 `Shards.Game` 里实现 `IScreenshotPoint`(`Id`、`Description`、`Setup` 协程),并在某个 `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]` 方法里调用 `ScreenshotPoints.Register(...)`。`Setup` 拿到种子和主镜头,负责把画面摆成要验收的样子。登记要用 `BeforeSceneLoad`:截图流程在启动对象的 `Awake` 里就去查场景点,默认的 `AfterSceneLoad` 来不及。
 - 截图运行期间输入停在界面模式(战斗动作表没有启用),画面不受开发机上真实键鼠的影响;要等画面稳定时按游戏时间等,不要按帧数等(批处理模式的帧率不固定)。
 - 限制:截图是把主镜头渲染到离屏纹理再读回,只包含镜头渲染的内容。屏幕空间的 UI Toolkit 界面要进截图时,需要在界面任务里把面板的目标纹理接到截图流程(见 `ScreenshotRunner` 的注释)。
@@ -184,6 +185,12 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 - **包签名**:6.7 新建的工程默认使用 `TrustedOnly` 的包安全策略(`ProjectSettings/PackageManager.policy`),只接受有签名的注册表与压缩包形式的包;本工程用到的 Unity 官方包都满足。放在 `game/Packages/` 下的嵌入式包不受这条策略限制(用一个未签名的嵌入式包实测通过)。
 - **嵌入式包的测试**:嵌入式包里的测试程序集不用在 `manifest.json` 里登记 `testables`,`editmode` 会直接发现并运行它们。Unity 第一次导入嵌入式包时会为其中每个文件和文件夹生成 `.meta`,并在 `packages-lock.json` 里加一条 `"source": "embedded"` 的记录,这些都要入库。
 - **编辑器会改写设置资产**:第一次用 URP 17.7 打开、第一次构建之后,`Assets/Settings/` 与 `ProjectSettings/` 下的若干资产被 Unity 升级了序列化内容,这类变化已经入库。例外是 URP 的全局设置资产:构建期间它会带着 `m_RuntimeSettings` 清单写盘,构建之外这份清单是空的;`BuildScript` 在构建后重新保存它,所以构建不会在工作区留下改动。
+- **运行时烘焙导航网格(AI Navigation 2.0.17)**:`RoomBuilder` 在房间的根物体上加一个 `NavMeshSurface`,`collectObjects = Children`、`useGeometry = PhysicsColliders`,同步调用 `BuildNavMesh()`。要点:
+  - 只收集根物体下面的碰撞体,场景里别的东西(玩家、敌人、测试场地)不进这张网格;烘焙完当帧就能做 `NavMesh.SamplePosition` / `CalculatePath`。
+  - 墙和掩体所在的父节点挂 `NavMeshModifier`(`overrideArea`,区域 1"不可行走"):它们照样把地面挖开,但顶面不会长出导航网格。
+  - `NavMeshSurface` 被停用或销毁时只把数据从导航系统里摘掉(`RemoveData`),**不销毁 `NavMeshData` 对象本身**;`Room.Dispose` 另外销毁它,否则每换一个房间漏一份。
+  - 烘焙参数取自代理类型(工程自带的 Humanoid,id 0:半径 0.5、高 2、台阶 0.75、坡度 45°),`NavMeshSurface` 上改不了半径和台阶高度。1 米高的平台不会被当成台阶连到地面,要靠坡道。
+  - 耗时(开发机,编辑器批处理模式,PlayMode 测试 `RoomBuilderTests` 实测并写到 `artifacts/unity/room-build-times.txt`):样例模板 `pastoral.ots.combat.orchard`(36 × 28 米,23 个物体)搭建加烘焙约 3 毫秒,其中烘焙约 2 毫秒;换房间的时限是 3000 毫秒。九个模板逐个实测(`RoomTemplateCatalogTests`,写到 `artifacts/unity/room-build-times-all.txt`):最慢的是 Boss 场地 `pastoral.ots.boss.threshing-floor`(48 × 44 米),约 4 毫秒;其余在 1.5 到 3 毫秒之间。
 - **换行符**:Unity 写出的文本资产用 LF。`.gitattributes` 已为 `*.asset`、`*.unity`、`*.prefab`、`*.mat`、`*.meta`、`*.asmdef`、`*.inputactions` 指定 `eol=lf`,否则在 `core.autocrlf=true` 的机器上会出现只有换行符不同的改动。
 
 ## 全新克隆后的首次运行

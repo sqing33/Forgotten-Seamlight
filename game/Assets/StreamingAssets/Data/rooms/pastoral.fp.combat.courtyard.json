@@ -1,0 +1,67 @@
+{
+  "id": "pastoral.fp.combat.courtyard",
+  "description": "院落:正方形的院子,正中是一座四角立柱、南北各有坡道的矮亭;西南与东北角是 L 形的矮墙围出的角落,另外两角是散放的掩体。",
+  "world": "world.pastoral",
+  "viewMode": "firstPerson",
+  "function": "combat",
+  "arena": { "size": [32, 32], "wallHeight": 5 },
+  "walls": [
+    { "center": [-10, -10], "size": [6, 1], "height": 3 },
+    { "center": [-12.5, -7.5], "size": [1, 4], "height": 3 },
+    { "center": [10, 10], "size": [6, 1], "height": 3 },
+    { "center": [12.5, 7.5], "size": [1, 4], "height": 3 }
+  ],
+  "cover": [
+    { "center": [-3, -3], "size": [1, 1], "base": 1, "height": 3 },
+    { "center": [3, -3], "size": [1, 1], "base": 1, "height": 3 },
+    { "center": [-3, 3], "size": [1, 1], "base": 1, "height": 3 },
+    { "center": [3, 3], "size": [1, 1], "base": 1, "height": 3 },
+    { "center": [-10, 9], "size": [4, 1], "height": 1.2, "yaw": 45 },
+    { "center": [-7, 12], "size": [2, 2], "height": 2.6 },
+    { "center": [10, -9], "size": [4, 1], "height": 1.2, "yaw": 45 },
+    { "center": [7, -12], "size": [2, 2], "height": 2.6 },
+    { "center": [-10, 0], "size": [1, 4], "height": 1.2 },
+    { "center": [10, 0], "size": [1, 4], "height": 1.2 }
+  ],
+  "platforms": [
+    { "center": [0, 0], "size": [8, 8], "height": 1 }
+  ],
+  "ramps": [
+    { "center": [0, -6], "size": [3, 4], "rise": 1, "yaw": 0 },
+    { "center": [0, 6], "size": [3, 4], "rise": 1, "yaw": 180 }
+  ],
+  "playerSpawn": { "position": [0, 0, -13.5], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [-13, 0, 13], "tags": ["ground"] },
+    { "position": [13, 0, 13], "tags": ["ground"] },
+    { "position": [-13, 0, 2], "tags": ["ground"] },
+    { "position": [13, 0, -2], "tags": ["ground"] },
+    { "position": [0, 0, 13], "tags": ["ground"] },
+    { "position": [-13, 0, -13], "tags": ["ground"] },
+    { "position": [10, 0, -13.5], "tags": ["ground"] },
+    { "position": [-6, 0, 8], "tags": ["ground"] },
+    { "position": [-1.5, 1, 1.5], "tags": ["elevated"] },
+    { "position": [1.5, 1, -1.5], "tags": ["elevated"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -16] },
+    { "role": "exit", "position": [-16, 5] },
+    { "role": "exit", "position": [0, 16] },
+    { "role": "exit", "position": [16, -5] }
+  ],
+  "props": {
+    "windFlags": [
+      [-14.5, 0, -14.5],
+      [14.5, 0, 14.5],
+      [0, 1, 0],
+      [14.5, 0, -14.5]
+    ],
+    "grassPatches": [
+      { "position": [-6, 0, -12], "radius": 2 },
+      { "position": [6, 0, 12], "radius": 2 },
+      { "position": [13, 0, -12], "radius": 1.8 },
+      { "position": [-13, 0, 8], "radius": 1.8 }
+    ]
+  },
+  "rewardSpot": [0, 0, -10.5]
+}

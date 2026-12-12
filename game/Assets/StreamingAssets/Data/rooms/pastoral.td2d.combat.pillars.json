@@ -1,0 +1,58 @@
+{
+  "id": "pastoral.td2d.combat.pillars",
+  "description": "晒场:比一屏大、镜头会跟着走的开阔场地,正中是一大垛草堆,四周散着斜放的石墩;从南进,三面出。",
+  "world": "world.pastoral",
+  "viewMode": "topDown2D",
+  "function": "combat",
+  "arena": { "size": [40, 26], "wallHeight": 4 },
+  "walls": [
+    { "center": [0, 1], "size": [8, 5], "height": 3 }
+  ],
+  "cover": [
+    { "center": [-10, 6], "size": [2, 2], "height": 2.5, "yaw": 45 },
+    { "center": [10, 6], "size": [2, 2], "height": 2.5, "yaw": 45 },
+    { "center": [-10, -5], "size": [2, 2], "height": 2.5, "yaw": 45 },
+    { "center": [10, -5], "size": [2, 2], "height": 2.5, "yaw": 45 },
+    { "center": [0, 8.5], "size": [4, 1], "height": 2.5 },
+    { "center": [-15.5, 1], "size": [1, 4], "height": 2.5 },
+    { "center": [15.5, 1], "size": [1, 4], "height": 2.5 },
+    { "center": [-4.5, -6], "size": [1.5, 1.5], "height": 2.5, "yaw": 45 },
+    { "center": [4.5, -6], "size": [1.5, 1.5], "height": 2.5, "yaw": 45 }
+  ],
+  "playerSpawn": { "position": [0, 0, -10.5], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [-17, 0, 10], "tags": ["ground"] },
+    { "position": [17, 0, 10], "tags": ["ground"] },
+    { "position": [-17, 0, -9], "tags": ["ground"] },
+    { "position": [17, 0, -9], "tags": ["ground"] },
+    { "position": [-6, 0, 11], "tags": ["ground"] },
+    { "position": [6, 0, 11], "tags": ["ground"] },
+    { "position": [-13, 0, 1], "tags": ["ground"] },
+    { "position": [13, 0, 1], "tags": ["ground"] },
+    { "position": [-6.5, 0, 1.5], "tags": ["ground"] },
+    { "position": [6.5, 0, 1.5], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -13] },
+    { "role": "exit", "position": [-20, 4] },
+    { "role": "exit", "position": [0, 13] },
+    { "role": "exit", "position": [20, 4] }
+  ],
+  "props": {
+    "windFlags": [
+      [-19, 0, -12],
+      [19, 0, -12],
+      [-19, 0, 12],
+      [19, 0, 12],
+      [0, 0, -3]
+    ],
+    "grassPatches": [
+      { "position": [-13, 0, -9], "radius": 2.5 },
+      { "position": [13, 0, -9], "radius": 2.5 },
+      { "position": [-6, 0, 7], "radius": 2 },
+      { "position": [8, 0, 10], "radius": 2 },
+      { "position": [0, 0, -7.5], "radius": 1.5 }
+    ]
+  },
+  "rewardSpot": [0, 0, -4.5]
+}

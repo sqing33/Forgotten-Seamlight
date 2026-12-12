@@ -1,0 +1,58 @@
+{
+  "id": "pastoral.ots.combat.orchard",
+  "description": "果园:场地中央偏北有一块两侧带坡道的矮台,台下散着矮石墙,两角各有一根粗树桩。",
+  "world": "world.pastoral",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": { "size": [36, 28], "wallHeight": 6 },
+  "walls": [],
+  "cover": [
+    { "center": [-9, -5], "size": [5, 1], "height": 1.2 },
+    { "center": [9, -5], "size": [5, 1], "height": 1.2 },
+    { "center": [0, -3.5], "size": [6, 1], "height": 1.2 },
+    { "center": [-13, 5], "size": [2, 2], "height": 3 },
+    { "center": [13, 5], "size": [2, 2], "height": 3 },
+    { "center": [-6, 10], "size": [4, 1], "height": 1.2, "yaw": 20 },
+    { "center": [6, 10], "size": [4, 1], "height": 1.2, "yaw": -20 },
+    { "center": [0, 4.5], "size": [3, 1], "base": 1, "height": 1.2 }
+  ],
+  "platforms": [
+    { "center": [0, 3], "size": [10, 6], "height": 1 }
+  ],
+  "ramps": [
+    { "center": [-7, 3], "size": [3, 4], "rise": 1, "yaw": 90 },
+    { "center": [7, 3], "size": [3, 4], "rise": 1, "yaw": 270 }
+  ],
+  "playerSpawn": { "position": [0, 0, -11], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [-14, 0, 10], "tags": ["ground"] },
+    { "position": [14, 0, 10], "tags": ["ground"] },
+    { "position": [-14, 0, -2], "tags": ["ground"] },
+    { "position": [14, 0, -2], "tags": ["ground"] },
+    { "position": [0, 0, 9], "tags": ["ground"] },
+    { "position": [-8, 0, -9], "tags": ["ground"] },
+    { "position": [8, 0, -9], "tags": ["ground"] },
+    { "position": [-2.5, 1, 2], "tags": ["elevated"] },
+    { "position": [2.5, 1, 2], "tags": ["elevated"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -14] },
+    { "role": "exit", "position": [-18, 4] },
+    { "role": "exit", "position": [0, 14] },
+    { "role": "exit", "position": [18, 4] }
+  ],
+  "props": {
+    "windFlags": [
+      [-16, 0, -12],
+      [16, 0, -12],
+      [4, 1, 5]
+    ],
+    "grassPatches": [
+      { "position": [-12, 0, -9], "radius": 2.5 },
+      { "position": [12, 0, -9], "radius": 2.5 },
+      { "position": [0, 0, 11.5], "radius": 2 },
+      { "position": [-15, 0, 10], "radius": 2 }
+    ]
+  },
+  "rewardSpot": [0, 0, -7]
+}
