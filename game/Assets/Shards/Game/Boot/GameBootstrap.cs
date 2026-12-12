@@ -1,6 +1,7 @@
 using Shards.Game.Config;
 using Shards.Game.Flow;
 using Shards.Game.Input;
+using Shards.Game.Interaction;
 using Shards.Game.Movement;
 using Shards.Game.Screenshots;
 using Shards.Game.Timing;
@@ -33,6 +34,9 @@ namespace Shards.Game.Boot
         /// <summary>统一的位移入口(design.md D6):角色、敌人、投射物的位移都从这里过。</summary>
         public DisplacementEntry Displacement { get; private set; }
 
+        /// <summary>场上可交互物的登记表(奖励、门、恢复点等)。</summary>
+        public InteractionRegistry Interactions { get; private set; }
+
         public Camera MainCamera { get; private set; }
 
         private void Awake()
@@ -42,6 +46,7 @@ namespace Shards.Game.Boot
             Tuning = new GameTuning();
             Input = ShardsInput.Load();
             Displacement = new DisplacementEntry();
+            Interactions = new InteractionRegistry();
             MainCamera = CreateMainCamera();
 
             Flow = GameFlow.CreateMachine();

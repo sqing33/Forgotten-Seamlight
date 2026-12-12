@@ -1,5 +1,6 @@
 using System;
 using Shards.Game.Input;
+using Shards.Game.Interaction;
 using Shards.Game.Movement;
 using Shards.Game.Views;
 using UnityEngine;
@@ -22,6 +23,8 @@ namespace Shards.Game.Player
         public PlayerController Controller { get; private set; }
 
         public PlayerAvatar Avatar { get; private set; }
+
+        public Interactor Interactor { get; private set; }
 
         /// <summary>
         /// 角色当前使用的视角:移动基与瞄准结果的来源(design.md D6)。由创建角色的一方设置,换房间时可以替换。
@@ -53,13 +56,14 @@ namespace Shards.Game.Player
         /// <summary>身体中心。</summary>
         public Vector3 Center => transform.position + Vector3.up * (Config.Body.Height * 0.5f);
 
-        internal void Initialize(PlayerConfig config, ShardsInput input, CharacterMotor motor, PlayerController controller, PlayerAvatar avatar, IGameplayView view)
+        internal void Initialize(PlayerConfig config, ShardsInput input, CharacterMotor motor, PlayerController controller, PlayerAvatar avatar, Interactor interactor, IGameplayView view)
         {
             Config = config ?? throw new ArgumentNullException(nameof(config));
             Input = input ?? throw new ArgumentNullException(nameof(input));
             Motor = motor;
             Controller = controller;
             Avatar = avatar;
+            Interactor = interactor;
             View = view;
         }
 

@@ -19,7 +19,7 @@ namespace Shards.Tests
 
         protected override IEnumerator OnSceneReady()
         {
-            Arena = TestArena.Build();
+            Arena = TestArena.Build(interactions: Bootstrap.Interactions);
             GameInput.SetMode(InputMode.Gameplay);
             yield return null;
         }
@@ -33,6 +33,7 @@ namespace Shards.Tests
                     Config = Bootstrap.Tuning.Player,
                     Input = GameInput,
                     Displacement = Bootstrap.Displacement,
+                    Interactions = Bootstrap.Interactions,
                     View = view,
                 },
                 position ?? Arena.PlayerSpawn,

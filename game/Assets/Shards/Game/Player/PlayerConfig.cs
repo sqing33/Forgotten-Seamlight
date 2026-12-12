@@ -1,3 +1,4 @@
+using Shards.Game.Interaction;
 using Shards.Game.Movement;
 
 namespace Shards.Game.Player
@@ -13,6 +14,8 @@ namespace Shards.Game.Player
         public PlayerMovementConfig Movement { get; set; } = new PlayerMovementConfig();
 
         public PlayerJumpConfig Jump { get; set; } = new PlayerJumpConfig();
+
+        public InteractionConfig Interaction { get; set; } = new InteractionConfig();
 
         /// <summary>换算成角色马达用的参数。</summary>
         public CharacterMotorSettings CreateMotorSettings()

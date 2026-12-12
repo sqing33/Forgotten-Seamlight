@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Shards.Game.Interaction;
 using Shards.Game.Presentation;
 using UnityEngine;
 
@@ -28,6 +30,14 @@ namespace Shards.Game.TestFixtures
         public Vector3 TallBlockSize = new Vector3(2f, 2.6f, 2f);
 
         public Vector3 PlayerSpawn = new Vector3(0f, 0f, -6f);
+
+        /// <summary>可交互物的位置:前两个离得近(能同时进入交互范围),第三个单独放在远处。</summary>
+        public Vector3[] InteractablePositions =
+        {
+            new Vector3(-5f, 0f, -4f),
+            new Vector3(-3.2f, 0f, -4f),
+            new Vector3(-9f, 0f, 4f),
+        };
     }
 
     /// <summary>
@@ -69,10 +79,14 @@ namespace Shards.Game.TestFixtures
         /// <summary>南侧(-Z)的围墙:让角色背靠它来检查镜头避让。</summary>
         public Collider SouthWall { get; private set; }
 
+        /// <summary>场地里的可交互物,顺序与 <see cref="TestArenaLayout.InteractablePositions"/> 相同;没有传登记表时为空。</summary>
+        public IReadOnlyList<TestInteractable> Interactables { get; private set; } = new TestInteractable[0];
+
         /// <summary>南墙内侧表面的 Z 坐标。</summary>
         public float SouthWallInnerZ => -Layout.Size * 0.5f;
 
-        public static TestArena Build(TestArenaLayout layout = null)
+        /// <param name="interactions">传入时在场地里放几个可交互物并登记进去。</param>
+        public static TestArena Build(TestArenaLayout layout = null, InteractionRegistry interactions = null)
         {
             layout ??= new TestArenaLayout();
             var arena = new TestArena { Layout = layout };
@@ -118,6 +132,18 @@ namespace Shards.Game.TestFixtures
             arena.Bounds = new Bounds(
                 new Vector3(0f, floor + layout.WallHeight * 0.5f, 0f),
                 new Vector3(layout.Size, layout.WallHeight, layout.Size));
+
+            if (interactions != null)
+            {
+                var items = new List<TestInteractable>();
+                for (var i = 0; i < layout.InteractablePositions.Length; i++)
+                {
+                    var position = layout.InteractablePositions[i] + Vector3.up * floor;
+                    items.Add(TestInteractable.Create(interactions, root, $"Interactable {i + 1}", position));
+                }
+
+                arena.Interactables = items;
+            }
 
             // 刚创建的碰撞体要等物理同步后才能被查询到;这里立即同步,搭完就能用。
             Physics.SyncTransforms();
