@@ -13,6 +13,7 @@ namespace Shards.Game.Boot
         public const string ScreenshotArgument = "-shardsScreenshot";
         public const string ScreenshotDirectoryArgument = "-shardsScreenshotDir";
         public const string DataDirectoryArgument = "-shardsDataDir";
+        public const string DebugAttacksArgument = "-shardsDebugAttacks";
 
         /// <summary>命令行指定的随机种子;未指定时为空。</summary>
         public int? Seed { get; private set; }
@@ -26,6 +27,9 @@ namespace Shards.Game.Boot
         /// <summary>内容数据表的目录;未指定时用 StreamingAssets 下的缺省位置。</summary>
         public string DataDirectory { get; private set; }
 
+        /// <summary>启动时就打开判定调试显示(design.md D8)。</summary>
+        public bool DebugAttacks { get; private set; }
+
         public bool IsScreenshotRun => !string.IsNullOrEmpty(ScreenshotPoint);
 
         public static LaunchOptions FromCommandLine() => Parse(Environment.GetCommandLineArgs());
@@ -37,6 +41,7 @@ namespace Shards.Game.Boot
                 ScreenshotPoint = GetValue(arguments, ScreenshotArgument),
                 ScreenshotDirectory = GetValue(arguments, ScreenshotDirectoryArgument),
                 DataDirectory = GetValue(arguments, DataDirectoryArgument),
+                DebugAttacks = HasFlag(arguments, DebugAttacksArgument),
             };
 
             var seedText = GetValue(arguments, SeedArgument);

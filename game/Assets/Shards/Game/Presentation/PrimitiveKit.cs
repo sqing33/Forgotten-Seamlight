@@ -38,6 +38,19 @@ namespace Shards.Game.Presentation
             return item;
         }
 
+        /// <summary>
+        /// 一份上了色的默认材质,给不是基础几何体的渲染器(线条等)用。做法同 <see cref="Tint"/>:
+        /// 临时建一个基础几何体,复制它自带的默认材质,不依赖按名字查找着色器。用完由调用方销毁。
+        /// </summary>
+        public static Material CreateMaterial(Color color)
+        {
+            var template = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            var material = new Material(template.GetComponent<Renderer>().sharedMaterial) { name = $"Placeholder {ColorUtility.ToHtmlStringRGB(color)}" };
+            material.color = color;
+            Object.DestroyImmediate(template);
+            return material;
+        }
+
         /// <summary>复制几何体自带的默认材质再改色,不依赖按名字查找着色器。</summary>
         public static void Tint(Renderer renderer, Color color)
         {

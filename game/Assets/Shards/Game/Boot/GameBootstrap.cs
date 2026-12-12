@@ -10,6 +10,7 @@ using Shards.Game.Screenshots;
 using Shards.Game.Settings;
 using Shards.Game.Timing;
 using Shards.Game.Views;
+using Shards.Game.Weapons;
 using UnityEngine;
 
 namespace Shards.Game.Boot
@@ -63,6 +64,9 @@ namespace Shards.Game.Boot
         /// </summary>
         public CombatWorld Combat { get; private set; }
 
+        /// <summary>判定调试显示(design.md D8):画出判定形状和阶段条,可以开关。</summary>
+        public AttackDebugOverlay AttackDebug { get; private set; }
+
         /// <summary>统一的位移入口(design.md D6):角色、敌人、投射物的位移都从这里过。</summary>
         public DisplacementEntry Displacement { get; private set; }
 
@@ -103,6 +107,9 @@ namespace Shards.Game.Boot
             TimeControl = new TimeController();
             Tuning = new GameTuning();
             Combat = CreateCombat(content);
+            AttackDebug = Combat.gameObject.AddComponent<AttackDebugOverlay>();
+            AttackDebug.Initialize(Combat, Tuning.AttackDebug);
+            AttackDebug.Visible = Options.DebugAttacks;
             Input = ShardsInput.Load();
             Displacement = new DisplacementEntry();
             Interactions = new InteractionRegistry();
@@ -186,7 +193,7 @@ namespace Shards.Game.Boot
 
             // 战斗内随机(暴击等)不参与种子复现保证(design.md D5);没有指定种子时按启动时刻取一个。
             var seed = Options.Seed.HasValue ? unchecked((ulong)Options.Seed.Value) : unchecked((ulong)DateTime.UtcNow.Ticks);
-            combat.Initialize(content, seed);
+            combat.Initialize(content, seed, Tuning.HitQuery);
             combat.PlayerDied += OnPlayerDied;
             return combat;
         }

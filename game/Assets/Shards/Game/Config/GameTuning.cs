@@ -1,6 +1,7 @@
 using Shards.Game.Player;
 using Shards.Game.Settings;
 using Shards.Game.Views;
+using Shards.Game.Weapons;
 
 namespace Shards.Game.Config
 {
@@ -18,6 +19,12 @@ namespace Shards.Game.Config
         public PlayerConfig Player { get; set; } = new PlayerConfig();
 
         public ViewModeConfig Views { get; set; } = new ViewModeConfig();
+
+        /// <summary>判定形状的重叠查询(哪些层、缺省高度)。</summary>
+        public CombatQueryConfig HitQuery { get; set; } = new CombatQueryConfig();
+
+        /// <summary>判定调试显示(design.md D8)的外观。</summary>
+        public AttackDebugConfig AttackDebug { get; set; } = new AttackDebugConfig();
 
         /// <summary>设置项的取值范围与默认值。</summary>
         public SettingsConfig Settings { get; set; } = new SettingsConfig();

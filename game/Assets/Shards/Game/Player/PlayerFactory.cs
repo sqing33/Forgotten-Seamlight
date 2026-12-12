@@ -1,9 +1,11 @@
 using System;
+using Shards.Core.Stats;
 using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Interaction;
 using Shards.Game.Movement;
 using Shards.Game.Views;
+using Shards.Game.Weapons;
 using UnityEngine;
 
 namespace Shards.Game.Player
@@ -78,10 +80,15 @@ namespace Shards.Game.Player
             var actor = combat.AttachPlayer(root, UnitId, config.Vitals.MaxHealth, new Vector3(0f, body.Height * 0.5f, 0f));
             actor.AimSource = () => character.View != null ? character.View.Aim : default;
 
+            // 移动速度是规则核心里的一个属性:基础值来自角色配置,瞄准减速、共鸣加速等以修正器作用在它上面。
+            actor.Unit.Stats.SetBase(StatIds.MoveSpeed, config.Movement.MoveSpeed);
+
             var playerController = root.AddComponent<PlayerController>();
             var interactor = root.AddComponent<Interactor>();
-            character.Initialize(config, input, motor, playerController, avatar, interactor, actor, dependencies.View);
+            var weapons = root.AddComponent<PlayerWeapons>();
+            character.Initialize(config, input, motor, playerController, avatar, interactor, actor, weapons, dependencies.View);
             playerController.Initialize(character, motor);
+            weapons.Initialize(character, combat);
             interactor.Initialize(character, interactions, config.Interaction);
             return character;
         }

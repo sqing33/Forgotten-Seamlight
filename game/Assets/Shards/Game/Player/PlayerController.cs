@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Shards.Core.Combat;
+using Shards.Core.Stats;
 using Shards.Game.Movement;
 using UnityEngine;
 
@@ -152,8 +153,11 @@ namespace Shards.Game.Player
             }
         }
 
-        /// <summary>当前的目标移动速度(米/秒):基础速度乘以速度系数。</summary>
-        public float CurrentMoveSpeed => _character.Config.Movement.MoveSpeed * SpeedScale;
+        /// <summary>
+        /// 当前的目标移动速度(米/秒):角色"移动速度"属性的当前值(基础值来自角色配置,物品、共鸣、瞄准等以修正器改变它)
+        /// 乘以速度系数。
+        /// </summary>
+        public float CurrentMoveSpeed => _character.Unit.Stats.Get(StatIds.MoveSpeed) * SpeedScale;
 
         internal void Initialize(PlayerCharacter character, CharacterMotor motor)
         {
@@ -188,13 +192,15 @@ namespace Shards.Game.Player
         /// 武器运行时(任务 8.1)按攻击时间轴的阶段调用它。
         /// </summary>
         /// <param name="timelineScale">
-        /// 这次攻击的时间轴给的移动速度倍率(<c>AttackTimelineDef.MoveSpeedScale</c>,1 表示时间轴没有额外要求)。
-        /// 实际系数取它与角色配置里的攻击减速系数中较小的那个:规格要求的"攻击时减速"始终成立,
-        /// 个别攻击可以在数据里减得更多,两处不会相乘叠加。
+        /// 这次攻击的时间轴给的移动速度倍率(<c>AttackTimelineDef.MoveSpeedScale</c>)。时间轴写了减速(小于 1)时就用它的值——
+        /// 武器数据是这个数字的出处;时间轴没有写(等于 1)时用角色配置里的缺省攻击减速系数,
+        /// 这样规格要求的"攻击时减速"始终成立,两处也不会相乘叠加。
         /// </param>
         public MoveSpeedRequest BeginAttackSlowdown(float timelineScale = 1f)
         {
-            var multiplier = Mathf.Min(_character.Config.Movement.AttackMoveSpeedMultiplier, Mathf.Max(0f, timelineScale));
+            var multiplier = timelineScale < 1f
+                ? Mathf.Max(0f, timelineScale)
+                : _character.Config.Movement.AttackMoveSpeedMultiplier;
             return RequestSpeedScale(multiplier, "attack");
         }
 
