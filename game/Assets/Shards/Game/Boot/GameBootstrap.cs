@@ -1,6 +1,7 @@
 using System;
 using Shards.Core.Data;
 using Shards.Core.Localization;
+using Shards.Game.Audio;
 using Shards.Game.Combat;
 using Shards.Game.Config;
 using Shards.Game.Flow;
@@ -88,6 +89,9 @@ namespace Shards.Game.Boot
         /// <summary>设置的存取与显示设置的落地(design.md D20)。</summary>
         public SettingsService SettingsService { get; private set; }
 
+        /// <summary>音频服务(design.md D20):音乐与音效按类别乘以总音量,音量跟着 <see cref="Settings"/> 变。</summary>
+        public AudioService Audio { get; private set; }
+
         /// <summary>视角档位的切换与运转(design.md D6);同时是战斗代码读移动基与瞄准结果的地方。</summary>
         public ViewModeController Views { get; private set; }
 
@@ -133,6 +137,7 @@ namespace Shards.Game.Boot
                 SettingsService.ResolveUserDataDirectory(UserDataDirectoryOverride, Options),
                 DisplayDriverOverride ?? SettingsService.CreateDefaultDisplayDriver(),
                 applyDisplayModeAtStartup: !Options.IsScreenshotRun && !Options.HasWindowArguments);
+            Audio = AudioService.Create(transform, Settings);
             MainCamera = CreateMainCamera();
             Views = CreateViews();
             Transitions = Views.gameObject.AddComponent<ViewModeTransition>();

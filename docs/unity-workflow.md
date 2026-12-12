@@ -166,6 +166,15 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 - **服务**:`SettingsService`(启动对象上的 `bootstrap.SettingsService`)启动时读文件;之后改动稍作延迟自动存盘(按真实时间,暂停时也一样),退出或销毁时把没写盘的改动写完。显示模式与垂直同步经 `IDisplayDriver` 立即落到窗口上:编辑器里用不改窗口的实现,独立构建里用真正的实现。
 - **设置界面**:`SettingsScreen`,从主菜单和暂停菜单都用 `ui.PushModal(new SettingsScreen(bootstrap.Settings, bootstrap.SettingsService))` 打开。文字全部来自文本表,点"返回"或按 Esc 收起,收起时立刻存盘。
 
+## 音频
+
+音频服务 `GameBootstrap.Audio`(`game/Assets/Shards/Game/Audio/AudioService.cs`,design.md D20):按类别把音量乘到音源上,不使用 AudioMixer 资产。
+
+- **音量**:音乐 = 音乐音量 × 总音量;音效与预警音效 = 音效音量 × 总音量。音量读自 `bootstrap.Settings`,设置一改,正在播的声音立刻跟着变。
+- **音源**:音乐一个专用音源;音效用对象池里的 16 个音源,池子满了顶掉最早开始的;预警音效只用预留的 2 个音源,不会被其他音效挤掉,也不会占用音效的音源。
+- **播放请求**:`PlayMusic(clip)`、`PlaySfx(clip, 音量, 音高, 是否循环)`、`PlayWarning(...)`,后两个返回占用的音源,可以查询是否还在播或中途停掉;`StopMusic()`、`StopAllSfx()`。
+- 预警音效要用专门的音色,那是素材的事(任务 13.2)。
+
 ## PlayMode 测试里的模拟输入
 
 需要按键和鼠标的测试继承 `Shards.Tests.SimulatedInputTestBase`(只要输入)或 `GameplayTestBase`(再加测试场地和占位角色)。
