@@ -1,0 +1,185 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Shards.Game.Boot;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Shards.Game.Screenshots
+{
+    /// <summary>
+    /// 截图运行(design.md D21):命令行带 <c>-shardsScreenshot &lt;场景点&gt;</c> 启动时由启动对象挂上。
+    /// 摆好场景点 → 用主镜头渲染到固定分辨率的离屏纹理 → 写成 PNG → 带退出码结束进程。
+    /// 输出文件名固定为 <c>&lt;场景点&gt;-seed&lt;种子&gt;.png</c>。
+    /// </summary>
+    /// <remarks>
+    /// 批处理模式的编辑器没有 Game 视图,所以这里显式提交一次渲染请求,而不是截屏幕。
+    /// 这条路径只包含镜头渲染的内容;屏幕空间的 UI Toolkit 界面要进截图时,由界面任务把面板的目标纹理接进来。
+    /// </remarks>
+    public sealed class ScreenshotRunner : MonoBehaviour
+    {
+        public const int Width = 1920;
+        public const int Height = 1080;
+
+        /// <summary>写在日志里的行首标记,tools/unity.ps1 按它提取结果。</summary>
+        public const string LogPrefix = "[Shards][Screenshot]";
+
+        private const int DefaultSeed = 1;
+        private const int SettleFrames = 5;
+        private const float WatchdogSeconds = 120f;
+
+        private float _startedAt;
+        private bool _finished;
+
+        public void Begin(GameBootstrap bootstrap)
+        {
+            _startedAt = Time.realtimeSinceStartup;
+            StartCoroutine(Run(bootstrap));
+        }
+
+        private void Update()
+        {
+            if (!_finished && Time.realtimeSinceStartup - _startedAt > WatchdogSeconds)
+            {
+                Fail($"截图流程 {WatchdogSeconds} 秒内没有完成。");
+            }
+        }
+
+        private IEnumerator Run(GameBootstrap bootstrap)
+        {
+            var options = bootstrap.Options;
+            var point = ScreenshotPoints.Find(options.ScreenshotPoint);
+            if (point == null)
+            {
+                var known = string.Join(", ", ScreenshotPoints.All.Select(p => p.Id).OrderBy(id => id));
+                Fail($"没有名为 \"{options.ScreenshotPoint}\" 的场景点。可用的场景点:{known}");
+                yield break;
+            }
+
+            var seed = options.Seed ?? DefaultSeed;
+            var context = new ScreenshotContext(bootstrap, seed);
+
+            // 手动推进场景点的协程,这样它抛出的异常会变成失败退出,而不是让进程挂到超时。
+            IEnumerator setup;
+            try
+            {
+                setup = point.Setup(context);
+            }
+            catch (Exception exception)
+            {
+                Fail($"场景点 {point.Id} 搭建失败:{exception}");
+                yield break;
+            }
+
+            while (true)
+            {
+                object current;
+                try
+                {
+                    if (setup == null || !setup.MoveNext())
+                    {
+                        break;
+                    }
+
+                    current = setup.Current;
+                }
+                catch (Exception exception)
+                {
+                    Fail($"场景点 {point.Id} 搭建失败:{exception}");
+                    yield break;
+                }
+
+                yield return current;
+            }
+
+            for (var i = 0; i < SettleFrames; i++)
+            {
+                yield return null;
+            }
+
+            try
+            {
+                var directory = string.IsNullOrEmpty(options.ScreenshotDirectory)
+                    ? Path.Combine(Application.persistentDataPath, "screenshots")
+                    : options.ScreenshotDirectory;
+                Directory.CreateDirectory(directory);
+                var path = Path.Combine(directory, $"{point.Id}-seed{seed}.png");
+
+                var image = Capture(context.Camera, Width, Height);
+                var stats = Analyze(image);
+                File.WriteAllBytes(path, image.EncodeToPNG());
+                Destroy(image);
+
+                Debug.Log($"{LogPrefix} saved={path} size={Width}x{Height} point={point.Id} seed={seed} distinctColors={stats.DistinctColors} uniform={stats.IsUniform}");
+            }
+            catch (Exception exception)
+            {
+                Fail($"截图失败:{exception}");
+                yield break;
+            }
+
+            _finished = true;
+            AppExit.Quit(0);
+        }
+
+        private void Fail(string message)
+        {
+            _finished = true;
+            Debug.LogError($"{LogPrefix} 失败:{message}");
+            AppExit.Quit(1);
+        }
+
+        private static Texture2D Capture(Camera camera, int width, int height)
+        {
+            var descriptor = new RenderTextureDescriptor(width, height, RenderTextureFormat.ARGB32, 24) { sRGB = true };
+            var target = RenderTexture.GetTemporary(descriptor);
+            var previousActive = RenderTexture.active;
+            try
+            {
+                camera.aspect = width / (float)height;
+                var request = new RenderPipeline.StandardRequest { destination = target };
+                if (RenderPipeline.SupportsRenderRequest(camera, request))
+                {
+                    RenderPipeline.SubmitRenderRequest(camera, request);
+                }
+                else
+                {
+                    var previousTarget = camera.targetTexture;
+                    camera.targetTexture = target;
+                    camera.Render();
+                    camera.targetTexture = previousTarget;
+                }
+
+                RenderTexture.active = target;
+                var image = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                image.Apply();
+                return image;
+            }
+            finally
+            {
+                camera.ResetAspect();
+                RenderTexture.active = previousActive;
+                RenderTexture.ReleaseTemporary(target);
+            }
+        }
+
+        private static (int DistinctColors, bool IsUniform) Analyze(Texture2D image)
+        {
+            // 抽样统计颜色数,用来在日志里标出"整张图只有一种颜色"(黑屏或空画面)。
+            var pixels = image.GetPixels32();
+            var colors = new HashSet<int>();
+            const int step = 97;
+            const int cap = 4096;
+            for (var i = 0; i < pixels.Length && colors.Count < cap; i += step)
+            {
+                var pixel = pixels[i];
+                colors.Add((pixel.r << 16) | (pixel.g << 8) | pixel.b);
+            }
+
+            return (colors.Count, colors.Count <= 1);
+        }
+    }
+}
