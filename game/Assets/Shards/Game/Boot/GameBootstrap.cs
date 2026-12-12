@@ -1,4 +1,5 @@
 using Shards.Game.Flow;
+using Shards.Game.Input;
 using Shards.Game.Screenshots;
 using Shards.Game.Timing;
 using UnityEngine;
@@ -21,12 +22,16 @@ namespace Shards.Game.Boot
 
         public FlowStateMachine Flow { get; private set; }
 
+        /// <summary>输入动作的运行时实例(design.md D18)。启动时处于界面模式,进入战斗时由流程切到战斗模式。</summary>
+        public ShardsInput Input { get; private set; }
+
         public Camera MainCamera { get; private set; }
 
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
             TimeControl = new TimeController();
+            Input = ShardsInput.Load();
             MainCamera = CreateMainCamera();
 
             Flow = GameFlow.CreateMachine();
@@ -53,6 +58,7 @@ namespace Shards.Game.Boot
                 Flow.StateChanged -= LogStateChange;
             }
 
+            Input?.Dispose();
             TimeControl?.Dispose();
         }
 
