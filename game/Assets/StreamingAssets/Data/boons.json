@@ -1,1 +1,121 @@
-[]
+[
+  {
+    "id": "boon.sword_wave",
+    "nameKey": "boon.sword_wave.name",
+    "descKey": "boon.sword_wave.desc",
+    "rarity": "epic",
+    "target": "normal",
+    "behavior": "boon.sword_wave",
+    "values": { "waveRange": 12, "waveSpeed": 22, "waveRadius": 0.9 },
+    "levels": [
+      { "waveDamageScale": 0.5 },
+      { "waveDamageScale": 0.75 },
+      { "waveDamageScale": 1.0 }
+    ]
+  },
+  {
+    "id": "boon.fire_enchant",
+    "nameKey": "boon.fire_enchant.name",
+    "descKey": "boon.fire_enchant.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.enchant.fire",
+    "levels": [
+      { "chance": 0.35 },
+      { "chance": 0.5 },
+      { "chance": 0.65 }
+    ]
+  },
+  {
+    "id": "boon.frost_enchant",
+    "nameKey": "boon.frost_enchant.name",
+    "descKey": "boon.frost_enchant.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.enchant.frost",
+    "values": { "stacks": 1 },
+    "levels": [
+      { "chance": 0.25 },
+      { "chance": 0.35 },
+      { "chance": 0.45 }
+    ]
+  },
+  {
+    "id": "boon.normal_damage",
+    "nameKey": "boon.normal_damage.name",
+    "descKey": "boon.normal_damage.desc",
+    "rarity": "common",
+    "target": "normal",
+    "behavior": "boon.normal_damage",
+    "levels": [
+      { "damageBonus": 0.15 },
+      { "damageBonus": 0.3 },
+      { "damageBonus": 0.45 }
+    ]
+  },
+  {
+    "id": "boon.special_mastery",
+    "nameKey": "boon.special_mastery.name",
+    "descKey": "boon.special_mastery.desc",
+    "rarity": "common",
+    "target": "special",
+    "behavior": "boon.special_mastery",
+    "levels": [
+      { "blockBonus": 0.08, "aimWeakPointBonus": 0.15 },
+      { "blockBonus": 0.16, "aimWeakPointBonus": 0.3 },
+      { "blockBonus": 0.24, "aimWeakPointBonus": 0.45 }
+    ]
+  },
+  {
+    "id": "boon.skill_cooldown",
+    "nameKey": "boon.skill_cooldown.name",
+    "descKey": "boon.skill_cooldown.desc",
+    "rarity": "common",
+    "target": "weaponSkill",
+    "behavior": "boon.cooldown.weaponSkill",
+    "levels": [
+      { "cooldownReduction": 0.12 },
+      { "cooldownReduction": 0.24 },
+      { "cooldownReduction": 0.36 }
+    ]
+  },
+  {
+    "id": "boon.dodge_cooldown",
+    "nameKey": "boon.dodge_cooldown.name",
+    "descKey": "boon.dodge_cooldown.desc",
+    "rarity": "common",
+    "target": "dodge",
+    "behavior": "boon.cooldown.dodge",
+    "levels": [
+      { "cooldownReduction": 0.1 },
+      { "cooldownReduction": 0.2 },
+      { "cooldownReduction": 0.3 }
+    ]
+  },
+  {
+    "id": "boon.active_cooldown",
+    "nameKey": "boon.active_cooldown.name",
+    "descKey": "boon.active_cooldown.desc",
+    "rarity": "common",
+    "target": "activeSkill",
+    "behavior": "boon.cooldown.activeSkill",
+    "levels": [
+      { "cooldownReduction": 0.12 },
+      { "cooldownReduction": 0.24 },
+      { "cooldownReduction": 0.36 }
+    ]
+  },
+  {
+    "id": "boon.max_health",
+    "nameKey": "boon.max_health.name",
+    "descKey": "boon.max_health.desc",
+    "rarity": "common",
+    "target": "general",
+    "behavior": "boon.max_health",
+    "levels": [
+      { "maxHealthBonus": 20 },
+      { "maxHealthBonus": 40 },
+      { "maxHealthBonus": 60 }
+    ]
+  }
+]

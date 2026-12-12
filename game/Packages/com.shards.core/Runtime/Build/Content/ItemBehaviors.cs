@@ -785,6 +785,8 @@ namespace Shards.Core.Build
             registry.Register<IResonanceBehavior>(FireResonanceBehavior.BehaviorId, () => new FireResonanceBehavior());
             registry.Register<IResonanceBehavior>(FrostResonanceBehavior.BehaviorId, () => new FrostResonanceBehavior());
             registry.Register<IResonanceBehavior>(WindResonanceBehavior.BehaviorId, () => new WindResonanceBehavior());
+
+            BoonAndSkillBehaviors.Register(registry);
         }
     }
 }
