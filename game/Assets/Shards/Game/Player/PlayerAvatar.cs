@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Shards.Game.Presentation;
+using Shards.Game.Views;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Shards.Game.Player
 {
@@ -32,6 +34,31 @@ namespace Shards.Game.Player
 
         /// <summary>占位的手持武器(一把由方块拼成的剑)。武器运行时(任务组 8)到位后由真正的武器模型替换。</summary>
         public Transform HeldWeapon { get; private set; }
+
+        /// <summary>当前的表现方式。</summary>
+        public SubjectPresentation Presentation { get; private set; } = SubjectPresentation.FullBody;
+
+        /// <summary>
+        /// 按镜头装置的要求切换表现(design.md D9)。身体不渲染时只保留投影;
+        /// 手持武器始终是同一个模型,只是换一个挂点:角色手上,或者镜头下的视图锚点。
+        /// </summary>
+        public void ApplyPresentation(SubjectPresentation presentation, Transform viewAnchor)
+        {
+            Presentation = presentation;
+            var shadowMode = presentation.RenderBody ? ShadowCastingMode.On : ShadowCastingMode.ShadowsOnly;
+            foreach (var renderer in _bodyRenderers)
+            {
+                renderer.shadowCastingMode = shadowMode;
+            }
+
+            var mount = presentation.WeaponOnViewAnchor && viewAnchor != null ? viewAnchor : HandAnchor;
+            if (HeldWeapon.parent != mount)
+            {
+                HeldWeapon.SetParent(mount, false);
+                HeldWeapon.localPosition = Vector3.zero;
+                HeldWeapon.localRotation = Quaternion.identity;
+            }
+        }
 
         /// <summary>在 <paramref name="owner"/> 下搭出占位外观。</summary>
         public static PlayerAvatar Build(GameObject owner, PlayerBodyConfig body)

@@ -1,4 +1,6 @@
 using Shards.Game.Player;
+using Shards.Game.Settings;
+using Shards.Game.Views;
 
 namespace Shards.Game.Config
 {
@@ -12,5 +14,10 @@ namespace Shards.Game.Config
     public sealed class GameTuning
     {
         public PlayerConfig Player { get; set; } = new PlayerConfig();
+
+        public ViewModeConfig Views { get; set; } = new ViewModeConfig();
+
+        /// <summary>设置项的取值范围与默认值。</summary>
+        public SettingsConfig Settings { get; set; } = new SettingsConfig();
     }
 }

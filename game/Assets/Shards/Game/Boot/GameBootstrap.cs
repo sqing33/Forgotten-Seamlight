@@ -4,7 +4,9 @@ using Shards.Game.Input;
 using Shards.Game.Interaction;
 using Shards.Game.Movement;
 using Shards.Game.Screenshots;
+using Shards.Game.Settings;
 using Shards.Game.Timing;
+using Shards.Game.Views;
 using UnityEngine;
 
 namespace Shards.Game.Boot
@@ -39,6 +41,15 @@ namespace Shards.Game.Boot
 
         public Camera MainCamera { get; private set; }
 
+        /// <summary>玩家设置在内存里的当前值。持久化与设置界面是任务 12.10,届时接到这个对象上。</summary>
+        public GameSettings Settings { get; private set; }
+
+        /// <summary>视角档位的切换与运转(design.md D6);同时是战斗代码读移动基与瞄准结果的地方。</summary>
+        public ViewModeController Views { get; private set; }
+
+        /// <summary>鼠标的锁定与瞄准指示(design.md D18)。</summary>
+        public CursorController Pointer { get; private set; }
+
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
@@ -47,7 +58,13 @@ namespace Shards.Game.Boot
             Input = ShardsInput.Load();
             Displacement = new DisplacementEntry();
             Interactions = new InteractionRegistry();
+            Settings = new GameSettings(Tuning.Settings);
             MainCamera = CreateMainCamera();
+            Views = CreateViews();
+            Pointer = new CursorController();
+            Input.ModeChanged += OnInputModeChanged;
+            Views.ModeChanged += OnViewModeChanged;
+            RefreshPointer();
 
             Flow = GameFlow.CreateMachine();
             Flow.StateChanged += LogStateChange;
@@ -73,7 +90,19 @@ namespace Shards.Game.Boot
                 Flow.StateChanged -= LogStateChange;
             }
 
-            Input?.Dispose();
+            if (Views != null)
+            {
+                Views.ModeChanged -= OnViewModeChanged;
+            }
+
+            if (Input != null)
+            {
+                Input.ModeChanged -= OnInputModeChanged;
+                Input.Dispose();
+            }
+
+            // 退出时把鼠标还给系统。
+            Pointer?.Apply(InputMode.Ui, null);
             TimeControl?.Dispose();
         }
 
@@ -81,6 +110,22 @@ namespace Shards.Game.Boot
         {
             // tools/unity.ps1 的 smoke 子命令靠这一行判断构建产物是否到达主菜单状态。
             Debug.Log($"[Shards] Flow: {previous} -> {current}");
+        }
+
+        private void OnInputModeChanged(InputMode mode) => RefreshPointer();
+
+        private void OnViewModeChanged(ViewModeProfile profile) => RefreshPointer();
+
+        /// <summary>暂停类界面打开时释放鼠标;回到战斗时按当前档位的瞄准方式决定是否锁定(design.md D18)。</summary>
+        private void RefreshPointer() => Pointer.Apply(Input.Mode, Views.PointerMode);
+
+        private ViewModeController CreateViews()
+        {
+            var viewsObject = new GameObject("View Modes");
+            viewsObject.transform.SetParent(transform, false);
+            var views = viewsObject.AddComponent<ViewModeController>();
+            views.Initialize(MainCamera, Input, Settings, Tuning.Views, Displacement);
+            return views;
         }
 
         private Camera CreateMainCamera()

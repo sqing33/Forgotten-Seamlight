@@ -57,6 +57,26 @@ namespace Shards.Tests
             return view;
         }
 
+        protected ViewModeController Views => Bootstrap.Views;
+
+        /// <summary>把测试场地当作一个房间交给视角档位。</summary>
+        protected ViewModeContext ArenaContext()
+        {
+            return new ViewModeContext { Subject = Player, RoomBounds = Arena.Bounds, FloorHeight = Arena.FloorHeight };
+        }
+
+        /// <summary>生成玩家并进入一个视角档位,等角色落地、镜头稳定。</summary>
+        protected IEnumerator SpawnPlayerInView(ViewModeId mode, Vector3? position = null, float yawDegrees = 0f)
+        {
+            SpawnPlayer(Views, position, yawDegrees);
+            Views.Enter(mode, ArenaContext());
+            yield return WaitUntilGrounded();
+            yield return WaitFrames(CameraSettleFrames);
+        }
+
+        /// <summary>等镜头的跟随阻尼收敛所需的帧数。</summary>
+        protected const int CameraSettleFrames = 45;
+
         /// <summary>等角色落稳在地面上。</summary>
         protected IEnumerator WaitUntilGrounded(int maxFrames = 120)
         {

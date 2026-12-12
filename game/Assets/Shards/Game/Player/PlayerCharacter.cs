@@ -12,7 +12,7 @@ namespace Shards.Game.Player
     /// 由 <see cref="PlayerFactory"/> 用代码创建。
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class PlayerCharacter : MonoBehaviour
+    public sealed class PlayerCharacter : MonoBehaviour, IViewSubject
     {
         public PlayerConfig Config { get; private set; }
 
@@ -30,6 +30,8 @@ namespace Shards.Game.Player
         /// 角色当前使用的视角:移动基与瞄准结果的来源(design.md D6)。由创建角色的一方设置,换房间时可以替换。
         /// </summary>
         public IGameplayView View { get; set; }
+
+        Transform IViewSubject.Root => transform;
 
         /// <summary>脚底位置。</summary>
         public Vector3 Position => transform.position;
@@ -65,6 +67,12 @@ namespace Shards.Game.Player
             Avatar = avatar;
             Interactor = interactor;
             View = view;
+        }
+
+        /// <summary>按镜头装置的要求切换表现(design.md D9):身体是否渲染、手持武器挂在手上还是视图锚点上。</summary>
+        public void ApplyPresentation(SubjectPresentation presentation, Transform viewAnchor)
+        {
+            Avatar.ApplyPresentation(presentation, viewAnchor);
         }
 
         /// <summary>立刻朝向某个水平方向(不经过转身速度)。</summary>
