@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "id": "mod.split",
+    "nameKey": "mod.split.name",
+    "meleeDescKey": "mod.split.melee",
+    "rangedDescKey": "mod.split.ranged",
+    "rarity": "rare",
+    "tags": ["tag.wind"],
+    "behavior": "mod.split",
+    "values": {
+      "slashCount": 2, "slashDamageScale": 0.4, "slashFanAngle": 50, "slashSpeed": 18, "slashRange": 5, "slashRadius": 0.5,
+      "shardCount": 2, "shardDamageScale": 0.4, "shardFanAngle": 60, "shardSpeed": 40, "shardRange": 8, "shardRadius": 0.05
+    }
+  },
+  {
+    "id": "mod.pierce",
+    "nameKey": "mod.pierce.name",
+    "meleeDescKey": "mod.pierce.melee",
+    "rangedDescKey": "mod.pierce.ranged",
+    "rarity": "common",
+    "tags": ["tag.wind"],
+    "behavior": "mod.pierce",
+    "values": { "meleeRangeBonus": 0.25, "pierceBonus": 1 }
+  },
+  {
+    "id": "mod.ember_core",
+    "nameKey": "mod.ember_core.name",
+    "meleeDescKey": "mod.ember_core.melee",
+    "rangedDescKey": "mod.ember_core.ranged",
+    "rarity": "rare",
+    "tags": ["tag.fire"],
+    "behavior": "mod.ember_core",
+    "values": { "everyNthShot": 4 }
+  },
+  {
+    "id": "mod.frost_pattern",
+    "nameKey": "mod.frost_pattern.name",
+    "meleeDescKey": "mod.frost_pattern.melee",
+    "rangedDescKey": "mod.frost_pattern.ranged",
+    "rarity": "rare",
+    "tags": ["tag.frost"],
+    "behavior": "mod.frost_pattern",
+    "values": { "parryFreezeStacks": 3, "aimFreezeStacks": 1 }
+  },
+  {
+    "id": "mod.overload",
+    "nameKey": "mod.overload.name",
+    "meleeDescKey": "mod.overload.melee",
+    "rangedDescKey": "mod.overload.ranged",
+    "rarity": "epic",
+    "tags": ["tag.fire"],
+    "behavior": "mod.overload",
+    "values": { "damagePerStage": 0.12, "damageAtMaxHeat": 0.4 }
+  },
+  {
+    "id": "mod.lightweight",
+    "nameKey": "mod.lightweight.name",
+    "meleeDescKey": "mod.lightweight.melee",
+    "rangedDescKey": "mod.lightweight.ranged",
+    "rarity": "common",
+    "tags": ["tag.frost", "tag.wind"],
+    "behavior": "mod.lightweight",
+    "values": { "recoveryReduction": 0.2, "coolRateBonus": 0.4 }
+  }
+]

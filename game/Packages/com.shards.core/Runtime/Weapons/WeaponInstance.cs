@@ -319,7 +319,10 @@ namespace Shards.Core.Weapons
             };
         }
 
-        /// <summary>进入或退出瞄准(枪)。瞄准时弱点伤害和精度提高、移动速度降低。不是枪时返回 false。</summary>
+        /// <summary>
+        /// 进入或退出瞄准(枪)。瞄准时精度提高、移动速度降低;瞄准状态下打出的攻击命中弱点时伤害更高
+        /// (按开火那一刻是否在瞄准算,见 <see cref="OnDamageStage"/>)。不是枪时返回 false。
+        /// </summary>
         internal bool SetAiming(bool aiming)
         {
             if (Def.Aim == null)
@@ -336,7 +339,6 @@ namespace Shards.Core.Weapons
             if (aiming)
             {
                 _aimScope = new EffectScope(new object(), Build.Context.Bus);
-                _aimScope.AddModifier(Stats, StatIds.WeakPointDamageDealt, ModifierKind.Multiply, Def.Aim.WeakPointDamageMultiplier);
                 _aimScope.AddModifier(Build.Player.Stats, StatIds.MoveSpeed, ModifierKind.Multiply, Def.Aim.MoveSpeedScale);
             }
             else if (_aimScope != null)
@@ -416,6 +418,11 @@ namespace Shards.Core.Weapons
                     _carriedScope.Subscribe<ShotFiredEvent>(OnShotFired);
                 }
 
+                if (Def.Aim != null)
+                {
+                    _carriedScope.Subscribe<DamageStageEvent>(OnDamageStage);
+                }
+
                 if (Def.Skill.Projectile != null)
                 {
                     _carriedScope.Subscribe<AttackPhaseChangedEvent>(OnPhaseChanged);
@@ -445,6 +452,16 @@ namespace Shards.Core.Weapons
         internal void OnDiscarded()
         {
             Build.Cooldowns.Remove(SkillCooldownKey);
+        }
+
+        /// <summary>瞄准状态下打出的攻击命中弱点时,伤害按瞄准参数提高。</summary>
+        private void OnDamageStage(DamageStageEvent evt)
+        {
+            HitRequest hit = evt.Context.Hit;
+            if (evt.Stage == DamageStage.Target && hit.IsAimed && hit.HitWeakPoint && ReferenceEquals(hit.Weapon, this))
+            {
+                evt.Context.Amount *= Def.Aim.WeakPointDamageMultiplier;
+            }
         }
 
         /// <summary>开了一枪:请求生成这一发子弹。</summary>

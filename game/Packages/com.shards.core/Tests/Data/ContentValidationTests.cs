@@ -21,8 +21,8 @@ namespace Shards.Core.Tests.Data
         }
 
         private const string SampleTags = @"[
-            { ""id"": ""tag.fire"", ""nameKey"": ""tag.fire.name"", ""descKey"": ""tag.fire.desc"" },
-            { ""id"": ""tag.frost"", ""nameKey"": ""tag.frost.name"" }
+            { ""id"": ""tag.fire"", ""nameKey"": ""sample.fire.name"", ""descKey"": ""sample.fire.desc"" },
+            { ""id"": ""tag.frost"", ""nameKey"": ""sample.frost.name"" }
         ]";
 
         private const string SampleMods = @"[
@@ -39,7 +39,7 @@ namespace Shards.Core.Tests.Data
         ]";
 
         private const string SampleLocalizationEntries =
-            @", ""tag.fire.name"": ""火焰"", ""tag.fire.desc"": ""持有 2 件火焰物品时激活共鸣"", ""tag.frost.name"": ""冰霜"""
+            @", ""sample.fire.name"": ""火焰"", ""sample.fire.desc"": ""持有 2 件火焰物品时激活共鸣"", ""sample.frost.name"": ""冰霜"""
             + @", ""mod.sample.name"": ""样例模组"", ""mod.sample.desc"": ""样例说明"", ""mod.sample.ranged"": ""样例说明(远程)""";
 
         private static BehaviorRegistry SampleBehaviors()
