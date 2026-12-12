@@ -36,8 +36,22 @@ namespace Shards.Game.Screenshots
         public void Begin(GameBootstrap bootstrap)
         {
             _startedAt = Time.realtimeSinceStartup;
+#if UNITY_EDITOR
+            // 编辑器默认异步编译着色器,没编完的物体会先用青蓝色的占位着色器画出来;截图必须等真正的着色器。
+            _asyncShaderCompilation = UnityEditor.ShaderUtil.allowAsyncCompilation;
+            UnityEditor.ShaderUtil.allowAsyncCompilation = false;
+#endif
             StartCoroutine(Run(bootstrap));
         }
+
+#if UNITY_EDITOR
+        private bool _asyncShaderCompilation;
+
+        private void OnDestroy()
+        {
+            UnityEditor.ShaderUtil.allowAsyncCompilation = _asyncShaderCompilation;
+        }
+#endif
 
         private void Update()
         {
@@ -94,30 +108,51 @@ namespace Shards.Game.Screenshots
                 yield return current;
             }
 
-            for (var i = 0; i < SettleFrames; i++)
-            {
-                yield return null;
-            }
-
+            // 批处理模式没有 Game 视图在逐帧渲染,所以这里在稳定帧里自己每帧渲染一次,最后读回最后一帧。
+            // 只渲染一次是不够的:材质创建后的第一次渲染里,SRP Batcher 的逐材质数据还没更新,
+            // 所有物体会被画成同一个材质的颜色(6000.7.0f1 实测)。
+            var target = RenderTexture.GetTemporary(new RenderTextureDescriptor(Width, Height, RenderTextureFormat.ARGB32, 24) { sRGB = true });
             try
             {
-                var directory = string.IsNullOrEmpty(options.ScreenshotDirectory)
-                    ? Path.Combine(Application.persistentDataPath, "screenshots")
-                    : options.ScreenshotDirectory;
-                Directory.CreateDirectory(directory);
-                var path = Path.Combine(directory, $"{point.Id}-seed{seed}.png");
+                for (var i = 0; i < SettleFrames; i++)
+                {
+                    try
+                    {
+                        RenderFrame(context.Camera, target);
+                    }
+                    catch (Exception exception)
+                    {
+                        Fail($"渲染失败:{exception}");
+                        yield break;
+                    }
 
-                var image = Capture(context.Camera, Width, Height);
-                var stats = Analyze(image);
-                File.WriteAllBytes(path, image.EncodeToPNG());
-                Destroy(image);
+                    yield return null;
+                }
 
-                Debug.Log($"{LogPrefix} saved={path} size={Width}x{Height} point={point.Id} seed={seed} distinctColors={stats.DistinctColors} uniform={stats.IsUniform}");
+                try
+                {
+                    var directory = string.IsNullOrEmpty(options.ScreenshotDirectory)
+                        ? Path.Combine(Application.persistentDataPath, "screenshots")
+                        : options.ScreenshotDirectory;
+                    Directory.CreateDirectory(directory);
+                    var path = Path.Combine(directory, $"{point.Id}-seed{seed}.png");
+
+                    var image = ReadBack(target);
+                    var stats = Analyze(image);
+                    File.WriteAllBytes(path, image.EncodeToPNG());
+                    Destroy(image);
+
+                    Debug.Log($"{LogPrefix} saved={path} size={Width}x{Height} point={point.Id} seed={seed} distinctColors={stats.DistinctColors} uniform={stats.IsUniform}");
+                }
+                catch (Exception exception)
+                {
+                    Fail($"截图失败:{exception}");
+                    yield break;
+                }
             }
-            catch (Exception exception)
+            finally
             {
-                Fail($"截图失败:{exception}");
-                yield break;
+                RenderTexture.ReleaseTemporary(target);
             }
 
             _finished = true;
@@ -131,38 +166,39 @@ namespace Shards.Game.Screenshots
             AppExit.Quit(1);
         }
 
-        private static Texture2D Capture(Camera camera, int width, int height)
+        private static void RenderFrame(Camera camera, RenderTexture target)
         {
-            var descriptor = new RenderTextureDescriptor(width, height, RenderTextureFormat.ARGB32, 24) { sRGB = true };
-            var target = RenderTexture.GetTemporary(descriptor);
+            camera.aspect = target.width / (float)target.height;
+            try
+            {
+                var request = new RenderPipeline.StandardRequest { destination = target };
+                if (!RenderPipeline.SupportsRenderRequest(camera, request))
+                {
+                    throw new NotSupportedException("当前渲染管线不支持对这台镜头提交 StandardRequest 渲染请求。");
+                }
+
+                RenderPipeline.SubmitRenderRequest(camera, request);
+            }
+            finally
+            {
+                camera.ResetAspect();
+            }
+        }
+
+        private static Texture2D ReadBack(RenderTexture source)
+        {
             var previousActive = RenderTexture.active;
             try
             {
-                camera.aspect = width / (float)height;
-                var request = new RenderPipeline.StandardRequest { destination = target };
-                if (RenderPipeline.SupportsRenderRequest(camera, request))
-                {
-                    RenderPipeline.SubmitRenderRequest(camera, request);
-                }
-                else
-                {
-                    var previousTarget = camera.targetTexture;
-                    camera.targetTexture = target;
-                    camera.Render();
-                    camera.targetTexture = previousTarget;
-                }
-
-                RenderTexture.active = target;
-                var image = new Texture2D(width, height, TextureFormat.RGBA32, false);
-                image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                RenderTexture.active = source;
+                var image = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
+                image.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
                 image.Apply();
                 return image;
             }
             finally
             {
-                camera.ResetAspect();
                 RenderTexture.active = previousActive;
-                RenderTexture.ReleaseTemporary(target);
             }
         }
 

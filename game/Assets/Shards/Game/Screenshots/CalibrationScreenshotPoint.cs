@@ -76,8 +76,11 @@ namespace Shards.Game.Screenshots
 
         private static void Tint(Transform target, Color color)
         {
-            // 用几何体自带的默认材质的实例改色,不依赖按名字查找着色器。
-            target.GetComponent<Renderer>().material.color = color;
+            // 复制几何体自带的默认材质再改色,不依赖按名字查找着色器。
+            var renderer = target.GetComponent<Renderer>();
+            var material = new Material(renderer.sharedMaterial) { name = $"Calibration {ColorUtility.ToHtmlStringRGB(color)}" };
+            material.color = color;
+            renderer.sharedMaterial = material;
         }
 
         /// <summary>只供标定画面使用的小型确定性序列(xorshift32)。游戏规则的随机数在规则核心里,不在这里。</summary>
