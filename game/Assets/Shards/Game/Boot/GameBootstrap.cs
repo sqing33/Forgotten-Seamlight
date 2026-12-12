@@ -1,4 +1,5 @@
 using Shards.Game.Flow;
+using Shards.Game.Rendering;
 using Shards.Game.Screenshots;
 using Shards.Game.Timing;
 using UnityEngine;
@@ -23,11 +24,15 @@ namespace Shards.Game.Boot
 
         public Camera MainCamera { get; private set; }
 
+        /// <summary>渲染服务:可读性元素的材质(D16 全局色表)与当前世界的风格档案。</summary>
+        public RenderingServices Rendering { get; private set; }
+
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
             TimeControl = new TimeController();
             MainCamera = CreateMainCamera();
+            Rendering = gameObject.AddComponent<RenderingServices>();
 
             Flow = GameFlow.CreateMachine();
             Flow.StateChanged += LogStateChange;
