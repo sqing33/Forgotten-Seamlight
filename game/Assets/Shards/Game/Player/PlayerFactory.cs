@@ -1,4 +1,5 @@
 using System;
+using Shards.Game.Characters;
 using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Interaction;
@@ -29,7 +30,7 @@ namespace Shards.Game.Player
     }
 
     /// <summary>
-    /// 用代码创建玩家角色(design.md D2:不用预制体):角色控制器、马达、战斗单位、移动控制、交互器和占位外观。
+    /// 用代码创建玩家角色(design.md D2:不用预制体):角色控制器、马达、战斗单位、移动控制、交互器、外观和动画驱动。
     /// </summary>
     public static class PlayerFactory
     {
@@ -83,6 +84,9 @@ namespace Shards.Game.Player
             character.Initialize(config, input, motor, playerController, avatar, interactor, actor, dependencies.View);
             playerController.Initialize(character, motor);
             interactor.Initialize(character, interactions, config.Interaction);
+
+            // 动画跟着规则核心的事件与移动状态走(design.md D8);用占位外观时没有动画。
+            PlayerAnimationBinding.Attach(character);
             return character;
         }
     }

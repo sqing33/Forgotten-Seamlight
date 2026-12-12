@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Shards.Game.Characters;
 using Shards.Game.Presentation;
 using Shards.Game.Views;
 using UnityEngine;
@@ -7,8 +8,10 @@ using UnityEngine.Rendering;
 namespace Shards.Game.Player
 {
     /// <summary>
-    /// 占位角色的外观:一个胶囊身体、一块标出朝向的面罩,以及右手上的占位"手持武器"。
-    /// 全部由代码用基础几何体拼出(design.md D2)。正式的带动画角色由任务 6.7 导入后替换这里。
+    /// 玩家角色的外观:带动画的人形模型(任务 6.7,绑定数据见 <see cref="CharacterRigAsset"/>),手持武器挂在右手的挂点骨骼上。
+    /// 全部由代码搭出(design.md D2)。绑定数据没有生成时退回到几何体拼的占位外观并打日志(design.md D4)。
+    /// 镜头装置只通过这里的约定来摆布角色:<see cref="BodyRenderers"/>、<see cref="HandAnchor"/>、
+    /// <see cref="HeldWeapon"/>、<see cref="ApplyPresentation"/>。
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class PlayerAvatar : MonoBehaviour
@@ -20,19 +23,30 @@ namespace Shards.Game.Player
 
         private readonly List<Renderer> _bodyRenderers = new List<Renderer>();
         private readonly List<Renderer> _weaponRenderers = new List<Renderer>();
+        private Transform _propInstance;
+        private CharacterHeldProp _prop;
+
+        /// <summary>带动画的角色模型;用的是占位外观时为空。</summary>
+        public CharacterModel Model { get; private set; }
+
+        /// <summary>手里拿的是哪一类武器的模型。</summary>
+        public HeldWeaponKind HeldKind { get; private set; } = HeldWeaponKind.Sword;
 
         /// <summary>身体(不含武器)的渲染器。第一人称下它们只投影、不渲染。</summary>
         public IReadOnlyList<Renderer> BodyRenderers => _bodyRenderers;
 
         public IReadOnlyList<Renderer> WeaponRenderers => _weaponRenderers;
 
-        /// <summary>标出角色正面的面罩。</summary>
+        /// <summary>标出角色正面的位置(脸的前方)。</summary>
         public Transform FacingMarker { get; private set; }
 
-        /// <summary>右手的位置:第三人称和俯视下手持武器挂在这里。</summary>
+        /// <summary>右手的挂点(跟着手部骨骼动):第三人称和俯视下手持武器挂在这里。</summary>
         public Transform HandAnchor { get; private set; }
 
-        /// <summary>占位的手持武器(一把由方块拼成的剑)。武器运行时(任务组 8)到位后由真正的武器模型替换。</summary>
+        /// <summary>
+        /// 手持武器的挂架:里面是当前这一类武器的模型(<see cref="SetHeldWeapon"/> 更换)。
+        /// 换挂点(手上或视图锚点)时移动的是这个挂架,所以第一人称用的始终是同一个武器模型(design.md D9)。
+        /// </summary>
         public Transform HeldWeapon { get; private set; }
 
         /// <summary>当前的表现方式。</summary>
@@ -58,14 +72,70 @@ namespace Shards.Game.Player
                 HeldWeapon.localPosition = Vector3.zero;
                 HeldWeapon.localRotation = Quaternion.identity;
             }
+
+            PoseProp();
         }
 
-        /// <summary>在 <paramref name="owner"/> 下搭出占位外观。</summary>
+        /// <summary>
+        /// 换成另一类手持武器的模型(换武完成、拾取、替换时由动画驱动调用;任务 8.5 的武器切换也走这里)。
+        /// 挂架 <see cref="HeldWeapon"/> 不变,只换里面的模型。占位外观没有别的模型,调用无效。
+        /// </summary>
+        public void SetHeldWeapon(HeldWeaponKind kind)
+        {
+            if (Model == null || (kind == HeldKind && _propInstance != null))
+            {
+                return;
+            }
+
+            var instance = Model.CreateProp(kind, HeldWeapon);
+            if (instance == null)
+            {
+                Debug.LogWarning($"[Shards] 角色 {Model.Rig.DisplayName} 没有 {kind} 的手持模型,保留原来的。");
+                return;
+            }
+
+            if (_propInstance != null)
+            {
+                // 立即移除旧模型:渲染器清单里不应该留着一个这一帧末才销毁的物体。
+                DestroyImmediate(_propInstance.gameObject);
+            }
+
+            HeldKind = kind;
+            _prop = Model.Rig.FindProp(kind);
+            _propInstance = instance.transform;
+            _weaponRenderers.Clear();
+            _weaponRenderers.AddRange(instance.GetComponentsInChildren<Renderer>(true));
+            PoseProp();
+        }
+
+        /// <summary>按当前挂点摆好武器模型:在手上按手部挂点的握法,在视图锚点上按画面里的摆法。</summary>
+        private void PoseProp()
+        {
+            if (_propInstance == null || _prop == null)
+            {
+                return;
+            }
+
+            var onHand = HeldWeapon.parent == HandAnchor;
+            _propInstance.localPosition = onHand ? _prop.HandPosition : _prop.ViewPosition;
+            _propInstance.localRotation = onHand ? _prop.HandRotation : _prop.ViewRotation;
+        }
+
+        /// <summary>在 <paramref name="owner"/> 下搭出外观:有绑定数据时用带动画的模型,否则用占位外观。</summary>
         public static PlayerAvatar Build(GameObject owner, PlayerBodyConfig body)
         {
             var avatar = owner.AddComponent<PlayerAvatar>();
             var root = new GameObject("Avatar").transform;
             root.SetParent(owner.transform, false);
+
+            var rig = CharacterRigAsset.LoadPlayer();
+            if (rig != null && rig.Model != null)
+            {
+                avatar.BuildFromRig(rig, root);
+                return avatar;
+            }
+
+            Debug.LogError($"[Shards] 没有找到玩家角色的绑定数据(Resources/{CharacterRigAsset.PlayerResourcePath});先用占位外观。运行 tools/unity.ps1 generate 生成它。");
 
             var height = body.Height;
             var radius = body.Radius;
@@ -93,6 +163,28 @@ namespace Shards.Game.Player
 
             avatar.HeldWeapon = BuildPlaceholderWeapon(avatar, hand);
             return avatar;
+        }
+
+        private void BuildFromRig(CharacterRigAsset rig, Transform root)
+        {
+            Model = CharacterModel.Create(rig, root);
+            _bodyRenderers.AddRange(Model.Renderers);
+
+            // 脸的前方:头部骨骼(脖子)往上到脸的高度,沿身体正面往前一点。挂在头部骨骼下,跟着动作走。
+            // 高度与占位外观的面罩一致(身高的八成多),镜头装置按这个位置判断角色的脸在不在画面里。
+            var facing = new GameObject("Facing Marker").transform;
+            facing.SetParent(Model.HeadBone, false);
+            facing.position = Model.HeadBone.position + root.forward * (rig.Height * 0.16f) + Vector3.up * (rig.Height * 0.3f);
+            FacingMarker = facing;
+
+            var hand = new GameObject("Hand Anchor").transform;
+            hand.SetParent(Model.HandBone, false);
+            HandAnchor = hand;
+
+            var weapon = new GameObject("Held Weapon").transform;
+            weapon.SetParent(hand, false);
+            HeldWeapon = weapon;
+            SetHeldWeapon(HeldWeaponKind.Sword);
         }
 
         private static Transform BuildPlaceholderWeapon(PlayerAvatar avatar, Transform hand)
