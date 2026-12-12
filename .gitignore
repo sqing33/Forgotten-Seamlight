@@ -1,0 +1,43 @@
+# ---- Unity 工程(game/) ----
+/game/[Ll]ibrary/
+/game/[Tt]emp/
+/game/[Oo]bj/
+/game/[Bb]uild/
+/game/[Bb]uilds/
+/game/[Ll]ogs/
+/game/[Uu]ser[Ss]ettings/
+/game/[Mm]emoryCaptures/
+/game/[Rr]ecordings/
+/game/.vs/
+/game/.idea/
+/game/.utmp/
+/game/*.csproj
+/game/*.sln
+/game/*.slnx
+/game/*.suo
+/game/*.user
+/game/*.userprefs
+/game/*.pidb
+/game/*.booproj
+/game/*.unityproj
+/game/sysinfo.txt
+/game/Assets/Plugins/Editor/JetBrains*
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+crashlytics-build.properties
+
+# ---- 规则核心的 dotnet 构建产物 ----
+bin/
+obj/
+TestResults/
+*.trx
+
+# ---- 工具输出(批处理日志、截图、测试结果)----
+/artifacts/
+
+# ---- 编辑器与系统 ----
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
