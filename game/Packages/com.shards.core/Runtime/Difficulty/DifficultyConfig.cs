@@ -50,6 +50,10 @@ namespace Shards.Core.Difficulty
         [JsonProperty(Required = Required.Always)]
         public EnemyRulesConfig EnemyRules { get; set; }
 
+        /// <summary>高难门出现的概率。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public HardDoorConfig HardDoor { get; set; }
+
         /// <summary>战力评分表:每种携带物品按稀有度的分值。</summary>
         [JsonProperty(Required = Required.Always)]
         public PowerScoreConfig PowerScore { get; set; }
@@ -112,6 +116,7 @@ namespace Shards.Core.Difficulty
             StatScaling.Validate(issues, "statScaling");
             Encounter.Validate(issues, "encounter");
             EnemyRules.Validate(issues, "enemyRules");
+            HardDoor.Validate(issues, "hardDoor");
             PowerScore.Validate(issues, "powerScore");
         }
 
@@ -142,6 +147,46 @@ namespace Shards.Core.Difficulty
 
                 layer.Validate(issues, prefix, previous);
                 previous = layer;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 高难门出现的概率(difficulty.json 的 hardDoor 一节)。玩家战力高于下一个房间位置的预期战力时,
+    /// 概率 = min(maxChance, baseChance + chancePerLead × 领先幅度),领先幅度 = 战力 / 预期战力 − 1;
+    /// 战力不高于预期战力时概率为 0。
+    /// </summary>
+    public sealed class HardDoorConfig
+    {
+        /// <summary>战力刚刚超过预期战力时的概率。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float BaseChance { get; set; }
+
+        /// <summary>领先幅度每增加 1(即战力每多出预期战力的 100%)概率增加多少。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float ChancePerLead { get; set; }
+
+        /// <summary>概率的上限。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float MaxChance { get; set; }
+
+        public void Validate(ContentIssueReporter issues, string prefix)
+        {
+            issues.RequireRange(prefix + ".baseChance", BaseChance, 0f, 1f);
+            issues.RequireRange(prefix + ".maxChance", MaxChance, 0f, 1f);
+            if (!(MaxChance > 0f))
+            {
+                issues.Invalid(prefix + ".maxChance", "概率上限必须大于 0:战力领先时要有机会出现高难门");
+            }
+
+            if (!(BaseChance <= MaxChance))
+            {
+                issues.Invalid(prefix + ".baseChance", "起始概率不能高于概率上限 maxChance");
+            }
+
+            if (!(ChancePerLead > 0f))
+            {
+                issues.Invalid(prefix + ".chancePerLead", "必须大于 0:战力领先越多,高难门出现的概率越高");
             }
         }
     }

@@ -47,11 +47,15 @@ namespace Shards.Core.Tests.Difficulty
             return new JObject
             {
                 ["layer"] = layer,
+                // 六个房间位置:和 run.json 里一层的战斗类房间数一致(启动校验会核对)。
                 ["rooms"] = new JArray
                 {
                     Room(firstPower, firstBudget),
-                    Room(firstPower + 20f, firstBudget + 5f),
-                    Room(firstPower + 40f, firstBudget + 10f),
+                    Room(firstPower + 10f, firstBudget + 3f),
+                    Room(firstPower + 20f, firstBudget + 6f),
+                    Room(firstPower + 30f, firstBudget + 9f),
+                    Room(firstPower + 40f, firstBudget + 12f),
+                    Room(firstPower + 50f, firstBudget + 15f),
                 },
                 ["boss"] = new JObject { ["expectedPower"] = bossPower },
             };

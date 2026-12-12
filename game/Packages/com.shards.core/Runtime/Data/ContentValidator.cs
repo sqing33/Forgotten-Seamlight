@@ -62,6 +62,7 @@ namespace Shards.Core.Data
 
             // 局编排(任务组 4)
             CheckConfig(database, localization, RunConfig.FileName, database.Run, issues);
+            RunDataRules.Validate(database, issues);
         }
 
         private static void CheckConfig(ContentDatabase database, LocalizationTable localization, string fileName, IContentConfig config, List<ContentIssue> issues)

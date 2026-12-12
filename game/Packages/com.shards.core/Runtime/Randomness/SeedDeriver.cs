@@ -17,6 +17,9 @@ namespace Shards.Core.Randomness
         /// <summary>敌人编组。</summary>
         public const string Enemies = "enemies";
 
+        /// <summary>房间自己的子种子:游戏层在房间内需要可复现的随机时使用。</summary>
+        public const string Room = "room";
+
         /// <summary>战斗内随机(暴击等)。不参与复现保证。</summary>
         public const string Combat = "combat";
     }

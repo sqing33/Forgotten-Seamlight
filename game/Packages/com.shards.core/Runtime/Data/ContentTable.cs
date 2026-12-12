@@ -20,6 +20,10 @@ namespace Shards.Core.Data
         public const string Affixes = "affixes";
         // 武器与构筑(任务组 3)
         public const string Weapons = "weapons";
+
+        // 碎片世界与房间模板(任务 4.5)
+        public const string Worlds = "worlds";
+        public const string RoomTemplates = "roomTemplates";
     }
 
     /// <summary>一张内容表(不带类型参数的视图,供加载与校验使用)。</summary>

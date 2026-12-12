@@ -1,6 +1,26 @@
 {
+  "layers": [
+    {
+      "layer": 1,
+      "combatRooms": 6,
+      "roomCategories": [
+        { "world": "world.pastoral", "viewMode": "overShoulder" },
+        { "world": "world.pastoral", "viewMode": "firstPerson" },
+        { "world": "world.pastoral", "viewMode": "topDown2D" }
+      ]
+    }
+  ],
+  "doors": {
+    "minDoors": 2,
+    "maxDoors": 3,
+    "extraDoorChance": 0.5,
+    "maxViewModeStreak": 3,
+    "eliteDoorChance": 0.25,
+    "maxEliteDoors": 1
+  },
   "rewards": {
     "choices": 3,
+    "categoryWeights": { "weapon": 1.0, "mod": 2.0, "relic": 2.0, "boon": 2.5, "skill": 1.0, "heal": 1.0 },
     "healFraction": 0.35,
     "hardBonus": { "rarityUpWeight": 1.0, "extraPickWeight": 1.0, "extraPicks": 1 }
   }

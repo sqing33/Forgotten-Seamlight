@@ -52,6 +52,10 @@ namespace Shards.Core.Tests
             source.Set(BuildConfig.FileName, RealSource().ReadText(BuildConfig.FileName));
             source.Set(RunConfig.FileName, RealSource().ReadText(RunConfig.FileName));
             source.Set("statuses.json", RealSource().ReadText("statuses.json"));
+
+            // 碎片世界和房间模板不是物品表:局编排参数引用它们,所以也沿用正式版本。
+            source.Set("worlds.json", RealSource().ReadText("worlds.json"));
+            source.Set("room_templates.json", RealSource().ReadText("room_templates.json"));
             source.Set("localization/zh-Hans.json", BaseLocalization(string.Empty));
             return source;
         }
