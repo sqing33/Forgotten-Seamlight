@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Shards.Core.Combat;
 using Shards.Core.Difficulty;
 using Shards.Core.Localization;
+using Shards.Core.Run;
 
 namespace Shards.Core.Data
 {
@@ -58,6 +59,9 @@ namespace Shards.Core.Data
 
             // 战力评分表与物品表、武器品质的对应(任务 4.1)
             PowerScore.ValidateData(database, issues);
+
+            // 局编排(任务组 4)
+            CheckConfig(database, localization, RunConfig.FileName, database.Run, issues);
         }
 
         private static void CheckConfig(ContentDatabase database, LocalizationTable localization, string fileName, IContentConfig config, List<ContentIssue> issues)

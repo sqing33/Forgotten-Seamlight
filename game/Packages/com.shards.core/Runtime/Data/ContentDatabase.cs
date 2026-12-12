@@ -4,6 +4,7 @@ using Shards.Core.Combat;
 using Shards.Core.Difficulty;
 using Shards.Core.Enemies;
 using Shards.Core.Localization;
+using Shards.Core.Run;
 
 namespace Shards.Core.Data
 {
@@ -61,6 +62,9 @@ namespace Shards.Core.Data
 
         /// <summary>武器与构筑的规则参数(build.json)。文件缺失或损坏时为 null,此时加载结果里有对应的问题。</summary>
         public BuildConfig Build { get; internal set; }
+
+        /// <summary>局编排参数(run.json)。文件缺失或损坏时为 null,此时加载结果里有对应的问题。</summary>
+        public RunConfig Run { get; internal set; }
 
         /// <summary>全部表,按登记顺序。</summary>
         public IReadOnlyList<IContentTable> Tables

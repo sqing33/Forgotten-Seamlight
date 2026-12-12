@@ -5,6 +5,7 @@ using Newtonsoft.Json.Linq;
 using Shards.Core.Combat;
 using Shards.Core.Difficulty;
 using Shards.Core.Localization;
+using Shards.Core.Run;
 
 namespace Shards.Core.Data
 {
@@ -59,6 +60,9 @@ namespace Shards.Core.Data
 
             // 武器与构筑(任务组 3)
             database.Build = ReadConfig<BuildConfig>(source, BuildConfig.FileName, serializer, issues);
+
+            // 局编排(任务组 4)
+            database.Run = ReadConfig<RunConfig>(source, RunConfig.FileName, serializer, issues);
 
             LocalizationTable localization = LoadFallbackLocalization(source, issues);
             ContentValidator.Validate(database, localization, behaviors, issues);

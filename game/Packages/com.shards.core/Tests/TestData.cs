@@ -4,6 +4,7 @@ using Shards.Core.Combat;
 using Shards.Core.Data;
 using Shards.Core.Difficulty;
 using Shards.Core.Randomness;
+using Shards.Core.Run;
 
 namespace Shards.Core.Tests
 {
@@ -49,6 +50,7 @@ namespace Shards.Core.Tests
             source.Set(CombatConfig.FileName, RealSource().ReadText(CombatConfig.FileName));
             source.Set(DifficultyConfig.FileName, RealSource().ReadText(DifficultyConfig.FileName));
             source.Set(BuildConfig.FileName, RealSource().ReadText(BuildConfig.FileName));
+            source.Set(RunConfig.FileName, RealSource().ReadText(RunConfig.FileName));
             source.Set("statuses.json", RealSource().ReadText("statuses.json"));
             source.Set("localization/zh-Hans.json", BaseLocalization(string.Empty));
             return source;
