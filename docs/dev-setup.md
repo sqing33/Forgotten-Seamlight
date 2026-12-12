@@ -71,11 +71,24 @@ roguelike-game/
 | `Shards.Core.Events` | 战斗事件总线 `CombatEventBus`、来源的生效范围 `EffectScope` |
 | `Shards.Core.Combat` | 战斗环境 `CombatContext`、战斗单位 `CombatUnit`、命中结算 `HitResolver`、伤害管线 `DamagePipeline`、冷却、状态效果与附魔、韧性与硬直、无敌标记、格挡与弹反、闪避、攻击时间轴 `AttackTimelineDef` / `AttackRunner`、连击 `ComboController`、热量 `HeatState` |
 | `Shards.Core.Enemies` | 敌人与 Boss 的定义 `EnemyDef`、词缀定义 `AffixDef` 与词缀规则(护盾量、分裂产生的个体)、敌人实际生效的数值 `EnemyRules.Resolve` / `EnemyStats`、敌人数据的跨表校验 `EnemyDataRules` |
-| `Shards.Core.Difficulty` | 难度参数 `DifficultyConfig`、难度倍率与房间预算 `DifficultyCalculator`、预算式编组器 `EncounterBuilder` 与编组结果 `EncounterPlan`、一站式入口 `EncounterPlanner`、敌人池 `EnemyPool`,以及房间功能类型 `RoomFunction`、难度档 `DifficultyTier`、视角档位 `ViewMode`、房间位置 `RoomPosition` |
+| `Shards.Core.Difficulty` | 难度参数 `DifficultyConfig`、战力评分 `PowerScore`、难度倍率与房间预算与高难门概率 `DifficultyCalculator`、预算式编组器 `EncounterBuilder` 与编组结果 `EncounterPlan`、一站式入口 `EncounterPlanner`、敌人池 `EnemyPool`,以及房间功能类型 `RoomFunction`、难度档 `DifficultyTier`、视角档位 `ViewMode`、房间位置 `RoomPosition` |
+| `Shards.Core.Run` | 局编排参数 `RunConfig`、碎片世界 `WorldDef`、房间模板登记 `RoomTemplateDef`、房间类别 `RoomCategory`;局编排器 `RunPlanner` 与门携带的房间计划 `RoomPlan`;奖励候选 `RewardGenerator` 与领取进度 `RewardOffer`;一局的状态 `RunState`、结算数据 `RunResult`、种子的文字形式 `RunSeeds`;局编排数据的跨表校验 `RunDataRules` |
 
 武器与构筑的用法:一局建一个 `PlayerBuild(context, player)`,每帧在 `player.Tick(dt)` 之后调用 `build.Tick(dt)`。武器通过 `build.Weapons` 拾取、切换和出招;物品通过 `build.Acquire(def)` 获得,返回 `NeedsDecision` 时把 `Pending.Candidates` 交给替换确认界面,由玩家选择 `Replace` 或 `Abandon`。敌人出现和清房时设置 `build.EnemiesAlive`(为 true 时不能拆装模组),清房时往总线上发一个 `RoomClearedEvent`,离开房间时调用 `build.LeaveRoom()`。需要在场景里生成东西的效果(子弹、蓄能弹、剑气、分裂弹、飞刃、冲击波、爆炸)都以 `SpawnProjectileRequest` 或 `AreaEffectRequest` 发到总线上,游戏层按缺省优先级订阅并实现,不需要知道是哪件物品引起的。
 
 作用范围的约定:模组的效果加在它所在武器的属性表上(武器的属性表挂在角色的属性表下),所以只影响这一把武器;加成和遗物的效果加在角色这一层,对携带的所有武器生效;共鸣的效果随标签件数生灭。每件物品的修正器、订阅和附魔都记在它自己的 `ItemEffects` 名下,物品被卸下、替换或失效时一并撤销。写新的行为类时只通过行为环境里的 `Effects` 添加效果,不要自己记账。
+
+一局的用法(游戏层的流程控制器):
+
+1. 开局:`var random = new RunRandom(种子)`,用 `random.Combat` 建 `CombatContext`,创建玩家和一份**全新的** `PlayerBuild`,然后 `RunState.Start(content, random, build)`。它按 `run.json` 的 `startingWeapons` 发开局武器,玩家出现在起始房间(`run.CurrentRoom`),`run.Doors` 里是通向第一个房间的那扇门。
+2. 门:`run.Doors` 的每一项就是那扇门通向的房间的 `RoomPlan`——功能类型、奖励类别、碎片世界、视角档位、难度档、高难门的额外回报都在上面,门的界面直接读它(名称的本地化键用 `RoomFunctions.NameKey`、`RewardCategories.NameKey`、`ViewModes.NameKey`、`DifficultyTiers.NameKey`、`HardRewardBonuses.NameKey`,世界的名称与规则说明在 `content.Worlds.Get(plan.WorldId)` 上)。
+3. 进门:`run.EnterDoor(序号)` 返回要搭建的房间的 `RoomPlan`:按 `TemplateId` 取布局,按 `Encounter.Waves` 出怪,房间内需要可复现的随机时用 `Seed` 建自己的流。没领完的奖励在进门时作废(界面在此之前读 `run.Reward.HasUnclaimed` 提醒一次)。
+4. 清房:最后一波敌人被击败后调用 `run.CompleteRoom()`。此时 `run.Reward` 是这个房间的清房奖励,`run.Doors` 是下一次的门。休整房间没有敌人,进门后直接处于"已清空";恢复点用 `run.UseRestPoint()`(只能用一次)。
+5. 领奖:三选一的类别用 `run.Reward.Candidates` 展示(`CreateCard(build)` 得到卡片),`Take(序号)` 选择;返回 `NeedsDecision` 时展示替换确认,再调用 `ResolveReplace` / `ResolvePlaceInSlot` / `CancelPending`;`Skip()` 放弃。治疗用 `ClaimHeal()`。
+6. 结束:Boss 房间 `CompleteRoom()` 后通关;玩家被击杀时自动以死亡结束(生命因别的原因归零时调用 `run.PlayerDied()`);放弃本局调用 `run.Abandon()`。之后 `run.Result` 是结算数据(到达房间数、用时、击败数、武器与构筑、种子)。"再来一局":新建战斗环境、玩家和构筑,调用 `run.PlayAgain(新种子, 新构筑)`。
+7. 每帧(受缩放的游戏时间)调用 `run.Tick(dt)` 累计用时。敌人存活标记 `build.EnemiesAlive` 和清房事件 `RoomClearedEvent` 仍由房间流程维护,`RunState` 不代管。
+
+门是在清房的那一刻按当时的战力生成的,生成之后才领取的奖励不会改变已经生成的门;所以流程里必须在清房时调用 `CompleteRoom()`,不要拖到玩家领完奖之后。
 
 游戏层的基本用法:启动时 `ContentLoader.LoadFromDirectory(数据目录).ThrowIfInvalid()` 得到内容数据;每场战斗建一个 `CombatContext`,从它创建 `CombatUnit`;每帧对每个单位调用 `Tick(受缩放的 dt)`;物理检测确认"这次攻击碰到了这个单位"之后填一份 `HitRequest` 交给 `context.Hits.Resolve`,按返回的 `HitResult` 和总线上的事件做表现。
 
@@ -132,12 +145,15 @@ dotnet test tools/core-dotnet
 | `combat.json` | 战斗调优参数(单个对象,不是数组;所有字段必填) | `CombatConfig` |
 | `enemies.json` | 敌人与 Boss:生命、韧性、移动、攻击时间轴(起手即预警时长)、弱点、编组成本、可出现的世界与视角档位、成群提示、精英版本、Boss 阶段表 | `EnemyDef` |
 | `affixes.json` | 精英词缀:编组成本、各自的数值、自带的攻击(爆裂的爆炸) | `AffixDef` |
-| `difficulty.json` | 动态难度参数(单个对象;所有字段必填):跟随系数与倍率范围、各层各房间位置的预期战力与基准预算、数值倍率的折算与上下限、编组器参数、敌方攻击的预警时长下限 | `DifficultyConfig` |
+| `difficulty.json` | 动态难度参数(单个对象;所有字段必填):跟随系数与倍率范围、各层各房间位置的预期战力与基准预算、高难门出现的概率、战力评分表、数值倍率的折算与上下限、编组器参数、敌方攻击的预警时长下限 | `DifficultyConfig` |
+| `worlds.json` | 碎片世界:名称、专属规则的名称与一句话说明、可用视角档位清单 | `WorldDef` |
+| `room_templates.json` | 房间模板的登记项:id、所属的房间类别(世界 × 视角档位)、能用于哪些功能类型。布局由游戏层按同一个 id 提供 | `RoomTemplateDef` |
+| `run.json` | 局编排参数(单个对象;所有字段必填):开局武器、各层的战斗类房间数与房间类别池、门的规则、奖励的候选数与类别权重与治疗量与高难回报、休整房间的恢复量 | `RunConfig` |
 | `localization/zh-Hans.json` | 简体中文文本表 | `LocalizationTable` |
 
 后续任务会继续往这个目录加表(武器、敌人等),本表随之补充。
 
-规格里写明"起始默认值"的战斗数字(暴击倍率、弹反窗口、闪避无敌时间等)都在 `combat.json` 里,武器与构筑的(携带上限 2、换武 0.25 秒、储备上限 4、遗物上限 8 等)都在 `build.json` 里,代码里不写这些数字;调手感改这两个文件即可。
+规格里写明"起始默认值"的战斗数字(暴击倍率、弹反窗口、闪避无敌时间等)都在 `combat.json` 里,武器与构筑的(携带上限 2、换武 0.25 秒、储备上限 4、遗物上限 8 等)都在 `build.json` 里,动态难度的(跟随系数 0.6、倍率范围 0.75–1.5、Boss 跟随系数 0.3、高难倍率 1.6)都在 `difficulty.json` 里,代码里不写这些数字。每个数字具体在哪、改了之后看什么,见下面的"如何调数值"。
 
 ### 一条定义长什么样
 
@@ -217,7 +233,109 @@ dotnet test tools/core-dotnet --filter "Name~正式数据"
 
 规则核心自带伪随机数生成器(`Rng`,PCG32),同一个种子在任何平台上给出同一个序列。一局的随机通过 `RunRandom` 使用:
 
-- 房间模板、门、奖励候选、敌人编组各自按"种子 + 用途 + 房间位置 + 选择序号"派生独立的子流(`RunRandom.CreateStream`),结果只取决于种子和玩家的选择路径;
+- 房间模板、门、奖励候选、敌人编组各自按"种子 + 用途 + 房间位置 + 选择序号"派生独立的子流(`RunRandom.CreateStream`),结果只取决于种子和玩家的选择路径。局编排器的用法:房间位置是"一局里的第几个房间"(起始房间是 0),选择序号是"通向它的是第几扇门";一次提供的门的构成用 `doors` 流(按玩家所在的房间),每扇门的模板用 `template` 流、敌人编组用 `enemies` 流、清房奖励用 `rewards` 流(都按门通向的房间和门的序号),另有一个 `room` 子种子写在 `RoomPlan.Seed` 上留给游戏层;
 - 暴击等战斗内随机走单独的一条流(`RunRandom.Combat`),消耗多少都不影响上面的生成结果。
 
 新写的生成逻辑不要共用一条流,也不要把战斗流用于生成。
+
+## 如何调数值
+
+所有数值都在 `game/Assets/StreamingAssets/Data/` 下的 JSON 里,改完不用重新编译。改完之后跑一遍测试:
+
+```powershell
+dotnet test tools/core-dotnet
+```
+
+测试在这里有三个作用:**校验**(取值不合规时列出是哪张表的哪个字段)、**守住规格**(规格写明的数字被改掉时,对应场景的测试会失败,提醒你这是在偏离规格)、**守住一致性**(几张表之间互相依赖的数字对不上时会失败,例如评分表和预期战力曲线)。
+
+### 想调什么,改哪里
+
+| 想调的东西 | 文件与字段 | 改完看什么 |
+|---|---|---|
+| 暴击、弱点、弹反窗口、闪避、受击保护、玩家韧性 | `combat.json` | `Name~场景_` 开头的战斗规则测试;规格数字被改掉时对应场景会失败 |
+| 某把武器的伤害、连击时间轴、热量、武器技能 | `weapons.json` | `Name~正式数据`(校验);手感在游戏里试 |
+| 某件模组、遗物、加成、主动技能的效果数值 | `mods.json` / `relics.json` / `boons.json` / `skills.json` 的 `values`(加成是 `levels`) | `Name~正式数据`;说明文本里的数字自动跟着变 |
+| 共鸣的门槛与效果 | `tags.json` 的 `resonances` | 同上 |
+| 武器携带上限、换武时长、各品质的槽数与伤害倍率、模组储备与遗物上限 | `build.json` 的 `weapons` / `mods` / `relics` / `skills` | `Name~武器` / `Name~模组` 等 |
+| 稀有度的出现权重(基础、每层增量、精英与高难房间的倍率) | `build.json` 的 `rarityWeights` | `FullyQualifiedName~RarityWeightTests`、`Name~候选的稀有度遵守出现权重` |
+| 敌人的生命、韧性、攻击时间轴、编组成本、出现的世界与档位 | `enemies.json`;词缀在 `affixes.json` | `FullyQualifiedName~EnemyDataTests`;预警时长不能低于 `difficulty.json` 的 `enemyRules.minWarning` |
+| **难度跟随战力的程度** | `difficulty.json`:`followCoefficient`(普通房间)、`bossFollowCoefficient`(Boss)、`minMultiplier` / `maxMultiplier`(倍率范围)、`hardMultiplier`(高难房间) | `FullyQualifiedName~DifficultyCalculatorTests` |
+| **每个房间位置有多难** | `difficulty.json` 的 `layers[].rooms[].baseBudget`(基准预算,按敌人的编组成本花) | `FullyQualifiedName~EncounterBuilderTests` |
+| **"正常进度"的战力是多少** | `difficulty.json` 的 `layers[].rooms[].expectedPower` 与 `boss.expectedPower` | `Name~预期战力曲线`(见下一小节) |
+| **每件物品值多少战力** | `difficulty.json` 的 `powerScore`:`weapon`(按品质)、`mod`、`relic`、`boonLevel`(每一级)、`skill`、`resonanceTier`(每一档共鸣) | `FullyQualifiedName~PowerScoreTests`、`Name~预期战力曲线` |
+| **高难门多容易出现** | `difficulty.json` 的 `hardDoor`:概率 = min(`maxChance`, `baseChance` + `chancePerLead` × 领先幅度),战力不高于预期时为 0 | `Name~高难门` |
+| 难度零头折算成生命与伤害的方式和上下限 | `difficulty.json` 的 `statScaling` | `Name~倍率` |
+| 一个房间几波、每波几个敌人、精英与词缀的倾向 | `difficulty.json` 的 `encounter` | `FullyQualifiedName~EncounterBuilderTests` |
+| 开局带什么武器 | `run.json` 的 `startingWeapons` | `Name~第一阶段直接开始`、`Name~开局携带`(开局战力要等于第一个房间的预期战力) |
+| 一层几个战斗类房间、用哪些房间类别 | `run.json` 的 `layers`(`combatRooms` 不能超过难度表里这一层的房间位置数) | `FullyQualifiedName~RunPlannerTests` |
+| 每次几扇门、精英门的概率、同一档位最多连续几个房间 | `run.json` 的 `doors` | `FullyQualifiedName~RunPlannerTests` |
+| 三选一几个候选、各奖励类别出现在门上的权重、治疗奖励的量、高难房间两种回报的权重与多选件数 | `run.json` 的 `rewards` | `FullyQualifiedName~RewardTests` |
+| 休整房间恢复多少生命 | `run.json` 的 `rest.healFraction` | `Name~休整房间恢复生命` |
+| 世界可用于哪些视角档位;有哪些房间模板 | `worlds.json`、`room_templates.json` | `Name~模板`、`Name~不允许的组合` |
+
+名称和说明文字在 `localization/zh-Hans.json` 里;说明里的数字用占位符从数据里取,不要把数字直接写进文字。
+
+### 难度参数在哪、是什么意思
+
+动态难度的全部参数都在 `difficulty.json` 一个文件里:
+
+- 难度倍率 = clamp(1 + `followCoefficient` × (战力 ÷ 预期战力 − 1), `minMultiplier`, `maxMultiplier`)。房间预算 = `baseBudget` × 倍率;高难房间固定用 `hardMultiplier`;Boss 用 `bossFollowCoefficient`,只折算成生命与伤害。
+- **战力**是 `powerScore` 表里的分值之和:每把携带的武器按品质,每个模组(装着的和储备里的)、每件遗物、加成的每一级、装着的主动技能按稀有度,每个已激活的共鸣按档数。它只读携带的物品,不读生命、属性和战斗过程。
+- **预期战力**(`expectedPower`)是"正常推进到这个位置的玩家,在**通向这个房间的门生成的那一刻**的战力"。门在清房时生成,那时刚清完的房间的奖励还没领,所以:
+  - 第 1 个房间:开局的携带(两把普通武器 = 2 × `powerScore.weapon.common` = 100);
+  - 第 2 个房间:仍然是开局的携带,曲线只比第 1 个略高(校验要求预期战力逐个房间增长);
+  - 第 3 个房间起:每个房间比前一个多一件奖励,现在按每件约 20 分;
+  - Boss:门在休整房间生成,六件奖励都领了。
+
+  现在的曲线是 100 / 102 / 120 / 140 / 160 / 180,Boss 220。
+- 战力高于下一个位置的预期战力时才可能出现高难门,概率由 `hardDoor` 决定。
+
+**评分表和预期战力曲线要一起调。** 改了 `powerScore`、稀有度权重、奖励类别权重、候选数或开局武器,"正常进度"的战力就变了。校准测试会模拟几百局(随机领奖的玩家和总是挑稀有度最高的玩家),要求每个位置的预期战力落在这两种玩家的平均战力之间:
+
+```powershell
+dotnet test tools/core-dotnet --filter "Name~预期战力曲线" --logger "console;verbosity=detailed"
+```
+
+输出里有一张实测表(每个位置上两种玩家的平均战力);失败信息也会写明是哪个位置、实测是多少。把 `expectedPower` 改到两者之间即可。开局战力与第一个房间的预期战力是否相等由 `Name~开局携带两把普通武器` 检查。
+
+### 走一遍:改一个参数,看测试怎么变
+
+下面三个例子都在 2026-12-13 实测过,结果与文中写的一致,可以照着做一遍再改回去。
+
+1. 把 `difficulty.json` 的 `followCoefficient` 从 `0.6` 改成 `0.5`:
+
+   ```powershell
+   dotnet test tools/core-dotnet --filter "Name~场景_战力领先时难度上调但不追平"
+   ```
+
+   改之前 6 个用例通过;改之后全部失败,`Expected: 1.3 … But was: 1.25`——战力领先 50% 时难度只上调了 25%。这是规格给出的起始默认值,测试在提醒你这个改动偏离了规格。
+
+2. 把 `difficulty.json` 的 `powerScore.weapon.common` 从 `50` 改成 `60`:
+
+   ```powershell
+   dotnet test tools/core-dotnet --filter "Name~开局携带两把普通武器时战力等于第一个房间的预期战力"
+   ```
+
+   改之后失败,`Expected: 100 … But was: 120`——开局的战力变成了 120,而第一个房间的预期战力还是 100。要么把分值改回去,要么把曲线整体抬高。
+
+3. 把 `difficulty.json` 的 `powerScore.mod` 三档分值都乘 3:
+
+   ```powershell
+   dotnet test tools/core-dotnet --filter "Name~预期战力曲线与一个房间一件奖励的正常推进相符"
+   ```
+
+   改之后失败,信息形如 `第 3 个房间:随机领奖 127.0,挑最好的 133.6 … But was: 120`——模组变值钱之后,正常进度的战力高于曲线,需要把第 3 个房间的预期战力调到 127 到 134 之间(后面的位置同理)。
+
+另外,取值不合规的改动会被启动校验直接拒绝并指出字段,例如把第 3 个房间的 `expectedPower` 改成 `101`(低于第 2 个房间的 102):
+
+```
+[InvalidValue] difficulty.json . layers[0].rooms[2].expectedPower:预期战力必须随房间序号增长(要高于前一个房间)
+```
+
+### 几条容易踩到的约束
+
+- 预期战力和基准预算必须逐个房间增长,Boss 的预期战力高于最后一个房间;`hardMultiplier` 必须高于 `maxMultiplier`。
+- `powerScore` 里稀有度越高分值必须越高;物品表里用到的每一档稀有度、`build.json` 里配置的每一档武器品质都要有分值。
+- `run.json` 的 `doors.minDoors` 至少为 2(高难门出现时要同时有普通门);奖励类别权重里至少两种大于 0,其中至少一种是三选一的类别。
+- 每一层的房间类别都要在世界的可用视角档位清单里,并且起始、战斗、精英、高难、休整、Boss 六种功能类型都要有模板;有战斗模板的类别要有能出现的敌人,有 Boss 模板的类别要恰好有一个 Boss。
+- 第一阶段 `run.json` 的 `layers` 只能有一层。

@@ -1314,6 +1314,15 @@ namespace Shards.Core.Tests.Run
                 }
             }
 
+            // 调数值时用得上的实测表:每个位置上,随机领奖和总是挑最好的两种玩家的平均战力,以及当前的预期战力。
+            // 用 `dotnet test tools/core-dotnet --filter "Name~预期战力曲线" --logger "console;verbosity=detailed"` 查看。
+            for (int i = 0; i < points; i++)
+            {
+                string where = i + 1 <= CombatRooms() ? "第 " + (i + 1) + " 个房间" : i + 1 == CombatRooms() + 1 ? "休整" : "Boss";
+                float expectedHere = i + 1 <= CombatRooms() ? Expected(i + 1) : i + 1 == CombatRooms() + 1 ? 0f : Db().Difficulty.FindLayer(1).Boss.ExpectedPower;
+                Console.WriteLine(where + ":随机领奖 " + casual[i].ToString("0.0") + ",挑最好的 " + greedy[i].ToString("0.0") + ",预期战力 " + expectedHere.ToString("0.0"));
+            }
+
             // 通向第 1 个房间的门在起始房间生成:战力就是开局的携带。
             Assert.AreEqual(Expected(1), casual[0], 1e-3);
             Assert.AreEqual(Expected(1), greedy[0], 1e-3);
