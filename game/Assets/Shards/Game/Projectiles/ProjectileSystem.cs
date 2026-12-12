@@ -41,6 +41,7 @@ namespace Shards.Game.Projectiles
         private readonly List<HitCandidate> _areaCandidates = new List<HitCandidate>();
         private readonly HitDistanceComparer _byDistance = new HitDistanceComparer();
         private readonly Material[] _materials = new Material[3];
+        private readonly Dictionary<string, Material> _visualMaterials = new Dictionary<string, Material>();
         private RaycastHit[] _hits;
         private CombatWorld _world;
         private DisplacementEntry _displacement;
@@ -67,6 +68,9 @@ namespace Shards.Game.Projectiles
 
         /// <summary>到目前为止一共创建过多少个投射物物体(池里的加上在飞的)。</summary>
         public int CreatedCount { get; private set; }
+
+        /// <summary>一共放过几圈范围效果的外观(冲击波等,任务 8.8)。</summary>
+        public int AreaVisualCount { get; private set; }
 
         public void Initialize(CombatWorld world, DisplacementEntry displacement, ProjectileConfig config)
         {
@@ -186,6 +190,11 @@ namespace Shards.Game.Projectiles
             }
 
             // 这一趟还能飞多远;射程按"飞行速度乘时间"计,所以被风吹慢的投射物也会按时消失。
+            if (projectile.SpinDegreesPerSecond != 0f)
+            {
+                projectile.transform.Rotate(Vector3.up, projectile.SpinDegreesPerSecond * deltaTime, Space.World);
+            }
+
             var budget = (projectile.IsReturning ? spec.Range * _config.ReturnRangeFactor : spec.Range) - projectile.Travelled;
             var nominal = Mathf.Min(spec.Speed * deltaTime, Mathf.Max(0f, budget));
             var wanted = projectile.Direction * nominal;
@@ -470,6 +479,16 @@ namespace Shards.Game.Projectiles
             }
 
             _areaCandidates.Clear();
+
+            // 范围效果的外观:一圈扩散的环。颜色按表现标识(冲击波、火焰、冰霜),没有登记时不分种类。
+            var preset = ProjectileVisuals.FindArea(request.Visual);
+            var color = preset != null ? preset.Color : new Color(0.9f, 0.9f, 0.9f);
+            if (preset == null && !string.IsNullOrEmpty(request.Visual) && _reportedVisuals.Add("area:" + request.Visual))
+            {
+                Debug.Log($"[Shards] 范围效果的表现标识 \"{request.Visual}\" 还没有绑定外观,先用占位表现。");
+            }
+            AreaEffectVisual.Create(transform, center, request.Radius, ProjectileVisuals.Tint(color, request.Owner), "Area Effect " + (string.IsNullOrEmpty(request.Visual) ? "generic" : request.Visual));
+            AreaVisualCount++;
             ReportVisual(request.Visual);
             AreaEffectApplied?.Invoke(request, center, applied);
         }
@@ -486,23 +505,58 @@ namespace Shards.Game.Projectiles
             return projectile;
         }
 
-        /// <summary>占位外观:一个按阵营上色的小球,大小跟着判定半径。正式的外观按 <see cref="ProjectileSpec.Visual"/> 绑定,是后面的任务。</summary>
+        /// <summary>
+        /// 按 <see cref="ProjectileSpec.Visual"/> 换成对应的外观(任务 8.8):剑气是横着的斩击、飞刃是细长的刃、蓄能弹是粗弹,
+        /// 颜色还会被玩家当前的附魔染成火焰或冰霜色。没有登记的外观退回占位表现——按阵营上色的小球,大小跟着判定半径。
+        /// </summary>
         private void ApplyVisual(Projectile projectile)
         {
             var radius = Mathf.Max(projectile.Spec.Radius, _config.VisualMinRadius);
-            projectile.transform.localScale = Vector3.one * (radius * 2f);
-            var slot = (int)projectile.Faction;
-            if (slot < 0 || slot >= _materials.Length)
+            var visual = projectile.Spec.Visual;
+            var preset = ProjectileVisuals.Find(visual);
+            if (preset == null)
             {
-                slot = (int)Faction.Neutral;
+                projectile.transform.localScale = Vector3.one * (radius * 2f);
+                projectile.SpinDegreesPerSecond = 0f;
+                var slot = (int)projectile.Faction;
+                if (slot < 0 || slot >= _materials.Length)
+                {
+                    slot = (int)Faction.Neutral;
+                }
+
+                if (_materials[slot] == null)
+                {
+                    _materials[slot] = PrimitiveKit.CreateMaterial(ColorOf((Faction)slot));
+                }
+
+                projectile.Visual.sharedMaterial = _materials[slot];
+                return;
             }
 
-            if (_materials[slot] == null)
+            // 外观尺寸跟着判定半径与表现标识一起缩放:半径大的蓄能弹看起来就是粗的一发。
+            projectile.transform.localScale = Vector3.Scale(Vector3.one * (radius * 2f), preset.Scale);
+            projectile.SpinDegreesPerSecond = preset.SpinDegreesPerSecond;
+            projectile.Visual.sharedMaterial = VisualMaterial(visual, preset.Color, projectile.State.Owner);
+        }
+
+        /// <summary>一种表现标识一份材质;附魔会染玩家打出的那些,所以按"标识 + 元素"分开存。</summary>
+        private Material VisualMaterial(string visual, Color color, CombatUnit owner)
+        {
+            var tinted = ProjectileVisuals.Tint(color, owner);
+            var key = visual + "|" + ColorUtility.ToHtmlStringRGB(tinted);
+            if (_visualMaterials.TryGetValue(key, out var cached) && cached != null)
             {
-                _materials[slot] = PrimitiveKit.CreateMaterial(ColorOf((Faction)slot));
+                return cached;
             }
 
-            projectile.Visual.sharedMaterial = _materials[slot];
+            var material = CombatMaterialFor(tinted);
+            _visualMaterials[key] = material;
+            return material;
+        }
+
+        private static Material CombatMaterialFor(Color color)
+        {
+            return Shards.Game.Weapons.CombatVisualKit.CreateMaterial(color);
         }
 
         private Color ColorOf(Faction faction)
@@ -518,7 +572,12 @@ namespace Shards.Game.Projectiles
         /// <summary>表现绑定缺失时用占位表现并打一次日志,不报错(design.md D4)。</summary>
         private void ReportVisual(string visual)
         {
-            if (!string.IsNullOrEmpty(visual) && _reportedVisuals.Add(visual))
+            if (string.IsNullOrEmpty(visual) || ProjectileVisuals.Find(visual) != null)
+            {
+                return;
+            }
+
+            if (_reportedVisuals.Add(visual))
             {
                 Debug.Log($"[Shards] 表现标识 \"{visual}\" 还没有绑定外观,先用占位表现。");
             }
@@ -539,6 +598,16 @@ namespace Shards.Game.Projectiles
                     Destroy(material);
                 }
             }
+
+            foreach (var material in _visualMaterials.Values)
+            {
+                if (material != null)
+                {
+                    Destroy(material);
+                }
+            }
+
+            _visualMaterials.Clear();
         }
     }
 }

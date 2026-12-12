@@ -100,5 +100,8 @@ namespace Shards.Game.Projectiles
         public Vector3 Position => transform.position;
 
         internal Renderer Visual { get; set; }
+
+        /// <summary>外观每秒绕竖直轴自转的角度(度);0 表示不转。剑气、飞刃靠它看起来在"挥"。 </summary>
+        internal float SpinDegreesPerSecond { get; set; }
     }
 }
