@@ -20,16 +20,6 @@ namespace Shards.Tests
     /// </remarks>
     public sealed class AudioServiceTests : SimulatedInputTestBase
     {
-        /// <summary>场景自带的启动对象读的是测试程序集共用的临时用户数据目录,里面可能留着别的测试存的值;每次从默认设置开始。</summary>
-        protected override IEnumerator OnSceneReady()
-        {
-            Bootstrap.Settings.ResetToDefaults();
-            yield break;
-        }
-
-        [TearDown]
-        public void RestoreDefaults() => Bootstrap.Settings.ResetToDefaults();
-
         /// <summary>
         /// platform-support"音频"/场景"音量独立调节":玩家把音乐音量调为零,背景音乐静音,音效照常播放。
         /// </summary>
