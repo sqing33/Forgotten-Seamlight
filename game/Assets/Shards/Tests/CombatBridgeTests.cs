@@ -40,8 +40,9 @@ namespace Shards.Tests
 
             // 与直接读磁盘上的同一个目录得到的数值一致。
             var onDisk = ContentLoader.LoadFromDirectory(GameContent.DefaultDataDirectory).ThrowIfInvalid().Database.Combat;
-            Assert.That(Combat.Config.Dodge.Cooldown, Is.EqualTo(onDisk.Dodge.Cooldown));
-            Assert.That(Combat.Config.Dodge.InvincibleDuration, Is.EqualTo(onDisk.Dodge.InvincibleDuration));
+            Assert.That(Combat.Config.Dodge.Windup, Is.EqualTo(onDisk.Dodge.Windup));
+            Assert.That(Combat.Config.Dodge.Active, Is.EqualTo(onDisk.Dodge.Active));
+            Assert.That(Combat.Config.Dodge.Recovery, Is.EqualTo(onDisk.Dodge.Recovery));
             Assert.That(Combat.Config.Player.HurtProtection, Is.EqualTo(onDisk.Player.HurtProtection));
         }
 
@@ -53,12 +54,12 @@ namespace Shards.Tests
             CopyDirectory(GameContent.DefaultDataDirectory, directory);
             try
             {
-                // 把闪避冷却改得比闪避动作还短:校验规则不允许。
+                // 把闪避的无敌位移时长改成 0:校验规则不允许。
                 var combatPath = Path.Combine(directory, "combat.json");
                 var combatJson = File.ReadAllText(combatPath);
-                var brokenCooldown = Regex.Replace(combatJson, "\"cooldown\"\\s*:\\s*[0-9.]+", "\"cooldown\": 0.1");
-                Assert.That(brokenCooldown, Is.Not.EqualTo(combatJson), "前提:combat.json 里有闪避冷却这个字段。");
-                File.WriteAllText(combatPath, brokenCooldown);
+                var broken = combatJson.Replace("\"active\": 0.3", "\"active\": 0");
+                Assert.That(broken, Is.Not.EqualTo(combatJson), "前提:combat.json 里有闪避位移时长这个字段。");
+                File.WriteAllText(combatPath, broken);
 
                 LogAssert.Expect(LogType.Error, new Regex("启动失败.*没有通过启动校验"));
                 var host = new GameObject("Failing Bootstrap (test)");
@@ -70,7 +71,7 @@ namespace Shards.Tests
                 yield return null;
 
                 Assert.That(failing.StartupFailed, Is.True);
-                Assert.That(failing.StartupError, Does.Contain("dodge.cooldown"), "报错里应该有校验指出的字段。");
+                Assert.That(failing.StartupError, Does.Contain("dodge.active"), "报错里应该有校验指出的字段。");
                 Assert.That(failing.StartupError, Does.Contain("InvalidValue"), "报错里应该有校验给出的问题种类。");
                 Assert.That(failing.StartupError, Does.Contain(directory), "报错里应该指出是哪个数据目录。");
                 Assert.That(failing.Combat, Is.Null);
@@ -116,7 +117,6 @@ namespace Shards.Tests
             Assert.That(CombatActor.FromCollider(Player.GetComponent<CharacterController>()), Is.SameAs(Player.Combat));
 
             Assert.That(unit.Dodge.Config, Is.SameAs(config.Dodge));
-            Assert.That(unit.Dodge.Cooldown.Duration, Is.EqualTo(config.Dodge.Cooldown));
             Assert.That(unit.Guard.Config, Is.SameAs(config.Guard));
             Assert.That(unit.HurtProtectionDuration, Is.EqualTo(config.Player.HurtProtection));
             Assert.That(unit.MaxControlLoss, Is.EqualTo(config.Player.MaxControlLoss));
@@ -128,7 +128,7 @@ namespace Shards.Tests
             Assert.That(duplicated, Is.Empty, "规则数值只应该出现在数据表里,游戏层的调节数值里不该再有一份:" + string.Join(", ", duplicated));
         }
 
-        /// <summary>D19:规则状态走受缩放的游戏时间——暂停时无敌计时、冷却全部冻结,恢复后继续。</summary>
+        /// <summary>D19:规则状态走受缩放的游戏时间——暂停时无敌计时、闪避动作全部冻结,恢复后继续。</summary>
         [UnityTest]
         public IEnumerator Pause_FreezesCoreStateTickedByTheDriver()
         {
@@ -138,23 +138,24 @@ namespace Shards.Tests
             const string source = "test";
 
             unit.Invincibility.Add(source, 1f);
-            unit.Dodge.Cooldown.Start();
+            Assert.That(unit.Dodge.TryStart(), Is.EqualTo(DodgeResult.Started));
             yield return WaitFrames(6);
             var invincibleLeft = unit.Invincibility.Remaining(source);
-            var cooldownLeft = unit.Dodge.Cooldown.Remaining;
+            var dodgeElapsed = unit.Dodge.Elapsed;
+            Assert.That(dodgeElapsed, Is.GreaterThan(0f));
             var elapsed = Combat.Elapsed;
             Assert.That(invincibleLeft, Is.EqualTo(1f - 6 * FrameSeconds).Within(FrameSeconds * 1.5f), "未暂停时每帧按游戏时间推进。");
 
             var pause = Bootstrap.TimeControl.RequestPause("test");
             yield return WaitFrames(30);
             Assert.That(unit.Invincibility.Remaining(source), Is.EqualTo(invincibleLeft), "暂停期间无敌计时不应该前进。");
-            Assert.That(unit.Dodge.Cooldown.Remaining, Is.EqualTo(cooldownLeft), "暂停期间冷却不应该前进。");
+            Assert.That(unit.Dodge.Elapsed, Is.EqualTo(dodgeElapsed), "暂停期间闪避动作不应该前进。");
             Assert.That(Combat.Elapsed, Is.EqualTo(elapsed));
 
             pause.Release();
             yield return WaitFrames(6);
             Assert.That(unit.Invincibility.Remaining(source), Is.LessThan(invincibleLeft), "恢复后继续计时。");
-            Assert.That(unit.Dodge.Cooldown.Remaining, Is.LessThan(cooldownLeft));
+            Assert.That(unit.Dodge.Elapsed, Is.GreaterThan(dodgeElapsed));
         }
 
         private static readonly string[] RuleValueNames = { "cooldown", "invincib", "hurtprotection", "parry", "crit", "toughness" };

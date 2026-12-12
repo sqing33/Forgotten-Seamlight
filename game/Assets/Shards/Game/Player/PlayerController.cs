@@ -128,18 +128,21 @@ namespace Shards.Game.Player
         /// <summary>这一帧读到的移动输入(x 向右,y 向前),长度不超过 1。</summary>
         public Vector2 MoveInput { get; private set; }
 
-        /// <summary>是否正在闪避动作中(规则核心的闪避状态)。</summary>
+        /// <summary>是否正在闪避动作中(规则核心的闪避状态):前摇、带无敌的位移、后摇都算。</summary>
         public bool IsDodging => _character != null && _character.Unit.Dodge.IsDodging;
 
         /// <summary>当前生效的强制位移(闪避、突进、击退);没有时为空。</summary>
         public ForcedMove CurrentForcedMove => _forced;
 
-        /// <summary>当前生效的移动速度系数:全部请求的系数相乘,没有请求时是 1。</summary>
+        /// <summary>
+        /// 当前生效的移动速度系数:全部请求的系数相乘,再乘上闪避动作给的倍率(后摇期间减速,取自 combat.json);
+        /// 都没有时是 1。
+        /// </summary>
         public float SpeedScale
         {
             get
             {
-                var scale = 1f;
+                var scale = _character.Unit.Dodge.MoveSpeedScale;
                 foreach (var request in _speedRequests)
                 {
                     scale *= request.Multiplier;
@@ -221,8 +224,10 @@ namespace Shards.Game.Player
         }
 
         /// <summary>
-        /// 闪避(player-character 规格"闪避"):能不能闪由规则核心决定——冷却、当前动作此刻能否被闪避取消、是否失去控制;
-        /// 闪得成时无敌时间和冷却也由它开始计。这里只负责位移:有移动输入朝输入方向,没有就朝角色背后。
+        /// 闪避(player-character 规格"闪避"):能不能闪由规则核心决定——上一次闪避的动作是否已经结束、
+        /// 当前动作此刻能否被闪避取消、是否失去控制;闪避没有冷却。闪得成时前摇、带无敌的位移、后摇也由它计时。
+        /// 这里只负责位移:有移动输入朝输入方向,没有就朝角色背后;前摇期间站定,位移在"带无敌的位移"那一段里走完,
+        /// 后摇期间恢复普通移动(按数据减速)。
         /// </summary>
         public DodgeResult TryDodge()
         {
@@ -296,7 +301,7 @@ namespace Shards.Game.Player
             return basis.IsValid ? basis.ToWorld(MoveInput) : Vector3.zero;
         }
 
-        /// <summary>闪避位移的进度跟着规则核心的闪避计时走:它说闪避结束了,位移也就结束。</summary>
+        /// <summary>闪避位移的进度跟着规则核心的闪避阶段走:前摇时站定,位移阶段按它的进度走,进入后摇时位移结束。</summary>
         private void UpdateDodgeMove()
         {
             if (_dodgeMove == null)
@@ -311,14 +316,23 @@ namespace Shards.Game.Player
             }
 
             var dodge = _character.Unit.Dodge;
-            if (dodge.IsDodging)
+            switch (dodge.Phase)
             {
-                _dodgeMove.SetProgress(dodge.Elapsed / dodge.Config.Duration);
-                return;
+                case DodgePhase.Windup:
+                    return;
+                case DodgePhase.Active:
+                    _dodgeMove.SetProgress(dodge.PhaseProgress);
+                    return;
+                case DodgePhase.Recovery:
+                    // 位移阶段走完了:把剩下的距离补齐。
+                    _dodgeMove.End(true);
+                    break;
+                default:
+                    // 整个动作已经结束。正常走完时补齐距离;被硬直、冻结或死亡打断时就地停下。
+                    _dodgeMove.End(_character.Unit.CanAct);
+                    break;
             }
 
-            // 正常结束时把剩下的距离走完;被硬直、冻结或死亡打断时就地停下。
-            _dodgeMove.End(_character.Unit.CanAct);
             _dodgeMove = null;
         }
 

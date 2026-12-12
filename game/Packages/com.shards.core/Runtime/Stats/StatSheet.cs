@@ -57,8 +57,8 @@ namespace Shards.Core.Stats
         /// <summary>武器技能冷却时长倍率,基础值 1。</summary>
         public const string WeaponSkillCooldown = "weaponSkillCooldown";
 
-        /// <summary>闪避冷却时长倍率,基础值 1。</summary>
-        public const string DodgeCooldown = "dodgeCooldown";
+        /// <summary>闪避后摇时长倍率,基础值 1。闪避没有冷却,缩短的是动作的后摇。</summary>
+        public const string DodgeRecovery = "dodgeRecovery";
 
         /// <summary>主动技能冷却时长倍率,基础值 1。</summary>
         public const string ActiveSkillCooldown = "activeSkillCooldown";
@@ -76,7 +76,7 @@ namespace Shards.Core.Stats
             KnockbackTaken,
             ParryBonusScale,
             WeaponSkillCooldown,
-            DodgeCooldown,
+            DodgeRecovery,
             ActiveSkillCooldown,
         };
 

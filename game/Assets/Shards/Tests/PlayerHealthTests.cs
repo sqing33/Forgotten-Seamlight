@@ -73,10 +73,10 @@ namespace Shards.Tests
 
         /// <summary>
         /// player-character"生命与死亡"/场景"没有其他资源条"在规则这一侧:角色自身只有生命这一种资源,
-        /// 闪避这类有使用间隔的动作只受冷却限制,不消耗任何东西。(界面上只有生命条由 HUD 的任务验收。)
+        /// 闪避只受它自己动作的前后摇限制,不消耗任何东西。(界面上只有生命条由 HUD 的任务验收。)
         /// </summary>
         [UnityTest]
-        public IEnumerator Health_IsTheCharactersOnlyResource_ActionsAreLimitedByCooldownOnly()
+        public IEnumerator Health_IsTheCharactersOnlyResource_DodgingConsumesNothing()
         {
             SpawnPlayerWithFixedCamera(CameraYaw);
             yield return WaitUntilGrounded();
@@ -84,12 +84,12 @@ namespace Shards.Tests
             var dodges = 0;
             Player.Controller.Dodged += _ => dodges++;
 
-            // 连续闪避许多次:每次只等冷却,不会因为"用光了什么"而闪不出来,生命也不变。
+            // 连续闪避许多次:每次只等上一次的动作结束,不会因为"用光了什么"而闪不出来,生命也不变。
             for (var i = 0; i < 6; i++)
             {
                 yield return Tap(Keyboard.leftShiftKey);
-                Assert.That(dodges, Is.EqualTo(i + 1), $"第 {i + 1} 次闪避应该在冷却结束后立即可用。");
-                yield return WaitGameSeconds(Combat.Config.Dodge.Cooldown + FrameSeconds * 2f);
+                Assert.That(dodges, Is.EqualTo(i + 1), $"第 {i + 1} 次闪避应该在上一次的动作结束后立即可用。");
+                yield return WaitGameSeconds(Combat.Config.Dodge.TotalDuration + FrameSeconds * 2f);
             }
 
             Assert.That(Player.Health, Is.EqualTo(health));

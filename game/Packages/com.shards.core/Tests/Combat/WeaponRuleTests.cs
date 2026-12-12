@@ -249,7 +249,7 @@ namespace Shards.Core.Tests.Combat
             Assert.IsTrue(_player.Dodge.IsDodging);
             Assert.IsFalse(_runner.IsRunning, "收招被取消");
             Assert.AreEqual(AttackEndReason.Cancelled, _runner.LastEndReason);
-            Assert.IsNull(_player.CurrentAction);
+            Assert.AreSame(_player.Dodge, _player.CurrentAction, "闪避动作接替了被取消的普攻");
         }
 
         [Test]

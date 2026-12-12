@@ -80,16 +80,16 @@
     ]
   },
   {
-    "id": "boon.dodge_cooldown",
-    "nameKey": "boon.dodge_cooldown.name",
-    "descKey": "boon.dodge_cooldown.desc",
+    "id": "boon.dodge_recovery",
+    "nameKey": "boon.dodge_recovery.name",
+    "descKey": "boon.dodge_recovery.desc",
     "rarity": "common",
     "target": "dodge",
-    "behavior": "boon.cooldown.dodge",
+    "behavior": "boon.dodge_recovery",
     "levels": [
-      { "cooldownReduction": 0.1 },
-      { "cooldownReduction": 0.2 },
-      { "cooldownReduction": 0.3 }
+      { "recoveryReduction": 0.2 },
+      { "recoveryReduction": 0.35 },
+      { "recoveryReduction": 0.5 }
     ]
   },
   {

@@ -108,9 +108,6 @@ namespace Shards.Core.Combat
     /// <summary>冷却的键的统一写法。</summary>
     public static class CooldownKeys
     {
-        /// <summary>闪避。</summary>
-        public const string Dodge = "dodge";
-
         /// <summary>格挡落空。</summary>
         public const string GuardWhiff = "guard.whiff";
 
@@ -128,7 +125,7 @@ namespace Shards.Core.Combat
     }
 
     /// <summary>
-    /// 一个单位名下的全部冷却。武器技能、主动技能、闪避、格挡落空都登记在这里,
+    /// 一个单位名下的全部冷却。武器技能、主动技能、格挡落空都登记在这里,
     /// 每次 <see cref="Tick"/> 一起前进:没有"当前手持"的概念,所以收起的武器的技能冷却照常计时。
     /// </summary>
     public sealed class CooldownBook

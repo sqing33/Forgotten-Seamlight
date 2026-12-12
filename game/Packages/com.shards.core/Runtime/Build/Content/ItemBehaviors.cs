@@ -711,8 +711,8 @@ namespace Shards.Core.Build
     }
 
     /// <summary>
-    /// 疾风共鸣:移动速度提高、闪避冷却缩短。
-    /// 数值:moveSpeedBonus、dodgeCooldownReduction。
+    /// 疾风共鸣:移动速度提高、闪避后摇缩短。
+    /// 数值:moveSpeedBonus、dodgeRecoveryReduction。
     /// </summary>
     public sealed class WindResonanceBehavior : ResonanceBehavior
     {
@@ -720,13 +720,13 @@ namespace Shards.Core.Build
 
         protected override string[] RequiredValues
         {
-            get { return new[] { "moveSpeedBonus", "dodgeCooldownReduction" }; }
+            get { return new[] { "moveSpeedBonus", "dodgeRecoveryReduction" }; }
         }
 
         public override void Apply(ResonanceContext context)
         {
             context.Effects.AddModifier(context.Player.Stats, StatIds.MoveSpeed, ModifierKind.Multiply, 1f + context.Value("moveSpeedBonus"));
-            context.Effects.AddModifier(context.Player.Stats, StatIds.DodgeCooldown, ModifierKind.Multiply, 1f - context.Value("dodgeCooldownReduction"));
+            context.Effects.AddModifier(context.Player.Stats, StatIds.DodgeRecovery, ModifierKind.Multiply, 1f - context.Value("dodgeRecoveryReduction"));
         }
     }
 

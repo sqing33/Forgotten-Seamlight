@@ -198,7 +198,6 @@ namespace Shards.Core.Tests.Build
 
             Assert.AreEqual(DodgeResult.Started, _h.Player.Dodge.TryStart());
             Assert.IsTrue(_h.Player.Dodge.IsDodging);
-            Assert.IsTrue(_h.Player.IsInvincible);
             Assert.IsTrue(_weapons.IsSwapping, "闪避不打断换武");
 
             _h.FinishSwap();
