@@ -38,7 +38,7 @@ namespace Shards.Core.Tests.Data
 
         private static BehaviorRegistry SampleBehaviors()
         {
-            var registry = new BehaviorRegistry();
+            BehaviorRegistry registry = CoreBehaviors.CreateRegistry();
             registry.Register<ISampleBehavior>("sample.behavior", () => new SampleBehavior());
             return registry;
         }
@@ -163,7 +163,8 @@ namespace Shards.Core.Tests.Data
         [Test]
         public void 未注册的behavior报出明确错误()
         {
-            ContentLoadResult result = ContentLoader.Load(ValidSample(), new BehaviorRegistry());
+            // 只有规则核心内置的行为,没有样例模组用到的那个。
+            ContentLoadResult result = ContentLoader.Load(ValidSample(), CoreBehaviors.CreateRegistry());
 
             List<ContentIssue> issues = IssuesOf(result, ContentIssueCode.UnknownBehavior);
             Assert.AreEqual(1, issues.Count, Describe(result));

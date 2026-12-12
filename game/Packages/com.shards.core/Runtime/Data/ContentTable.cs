@@ -13,6 +13,7 @@ namespace Shards.Core.Data
         public const string Relics = "relics";
         public const string Boons = "boons";
         public const string Skills = "skills";
+        public const string Statuses = "statuses";
     }
 
     /// <summary>一张内容表(不带类型参数的视图,供加载与校验使用)。</summary>

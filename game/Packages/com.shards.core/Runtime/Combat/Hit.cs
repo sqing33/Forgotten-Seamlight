@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Shards.Core.Stats;
 
 namespace Shards.Core.Combat
@@ -67,6 +68,12 @@ namespace Shards.Core.Combat
         /// <summary>攻击者;场景伤害等没有攻击者时为 null。</summary>
         public CombatUnit Attacker { get; set; }
 
+        /// <summary>
+        /// 这次攻击的阵营。不填时取攻击者的阵营,没有攻击者时为中立。
+        /// 投射物被弹反后阵营会改变,所以攻击的阵营不一定等于最初发射者的阵营。
+        /// </summary>
+        public Faction? AttackFaction { get; set; }
+
         public CombatUnit Target { get; set; }
 
         /// <summary>攻击的基础伤害(武器基础伤害 × 这一段的伤害系数)。</summary>
@@ -109,6 +116,23 @@ namespace Shards.Core.Combat
         /// <summary>是否在瞄准状态下打出。</summary>
         public bool IsAimed { get; set; }
 
+        /// <summary>状态伤害来自哪个状态(<see cref="AttackKind.Status"/> 时填写)。</summary>
+        public string StatusId { get; set; }
+
+        /// <summary>这次攻击命中时附带施加的状态;没有时为 null。</summary>
+        public List<StatusApplication> OnHitStatuses { get; set; }
+
+        /// <summary>这次攻击实际的阵营。</summary>
+        public Faction ResolveAttackFaction()
+        {
+            if (AttackFaction.HasValue)
+            {
+                return AttackFaction.Value;
+            }
+
+            return Attacker != null ? Attacker.Faction : Faction.Neutral;
+        }
+
         /// <summary>实际用于结算的攻击方属性表。</summary>
         public StatSheet ResolveAttackerStats()
         {
@@ -141,6 +165,25 @@ namespace Shards.Core.Combat
 
         /// <summary>这次命中是否击杀了目标。</summary>
         public bool Killed { get; internal set; }
+
+        /// <summary>这次命中给目标施加(或叠加)成功的状态 id;没有时为空列表。</summary>
+        public IReadOnlyList<string> AppliedStatuses
+        {
+            get { return _appliedStatuses != null ? (IReadOnlyList<string>)_appliedStatuses : NoStatuses; }
+        }
+
+        private static readonly string[] NoStatuses = new string[0];
+        private List<string> _appliedStatuses;
+
+        internal void AddAppliedStatus(string statusId)
+        {
+            if (_appliedStatuses == null)
+            {
+                _appliedStatuses = new List<string>();
+            }
+
+            _appliedStatuses.Add(statusId);
+        }
 
         /// <summary>伤害数字应使用的样式:状态伤害、暴击、弱点依次优先于普通。</summary>
         public DamageNumberKind NumberKind

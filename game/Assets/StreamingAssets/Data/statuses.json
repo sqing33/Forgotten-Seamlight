@@ -1,0 +1,29 @@
+[
+  {
+    "id": "status.burn",
+    "nameKey": "status.burn.name",
+    "descKey": "status.burn.desc",
+    "behavior": "status.burn",
+    "duration": 4,
+    "maxStacks": 1,
+    "values": { "tickInterval": 0.5, "damagePerTick": 3 }
+  },
+  {
+    "id": "status.freeze",
+    "nameKey": "status.freeze.name",
+    "descKey": "status.freeze.desc",
+    "behavior": "status.freeze",
+    "duration": 5,
+    "maxStacks": 5,
+    "values": { "slowPerStack": 0.1, "freezeDuration": 1.5 }
+  },
+  {
+    "id": "status.offbalance",
+    "nameKey": "status.offbalance.name",
+    "descKey": "status.offbalance.desc",
+    "behavior": "status.offbalance",
+    "duration": 3,
+    "maxStacks": 1,
+    "values": { "damageTakenMultiplier": 1.3 }
+  }
+]

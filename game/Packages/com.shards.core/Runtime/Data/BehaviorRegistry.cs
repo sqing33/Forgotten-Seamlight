@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Shards.Core.Combat;
 
 namespace Shards.Core.Data
 {
@@ -101,6 +102,8 @@ namespace Shards.Core.Data
             {
                 throw new ArgumentNullException(nameof(registry));
             }
+
+            StatusBehaviors.Register(registry);
         }
     }
 }

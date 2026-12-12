@@ -19,6 +19,7 @@ namespace Shards.Core.Data
             Relics = Register(new ContentTable<RelicDef>(ContentTables.Relics, "relics.json"));
             Boons = Register(new ContentTable<BoonDef>(ContentTables.Boons, "boons.json"));
             Skills = Register(new ContentTable<SkillDef>(ContentTables.Skills, "skills.json"));
+            Statuses = Register(new ContentTable<StatusDef>(ContentTables.Statuses, "statuses.json"));
         }
 
         public ContentTable<TagDef> Tags { get; }
@@ -30,6 +31,9 @@ namespace Shards.Core.Data
         public ContentTable<BoonDef> Boons { get; }
 
         public ContentTable<SkillDef> Skills { get; }
+
+        /// <summary>状态效果。</summary>
+        public ContentTable<StatusDef> Statuses { get; }
 
         /// <summary>战斗调优参数(combat.json)。文件缺失或损坏时为 null,此时加载结果里有对应的问题。</summary>
         public CombatConfig Combat { get; internal set; }

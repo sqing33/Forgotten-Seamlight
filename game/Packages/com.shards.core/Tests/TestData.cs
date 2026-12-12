@@ -34,7 +34,7 @@ namespace Shards.Core.Tests
             return new DirectoryContentSource(DataDirectory);
         }
 
-        /// <summary>一份全部表都为空、文本表只有稀有度名称的内存数据源,测试在此基础上覆盖个别文件。</summary>
+        /// <summary>一份物品表都为空、其余沿用正式数据的内存数据源,测试在此基础上覆盖个别文件。</summary>
         public static InMemoryContentSource EmptySource()
         {
             var source = new InMemoryContentSource();
@@ -44,8 +44,9 @@ namespace Shards.Core.Tests
                 source.Set(database.Tables[i].FileName, "[]");
             }
 
-            // 参数文件和文本表沿用仓库里的正式版本。
+            // 参数文件、状态效果表和文本表沿用仓库里的正式版本。
             source.Set(CombatConfig.FileName, RealSource().ReadText(CombatConfig.FileName));
+            source.Set("statuses.json", RealSource().ReadText("statuses.json"));
             source.Set("localization/zh-Hans.json", BaseLocalization(string.Empty));
             return source;
         }
@@ -86,7 +87,7 @@ namespace Shards.Core.Tests
         /// <summary>用正式的战斗参数和固定种子建一个战斗环境。</summary>
         public static CombatContext NewCombat(ulong seed)
         {
-            return new CombatContext(Combat(), new Rng(seed), null);
+            return new CombatContext(RealContent().Database, CoreBehaviors.CreateRegistry(), new Rng(seed), null);
         }
 
         private static string Locate()

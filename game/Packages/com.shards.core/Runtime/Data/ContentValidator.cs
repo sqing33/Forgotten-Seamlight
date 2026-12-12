@@ -43,6 +43,7 @@ namespace Shards.Core.Data
                     CheckReferences(database, table.Name, def.Id, def.CollectReferences, issues);
                     CheckLocalizationKeys(localization, table.Name, def.Id, def.CollectLocalizationKeys, issues);
                     CheckBehavior(behaviors, table.Name, def, issues);
+                    CheckDescriptionArgs(localization, table.Name, def, issues);
                     def.Validate(new ContentIssueReporter(issues, table.Name, def.Id));
                 }
             }
@@ -147,6 +148,34 @@ namespace Shards.Core.Data
             if (expected != null && !expected.IsAssignableFrom(contract))
             {
                 issues.Add(new ContentIssue(ContentIssueCode.UnknownBehavior, table, def.Id, "behavior", "behavior " + def.Behavior + " 的种类是 " + contract.Name + ",这张表需要 " + expected.Name));
+                return;
+            }
+
+            // 行为类自己检查这条定义(例如它要读的数值字段是否齐全)。
+            IBehaviorValidation validation;
+            if (behaviors.TryCreate(def.Behavior, out validation))
+            {
+                validation.ValidateDef(def, new ContentIssueReporter(issues, table, def.Id));
+            }
+        }
+
+        /// <summary>说明文本里的每个参数占位符都必须能从定义的数值里取到。</summary>
+        private static void CheckDescriptionArgs(LocalizationTable localization, string table, ContentDef def, List<ContentIssue> issues)
+        {
+            string template;
+            if (string.IsNullOrEmpty(def.DescKey) || !localization.TryGet(def.DescKey, out template))
+            {
+                return;
+            }
+
+            LocArgs args = def.CreateLocArgs();
+            List<string> names = Localizer.GetPlaceholderNames(template);
+            for (int i = 0; i < names.Count; i++)
+            {
+                if (!args.ContainsKey(names[i]))
+                {
+                    issues.Add(new ContentIssue(ContentIssueCode.InvalidValue, table, def.Id, "descKey", "说明文本 " + def.DescKey + " 用到了参数 {" + names[i] + "},但定义里没有这个数值"));
+                }
             }
         }
     }

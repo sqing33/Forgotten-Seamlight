@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Newtonsoft.Json;
+using Shards.Core.Localization;
 
 namespace Shards.Core.Data
 {
@@ -100,6 +101,33 @@ namespace Shards.Core.Data
         public virtual void Validate(ContentIssueReporter issues)
         {
         }
+
+        /// <summary>
+        /// 说明文本可以引用的参数:全部数值字段,键就是字段名。界面显示说明时把它传给本地化查表,
+        /// 这样说明里的数字始终来自数据。启动校验会检查说明里的每个占位符都能在这里找到。
+        /// </summary>
+        public virtual LocArgs CreateLocArgs()
+        {
+            var args = new LocArgs();
+            if (Values != null)
+            {
+                foreach (KeyValuePair<string, float> pair in Values)
+                {
+                    args[pair.Key] = pair.Value;
+                }
+            }
+
+            return args;
+        }
+    }
+
+    /// <summary>
+    /// 行为类对自己所用定义的检查(例如需要哪些数值字段)。实现了它的行为会在启动校验时被调用,
+    /// 缺数值的问题在启动时报出,而不是等到战斗中第一次触发才暴露。
+    /// </summary>
+    public interface IBehaviorValidation
+    {
+        void ValidateDef(ContentDef def, ContentIssueReporter issues);
     }
 
     /// <summary>

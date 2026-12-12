@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Shards.Core.Data;
 using Shards.Core.Events;
 using Shards.Core.Randomness;
 using Shards.Core.Stats;
@@ -6,21 +8,32 @@ using Shards.Core.Stats;
 namespace Shards.Core.Combat
 {
     /// <summary>
-    /// 一场战斗共用的规则环境:调优参数、事件总线、战斗随机流、伤害管线和命中结算。
+    /// 一场战斗共用的规则环境:内容数据、调优参数、事件总线、战斗随机流、伤害管线和命中结算。
     /// 游戏层每进一个房间(或每一局)建一个,所有战斗单位都从它创建。
     /// </summary>
     public sealed class CombatContext
     {
         private long _nextAttackId;
 
-        /// <param name="config">战斗调优参数(combat.json)。</param>
+        /// <param name="content">已通过启动校验的内容数据。</param>
+        /// <param name="behaviors">行为注册表,通常是 <see cref="CoreBehaviors.CreateRegistry"/>。</param>
         /// <param name="combatRng">战斗内随机使用的流,见 <see cref="RunRandom.Combat"/>。</param>
         /// <param name="bus">事件总线;为 null 时新建一个。</param>
-        public CombatContext(CombatConfig config, Rng combatRng, CombatEventBus bus)
+        public CombatContext(ContentDatabase content, BehaviorRegistry behaviors, Rng combatRng, CombatEventBus bus)
         {
-            if (config == null)
+            if (content == null)
             {
-                throw new ArgumentNullException(nameof(config));
+                throw new ArgumentNullException(nameof(content));
+            }
+
+            if (content.Combat == null)
+            {
+                throw new ArgumentException("内容数据里没有战斗调优参数(combat.json 没有加载成功)。", nameof(content));
+            }
+
+            if (behaviors == null)
+            {
+                throw new ArgumentNullException(nameof(behaviors));
             }
 
             if (combatRng == null)
@@ -28,13 +41,20 @@ namespace Shards.Core.Combat
                 throw new ArgumentNullException(nameof(combatRng));
             }
 
-            Config = config;
+            Content = content;
+            Behaviors = behaviors;
+            Config = content.Combat;
             Rng = combatRng;
             Bus = bus ?? new CombatEventBus();
             Damage = new DamagePipeline(Bus, Rng);
             Hits = new HitResolver(this);
         }
 
+        public ContentDatabase Content { get; }
+
+        public BehaviorRegistry Behaviors { get; }
+
+        /// <summary>战斗调优参数(combat.json)。</summary>
         public CombatConfig Config { get; }
 
         /// <summary>战斗内随机流。不参与种子复现保证。</summary>
@@ -58,7 +78,7 @@ namespace Shards.Core.Combat
         /// <summary>创建一个战斗单位,通用的基础属性取自调优参数。</summary>
         public CombatUnit CreateUnit(string id, Faction faction, float maxHealth)
         {
-            var unit = new CombatUnit(id, faction, maxHealth);
+            var unit = new CombatUnit(this, id, faction, maxHealth);
             unit.Stats.SetBase(StatIds.CritMultiplier, Config.Damage.CritMultiplier);
             unit.Stats.SetBase(StatIds.WeakPointDamageTaken, Config.Damage.WeakPointMultiplier);
             return unit;
@@ -74,7 +94,7 @@ namespace Shards.Core.Combat
     }
 
     /// <summary>
-    /// 命中结算:把一次已经确认碰到目标的攻击变成结果(伤害、击杀等),并发出对应的战斗事件。
+    /// 命中结算:把一次已经确认碰到目标的攻击变成结果(伤害、状态、击杀等),并发出对应的战斗事件。
     /// </summary>
     public sealed class HitResolver
     {
@@ -123,13 +143,61 @@ namespace Shards.Core.Combat
             result.HealthLost = target.TakeDamage(damage.Amount);
             result.Killed = target.IsDead;
 
+            if (!result.Killed)
+            {
+                ApplyOnHitStatuses(hit, result);
+            }
+
             _context.Bus.Publish(new AfterHitEvent(result));
             if (result.Killed)
             {
                 _context.Bus.Publish(new UnitKilledEvent(target, hit.Attacker, result));
+                target.CleanUpAfterDeath();
             }
 
             return result;
+        }
+
+        /// <summary>命中时附带的状态:这次攻击自带的,加上攻击者的附魔(只对武器攻击生效)。</summary>
+        private void ApplyOnHitStatuses(HitRequest hit, HitResult result)
+        {
+            if (hit.Kind == AttackKind.Status)
+            {
+                return;
+            }
+
+            if (hit.OnHitStatuses != null)
+            {
+                for (int i = 0; i < hit.OnHitStatuses.Count; i++)
+                {
+                    StatusApplication application = hit.OnHitStatuses[i];
+                    TryApply(hit, result, application.StatusId, application.Stacks, application.Chance);
+                }
+            }
+
+            bool weaponAttack = hit.Kind == AttackKind.Melee || hit.Kind == AttackKind.Ranged;
+            if (weaponAttack && hit.Attacker != null)
+            {
+                IReadOnlyList<Enchant> enchants = hit.Attacker.Enchants.Items;
+                for (int i = 0; i < enchants.Count; i++)
+                {
+                    Enchant enchant = enchants[i];
+                    TryApply(hit, result, enchant.StatusId, enchant.Stacks, enchant.Chance);
+                }
+            }
+        }
+
+        private void TryApply(HitRequest hit, HitResult result, string statusId, int stacks, float chance)
+        {
+            if (chance < 1f && !_context.Rng.Chance(chance))
+            {
+                return;
+            }
+
+            if (hit.Target.Statuses.Apply(statusId, stacks, hit.Attacker) != null)
+            {
+                result.AddAppliedStatus(statusId);
+            }
         }
     }
 }

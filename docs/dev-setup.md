@@ -105,10 +105,11 @@ dotnet test tools/core-dotnet
 | `relics.json` | 被动遗物 | `RelicDef` |
 | `boons.json` | 三选一加成 | `BoonDef` |
 | `skills.json` | 角色主动技能 | `SkillDef` |
+| `statuses.json` | 状态效果(燃烧、冰冻、失衡) | `StatusDef` |
 | `combat.json` | 战斗调优参数(单个对象,不是数组;所有字段必填) | `CombatConfig` |
 | `localization/zh-Hans.json` | 简体中文文本表 | `LocalizationTable` |
 
-后续任务会继续往这个目录加表(状态效果、武器、敌人等),本表随之补充。
+后续任务会继续往这个目录加表(武器、敌人等),本表随之补充。
 
 规格里写明"起始默认值"的战斗数字(暴击倍率、弹反窗口、闪避无敌时间等)都在 `combat.json` 里,代码里不写这些数字;调手感改这个文件即可。
 
@@ -159,7 +160,9 @@ dotnet test tools/core-dotnet
 - 引用的定义存在(例如 `tags` 里的每个标签);
 - 用到的本地化键在简体中文文本表里存在;
 - `behavior` 已在规则核心注册;
-- 各类定义自己的取值规则(例如模组和遗物必须带一到两个标签)。
+- 各类定义自己的取值规则(例如模组和遗物必须带一到两个标签);
+- 行为类需要的数值字段齐全(例如燃烧需要 `tickInterval` 和 `damagePerTick`);
+- 说明文本里的每个参数占位符都能在这条定义的 `values`(或它的通用字段)里找到,保证说明里的数字始终来自数据。
 
 游戏启动时会执行这套校验,有问题就列出全部问题并拒绝启动。同一套校验也是一个单元测试,所以**改完数据表后跑一遍测试就是校验**:
 

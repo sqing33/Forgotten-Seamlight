@@ -240,6 +240,54 @@ namespace Shards.Core.Localization
             return "⟦" + key + "⟧";
         }
 
+        /// <summary>列出一段模板文本里用到的参数名(去重,按出现先后)。</summary>
+        public static List<string> GetPlaceholderNames(string template)
+        {
+            var names = new List<string>();
+            if (string.IsNullOrEmpty(template))
+            {
+                return names;
+            }
+
+            int i = 0;
+            while (i < template.Length)
+            {
+                char c = template[i];
+                if (c == '{')
+                {
+                    if (i + 1 < template.Length && template[i + 1] == '{')
+                    {
+                        i += 2;
+                        continue;
+                    }
+
+                    int close = template.IndexOf('}', i + 1);
+                    if (close > i)
+                    {
+                        string name = template.Substring(i + 1, close - i - 1);
+                        int colon = name.IndexOf(':');
+                        if (colon >= 0)
+                        {
+                            name = name.Substring(0, colon);
+                        }
+
+                        name = name.Trim();
+                        if (!names.Contains(name))
+                        {
+                            names.Add(name);
+                        }
+
+                        i = close + 1;
+                        continue;
+                    }
+                }
+
+                i++;
+            }
+
+            return names;
+        }
+
         /// <summary>不查表,直接对一段模板文本代入参数并解析标记。</summary>
         public LocalizedText FormatTemplate(string template, IReadOnlyDictionary<string, object> args)
         {
