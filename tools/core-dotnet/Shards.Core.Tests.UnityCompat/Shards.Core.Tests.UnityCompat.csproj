@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    只编译、不运行。把同一批测试源文件按 Unity 的条件再编译一遍:
+    目标 netstandard2.1,NUnit 用 3.5.0(Unity Test Framework 内置的 NUnit 基于 3.5)。
+    测试里用了 Unity 侧没有的 NUnit 接口或 .NET 接口时,这个工程会在 dotnet build / dotnet test 阶段报错。
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Shards.Core.Tests.UnityCompat</AssemblyName>
+    <RootNamespace>Shards.Core.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>false</IsTestProject>
+    <AssetTargetFallback>$(AssetTargetFallback);net45</AssetTargetFallback>
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(CorePackageDir)Tests\**\*.cs" Link="Tests\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NUnit" Version="3.5.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shards.Core\Shards.Core.csproj" />
+  </ItemGroup>
+
+</Project>
