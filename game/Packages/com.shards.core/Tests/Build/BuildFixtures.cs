@@ -350,9 +350,14 @@ namespace Shards.Core.Tests.Build
         {
         }
 
-        public BuildHarness(ContentDatabase content, BehaviorRegistry behaviors, ulong seed)
+        public BuildHarness(ContentDatabase content, BehaviorRegistry behaviors, ulong seed) : this(content, behaviors, new Rng(seed))
         {
-            Combat = new CombatContext(content, behaviors, new Rng(seed), null);
+        }
+
+        /// <summary>用给定的战斗随机流建一局(例如一局的 RunRandom.Combat)。</summary>
+        public BuildHarness(ContentDatabase content, BehaviorRegistry behaviors, Rng combatRng)
+        {
+            Combat = new CombatContext(content, behaviors, combatRng, null);
             Combat.Damage.CritEnabled = false;
             Player = Combat.CreatePlayer("player", PlayerHealth);
             Build = new PlayerBuild(Combat, Player);

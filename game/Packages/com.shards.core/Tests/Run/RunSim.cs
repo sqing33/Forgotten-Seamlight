@@ -82,6 +82,9 @@ namespace Shards.Core.Tests.Run
         /// <summary>在战斗房间里每一步额外消耗多少次战斗随机流(用来验证生成结果不受它影响)。</summary>
         public int CombatDrawsPerRoom { get; set; }
 
+        /// <summary>在每个有敌人的房间里、清房之前调用(用来在房间里真的打一架)。</summary>
+        public Action<RunSim, RoomPlan> InRoom { get; set; }
+
         public static RunSim Start(ulong seed)
         {
             return Start(RunFixtures.Db(), seed, seed ^ 0x5EEDUL);
@@ -92,6 +95,19 @@ namespace Shards.Core.Tests.Run
             // 一份全新的构筑:开局武器由 RunState.Start 按 run.json 发放。
             BuildHarness harness = RunFixtures.EmptyBuild(content);
             RunState run = RunState.Start(content, new RunRandom(seed), harness.Build);
+            return new RunSim(harness, run, choiceSeed);
+        }
+
+        /// <summary>
+        /// 和游戏里一样接线:战斗环境用这一局的战斗随机流(<see cref="RunRandom.Combat"/>),
+        /// 所以暴击判定等战斗内随机会真的消耗它。
+        /// </summary>
+        public static RunSim StartWired(ContentDatabase content, ulong seed, ulong choiceSeed)
+        {
+            var random = new RunRandom(seed);
+            var harness = new BuildHarness(content, CoreBehaviors.CreateRegistry(), random.Combat);
+            harness.Combat.Damage.CritEnabled = true;
+            RunState run = RunState.Start(content, random, harness.Build);
             return new RunSim(harness, run, choiceSeed);
         }
 
@@ -107,6 +123,11 @@ namespace Shards.Core.Tests.Run
                 for (int i = 0; i < CombatDrawsPerRoom; i++)
                 {
                     Run.Random.Combat.NextUInt();
+                }
+
+                if (InRoom != null)
+                {
+                    InRoom(this, room);
                 }
 
                 Run.CompleteRoom();
