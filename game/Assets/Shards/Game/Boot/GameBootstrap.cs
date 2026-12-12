@@ -7,6 +7,7 @@ using Shards.Game.Input;
 using Shards.Game.Interaction;
 using Shards.Game.Movement;
 using Shards.Game.Projectiles;
+using Shards.Game.Rendering;
 using Shards.Game.Screenshots;
 using Shards.Game.Settings;
 using Shards.Game.Timing;
@@ -87,6 +88,9 @@ namespace Shards.Game.Boot
         /// </summary>
         public Rooms.IRoomTemplateSource RoomTemplates { get; private set; }
 
+        /// <summary>渲染服务:可读性元素的材质(D16 全局色表)与当前世界的风格档案。</summary>
+        public RenderingServices Rendering { get; private set; }
+
         /// <summary>玩家设置在内存里的当前值。持久化与设置界面是任务 12.10,届时接到这个对象上。</summary>
         public GameSettings Settings { get; private set; }
 
@@ -140,6 +144,7 @@ namespace Shards.Game.Boot
             Interactions = new InteractionRegistry();
             Settings = new GameSettings(Tuning.Settings);
             MainCamera = CreateMainCamera();
+            Rendering = gameObject.AddComponent<RenderingServices>();
             Views = CreateViews();
             Transitions = Views.gameObject.AddComponent<ViewModeTransition>();
             Transitions.Initialize(Views, Combat, Tuning.Views.Transition);

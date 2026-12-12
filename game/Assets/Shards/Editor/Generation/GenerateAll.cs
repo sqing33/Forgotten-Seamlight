@@ -11,6 +11,7 @@ namespace Shards.Editor.Generation
             MainSceneGenerator.Generate();
             ProjectSetup.Apply();
             Characters.CharacterRigGenerator.Generate();
+            RenderingProjectSetup.Apply();
         }
     }
 }
