@@ -1,0 +1,21 @@
+{
+  "followCoefficient": 0.6,
+  "minMultiplier": 0.75,
+  "maxMultiplier": 1.5,
+  "bossFollowCoefficient": 0.3,
+  "hardMultiplier": 1.6,
+  "layers": [
+    {
+      "layer": 1,
+      "rooms": [
+        { "expectedPower": 100, "baseBudget": 50 },
+        { "expectedPower": 125, "baseBudget": 56 },
+        { "expectedPower": 150, "baseBudget": 62 },
+        { "expectedPower": 175, "baseBudget": 68 },
+        { "expectedPower": 200, "baseBudget": 74 },
+        { "expectedPower": 225, "baseBudget": 80 }
+      ],
+      "boss": { "expectedPower": 250 }
+    }
+  ]
+}

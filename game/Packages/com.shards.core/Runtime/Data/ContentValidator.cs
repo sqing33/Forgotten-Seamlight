@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Shards.Core.Combat;
+using Shards.Core.Difficulty;
 using Shards.Core.Localization;
 
 namespace Shards.Core.Data
@@ -49,6 +50,7 @@ namespace Shards.Core.Data
             }
 
             CheckConfig(database, localization, CombatConfig.FileName, database.Combat, issues);
+            CheckConfig(database, localization, DifficultyConfig.FileName, database.Difficulty, issues);
         }
 
         private static void CheckConfig(ContentDatabase database, LocalizationTable localization, string fileName, IContentConfig config, List<ContentIssue> issues)

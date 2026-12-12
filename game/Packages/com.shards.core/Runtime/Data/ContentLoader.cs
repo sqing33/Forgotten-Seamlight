@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Shards.Core.Combat;
+using Shards.Core.Difficulty;
 using Shards.Core.Localization;
 
 namespace Shards.Core.Data
@@ -54,6 +55,7 @@ namespace Shards.Core.Data
             }
 
             database.Combat = ReadConfig<CombatConfig>(source, CombatConfig.FileName, serializer, issues);
+            database.Difficulty = ReadConfig<DifficultyConfig>(source, DifficultyConfig.FileName, serializer, issues);
 
             LocalizationTable localization = LoadFallbackLocalization(source, issues);
             ContentValidator.Validate(database, localization, behaviors, issues);
