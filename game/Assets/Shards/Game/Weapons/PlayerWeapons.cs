@@ -36,6 +36,8 @@ namespace Shards.Game.Weapons
         private ForcedMove _lunge;
         private bool _activeEntered;
         private bool _specialHeld;
+        private MeleeWeaponPresenter _presenter;
+        private WeaponCombatFeedback _feedback;
 
         /// <summary>手持武器的一次攻击开始(连击的一段、一枪、武器技能)。</summary>
         public event Action<WeaponInstance, AttackRunner> AttackStarted;
@@ -54,6 +56,27 @@ namespace Shards.Game.Weapons
         /// 没有立刻生效不等于没有效果:连击的下一段会被规则核心缓冲。
         /// </summary>
         public event Action<AttackAction, bool> OperationPressed;
+
+        /// <summary>换到了另一把武器(换武动作走完、拾取或替换):参数是新的手持武器,没有武器时为空。</summary>
+        public event Action<WeaponInstance> HeldWeaponChanged;
+
+        /// <summary>近战武器的挥砍动作与刀光轨迹(任务 8.6)。</summary>
+        public MeleeWeaponPresenter Presentation => _presenter;
+
+        /// <summary>命中反馈:特效、顿帧、击杀、受击提示与镜头震动(任务 8.7)。</summary>
+        public WeaponCombatFeedback Feedback => _feedback;
+
+        /// <summary>
+        /// 近战目标辅助的最大偏角(度,design.md D9):一次近战攻击的判定里一个目标都没有、
+        /// 而正前方这个角度内有一个敌人时,把这一次的判定方向轻轻转过去。0 表示关闭。
+        /// </summary>
+        public float MeleeAssistMaxAngle = 20f;
+
+        /// <summary>近战目标辅助的最远距离(米):超过它的敌人不会被辅助瞄准吸过去。</summary>
+        public float MeleeAssistMaxDistance = 4f;
+
+        /// <summary>是否正在换武动作中:期间不能攻击,但可以移动和闪避(weapons 规格"手动切换武器")。</summary>
+        public bool IsSwapping => Inventory.IsSwapping;
 
         /// <summary>玩家的武器与构筑(规则核心)。</summary>
         public PlayerBuild Build { get; private set; }
@@ -82,6 +105,15 @@ namespace Shards.Game.Weapons
             _subscriptions.Subscribe<AttackStartedEvent>(OnAttackStarted);
             _subscriptions.Subscribe<AttackPhaseChangedEvent>(OnAttackPhaseChanged);
             _subscriptions.Subscribe<AttackEndedEvent>(OnAttackEnded);
+            _subscriptions.Subscribe<HeldWeaponChangedEvent>(OnHeldWeaponChanged);
+
+            // 挥砍动作、刀光与命中反馈跟着武器运行时走:它们只看武器和结算事件,不判断视角档位(design.md D6、D9)。
+            _presenter = gameObject.AddComponent<MeleeWeaponPresenter>();
+            _presenter.Initialize(character, this);
+            _feedback = gameObject.AddComponent<WeaponCombatFeedback>();
+            _feedback.Initialize(character, world);
+            ApplyHeldWeaponModel();
+
             world.AddTickable(this);
         }
 
@@ -170,6 +202,52 @@ namespace Shards.Game.Weapons
             {
                 UseSkill();
             }
+
+            UpdateWeaponSwitching(input);
+            UpdateActiveSkills(input);
+        }
+
+        /// <summary>
+        /// 换武的输入(weapons 规格"手动切换武器"):滚轮按栏位顺序换,数字键按栏位直接选。
+        /// 换武动作的时长、期间不能攻击、能移动和闪避都是规则核心的事;这里只把按键交过去。
+        /// 没有"自动换武":手里没武器时拿起第一把是拾取,不是替玩家换。
+        /// </summary>
+        private void UpdateWeaponSwitching(Input.ShardsInput input)
+        {
+            if (input.NextWeapon.WasPressedThisFrame())
+            {
+                Inventory.SwitchNext();
+            }
+            else if (input.PreviousWeapon.WasPressedThisFrame())
+            {
+                Inventory.SwitchPrevious();
+            }
+
+            var slots = input.WeaponSlots;
+            for (var i = 0; i < slots.Length; i++)
+            {
+                if (slots[i].WasPressedThisFrame())
+                {
+                    Inventory.SwitchTo(i);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 主动技能的两个固定按键(任务 8.8):槽位 1、2。"指向遵循当前档位的瞄准"由规则核心的行为决定——
+        /// 冲击波以自身为圆心,飞刃沿 <see cref="Views.AimState"/> 掷出,所以这里同样只交按键,不知道档位。
+        /// </summary>
+        private void UpdateActiveSkills(Input.ShardsInput input)
+        {
+            if (input.ActiveSkill1.WasPressedThisFrame())
+            {
+                Build.Skills.TryUse(0);
+            }
+
+            if (input.ActiveSkill2.WasPressedThisFrame())
+            {
+                Build.Skills.TryUse(1);
+            }
         }
 
         private void OnDisable()
@@ -225,7 +303,27 @@ namespace Shards.Game.Weapons
         {
             var actor = _character.Combat;
             var pose = AttackPose.FromActor(actor);
-            _world.HitQuery.Collect(weapon.GetHitShape(attack.Def), pose, actor, _candidates);
+            var shape = weapon.GetHitShape(attack.Def);
+            var landed = ResolveMeleeCandidates(attack, weapon, shape, pose);
+
+            // 近战目标辅助(design.md D9):这一次的判定里一个敌人都没有,而瞄准方向附近就有近处的敌人时,
+            // 把这一次的判定方向轻轻转过去。只在完全没打到时补一次,不会让"没瞄到"变成"随便乱打"。
+            if (landed == 0 && MeleeAssistMaxAngle > 0f)
+            {
+                var assisted = AssistedPose(pose);
+                if (assisted.HasValue)
+                {
+                    ResolveMeleeCandidates(attack, weapon, shape, assisted.Value);
+                }
+            }
+        }
+
+        /// <summary>按一个摆放做判定查询并结算,返回打中敌人的个数。</summary>
+        private int ResolveMeleeCandidates(AttackRunner attack, WeaponInstance weapon, HitShapeDef shape, AttackPose pose)
+        {
+            var actor = _character.Combat;
+            var landed = 0;
+            _world.HitQuery.Collect(shape, pose, actor, _candidates);
             for (var i = 0; i < _candidates.Count; i++)
             {
                 var candidate = _candidates[i];
@@ -246,6 +344,7 @@ namespace Shards.Game.Weapons
                 var result = _world.ResolveHit(weapon.CreateHit(target.Unit), candidate.Point, direction);
                 if (result.Outcome != HitOutcome.IgnoredFriendly && result.Outcome != HitOutcome.NoEffect)
                 {
+                    landed++;
                     HitLanded?.Invoke(new HitDelivery(result, candidate.Point, direction.normalized, target, actor));
                 }
 
@@ -257,6 +356,61 @@ namespace Shards.Game.Weapons
             }
 
             _candidates.Clear();
+            return landed;
+        }
+
+        /// <summary>
+        /// 近处、瞄准方向附近有没有敌人。有就返回一个把判定方向转向它的摆放,没有就返回空。
+        /// 转向的角度不超过 <see cref="MeleeAssistMaxAngle"/>,距离不超过 <see cref="MeleeAssistMaxDistance"/>。
+        /// </summary>
+        private AttackPose? AssistedPose(AttackPose pose)
+        {
+            CombatActor best = null;
+            var bestAngle = float.MaxValue;
+            var origin = pose.Origin;
+            var actors = _world.Actors;
+            for (var i = 0; i < actors.Count; i++)
+            {
+                var target = actors[i];
+                if (target == null || target.IsDead || target.Faction == _character.Combat.Faction)
+                {
+                    continue;
+                }
+
+                var toTarget = target.Center - origin;
+                if (toTarget.sqrMagnitude < 1e-6f || toTarget.magnitude > MeleeAssistMaxDistance)
+                {
+                    continue;
+                }
+
+                var angle = Vector3.Angle(pose.Direction, toTarget);
+                if (angle > MeleeAssistMaxAngle || angle >= bestAngle)
+                {
+                    continue;
+                }
+
+                best = target;
+                bestAngle = angle;
+            }
+
+            if (best == null)
+            {
+                return null;
+            }
+
+            var direction = (best.Center - origin).normalized;
+            var planar = direction;
+            planar.y = 0f;
+            if (planar.sqrMagnitude < 1e-6f)
+            {
+                planar = pose.PlanarDirection;
+            }
+            else
+            {
+                planar.Normalize();
+            }
+
+            return new AttackPose(pose.BasePosition, origin, direction, planar);
         }
 
         private void OnAttackStarted(AttackStartedEvent evt)
@@ -286,6 +440,33 @@ namespace Shards.Game.Weapons
             }
 
             AttackStarted?.Invoke(weapon, runner);
+        }
+
+        /// <summary>
+        /// 换武走完、拾取或替换换了一把手持武器:换上对应的手持模型(任务 8.5)。
+        /// 模型是同一个挂架里的东西(design.md D9),挂点在手上还是在视图锚点上由镜头装置决定。
+        /// </summary>
+        private void OnHeldWeaponChanged(HeldWeaponChangedEvent evt)
+        {
+            ApplyHeldWeaponModel();
+            HeldWeaponChanged?.Invoke(evt.Current);
+        }
+
+        /// <summary>按手持武器的类别换手持模型。</summary>
+        private void ApplyHeldWeaponModel()
+        {
+            if (_character == null || _character.Avatar == null)
+            {
+                return;
+            }
+
+            var held = Held;
+            if (held == null)
+            {
+                return;
+            }
+
+            _character.Avatar.SetHeldWeapon(held.Category == WeaponCategory.Ranged ? Characters.HeldWeaponKind.Gun : Characters.HeldWeaponKind.Sword);
         }
 
         private void OnAttackPhaseChanged(AttackPhaseChangedEvent evt)
