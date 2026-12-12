@@ -103,14 +103,15 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 闪避冷却叠满所有缩短效果之后仍然长于闪避动作本身()
+        public void 闪避后摇叠满所有缩短效果之后仍然留有后摇()
         {
             DodgeConfig dodge = _content.Combat.Dodge;
-            BoonDef boon = _content.Boons.Get("boon.dodge_cooldown");
-            float cooldown = dodge.Cooldown * (1f - boon.GetLevelValue(boon.MaxLevel, "cooldownReduction"));
-            cooldown *= 1f - _content.Tags.Get("tag.wind").Resonances[0].GetValue("dodgeCooldownReduction");
+            BoonDef boon = _content.Boons.Get("boon.dodge_recovery");
+            float recovery = dodge.Recovery * (1f - boon.GetLevelValue(boon.MaxLevel, "recoveryReduction"));
+            recovery *= 1f - _content.Tags.Get("tag.wind").Resonances[0].GetValue("dodgeRecoveryReduction");
 
-            Assert.Greater(cooldown, dodge.Duration);
+            Assert.Greater(recovery, 0f, "后摇不会被缩没:闪避始终是带后摇的完整动作");
+            Assert.Less(recovery, dodge.Recovery);
         }
 
         [Test]
@@ -467,14 +468,16 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 闪避冷却_缩短闪避的冷却()
+        public void 闪避后摇缩短_缩短闪避的后摇_前摇与无敌位移不变()
         {
-            BoonDef def = AcquireBoon("boon.dodge_cooldown", 2);
+            BoonDef def = AcquireBoon("boon.dodge_recovery", 2);
+            DodgeConfig dodge = _h.Combat.Config.Dodge;
 
             Assert.AreEqual(DodgeResult.Started, _h.Player.Dodge.TryStart());
 
-            float expected = _h.Combat.Config.Dodge.Cooldown * (1f - def.GetLevelValue(2, "cooldownReduction"));
-            Assert.AreEqual(expected, _h.Player.Dodge.Cooldown.CurrentDuration, 1e-4f);
+            float expected = dodge.Recovery * (1f - def.GetLevelValue(2, "recoveryReduction"));
+            Assert.AreEqual(expected, _h.Player.Dodge.RecoveryDuration, 1e-4f);
+            Assert.AreEqual(dodge.Windup + dodge.Active + expected, _h.Player.Dodge.TotalDuration, 1e-4f);
         }
 
         [Test]

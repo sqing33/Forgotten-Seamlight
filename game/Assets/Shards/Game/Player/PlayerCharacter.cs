@@ -1,10 +1,12 @@
 using System;
+using Shards.Core.Build;
 using Shards.Core.Combat;
 using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Interaction;
 using Shards.Game.Movement;
 using Shards.Game.Views;
+using Shards.Game.Weapons;
 using UnityEngine;
 
 namespace Shards.Game.Player
@@ -30,6 +32,12 @@ namespace Shards.Game.Player
 
         /// <summary>角色在场景里的战斗单位(受击、死亡、击退的事件在它上面)。</summary>
         public CombatActor Combat { get; private set; }
+
+        /// <summary>武器运行时:三个固定按键对应手持武器的普攻、专属动作、武器技能,并做近战的判定查询。</summary>
+        public PlayerWeapons Weapons { get; private set; }
+
+        /// <summary>角色的武器与构筑(规则核心):武器库存、模组、遗物、加成、主动技能。</summary>
+        public PlayerBuild Build => Weapons.Build;
 
         /// <summary>角色在规则核心里的战斗单位:生命、无敌标记、闪避、格挡、状态效果。</summary>
         public CombatUnit Unit => Combat.Unit;
@@ -73,7 +81,7 @@ namespace Shards.Game.Player
         /// <summary>身体中心。</summary>
         public Vector3 Center => transform.position + Vector3.up * (Config.Body.Height * 0.5f);
 
-        internal void Initialize(PlayerConfig config, ShardsInput input, CharacterMotor motor, PlayerController controller, PlayerAvatar avatar, Interactor interactor, CombatActor combat, IGameplayView view)
+        internal void Initialize(PlayerConfig config, ShardsInput input, CharacterMotor motor, PlayerController controller, PlayerAvatar avatar, Interactor interactor, CombatActor combat, PlayerWeapons weapons, IGameplayView view)
         {
             Config = config ?? throw new ArgumentNullException(nameof(config));
             Input = input ?? throw new ArgumentNullException(nameof(input));
@@ -82,6 +90,7 @@ namespace Shards.Game.Player
             Avatar = avatar;
             Interactor = interactor;
             Combat = combat ? combat : throw new ArgumentNullException(nameof(combat));
+            Weapons = weapons ? weapons : throw new ArgumentNullException(nameof(weapons));
             View = view;
         }
 

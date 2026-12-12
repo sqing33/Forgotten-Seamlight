@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using Shards.Core.Build;
 using Shards.Core.Combat;
 using Shards.Core.Data;
 using Shards.Core.Events;
 using Shards.Core.Localization;
 using Shards.Core.Randomness;
+using Shards.Game.Weapons;
 using UnityEngine;
 
 namespace Shards.Game.Combat
@@ -88,17 +90,31 @@ namespace Shards.Game.Combat
         /// <summary>玩家角色;还没有创建或已经销毁时为空。</summary>
         public CombatActor Player { get; private set; }
 
+        /// <summary>
+        /// 玩家的武器与构筑(规则核心的 <see cref="PlayerBuild"/>):武器库存、模组、遗物、加成、主动技能、共鸣。
+        /// 随玩家的战斗单位一起建立,每帧紧跟在玩家的战斗单位之后推进;没有玩家时为空。
+        /// </summary>
+        public PlayerBuild Build { get; private set; }
+
+        /// <summary>判定形状的重叠查询(design.md D8):玩家的武器和敌人的攻击都用它。</summary>
+        public HitShapeQuery HitQuery { get; private set; }
+
         /// <summary>场景里登记着的战斗单位。</summary>
         public IReadOnlyList<CombatActor> Actors => _actors;
 
         /// <summary>规则状态累计推进了多少秒游戏时间。</summary>
         public float Elapsed { get; private set; }
 
-        public void Initialize(ContentLoadResult content, ulong combatSeed)
+        public void Initialize(ContentLoadResult content, ulong combatSeed, CombatQueryConfig queryConfig)
         {
             if (content == null)
             {
                 throw new ArgumentNullException(nameof(content));
+            }
+
+            if (queryConfig == null)
+            {
+                throw new ArgumentNullException(nameof(queryConfig));
             }
 
             if (Context != null)
@@ -108,6 +124,7 @@ namespace Shards.Game.Combat
 
             Content = content.Database;
             Localization = content.Localization;
+            HitQuery = new HitShapeQuery(queryConfig);
             Context = new CombatContext(content.Database, CoreBehaviors.CreateRegistry(), new RunRandom(combatSeed).Combat, null);
             _afterHit = Context.Bus.Subscribe<AfterHitEvent>(OnAfterHit, this);
             _killed = Context.Bus.Subscribe<UnitKilledEvent>(OnUnitKilled, this);
@@ -145,6 +162,7 @@ namespace Shards.Game.Combat
         {
             var actor = Attach(root, Context.CreatePlayer(unitId, maxHealth), localCenter);
             Player = actor;
+            Build = new PlayerBuild(Context, actor.Unit);
             return actor;
         }
 
@@ -154,6 +172,7 @@ namespace Shards.Game.Combat
             if (ReferenceEquals(Player, actor))
             {
                 Player = null;
+                Build = null;
             }
         }
 
@@ -197,11 +216,24 @@ namespace Shards.Game.Combat
             }
 
             var result = Context.Hits.Resolve(request);
-            if (result.Outcome == HitOutcome.IgnoredFriendly || result.Outcome == HitOutcome.NoEffect)
+            Deliver(result, point, direction);
+            return result;
+        }
+
+        /// <summary>
+        /// 把一次已经由规则核心结算过的命中落到场景里:按攻击方向击退目标,并发出带空间信息的 <see cref="HitResolved"/>。
+        /// 规则核心自己结算的命中(例如范围效果请求的 <c>ApplyTo</c>)用它补上空间这一半;
+        /// 友伤规则不允许、目标已死亡或被取消的不做任何事。
+        /// </summary>
+        public void Deliver(HitResult result, Vector3 point, Vector3 direction)
+        {
+            if (result == null || result.Outcome == HitOutcome.IgnoredFriendly || result.Outcome == HitOutcome.NoEffect)
             {
-                return result;
+                return;
             }
 
+            direction = direction.sqrMagnitude > 1e-6f ? direction.normalized : Vector3.forward;
+            var target = ActorOf(result.Hit.Target);
             if (target != null && result.Knockback > 0f)
             {
                 var push = new Vector3(direction.x, 0f, direction.z);
@@ -211,8 +243,7 @@ namespace Shards.Game.Combat
                 }
             }
 
-            HitResolved?.Invoke(new HitDelivery(result, point, direction, target, ActorOf(request.Attacker)));
-            return result;
+            HitResolved?.Invoke(new HitDelivery(result, point, direction, target, ActorOf(result.Hit.Attacker)));
         }
 
         /// <summary>规则核心的战斗单位对应的场景物体;没有或已经销毁时为空。</summary>
@@ -241,6 +272,11 @@ namespace Shards.Game.Combat
                 if (actor != null)
                 {
                     actor.Unit.Tick(deltaTime);
+                    if (ReferenceEquals(actor, Player) && Build != null)
+                    {
+                        // 武器、冷却、有时限的物品效果紧跟在玩家的战斗单位之后推进。
+                        Build.Tick(deltaTime);
+                    }
                 }
             }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Shards.Core.Combat;
+using Shards.Core.Stats;
 using Shards.Game.Movement;
 using UnityEngine;
 
@@ -128,18 +129,21 @@ namespace Shards.Game.Player
         /// <summary>这一帧读到的移动输入(x 向右,y 向前),长度不超过 1。</summary>
         public Vector2 MoveInput { get; private set; }
 
-        /// <summary>是否正在闪避动作中(规则核心的闪避状态)。</summary>
+        /// <summary>是否正在闪避动作中(规则核心的闪避状态):前摇、带无敌的位移、后摇都算。</summary>
         public bool IsDodging => _character != null && _character.Unit.Dodge.IsDodging;
 
         /// <summary>当前生效的强制位移(闪避、突进、击退);没有时为空。</summary>
         public ForcedMove CurrentForcedMove => _forced;
 
-        /// <summary>当前生效的移动速度系数:全部请求的系数相乘,没有请求时是 1。</summary>
+        /// <summary>
+        /// 当前生效的移动速度系数:全部请求的系数相乘,再乘上闪避动作给的倍率(后摇期间减速,取自 combat.json);
+        /// 都没有时是 1。
+        /// </summary>
         public float SpeedScale
         {
             get
             {
-                var scale = 1f;
+                var scale = _character.Unit.Dodge.MoveSpeedScale;
                 foreach (var request in _speedRequests)
                 {
                     scale *= request.Multiplier;
@@ -149,8 +153,11 @@ namespace Shards.Game.Player
             }
         }
 
-        /// <summary>当前的目标移动速度(米/秒):基础速度乘以速度系数。</summary>
-        public float CurrentMoveSpeed => _character.Config.Movement.MoveSpeed * SpeedScale;
+        /// <summary>
+        /// 当前的目标移动速度(米/秒):角色"移动速度"属性的当前值(基础值来自角色配置,物品、共鸣、瞄准等以修正器改变它)
+        /// 乘以速度系数。
+        /// </summary>
+        public float CurrentMoveSpeed => _character.Unit.Stats.Get(StatIds.MoveSpeed) * SpeedScale;
 
         internal void Initialize(PlayerCharacter character, CharacterMotor motor)
         {
@@ -185,13 +192,15 @@ namespace Shards.Game.Player
         /// 武器运行时(任务 8.1)按攻击时间轴的阶段调用它。
         /// </summary>
         /// <param name="timelineScale">
-        /// 这次攻击的时间轴给的移动速度倍率(<c>AttackTimelineDef.MoveSpeedScale</c>,1 表示时间轴没有额外要求)。
-        /// 实际系数取它与角色配置里的攻击减速系数中较小的那个:规格要求的"攻击时减速"始终成立,
-        /// 个别攻击可以在数据里减得更多,两处不会相乘叠加。
+        /// 这次攻击的时间轴给的移动速度倍率(<c>AttackTimelineDef.MoveSpeedScale</c>)。时间轴写了减速(小于 1)时就用它的值——
+        /// 武器数据是这个数字的出处;时间轴没有写(等于 1)时用角色配置里的缺省攻击减速系数,
+        /// 这样规格要求的"攻击时减速"始终成立,两处也不会相乘叠加。
         /// </param>
         public MoveSpeedRequest BeginAttackSlowdown(float timelineScale = 1f)
         {
-            var multiplier = Mathf.Min(_character.Config.Movement.AttackMoveSpeedMultiplier, Mathf.Max(0f, timelineScale));
+            var multiplier = timelineScale < 1f
+                ? Mathf.Max(0f, timelineScale)
+                : _character.Config.Movement.AttackMoveSpeedMultiplier;
             return RequestSpeedScale(multiplier, "attack");
         }
 
@@ -221,8 +230,10 @@ namespace Shards.Game.Player
         }
 
         /// <summary>
-        /// 闪避(player-character 规格"闪避"):能不能闪由规则核心决定——冷却、当前动作此刻能否被闪避取消、是否失去控制;
-        /// 闪得成时无敌时间和冷却也由它开始计。这里只负责位移:有移动输入朝输入方向,没有就朝角色背后。
+        /// 闪避(player-character 规格"闪避"):能不能闪由规则核心决定——上一次闪避的动作是否已经结束、
+        /// 当前动作此刻能否被闪避取消、是否失去控制;闪避没有冷却。闪得成时前摇、带无敌的位移、后摇也由它计时。
+        /// 这里只负责位移:有移动输入朝输入方向,没有就朝角色背后;前摇期间站定,位移在"带无敌的位移"那一段里走完,
+        /// 后摇期间恢复普通移动(按数据减速)。
         /// </summary>
         public DodgeResult TryDodge()
         {
@@ -296,7 +307,7 @@ namespace Shards.Game.Player
             return basis.IsValid ? basis.ToWorld(MoveInput) : Vector3.zero;
         }
 
-        /// <summary>闪避位移的进度跟着规则核心的闪避计时走:它说闪避结束了,位移也就结束。</summary>
+        /// <summary>闪避位移的进度跟着规则核心的闪避阶段走:前摇时站定,位移阶段按它的进度走,进入后摇时位移结束。</summary>
         private void UpdateDodgeMove()
         {
             if (_dodgeMove == null)
@@ -311,14 +322,23 @@ namespace Shards.Game.Player
             }
 
             var dodge = _character.Unit.Dodge;
-            if (dodge.IsDodging)
+            switch (dodge.Phase)
             {
-                _dodgeMove.SetProgress(dodge.Elapsed / dodge.Config.Duration);
-                return;
+                case DodgePhase.Windup:
+                    return;
+                case DodgePhase.Active:
+                    _dodgeMove.SetProgress(dodge.PhaseProgress);
+                    return;
+                case DodgePhase.Recovery:
+                    // 位移阶段走完了:把剩下的距离补齐。
+                    _dodgeMove.End(true);
+                    break;
+                default:
+                    // 整个动作已经结束。正常走完时补齐距离;被硬直、冻结或死亡打断时就地停下。
+                    _dodgeMove.End(_character.Unit.CanAct);
+                    break;
             }
 
-            // 正常结束时把剩下的距离走完;被硬直、冻结或死亡打断时就地停下。
-            _dodgeMove.End(_character.Unit.CanAct);
             _dodgeMove = null;
         }
 

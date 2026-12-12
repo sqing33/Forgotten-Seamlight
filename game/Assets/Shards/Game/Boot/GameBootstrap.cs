@@ -6,10 +6,12 @@ using Shards.Game.Flow;
 using Shards.Game.Input;
 using Shards.Game.Interaction;
 using Shards.Game.Movement;
+using Shards.Game.Projectiles;
 using Shards.Game.Screenshots;
 using Shards.Game.Settings;
 using Shards.Game.Timing;
 using Shards.Game.Views;
+using Shards.Game.Weapons;
 using UnityEngine;
 
 namespace Shards.Game.Boot
@@ -63,6 +65,15 @@ namespace Shards.Game.Boot
         /// </summary>
         public CombatWorld Combat { get; private set; }
 
+        /// <summary>判定调试显示(design.md D8):画出判定形状和阶段条,可以开关。</summary>
+        public AttackDebugOverlay AttackDebug { get; private set; }
+
+        /// <summary>
+        /// 对象池化的投射物系统(design.md D8):响应规则核心的生成投射物与范围效果请求;敌人的投射物直接调用它发射;
+        /// 清房时用它清除场上的投射物。
+        /// </summary>
+        public ProjectileSystem Projectiles { get; private set; }
+
         /// <summary>统一的位移入口(design.md D6):角色、敌人、投射物的位移都从这里过。</summary>
         public DisplacementEntry Displacement { get; private set; }
 
@@ -103,8 +114,12 @@ namespace Shards.Game.Boot
             TimeControl = new TimeController();
             Tuning = new GameTuning();
             Combat = CreateCombat(content);
+            AttackDebug = Combat.gameObject.AddComponent<AttackDebugOverlay>();
+            AttackDebug.Initialize(Combat, Tuning.AttackDebug);
+            AttackDebug.Visible = Options.DebugAttacks;
             Input = ShardsInput.Load();
             Displacement = new DisplacementEntry();
+            Projectiles = CreateProjectiles();
             Interactions = new InteractionRegistry();
             Settings = new GameSettings(Tuning.Settings);
             MainCamera = CreateMainCamera();
@@ -178,6 +193,15 @@ namespace Shards.Game.Boot
             }
         }
 
+        private ProjectileSystem CreateProjectiles()
+        {
+            var projectilesObject = new GameObject("Projectiles");
+            projectilesObject.transform.SetParent(transform, false);
+            var projectiles = projectilesObject.AddComponent<ProjectileSystem>();
+            projectiles.Initialize(Combat, Displacement, Tuning.Projectiles);
+            return projectiles;
+        }
+
         private CombatWorld CreateCombat(ContentLoadResult content)
         {
             var combatObject = new GameObject("Combat");
@@ -186,7 +210,7 @@ namespace Shards.Game.Boot
 
             // 战斗内随机(暴击等)不参与种子复现保证(design.md D5);没有指定种子时按启动时刻取一个。
             var seed = Options.Seed.HasValue ? unchecked((ulong)Options.Seed.Value) : unchecked((ulong)DateTime.UtcNow.Ticks);
-            combat.Initialize(content, seed);
+            combat.Initialize(content, seed, Tuning.HitQuery);
             combat.PlayerDied += OnPlayerDied;
             return combat;
         }

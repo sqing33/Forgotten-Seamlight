@@ -8,7 +8,7 @@ namespace Shards.Game.Player
     /// 规格给了数字的用规格的,没给具体数字的(移动速度、重力等)取能满足规格场景的起始值。
     /// </summary>
     /// <remarks>
-    /// 战斗规则的数值(闪避的时长、无敌时间与冷却,受击保护,韧性,暴击等)不在这里:它们只有
+    /// 战斗规则的数值(闪避的前摇、无敌位移与后摇,受击保护,韧性,暴击等)不在这里:它们只有
     /// <c>StreamingAssets/Data/combat.json</c> 这一个出处,经规则核心的 <c>CombatConfig</c> 读出。
     /// </remarks>
     public sealed class PlayerConfig
@@ -107,11 +107,11 @@ namespace Shards.Game.Player
     }
 
     /// <summary>
-    /// 闪避在空间上的部分。时长、无敌时间和冷却是规则,在 combat.json 的 dodge 一节。
+    /// 闪避在空间上的部分。前摇、带无敌的位移、后摇各多长,后摇时能做什么,都是规则,在 combat.json 的 dodge 一节。
     /// </summary>
     public sealed class PlayerDodgeConfig
     {
-        /// <summary>一次闪避位移的距离(米),在规则给的闪避时长内走完。</summary>
+        /// <summary>一次闪避位移的距离(米),在规则给的"带无敌的位移"那一段时间里走完。</summary>
         public float Distance = 4.5f;
     }
 

@@ -7,8 +7,9 @@ using UnityEngine.TestTools;
 namespace Shards.Tests
 {
     /// <summary>
-    /// 任务 6.4:闪避的位移与方向(有输入朝输入方向,无输入朝背后),接上规则核心的无敌、冷却与取消收招。
-    /// 对应 player-character 规格"闪避"。无敌时间、冷却、闪避时长取自 combat.json,位移距离取自角色配置。
+    /// 任务 6.4、2.9:闪避的位移与方向(有输入朝输入方向,无输入朝背后),接上规则核心的闪避动作——
+    /// 很短的前摇、带无敌的位移、后摇,没有冷却,可以取消普攻的收招。对应 player-character 规格"闪避"的四个场景。
+    /// 各阶段的时长、后摇期间能做什么取自 combat.json,位移距离取自角色配置。
     /// </summary>
     public sealed class PlayerDodgeTests : GameplayTestBase
     {
@@ -16,6 +17,8 @@ namespace Shards.Tests
         private const float EnemyDamage = 10f;
 
         private DodgeConfig Rules => Combat.Config.Dodge;
+
+        private DodgeState Dodge => Player.Unit.Dodge;
 
         /// <summary>player-character"闪避"/场景"闪避穿过攻击":敌人的攻击在闪避的无敌时间内命中角色,角色不受伤害。</summary>
         [UnityTest]
@@ -28,75 +31,130 @@ namespace Shards.Tests
             Combat.Bus.Subscribe<AttackEvadedEvent>(_ => evaded++, this);
             var fullHealth = Player.Health;
 
-            Press(Keyboard.leftShiftKey);
-            yield return null;
-            Release(Keyboard.leftShiftKey);
-            yield return null;
+            yield return Tap(Keyboard.leftShiftKey);
             Assert.That(Player.Controller.IsDodging, Is.True, "按下闪避键后角色应该开始闪避。");
+
+            // 走过很短的前摇,进入带无敌的位移。
+            yield return WaitUntilPhase(DodgePhase.Active);
             Assert.That(Player.Unit.IsInvincible, Is.True);
 
             // 无敌时间的中段挨一下:不受伤害,攻击被判定为躲开。
-            yield return WaitGameSeconds(Rules.InvincibleDuration * 0.5f);
+            yield return WaitGameSeconds(Rules.Active * 0.5f);
+            Assert.That(Dodge.Phase, Is.EqualTo(DodgePhase.Active));
             var duringDodge = Strike(enemy, Player.Unit, EnemyDamage);
             Assert.That(duringDodge.Outcome, Is.EqualTo(HitOutcome.PassedThrough));
             Assert.That(duringDodge.AttackContinues, Is.True, "攻击穿过角色而不消失。");
             Assert.That(Player.Health, Is.EqualTo(fullHealth), "无敌时间内不应该受到伤害。");
             Assert.That(evaded, Is.EqualTo(1));
 
-            // 无敌时间过去之后同样的攻击照常造成伤害:无敌来自闪避,不是别的什么。
-            yield return WaitGameSeconds(Rules.InvincibleDuration);
-            Assert.That(Player.Unit.IsInvincible, Is.False, "无敌时间按数据表里的时长结束。");
+            // 位移结束、进入后摇之后同样的攻击照常造成伤害:无敌只属于位移那一段。
+            yield return WaitUntilPhase(DodgePhase.Recovery);
+            Assert.That(Player.Unit.IsInvincible, Is.False, "后摇不无敌。");
             var afterDodge = Strike(enemy, Player.Unit, EnemyDamage);
             Assert.That(afterDodge.Outcome, Is.EqualTo(HitOutcome.Damaged));
             Assert.That(Player.Health, Is.EqualTo(fullHealth - EnemyDamage));
         }
 
-        /// <summary>player-character"闪避"/场景"闪避有冷却":闪避结束后立即再按闪避键,冷却结束前不会再次闪避。</summary>
+        /// <summary>player-character"闪避"/场景"后摇结束前不能再次闪避":在闪避的后摇阶段再次按闪避键,后摇结束前不会再次闪避。</summary>
         [UnityTest]
-        public IEnumerator Dodge_PressedAgainRightAfterDodging_DoesNotDodgeUntilTheCooldownEnds()
+        public IEnumerator Dodge_PressedAgainDuringTheRecovery_DoesNotDodgeBeforeTheRecoveryEnds()
         {
             SpawnPlayerWithFixedCamera(CameraYaw);
             yield return WaitUntilGrounded();
             var dodges = 0;
-            var rejected = 0;
             Player.Controller.Dodged += _ => dodges++;
-            Combat.Bus.Subscribe<CooldownRejectedEvent>(evt => rejected += evt.Cooldown.Key == CooldownKeys.Dodge ? 1 : 0, this);
+            var start = Player.Position;
 
-            var startedAt = Time.time;
             yield return Tap(Keyboard.leftShiftKey);
             Assert.That(dodges, Is.EqualTo(1));
 
-            // 等闪避动作结束。
-            while (Player.Controller.IsDodging)
+            // 位移阶段里再按也没用。
+            yield return WaitUntilPhase(DodgePhase.Active);
+            yield return Tap(Keyboard.leftShiftKey);
+            Assert.That(dodges, Is.EqualTo(1), "位移期间不能再次闪避。");
+
+            // 后摇阶段里反复按闪避键:后摇结束前一次都不会再闪。
+            yield return WaitUntilPhase(DodgePhase.Recovery);
+            var presses = 0;
+            while (Dodge.IsRecovering && Dodge.PhaseDuration - Dodge.PhaseTime > FrameSeconds * 2.5f)
+            {
+                yield return Tap(Keyboard.leftShiftKey);
+                presses++;
+                Assert.That(Dodge.IsRecovering, Is.True);
+                Assert.That(dodges, Is.EqualTo(1), "后摇结束前不会再次闪避。");
+                Assert.That(Player.Unit.IsInvincible, Is.False, "被拒绝的闪避不给无敌。");
+                Assert.That(Player.Controller.CurrentForcedMove, Is.Null, "后摇期间没有新的闪避位移。");
+            }
+
+            Assert.That(presses, Is.GreaterThanOrEqualTo(3), "前提:后摇阶段里确实按了好几次。");
+
+            // 整个过程只有一次闪避,只走出一次闪避的距离(没有方向输入,后摇期间也没有移动)。
+            yield return WaitGameSeconds(Rules.TotalDuration);
+            Assert.That(dodges, Is.EqualTo(1));
+            Assert.That(Planar(Player.Position - start).magnitude, Is.EqualTo(Player.Config.Dodge.Distance).Within(0.02f));
+        }
+
+        /// <summary>player-character"闪避"/场景"动作结束即可再次闪避":闪避的后摇刚结束时按闪避键,角色立即再次闪避,不需要等待任何额外的冷却。</summary>
+        [UnityTest]
+        public IEnumerator Dodge_PressedRightWhenTheRecoveryEnds_DodgesAgainImmediatelyWithNoCooldown()
+        {
+            SpawnPlayerWithFixedCamera(CameraYaw);
+            yield return WaitUntilGrounded();
+            var dodges = 0;
+            Player.Controller.Dodged += _ => dodges++;
+            var rejectedForCooldown = 0;
+            Combat.Bus.Subscribe<CooldownRejectedEvent>(_ => rejectedForCooldown++, this);
+            var start = Player.Position;
+
+            var firstAt = Time.time;
+            yield return Tap(Keyboard.leftShiftKey);
+            Assert.That(dodges, Is.EqualTo(1));
+
+            // 等到整个动作(前摇、位移、后摇)刚结束的那一帧。
+            while (Dodge.IsDodging)
             {
                 yield return null;
             }
 
-            Assert.That(Time.time - startedAt, Is.EqualTo(Rules.Duration).Within(FrameSeconds * 3f), "闪避动作按数据表里的时长结束。");
-            Assert.That(Player.Unit.Dodge.Cooldown.IsReady, Is.False, "闪避结束时冷却还没有走完。");
+            var actionTook = Time.time - firstAt;
+            Assert.That(actionTook, Is.EqualTo(Rules.TotalDuration).Within(FrameSeconds * 3f), "整个闪避动作就是前摇加位移加后摇那么长。");
 
-            // 立即再按:不闪避,原地不动。
-            var restingAt = Player.Position;
-            yield return WaitFrames(2);
-            restingAt = Player.Position;
-            yield return Tap(Keyboard.leftShiftKey);
-            yield return WaitFrames(3);
-            Assert.That(dodges, Is.EqualTo(1), "冷却结束前不应该再次闪避。");
-            Assert.That(rejected, Is.EqualTo(1), "规则核心应该报告这次按键因冷却被拒绝。");
-            Assert.That(Player.Controller.IsDodging, Is.False);
-            Assert.That(Planar(Player.Position - restingAt).magnitude, Is.LessThan(1e-3f));
+            // 动作一结束就按:立即再次闪避。
+            var secondAt = Time.time;
+            Press(Keyboard.leftShiftKey);
+            yield return null;
+            Release(Keyboard.leftShiftKey);
+            Assert.That(dodges, Is.EqualTo(2), "后摇一结束就可以再次闪避。");
+            Assert.That(Player.Controller.IsDodging, Is.True);
+            Assert.That(Time.time - secondAt, Is.LessThanOrEqualTo(FrameSeconds + 1e-4f), "没有任何额外的等待。");
+            Assert.That(rejectedForCooldown, Is.Zero, "闪避没有冷却。");
 
-            // 冷却从闪避释放时开始计(统一的冷却规则),走完之后才能再闪。
-            while (Time.time - startedAt < Rules.Cooldown - FrameSeconds * 2f)
+            // 第二次是一次完整的闪避:走出同样的距离。
+            while (Dodge.IsDodging)
             {
                 yield return null;
             }
 
-            Assert.That(Player.Unit.Dodge.Cooldown.IsReady, Is.False, "冷却时长取自数据表。");
-            yield return WaitGameSeconds(FrameSeconds * 4f);
-            Assert.That(Player.Unit.Dodge.Cooldown.IsReady, Is.True);
-            yield return Tap(Keyboard.leftShiftKey);
-            Assert.That(dodges, Is.EqualTo(2), "冷却结束后可以再次闪避。");
+            Assert.That(Planar(Player.Position - start).magnitude, Is.EqualTo(Player.Config.Dodge.Distance * 2f).Within(0.05f));
+
+            // 一直按闪避键连着闪(按住前进,朝场地里面闪):相邻两次闪避的间隔就是动作本身的时长。
+            Press(Keyboard.wKey);
+            var chainStart = Time.time;
+            var chainDodges = dodges;
+            while (dodges < chainDodges + 3)
+            {
+                Press(Keyboard.leftShiftKey);
+                yield return null;
+                Release(Keyboard.leftShiftKey);
+                yield return null;
+            }
+
+            var perDodge = (Time.time - chainStart) / 2f;
+            Debug.Log($"[Shards][Test] 连续闪避时相邻两次的间隔 {perDodge:F3} 秒;闪避动作全长 {Rules.TotalDuration:F3} 秒。");
+            Assert.That(perDodge, Is.EqualTo(Rules.TotalDuration).Within(FrameSeconds * 3f), "连续闪避只受动作本身的前后摇限制。");
+
+            Release(Keyboard.wKey);
+            Assert.That(rejectedForCooldown, Is.Zero);
         }
 
         /// <summary>player-character"闪避"/场景"闪避取消收招":在普攻的收招阶段按闪避键,角色立即闪避,不必等收招结束。</summary>
@@ -140,12 +198,74 @@ namespace Shards.Tests
             Assert.That(Player.Controller.IsDodging, Is.True, "收招阶段按闪避键应该立即闪避。");
             Assert.That(attack.IsRunning, Is.False, "攻击的收招被取消。");
             Assert.That(attack.LastEndReason, Is.EqualTo(AttackEndReason.Cancelled));
-            Assert.That(Player.Unit.CurrentAction, Is.Null);
-            Assert.That(Player.Unit.IsInvincible, Is.True, "取消收招的闪避同样有无敌时间。");
+            Assert.That(Player.Unit.CurrentAction, Is.SameAs(Dodge), "闪避动作接替了被取消的普攻。");
 
-            yield return WaitGameSeconds(Rules.Duration + FrameSeconds * 3f);
+            // 取消收招的闪避是一次完整的闪避:有无敌的位移,走出完整的距离。
+            yield return WaitUntilPhase(DodgePhase.Active);
+            Assert.That(Player.Unit.IsInvincible, Is.True);
+            yield return WaitGameSeconds(Rules.TotalDuration);
             Assert.That(Planar(Player.Position - startedAt).magnitude, Is.EqualTo(Player.Config.Dodge.Distance).Within(0.05f));
             Combat.RemoveTickable(ticker);
+        }
+
+        /// <summary>
+        /// 任务 2.9:闪避是"前摇 → 带无敌的位移 → 后摇"的完整动作——前摇时站定且(按数据)不无敌,
+        /// 位移只发生在位移阶段,后摇期间可以减速移动但不能出招。
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Dodge_RunsThroughWindupInvincibleDisplacementAndRecovery_AsTheDataSays()
+        {
+            SpawnPlayerWithFixedCamera(CameraYaw);
+            yield return WaitUntilGrounded();
+            var start = Player.Position;
+            var attack = new AttackRunner(Player.Unit);
+
+            yield return Tap(Keyboard.leftShiftKey);
+
+            // 前摇:站定;数据里前摇不无敌;不能出招。
+            Assert.That(Dodge.Phase, Is.EqualTo(DodgePhase.Windup));
+            Assert.That(Rules.WindupInvincible, Is.False, "数据里写明前摇不无敌。");
+            Assert.That(Player.Unit.IsInvincible, Is.False);
+            Assert.That(Planar(Player.Position - start).magnitude, Is.LessThan(1e-3f), "前摇期间还没有位移。");
+            Assert.That(attack.Start(TestTimeline(0.1f)), Is.False, "闪避动作期间不能出招。");
+
+            // 位移:无敌,并且在这一段里走完配置的距离。
+            yield return WaitUntilPhase(DodgePhase.Active);
+            var activeAt = Time.time;
+            Assert.That(Planar(Player.Position - start).magnitude, Is.LessThan(0.1f * Player.Config.Dodge.Distance), "位移才刚开始。");
+            while (Dodge.Phase == DodgePhase.Active)
+            {
+                Assert.That(Player.Unit.IsInvincible, Is.True, "位移阶段从头到尾无敌。");
+                yield return null;
+            }
+
+            Assert.That(Time.time - activeAt, Is.EqualTo(Rules.Active).Within(FrameSeconds * 2f), "位移阶段的时长取自数据。");
+            Assert.That(Dodge.Phase, Is.EqualTo(DodgePhase.Recovery));
+            yield return null;
+            var afterDisplacement = Planar(Player.Position - start).magnitude;
+            Assert.That(afterDisplacement, Is.EqualTo(Player.Config.Dodge.Distance).Within(0.02f), "进入后摇时位移已经走完。");
+
+            // 后摇:不无敌;按数据不能出招;可以移动,但按数据减速。
+            Assert.That(Rules.RecoveryAllowsAttack, Is.False, "数据里写明后摇不能出招。");
+            Assert.That(Player.Unit.IsInvincible, Is.False);
+            Assert.That(attack.Start(TestTimeline(0.1f)), Is.False, "后摇期间不能出招。");
+            Assert.That(Player.Controller.SpeedScale, Is.EqualTo(Rules.RecoveryMoveSpeedScale));
+            Press(Keyboard.wKey);
+            yield return WaitGameSeconds(Rules.Recovery * 0.6f);
+            Assert.That(Dodge.IsRecovering, Is.True);
+            Assert.That(PlanarSpeed, Is.EqualTo(Player.Config.Movement.MoveSpeed * Rules.RecoveryMoveSpeedScale).Within(0.05f), "后摇期间按数据里的倍率减速移动。");
+
+            // 动作结束:恢复全速,可以出招。
+            while (Dodge.IsDodging)
+            {
+                yield return null;
+            }
+
+            yield return WaitGameSeconds(0.2f);
+            Assert.That(PlanarSpeed, Is.EqualTo(Player.Config.Movement.MoveSpeed).Within(0.05f));
+            Release(Keyboard.wKey);
+            Assert.That(attack.Start(TestTimeline(0.1f)), Is.True, "闪避动作结束后可以出招。");
+            attack.Tick(10f);
         }
 
         /// <summary>任务 6.4:有方向输入时朝输入方向闪避(方向相对镜头),位移距离取自角色配置。</summary>
@@ -167,11 +287,12 @@ namespace Shards.Tests
             yield return null;
             Assert.That(Player.Controller.IsDodging, Is.True);
 
-            // 闪避是一次快速位移:速度远高于跑动。
-            yield return WaitGameSeconds(Rules.Duration * 0.5f);
+            // 闪避是一次快速位移:位移阶段的速度远高于跑动。
+            yield return WaitUntilPhase(DodgePhase.Active);
+            yield return WaitGameSeconds(Rules.Active * 0.5f);
             Assert.That(PlanarSpeed, Is.GreaterThan(Player.Config.Movement.MoveSpeed * 1.5f));
 
-            yield return WaitGameSeconds(Rules.Duration);
+            yield return WaitGameSeconds(Rules.TotalDuration);
             Assert.That(Player.Controller.IsDodging, Is.False);
             var moved = Planar(Player.Position - start);
 
@@ -179,7 +300,7 @@ namespace Shards.Tests
             Assert.That(Vector3.Angle(moved, cameraRight), Is.LessThan(2f), "应该朝输入方向闪避。");
             Assert.That(moved.magnitude, Is.EqualTo(Player.Config.Dodge.Distance).Within(0.2f));
 
-            // 松开方向键后闪避结束就停下,不带着闪避的速度滑出去。
+            // 松开方向键后位移结束就停下,不带着闪避的速度滑出去。
             var stoppedAt = Player.Position;
             yield return WaitFrames(20);
             Assert.That(Planar(Player.Position - stoppedAt).magnitude, Is.LessThan(1e-3f));
@@ -190,6 +311,7 @@ namespace Shards.Tests
         public IEnumerator Dodge_WithoutMoveInput_GoesBackwardsFromWhereTheCharacterFaces()
         {
             var view = SpawnPlayerWithFixedCamera(CameraYaw);
+
             // 让角色面朝一个与镜头无关的方向,确认"背后"是相对角色而不是相对镜头。
             view.AimDirection = Quaternion.Euler(0f, 120f, 0f) * Vector3.forward;
             yield return WaitUntilGrounded();
@@ -201,7 +323,7 @@ namespace Shards.Tests
             Vector3? reported = null;
             Player.Controller.Dodged += direction => reported = direction;
             yield return Tap(Keyboard.leftShiftKey);
-            yield return WaitGameSeconds(Rules.Duration + FrameSeconds * 3f);
+            yield return WaitGameSeconds(Rules.TotalDuration + FrameSeconds * 3f);
 
             var moved = Planar(Player.Position - start);
             Assert.That(reported.HasValue, Is.True);
@@ -225,32 +347,46 @@ namespace Shards.Tests
             // 没有输入:朝背后(-Z)闪避;入口上的修正把 Z 方向的位移去掉,所以角色原地不动,但闪避照常进行。
             yield return Tap(Keyboard.leftShiftKey);
             Assert.That(Player.Controller.IsDodging, Is.True);
-            yield return WaitGameSeconds(Rules.Duration + FrameSeconds * 3f);
+            yield return WaitGameSeconds(Rules.TotalDuration + FrameSeconds * 3f);
+            Assert.That(Player.Controller.IsDodging, Is.False);
             Assert.That(Planar(Player.Position - start).magnitude, Is.LessThan(1e-3f));
             Assert.That(filter.Requests, Is.GreaterThan(0));
             Bootstrap.Displacement.RemoveFilter(filter);
         }
 
-        /// <summary>D19:暂停时闪避的无敌时间与冷却都冻结。</summary>
+        /// <summary>D19:暂停时闪避动作(连同它的无敌)停在原处,恢复后接着走完。</summary>
         [UnityTest]
-        public IEnumerator Dodge_WhilePaused_InvincibilityAndCooldownFreeze()
+        public IEnumerator Dodge_WhilePaused_TheActionAndItsInvincibilityFreeze()
         {
             SpawnPlayerWithFixedCamera(CameraYaw);
             yield return WaitUntilGrounded();
             yield return Tap(Keyboard.leftShiftKey);
-            Assert.That(Player.Controller.IsDodging, Is.True);
+            yield return WaitUntilPhase(DodgePhase.Active);
 
             var pause = Bootstrap.TimeControl.RequestPause("test");
             yield return null;
-            var cooldown = Player.Unit.Dodge.Cooldown.Remaining;
+            var elapsed = Dodge.Elapsed;
             var position = Player.Position;
             yield return WaitFrames(60);
+            Assert.That(Dodge.Phase, Is.EqualTo(DodgePhase.Active));
+            Assert.That(Dodge.Elapsed, Is.EqualTo(elapsed));
             Assert.That(Player.Unit.IsInvincible, Is.True);
-            Assert.That(Player.Unit.Dodge.Cooldown.Remaining, Is.EqualTo(cooldown));
             Assert.That(Player.Position, Is.EqualTo(position));
+
             pause.Release();
-            yield return WaitGameSeconds(Rules.Cooldown + FrameSeconds * 3f);
-            Assert.That(Player.Unit.Dodge.Cooldown.IsReady, Is.True);
+            yield return WaitGameSeconds(Rules.TotalDuration + FrameSeconds * 3f);
+            Assert.That(Player.Controller.IsDodging, Is.False);
+            Assert.That(Player.Unit.IsInvincible, Is.False);
+        }
+
+        private IEnumerator WaitUntilPhase(DodgePhase phase, int maxFrames = 120)
+        {
+            for (var i = 0; i < maxFrames && Dodge.Phase != phase; i++)
+            {
+                yield return null;
+            }
+
+            Assert.That(Dodge.Phase, Is.EqualTo(phase), $"闪避没有进入 {phase} 阶段。");
         }
 
         private static AttackTimelineDef TestTimeline(float recovery)

@@ -363,20 +363,20 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 疾风共鸣_移动速度提高_闪避冷却缩短()
+        public void 疾风共鸣_移动速度提高_闪避后摇缩短()
         {
             TagDef tag = _h.Build.Content.Tags.Get("tag.wind");
             float speed = tag.Resonances[0].GetValue("moveSpeedBonus");
-            float dodge = tag.Resonances[0].GetValue("dodgeCooldownReduction");
-            float baseCooldown = _h.Combat.Config.Dodge.Cooldown;
+            float dodge = tag.Resonances[0].GetValue("dodgeRecoveryReduction");
+            float baseRecovery = _h.Combat.Config.Dodge.Recovery;
 
             AcquireTwo("mod.pierce");
             Assert.IsTrue(_h.Build.Resonances.IsActive("tag.wind"));
 
             Assert.AreEqual(BaseMoveSpeed * (1f + speed), _h.Player.Stats.Get(StatIds.MoveSpeed), 1e-4f);
             Assert.AreEqual(DodgeResult.Started, _h.Player.Dodge.TryStart());
-            Assert.AreEqual(baseCooldown * (1f - dodge), _h.Player.Dodge.Cooldown.Remaining, 1e-4f);
-            Assert.Greater(_h.Player.Dodge.Cooldown.Remaining, _h.Combat.Config.Dodge.Duration, "缩短后的冷却仍然长于闪避动作本身");
+            Assert.AreEqual(baseRecovery * (1f - dodge), _h.Player.Dodge.RecoveryDuration, 1e-4f);
+            Assert.Greater(_h.Player.Dodge.RecoveryDuration, 0f, "缩短后仍然留有后摇");
         }
 
         [Test]

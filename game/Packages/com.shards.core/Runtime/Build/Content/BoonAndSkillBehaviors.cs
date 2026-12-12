@@ -188,13 +188,12 @@ namespace Shards.Core.Build
     }
 
     /// <summary>
-    /// 冷却类加成:把角色的某一个"冷却时长倍率"属性按比例缩短(武器技能、闪避、主动技能)。
+    /// 冷却类加成:把角色的某一个"冷却时长倍率"属性按比例缩短(武器技能、主动技能)。
     /// 数值:cooldownReduction。
     /// </summary>
     public sealed class CooldownBoonBehavior : BoonBehavior
     {
         public const string WeaponSkillBehaviorId = "boon.cooldown.weaponSkill";
-        public const string DodgeBehaviorId = "boon.cooldown.dodge";
         public const string ActiveSkillBehaviorId = "boon.cooldown.activeSkill";
 
         private readonly string _stat;
@@ -213,6 +212,27 @@ namespace Shards.Core.Build
         {
             float reduction = Math.Max(0f, Math.Min(1f, context.Value("cooldownReduction")));
             context.Effects.AddModifier(context.Player.Stats, _stat, ModifierKind.Multiply, 1f - reduction);
+        }
+    }
+
+    /// <summary>
+    /// 闪避后摇缩短:把角色的"闪避后摇时长倍率"按比例缩短。闪避没有冷却,动作一结束就能再闪,
+    /// 所以后摇越短,连续闪避的间隔越短、闪避之后越早能出招。
+    /// 数值:recoveryReduction。
+    /// </summary>
+    public sealed class DodgeRecoveryBoonBehavior : BoonBehavior
+    {
+        public const string BehaviorId = "boon.dodge_recovery";
+
+        protected override string[] RequiredValues
+        {
+            get { return new[] { "recoveryReduction" }; }
+        }
+
+        public override void Apply(BoonContext context)
+        {
+            float reduction = Math.Max(0f, Math.Min(1f, context.Value("recoveryReduction")));
+            context.Effects.AddModifier(context.Player.Stats, StatIds.DodgeRecovery, ModifierKind.Multiply, 1f - reduction);
         }
     }
 
@@ -329,7 +349,7 @@ namespace Shards.Core.Build
             registry.Register<IBoonBehavior>(NormalDamageBoonBehavior.BehaviorId, () => new NormalDamageBoonBehavior());
             registry.Register<IBoonBehavior>(SpecialMasteryBoonBehavior.BehaviorId, () => new SpecialMasteryBoonBehavior());
             registry.Register<IBoonBehavior>(CooldownBoonBehavior.WeaponSkillBehaviorId, () => new CooldownBoonBehavior(StatIds.WeaponSkillCooldown));
-            registry.Register<IBoonBehavior>(CooldownBoonBehavior.DodgeBehaviorId, () => new CooldownBoonBehavior(StatIds.DodgeCooldown));
+            registry.Register<IBoonBehavior>(DodgeRecoveryBoonBehavior.BehaviorId, () => new DodgeRecoveryBoonBehavior());
             registry.Register<IBoonBehavior>(CooldownBoonBehavior.ActiveSkillBehaviorId, () => new CooldownBoonBehavior(StatIds.ActiveSkillCooldown));
             registry.Register<IBoonBehavior>(MaxHealthBoonBehavior.BehaviorId, () => new MaxHealthBoonBehavior());
 
