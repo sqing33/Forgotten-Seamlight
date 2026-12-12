@@ -415,7 +415,14 @@ namespace Shards.Core.Combat
             if (status.Stacks >= status.Def.MaxStacks)
             {
                 float scale = status.Source != null ? status.Source.Stats.Get(StatIds.FreezeDurationDealt) : 1f;
-                float duration = status.Def.GetValue(FreezeDuration) * scale;
+                float duration = status.Owner.LimitControlLoss(status.Def.GetValue(FreezeDuration) * scale);
+                if (!(duration > 0f))
+                {
+                    // 已经到连续失控上限:这次不冻结,层数清空。
+                    status.Remaining = 0f;
+                    return;
+                }
+
                 _frozen = true;
                 status.Remaining = duration;
                 status.Owner.SetFrozen(true);

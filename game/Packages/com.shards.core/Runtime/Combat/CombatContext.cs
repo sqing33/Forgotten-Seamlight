@@ -75,10 +75,17 @@ namespace Shards.Core.Combat
             return _nextAttackId;
         }
 
-        /// <summary>创建一个战斗单位,通用的基础属性取自调优参数。</summary>
+        /// <summary>创建一个不会被硬直的战斗单位(场景物件、靶子等)。</summary>
         public CombatUnit CreateUnit(string id, Faction faction, float maxHealth)
         {
-            var unit = new CombatUnit(this, id, faction, maxHealth);
+            return CreateUnit(id, faction, maxHealth, null);
+        }
+
+        /// <summary>创建一个战斗单位,通用的基础属性取自调优参数。</summary>
+        /// <param name="poise">韧性与硬直参数;为 null 时这个单位不会被硬直。</param>
+        public CombatUnit CreateUnit(string id, Faction faction, float maxHealth, PoiseDef poise)
+        {
+            var unit = new CombatUnit(this, id, faction, maxHealth, poise);
             unit.Stats.SetBase(StatIds.CritMultiplier, Config.Damage.CritMultiplier);
             unit.Stats.SetBase(StatIds.WeakPointDamageTaken, Config.Damage.WeakPointMultiplier);
             return unit;
@@ -87,8 +94,9 @@ namespace Shards.Core.Combat
         /// <summary>创建玩家角色的战斗单位,在通用基础属性之上加上玩家专有的参数。</summary>
         public CombatUnit CreatePlayer(string id, float maxHealth)
         {
-            CombatUnit unit = CreateUnit(id, Faction.Player, maxHealth);
+            CombatUnit unit = CreateUnit(id, Faction.Player, maxHealth, Config.Player.Poise);
             unit.Stats.SetBase(StatIds.CritChance, Config.Player.CritChance);
+            unit.MaxControlLoss = Config.Player.MaxControlLoss;
             return unit;
         }
     }
@@ -126,6 +134,14 @@ namespace Shards.Core.Combat
                 return result;
             }
 
+            // 无敌:不受伤害、不硬直、不击退,攻击穿过单位而不消失。
+            if (target.IsInvincible)
+            {
+                result.Outcome = HitOutcome.PassedThrough;
+                _context.Bus.Publish(new AfterHitEvent(result));
+                return result;
+            }
+
             var before = new BeforeHitEvent(hit);
             _context.Bus.Publish(before);
             if (before.Cancel)
@@ -145,6 +161,7 @@ namespace Shards.Core.Combat
 
             if (!result.Killed)
             {
+                ApplyStaggerAndKnockback(hit, damage, result);
                 ApplyOnHitStatuses(hit, result);
             }
 
@@ -156,6 +173,32 @@ namespace Shards.Core.Combat
             }
 
             return result;
+        }
+
+        /// <summary>硬直累计与击退量。状态伤害不带硬直和击退。</summary>
+        private static void ApplyStaggerAndKnockback(HitRequest hit, DamageContext damage, HitResult result)
+        {
+            if (hit.Kind == AttackKind.Status)
+            {
+                return;
+            }
+
+            CombatUnit target = hit.Target;
+            if (hit.Stagger > 0f && target.Poise != null)
+            {
+                float stagger = hit.Stagger;
+                if (damage.AttackerStats != null)
+                {
+                    stagger *= damage.AttackerStats.Get(StatIds.StaggerDealt);
+                }
+
+                result.Staggered = target.Poise.AddStagger(stagger, hit.Attacker);
+            }
+
+            if (hit.Knockback > 0f)
+            {
+                result.Knockback = Math.Max(0f, hit.Knockback * target.Stats.Get(StatIds.KnockbackTaken));
+            }
         }
 
         /// <summary>命中时附带的状态:这次攻击自带的,加上攻击者的附魔(只对武器攻击生效)。</summary>

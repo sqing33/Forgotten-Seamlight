@@ -68,9 +68,23 @@ namespace Shards.Core.Combat
         [JsonProperty(Required = Required.Always)]
         public float CritChance { get; set; }
 
+        /// <summary>连续失去控制(硬直、冻结)的时间上限(秒)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float MaxControlLoss { get; set; }
+
+        /// <summary>玩家的韧性与硬直参数。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public PoiseDef Poise { get; set; }
+
         public void Validate(ContentIssueReporter issues)
         {
             issues.RequireRange("player.critChance", CritChance, 0f, 1f);
+            issues.RequirePositive("player.maxControlLoss", MaxControlLoss);
+            Poise.Validate(issues, "player.poise");
+            if (Poise.StaggerDuration > MaxControlLoss)
+            {
+                issues.Invalid("player.poise.staggerDuration", "玩家的硬直时长不能超过连续失控上限 player.maxControlLoss");
+            }
         }
     }
 }

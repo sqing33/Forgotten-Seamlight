@@ -20,7 +20,9 @@ namespace Shards.Core.Combat
     /// </summary>
     public sealed class CombatUnit
     {
-        internal CombatUnit(CombatContext context, string id, Faction faction, float maxHealth)
+        private float _controlLossElapsed;
+
+        internal CombatUnit(CombatContext context, string id, Faction faction, float maxHealth, PoiseDef poise)
         {
             if (string.IsNullOrEmpty(id))
             {
@@ -40,6 +42,12 @@ namespace Shards.Core.Combat
             Health = maxHealth;
             Statuses = new StatusController(this, context);
             Enchants = new EnchantSet();
+            Invincibility = new InvincibilityState();
+            if (poise != null)
+            {
+                Stats.SetBase(StatIds.Toughness, poise.Toughness);
+                Poise = new PoiseState(this, poise);
+            }
         }
 
         /// <summary>所属的战斗环境。</summary>
@@ -59,6 +67,24 @@ namespace Shards.Core.Combat
         /// <summary>对这个单位的所有武器攻击都生效的附魔(例如附魔类加成)。</summary>
         public EnchantSet Enchants { get; }
 
+        /// <summary>无敌标记。</summary>
+        public InvincibilityState Invincibility { get; }
+
+        /// <summary>硬直状态;创建时没有给韧性参数的单位为 null,不会被硬直。</summary>
+        public PoiseState Poise { get; }
+
+        /// <summary>
+        /// 当前正在进行、可以被打断的动作(例如一次攻击)。由发起动作的一方设置和清除;
+        /// 单位进入硬直、被冻结或死亡时它会被打断并清空。
+        /// </summary>
+        public IInterruptibleAction CurrentAction { get; set; }
+
+        /// <summary>
+        /// 连续失去控制(硬直、冻结)的时间上限(秒);0 表示不限制。
+        /// 玩家角色设为数据里的值,保证不会因为连续受击而长时间完全失去控制。
+        /// </summary>
+        public float MaxControlLoss { get; set; }
+
         /// <summary>游戏层挂在这个单位上的对象(例如场景里的实体),规则核心不读它。</summary>
         public object UserData { get; set; }
 
@@ -74,10 +100,22 @@ namespace Shards.Core.Combat
         /// <summary>是否处于冻结中。</summary>
         public bool IsFrozen { get; private set; }
 
-        /// <summary>当前能否行动(移动、出招)。死亡或冻结时不能。</summary>
+        /// <summary>是否处于硬直中。</summary>
+        public bool IsStaggered
+        {
+            get { return Poise != null && Poise.IsStaggered; }
+        }
+
+        /// <summary>是否处于无敌状态。</summary>
+        public bool IsInvincible
+        {
+            get { return Invincibility.IsActive; }
+        }
+
+        /// <summary>当前能否行动(移动、出招)。死亡、冻结或硬直时不能。</summary>
         public bool CanAct
         {
-            get { return !IsDead && !IsFrozen; }
+            get { return !IsDead && !IsFrozen && !IsStaggered; }
         }
 
         /// <summary>经过 dt 秒游戏时间:推进这个单位身上所有随时间变化的规则状态。</summary>
@@ -88,7 +126,50 @@ namespace Shards.Core.Combat
                 return;
             }
 
+            // 先记下这一段时间里是否处于失控状态,再推进各个计时。
+            if (CanAct)
+            {
+                _controlLossElapsed = 0f;
+            }
+            else
+            {
+                _controlLossElapsed += dt;
+            }
+
+            Invincibility.Tick(dt);
+            if (Poise != null)
+            {
+                Poise.Tick(dt);
+            }
+
             Statuses.Tick(dt);
+        }
+
+        /// <summary>
+        /// 按"连续失控时间上限"裁剪一段新的失控时长(硬直或冻结),返回实际允许的时长;
+        /// 已经到上限时返回 0。没有设置上限的单位原样返回。
+        /// </summary>
+        internal float LimitControlLoss(float duration)
+        {
+            if (!(MaxControlLoss > 0f))
+            {
+                return duration;
+            }
+
+            return Math.Max(0f, Math.Min(duration, MaxControlLoss - _controlLossElapsed));
+        }
+
+        /// <summary>打断当前动作。</summary>
+        internal void InterruptAction(InterruptReason reason)
+        {
+            IInterruptibleAction action = CurrentAction;
+            if (action == null)
+            {
+                return;
+            }
+
+            CurrentAction = null;
+            action.Interrupt(reason);
         }
 
         /// <summary>恢复生命,不超过生命上限,返回实际恢复的量。已死亡的单位不能被治疗。</summary>
@@ -134,12 +215,21 @@ namespace Shards.Core.Combat
         internal void SetFrozen(bool frozen)
         {
             IsFrozen = frozen;
+            if (frozen)
+            {
+                InterruptAction(InterruptReason.Freeze);
+            }
         }
 
         /// <summary>死亡后的收尾:清掉身上的状态。在击杀事件发出之后调用,订阅者还能看到死亡瞬间的状态。</summary>
         internal void CleanUpAfterDeath()
         {
+            InterruptAction(InterruptReason.Death);
             Statuses.Clear(StatusRemoveReason.OwnerDied);
+            if (Poise != null)
+            {
+                Poise.Reset();
+            }
         }
     }
 }

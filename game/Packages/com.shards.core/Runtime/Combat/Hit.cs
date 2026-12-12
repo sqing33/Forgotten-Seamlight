@@ -57,6 +57,9 @@ namespace Shards.Core.Combat
 
         /// <summary>没有任何效果(目标已死亡,或被订阅者取消)。</summary>
         NoEffect = 1,
+
+        /// <summary>目标处于无敌状态:不受伤害、不硬直、不击退,攻击穿过目标继续存在。</summary>
+        PassedThrough = 2,
     }
 
     /// <summary>
@@ -116,6 +119,12 @@ namespace Shards.Core.Combat
         /// <summary>是否在瞄准状态下打出。</summary>
         public bool IsAimed { get; set; }
 
+        /// <summary>硬直值。目标累计受到的硬直值超过其韧性时进入硬直。</summary>
+        public float Stagger { get; set; }
+
+        /// <summary>击退值(距离,游戏层的长度单位)。方向由游戏层按攻击方向决定。</summary>
+        public float Knockback { get; set; }
+
         /// <summary>状态伤害来自哪个状态(<see cref="AttackKind.Status"/> 时填写)。</summary>
         public string StatusId { get; set; }
 
@@ -165,6 +174,20 @@ namespace Shards.Core.Combat
 
         /// <summary>这次命中是否击杀了目标。</summary>
         public bool Killed { get; internal set; }
+
+        /// <summary>这次命中是否让目标进入了硬直。</summary>
+        public bool Staggered { get; internal set; }
+
+        /// <summary>目标应被击退的距离(已乘上目标的受击退倍率);0 表示不击退。</summary>
+        public float Knockback { get; internal set; }
+
+        /// <summary>
+        /// 攻击是否穿过目标继续存在。为 true 时投射物不应因为这次接触而消失(目标无敌)。
+        /// </summary>
+        public bool AttackContinues
+        {
+            get { return Outcome == HitOutcome.PassedThrough; }
+        }
 
         /// <summary>这次命中给目标施加(或叠加)成功的状态 id;没有时为空列表。</summary>
         public IReadOnlyList<string> AppliedStatuses
