@@ -101,6 +101,28 @@ namespace Shards.Core.Tests.Build
                 .Set("localization/zh-Hans.json", TestData.BaseLocalization(LocalizationEntries()));
         }
 
+        /// <summary>把一段 JSON 解析出来、改动之后再写回文本。用来构造"某个字段不对"的数据。</summary>
+        public static string Mutate(string json, System.Action<Newtonsoft.Json.Linq.JToken> change)
+        {
+            Newtonsoft.Json.Linq.JToken root = Newtonsoft.Json.Linq.JToken.Parse(json);
+            change(root);
+            return root.ToString();
+        }
+
+        /// <summary>数组形式的表里 id 为给定值的那一条。</summary>
+        public static Newtonsoft.Json.Linq.JObject Entry(Newtonsoft.Json.Linq.JToken table, string id)
+        {
+            foreach (Newtonsoft.Json.Linq.JToken item in (Newtonsoft.Json.Linq.JArray)table)
+            {
+                if ((string)item["id"] == id)
+                {
+                    return (Newtonsoft.Json.Linq.JObject)item;
+                }
+            }
+
+            throw new KeyNotFoundException(id);
+        }
+
         private static string TagsJson()
         {
             return @"[
@@ -122,7 +144,7 @@ namespace Shards.Core.Tests.Build
                 ""windup"": 0.1, ""active"": 0.2, ""recovery"": 0.3, ""damageScale"": 2.0, ""stagger"": 30, ""lunge"": 5,
                 ""shape"": { ""kind"": ""box"", ""length"": 5, ""width"": 1.5 } } }";
             string rapierSkill = swordSkill.Replace(@"""cooldown"": 6", @"""cooldown"": 4").Replace(@"""lunge"": 5", @"""lunge"": 7");
-            string rapierCombo = WeaponFixtures.SwordComboJson.Replace(@"""recovery"": 0.3", @"""recovery"": 0.2");
+            string rapierCombo = WeaponFixtures.SwordComboJson.Replace(@"""windup"": 0.1,", @"""windup"": 0.05,");
             string gunSkill = @"{ ""cooldown"": 8, ""timeline"": {
                 ""windup"": 0.3, ""active"": 0, ""recovery"": 0.3, ""damageScale"": 5.0, ""stagger"": 20,
                 ""shape"": { ""kind"": ""line"", ""length"": 40, ""radius"": 0.3 } },
