@@ -1,0 +1,11 @@
+<Project>
+  <!-- 与 Unity 6 的编译条件对齐:C# 9,不启用隐式 using 与可空引用注解。 -->
+  <PropertyGroup>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <CorePackageDir>$(MSBuildThisFileDirectory)..\..\game\Packages\com.shards.core\</CorePackageDir>
+  </PropertyGroup>
+</Project>

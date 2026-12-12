@@ -1,0 +1,129 @@
+using System;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Shards.Core.Combat;
+using Shards.Core.Localization;
+
+namespace Shards.Core.Data
+{
+    /// <summary>
+    /// 读取全部内容表并做启动校验(D4)。游戏启动时调用一次;同一段逻辑也是一个单元测试。
+    /// </summary>
+    public static class ContentLoader
+    {
+        /// <summary>从数据源加载并校验,使用规则核心内置的全部行为。</summary>
+        public static ContentLoadResult Load(IContentSource source)
+        {
+            return Load(source, CoreBehaviors.CreateRegistry());
+        }
+
+        /// <summary>从磁盘目录加载并校验(游戏里是 StreamingAssets/Data)。</summary>
+        public static ContentLoadResult LoadFromDirectory(string dataDirectory)
+        {
+            return Load(new DirectoryContentSource(dataDirectory));
+        }
+
+        /// <summary>从数据源加载并校验。</summary>
+        /// <param name="source">数据文件来源。</param>
+        /// <param name="behaviors">用来核对 behavior 标识的注册表。</param>
+        public static ContentLoadResult Load(IContentSource source, BehaviorRegistry behaviors)
+        {
+            if (source == null)
+            {
+                throw new ArgumentNullException(nameof(source));
+            }
+
+            if (behaviors == null)
+            {
+                throw new ArgumentNullException(nameof(behaviors));
+            }
+
+            var issues = new List<ContentIssue>();
+            var database = new ContentDatabase();
+            JsonSerializer serializer = ContentJson.CreateSerializer();
+
+            for (int i = 0; i < database.Tables.Count; i++)
+            {
+                IContentTable table = database.Tables[i];
+                JToken root = ReadFile(source, table.FileName, issues);
+                if (root != null)
+                {
+                    table.Load(root, serializer, issues);
+                }
+            }
+
+            database.Combat = ReadConfig<CombatConfig>(source, CombatConfig.FileName, serializer, issues);
+
+            LocalizationTable localization = LoadFallbackLocalization(source, issues);
+            ContentValidator.Validate(database, localization, behaviors, issues);
+            return new ContentLoadResult(database, localization, issues);
+        }
+
+        /// <summary>读取并解析一个文件。文件缺失或不是合法 JSON 时记一条问题并返回 null。</summary>
+        internal static JToken ReadFile(IContentSource source, string fileName, List<ContentIssue> issues)
+        {
+            if (!source.Exists(fileName))
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.MissingFile, fileName, null, null, "找不到数据文件:" + source.Describe(fileName)));
+                return null;
+            }
+
+            try
+            {
+                return ContentJson.Parse(source.ReadText(fileName));
+            }
+            catch (JsonException e)
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.ParseError, fileName, null, null, "不是合法的 JSON:" + e.Message));
+                return null;
+            }
+        }
+
+        /// <summary>读取一个单例参数文件。文件缺失、不是合法 JSON 或字段不对时记一条问题并返回 null。</summary>
+        private static T ReadConfig<T>(IContentSource source, string fileName, JsonSerializer serializer, List<ContentIssue> issues) where T : class
+        {
+            JToken root = ReadFile(source, fileName, issues);
+            if (root == null)
+            {
+                return null;
+            }
+
+            if (!(root is JObject))
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.ParseError, fileName, null, null, "文件内容必须是一个对象"));
+                return null;
+            }
+
+            try
+            {
+                return root.ToObject<T>(serializer);
+            }
+            catch (JsonException e)
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.ParseError, fileName, null, null, "解析失败:" + e.Message));
+                return null;
+            }
+        }
+
+        private static LocalizationTable LoadFallbackLocalization(IContentSource source, List<ContentIssue> issues)
+        {
+            string path = LocalizationTable.FilePath(LocalizationTable.SimplifiedChinese);
+            if (!source.Exists(path))
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.MissingFile, path, null, null, "找不到简体中文文本表:" + source.Describe(path)));
+                return LocalizationTable.Empty(LocalizationTable.SimplifiedChinese);
+            }
+
+            try
+            {
+                return LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, source.ReadText(path));
+            }
+            catch (ContentFormatException e)
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.ParseError, path, null, null, e.Message));
+                return LocalizationTable.Empty(LocalizationTable.SimplifiedChinese);
+            }
+        }
+    }
+}
