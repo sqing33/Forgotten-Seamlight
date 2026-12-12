@@ -457,12 +457,23 @@ namespace Shards.Core.Build
         /// <summary>经过 dt 秒游戏时间。</summary>
         internal void Tick(float dt)
         {
-            List<ModInstance> installed = GetInstalled();
-            for (int i = 0; i < installed.Count; i++)
+            // 每帧调用:直接遍历各把武器的槽,不分配临时列表。
+            IReadOnlyList<WeaponInstance> weapons = _build.Weapons.Slots;
+            for (int w = 0; w < weapons.Count; w++)
             {
-                if (installed[i].Effects != null)
+                WeaponInstance weapon = weapons[w];
+                if (weapon == null)
                 {
-                    installed[i].Effects.Tick(dt);
+                    continue;
+                }
+
+                for (int s = 0; s < weapon.ModSlotCount; s++)
+                {
+                    ModInstance mod = weapon.GetMod(s);
+                    if (mod != null && mod.Effects != null)
+                    {
+                        mod.Effects.Tick(dt);
+                    }
                 }
             }
         }
