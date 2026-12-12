@@ -58,6 +58,19 @@ roguelike-game/
 
 `Shards.Core.Tests.UnityCompat` 工程就是为了提前发现违反最后两条的情况:它把测试源文件按 `netstandard2.1` + NUnit 3.5.0 再编译一遍,用了 Unity 侧没有的接口时会在编译阶段报错。它不能替代在 Unity 的 EditMode 里实际跑一遍(见 `docs/unity-workflow.md`)。
 
+### 模块一览
+
+| 命名空间 | 内容 |
+|---|---|
+| `Shards.Core.Randomness` | 伪随机数生成器 `Rng`、子种子派生 `SeedDeriver`、一局的随机源 `RunRandom` |
+| `Shards.Core.Data` | 内容定义 `ContentDef` 及各表的定义类、`ContentDatabase`、加载 `ContentLoader`、校验 `ContentValidator`、行为注册表 `BehaviorRegistry` |
+| `Shards.Core.Localization` | 文本表 `LocalizationTable`、查表 `Localizer`、带分段信息的文本 `LocalizedText` |
+| `Shards.Core.Stats` | 属性表 `StatSheet`、带来源的修正器 `StatModifier`、属性标识 `StatIds` |
+| `Shards.Core.Events` | 战斗事件总线 `CombatEventBus`、来源的生效范围 `EffectScope` |
+| `Shards.Core.Combat` | 战斗环境 `CombatContext`、战斗单位 `CombatUnit`、命中结算 `HitResolver`、伤害管线 `DamagePipeline`、冷却、状态效果与附魔、韧性与硬直、无敌标记、格挡与弹反、闪避、攻击时间轴 `AttackTimelineDef` / `AttackRunner`、连击 `ComboController`、热量 `HeatState` |
+
+游戏层的基本用法:启动时 `ContentLoader.LoadFromDirectory(数据目录).ThrowIfInvalid()` 得到内容数据;每场战斗建一个 `CombatContext`,从它创建 `CombatUnit`;每帧对每个单位调用 `Tick(受缩放的 dt)`;物理检测确认"这次攻击碰到了这个单位"之后填一份 `HitRequest` 交给 `context.Hits.Resolve`,按返回的 `HitResult` 和总线上的事件做表现。
+
 ## 运行规则核心的测试
 
 在仓库根目录执行:
@@ -69,7 +82,7 @@ dotnet test tools/core-dotnet
 这条命令会还原依赖、编译三个工程并运行全部单元测试,正常结束时最后一行形如:
 
 ```
-已通过! - 失败:     0，通过:    36，已跳过:     0，总计:    36，持续时间: 66 ms - Shards.Core.Tests.dll (net8.0)
+已通过! - 失败:     0，通过:   150，已跳过:     0，总计:   150，持续时间: 285 ms - Shards.Core.Tests.dll (net8.0)
 ```
 
 常用变体:
