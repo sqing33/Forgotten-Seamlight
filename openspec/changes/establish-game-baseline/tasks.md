@@ -48,13 +48,13 @@
 ## 5. Unity 工程搭建
 
 - [x] 5.1 【所有者】安装 Unity Hub 与 Unity 6 LTS(含 Windows 构建支持),登录并激活许可证;验证:agent 用编辑器可执行文件的 `-version` 得到版本号,并能以批处理模式启动后正常退出(2026-12-12 已验证:6000.7.0f1,位于 `C:\Program Files\Unity\Hub\Editor\6000.7.0f1`,批处理模式新建临时工程退出码 0)
-- [ ] 5.2 在 `game/` 建立 URP 工程并固定编辑器版本为 6000.7.0f1,加入 Input System、Cinemachine、AI Navigation、Newtonsoft.Json、Test Framework;验证:批处理模式导入无错误,`ProjectVersion.txt` 记录的版本与已装编辑器一致,`Library` 与构建输出未被 git 跟踪
+- [x] 5.2 在 `game/` 建立 URP 工程并固定编辑器版本为 6000.7.0f1,加入 Input System、Cinemachine、AI Navigation、Newtonsoft.Json、Test Framework;验证:批处理模式导入无错误,`ProjectVersion.txt` 记录的版本与已装编辑器一致,`Library` 与构建输出未被 git 跟踪
 - [ ] 5.3 写 `tools/unity.ps1`(编译检查、EditMode 测试、PlayMode 测试、构建、截图子命令,启动前检查工程锁,日志落到固定目录);验证:编译检查子命令返回 0,EditMode 子命令在 Unity 内跑通规则核心的全部测试,数量与 `dotnet test` 一致
-- [ ] 5.4 建立 `Shards.Game`、`Shards.Editor`、PlayMode 测试程序集,写生成 `Main.unity`(只有启动对象)的编辑器脚本和 D13 的流程状态机骨架(各状态先是空壳);验证:一个 PlayMode 测试加载场景后流程停在主菜单状态
-- [ ] 5.5 实现 D19 的时间控制器(带优先级的请求栈:暂停、顿帧);验证:PlayMode 测试证明顿帧结束不会解除暂停,暂停期间受缩放的计时不前进
-- [ ] 5.6 写 64 位 Windows 的构建脚本并接到 `tools/unity.ps1`;验证:构建产物能独立启动并停在空白的主菜单状态,日志无异常
-- [ ] 5.7 实现 D21 的截图工具(命令行参数指定种子与要截的场景点,输出到固定目录);验证:截图子命令产出一张可辨认的图片,agent 读图确认不是黑屏
-- [ ] 5.8 把工程搭建与批处理用法补进 `docs/dev-setup.md`,并提交首个工程版本;验证:全新克隆后按文档能跑通编译检查与 EditMode 测试
+- [x] 5.4 建立 `Shards.Game`、`Shards.Editor`、PlayMode 测试程序集,写生成 `Main.unity`(只有启动对象)的编辑器脚本和 D13 的流程状态机骨架(各状态先是空壳);验证:一个 PlayMode 测试加载场景后流程停在主菜单状态
+- [x] 5.5 实现 D19 的时间控制器(带优先级的请求栈:暂停、顿帧);验证:PlayMode 测试证明顿帧结束不会解除暂停,暂停期间受缩放的计时不前进
+- [x] 5.6 写 64 位 Windows 的构建脚本并接到 `tools/unity.ps1`;验证:构建产物能独立启动并停在空白的主菜单状态,日志无异常
+- [x] 5.7 实现 D21 的截图工具(命令行参数指定种子与要截的场景点,输出到固定目录);验证:截图子命令产出一张可辨认的图片,agent 读图确认不是黑屏
+- [x] 5.8 把工程搭建与批处理用法补进 `docs/dev-setup.md`,并提交首个工程版本;验证:全新克隆后按文档能跑通编译检查与 EditMode 测试
 
 ## 6. 玩家角色与输入
 

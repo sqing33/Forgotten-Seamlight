@@ -24,6 +24,15 @@
 *.ttf filter=lfs diff=lfs merge=lfs -text
 *.otf filter=lfs diff=lfs merge=lfs -text
 *.ttc filter=lfs diff=lfs merge=lfs -text
+# Unity 写出的文本资产一律用 LF(Unity 自己就是这么写的),
+# 否则在 core.autocrlf=true 的机器上克隆后,Unity 一改写就会出现只有换行符不同的"改动"。
+*.asset text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.mat text eol=lf
+*.meta text eol=lf
+*.asmdef text eol=lf
+*.inputactions text eol=lf
 *.fbx !text !filter !merge !diff
 *.glb !text !filter !merge !diff
 *.gltf-bin !text !filter !merge !diff
