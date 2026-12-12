@@ -1,0 +1,166 @@
+using System;
+using System.Collections;
+using Shards.Core.Localization;
+using Shards.Game.Screenshots;
+using Shards.Game.Settings;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Shards.Game.UI.Screens
+{
+    /// <summary>
+    /// 设置界面(任务 12.10,design.md D20):三项音量、镜头震动强度、伤害数字开关、鼠标灵敏度、Y 轴反转、
+    /// 显示模式、垂直同步。控件直接改 <see cref="GameSettings"/>,所以修改立即生效;存盘由 <see cref="SettingsService"/> 负责。
+    /// </summary>
+    /// <remarks>
+    /// 用法(主菜单和暂停菜单相同):<c>ui.PushModal(new SettingsScreen(bootstrap.Settings, bootstrap.SettingsService))</c>。
+    /// 它自己不要求暂停:叠在暂停菜单之上时下面的界面已经暂停了游戏,在主菜单里则不需要暂停。
+    /// 点"返回"或按 Esc 收起,收起时把没写盘的改动立刻写盘。
+    /// </remarks>
+    public sealed class SettingsScreen : UiScreen
+    {
+        public const string Path = "UI/Screens/Settings";
+
+        private const string PercentKey = "settings.value.percent";
+        private const string MultiplierKey = "settings.value.multiplier";
+
+        private readonly GameSettings _settings;
+        private readonly SettingsService _service;
+
+        private Slider _master;
+        private Slider _music;
+        private Slider _sfx;
+        private Slider _shake;
+        private Slider _sensitivity;
+        private Toggle _damageNumbers;
+        private Toggle _invertY;
+        private Toggle _vsync;
+        private Button[] _modeButtons;
+
+        public SettingsScreen(GameSettings settings, SettingsService service)
+        {
+            _settings = settings ?? throw new ArgumentNullException(nameof(settings));
+            _service = service;
+        }
+
+        public override string TreePath => Path;
+
+        protected override void OnCreate()
+        {
+            _master = BindSlider("master-volume", value => _settings.MasterVolume = value);
+            _music = BindSlider("music-volume", value => _settings.MusicVolume = value);
+            _sfx = BindSlider("sfx-volume", value => _settings.SfxVolume = value);
+            _shake = BindSlider("camera-shake", value => _settings.CameraShakeStrength = value);
+            _sensitivity = BindSlider("mouse-sensitivity", value => _settings.MouseSensitivity = value);
+            _sensitivity.lowValue = _settings.Config.MouseSensitivityMin;
+            _sensitivity.highValue = _settings.Config.MouseSensitivityMax;
+
+            _damageNumbers = BindToggle("damage-numbers", value => _settings.DamageNumbersEnabled = value);
+            _invertY = BindToggle("invert-y", value => _settings.InvertY = value);
+            _vsync = BindToggle("vsync", value => _settings.VSync = value);
+
+            _modeButtons = new[]
+            {
+                BindModeButton("display-fullscreen", DisplayMode.Fullscreen),
+                BindModeButton("display-borderless", DisplayMode.Borderless),
+                BindModeButton("display-windowed", DisplayMode.Windowed),
+            };
+
+            Require<Button>("reset-defaults").clicked += _settings.ResetToDefaults;
+            Require<Button>("back").clicked += Close;
+        }
+
+        protected override void OnOpen()
+        {
+            _settings.Changed += Refresh;
+            Refresh();
+        }
+
+        protected override void OnClose()
+        {
+            _settings.Changed -= Refresh;
+            if (_service != null)
+            {
+                _service.Flush();
+            }
+        }
+
+        protected override void OnCancel() => Close();
+
+        /// <summary>把控件摆成设置的当前值(打开时、恢复默认后、值被收进范围后)。不触发控件的变更回调。</summary>
+        private void Refresh()
+        {
+            _master.SetValueWithoutNotify(_settings.MasterVolume);
+            _music.SetValueWithoutNotify(_settings.MusicVolume);
+            _sfx.SetValueWithoutNotify(_settings.SfxVolume);
+            _shake.SetValueWithoutNotify(_settings.CameraShakeStrength);
+            _sensitivity.SetValueWithoutNotify(_settings.MouseSensitivity);
+            _damageNumbers.SetValueWithoutNotify(_settings.DamageNumbersEnabled);
+            _invertY.SetValueWithoutNotify(_settings.InvertY);
+            _vsync.SetValueWithoutNotify(_settings.VSync);
+
+            ShowPercent("master-volume-value", _settings.MasterVolume);
+            ShowPercent("music-volume-value", _settings.MusicVolume);
+            ShowPercent("sfx-volume-value", _settings.SfxVolume);
+            ShowPercent("camera-shake-value", _settings.CameraShakeStrength);
+            Ui.Text.Set(Require<Label>("mouse-sensitivity-value"), MultiplierKey, new LocArgs { { "value", _settings.MouseSensitivity } });
+
+            for (var i = 0; i < _modeButtons.Length; i++)
+            {
+                _modeButtons[i].EnableInClassList(UiTheme.ButtonSelectedClass, (DisplayMode)_modeButtons[i].userData == _settings.DisplayMode);
+            }
+        }
+
+        private void ShowPercent(string labelName, float value)
+        {
+            Ui.Text.Set(Require<Label>(labelName), PercentKey, new LocArgs { { "value", Mathf.RoundToInt(value * 100f) } });
+        }
+
+        private Slider BindSlider(string name, Action<float> apply)
+        {
+            var slider = Require<Slider>(name);
+            slider.RegisterValueChangedCallback(evt => apply(evt.newValue));
+            return slider;
+        }
+
+        private Toggle BindToggle(string name, Action<bool> apply)
+        {
+            var toggle = Require<Toggle>(name);
+            toggle.RegisterValueChangedCallback(evt => apply(evt.newValue));
+            return toggle;
+        }
+
+        private Button BindModeButton(string name, DisplayMode mode)
+        {
+            var button = Require<Button>(name);
+            button.userData = mode;
+            button.clicked += () => _settings.DisplayMode = mode;
+            return button;
+        }
+    }
+
+    /// <summary>截图场景点 <c>ui-settings</c>(任务 12.10):设置界面在 1080p 下的样子。</summary>
+    public sealed class SettingsScreenshotPoint : IScreenshotPoint
+    {
+        public string Id => "ui-settings";
+
+        public string Description => "设置界面:三项音量、镜头震动强度、伤害数字、鼠标灵敏度、Y 轴反转、显示模式、垂直同步。";
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Register() => ScreenshotPoints.Register(new SettingsScreenshotPoint());
+
+        public IEnumerator Setup(ScreenshotContext context)
+        {
+            var bootstrap = context.Bootstrap;
+            // 截图不读也不改开发机上的设置:界面接到一份单独的设置对象上,摆成固定的一组值。
+            var preview = new GameSettings(bootstrap.Tuning.Settings)
+            {
+                DisplayMode = DisplayMode.Windowed,
+                MouseSensitivity = 1.25f,
+            };
+            bootstrap.Ui.PushModal(new SettingsScreen(preview, null));
+            yield return null;
+            yield return null;
+        }
+    }
+}

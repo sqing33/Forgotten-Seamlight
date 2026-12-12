@@ -141,13 +141,47 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
   | `character-swing` | 带动画的角色挥砍中(连击第一段,生效窗口中间) |
   | `character-gun` | 带动画的角色持枪开火(举枪到位的一刻) |
   | `character-sheet` | 一个动作的 8 格分镜;种子填 `CharacterMotion` 的数值(如 30 = 第一段挥砍),用来核对「出手」标记 |
+  | `ui-theme` | 界面主题校验:中文正文(20 与 18 像素)、稀有度色、警示色与己方色、说明里的数值与关键词、几个控件、一个跟随世界坐标的标签(任务 12.1) |
+  | `ui-settings` | 设置界面:三项音量、镜头震动强度、伤害数字、鼠标灵敏度、Y 轴反转、显示模式、垂直同步(任务 12.10) |
 
   `view-*` 由 `Shards.Game.TestFixtures.ViewModeScreenshotPoint` 登记,用的是测试场地夹具(`TestArena`),不是游戏房间。
   `character-*` 由 `Shards.Game.TestFixtures.CharacterScreenshotPoint` 登记,同样用 `TestArena`。
 - 房间模板的场景点:每个模板一个,id 是 `room-<模板 id>`(例如 `room-pastoral.ots.combat.orchard`),由启动对象在读完模板之后登记。画面是从南侧上方俯瞰的整个房间,带出生点、出现点、门位、道具位置的标记;标记的含义见 `docs/room-layout-format.md`。
 - 新增场景点:在 `Shards.Game` 里实现 `IScreenshotPoint`(`Id`、`Description`、`Setup` 协程),并在某个 `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]` 方法里调用 `ScreenshotPoints.Register(...)`。`Setup` 拿到种子和主镜头,负责把画面摆成要验收的样子。登记要用 `BeforeSceneLoad`:截图流程在启动对象的 `Awake` 里就去查场景点,默认的 `AfterSceneLoad` 来不及。
 - 截图运行期间输入停在界面模式(战斗动作表没有启用),画面不受开发机上真实键鼠的影响;要等画面稳定时按游戏时间等,不要按帧数等(批处理模式的帧率不固定)。
-- 限制:截图是把主镜头渲染到离屏纹理再读回,只包含镜头渲染的内容。屏幕空间的 UI Toolkit 界面要进截图时,需要在界面任务里把面板的目标纹理接到截图流程(见 `ScreenshotRunner` 的注释)。
+- 界面也在截图里:截图期间 `UiRoot.BeginCapture` 把 UI Toolkit 面板的目标纹理指到同一张离屏纹理并关掉清屏,镜头先画、面板随后叠在上面。场景点的 `Setup` 里照常用 `context.Bootstrap.Ui` 打开界面即可。
+
+## 界面(UI Toolkit)
+
+界面用 UI Toolkit(design.md D17):结构是 UXML,样式是 USS,都是文本。代码在 `game/Assets/Shards/Game/UI/`。
+
+- **界面服务** `GameBootstrap.Ui`(`UiRoot`)持有唯一的面板,分四个图层,从下到上:世界(跟随世界物体的元素)、HUD、模态、覆盖。
+- **写一个界面**:UXML 放在 `Game/UI/Resources/UI/` 下,写一个继承 `UiScreen` 的类(`TreePath` 是 Resources 路径,`OnCreate` 里用 `Require<T>(名字)` 找元素、挂事件),然后 `Ui.Show(screen, UiLayer.Hud)` 或 `Ui.PushModal(screen)`;收起用 `screen.Close()`。
+- **模态界面是一个栈**:只有栈顶可见、可操作;栈非空时输入切到界面动作表,清空后恢复打开之前的模式;`UiScreen.PausesGame` 为真的界面在栈里期间持有一个暂停请求。要切换流程状态的界面先收起自己再切。
+- **文字一律来自文本表**:UXML 里带文字的属性(`text`、`label` 等)只能留空或写成 `loc:键名`,载入时自动换成 `zh-Hans.json` 里的文字;带参数或运行时才知道键的文字用 `Ui.Text.Set(元素, 键, 参数)`,只换参数用 `Ui.Text.SetArgs`。文本表里的 `<num>`、`<kw>` 标记按主题的数值色与关键词色显示。EditMode 测试 `UiFoundationScanTests` 扫描全部 UXML,出现字面文本就失败,用到的键不存在也失败。
+- **主题** `Game/UI/Theme/ShardsTheme.uss`:颜色(稀有度色、警示色、己方色、数值色、关键词色)与字号都是 `:root` 上的变量,界面只用变量和 `shards-` 开头的类(常量在 `UiTheme`)。字号以 1920×1080 为基准,面板按屏幕高度缩放;最小字号 18 像素,测试会检查全部 USS 和 UXML 内联样式。
+- **跟随世界物体的元素**:`Ui.CreateWorldAnchor()` 得到一个世界图层里的锚点,把内容加为它的子元素,每帧 `Ui.PlaceAtWorld(锚点, 世界坐标)`;点在镜头后面时自动隐藏。换算按视口比例做,不依赖屏幕像素尺寸。
+- **面板设置** `Assets/Generated/Resources/Shards/UiPanelSettings.asset` 由 `UiAssetsGenerator` 生成。它不能在运行时凭空创建:资产里序列化着 UI Toolkit 自己的着色器引用,独立构建靠它们把着色器带进包里。
+- **字体** Noto Sans SC(OFL,见 `docs/third-party.md`),在主题里用 `-unity-font-definition: url(...)` 直接引用字体文件,运行时动态生成字形图集,不需要字体资产。
+
+## 设置
+
+设置是一个 JSON 文件 `settings.json`,放在用户数据目录里(design.md D20)。代码在 `game/Assets/Shards/Game/Settings/`。
+
+- **用户数据目录**:依次取命令行 `-shardsUserDataDir <目录>`、环境变量 `SHARDS_USER_DATA_DIR`,都没有时用系统给这个程序的用户数据目录。测试用环境变量把它指到临时目录,不碰开发机上的设置。
+- **读写**:`SettingsStore` 负责文件。读取时文件不存在或无法解析就用默认值启动,坏文件随即被默认设置覆盖;写入时先写临时文件再替换,目录里不会留下半截文件。
+- **运行时对象**:`GameSettings`(启动对象上的 `bootstrap.Settings`)持有九项设置,任何一项改变都立刻触发 `Changed`,并把值收进范围。
+- **服务**:`SettingsService`(启动对象上的 `bootstrap.SettingsService`)启动时读文件;之后改动稍作延迟自动存盘(按真实时间,暂停时也一样),退出或销毁时把没写盘的改动写完。显示模式与垂直同步经 `IDisplayDriver` 立即落到窗口上:编辑器里用不改窗口的实现,独立构建里用真正的实现。
+- **设置界面**:`SettingsScreen`,从主菜单和暂停菜单都用 `ui.PushModal(new SettingsScreen(bootstrap.Settings, bootstrap.SettingsService))` 打开。文字全部来自文本表,点"返回"或按 Esc 收起,收起时立刻存盘。
+
+## 音频
+
+音频服务 `GameBootstrap.Audio`(`game/Assets/Shards/Game/Audio/AudioService.cs`,design.md D20):按类别把音量乘到音源上,不使用 AudioMixer 资产。
+
+- **音量**:音乐 = 音乐音量 × 总音量;音效与预警音效 = 音效音量 × 总音量。音量读自 `bootstrap.Settings`,设置一改,正在播的声音立刻跟着变。
+- **音源**:音乐一个专用音源;音效用对象池里的 16 个音源,池子满了顶掉最早开始的;预警音效只用预留的 2 个音源,不会被其他音效挤掉,也不会占用音效的音源。
+- **播放请求**:`PlayMusic(clip)`、`PlaySfx(clip, 音量, 音高, 是否循环)`、`PlayWarning(...)`,后两个返回占用的音源,可以查询是否还在播或中途停掉;`StopMusic()`、`StopAllSfx()`。
+- 预警音效要用专门的音色,那是素材的事(任务 13.2)。
 
 ## PlayMode 测试里的模拟输入
 
@@ -159,6 +193,7 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 - 测试期间 `Time.captureDeltaTime` 固定为 1/60 秒:游戏时间按帧数前进,测距离和时长的断言与机器快慢无关。等待用 `WaitGameSeconds` / `WaitFrames`。
 - 批处理模式没有游戏窗口,镜头的宽高比不确定。`GameplayTestBase` 把主镜头固定成 16:9;与画面范围有关的断言用视口坐标或 `WorldToScreenPoint` 换算,不要假设屏幕像素尺寸。
 - 协程在 `Update` 之后、`LateUpdate` 之前恢复:测试里读到的镜头位置是上一帧摆的,角色位置是这一帧的。
+- **UI Toolkit 面板收不到输入**:批处理模式没有窗口,程序没有焦点,面板的事件系统按"没有焦点就忽略输入"处理,虚拟鼠标的点击进了事件系统的队列却没人处理。输入更新之后调用一次 `UiInputPump.Pump()`,再断言。走的是和有窗口时相同的输入路径(虚拟设备 → 输入系统 → 事件系统 → 面板 → 控件);输入动作表的按键(例如 Esc)不经过它。
 
 ## 启动参数
 
@@ -169,6 +204,7 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 | `-shardsSeed <整数>` | 随机种子 |
 | `-shardsScreenshot <场景点>` | 截图运行:截完即退出 |
 | `-shardsScreenshotDir <目录>` | 截图输出目录 |
+| `-shardsUserDataDir <目录>` | 用户数据目录(设置文件所在的位置) |
 
 构建脚本另有 `-shardsBuildOutput <exe 路径>` 与 `-shardsDevelopmentBuild`。
 
@@ -188,7 +224,7 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 - **输入动作资产**:`Assets/Shards/Game/Input/Resources/ShardsInput.inputactions` 是手写的 JSON(design.md D2 允许的唯一例外),运行时用 `Resources.Load` 读出后复制一份再用。动作和绑定的 `id` 必须是 GUID。
 - **Cinemachine 只在越肩档位工作**:主镜头上的 `CinemachineBrain` 由越肩的镜头装置启用、离开时停用;第一人称和 2D 俯视直接摆镜头。`CinemachineBrain` 没有声明执行顺序(默认 0),`ViewModeController` 排在它前面(-200),保证先摆好跟随支点再让 Cinemachine 算镜头。
 - **刚创建的碰撞体要同步后才能查询**:`Physics.autoSyncTransforms` 默认关闭,创建并摆好几何体后要调用 `Physics.SyncTransforms()`,同一帧里的射线检测和角色控制器才看得到它们(`TestArena.Build` 末尾有这一步)。
-- **已废弃的接口**:`Object.FindFirstObjectByType` 在 6.7 已标记废弃,用 `FindAnyObjectByType`。
+- **已废弃的接口**:`Object.FindFirstObjectByType` 在 6.7 已标记废弃,用 `FindAnyObjectByType`;`Object.GetInstanceID` 也已标记废弃,用 `GetEntityId`。
 - **包签名**:6.7 新建的工程默认使用 `TrustedOnly` 的包安全策略(`ProjectSettings/PackageManager.policy`),只接受有签名的注册表与压缩包形式的包;本工程用到的 Unity 官方包都满足。放在 `game/Packages/` 下的嵌入式包不受这条策略限制(用一个未签名的嵌入式包实测通过)。
 - **嵌入式包的测试**:嵌入式包里的测试程序集不用在 `manifest.json` 里登记 `testables`,`editmode` 会直接发现并运行它们。Unity 第一次导入嵌入式包时会为其中每个文件和文件夹生成 `.meta`,并在 `packages-lock.json` 里加一条 `"source": "embedded"` 的记录,这些都要入库。
 - **编辑器会改写设置资产**:第一次用 URP 17.7 打开、第一次构建之后,`Assets/Settings/` 与 `ProjectSettings/` 下的若干资产被 Unity 升级了序列化内容,这类变化已经入库。例外是 URP 的全局设置资产:构建期间它会带着 `m_RuntimeSettings` 清单写盘,构建之外这份清单是空的;`BuildScript` 在构建后重新保存它,所以构建不会在工作区留下改动。
@@ -198,6 +234,8 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
   - `NavMeshSurface` 被停用或销毁时只把数据从导航系统里摘掉(`RemoveData`),**不销毁 `NavMeshData` 对象本身**;`Room.Dispose` 另外销毁它,否则每换一个房间漏一份。
   - 烘焙参数取自代理类型(工程自带的 Humanoid,id 0:半径 0.5、高 2、台阶 0.75、坡度 45°),`NavMeshSurface` 上改不了半径和台阶高度。1 米高的平台不会被当成台阶连到地面,要靠坡道。
   - 耗时(开发机,编辑器批处理模式,PlayMode 测试 `RoomBuilderTests` 实测并写到 `artifacts/unity/room-build-times.txt`):样例模板 `pastoral.ots.combat.orchard`(36 × 28 米,23 个物体)搭建加烘焙约 3 毫秒,其中烘焙约 2 毫秒;换房间的时限是 3000 毫秒。九个模板逐个实测(`RoomTemplateCatalogTests`,写到 `artifacts/unity/room-build-times-all.txt`):最慢的是 Boss 场地 `pastoral.ots.boss.threshing-floor`(48 × 44 米),约 4 毫秒;其余在 1.5 到 3 毫秒之间。
+- **UI Toolkit**(任务 12.1 实测):运行时中文与富文本(`<color>`、`<b>`)可用,不需要退回 uGUI。批处理模式(包括 `-nographics`)下面板照常解析样式和布局,`resolvedStyle`、`worldBound` 可以在测试里断言;设了目标纹理的面板在没有 Game 视图的批处理模式里也会每帧重画。`:root` 上定义的 USS 变量用 `customStyle` 只能在面板根元素(`panel.visualTree`)上读到,子元素上读不到。
+- **UI Toolkit 的输入**(任务 12.10 实测):批处理模式下程序没有焦点,面板的事件系统按"没有焦点就忽略输入"更新,虚拟键鼠的指针事件进了事件系统的队列却不被处理(按键动作表里的键不受影响,那是游戏自己的动作)。测试里手动推一次事件系统的更新后,点击正常到达控件。
 - **换行符**:Unity 写出的文本资产用 LF。`.gitattributes` 已为 `*.asset`、`*.unity`、`*.prefab`、`*.mat`、`*.meta`、`*.asmdef`、`*.inputactions` 指定 `eol=lf`,否则在 `core.autocrlf=true` 的机器上会出现只有换行符不同的改动。
 
 ## 全新克隆后的首次运行

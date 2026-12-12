@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- 主题校验画面(截图场景点 ui-theme):只用来确认字体、字号、稀有度色、警示色与富文本,不是游戏界面。 -->
+    <ui:VisualElement name="showcase" picking-mode="Ignore" style="position: absolute; left: 60px; top: 50px; right: 60px; bottom: 50px; flex-direction: row; align-items: flex-start; justify-content: space-between;">
+        <ui:VisualElement name="left" class="shards-panel" style="width: 980px;">
+            <ui:Label name="title" text="loc:dev.themeShowcase.title" class="shards-title" />
+            <ui:VisualElement class="shards-divider" />
+            <ui:Label text="loc:dev.themeShowcase.rarities" class="shards-heading" />
+            <ui:VisualElement name="rarities" class="shards-row">
+                <ui:Label name="rarity-common" text="loc:rarity.common" class="shards-text shards-rarity-common" style="margin-right: 36px;" />
+                <ui:Label name="rarity-rare" text="loc:rarity.rare" class="shards-text shards-rarity-rare" style="margin-right: 36px;" />
+                <ui:Label name="rarity-epic" text="loc:rarity.epic" class="shards-text shards-rarity-epic" style="margin-right: 36px;" />
+                <ui:Label name="rarity-legendary" text="loc:rarity.legendary" class="shards-text shards-rarity-legendary" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-divider" />
+            <ui:Label name="item-name" text="loc:relic.ember_charm.name" class="shards-heading shards-rarity-epic" />
+            <ui:Label name="item-desc" class="shards-text" />
+            <ui:VisualElement class="shards-divider" />
+            <ui:Label name="small-heading" text="loc:dev.themeShowcase.smallest" class="shards-heading" />
+            <ui:Label name="small-desc" class="shards-text shards-text--small" />
+            <ui:Label name="small-plain" text="loc:weapon.iron_blade.desc" class="shards-text shards-text--small shards-text--dim" />
+        </ui:VisualElement>
+        <ui:VisualElement name="right" class="shards-panel" style="width: 720px;">
+            <ui:Label text="loc:dev.themeShowcase.readability" class="shards-heading" />
+            <ui:VisualElement class="shards-row">
+                <ui:VisualElement class="shards-swatch shards-swatch--warning" />
+                <ui:Label name="warning" text="loc:dev.themeShowcase.warning" class="shards-text shards-text--warning" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:VisualElement class="shards-swatch shards-swatch--friendly" />
+                <ui:Label name="friendly" text="loc:dev.themeShowcase.friendly" class="shards-text shards-text--friendly" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-divider" />
+            <ui:Label text="loc:dev.themeShowcase.controls" class="shards-heading" />
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.audio.master" class="shards-row__label" />
+                <ui:Slider name="sample-slider" low-value="0" high-value="1" value="0.6" class="shards-slider" />
+                <ui:Label name="sample-value" class="shards-row__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.feedback.damageNumbers" class="shards-row__label" />
+                <ui:Toggle name="sample-toggle" value="true" class="shards-toggle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Button name="sample-primary" text="loc:ui.common.confirm" class="shards-button shards-button--primary" />
+                <ui:Button name="sample-selected" text="loc:settings.display.mode.windowed" class="shards-button shards-button--selected" />
+                <ui:Button name="sample-button" text="loc:ui.common.back" class="shards-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,5 +1,7 @@
 using System;
 using Shards.Core.Data;
+using Shards.Core.Localization;
+using Shards.Game.Audio;
 using Shards.Game.Combat;
 using Shards.Game.Config;
 using Shards.Game.Flow;
@@ -11,6 +13,7 @@ using Shards.Game.Rendering;
 using Shards.Game.Screenshots;
 using Shards.Game.Settings;
 using Shards.Game.Timing;
+using Shards.Game.UI;
 using Shards.Game.Views;
 using Shards.Game.Weapons;
 using UnityEngine;
@@ -40,6 +43,15 @@ namespace Shards.Game.Boot
         /// <see cref="GameContent.DefaultDataDirectory"/>。要在启动对象激活之前设置。
         /// </summary>
         public string DataDirectoryOverride { get; set; }
+
+        /// <summary>
+        /// 用户数据目录(设置文件所在的位置);留空时按 <see cref="SettingsService.ResolveUserDataDirectory"/> 的次序决定。
+        /// 要在启动对象激活之前设置。
+        /// </summary>
+        public string UserDataDirectoryOverride { get; set; }
+
+        /// <summary>把显示设置落到窗口上的实现;留空时用缺省实现。测试里换成记录调用的假实现。要在启动对象激活之前设置。</summary>
+        public IDisplayDriver DisplayDriverOverride { get; set; }
 
         /// <summary>启动失败时是否结束进程。测试里关掉它,只检查失败本身。</summary>
         public bool QuitOnStartupFailure { get; set; } = true;
@@ -91,8 +103,14 @@ namespace Shards.Game.Boot
         /// <summary>渲染服务:可读性元素的材质(D16 全局色表)与当前世界的风格档案。</summary>
         public RenderingServices Rendering { get; private set; }
 
-        /// <summary>玩家设置在内存里的当前值。持久化与设置界面是任务 12.10,届时接到这个对象上。</summary>
+        /// <summary>玩家设置在内存里的当前值;启动时由 <see cref="SettingsService"/> 从设置文件读入,改动后自动存盘。</summary>
         public GameSettings Settings { get; private set; }
+
+        /// <summary>设置的存取与显示设置的落地(design.md D20)。</summary>
+        public SettingsService SettingsService { get; private set; }
+
+        /// <summary>音频服务(design.md D20):音乐与音效按类别乘以总音量,音量跟着 <see cref="Settings"/> 变。</summary>
+        public AudioService Audio { get; private set; }
 
         /// <summary>视角档位的切换与运转(design.md D6);同时是战斗代码读移动基与瞄准结果的地方。</summary>
         public ViewModeController Views { get; private set; }
@@ -102,6 +120,12 @@ namespace Shards.Game.Boot
 
         /// <summary>鼠标的锁定与瞄准指示(design.md D18)。</summary>
         public CursorController Pointer { get; private set; }
+
+        /// <summary>本地化查表(design.md D20):界面上的每一段文字都从这里取。</summary>
+        public Localizer Localizer { get; private set; }
+
+        /// <summary>界面服务(design.md D17):UI Toolkit 面板、图层、模态界面栈与本地化绑定。</summary>
+        public UiRoot Ui { get; private set; }
 
         private void Awake()
         {
@@ -143,6 +167,13 @@ namespace Shards.Game.Boot
             Projectiles = CreateProjectiles();
             Interactions = new InteractionRegistry();
             Settings = new GameSettings(Tuning.Settings);
+            SettingsService = SettingsService.Create(
+                transform,
+                Settings,
+                SettingsService.ResolveUserDataDirectory(UserDataDirectoryOverride, Options),
+                DisplayDriverOverride ?? SettingsService.CreateDefaultDisplayDriver(),
+                applyDisplayModeAtStartup: !Options.IsScreenshotRun && !Options.HasWindowArguments);
+            Audio = AudioService.Create(transform, Settings);
             MainCamera = CreateMainCamera();
             Rendering = gameObject.AddComponent<RenderingServices>();
             Views = CreateViews();
@@ -152,6 +183,8 @@ namespace Shards.Game.Boot
             Input.ModeChanged += OnInputModeChanged;
             Views.ModeChanged += OnViewModeChanged;
             RefreshPointer();
+            Localizer = UiServices.CreateLocalizer(Combat.Localization);
+            Ui = UiRoot.Create(transform, Localizer, Input, TimeControl, MainCamera);
 
             Flow = GameFlow.CreateMachine();
             Flow.StateChanged += LogStateChange;

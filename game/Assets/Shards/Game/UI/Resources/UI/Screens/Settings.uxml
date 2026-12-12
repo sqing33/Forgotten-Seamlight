@@ -1,0 +1,70 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- 设置界面(任务 12.10):三项音量、镜头震动强度、伤害数字、鼠标灵敏度、Y 轴反转、显示模式、垂直同步。
+         从主菜单和暂停菜单都作为模态界面打开。文字全部是本地化键;滑杆右边的数值由代码填。 -->
+    <ui:VisualElement name="settings-scrim" class="shards-screen shards-scrim">
+        <ui:VisualElement name="settings-panel" class="shards-panel" style="width: 860px;">
+            <ui:Label name="settings-title" text="loc:settings.title" class="shards-title" />
+            <ui:VisualElement class="shards-divider" />
+
+            <ui:Label text="loc:settings.section.audio" class="shards-heading" />
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.audio.master" class="shards-row__label" />
+                <ui:Slider name="master-volume" low-value="0" high-value="1" class="shards-slider" />
+                <ui:Label name="master-volume-value" class="shards-row__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.audio.music" class="shards-row__label" />
+                <ui:Slider name="music-volume" low-value="0" high-value="1" class="shards-slider" />
+                <ui:Label name="music-volume-value" class="shards-row__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.audio.sfx" class="shards-row__label" />
+                <ui:Slider name="sfx-volume" low-value="0" high-value="1" class="shards-slider" />
+                <ui:Label name="sfx-volume-value" class="shards-row__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-divider" />
+
+            <ui:Label text="loc:settings.section.feedback" class="shards-heading" />
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.feedback.cameraShake" class="shards-row__label" />
+                <ui:Slider name="camera-shake" low-value="0" high-value="1" class="shards-slider" />
+                <ui:Label name="camera-shake-value" class="shards-row__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.feedback.damageNumbers" class="shards-row__label" />
+                <ui:Toggle name="damage-numbers" class="shards-toggle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-divider" />
+
+            <ui:Label text="loc:settings.section.controls" class="shards-heading" />
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.controls.mouseSensitivity" class="shards-row__label" />
+                <ui:Slider name="mouse-sensitivity" low-value="0.1" high-value="3" class="shards-slider" />
+                <ui:Label name="mouse-sensitivity-value" class="shards-row__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.controls.invertY" class="shards-row__label" />
+                <ui:Toggle name="invert-y" class="shards-toggle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-divider" />
+
+            <ui:Label text="loc:settings.section.display" class="shards-heading" />
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.display.mode" class="shards-row__label" />
+                <ui:Button name="display-fullscreen" text="loc:settings.display.mode.fullscreen" class="shards-button" />
+                <ui:Button name="display-borderless" text="loc:settings.display.mode.borderless" class="shards-button" />
+                <ui:Button name="display-windowed" text="loc:settings.display.mode.windowed" class="shards-button" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.display.vsync" class="shards-row__label" />
+                <ui:Toggle name="vsync" class="shards-toggle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-divider" />
+
+            <ui:VisualElement class="shards-row" style="justify-content: flex-end;">
+                <ui:Button name="reset-defaults" text="loc:settings.resetDefaults" class="shards-button" />
+                <ui:Button name="back" text="loc:ui.common.back" class="shards-button shards-button--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
