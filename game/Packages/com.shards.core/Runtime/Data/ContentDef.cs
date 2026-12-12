@@ -119,6 +119,53 @@ namespace Shards.Core.Data
 
             return args;
         }
+
+        /// <summary>
+        /// 列出这条定义的全部说明文本,以及每一段可以引用的参数,供校验"说明里的每个占位符都有数据"。
+        /// 缺省只有 descKey;有多段说明的定义(模组按武器类别、加成按等级、标签按共鸣档)重写它。
+        /// </summary>
+        public virtual void CollectDescriptions(DescriptionCollector descriptions)
+        {
+            descriptions.Add(DescKey, "descKey", CreateLocArgs());
+        }
+    }
+
+    /// <summary>一段说明文本:本地化键、发出它的字段、它可以引用的参数。</summary>
+    public readonly struct DescriptionEntry
+    {
+        public DescriptionEntry(string key, string field, LocArgs args)
+        {
+            Key = key;
+            Field = field;
+            Args = args;
+        }
+
+        public string Key { get; }
+
+        public string Field { get; }
+
+        public LocArgs Args { get; }
+    }
+
+    public sealed class DescriptionCollector
+    {
+        private readonly List<DescriptionEntry> _items = new List<DescriptionEntry>();
+
+        public IReadOnlyList<DescriptionEntry> Items
+        {
+            get { return _items; }
+        }
+
+        /// <summary>登记一段说明。键为空表示该字段没填,不登记。</summary>
+        public void Add(string key, string field, LocArgs args)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return;
+            }
+
+            _items.Add(new DescriptionEntry(key, field, args ?? new LocArgs()));
+        }
     }
 
     /// <summary>

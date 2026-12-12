@@ -46,6 +46,7 @@ namespace Shards.Core.Tests
 
             // 参数文件、状态效果表和文本表沿用仓库里的正式版本。
             source.Set(CombatConfig.FileName, RealSource().ReadText(CombatConfig.FileName));
+            source.Set(BuildConfig.FileName, RealSource().ReadText(BuildConfig.FileName));
             source.Set("statuses.json", RealSource().ReadText("statuses.json"));
             source.Set("localization/zh-Hans.json", BaseLocalization(string.Empty));
             return source;

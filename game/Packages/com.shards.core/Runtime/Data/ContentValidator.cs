@@ -49,6 +49,9 @@ namespace Shards.Core.Data
             }
 
             CheckConfig(database, localization, CombatConfig.FileName, database.Combat, issues);
+
+            // 武器与构筑(任务组 3)
+            CheckConfig(database, localization, BuildConfig.FileName, database.Build, issues);
         }
 
         private static void CheckConfig(ContentDatabase database, LocalizationTable localization, string fileName, IContentConfig config, List<ContentIssue> issues)
@@ -162,19 +165,24 @@ namespace Shards.Core.Data
         /// <summary>说明文本里的每个参数占位符都必须能从定义的数值里取到。</summary>
         private static void CheckDescriptionArgs(LocalizationTable localization, string table, ContentDef def, List<ContentIssue> issues)
         {
-            string template;
-            if (string.IsNullOrEmpty(def.DescKey) || !localization.TryGet(def.DescKey, out template))
+            var descriptions = new DescriptionCollector();
+            def.CollectDescriptions(descriptions);
+            for (int d = 0; d < descriptions.Items.Count; d++)
             {
-                return;
-            }
-
-            LocArgs args = def.CreateLocArgs();
-            List<string> names = Localizer.GetPlaceholderNames(template);
-            for (int i = 0; i < names.Count; i++)
-            {
-                if (!args.ContainsKey(names[i]))
+                DescriptionEntry entry = descriptions.Items[d];
+                string template;
+                if (!localization.TryGet(entry.Key, out template))
                 {
-                    issues.Add(new ContentIssue(ContentIssueCode.InvalidValue, table, def.Id, "descKey", "说明文本 " + def.DescKey + " 用到了参数 {" + names[i] + "},但定义里没有这个数值"));
+                    continue;
+                }
+
+                List<string> names = Localizer.GetPlaceholderNames(template);
+                for (int i = 0; i < names.Count; i++)
+                {
+                    if (!entry.Args.ContainsKey(names[i]))
+                    {
+                        issues.Add(new ContentIssue(ContentIssueCode.InvalidValue, table, def.Id, entry.Field, "说明文本 " + entry.Key + " 用到了参数 {" + names[i] + "},但定义里没有这个数值"));
+                    }
                 }
             }
         }
