@@ -5,7 +5,7 @@
 ## 1. 仓库与规则核心脚手架
 
 - [x] 1.1 在仓库根目录 `git init`,加入 Unity 标准 `.gitignore` 和把模型、贴图、音频、字体交给 LFS 的 `.gitattributes`,把 `openspec/` 与旧设计资料做首次提交;验证:`git status` 干净,`git lfs track` 列出上述类型,`_work/` 下的大文本没有进 LFS
-- [ ] 1.2 征得所有者同意后安装 .NET 8 SDK(默认位置,与已有的 8.0 运行时并存);验证:`dotnet --list-sdks` 能列出 8.x
+- [x] 1.2 征得所有者同意后安装 .NET 8 SDK(默认位置,与已有的 8.0 运行时并存);验证:`dotnet --list-sdks` 能列出 8.x(2026-12-12 已装 8.0.428)
 - [ ] 1.3 按 D1、D3 建立 `game/Packages/com.shards.core/`(包清单、关闭引擎引用的 asmdef、`Runtime/` 与 `Tests/`)和 `tools/core-dotnet/` 下引用同一批源文件的类库与 NUnit 测试工程(`netstandard2.1`、语言版本 9);验证:`dotnet test` 运行一个占位测试并通过
 - [ ] 1.4 实现 D5 的伪随机数生成器与"种子 + 用途 + 房间位置 + 选择序号"的子种子派生;验证:单元测试覆盖固定种子的已知序列、不同用途的子流互不影响、消耗战斗流不改变生成流
 - [ ] 1.5 实现 D4 的内容定义模型、JSON 加载与启动校验(id 唯一、引用存在、本地化键存在),表文件放在 `game/Assets/StreamingAssets/Data/`;验证:单元测试对一份合法样例通过,对重复 id、悬空引用、缺失本地化键各报出明确错误
