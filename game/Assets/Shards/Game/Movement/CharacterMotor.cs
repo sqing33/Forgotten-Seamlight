@@ -151,6 +151,16 @@ namespace Shards.Game.Movement
             }
         }
 
+        /// <summary>
+        /// 直接设定水平速度,跳过加减速。闪避、突进、击退这类"在给定时间内走完给定距离"的位移用它,
+        /// 之后照常调用 <see cref="Simulate"/>,位移仍然经过位移入口。
+        /// </summary>
+        public void SetPlanarVelocity(Vector3 planarVelocity)
+        {
+            planarVelocity.y = 0f;
+            _planarVelocity = planarVelocity;
+        }
+
         /// <summary>直接放到某个位置(经活动空间约束),并清空速度。</summary>
         public void Teleport(Vector3 position)
         {

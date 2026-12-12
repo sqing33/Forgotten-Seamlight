@@ -1,4 +1,6 @@
 using System;
+using Shards.Core.Combat;
+using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Interaction;
 using Shards.Game.Movement;
@@ -25,6 +27,19 @@ namespace Shards.Game.Player
         public PlayerAvatar Avatar { get; private set; }
 
         public Interactor Interactor { get; private set; }
+
+        /// <summary>角色在场景里的战斗单位(受击、死亡、击退的事件在它上面)。</summary>
+        public CombatActor Combat { get; private set; }
+
+        /// <summary>角色在规则核心里的战斗单位:生命、无敌标记、闪避、格挡、状态效果。</summary>
+        public CombatUnit Unit => Combat.Unit;
+
+        /// <summary>当前生命。角色自身只有这一种资源(player-character 规格"生命与死亡")。</summary>
+        public float Health => Unit.Health;
+
+        public float MaxHealth => Unit.MaxHealth;
+
+        public bool IsDead => Unit.IsDead;
 
         /// <summary>
         /// 角色当前使用的视角:移动基与瞄准结果的来源(design.md D6)。由创建角色的一方设置,换房间时可以替换。
@@ -58,7 +73,7 @@ namespace Shards.Game.Player
         /// <summary>身体中心。</summary>
         public Vector3 Center => transform.position + Vector3.up * (Config.Body.Height * 0.5f);
 
-        internal void Initialize(PlayerConfig config, ShardsInput input, CharacterMotor motor, PlayerController controller, PlayerAvatar avatar, Interactor interactor, IGameplayView view)
+        internal void Initialize(PlayerConfig config, ShardsInput input, CharacterMotor motor, PlayerController controller, PlayerAvatar avatar, Interactor interactor, CombatActor combat, IGameplayView view)
         {
             Config = config ?? throw new ArgumentNullException(nameof(config));
             Input = input ?? throw new ArgumentNullException(nameof(input));
@@ -66,6 +81,7 @@ namespace Shards.Game.Player
             Controller = controller;
             Avatar = avatar;
             Interactor = interactor;
+            Combat = combat ? combat : throw new ArgumentNullException(nameof(combat));
             View = view;
         }
 

@@ -141,6 +141,15 @@ namespace Shards.Game.Views
 
         public void LateTick(float deltaTime) => PlacePivot();
 
+        public void SetEntrySettle(float amount)
+        {
+            // 肩后的镜头从略远处推近到设定的距离;遮挡避让照常工作。
+            if (Follow != null)
+            {
+                Follow.CameraDistance = _config.CameraDistance * (1f + Mathf.Clamp01(amount) * _context.Config.Transition.SettleZoom);
+            }
+        }
+
         /// <summary>没有任何遮挡时镜头应该在的位置(肩后)。</summary>
         public Vector3 IdealCameraPosition()
         {

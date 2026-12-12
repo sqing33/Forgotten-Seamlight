@@ -4,9 +4,13 @@ using Shards.Game.Movement;
 namespace Shards.Game.Player
 {
     /// <summary>
-    /// 玩家角色的调节数值。默认值是调优起点:规格给了数字的用规格的,
-    /// 没给具体数字的(移动速度、重力等)取能满足规格场景的起始值。
+    /// 玩家角色在游戏层的调节数值(尺寸、移动、跳跃、位移距离这些空间上的量)。默认值是调优起点:
+    /// 规格给了数字的用规格的,没给具体数字的(移动速度、重力等)取能满足规格场景的起始值。
     /// </summary>
+    /// <remarks>
+    /// 战斗规则的数值(闪避的时长、无敌时间与冷却,受击保护,韧性,暴击等)不在这里:它们只有
+    /// <c>StreamingAssets/Data/combat.json</c> 这一个出处,经规则核心的 <c>CombatConfig</c> 读出。
+    /// </remarks>
     public sealed class PlayerConfig
     {
         public PlayerBodyConfig Body { get; set; } = new PlayerBodyConfig();
@@ -14,6 +18,12 @@ namespace Shards.Game.Player
         public PlayerMovementConfig Movement { get; set; } = new PlayerMovementConfig();
 
         public PlayerJumpConfig Jump { get; set; } = new PlayerJumpConfig();
+
+        public PlayerVitalsConfig Vitals { get; set; } = new PlayerVitalsConfig();
+
+        public PlayerDodgeConfig Dodge { get; set; } = new PlayerDodgeConfig();
+
+        public PlayerKnockbackConfig Knockback { get; set; } = new PlayerKnockbackConfig();
 
         public InteractionConfig Interaction { get; set; } = new InteractionConfig();
 
@@ -87,5 +97,28 @@ namespace Shards.Game.Player
 
         /// <summary>空中的方向控制:空中的水平加减速是地面的多少倍(0 到 1)。</summary>
         public float AirControl = 0.6f;
+    }
+
+    /// <summary>占位角色的生命。以后每个可选角色各有一份(player-character 规格"多个可选角色")。</summary>
+    public sealed class PlayerVitalsConfig
+    {
+        /// <summary>基础生命上限。</summary>
+        public float MaxHealth = 100f;
+    }
+
+    /// <summary>
+    /// 闪避在空间上的部分。时长、无敌时间和冷却是规则,在 combat.json 的 dodge 一节。
+    /// </summary>
+    public sealed class PlayerDodgeConfig
+    {
+        /// <summary>一次闪避位移的距离(米),在规则给的闪避时长内走完。</summary>
+        public float Distance = 4.5f;
+    }
+
+    /// <summary>被击退时的位移方式。击退的距离来自命中结算。</summary>
+    public sealed class PlayerKnockbackConfig
+    {
+        /// <summary>击退的位移用多久走完(秒)。</summary>
+        public float Duration = 0.15f;
     }
 }

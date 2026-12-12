@@ -1,5 +1,8 @@
 using System.Collections;
 using NUnit.Framework;
+using Shards.Core.Combat;
+using Shards.Core.Stats;
+using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Player;
 using Shards.Game.TestFixtures;
@@ -36,6 +39,7 @@ namespace Shards.Tests
                     Config = Bootstrap.Tuning.Player,
                     Input = GameInput,
                     Displacement = Bootstrap.Displacement,
+                    Combat = Bootstrap.Combat,
                     Interactions = Bootstrap.Interactions,
                     View = view,
                 },
@@ -61,6 +65,39 @@ namespace Shards.Tests
         }
 
         protected ViewModeController Views => Bootstrap.Views;
+
+        /// <summary>游戏层与规则核心之间的桥。</summary>
+        protected CombatWorld Combat => Bootstrap.Combat;
+
+        /// <summary>
+        /// 一个只存在于规则核心里的敌方单位,用来当攻击者。它没有暴击率,打出的伤害是确定的。
+        /// </summary>
+        protected CombatUnit CreateEnemyUnit(string id = "test-enemy", float maxHealth = 100f)
+        {
+            return Combat.Context.CreateUnit(id, Faction.Enemy, maxHealth);
+        }
+
+        /// <summary>让 <paramref name="attacker"/> 的一次攻击命中 <paramref name="target"/>:经规则核心的命中结算。</summary>
+        protected HitResult Strike(CombatUnit attacker, CombatUnit target, float damage, AttackKind kind = AttackKind.Melee)
+        {
+            var targetActor = CombatWorld.ActorOf(target);
+            var point = targetActor != null ? targetActor.Center : Vector3.zero;
+            var direction = targetActor != null ? -targetActor.Facing : Vector3.forward;
+            return Combat.ResolveHit(
+                new HitRequest
+                {
+                    Attacker = attacker,
+                    Target = target,
+                    BaseDamage = damage,
+                    Kind = kind,
+                    AttackId = Combat.Context.NextAttackId(),
+                },
+                point,
+                direction);
+        }
+
+        /// <summary>关掉玩家的暴击,让测试里玩家打出的伤害是确定的。</summary>
+        protected void DisablePlayerCrits() => Player.Unit.Stats.SetBase(StatIds.CritChance, 0f);
 
         /// <summary>把测试场地当作一个房间交给视角档位。</summary>
         protected ViewModeContext ArenaContext()

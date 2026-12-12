@@ -108,6 +108,9 @@ namespace Shards.Game.Views
         /// <summary>档位名称的本地化键。</summary>
         public string NameKey { get; }
 
+        /// <summary>这个档位的操作提示的本地化键(换房间进入不同档位时显示)。</summary>
+        public string HintKey => NameKey + ".hint";
+
         public CameraKind Camera { get; }
 
         public MovementSpaceKind Space { get; }

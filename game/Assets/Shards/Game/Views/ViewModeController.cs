@@ -99,6 +99,7 @@ namespace Shards.Game.Views
             _rig = rig;
             _aimSolver = aimSolver;
             Current = profile;
+            EntrySettle = 0f;
             _displacement.Space = space;
 
             rig.Activate(
@@ -155,6 +156,24 @@ namespace Shards.Game.Views
             _rig.LateTick(0f);
             Refresh();
         }
+
+        /// <summary>
+        /// 进入房间时的落位(design.md D7):<paramref name="amount"/> 从 1 收到 0,由当前的镜头装置在自己的投影方式内完成。
+        /// 换档过渡(<see cref="ViewModeTransition"/>)在揭开画面的那一段里每帧调用。
+        /// </summary>
+        public void SetEntrySettle(float amount)
+        {
+            if (!IsActive)
+            {
+                return;
+            }
+
+            EntrySettle = Mathf.Clamp01(amount);
+            _rig.SetEntrySettle(EntrySettle);
+        }
+
+        /// <summary>当前的落位量:1 是刚进入时最远的样子,0 是就位。</summary>
+        public float EntrySettle { get; private set; }
 
         private void Update()
         {
