@@ -96,8 +96,8 @@ namespace Shards.Game.Views
         /// <summary>视图锚点相对镜头的位置:手持武器挂在这里(design.md D9)。</summary>
         public Vector3 WeaponViewOffset = new Vector3(0.3f, -0.28f, 0.5f);
 
-        /// <summary>视图锚点相对镜头的朝向(欧拉角,度):剑尖略微朝上、朝画面中间。</summary>
-        public Vector3 WeaponViewEuler = new Vector3(-14f, -10f, 0f);
+        /// <summary>视图锚点相对镜头的朝向(欧拉角,度):剑尖略微朝上、朝画面中间,但不挡住屏幕中心的准星。</summary>
+        public Vector3 WeaponViewEuler = new Vector3(-8f, -5f, 0f);
     }
 
     /// <summary>2D 俯视的镜头参数。</summary>
