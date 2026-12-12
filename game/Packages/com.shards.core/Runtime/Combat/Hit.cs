@@ -60,6 +60,12 @@ namespace Shards.Core.Combat
 
         /// <summary>目标处于无敌状态:不受伤害、不硬直、不击退,攻击穿过目标继续存在。</summary>
         PassedThrough = 2,
+
+        /// <summary>被弹反:目标不受伤害,攻击者进入失衡;投射物改变阵营。</summary>
+        Parried = 3,
+
+        /// <summary>友伤规则不允许这次攻击伤害目标:没有任何效果,攻击穿过目标继续存在。</summary>
+        IgnoredFriendly = 4,
     }
 
     /// <summary>
@@ -119,6 +125,20 @@ namespace Shards.Core.Combat
         /// <summary>是否在瞄准状态下打出。</summary>
         public bool IsAimed { get; set; }
 
+        /// <summary>攻击是否来自目标的正面(相对目标的朝向,由游戏层判断)。普通格挡只减少正面的伤害。</summary>
+        public bool FromFront { get; set; } = true;
+
+        /// <summary>能否被弹反。不可弹反的攻击在预警上带专门的标识,按格挡不会触发弹反。</summary>
+        public bool Parryable { get; set; } = true;
+
+        /// <summary>这次命中来自哪一发投射物;不是投射物时为 null。弹反成功时它会改变阵营。</summary>
+        public ProjectileState Projectile { get; set; }
+
+        /// <summary>
+        /// 无视友伤规则。只在当前世界的专属规则或物品说明明确规定"会伤到自己人"时设置。
+        /// </summary>
+        public bool IgnoreFactionRule { get; set; }
+
         /// <summary>硬直值。目标累计受到的硬直值超过其韧性时进入硬直。</summary>
         public float Stagger { get; set; }
 
@@ -175,6 +195,15 @@ namespace Shards.Core.Combat
         /// <summary>这次命中是否击杀了目标。</summary>
         public bool Killed { get; internal set; }
 
+        /// <summary>是否被普通格挡减少了伤害。</summary>
+        public bool Blocked { get; internal set; }
+
+        /// <summary>被弹反的投射物是否已改变阵营(游戏层应让它沿新的方向飞回去)。</summary>
+        public bool ProjectileReflected { get; internal set; }
+
+        /// <summary>这次命中是否享受了弹反后的"下一击加成"。</summary>
+        public bool EmpoweredByParry { get; internal set; }
+
         /// <summary>这次命中是否让目标进入了硬直。</summary>
         public bool Staggered { get; internal set; }
 
@@ -182,11 +211,11 @@ namespace Shards.Core.Combat
         public float Knockback { get; internal set; }
 
         /// <summary>
-        /// 攻击是否穿过目标继续存在。为 true 时投射物不应因为这次接触而消失(目标无敌)。
+        /// 攻击是否穿过目标继续存在。为 true 时投射物不应因为这次接触而消失(目标无敌,或友伤规则不允许)。
         /// </summary>
         public bool AttackContinues
         {
-            get { return Outcome == HitOutcome.PassedThrough; }
+            get { return Outcome == HitOutcome.PassedThrough || Outcome == HitOutcome.IgnoredFriendly; }
         }
 
         /// <summary>这次命中给目标施加(或叠加)成功的状态 id;没有时为空列表。</summary>

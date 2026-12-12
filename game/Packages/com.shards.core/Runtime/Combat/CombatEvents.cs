@@ -15,7 +15,10 @@ namespace Shards.Core.Combat
         public bool Cancel { get; set; }
     }
 
-    /// <summary>命中后。每一次结算都会发出,结果种类见 <see cref="HitResult.Outcome"/>。</summary>
+    /// <summary>
+    /// 命中后。结果种类见 <see cref="HitResult.Outcome"/>:造成伤害、被弹反、因无敌穿过、被订阅者取消都会发出;
+    /// 目标已死亡或友伤规则不允许时不发。
+    /// </summary>
     public sealed class AfterHitEvent
     {
         public AfterHitEvent(HitResult result)

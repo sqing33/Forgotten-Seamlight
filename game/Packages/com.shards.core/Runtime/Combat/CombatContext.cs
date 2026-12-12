@@ -97,6 +97,7 @@ namespace Shards.Core.Combat
             CombatUnit unit = CreateUnit(id, Faction.Player, maxHealth, Config.Player.Poise);
             unit.Stats.SetBase(StatIds.CritChance, Config.Player.CritChance);
             unit.MaxControlLoss = Config.Player.MaxControlLoss;
+            unit.EnableGuard(Config.Guard);
             return unit;
         }
     }
@@ -134,6 +135,13 @@ namespace Shards.Core.Combat
                 return result;
             }
 
+            // 友伤规则:同阵营的攻击没有任何效果,并且穿过目标。
+            if (!FriendlyFire.CanDamage(hit))
+            {
+                result.Outcome = HitOutcome.IgnoredFriendly;
+                return result;
+            }
+
             // 无敌:不受伤害、不硬直、不击退,攻击穿过单位而不消失。
             if (target.IsInvincible)
             {
@@ -141,6 +149,16 @@ namespace Shards.Core.Combat
                 _context.Bus.Publish(new AfterHitEvent(result));
                 return result;
             }
+
+            // 格挡与弹反。
+            GuardReaction reaction = target.Guard != null ? target.Guard.React(hit) : GuardReaction.None;
+            if (reaction == GuardReaction.Parried)
+            {
+                ResolveParry(hit, result);
+                return result;
+            }
+
+            bool blocked = reaction == GuardReaction.Blocked;
 
             var before = new BeforeHitEvent(hit);
             _context.Bus.Publish(before);
@@ -151,8 +169,10 @@ namespace Shards.Core.Combat
                 return result;
             }
 
-            DamageContext damage = _context.Damage.Evaluate(hit);
+            DamageContext damage = _context.Damage.Evaluate(hit, blocked);
             result.Outcome = HitOutcome.Damaged;
+            result.Blocked = blocked;
+            result.EmpoweredByParry = damage.EmpoweredByParry;
             result.Damage = damage.Amount;
             result.IsCrit = damage.IsCrit;
             result.IsWeakPoint = damage.IsWeakPoint;
@@ -165,6 +185,11 @@ namespace Shards.Core.Combat
                 ApplyOnHitStatuses(hit, result);
             }
 
+            if (blocked)
+            {
+                _context.Bus.Publish(new GuardBlockedEvent(target, result));
+            }
+
             _context.Bus.Publish(new AfterHitEvent(result));
             if (result.Killed)
             {
@@ -173,6 +198,35 @@ namespace Shards.Core.Combat
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// 弹反成功:目标不受这次伤害,攻击者进入失衡,目标随后的一次攻击获得加成;
+        /// 被弹反的投射物改变归属与阵营。
+        /// </summary>
+        private void ResolveParry(HitRequest hit, HitResult result)
+        {
+            CombatUnit defender = hit.Target;
+            GuardConfig config = defender.Guard.Config;
+            result.Outcome = HitOutcome.Parried;
+
+            CombatUnit attacker = hit.Attacker;
+            if (attacker != null && !attacker.IsDead && attacker != defender)
+            {
+                attacker.Statuses.Apply(config.ParryAttackerStatus, 1, defender);
+            }
+
+            float bonus = 1f + config.ParryBonus * defender.Stats.Get(StatIds.ParryBonusScale);
+            defender.NextAttackBonus.Grant(bonus, config.ParryBonusDuration);
+
+            if (hit.Projectile != null)
+            {
+                hit.Projectile.Reflect(defender);
+                result.ProjectileReflected = true;
+            }
+
+            _context.Bus.Publish(new ParrySucceededEvent(defender, attacker, hit, result.ProjectileReflected));
+            _context.Bus.Publish(new AfterHitEvent(result));
         }
 
         /// <summary>硬直累计与击退量。状态伤害不带硬直和击退。</summary>

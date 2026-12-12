@@ -73,6 +73,12 @@ namespace Shards.Core.Combat
         /// <summary>硬直状态;创建时没有给韧性参数的单位为 null,不会被硬直。</summary>
         public PoiseState Poise { get; }
 
+        /// <summary>格挡状态;不能格挡的单位为 null。能否格挡还取决于手持的武器,由武器系统决定何时调用。</summary>
+        public GuardState Guard { get; private set; }
+
+        /// <summary>弹反成功后的"下一击加成"。</summary>
+        public NextAttackBonus NextAttackBonus { get; } = new NextAttackBonus();
+
         /// <summary>
         /// 当前正在进行、可以被打断的动作(例如一次攻击)。由发起动作的一方设置和清除;
         /// 单位进入硬直、被冻结或死亡时它会被打断并清空。
@@ -143,6 +149,18 @@ namespace Shards.Core.Combat
             }
 
             Statuses.Tick(dt);
+            NextAttackBonus.Tick(dt);
+            if (Guard != null)
+            {
+                Guard.Tick(dt);
+            }
+        }
+
+        /// <summary>让这个单位可以格挡与弹反。</summary>
+        internal void EnableGuard(GuardConfig config)
+        {
+            Stats.SetBase(StatIds.BlockDamageReduction, config.BlockDamageReduction);
+            Guard = new GuardState(this, config);
         }
 
         /// <summary>

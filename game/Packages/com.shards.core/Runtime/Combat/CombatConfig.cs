@@ -21,8 +21,13 @@ namespace Shards.Core.Combat
         [JsonProperty(Required = Required.Always)]
         public PlayerCombatConfig Player { get; set; }
 
+        /// <summary>格挡与弹反。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public GuardConfig Guard { get; set; }
+
         public void CollectReferences(ContentReferenceCollector references)
         {
+            Guard.CollectReferences(references);
         }
 
         public void CollectLocalizationKeys(LocalizationKeyCollector keys)
@@ -33,6 +38,7 @@ namespace Shards.Core.Combat
         {
             Damage.Validate(issues);
             Player.Validate(issues);
+            Guard.Validate(issues);
         }
     }
 

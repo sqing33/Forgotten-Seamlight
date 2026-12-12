@@ -59,6 +59,12 @@ namespace Shards.Core.Combat
 
         /// <summary>是否按弱点结算。目标阶段之后才有意义。</summary>
         public bool IsWeakPoint { get; internal set; }
+
+        /// <summary>目标是否用普通格挡挡下了这次攻击(目标阶段按格挡减伤结算)。</summary>
+        public bool IsBlocked { get; internal set; }
+
+        /// <summary>是否享受了弹反后的"下一击加成"。攻击方阶段之后才有意义。</summary>
+        public bool EmpoweredByParry { get; internal set; }
     }
 
     /// <summary>
@@ -93,6 +99,13 @@ namespace Shards.Core.Combat
         /// <summary>算出一次命中的伤害。只计算,不扣生命。</summary>
         public DamageContext Evaluate(HitRequest hit)
         {
+            return Evaluate(hit, false);
+        }
+
+        /// <summary>算出一次命中的伤害。只计算,不扣生命。</summary>
+        /// <param name="blocked">目标是否用普通格挡挡下了这次攻击。</param>
+        public DamageContext Evaluate(HitRequest hit, bool blocked)
+        {
             if (hit == null)
             {
                 throw new ArgumentNullException(nameof(hit));
@@ -104,6 +117,7 @@ namespace Shards.Core.Combat
             }
 
             var context = new DamageContext(hit);
+            context.IsBlocked = blocked;
             var stageEvent = new DamageStageEvent(context);
             StatSheet attacker = context.AttackerStats;
             StatSheet target = hit.Target.Stats;
@@ -117,6 +131,19 @@ namespace Shards.Core.Combat
             {
                 string dealtStat = hit.Kind == AttackKind.Status ? StatIds.StatusDamageDealt : StatIds.DamageDealt;
                 context.Amount *= attacker.Get(dealtStat);
+            }
+
+            // 弹反后的下一击加成:只对攻击者自己发起的直接攻击生效,被弹回的投射物不占用它。
+            bool direct = hit.Kind != AttackKind.Status && hit.Kind != AttackKind.Environment;
+            bool reflected = hit.Projectile != null && hit.Projectile.IsReflected;
+            if (direct && !reflected && hit.Attacker != null && hit.Attacker.NextAttackBonus.IsActive)
+            {
+                float bonus = hit.Attacker.NextAttackBonus.Consume(hit.AttackId);
+                if (bonus != 1f)
+                {
+                    context.EmpoweredByParry = true;
+                    context.Amount *= bonus;
+                }
             }
 
             Finish(context, stageEvent, DamageStage.Attacker);
@@ -144,6 +171,12 @@ namespace Shards.Core.Combat
                 {
                     context.Amount *= attacker.Get(StatIds.WeakPointDamageDealt);
                 }
+            }
+
+            if (context.IsBlocked)
+            {
+                float reduction = Math.Max(0f, Math.Min(1f, target.Get(StatIds.BlockDamageReduction)));
+                context.Amount *= 1f - reduction;
             }
 
             Finish(context, stageEvent, DamageStage.Target);
