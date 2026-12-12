@@ -190,8 +190,13 @@ function Invoke-Process {
     )
     $startInfo = [System.Diagnostics.ProcessStartInfo]::new($FilePath)
     $startInfo.UseShellExecute = $false
+    # 编辑器和构建产物往标准输出写的启动噪声不需要;有用的内容都在 -logFile 指定的日志里。
+    $startInfo.RedirectStandardOutput = $true
+    $startInfo.RedirectStandardError = $true
     foreach ($argument in $Arguments) { $startInfo.ArgumentList.Add($argument) }
     $process = [System.Diagnostics.Process]::Start($startInfo)
+    $process.BeginOutputReadLine()
+    $process.BeginErrorReadLine()
     $result = [pscustomobject]@{ ExitCode = -1; TimedOut = $false; Stopped = $false; Seconds = 0 }
     $watch = [System.Diagnostics.Stopwatch]::StartNew()
     try {
