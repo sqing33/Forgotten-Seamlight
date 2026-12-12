@@ -1,0 +1,61 @@
+{
+  "id": "pastoral.ots.combat.terrace",
+  "description": "梯田:北墙下一整条 1.5 米高的田埂,两端各有一条坡道,中间一级矮台阶可以跳上去;南半场是斜放的矮墙和三根石柱。",
+  "world": "world.pastoral",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": { "size": [40, 26], "wallHeight": 6 },
+  "walls": [
+    { "center": [-16, -1], "size": [1, 6], "height": 4 },
+    { "center": [16, -1], "size": [1, 6], "height": 4 }
+  ],
+  "cover": [
+    { "center": [-10, -4], "size": [6, 1], "height": 1.2, "yaw": 30 },
+    { "center": [10, -4], "size": [6, 1], "height": 1.2, "yaw": -30 },
+    { "center": [0, -2], "size": [2, 2], "height": 2.8 },
+    { "center": [-6, -8], "size": [2, 2], "height": 2.8 },
+    { "center": [6, -8], "size": [2, 2], "height": 2.8 },
+    { "center": [-6, 10], "size": [4, 1], "base": 1.5, "height": 1.2 },
+    { "center": [6, 10], "size": [4, 1], "base": 1.5, "height": 1.2 }
+  ],
+  "platforms": [
+    { "center": [0, 10], "size": [24, 6], "height": 1.5 },
+    { "center": [0, 5.5], "size": [6, 3], "height": 0.5 }
+  ],
+  "ramps": [
+    { "center": [-9, 4.5], "size": [3, 5], "rise": 1.5, "yaw": 0 },
+    { "center": [9, 4.5], "size": [3, 5], "rise": 1.5, "yaw": 0 }
+  ],
+  "playerSpawn": { "position": [0, 0, -10.5], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [-18, 0, -9], "tags": ["ground"] },
+    { "position": [18, 0, -9], "tags": ["ground"] },
+    { "position": [-18, 0, 5], "tags": ["ground"] },
+    { "position": [18, 0, 5], "tags": ["ground"] },
+    { "position": [0, 0, 1.5], "tags": ["ground"] },
+    { "position": [-3, 1.5, 11], "tags": ["elevated"] },
+    { "position": [3, 1.5, 11], "tags": ["elevated"] },
+    { "position": [-10.5, 1.5, 11.5], "tags": ["elevated"] },
+    { "position": [10.5, 1.5, 11.5], "tags": ["elevated"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -13] },
+    { "role": "exit", "position": [-20, -6] },
+    { "role": "exit", "position": [-17, 13] },
+    { "role": "exit", "position": [20, -6] }
+  ],
+  "props": {
+    "windFlags": [
+      [-18.5, 0, -11.5],
+      [18.5, 0, -11.5],
+      [0, 1.5, 12]
+    ],
+    "grassPatches": [
+      { "position": [-8, 0, -10.5], "radius": 2.2 },
+      { "position": [8, 0, -10.5], "radius": 2.2 },
+      { "position": [-16, 0, 9], "radius": 2 },
+      { "position": [16, 0, 9], "radius": 2 }
+    ]
+  },
+  "rewardSpot": [0, 0, -6]
+}

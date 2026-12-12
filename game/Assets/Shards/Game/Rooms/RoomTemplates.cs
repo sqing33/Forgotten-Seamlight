@@ -159,6 +159,11 @@ namespace Shards.Game.Rooms
                 }
             }
 
+            if (issues.Count == 0)
+            {
+                RoomCatalogRules.Validate(result, config.Rules, issues);
+            }
+
             return result;
         }
 

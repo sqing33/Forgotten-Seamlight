@@ -17,6 +17,24 @@
 [InvalidValue] rooms/pastoral.ots.combat.orchard.json / pastoral.ots.combat.orchard . enemySpawns[5].position:位置在掩体 cover[0] 里面,或离它不到 0.6 米。
 ```
 
+## 第一阶段的九个模板
+
+模板 id 只登记在 `rooms/index.json` 里;下表是给读者看的说明,以清单为准。
+
+| 模板 id | 类别(世界 × 档位) | 功能类型 | 场地(米) | 布局 |
+|---|---|---|---|---|
+| `pastoral.ots.start.meadow` | 田园 × 越肩 | 起始 | 22 × 20 | 草甸:一座带坡道的矮亭加三件掩体,从南进、向北出 |
+| `pastoral.ots.combat.orchard` | 田园 × 越肩 | 战斗 | 36 × 28 | 果园:中央一块两侧带坡道的矮台,台下是矮石墙,两角各一根粗树桩 |
+| `pastoral.ots.combat.terrace` | 田园 × 越肩 | 战斗 | 40 × 26 | 梯田:北墙下一整条高 1.5 米的田埂(两端坡道、中间一级矮台阶),南半场是斜放的矮墙和石柱 |
+| `pastoral.fp.combat.lanes` | 田园 × 第一人称 | 战斗 | 30 × 34 | 谷仓巷道:两排高墙分成三条南北向的巷子,东北角是带坡道的草料台,西南角是矮台 |
+| `pastoral.fp.combat.courtyard` | 田园 × 第一人称 | 战斗 | 32 × 32 | 院落:正中一座四角立柱、南北各有坡道的矮亭,西南与东北角是 L 形矮墙 |
+| `pastoral.td2d.combat.hedges` | 田园 × 2D 俯视 | 战斗 | 30 × 18 | 树篱:正好一屏大的横向场地,从西进、向东打,竖着的树篱把场地切成几段 |
+| `pastoral.td2d.combat.pillars` | 田园 × 2D 俯视 | 战斗 | 40 × 26 | 晒场:比一屏大、镜头跟着走的开阔场地,正中是草垛,四周散着斜放的石墩 |
+| `pastoral.ots.rest.well` | 田园 × 越肩 | 休整 | 24 × 20 | 井边:恢复点在正中,东北角是一块带坡道的矮木台,周围几条石凳 |
+| `pastoral.ots.boss.threshing-floor` | 田园 × 越肩 | Boss | 48 × 44 | 打谷场:中间大片空地,四根粗石柱可以躲直线阵风和种子弹幕,东西两侧各有一条带坡道的矮田埂 |
+
+同一类别的两个战斗模板在场地尺寸、门的方位、平台的位置和障碍的摆法上都不同。
+
 ## 单位与坐标系
 
 - 长度的单位是**米**,角度的单位是**度**。

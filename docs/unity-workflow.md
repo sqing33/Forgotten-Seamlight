@@ -190,7 +190,7 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
   - 墙和掩体所在的父节点挂 `NavMeshModifier`(`overrideArea`,区域 1"不可行走"):它们照样把地面挖开,但顶面不会长出导航网格。
   - `NavMeshSurface` 被停用或销毁时只把数据从导航系统里摘掉(`RemoveData`),**不销毁 `NavMeshData` 对象本身**;`Room.Dispose` 另外销毁它,否则每换一个房间漏一份。
   - 烘焙参数取自代理类型(工程自带的 Humanoid,id 0:半径 0.5、高 2、台阶 0.75、坡度 45°),`NavMeshSurface` 上改不了半径和台阶高度。1 米高的平台不会被当成台阶连到地面,要靠坡道。
-  - 耗时(开发机,编辑器批处理模式,PlayMode 测试 `RoomBuilderTests` 实测并写到 `artifacts/unity/room-build-times.txt`):样例模板 `pastoral.ots.combat.orchard`(36 × 28 米,23 个物体)搭建加烘焙约 3 毫秒,其中烘焙约 2 毫秒;换房间的时限是 3000 毫秒。
+  - 耗时(开发机,编辑器批处理模式,PlayMode 测试 `RoomBuilderTests` 实测并写到 `artifacts/unity/room-build-times.txt`):样例模板 `pastoral.ots.combat.orchard`(36 × 28 米,23 个物体)搭建加烘焙约 3 毫秒,其中烘焙约 2 毫秒;换房间的时限是 3000 毫秒。九个模板逐个实测(`RoomTemplateCatalogTests`,写到 `artifacts/unity/room-build-times-all.txt`):最慢的是 Boss 场地 `pastoral.ots.boss.threshing-floor`(48 × 44 米),约 4 毫秒;其余在 1.5 到 3 毫秒之间。
 - **换行符**:Unity 写出的文本资产用 LF。`.gitattributes` 已为 `*.asset`、`*.unity`、`*.prefab`、`*.mat`、`*.meta`、`*.asmdef`、`*.inputactions` 指定 `eol=lf`,否则在 `core.autocrlf=true` 的机器上会出现只有换行符不同的改动。
 
 ## 全新克隆后的首次运行
