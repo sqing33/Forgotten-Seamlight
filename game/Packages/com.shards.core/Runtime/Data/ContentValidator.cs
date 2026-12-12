@@ -1,0 +1,137 @@
+using System;
+using System.Collections.Generic;
+using Shards.Core.Localization;
+
+namespace Shards.Core.Data
+{
+    /// <summary>
+    /// 内容数据的启动校验:id 唯一、引用存在、本地化键存在、behavior 已注册,以及各类定义自己的取值规则。
+    /// </summary>
+    public static class ContentValidator
+    {
+        /// <summary>校验整个数据库,把发现的问题追加到 issues。</summary>
+        public static void Validate(ContentDatabase database, LocalizationTable localization, BehaviorRegistry behaviors, List<ContentIssue> issues)
+        {
+            if (database == null)
+            {
+                throw new ArgumentNullException(nameof(database));
+            }
+
+            if (localization == null)
+            {
+                throw new ArgumentNullException(nameof(localization));
+            }
+
+            if (behaviors == null)
+            {
+                throw new ArgumentNullException(nameof(behaviors));
+            }
+
+            if (issues == null)
+            {
+                throw new ArgumentNullException(nameof(issues));
+            }
+
+            CheckIds(database, issues);
+
+            for (int t = 0; t < database.Tables.Count; t++)
+            {
+                IContentTable table = database.Tables[t];
+                foreach (ContentDef def in table.Defs)
+                {
+                    CheckReferences(database, table.Name, def.Id, def.CollectReferences, issues);
+                    CheckLocalizationKeys(localization, table.Name, def.Id, def.CollectLocalizationKeys, issues);
+                    CheckBehavior(behaviors, table.Name, def, issues);
+                    def.Validate(new ContentIssueReporter(issues, table.Name, def.Id));
+                }
+            }
+        }
+
+        private static void CheckIds(ContentDatabase database, List<ContentIssue> issues)
+        {
+            var firstSeenIn = new Dictionary<string, string>(StringComparer.Ordinal);
+            for (int t = 0; t < database.Tables.Count; t++)
+            {
+                IContentTable table = database.Tables[t];
+                foreach (ContentDef def in table.Defs)
+                {
+                    if (string.IsNullOrEmpty(def.Id) || def.Id.Trim().Length != def.Id.Length)
+                    {
+                        issues.Add(new ContentIssue(ContentIssueCode.InvalidValue, table.Name, def.Id, "id", "id 不能为空,首尾也不能有空白"));
+                        continue;
+                    }
+
+                    string firstTable;
+                    if (firstSeenIn.TryGetValue(def.Id, out firstTable))
+                    {
+                        string where = string.Equals(firstTable, table.Name, StringComparison.Ordinal) ? "同一张表" : "表 " + firstTable + " ";
+                        issues.Add(new ContentIssue(ContentIssueCode.DuplicateId, table.Name, def.Id, "id", "id 重复:" + def.Id + " 已在" + where + "里出现过"));
+                    }
+                    else
+                    {
+                        firstSeenIn.Add(def.Id, table.Name);
+                    }
+                }
+            }
+        }
+
+        internal static void CheckReferences(ContentDatabase database, string table, string id, Action<ContentReferenceCollector> collect, List<ContentIssue> issues)
+        {
+            var references = new ContentReferenceCollector();
+            collect(references);
+            for (int i = 0; i < references.Items.Count; i++)
+            {
+                ContentReference reference = references.Items[i];
+                IContentTable target = database.FindTable(reference.TargetTable);
+                if (target == null)
+                {
+                    issues.Add(new ContentIssue(ContentIssueCode.DanglingReference, table, id, reference.Field, "引用了不存在的表 " + reference.TargetTable));
+                }
+                else if (!target.Contains(reference.TargetId))
+                {
+                    issues.Add(new ContentIssue(ContentIssueCode.DanglingReference, table, id, reference.Field, "引用的 " + reference.TargetId + " 在表 " + reference.TargetTable + " 里不存在"));
+                }
+            }
+        }
+
+        internal static void CheckLocalizationKeys(LocalizationTable localization, string table, string id, Action<LocalizationKeyCollector> collect, List<ContentIssue> issues)
+        {
+            var keys = new LocalizationKeyCollector();
+            collect(keys);
+            for (int i = 0; i < keys.Items.Count; i++)
+            {
+                KeyValuePair<string, string> item = keys.Items[i];
+                if (!localization.Contains(item.Key))
+                {
+                    issues.Add(new ContentIssue(ContentIssueCode.MissingLocalizationKey, table, id, item.Value, "本地化键 " + item.Key + " 在 " + localization.Language + " 文本表里不存在"));
+                }
+            }
+        }
+
+        private static void CheckBehavior(BehaviorRegistry behaviors, string table, ContentDef def, List<ContentIssue> issues)
+        {
+            if (string.IsNullOrEmpty(def.Behavior))
+            {
+                if (def.BehaviorRequired)
+                {
+                    issues.Add(new ContentIssue(ContentIssueCode.UnknownBehavior, table, def.Id, "behavior", "必须填写 behavior"));
+                }
+
+                return;
+            }
+
+            Type contract = behaviors.GetContract(def.Behavior);
+            if (contract == null)
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.UnknownBehavior, table, def.Id, "behavior", "behavior " + def.Behavior + " 没有在规则核心里注册"));
+                return;
+            }
+
+            Type expected = def.BehaviorContract;
+            if (expected != null && !expected.IsAssignableFrom(contract))
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.UnknownBehavior, table, def.Id, "behavior", "behavior " + def.Behavior + " 的种类是 " + contract.Name + ",这张表需要 " + expected.Name));
+            }
+        }
+    }
+}

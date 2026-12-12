@@ -1,0 +1,116 @@
+using System;
+using System.Collections.Generic;
+using Shards.Core.Localization;
+
+namespace Shards.Core.Data
+{
+    /// <summary>
+    /// 全部内容表的集合。新增一张表:加一个 <see cref="ContentTable{T}"/> 属性,并在构造函数里登记。
+    /// </summary>
+    public sealed class ContentDatabase
+    {
+        private readonly List<IContentTable> _tables = new List<IContentTable>();
+
+        public ContentDatabase()
+        {
+            Tags = Register(new ContentTable<TagDef>(ContentTables.Tags, "tags.json"));
+            Mods = Register(new ContentTable<ModDef>(ContentTables.Mods, "mods.json"));
+            Relics = Register(new ContentTable<RelicDef>(ContentTables.Relics, "relics.json"));
+            Boons = Register(new ContentTable<BoonDef>(ContentTables.Boons, "boons.json"));
+            Skills = Register(new ContentTable<SkillDef>(ContentTables.Skills, "skills.json"));
+        }
+
+        public ContentTable<TagDef> Tags { get; }
+
+        public ContentTable<ModDef> Mods { get; }
+
+        public ContentTable<RelicDef> Relics { get; }
+
+        public ContentTable<BoonDef> Boons { get; }
+
+        public ContentTable<SkillDef> Skills { get; }
+
+        /// <summary>全部表,按登记顺序。</summary>
+        public IReadOnlyList<IContentTable> Tables
+        {
+            get { return _tables; }
+        }
+
+        /// <summary>按表名取表;不存在时返回 null。</summary>
+        public IContentTable FindTable(string name)
+        {
+            for (int i = 0; i < _tables.Count; i++)
+            {
+                if (string.Equals(_tables[i].Name, name, StringComparison.Ordinal))
+                {
+                    return _tables[i];
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>在全部表里按 id 找一条定义;不存在时返回 null。</summary>
+        public ContentDef Find(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+            {
+                return null;
+            }
+
+            for (int i = 0; i < _tables.Count; i++)
+            {
+                foreach (ContentDef def in _tables[i].Defs)
+                {
+                    if (string.Equals(def.Id, id, StringComparison.Ordinal))
+                    {
+                        return def;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private ContentTable<T> Register<T>(ContentTable<T> table) where T : ContentDef
+        {
+            _tables.Add(table);
+            return table;
+        }
+    }
+
+    /// <summary>一次加载与校验的结果。</summary>
+    public sealed class ContentLoadResult
+    {
+        public ContentLoadResult(ContentDatabase database, LocalizationTable localization, List<ContentIssue> issues)
+        {
+            Database = database;
+            Localization = localization;
+            Issues = issues;
+        }
+
+        public ContentDatabase Database { get; }
+
+        /// <summary>简体中文文本表(校验本地化键时使用的那一份)。文件缺失或损坏时是一张空表。</summary>
+        public LocalizationTable Localization { get; }
+
+        /// <summary>加载与校验发现的全部问题。为空表示数据可用。</summary>
+        public IReadOnlyList<ContentIssue> Issues { get; }
+
+        public bool Ok
+        {
+            get { return Issues.Count == 0; }
+        }
+
+        /// <summary>有任何问题时抛出列出全部问题的异常。启动时调用。</summary>
+        public ContentLoadResult ThrowIfInvalid()
+        {
+            if (!Ok)
+            {
+                throw new ContentValidationException(Issues);
+            }
+
+            return this;
+        }
+    }
+}
