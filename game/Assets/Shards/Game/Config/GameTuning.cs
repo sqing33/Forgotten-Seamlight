@@ -1,4 +1,5 @@
 using Shards.Game.Player;
+using Shards.Game.Projectiles;
 using Shards.Game.Settings;
 using Shards.Game.Views;
 using Shards.Game.Weapons;
@@ -22,6 +23,9 @@ namespace Shards.Game.Config
 
         /// <summary>判定形状的重叠查询(哪些层、缺省高度)。</summary>
         public CombatQueryConfig HitQuery { get; set; } = new CombatQueryConfig();
+
+        /// <summary>投射物在场景里的那一半:对象池、平面上的飞行高度、占位外观。速度、射程、穿透等来自规则核心。</summary>
+        public ProjectileConfig Projectiles { get; set; } = new ProjectileConfig();
 
         /// <summary>判定调试显示(design.md D8)的外观。</summary>
         public AttackDebugConfig AttackDebug { get; set; } = new AttackDebugConfig();
