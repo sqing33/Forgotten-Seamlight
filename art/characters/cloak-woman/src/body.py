@@ -5,45 +5,42 @@ from mathutils import Vector
 
 import dims
 from geo import (TAU, Part, Spline, bridge, bvh_from_bm, dome, fan, quad, ring,
-                 superellipse)
+                 smoothstep, superellipse)
 
 ZC, HH = dims.Z_CHIN, dims.HEAD_H
 
 # ---- head profile tables, keyed by h = (z - chin) / head height -------------
-FRONT = Spline([(-0.40, -0.044), (-0.20, -0.040), (-0.08, -0.036), (-0.035, -0.044),
-                (0.0, -0.072), (0.035, -0.0845), (0.10, -0.087), (0.16, -0.0905),
-                (0.24, -0.092), (0.31, -0.093), (0.45, -0.091), (0.53, -0.096),
-                (0.68, -0.098), (0.80, -0.090), (0.88, -0.076), (0.94, -0.057),
-                (0.98, -0.034)])
-BACK = Spline([(-0.40, 0.056), (-0.20, 0.052), (-0.07, 0.049), (0.0, 0.050),
-               (0.10, 0.058), (0.20, 0.068), (0.32, 0.078), (0.45, 0.085),
-               (0.58, 0.088), (0.70, 0.088), (0.80, 0.082), (0.88, 0.068),
-               (0.94, 0.050), (0.98, 0.030)])
-HALFW = Spline([(-0.40, 0.060), (-0.20, 0.053), (-0.07, 0.050), (0.0, 0.050),
-                (0.06, 0.054), (0.14, 0.058), (0.22, 0.062), (0.35, 0.066),
-                (0.50, 0.069), (0.60, 0.071), (0.70, 0.072), (0.80, 0.067),
-                (0.88, 0.056), (0.94, 0.041), (0.98, 0.024)])
-EFRONT = Spline([(-0.40, 1.28), (0.0, 1.28), (0.05, 1.22),
-                 (0.12, 1.10), (0.25, 0.95), (0.40, 0.86), (0.60, 0.84), (1.0, 0.86)])
-NOSE = Spline([(0.21, 0.0), (0.245, 0.003), (0.28, 0.016), (0.31, 0.0205),
-               (0.345, 0.016), (0.40, 0.008), (0.47, 0.003), (0.53, 0.0)])
+# A soft oval: widest at the cheekbones, tapering through a narrow jaw to a small chin.
+FRONT = Spline([(0.0, -0.0700), (0.035, -0.0815), (0.10, -0.0850), (0.16, -0.0885),
+                (0.24, -0.0900), (0.31, -0.0910), (0.45, -0.0900), (0.53, -0.0925),
+                (0.68, -0.0960), (0.80, -0.0900), (0.88, -0.0760), (0.94, -0.0570),
+                (0.98, -0.0340)])
+BACK = Spline([(0.0, 0.050), (0.10, 0.058), (0.20, 0.068), (0.32, 0.078), (0.45, 0.085),
+               (0.58, 0.088), (0.70, 0.088), (0.80, 0.082), (0.88, 0.068), (0.94, 0.050),
+               (0.98, 0.030)])
+HALFW = Spline([(0.0, 0.0400), (0.06, 0.0460), (0.12, 0.0510), (0.20, 0.0560), (0.28, 0.0605),
+                (0.36, 0.0645), (0.46, 0.0675), (0.56, 0.0690), (0.66, 0.0700), (0.74, 0.0690),
+                (0.82, 0.0640), (0.88, 0.0550), (0.94, 0.0400), (0.98, 0.0240)])
+EFRONT = Spline([(0.0, 1.05), (0.08, 1.00), (0.20, 0.94), (0.35, 0.88), (0.60, 0.86), (1.0, 0.88)])
+NOSE = Spline([(0.215, 0.0), (0.245, 0.0050), (0.275, 0.0160), (0.305, 0.0195),
+               (0.335, 0.0140), (0.40, 0.0060), (0.47, 0.0020), (0.52, 0.0)])
 HEAD_YC = 0.004
-EYE_H = 0.47
-EYE_X = 0.0330
+EYE_H = 0.47           # eye line at about half the head height
+EYE_X = 0.0320
 MOUTH_H = 0.165
+JAW_H = 0.20           # height of the jaw angle; the jawline runs from there down to the chin
+NORMAL_C = Vector((0.0, 0.085, ZC + 0.46 * HH))   # face shading normals radiate from here
 
 
 def _bumps(x, h):
     """Forward (-Y) displacement of face features at lateral x, height h."""
     d = 0.0
-    if 0.21 < h < 0.53:
-        w = 0.0125 if h < 0.34 else 0.0125 - (h - 0.34) / 0.19 * 0.005
+    if 0.215 < h < 0.52:
+        w = 0.0125 if h < 0.34 else 0.0125 - (h - 0.34) / 0.18 * 0.004
         d += NOSE(h) * math.exp(-(x / w) ** 2)
-    # lips
-    d += 0.003 * math.exp(-(x / 0.02) ** 2 - ((h - MOUTH_H) / 0.035) ** 2)
-    # eye sockets (pushed in)
-    for sx in (-1, 1):
-        d -= 0.0035 * math.exp(-((x - sx * EYE_X) / 0.017) ** 2 - ((h - EYE_H + 0.01) / 0.06) ** 2)
+    d += 0.0025 * math.exp(-(x / 0.018) ** 2 - ((h - MOUTH_H) / 0.035) ** 2)       # lips
+    for sx in (-1, 1):                                                              # eye sockets
+        d -= 0.0020 * math.exp(-((x - sx * EYE_X) / 0.018) ** 2 - ((h - EYE_H + 0.01) / 0.06) ** 2)
     return d
 
 
@@ -67,9 +64,8 @@ def face_y(x, z):
 
 
 HEAD_COLS = 32
-TOP_ROWS = [0.35, 0.39, 0.435, 0.48, 0.53, 0.59, 0.66, 0.73, 0.80, 0.86, 0.91, 0.95, 0.98]
-JAW_H = 0.17          # height of the jaw angle; the jawline runs from there down to the chin
-FACE_ROWS = 9         # rings between the jawline and the first planar ring
+TOP_ROWS = [0.36, 0.40, 0.44, 0.48, 0.53, 0.59, 0.66, 0.73, 0.80, 0.86, 0.91, 0.95, 0.98]
+FACE_ROWS = 10        # rings between the jawline and the first planar ring
 
 
 def head_thetas(n=HEAD_COLS, warp=0.38):
@@ -83,11 +79,11 @@ def head_thetas(n=HEAD_COLS, warp=0.38):
 def jaw_h(theta):
     s = math.sin(theta)
     if s < 0:
-        return JAW_H * (1 - (-s) ** 1.2)
-    return JAW_H + 0.03 * s
+        return JAW_H * (1 - (-s) ** 1.25)
+    return JAW_H + 0.02 * s
 
 
-def _neck_ring(z, rx, rf, rb, thetas, yc=0.010):
+def _neck_ring(z, rx, rf, rb, thetas, yc=0.012):
     return [Vector((*superellipse(th, rx, rf, rb, yc, 1.0, 1.0), z)) for th in thetas]
 
 
@@ -98,7 +94,7 @@ def build_head(part):
     thetas = head_thetas()
     rings = []
     # chest bib (hidden under the tunic, visible in the V neck) and neck base
-    for z, shrink, wmax in ((1.225, 0.010, 0.110), (1.275, 0.010, 0.112), (1.325, 0.011, 0.108)):
+    for z, shrink, wmax in ((1.225, 0.010, 0.106), (1.275, 0.010, 0.108), (1.325, 0.011, 0.104)):
         rx, yf, yb = dims.torso_section(z)
         rx = min(rx - shrink, wmax)
         pts = []
@@ -106,18 +102,20 @@ def build_head(part):
             x, y = superellipse(th, rx, yf - shrink, yb - shrink, dims.TORSO_YC, dims.TORSO_E, dims.TORSO_E)
             pts.append((x, y, z))
         rings.append(ring(bm, pts))
-    rings.append(ring(bm, _neck_ring(1.356, 0.084, 0.062, 0.062, thetas, 0.002)))   # shoulder slope
-    rings.append(ring(bm, _neck_ring(1.372, 0.054, 0.046, 0.050, thetas)))
-    rings.append(ring(bm, _neck_ring(1.396, 0.0455, 0.038, 0.045, thetas, 0.012)))
-    neck = _neck_ring(ZC - 0.014, 0.0445, 0.042, 0.043, thetas, 0.012)
+    rings.append(ring(bm, _neck_ring(1.352, 0.090, 0.066, 0.066, thetas, 0.004)))   # shoulder slope
+    rings.append(ring(bm, _neck_ring(1.372, 0.047, 0.042, 0.046, thetas)))
+    rings.append(ring(bm, _neck_ring(1.396, 0.0405, 0.036, 0.042, thetas)))
+    neck = _neck_ring(ZC - 0.014, 0.0385, 0.038, 0.040, thetas)
     rings.append(ring(bm, neck))
     jaw = [head_point(th, jaw_h(th)) for th in thetas]
     rings.append(ring(bm, [Vector((n.x, n.y, n.z + 0.006)).lerp(
         Vector((j.x, j.y, n.z + 0.006)), 0.22) for j, n in zip(jaw, neck)]))
     shelf = []
-    for j, n in zip(jaw, neck):          # underside of the jaw, running back to the neck
-        p = j.lerp(n, 0.58)
-        p.z = j.z + (n.z - j.z) * 0.16
+    for j, n in zip(jaw, neck):
+        # underside of the jaw: runs back to the neck and rises a little, so the jawline is a
+        # true contour (it gets an outline and the neck below it falls into shadow)
+        p = j.lerp(n, 0.55)
+        p.z = j.z + 0.003
         shelf.append(p)
     rings.append(ring(bm, shelf))
     for k in range(FACE_ROWS):
@@ -134,6 +132,23 @@ def build_head(part):
     return tree, tree_bm
 
 
+def face_normal(co, n):
+    """Toon-face trick: bend the shading normals of the face toward a sphere so cheek, jaw and
+    forehead shade as one soft form. Downward faces (under the jaw, under the nose) keep their
+    real normals, which is what leaves the small nose shadow and the shadow on the neck."""
+    h = (co.z - ZC) / HH
+    if h < -0.02 or h > 1.1 or abs(co.x) > 0.11:
+        return None
+    if n.z < -0.64:
+        return None
+    th = math.atan2(co.y - HEAD_YC, co.x)
+    w = smoothstep(-0.012, 0.012, h - jaw_h(th)) * smoothstep(0.050, 0.005, co.y)
+    if w <= 0.0:
+        return None
+    s = (co - NORMAL_C).normalized()
+    return (n * (1 - w) + s * w).normalized()
+
+
 def build_ears(part):
     bm = part.new()
     skin = part.mi("CW_Skin")
@@ -143,7 +158,7 @@ def build_ears(part):
         out = Vector((side * 0.92, 0.38, 0.0)).normalized()
         up = Vector((0.0, 0.22, 1.0)).normalized()
         fwd = up.cross(out).normalized()
-        dome(bm, base, out, fwd, up, 0.017, 0.0115, 0.027, n=10, rings_n=3, mat=skin)
+        dome(bm, base, out, fwd, up, 0.015, 0.0105, 0.025, n=10, rings_n=3, mat=skin)
     part.add(bm)
 
 
@@ -167,8 +182,8 @@ def build_face(part):
     white, dark, lips, hair = (part.mi("CW_EyeWhite"), part.mi("CW_EyeDark"),
                                part.mi("CW_Lips"), part.mi("CW_Hair"))
     z0 = ZC + EYE_H * HH
-    a = 0.0170
-    n = 8
+    a = 0.0200                              # half width of an eye
+    n = 10
     for side in (-1, 1):
         x0 = side * EYE_X
 
@@ -177,18 +192,18 @@ def build_face(part):
 
         def lid_top(x):
             u = u_of(x)
-            return z0 + 0.0084 * max(0.0, 1 - u * u) ** 0.70 + 0.0014 * u
+            return z0 + 0.0090 * max(0.0, 1 - u * u) ** 0.62 + 0.0016 * u
 
         def lid_bot(x):
             u = u_of(x)
-            return z0 - 0.0048 * max(0.0, 1 - u * u) ** 0.9 + 0.0014 * u
+            return z0 - 0.0058 * max(0.0, 1 - u * u) ** 0.85 + 0.0016 * u
 
         xs = [x0 + a * (-1 + 2 * i / n) for i in range(n + 1)]
-        _strip(bm, xs, lid_top, lid_bot, 0.0012, white)
+        _strip(bm, xs, lid_top, lid_bot, 0.0010, white)
         # iris, clipped by the lids
-        ri = 0.0068
-        zi = z0 + 0.0014
-        xi = x0 - side * 0.0006
+        ri = 0.0092
+        zi = z0 + 0.0020
+        xi = x0 - side * 0.0008
 
         def iris_top(x):
             return min(lid_top(x), zi + math.sqrt(max(1e-9, ri * ri - (x - xi) ** 2)))
@@ -196,48 +211,55 @@ def build_face(part):
         def iris_bot(x):
             return max(lid_bot(x), zi - math.sqrt(max(1e-9, ri * ri - (x - xi) ** 2)))
 
-        xs_i = [xi + ri * math.sin(-math.pi / 2 + math.pi * i / 6) for i in range(7)]
-        _strip(bm, xs_i, iris_top, iris_bot, 0.0019, dark)
-        # upper lash line with a small outer wing
-        xs_l = [x0 + a * side * (-1.0 + 2.2 * i / n) for i in range(n + 1)]
+        xs_i = [xi + ri * math.sin(-math.pi / 2 + math.pi * i / 8) for i in range(9)]
+        _strip(bm, xs_i, iris_top, iris_bot, 0.0016, dark)
+        # small highlight, on the side the key light comes from
+        rh = 0.0024
+        xh, zh = xi - 0.0034, zi + 0.0030
+        xs_h = [xh + rh * math.sin(-math.pi / 2 + math.pi * i / 4) for i in range(5)]
+        _strip(bm, xs_h, lambda x: zh + math.sqrt(max(1e-9, rh * rh - (x - xh) ** 2)),
+               lambda x: zh - math.sqrt(max(1e-9, rh * rh - (x - xh) ** 2)), 0.0022, white, rows=1)
+        # upper lid: a dark line, thickest over the outer half, with a short wing
+        xs_l = [x0 + a * side * (-1.0 + 2.22 * i / n) for i in range(n + 1)]
+
+        def lid_line(x):
+            return lid_top(min(max(x, x0 - a), x0 + a))
 
         def lash_top(x):
             u = u_of(x)
-            return lid_top(min(max(x, x0 - a), x0 + a)) + 0.0021 * (0.55 + 0.45 * (u + 1) / 2.2) \
-                + (0.0012 * (u - 1) / 0.2 if u > 1 else 0.0)
+            return lid_line(x) + 0.0016 + 0.0020 * smoothstep(-1.0, 0.6, u) + (0.0014 * (u - 1) / 0.22 if u > 1 else 0.0)
 
         def lash_bot(x):
             u = u_of(x)
-            return lid_top(min(max(x, x0 - a), x0 + a)) - 0.0003 + (0.0016 * (u - 1) / 0.2 if u > 1 else 0.0)
+            return lid_line(x) - 0.0004 + (0.0026 * (u - 1) / 0.22 if u > 1 else 0.0)
 
-        _strip(bm, xs_l, lash_top, lash_bot, 0.0026, dark, rows=1)
-        # brow
-        xs_b = [x0 + a * side * (-1.25 + 2.75 * i / n) for i in range(n + 1)]
+        _strip(bm, xs_l, lash_top, lash_bot, 0.0022, dark, rows=1)
+        # brow: thin, arched, close above the eye
+        xs_b = [x0 + a * side * (-1.10 + 2.40 * i / n) for i in range(n + 1)]
 
         def brow_bot(x):
             u = u_of(x)
-            return z0 + 0.0172 + 0.0050 * (1 - ((u - 0.30) / 1.25) ** 2)
+            return z0 + 0.0158 + 0.0052 * (1 - ((u - 0.20) / 1.25) ** 2)
 
         def brow_top(x):
             u = u_of(x)
-            th = 0.0038 - 0.0024 * (u + 1.25) / 2.75
-            return brow_bot(x) + th
+            return brow_bot(x) + 0.0030 - 0.0019 * (u + 1.10) / 2.40
 
-        _strip(bm, xs_b, brow_top, brow_bot, 0.0016, hair, rows=1)
-    # mouth
+        _strip(bm, xs_b, brow_top, brow_bot, 0.0014, hair, rows=1)
+    # mouth: small, upper lip with a slight bow
     zm = ZC + MOUTH_H * HH
-    mw = 0.0170
+    mw = 0.0140
     xs_m = [mw * (-1 + 2 * i / 10) for i in range(11)]
 
     def m_top(x):
         u = x / mw
-        return zm + 0.0040 * max(0.0, 1 - u * u) ** 0.7 - 0.0006 * math.exp(-(u / 0.18) ** 2)
+        return zm + 0.0036 * max(0.0, 1 - u * u) ** 0.7 - 0.0007 * math.exp(-(u / 0.18) ** 2)
 
     def m_bot(x):
         u = x / mw
-        return zm - 0.0052 * max(0.0, 1 - u * u) ** 0.8
+        return zm - 0.0048 * max(0.0, 1 - u * u) ** 0.8
 
-    _strip(bm, xs_m, m_top, m_bot, 0.0012, lips)
+    _strip(bm, xs_m, m_top, m_bot, 0.0010, lips)
     part.add(bm, orient=lambda c: Vector((0, -1, 0)))
 
 
@@ -335,4 +357,6 @@ def build_body():
     build_ears(part)
     build_face(part)
     build_hands(part)
+    part.normal_fn = face_normal
+    part.no_line_fn = lambda mat_index: mat_index != 0      # eyes, brows, lips: no ink outline
     return part, head_tree, keep

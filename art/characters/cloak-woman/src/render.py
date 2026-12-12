@@ -22,11 +22,13 @@ import palette  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "out")
-RENDERS = os.path.join(ROOT, "renders")
+ROUND = "round2"                      # review round; each round keeps its own folder for before/after
+RENDERS = os.path.join(ROOT, "renders", ROUND)
 REF = os.path.join(ROOT, "reference", "turnaround.jpg")
 
 BG_HEX = "#EEEDE8"
 CAST_SHADOWS = False   # plain N.L banding reads cleaner than EEVEE shadow maps through a hard ramp
+KEY_LIGHT = (-0.50, 0.50, 0.70)       # towards the light, in camera space: upper left, well to the side
 LINE_RGB = palette.hex_to_linear("#2E1C10")
 
 # ---- reference geometry (pixels in turnaround.jpg) ---------------------------
@@ -65,7 +67,17 @@ def _toon_material(mat):
     nt.links.new(s2r.outputs["Color"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], mul.inputs[0])
     nt.links.new(mul.outputs["Vector"], em.inputs["Color"])
-    mat.use_backface_culling = True
+    back = palette.TWO_SIDED.get(mat.name)
+    if back:
+        # single-layer cloth: the back side shows the lining colour
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "VECTOR"           # sockets by index: 0 factor, 4/5 vector A/B, output 1
+        mix.inputs[4].default_value = col
+        mix.inputs[5].default_value = palette.hex_to_linear(palette.PALETTE[back][0])
+        nt.links.new(geo.outputs["Backfacing"], mix.inputs[0])
+        nt.links.new(mix.outputs[1], mul.inputs[1])
+    mat.use_backface_culling = not back
 
 
 def _flat_material(name, hexcol, cull=True):
@@ -171,20 +183,29 @@ def setup(scene):
     fs.crease_angle = math.radians(120)
     for ls in list(fs.linesets):
         fs.linesets.remove(ls)
-    ls = fs.linesets.new("outline")
-    ls.select_silhouette = True
-    ls.select_border = True
-    ls.select_crease = True
-    ls.select_material_boundary = True
-    ls.select_external_contour = False
-    ls.select_contour = False
-    ls.linestyle.color = LINE_RGB
-    ls.linestyle.thickness = 1.6
     nol = bpy.data.collections.new("R_NoLines")
     scene.collection.children.link(nol)
-    ls.select_by_collection = True
-    ls.collection = nol
-    ls.collection_negation = "EXCLUSIVE"
+    noc = bpy.data.collections.new("R_NoCrease")
+    scene.collection.children.link(noc)
+    body = bpy.data.objects.get("Body")
+    if body:
+        noc.objects.link(body)             # skin gets contour lines only, no crease lines
+    for name, crease, coll in (("outline", False, nol), ("crease", True, noc)):
+        ls = fs.linesets.new(name)
+        ls.select_silhouette = not crease
+        ls.select_border = not crease
+        ls.select_material_boundary = not crease
+        ls.select_crease = crease
+        ls.select_external_contour = False
+        ls.select_contour = False
+        ls.linestyle.color = LINE_RGB
+        ls.linestyle.thickness = 1.6
+        ls.select_by_collection = True
+        ls.collection = coll
+        ls.collection_negation = "EXCLUSIVE"
+        ls.select_by_face_marks = True     # marked faces (eyes, brows, lips) carry no outline
+        ls.face_mark_negation = "EXCLUSIVE"
+        ls.face_mark_condition = "ONE"
     return cam, sun, nol
 
 
@@ -194,7 +215,7 @@ def aim(cam, loc, target, up="Y"):
     cam.rotation_euler = (target - loc).to_track_quat("-Z", up).to_euler()
 
 
-def aim_sun(sun, cam, l_cam=(-0.25, 0.48, 0.84)):
+def aim_sun(sun, cam, l_cam=KEY_LIGHT):
     bpy.context.view_layer.update()
     l_world = cam.matrix_world.to_3x3() @ Vector(l_cam).normalized()
     sun.rotation_euler = l_world.to_track_quat("Z", "Y").to_euler()
@@ -339,6 +360,21 @@ def render_all(views=None):
         aim(cam, (2.3, -4.2, 1.45), (0.25, 0, 0.9), "Y")
         shoot("with_staff", (960, 1024), staff_visible=True)
 
+    if want("face_closeup"):
+        # head and shoulders, front and three-quarter, side by side
+        import tempfile
+        cam.data.type = "ORTHO"
+        cam.data.ortho_scale = 0.62
+        halves = []
+        for nm, loc in (("front", (0, -10, 1.47)), ("q34", (5.7, -8.2, 1.47))):
+            aim(cam, loc, (0, 0.0, 1.47), "Y")
+            tmp = os.path.join(tempfile.gettempdir(), f"cw_face_{nm}")
+            shoot(tmp, (1024, 1024))
+            halves.append(load_px(tmp + ".png"))
+            os.remove(tmp + ".png")
+        sep = np.full((1024, 6, 3), 0.35, dtype=np.float32)
+        save_px(np.concatenate([halves[0], sep, halves[1]], axis=1), os.path.join(RENDERS, "face_closeup.png"))
+
     if views and "debug_head" in views:
         import tempfile
         dbg = os.environ.get("CW_DEBUG_DIR") or os.path.join(tempfile.gettempdir(), "cw")
@@ -362,7 +398,7 @@ def render_all(views=None):
             bpy.ops.render.render(write_still=True)
 
     if want("wire_front"):
-        base = _flat_material("R_WireBase", "#D9D6CE")
+        base = _flat_material("R_WireBase", "#D9D6CE", cull=False)   # the cloak is a single layer
         line = _flat_material("R_WireLine", "#2A2420")
         for ob in chars:
             for slot in ob.material_slots:

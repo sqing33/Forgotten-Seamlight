@@ -1,4 +1,5 @@
-"""Hair: cap swept back to the tie, high ponytail, loose temple strands."""
+"""Hair: cap swept back from a centre parting to the tie, a bushy high ponytail
+built from overlapping clumps, a hair tie, and loose strands framing the face."""
 import math
 
 from mathutils import Vector
@@ -7,17 +8,31 @@ import body
 import dims
 from geo import TAU, Part, Spline, fan, quad, smooth_noise, smoothstep, tube_along
 
-NC = 40     # columns radiating from the ponytail tie to the hairline
-NROW = 9
+NC = 48     # columns radiating from the ponytail tie to the hairline
+NROW = 10
 
 # hairline height (h = fraction of head height) by angle from the face centre
-HAIRLINE = Spline([(0, 0.805), (10, 0.778), (30, 0.690), (45, 0.55), (58, 0.46), (70, 0.41),
-                   (80, 0.43), (90, 0.48), (100, 0.48), (110, 0.39), (125, 0.27),
-                   (150, 0.17), (180, 0.13)])
+HAIRLINE = Spline([(0, 0.800), (10, 0.778), (30, 0.690), (45, 0.56), (58, 0.47), (70, 0.42),
+                   (80, 0.44), (90, 0.49), (100, 0.49), (110, 0.39), (125, 0.27),
+                   (150, 0.18), (180, 0.15)])
+
+
+def _clump(part, mat, pts, radii, n=8, squash=0.85, lump=0.08, phase=0.0, steps=None):
+    """One lock of hair: a tapered, slightly flattened tube through pts."""
+    m = len(pts)
+    sp = Spline([(i / (m - 1), tuple(p)) for i, p in enumerate(pts)])
+    sr = Spline([(i / (m - 1), r) for i, r in enumerate(radii)])
+    steps = steps or (m - 1) * 2
+    cs = [Vector(sp(i / steps)) for i in range(steps + 1)]
+    rs = [max(sr(i / steps), 0.0012) for i in range(steps + 1)]
+    bm = part.new()
+    tube_along(bm, cs, rs, n=n, mat=mat, up_hint=Vector((1, 0, 0)), squash=squash,
+               lump=lump, lumps=3, phase=phase, tip_end=True)
+    part.add(bm)
 
 
 def build_hair(ctx):
-    part = Part("Hair", ["CW_Hair", "CW_Trim"])
+    part = Part("Hair", ["CW_Hair", "CW_Leather"])
     HAIR, TIE = 0, 1
     tree = ctx["head_tree"]
     C = dims.HEAD_C
@@ -27,6 +42,7 @@ def build_hair(ctx):
         loc, _n, _i, _d = tree.ray_cast(C, d)
         return loc if loc is not None else C + d * 0.09
 
+    # ---------------------------------------------------------------- cap
     ridge = smooth_noise(NC, 7, passes=0)
     jag = smooth_noise(NC, 3, passes=0)
     bm = part.new()
@@ -35,18 +51,21 @@ def build_hair(ctx):
         theta = TAU * j / NC
         alpha = abs(((theta - 1.5 * math.pi + math.pi) % TAU) - math.pi)
         adeg = math.degrees(alpha)
-        dir_e = (body.head_point(theta, HAIRLINE(adeg) + 0.022 * jag[j]) - C).normalized()   # uneven hairline
+        dir_e = (body.head_point(theta, HAIRLINE(adeg) + 0.012 * jag[j]) - C).normalized()   # uneven hairline
         e = scalp(dir_e)
-        rim = 0.0040 + 0.0045 * smoothstep(50, 95, adeg)
-        side = math.exp(-((adeg - 92) / 40) ** 2)                                           # bushier over the ears
+        rim = 0.0045 + 0.0035 * smoothstep(50, 95, adeg)
+        front = max(0.0, math.cos(alpha * 1.2)) ** 2
+        part_groove = math.exp(-(adeg / 5.0) ** 2)                                           # centre parting
         for k in range(1, NROW + 1):
             t = k / NROW
             d = tie_dir.lerp(dir_e, t).normalized()
             p = scalp(d) if k < NROW else e
             bulk = math.sin(math.pi * t) ** 0.6
-            th = rim + bulk * (0.0110 + 0.0130 * abs(d.x) ** 1.5 + 0.0030 * side)       # bushy at the sides
-            th += 0.0050 * math.sin(math.pi * t) * max(0.0, math.cos(alpha * 1.3)) ** 2       # fuller on top/front
-            th += 0.0040 * ridge[j] * math.sin(math.pi * t)
+            # pulled tight over the ears, fuller on top and at the back
+            th = rim + bulk * (0.0070 + 0.0080 * max(0.0, d.z) ** 1.2 + 0.0040 * max(0.0, d.y))
+            th += 0.0100 * front * math.exp(-((t - 0.80) / 0.20) ** 2)                        # volume above the forehead
+            th += 0.0018 * ridge[j] * math.sin(math.pi * t)                                   # swept-back locks
+            th *= 1.0 - 0.50 * part_groove * smoothstep(0.30, 0.60, t)
             rows[k].append(bm.verts.new(p + d * th))
         rows[0].append(bm.verts.new(e + dir_e * 0.0006))                                      # rim tucked to the scalp
     for k in range(1, NROW):
@@ -56,55 +75,60 @@ def build_hair(ctx):
     for j in range(NC):
         jj = (j + 1) % NC
         quad(bm, rows[NROW][j], rows[NROW][jj], rows[0][jj], rows[0][j], HAIR)
-    fan(bm, rows[1], scalp(tie_dir) + tie_dir * 0.012, HAIR)
+    base = scalp(tie_dir) + tie_dir * 0.010
+    fan(bm, rows[1], base, HAIR)
     part.add(bm)
 
-    # ponytail
-    pony = Spline([(0.00, (0.056, 1.622, 0.019)), (0.12, (0.080, 1.640, 0.024)),
-                   (0.28, (0.110, 1.646, 0.028)), (0.45, (0.140, 1.633, 0.032)),
-                   (0.62, (0.157, 1.596, 0.034)), (0.80, (0.161, 1.540, 0.029)),
-                   (0.93, (0.156, 1.500, 0.017)), (1.00, (0.150, 1.474, 0.004))])
-    bm = part.new()
-    cs, rs = [], []
-    for i in range(15):
-        y, z, r = pony(i / 14)
-        cs.append((0.0, y, z))
-        rs.append(r * 1.25)
-    tube_along(bm, cs, rs, n=12, mat=HAIR, up_hint=Vector((1, 0, 0)), squash=1 / 1.12,
-               lump=0.07, lumps=4, phase=0.6, tip_end=True)
-    part.add(bm)
-    # scruffy ends
-    for (a, b, c, r0) in ((Vector((0.020, 0.160, 1.575)), Vector((0.036, 0.186, 1.530)), Vector((0.040, 0.184, 1.485)), 0.012),
-                          (Vector((-0.022, 0.158, 1.560)), Vector((-0.040, 0.178, 1.510)), Vector((-0.042, 0.170, 1.468)), 0.012),
-                          (Vector((0.004, 0.166, 1.540)), Vector((0.010, 0.190, 1.500)), Vector((0.006, 0.186, 1.452)), 0.011)):
-        bm = part.new()
-        tube_along(bm, [a, (a + b) / 2 + Vector((0, 0.004, 0)), b, (b + c) / 2, c],
-                   [r0, r0 * 0.95, r0 * 0.8, r0 * 0.5, 0.001], n=5, mat=HAIR,
-                   up_hint=Vector((1, 0, 0)), tip_end=True)
-        part.add(bm)
-    # tie
-    bm = part.new()
-    cs, rs = [], []
-    for s, k in ((0.07, 0.96), (0.10, 1.10), (0.13, 0.96)):
-        y, z, r = pony(s)
-        cs.append((0.0, y, z))
-        rs.append(r * 1.25 * 1.10 * k)
-    tube_along(bm, cs, rs, n=10, mat=TIE, up_hint=Vector((1, 0, 0)), squash=1 / 1.12)
-    part.add(bm)
+    # ---------------------------------------------------------------- ponytail
+    def P(x, y, z):
+        return Vector((x, y, z))
 
-    # loose strands at the temples: one long wisp bowing away from the face, one short
+    # main lock: rises behind the crown (the bump seen from the front), then falls to the nape
+    _clump(part, HAIR, [base, P(0, 0.094, 1.651), P(0, 0.128, 1.654), P(0, 0.158, 1.616),
+                        P(0, 0.172, 1.550), P(0, 0.170, 1.480), P(0, 0.160, 1.418)],
+           [0.019, 0.026, 0.0295, 0.034, 0.033, 0.027, 0.003], n=10, phase=0.4)
     for side in (-1, 1):
-        long_ = [body.head_point(1.5 * math.pi + side * math.radians(43), 0.66, inflate=0.008),
-                 Vector((side * 0.083, -0.060, 1.556)), Vector((side * 0.095, -0.047, 1.516)),
-                 Vector((side * 0.092, -0.042, 1.496)), Vector((side * 0.084, -0.046, 1.478))]
-        short = [body.head_point(1.5 * math.pi + side * math.radians(63), 0.48, inflate=0.008),
-                 Vector((side * 0.080, -0.026, 1.520)), Vector((side * 0.086, -0.018, 1.495)),
-                 Vector((side * 0.083, -0.018, 1.488)), Vector((side * 0.079, -0.022, 1.480))]
-        for pts, r0 in ((long_, 0.0048), (short, 0.0040)):
-            sp = Spline([(i / 4, tuple(p)) for i, p in enumerate(pts)])
-            cs = [Vector(sp(i / 8)) for i in range(9)]
-            rs = [r0 * k for k in (1.0, 1.05, 1.05, 1.0, 0.92, 0.80, 0.62, 0.40, 0.1)]
+        s = side
+        # side locks: kept inside the width of the head, so the front view shows no "bob"
+        _clump(part, HAIR, [base + P(s * 0.008, 0, 0), P(s * 0.018, 0.090, 1.638), P(s * 0.030, 0.120, 1.634),
+                            P(s * 0.044, 0.148, 1.598), P(s * 0.052, 0.160, 1.545),
+                            P(s * 0.046, 0.160, 1.500), P(s * 0.036, 0.154, 1.468)],
+               [0.014, 0.020, 0.025, 0.028, 0.025, 0.016, 0.003], n=8, phase=1.0 + s)
+        # wisps flicking backwards at the ends
+        _clump(part, HAIR, [P(s * 0.022, 0.166, 1.520), P(s * 0.030, 0.182, 1.478), P(s * 0.028, 0.184, 1.445)],
+               [0.013, 0.012, 0.002], n=6, phase=2.0 * s)
+        # short flyaways on top
+        _clump(part, HAIR, [P(s * 0.012, 0.108, 1.652), P(s * 0.034, 0.140, 1.654), P(s * 0.050, 0.164, 1.634)],
+               [0.010, 0.009, 0.002], n=5, phase=0.3)
+    # under lock, fills the tail between the side locks
+    _clump(part, HAIR, [base + P(0, 0.004, -0.012), P(0.006, 0.105, 1.610), P(0.010, 0.138, 1.574),
+                        P(0.012, 0.152, 1.510), P(0.008, 0.150, 1.450), P(0.004, 0.144, 1.405)],
+           [0.014, 0.022, 0.027, 0.026, 0.018, 0.003], n=8, phase=2.2)
+
+    # hair tie: a leather band around the root of the tail
+    up = (P(0, 0.094, 1.645) - base).normalized()
+    bm = part.new()
+    tube_along(bm, [base + up * 0.004, base + up * 0.011, base + up * 0.018],
+               [0.0245, 0.0270, 0.0245], n=12, mat=TIE, up_hint=Vector((1, 0, 0)), squash=0.92)
+    part.add(bm)
+
+    # ---------------------------------------------------------------- loose strands
+    for side in (-1, 1):
+        s = side
+        long_ = [body.head_point(1.5 * math.pi + s * math.radians(40), 0.69, inflate=0.006),
+                 P(s * 0.066, -0.056, 1.560), P(s * 0.073, -0.047, 1.520),
+                 P(s * 0.071, -0.044, 1.482), P(s * 0.062, -0.048, 1.452)]
+        short = [body.head_point(1.5 * math.pi + s * math.radians(55), 0.50, inflate=0.006),
+                 P(s * 0.074, -0.034, 1.520), P(s * 0.079, -0.026, 1.497), P(s * 0.076, -0.024, 1.478)]
+        for pts, r0, tapers in ((long_, 0.0060, (1.0, 1.1, 1.0, 0.75, 0.15)),
+                                (short, 0.0046, (1.0, 1.05, 0.8, 0.15))):
             bm = part.new()
-            tube_along(bm, cs, rs, n=6, mat=HAIR, up_hint=Vector((1, 0, 0)), squash=0.6, tip_end=True)
+            m = len(pts)
+            sp = Spline([(i / (m - 1), tuple(p)) for i, p in enumerate(pts)])
+            sr = Spline([(i / (m - 1), r0 * k) for i, k in enumerate(tapers)])
+            steps = 9
+            tube_along(bm, [Vector(sp(i / steps)) for i in range(steps + 1)],
+                       [max(sr(i / steps), 0.0008) for i in range(steps + 1)],
+                       n=6, mat=HAIR, up_hint=Vector((1, 0, 0)), squash=0.55, tip_end=True)
             part.add(bm)
     return part

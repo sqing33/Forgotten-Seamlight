@@ -9,25 +9,26 @@ HEIGHT = 1.68
 
 # head
 Z_CHIN = 1.434
-HEAD_H = 0.214
-HEAD_C = Vector((0.0, -0.005, 1.545))   # rough centre, used for radial projections
-PONY_TIE = Vector((0.0, 0.066, 1.628))  # where the ponytail leaves the skull
+HEAD_H = 0.207                          # chin to top of the skull (hair adds ~1.5 cm, the ponytail ~4)
+HEAD_C = Vector((0.0, -0.005, 1.542))   # rough centre, used for radial projections
+PONY_TIE = Vector((0.0, 0.066, 1.622))  # where the ponytail leaves the skull
 
-# torso cross-sections: z -> (half width, front depth, back depth)
+# torso cross-sections (the tunic surface): z -> (half width, front depth, back depth)
+# waist at the belt, a modest bust, hips, then the skirt of the tunic flaring to the hem
 TORSO_YC = -0.012
 _TORSO = Spline([
-    (0.80, (0.180, 0.110, 0.124)),
-    (0.82, (0.179, 0.110, 0.123)),
-    (0.90, (0.170, 0.106, 0.118)),
-    (0.98, (0.152, 0.098, 0.106)),
-    (1.045, (0.121, 0.086, 0.089)),
-    (1.085, (0.110, 0.082, 0.084)),
-    (1.13, (0.117, 0.088, 0.088)),
-    (1.19, (0.128, 0.104, 0.094)),
-    (1.24, (0.136, 0.118, 0.098)),
-    (1.285, (0.142, 0.106, 0.101)),
-    (1.33, (0.152, 0.086, 0.098)),
-    (1.375, (0.150, 0.064, 0.085)),
+    (0.80, (0.201, 0.120, 0.134)),
+    (0.815, (0.200, 0.120, 0.134)),
+    (0.90, (0.184, 0.113, 0.126)),
+    (0.98, (0.158, 0.101, 0.109)),
+    (1.045, (0.116, 0.084, 0.088)),
+    (1.085, (0.100, 0.078, 0.081)),
+    (1.13, (0.106, 0.084, 0.085)),
+    (1.19, (0.120, 0.104, 0.092)),
+    (1.24, (0.132, 0.123, 0.097)),
+    (1.285, (0.139, 0.110, 0.100)),
+    (1.33, (0.150, 0.087, 0.098)),
+    (1.375, (0.148, 0.064, 0.085)),
 ])
 TORSO_E = 0.85  # superellipse exponent (<1 = slightly boxy)
 

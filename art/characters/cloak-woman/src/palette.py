@@ -1,26 +1,30 @@
 """Flat-colour materials. Colours were sampled from reference/turnaround.jpg
-(median of each painted region, nudged to the lit tone because the toon
-shader darkens them for the shadow band)."""
+(each painted region, nudged to the lit tone because the toon shader darkens
+them for the shadow band) and then corrected by eye against the reference."""
 import bpy
 
 # name: (sRGB hex, roughness, metallic, emission strength)
 PALETTE = {
-    "CW_Skin":       ("#E9C8A2", 0.8, 0.0, 0.0),
-    "CW_Hair":       ("#49341F", 0.8, 0.0, 0.0),
-    "CW_CloakGreen": ("#566648", 0.9, 0.0, 0.0),
-    "CW_CloakInner": ("#2B3A2A", 0.9, 0.0, 0.0),
-    "CW_Tunic":      ("#74481F", 0.8, 0.0, 0.0),
-    "CW_Trim":       ("#48290F", 0.8, 0.0, 0.0),
-    "CW_Trousers":   ("#5E4937", 0.9, 0.0, 0.0),
-    "CW_Boots":      ("#3A332A", 0.7, 0.0, 0.0),
-    "CW_Leather":    ("#5F3418", 0.7, 0.0, 0.0),
+    "CW_Skin":       ("#EBCBA6", 0.8, 0.0, 0.0),
+    "CW_Hair":       ("#4B3521", 0.8, 0.0, 0.0),
+    "CW_CloakGreen": ("#48593A", 0.9, 0.0, 0.0),   # outside of the cloak, deep moss
+    "CW_CloakInner": ("#243223", 0.9, 0.0, 0.0),   # lining / inside of the hood
+    "CW_CloakRim":   ("#6C774E", 0.9, 0.0, 0.0),   # worn, lighter band along the hood opening
+    "CW_Tunic":      ("#673C1B", 0.8, 0.0, 0.0),
+    "CW_Trim":       ("#3C2110", 0.8, 0.0, 0.0),
+    "CW_Trousers":   ("#4C392A", 0.9, 0.0, 0.0),
+    "CW_Boots":      ("#2B2620", 0.7, 0.0, 0.0),
+    "CW_Leather":    ("#57301A", 0.7, 0.0, 0.0),
     "CW_Metal":      ("#8F8B80", 0.4, 1.0, 0.0),
     "CW_Wood":       ("#7B4B26", 0.8, 0.0, 0.0),
     "CW_Crystal":    ("#F6B83A", 0.3, 0.0, 3.0),
-    "CW_EyeWhite":   ("#F2E9DA", 0.6, 0.0, 0.0),
+    "CW_EyeWhite":   ("#F5EEE3", 0.6, 0.0, 0.0),
     "CW_EyeDark":    ("#2A1A10", 0.6, 0.0, 0.0),
-    "CW_Lips":       ("#B9715C", 0.7, 0.0, 0.0),
+    "CW_Lips":       ("#B0655A", 0.7, 0.0, 0.0),
 }
+
+# single-layer cloth: rendered on both sides; value = the material whose colour the back side shows
+TWO_SIDED = {"CW_CloakGreen": "CW_CloakInner", "CW_CloakInner": "CW_CloakInner", "CW_CloakRim": "CW_CloakInner"}
 
 
 def srgb_to_linear(c):
@@ -57,4 +61,4 @@ def create_materials():
         if emit > 0:
             bsdf.inputs["Emission Color"].default_value = (*lin, 1.0)
             bsdf.inputs["Emission Strength"].default_value = emit
-        mat.use_backface_culling = True
+        mat.use_backface_culling = name not in TWO_SIDED

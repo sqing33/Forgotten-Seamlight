@@ -24,7 +24,7 @@ import palette  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "out")
-TRI_BUDGET = (12000, 25000)
+TRI_BUDGET = (12000, 28000)
 STAFF_BUDGET = 1500
 
 

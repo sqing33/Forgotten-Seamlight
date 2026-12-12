@@ -25,7 +25,8 @@ def build_tunic():
     zs = [0.815, 0.90, 0.98, 1.045, 1.085, 1.13, 1.19, 1.24, 1.285, 1.33, 1.375]
     order = [12, 13, 14, 15] + list(range(0, 12)) + [12]      # 17 entries: 12b ... 12a
     slit_dx = {0: 0.036, 1: 0.027, 2: 0.016, 3: 0.005}          # skirt slit half-gap per ring
-    vneck = {9: (0.024, 1.318, 0.002), 10: (0.041, 1.366, 0.004)}  # ring -> (dx, z, y lift)
+    vneck = {9: (0.023, 1.318, 0.002), 10: (0.038, 1.366, 0.004)}  # ring -> (dx, z, y lift)
+    skirt_wave = {0: 0.045, 1: 0.028, 2: 0.010}                  # ring -> flare amplitude
     A, B, C = 8, 9, 10
     rings = []
     for r, z in enumerate(zs):
@@ -52,8 +53,15 @@ def build_tunic():
                 row.append(None)                                  # centre of the arm hole
             else:
                 p = _sec(z, col)
+                if r in skirt_wave:
+                    # the skirt of the tunic falls in a few soft flares
+                    k_w = 1.0 + skirt_wave[r] * math.cos(TAU * col / N * 6)
+                    p.x *= k_w
+                    p.y = TORSO_YC + (p.y - TORSO_YC) * k_w
                 if r == 0:
                     p.z += 0.012 * math.sin(col * 2.4 + 0.7)       # slightly uneven hem
+                if r == 7 and col in (11, 13):
+                    p.y -= 0.007                                   # modest bust
                 if r == C:
                     # shoulder line: highest next to the neck, lower at the shoulder point
                     p.z += 0.016 * abs(math.sin(TAU * col / N)) ** 1.5
@@ -66,8 +74,8 @@ def build_tunic():
     for k, col in enumerate(order):
         ang = d_ang[col] if col != 12 else (310 if k == 0 else 230)
         a = math.radians(ang)
-        x = 0.082 * math.cos(a)
-        y = 0.004 + (0.064 if math.sin(a) > 0 else 0.078) * math.sin(a)
+        x = 0.071 * math.cos(a)
+        y = 0.006 + (0.058 if math.sin(a) > 0 else 0.068) * math.sin(a)
         rowd.append(bm.verts.new((x, y, 1.412 + 0.017 * math.sin(a))))
     rings.append(rowd)
     D = len(rings) - 1
@@ -105,11 +113,11 @@ def build_tunic():
     for i, v in enumerate(loop):
         p = v.co
         if i < nD:
-            rad = Vector((p.x, p.y - 0.004, 0)).normalized()
+            rad = Vector((p.x, p.y - 0.006, 0)).normalized()
             w = 1.0 if 0 < i < nD - 1 else 0.6
             p1 = p - rad * 0.006 * w + Vector((0, 0, 0.016 * w))
             p2 = p1 - rad * 0.006 + Vector((0, 0, -0.002))
-            p3 = p2 - rad * 0.002 + Vector((0, 0, -0.020))
+            p3 = p2 - rad * 0.004 + Vector((0, 0, -0.050))
         elif v is rings[A][16]:
             p1 = p + Vector((0, -0.006, 0.012))
             p2 = p1 + Vector((0, 0.002, 0.005))
@@ -178,19 +186,24 @@ def build_trousers():
     bm = part.new()
     yc = dims.LEG_YC
     pel = []
-    for z, shrink in ((1.07, 0.012), (1.00, 0.013), (0.93, 0.014), (0.862, 0.016)):
-        pel.append(ring(bm, [_sec(z, i, shrink=shrink, yc=yc) for i in range(N)]))
-    for a, b in zip(pel, pel[1:]):
-        bridge(bm, a, b, 0)
+    # z, half width, front depth, back depth (kept inside the tunic)
+    for z, rx, rf, rb in ((1.070, 0.094, 0.070, 0.072), (1.000, 0.134, 0.086, 0.096),
+                          (0.930, 0.158, 0.092, 0.108), (0.862, 0.166, 0.093, 0.110)):
+        pel.append(ring(bm, [Vector((*superellipse(TAU * i / N, rx, rf, rb, yc, TORSO_E, TORSO_E), z))
+                             for i in range(N)]))
+    for a_, b_ in zip(pel, pel[1:]):
+        bridge(bm, a_, b_, 0)
     crotch = bm.verts.new((0.0, yc, 0.800))
     legs = [  # z, cx, rx, ry front, ry back
-        (0.775, 0.0900, 0.087, 0.088, 0.092),
-        (0.700, 0.0905, 0.080, 0.082, 0.085),
-        (0.620, 0.0920, 0.071, 0.074, 0.075),
-        (0.550, 0.0940, 0.062, 0.066, 0.064),
-        (0.500, 0.0955, 0.057, 0.063, 0.056),
-        (0.450, 0.0970, 0.053, 0.056, 0.057),
-        (0.385, 0.0985, 0.051, 0.050, 0.057),
+        (0.775, 0.0905, 0.0880, 0.090, 0.094),
+        (0.720, 0.0905, 0.0850, 0.088, 0.090),    # full thigh
+        (0.650, 0.0915, 0.0770, 0.081, 0.080),
+        (0.580, 0.0935, 0.0670, 0.071, 0.067),
+        (0.535, 0.0950, 0.0590, 0.065, 0.058),    # above the knee
+        (0.500, 0.0960, 0.0570, 0.068, 0.053),    # kneecap
+        (0.468, 0.0970, 0.0540, 0.061, 0.054),
+        (0.430, 0.0975, 0.0520, 0.053, 0.060),    # calf starts (inside the boot cuff)
+        (0.385, 0.0985, 0.0510, 0.050, 0.060),
     ]
     P = pel[-1]
     for side in (1, -1):
@@ -200,8 +213,10 @@ def build_trousers():
             pts = []
             for k in range(10):
                 phi = math.radians(180 + 36 * k)
-                c, s = math.cos(phi), math.sin(phi)
-                pts.append((side * (cx + rx * c), yc + (ryb if s > 0 else ryf) * s, z))
+                c, sn = math.cos(phi), math.sin(phi)
+                # the outside of the thigh is fuller than the inside
+                rxx = rx * (1.06 if c > 0 else 0.94)
+                pts.append((side * (cx + rxx * c), yc + (ryb if sn > 0 else ryf) * sn, z))
             cur = ring(bm, pts)
             bridge(bm, prev, cur, 0)
             prev = cur
@@ -210,36 +225,46 @@ def build_trousers():
 
 
 # =============================================================== boots
+HEEL_H = 0.024
+
+
 def build_boots():
     part = Part("Boots", ["CW_Boots"])
-    n = 20
+    n = 24
     yc = dims.LEG_YC + 0.003
     toe_out = math.radians(12.0)
     # z, rx, r front, r back, front exponent
     rows = [
-        (0.412, 0.0575, 0.0575, 0.0590, 1.0),   # inner lip
-        (0.442, 0.0660, 0.0670, 0.0670, 1.0),   # rim, inner edge
-        (0.444, 0.0790, 0.0810, 0.0790, 1.0),   # rim, outer edge
-        (0.395, 0.0770, 0.0790, 0.0770, 1.0),   # cuff
-        (0.348, 0.0735, 0.0750, 0.0735, 1.0),   # cuff lower edge
-        (0.344, 0.0590, 0.0575, 0.0610, 1.0),   # under the cuff
-        (0.310, 0.0560, 0.0540, 0.0600, 1.0),
-        (0.250, 0.0520, 0.0500, 0.0560, 1.0),
-        (0.190, 0.0470, 0.0460, 0.0500, 1.0),
-        (0.140, 0.0430, 0.0440, 0.0460, 1.0),
-        (0.105, 0.0410, 0.0460, 0.0460, 1.0),   # ankle
-        (0.085, 0.0425, 0.0980, 0.0470, 0.90),  # foot contours
-        (0.068, 0.0450, 0.1320, 0.0490, 0.78),
-        (0.050, 0.0500, 0.1600, 0.0500, 0.72),
-        (0.030, 0.0520, 0.1760, 0.0510, 0.70),
-        (0.012, 0.0520, 0.1860, 0.0510, 0.70),
-        (0.000, 0.0490, 0.1820, 0.0480, 0.70),
+        (0.408, 0.0575, 0.0575, 0.0600, 1.0),   # inner lip
+        (0.440, 0.0700, 0.0720, 0.0700, 1.0),   # rim, inner edge
+        (0.442, 0.0860, 0.0900, 0.0850, 1.0),   # rim, outer edge: the cuff flares upward
+        (0.392, 0.0790, 0.0825, 0.0780, 1.0),   # cuff
+        (0.346, 0.0715, 0.0740, 0.0710, 1.0),   # cuff lower edge
+        (0.342, 0.0585, 0.0570, 0.0615, 1.0),   # under the cuff
+        (0.300, 0.0565, 0.0540, 0.0640, 1.0),   # calf
+        (0.240, 0.0510, 0.0490, 0.0580, 1.0),
+        (0.180, 0.0435, 0.0430, 0.0480, 1.0),
+        (0.135, 0.0380, 0.0395, 0.0420, 1.0),   # ankle, clearly narrower than calf and foot
+        (0.108, 0.0375, 0.0440, 0.0430, 1.0),
+        (0.090, 0.0400, 0.0900, 0.0460, 0.92),  # foot contours
+        (0.072, 0.0440, 0.1300, 0.0490, 0.86),
+        (0.054, 0.0480, 0.1640, 0.0510, 0.86),
+        (0.034, 0.0500, 0.1860, 0.0520, 0.90),
+        (0.016, 0.0500, 0.1960, 0.0520, 0.94),  # slightly pointed toe
+        (0.000, 0.0470, 0.1920, 0.0495, 0.94),  # sole edge
     ]
+
+    def lift(y):
+        """How far the sole is raised above the ground: heel height at the back, 0 at the ball."""
+        return HEEL_H * smoothstep(-0.105, -0.040, y)
+
     for side in (-1, 1):
         bm = part.new()
         rings = []
+        cx0 = 0.0
         for ri, (z, rx, rf, rb, ef) in enumerate(rows):
             cx = side * (0.0985 + (0.44 - z) * 0.004)
+            cx0 = cx
             w_toe = smoothstep(0.17, 0.085, z)
             ang = side * toe_out * w_toe
             ca, sa = math.cos(ang), math.sin(ang)
@@ -247,27 +272,51 @@ def build_boots():
             for k in range(n):
                 th = TAU * k / n
                 x, y = superellipse(th, rx, rf, rb, 0.0, ef, 1.0)
-                # toe-out: rotate the contour about the ankle axis
-                xr = x * ca - y * sa
+                fr = max(0.0, -math.sin(th))              # 1 at the front centre
+                if ri in (1, 2, 3, 4):
+                    # angular cuff: a crease down the front
+                    crease = 1.0 + 0.07 * fr ** 6
+                    x, y = x * crease, y * crease
+                xr = x * ca - y * sa                       # toe-out about the ankle axis
                 yr = x * sa + y * ca
                 zz = z
-                fr = max(0.0, -math.sin(th))
                 if ri in (1, 2):
-                    zz += 0.016 * fr ** 2            # cuff rises at the front
+                    zz += 0.030 * fr ** 1.5 - 0.016 * fr ** 24     # higher at the front, with a notch
                 elif ri == 3:
-                    zz += 0.004 * fr ** 2
+                    zz += 0.008 * fr ** 2
                 elif ri in (4, 5):
-                    zz -= 0.014 * fr ** 4            # and dips to a point below
-                if z <= 0.012:
-                    # arch between heel and ball, so the heel reads from the side
-                    zz += 0.013 * smoothstep(0.022, 0.004, y) * smoothstep(-0.095, -0.070, y)
+                    zz -= 0.018 * fr ** 5                            # lower edge dips to a point
+                if z < 0.105:
+                    zz += lift(y) * (1.0 - z / 0.105)               # the heel lifts the back of the foot
                 pts.append((cx + xr, yc + yr, zz))
             rings.append(ring(bm, pts))
-        for a, b in zip(rings, rings[1:]):
-            bridge(bm, a, b, 0)
+        for a_, b_ in zip(rings, rings[1:]):
+            bridge(bm, a_, b_, 0)
         last = rings[-1]
         c = sum((v.co for v in last), Vector()) / n
         fan(bm, last, c, 0)
+        part.add(bm)
+
+        # heel block under the back of the sole
+        bm = part.new()
+        ang = side * toe_out
+        ca, sa = math.cos(ang), math.sin(ang)
+        outline = []
+        y_front = -0.012
+        for k in range(n + 1):
+            th = math.pi * k / n                                    # back half of the sole outline
+            x, y = superellipse(th, 0.0455, 0.19, 0.0480, 0.0, 0.94, 1.0)
+            outline.append((x, max(y, 0.0) + 0.0))
+        pts2d = [(0.0455, y_front)] + outline + [(-0.0455, y_front)]
+        top, bot = [], []
+        for x, y in pts2d:
+            xr, yr = x * ca - y * sa, x * sa + y * ca
+            top.append((cx0 + xr, yc + yr, HEEL_H + 0.002))
+            bot.append((cx0 + xr * 0.96, yc + yr * 0.96, 0.0))
+        rt, rb_ = ring(bm, top), ring(bm, bot)
+        bridge(bm, rt, rb_, 0, smooth=False)
+        cb = sum((v.co for v in rb_), Vector()) / len(rb_)
+        fan(bm, rb_, cb, 0, smooth=False)
         part.add(bm)
     return part
 

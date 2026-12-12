@@ -226,6 +226,8 @@ class Part:
         self.name = name
         self.mat_names = list(mat_names)
         self.bm = bmesh.new()
+        self.normal_fn = None     # fn(co, corner_normal) -> Vector or None: custom shading normals
+        self.no_line_fn = None    # fn(material_index) -> bool: faces the outline pass should skip
 
     def mi(self, mat_name):
         return self.mat_names.index(mat_name)
@@ -244,6 +246,9 @@ class Part:
         solidify  dict(thickness=, mat_offset=) gives open sheets a back face.
         """
         bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-6)
+        stray = [v for v in bm.verts if not v.link_faces]
+        if stray:
+            bmesh.ops.delete(bm, geom=stray, context="VERTS")
         if recalc:
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
         if orient is not None:
@@ -297,6 +302,18 @@ class Part:
         for m in self._materials():
             me.materials.append(m)
         me.update()
+        if self.normal_fn is not None:
+            # per-corner custom normals (exported with the FBX), e.g. a face bent toward a sphere
+            cn = [c.vector.copy() for c in me.corner_normals]
+            out = []
+            for li, loop in enumerate(me.loops):
+                n = self.normal_fn(me.vertices[loop.vertex_index].co, cn[li])
+                out.append(tuple(n if n is not None else cn[li]))
+            me.normals_split_custom_set(out)
+        if self.no_line_fn is not None:
+            # Freestyle face marks (a render hint only): lets flat face shapes go without outlines
+            attr = me.attributes.get("freestyle_face") or me.attributes.new("freestyle_face", "BOOLEAN", "FACE")
+            attr.data.foreach_set("value", [bool(self.no_line_fn(p.material_index)) for p in me.polygons])
         ob = bpy.data.objects.new(self.name, me)
         (collection or bpy.context.scene.collection).objects.link(ob)
         if parent is not None:
