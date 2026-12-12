@@ -58,7 +58,27 @@ namespace Shards.Editor.Build
                 subtarget = (int)StandaloneBuildSubtarget.Player,
                 options = development ? BuildOptions.Development : BuildOptions.None,
             };
-            return BuildPipeline.BuildPlayer(options);
+            var report = BuildPipeline.BuildPlayer(options);
+            ResaveRenderPipelineGlobalSettings();
+            return report;
+        }
+
+        /// <summary>
+        /// 构建期间渲染管线的全局设置资产会带着"进包的设置清单"(m_RuntimeSettings)被写到磁盘,
+        /// 构建之外序列化时这份清单是空的。构建后重新保存一次,让入库的资产回到构建之外的样子,
+        /// 否则每次构建都会在工作区留下一处改动,而全新导入又会把它改回去。
+        /// </summary>
+        private static void ResaveRenderPipelineGlobalSettings()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:RenderPipelineGlobalSettings", new[] { "Assets" }))
+            {
+                var asset = AssetDatabase.LoadMainAssetAtPath(AssetDatabase.GUIDToAssetPath(guid));
+                if (asset != null)
+                {
+                    EditorUtility.SetDirty(asset);
+                    AssetDatabase.SaveAssetIfDirty(asset);
+                }
+            }
         }
 
         private static void CleanOutputDirectory(string outputDirectory)
