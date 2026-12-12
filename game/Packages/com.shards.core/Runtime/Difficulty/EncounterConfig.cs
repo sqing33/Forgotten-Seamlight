@@ -233,9 +233,35 @@ namespace Shards.Core.Difficulty
         [JsonProperty(Required = Required.Always)]
         public float MinWarning { get; set; }
 
+        /// <summary>
+        /// 同一时刻最多有几个敌人处于起手或攻击状态(房间出手令牌的总数,design.md D11)。
+        /// 其余敌人保持包围、走位或等待。
+        /// </summary>
+        public int SimultaneousAttacks { get; set; } = 2;
+
+        /// <summary>
+        /// 越肩与第一人称档位下,位于玩家视野外的近战敌人另有一个更小的令牌池,这是它的上限。
+        /// 2D 俯视没有"视野外"的概念,不使用它。
+        /// </summary>
+        public int OffscreenMeleeAttacks { get; set; } = 1;
+
         public void Validate(ContentIssueReporter issues, string prefix)
         {
             issues.RequirePositive(prefix + ".minWarning", MinWarning);
+            if (SimultaneousAttacks < 1)
+            {
+                issues.Invalid(prefix + ".simultaneousAttacks", "同时出手的敌人上限至少要有一个,当前为 " + SimultaneousAttacks);
+            }
+
+            if (OffscreenMeleeAttacks < 1)
+            {
+                issues.Invalid(prefix + ".offscreenMeleeAttacks", "视野外近战敌人的令牌池至少要有一个,当前为 " + OffscreenMeleeAttacks);
+            }
+
+            if (OffscreenMeleeAttacks > SimultaneousAttacks)
+            {
+                issues.Invalid(prefix + ".offscreenMeleeAttacks", "视野外的令牌池不能大于同时出手的总数");
+            }
         }
     }
 }
