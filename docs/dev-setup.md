@@ -68,6 +68,8 @@ roguelike-game/
 | `Shards.Core.Stats` | 属性表 `StatSheet`、带来源的修正器 `StatModifier`、属性标识 `StatIds` |
 | `Shards.Core.Events` | 战斗事件总线 `CombatEventBus`、来源的生效范围 `EffectScope` |
 | `Shards.Core.Combat` | 战斗环境 `CombatContext`、战斗单位 `CombatUnit`、命中结算 `HitResolver`、伤害管线 `DamagePipeline`、冷却、状态效果与附魔、韧性与硬直、无敌标记、格挡与弹反、闪避、攻击时间轴 `AttackTimelineDef` / `AttackRunner`、连击 `ComboController`、热量 `HeatState` |
+| `Shards.Core.Enemies` | 敌人与 Boss 的定义 `EnemyDef`、词缀定义 `AffixDef` 与词缀规则(护盾量、分裂产生的个体)、敌人实际生效的数值 `EnemyRules.Resolve` / `EnemyStats`、敌人数据的跨表校验 `EnemyDataRules` |
+| `Shards.Core.Difficulty` | 难度参数 `DifficultyConfig`、难度倍率与房间预算 `DifficultyCalculator`、预算式编组器 `EncounterBuilder` 与编组结果 `EncounterPlan`、一站式入口 `EncounterPlanner`、敌人池 `EnemyPool`,以及房间功能类型 `RoomFunction`、难度档 `DifficultyTier`、视角档位 `ViewMode`、房间位置 `RoomPosition` |
 
 游戏层的基本用法:启动时 `ContentLoader.LoadFromDirectory(数据目录).ThrowIfInvalid()` 得到内容数据;每场战斗建一个 `CombatContext`,从它创建 `CombatUnit`;每帧对每个单位调用 `Tick(受缩放的 dt)`;物理检测确认"这次攻击碰到了这个单位"之后填一份 `HitRequest` 交给 `context.Hits.Resolve`,按返回的 `HitResult` 和总线上的事件做表现。
 
@@ -120,6 +122,9 @@ dotnet test tools/core-dotnet
 | `skills.json` | 角色主动技能 | `SkillDef` |
 | `statuses.json` | 状态效果(燃烧、冰冻、失衡) | `StatusDef` |
 | `combat.json` | 战斗调优参数(单个对象,不是数组;所有字段必填) | `CombatConfig` |
+| `enemies.json` | 敌人与 Boss:生命、韧性、移动、攻击时间轴(起手即预警时长)、弱点、编组成本、可出现的世界与视角档位、成群提示、精英版本、Boss 阶段表 | `EnemyDef` |
+| `affixes.json` | 精英词缀:编组成本、各自的数值、自带的攻击(爆裂的爆炸) | `AffixDef` |
+| `difficulty.json` | 动态难度参数(单个对象;所有字段必填):跟随系数与倍率范围、各层各房间位置的预期战力与基准预算、数值倍率的折算与上下限、编组器参数、敌方攻击的预警时长下限 | `DifficultyConfig` |
 | `localization/zh-Hans.json` | 简体中文文本表 | `LocalizationTable` |
 
 后续任务会继续往这个目录加表(武器、敌人等),本表随之补充。

@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using Shards.Core.Combat;
 using Shards.Core.Data;
+using Shards.Core.Difficulty;
 using Shards.Core.Randomness;
 
 namespace Shards.Core.Tests
@@ -46,6 +47,7 @@ namespace Shards.Core.Tests
 
             // 参数文件、状态效果表和文本表沿用仓库里的正式版本。
             source.Set(CombatConfig.FileName, RealSource().ReadText(CombatConfig.FileName));
+            source.Set(DifficultyConfig.FileName, RealSource().ReadText(DifficultyConfig.FileName));
             source.Set("statuses.json", RealSource().ReadText("statuses.json"));
             source.Set("localization/zh-Hans.json", BaseLocalization(string.Empty));
             return source;

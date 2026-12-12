@@ -9,5 +9,17 @@
   "status.freeze.name": "冰冻",
   "status.freeze.desc": "每层使移动速度降低 <num>{slowPerStack:0%}</num>;叠到 <num>{maxStacks}</num> 层时<kw>冻结</kw> <num>{freezeDuration}</num> 秒,期间不能行动,之后层数清空。",
   "status.offbalance.name": "失衡",
-  "status.offbalance.desc": "受到的伤害变为平时的 <num>{damageTakenMultiplier:0%}</num>,持续 <num>{duration}</num> 秒。"
+  "status.offbalance.desc": "受到的伤害变为平时的 <num>{damageTakenMultiplier:0%}</num>,持续 <num>{duration}</num> 秒。",
+
+  "enemy.chaser.name": "追击者",
+  "enemy.shooter.name": "射手",
+  "enemy.charger.name": "冲锋者",
+  "enemy.fluff.name": "絮团",
+  "enemy.boss.scarecrow.name": "裂隙稻草人",
+  "affix.shield.name": "护盾",
+  "affix.shield.desc": "出现 <num>{firstDelay}</num> 秒后获得<kw>护盾</kw>,护盾量为生命上限的 <num>{shieldFraction:0%}</num>,必须先打破护盾才能伤到本体;护盾被打破 <num>{interval}</num> 秒后再次获得。",
+  "affix.split.name": "分裂",
+  "affix.split.desc": "被击败后<kw>分裂</kw>成 <num>{childCount}</num> 个较小的个体,每个的生命为原本生命上限的 <num>{childHealthFraction:0%}</num>,它们不会再次分裂。",
+  "affix.explosive.name": "爆裂",
+  "affix.explosive.desc": "被击败后在原地留下范围预警,<num>{attackWarning}</num> 秒后<kw>爆炸</kw>,对 <num>{attackRadius}</num> 米内造成 <num>{attackDamage}</num> 点伤害;爆炸不可弹反。"
 }

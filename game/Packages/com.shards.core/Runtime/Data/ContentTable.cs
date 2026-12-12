@@ -14,6 +14,10 @@ namespace Shards.Core.Data
         public const string Boons = "boons";
         public const string Skills = "skills";
         public const string Statuses = "statuses";
+
+        // 敌人与词缀(任务 4.3)
+        public const string Enemies = "enemies";
+        public const string Affixes = "affixes";
     }
 
     /// <summary>一张内容表(不带类型参数的视图,供加载与校验使用)。</summary>
