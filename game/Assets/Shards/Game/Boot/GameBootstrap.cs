@@ -1,20 +1,51 @@
+using System;
+using Shards.Core.Data;
+using Shards.Game.Combat;
+using Shards.Game.Config;
 using Shards.Game.Flow;
+using Shards.Game.Input;
+using Shards.Game.Interaction;
+using Shards.Game.Movement;
 using Shards.Game.Rendering;
 using Shards.Game.Screenshots;
+using Shards.Game.Settings;
 using Shards.Game.Timing;
+using Shards.Game.Views;
 using UnityEngine;
 
 namespace Shards.Game.Boot
 {
     /// <summary>
     /// 启动对象:<c>Main.unity</c> 里唯一的物体(design.md D2)。
-    /// 它在运行时用代码创建其余的一切,并持有全局服务:时间控制器、流程状态机、主镜头。
+    /// 它在运行时用代码创建其余的一切,并持有全局服务:时间控制器、流程状态机、主镜头、
+    /// 输入、调节数值、内容数据与战斗环境、位移入口、可交互物登记表、设置、视角档位和鼠标状态。
     /// </summary>
+    /// <remarks>
+    /// 启动的第一件事是读取并校验内容数据表(design.md D4)。校验不通过时把全部问题写进日志并结束进程,
+    /// 其余的东西一样都不创建。
+    /// </remarks>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-10000)]
     public sealed class GameBootstrap : MonoBehaviour
     {
+        /// <summary>内容数据校验不通过时进程的退出码。</summary>
+        public const int StartupFailureExitCode = 3;
+
         private static readonly Color BlankBackground = new Color(0.07f, 0.08f, 0.10f);
+
+        /// <summary>
+        /// 内容数据表的目录;留空时用命令行的 <see cref="LaunchOptions.DataDirectoryArgument"/>,再没有就用
+        /// <see cref="GameContent.DefaultDataDirectory"/>。要在启动对象激活之前设置。
+        /// </summary>
+        public string DataDirectoryOverride { get; set; }
+
+        /// <summary>启动失败时是否结束进程。测试里关掉它,只检查失败本身。</summary>
+        public bool QuitOnStartupFailure { get; set; } = true;
+
+        /// <summary>启动失败的原因(内容数据校验的全部问题);启动成功时为空。</summary>
+        public string StartupError { get; private set; }
+
+        public bool StartupFailed => StartupError != null;
 
         public LaunchOptions Options { get; private set; }
 
@@ -22,17 +53,73 @@ namespace Shards.Game.Boot
 
         public FlowStateMachine Flow { get; private set; }
 
+        /// <summary>输入动作的运行时实例(design.md D18)。启动时处于界面模式,进入战斗时由流程切到战斗模式。</summary>
+        public ShardsInput Input { get; private set; }
+
+        /// <summary>调节数值的根;逻辑里的数值都从这里读。</summary>
+        public GameTuning Tuning { get; private set; }
+
+        /// <summary>
+        /// 游戏层与规则核心之间的桥(design.md D3):内容数据、战斗环境、场景里的战斗单位,以及每帧推进规则状态的驱动。
+        /// </summary>
+        public CombatWorld Combat { get; private set; }
+
+        /// <summary>统一的位移入口(design.md D6):角色、敌人、投射物的位移都从这里过。</summary>
+        public DisplacementEntry Displacement { get; private set; }
+
+        /// <summary>场上可交互物的登记表(奖励、门、恢复点等)。</summary>
+        public InteractionRegistry Interactions { get; private set; }
+
         public Camera MainCamera { get; private set; }
 
         /// <summary>渲染服务:可读性元素的材质(D16 全局色表)与当前世界的风格档案。</summary>
         public RenderingServices Rendering { get; private set; }
 
+        /// <summary>玩家设置在内存里的当前值。持久化与设置界面是任务 12.10,届时接到这个对象上。</summary>
+        public GameSettings Settings { get; private set; }
+
+        /// <summary>视角档位的切换与运转(design.md D6);同时是战斗代码读移动基与瞄准结果的地方。</summary>
+        public ViewModeController Views { get; private set; }
+
+        /// <summary>换房间时的视角过渡(design.md D7):房间流程通过它进入新房间的档位。</summary>
+        public ViewModeTransition Transitions { get; private set; }
+
+        /// <summary>鼠标的锁定与瞄准指示(design.md D18)。</summary>
+        public CursorController Pointer { get; private set; }
+
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
+
+            // 先读内容数据:校验不通过就什么都不创建(design.md D4)。
+            ContentLoadResult content;
+            var dataDirectory = DataDirectoryOverride ?? Options.DataDirectory ?? GameContent.DefaultDataDirectory;
+            try
+            {
+                content = GameContent.Load(dataDirectory);
+            }
+            catch (ContentValidationException exception)
+            {
+                FailStartup($"内容数据目录 {dataDirectory} 没有通过启动校验。\n{exception.Message}");
+                return;
+            }
+
             TimeControl = new TimeController();
+            Tuning = new GameTuning();
+            Combat = CreateCombat(content);
+            Input = ShardsInput.Load();
+            Displacement = new DisplacementEntry();
+            Interactions = new InteractionRegistry();
+            Settings = new GameSettings(Tuning.Settings);
             MainCamera = CreateMainCamera();
             Rendering = gameObject.AddComponent<RenderingServices>();
+            Views = CreateViews();
+            Transitions = Views.gameObject.AddComponent<ViewModeTransition>();
+            Transitions.Initialize(Views, Combat, Tuning.Views.Transition);
+            Pointer = new CursorController();
+            Input.ModeChanged += OnInputModeChanged;
+            Views.ModeChanged += OnViewModeChanged;
+            RefreshPointer();
 
             Flow = GameFlow.CreateMachine();
             Flow.StateChanged += LogStateChange;
@@ -46,6 +133,11 @@ namespace Shards.Game.Boot
 
         private void Update()
         {
+            if (StartupFailed)
+            {
+                return;
+            }
+
             TimeControl.Tick(Time.unscaledDeltaTime);
             Flow.Tick(Time.deltaTime);
         }
@@ -58,13 +150,81 @@ namespace Shards.Game.Boot
                 Flow.StateChanged -= LogStateChange;
             }
 
+            if (Views != null)
+            {
+                Views.ModeChanged -= OnViewModeChanged;
+            }
+
+            if (Input != null)
+            {
+                Input.ModeChanged -= OnInputModeChanged;
+                Input.Dispose();
+            }
+
+            if (Combat != null)
+            {
+                Combat.PlayerDied -= OnPlayerDied;
+            }
+
+            // 退出时把鼠标还给系统。
+            Pointer?.Apply(InputMode.Ui, null);
             TimeControl?.Dispose();
+        }
+
+        /// <summary>内容数据不可用:把校验给出的全部问题写进日志,然后结束进程。</summary>
+        private void FailStartup(string message)
+        {
+            StartupError = message;
+            enabled = false;
+            Debug.LogError($"[Shards] 启动失败:{message}");
+            if (QuitOnStartupFailure)
+            {
+                AppExit.Quit(StartupFailureExitCode);
+            }
+        }
+
+        private CombatWorld CreateCombat(ContentLoadResult content)
+        {
+            var combatObject = new GameObject("Combat");
+            combatObject.transform.SetParent(transform, false);
+            var combat = combatObject.AddComponent<CombatWorld>();
+
+            // 战斗内随机(暴击等)不参与种子复现保证(design.md D5);没有指定种子时按启动时刻取一个。
+            var seed = Options.Seed.HasValue ? unchecked((ulong)Options.Seed.Value) : unchecked((ulong)DateTime.UtcNow.Ticks);
+            combat.Initialize(content, seed);
+            combat.PlayerDied += OnPlayerDied;
+            return combat;
+        }
+
+        /// <summary>玩家角色死亡:一局结束(player-character 规格"生命与死亡")。进行中的任何状态都可以直接进入结算。</summary>
+        private void OnPlayerDied(CombatActor player)
+        {
+            if (Flow != null && Flow.CanTransition(FlowStateId.Results))
+            {
+                Flow.TransitionTo(FlowStateId.Results);
+            }
         }
 
         private static void LogStateChange(FlowStateId previous, FlowStateId current)
         {
             // tools/unity.ps1 的 smoke 子命令靠这一行判断构建产物是否到达主菜单状态。
             Debug.Log($"[Shards] Flow: {previous} -> {current}");
+        }
+
+        private void OnInputModeChanged(InputMode mode) => RefreshPointer();
+
+        private void OnViewModeChanged(ViewModeProfile profile) => RefreshPointer();
+
+        /// <summary>暂停类界面打开时释放鼠标;回到战斗时按当前档位的瞄准方式决定是否锁定(design.md D18)。</summary>
+        private void RefreshPointer() => Pointer.Apply(Input.Mode, Views.PointerMode);
+
+        private ViewModeController CreateViews()
+        {
+            var viewsObject = new GameObject("View Modes");
+            viewsObject.transform.SetParent(transform, false);
+            var views = viewsObject.AddComponent<ViewModeController>();
+            views.Initialize(MainCamera, Input, Settings, Tuning.Views, Displacement);
+            return views;
         }
 
         private Camera CreateMainCamera()

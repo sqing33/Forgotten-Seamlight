@@ -26,6 +26,8 @@ namespace Shards.Core.Data
             // 敌人与词缀(任务 4.3)
             Enemies = Register(new ContentTable<EnemyDef>(ContentTables.Enemies, "enemies.json"));
             Affixes = Register(new ContentTable<AffixDef>(ContentTables.Affixes, "affixes.json"));
+            // 武器与构筑(任务组 3)
+            Weapons = Register(new ContentTable<WeaponDef>(ContentTables.Weapons, "weapons.json"));
         }
 
         public ContentTable<TagDef> Tags { get; }
@@ -52,6 +54,13 @@ namespace Shards.Core.Data
 
         /// <summary>动态难度参数(difficulty.json)。文件缺失或损坏时为 null,此时加载结果里有对应的问题。</summary>
         public DifficultyConfig Difficulty { get; internal set; }
+        // 武器与构筑(任务组 3)
+
+        /// <summary>武器。</summary>
+        public ContentTable<WeaponDef> Weapons { get; }
+
+        /// <summary>武器与构筑的规则参数(build.json)。文件缺失或损坏时为 null,此时加载结果里有对应的问题。</summary>
+        public BuildConfig Build { get; internal set; }
 
         /// <summary>全部表,按登记顺序。</summary>
         public IReadOnlyList<IContentTable> Tables

@@ -18,6 +18,8 @@ namespace Shards.Core.Data
         // 敌人与词缀(任务 4.3)
         public const string Enemies = "enemies";
         public const string Affixes = "affixes";
+        // 武器与构筑(任务组 3)
+        public const string Weapons = "weapons";
     }
 
     /// <summary>一张内容表(不带类型参数的视图,供加载与校验使用)。</summary>

@@ -320,6 +320,24 @@ namespace Shards.Core.Combat
 
         public AttackAction Action { get; set; }
 
+        /// <summary>攻击的种类。武器打出的投射物是远程攻击;主动技能等不属于武器的投射物填 <see cref="AttackKind.Skill"/>。</summary>
+        public AttackKind Kind { get; set; } = AttackKind.Ranged;
+
+        /// <summary>这发投射物是否参与暴击判定。</summary>
+        public bool CanCrit { get; set; } = true;
+
+        /// <summary>发射时枪的热量占上限的比例(已计入这一发),0 到 1;不是枪打出的为 0。</summary>
+        public float HeatFraction { get; set; }
+
+        /// <summary>是否在瞄准状态下打出。</summary>
+        public bool IsAimed { get; set; }
+
+        /// <summary>
+        /// 是否是由别的攻击派生出来的投射物(分裂出的小弹、额外的小斩击等)。
+        /// 派生的投射物不再触发"命中后再派生"的效果,避免连锁。
+        /// </summary>
+        public bool IsDerived { get; set; }
+
         /// <summary>发射时所用武器的属性表;被弹反后清空,改用新归属者的角色属性表。</summary>
         public StatSheet AttackerStats { get; set; }
 
@@ -353,11 +371,14 @@ namespace Shards.Core.Combat
                 AttackFaction = Faction,
                 Target = target,
                 BaseDamage = BaseDamage,
-                Kind = AttackKind.Ranged,
+                Kind = Kind,
                 Action = Action,
                 AttackId = AttackId,
                 AttackerStats = AttackerStats,
                 Weapon = Weapon,
+                CanCrit = CanCrit,
+                HeatFraction = HeatFraction,
+                IsAimed = IsAimed,
                 Stagger = Stagger,
                 Knockback = Knockback,
                 Parryable = Parryable,

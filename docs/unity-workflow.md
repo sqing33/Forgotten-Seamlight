@@ -92,6 +92,7 @@ pwsh tools/unity.ps1 compile -TimeoutSeconds 3600             # 覆盖默认超�
 | `game/Assets/Shards/Editor/` | `Shards.Editor` | 资产生成、构建、截图的编辑器脚本(只在编辑器里编译) |
 | `game/Assets/Shards/Editor/Tests/` | `Shards.Editor.Tests` | EditMode 测试:工程基线检查 |
 | `game/Assets/Shards/Tests/` | `Shards.Tests` | PlayMode 测试 |
+| `game/Assets/Shards/Game/TestFixtures/` | `Shards.Game` | 测试夹具:几何体搭的测试场地、测试用可交互物、视角档位的截图场景点。不是游戏内容 |
 | `game/Assets/Generated/` | — | 生成脚本产出的资产,**不手改** |
 | `game/Assets/Settings/` | — | URP 模板带来的管线与渲染器资产 |
 
@@ -125,9 +126,31 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 - 输出固定为 `artifacts/screenshots/<场景点>-seed<种子>.png`,1920×1080。同一场景点、同一种子两次运行的图片逐字节相同。
 - 工作方式:批处理模式(带图形设备)打开 `Main.unity` 并进入播放;启动对象看到命令行里的 `-shardsScreenshot <场景点>` 后挂上 `ScreenshotRunner`,由它摆好场景点、渲染、写文件,然后带退出码结束编辑器。
 - 整张图只有一种颜色(黑屏、空画面)会被当作失败;确实要纯色图时加 `-AllowBlank`。
-- 目前只有一个场景点 `calibration`(标定场景:地面、方向光、一圈由种子决定的彩色几何体),用来确认截图链路是通的。
-- 新增场景点:在 `Shards.Game` 里实现 `IScreenshotPoint`(`Id`、`Description`、`Setup` 协程),并在某个 `[RuntimeInitializeOnLoadMethod]` 方法里调用 `ScreenshotPoints.Register(...)`。`Setup` 拿到种子和主镜头,负责把画面摆成要验收的样子。
+- 现有的场景点:
+
+  | 场景点 | 画面 |
+  |---|---|
+  | `calibration` | 标定场景:地面、方向光、一圈由种子决定的彩色几何体,用来确认截图链路是通的 |
+  | `view-ots` | 越肩第三人称:测试场地里的占位角色,镜头在右肩后方 |
+  | `view-ots-wall` | 越肩第三人称:角色背靠南墙,镜头避让墙体后的画面(任务 7.2) |
+  | `view-first-person` | 第一人称:身体不渲染,手持武器挂在视图锚点上(任务 7.3) |
+  | `view-topdown-2d` | 2D 俯视:正上方的正交镜头 |
+
+  `view-*` 由 `Shards.Game.TestFixtures.ViewModeScreenshotPoint` 登记,用的是测试场地夹具(`TestArena`),不是游戏房间。
+- 新增场景点:在 `Shards.Game` 里实现 `IScreenshotPoint`(`Id`、`Description`、`Setup` 协程),并在某个 `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]` 方法里调用 `ScreenshotPoints.Register(...)`。`Setup` 拿到种子和主镜头,负责把画面摆成要验收的样子。登记要用 `BeforeSceneLoad`:截图流程在启动对象的 `Awake` 里就去查场景点,默认的 `AfterSceneLoad` 来不及。
+- 截图运行期间输入停在界面模式(战斗动作表没有启用),画面不受开发机上真实键鼠的影响;要等画面稳定时按游戏时间等,不要按帧数等(批处理模式的帧率不固定)。
 - 限制:截图是把主镜头渲染到离屏纹理再读回,只包含镜头渲染的内容。屏幕空间的 UI Toolkit 界面要进截图时,需要在界面任务里把面板的目标纹理接到截图流程(见 `ScreenshotRunner` 的注释)。
+
+## PlayMode 测试里的模拟输入
+
+需要按键和鼠标的测试继承 `Shards.Tests.SimulatedInputTestBase`(只要输入)或 `GameplayTestBase`(再加测试场地和占位角色)。
+
+- 底座内嵌 Input System 的 `InputTestFixture`:先把输入系统换成隔离状态并加上虚拟键盘、鼠标,**再**加载 `Main.unity`,这样启动对象建立的输入动作绑定到的是虚拟设备。测试结束时先销毁场景里的物体再还原输入系统。
+- `[UnityTest]` 里输入事件只入队,下一帧的输入更新才生效:`Press(...)` / `Set(...)` 之后要 `yield return null` 再断言。鼠标位移(`Mouse.delta`)只在生效的那一帧有值。
+- 键盘用底座的 `Press` / `Release`,不要直接用夹具的:夹具发的是增量状态事件,会把同一个字节里其他键当时的状态一起带上,同一帧里"松 W、按 S"会把 W 又按回去。底座自己记着按下的键,每次发整份键盘状态。
+- 测试期间 `Time.captureDeltaTime` 固定为 1/60 秒:游戏时间按帧数前进,测距离和时长的断言与机器快慢无关。等待用 `WaitGameSeconds` / `WaitFrames`。
+- 批处理模式没有游戏窗口,镜头的宽高比不确定。`GameplayTestBase` 把主镜头固定成 16:9;与画面范围有关的断言用视口坐标或 `WorldToScreenPoint` 换算,不要假设屏幕像素尺寸。
+- 协程在 `Update` 之后、`LateUpdate` 之前恢复:测试里读到的镜头位置是上一帧摆的,角色位置是这一帧的。
 
 ## 启动参数
 
@@ -153,6 +176,10 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 - **材质创建后的第一次渲染不可信**:只渲染一次时,所有物体会被画成同一个材质的颜色(SRP Batcher 的逐材质数据晚一次渲染才更新)。截图工具在稳定帧里每帧渲染一次,读回最后一帧。正常游戏里每帧都在渲染,不受影响。
 - **着色器异步编译**:编辑器默认异步编译着色器变体,没编完的物体先用占位着色器画。截图运行期间用 `ShaderUtil.allowAsyncCompilation = false` 关掉。
 - **进入播放不重载域**:模板默认开启 Enter Play Mode Options(日志里是 `Entering Playmode with Reload Domain disabled`)。静态字段在编辑器里跨多次播放保留,所以运行时代码不要把可变状态放在静态字段里;全局服务都挂在启动对象上。
+- **Input System 与 Cinemachine 的版本号**:6.7 起它们是随编辑器分发的核心包,版本号跟着编辑器走(都是 `6.7.0`),内容分别接着 Input System 1.20 和 Cinemachine 3.1,接口没有变;源码在 `game/Library/PackageCache/` 下,拿不准接口时去那里看。Input System 的测试夹具在程序集 `Unity.InputSystem.TestFramework` 里,测试程序集直接引用即可,不用在 `manifest.json` 里登记 `testables`。
+- **输入动作资产**:`Assets/Shards/Game/Input/Resources/ShardsInput.inputactions` 是手写的 JSON(design.md D2 允许的唯一例外),运行时用 `Resources.Load` 读出后复制一份再用。动作和绑定的 `id` 必须是 GUID。
+- **Cinemachine 只在越肩档位工作**:主镜头上的 `CinemachineBrain` 由越肩的镜头装置启用、离开时停用;第一人称和 2D 俯视直接摆镜头。`CinemachineBrain` 没有声明执行顺序(默认 0),`ViewModeController` 排在它前面(-200),保证先摆好跟随支点再让 Cinemachine 算镜头。
+- **刚创建的碰撞体要同步后才能查询**:`Physics.autoSyncTransforms` 默认关闭,创建并摆好几何体后要调用 `Physics.SyncTransforms()`,同一帧里的射线检测和角色控制器才看得到它们(`TestArena.Build` 末尾有这一步)。
 - **已废弃的接口**:`Object.FindFirstObjectByType` 在 6.7 已标记废弃,用 `FindAnyObjectByType`。
 - **包签名**:6.7 新建的工程默认使用 `TrustedOnly` 的包安全策略(`ProjectSettings/PackageManager.policy`),只接受有签名的注册表与压缩包形式的包;本工程用到的 Unity 官方包都满足。放在 `game/Packages/` 下的嵌入式包不受这条策略限制(用一个未签名的嵌入式包实测通过)。
 - **嵌入式包的测试**:嵌入式包里的测试程序集不用在 `manifest.json` 里登记 `testables`,`editmode` 会直接发现并运行它们。Unity 第一次导入嵌入式包时会为其中每个文件和文件夹生成 `.meta`,并在 `packages-lock.json` 里加一条 `"source": "embedded"` 的记录,这些都要入库。

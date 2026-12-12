@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "tag.fire",
+    "nameKey": "tag.fire.name",
+    "descKey": "tag.fire.desc",
+    "behavior": "resonance.fire",
+    "resonances": [
+      { "count": 2, "descKey": "tag.fire.resonance1", "values": { "burnDamageBonus": 0.3 } }
+    ]
+  },
+  {
+    "id": "tag.frost",
+    "nameKey": "tag.frost.name",
+    "descKey": "tag.frost.desc",
+    "behavior": "resonance.frost",
+    "resonances": [
+      { "count": 2, "descKey": "tag.frost.resonance1", "values": { "freezeDurationBonus": 0.4 } }
+    ]
+  },
+  {
+    "id": "tag.wind",
+    "nameKey": "tag.wind.name",
+    "descKey": "tag.wind.desc",
+    "behavior": "resonance.wind",
+    "resonances": [
+      { "count": 2, "descKey": "tag.wind.resonance1", "values": { "moveSpeedBonus": 0.08, "dodgeCooldownReduction": 0.1 } }
+    ]
+  }
+]
