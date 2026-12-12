@@ -55,6 +55,9 @@ namespace Shards.Core.Data
 
             // 武器与构筑(任务组 3)
             CheckConfig(database, localization, BuildConfig.FileName, database.Build, issues);
+
+            // 战力评分表与物品表、武器品质的对应(任务 4.1)
+            PowerScore.ValidateData(database, issues);
         }
 
         private static void CheckConfig(ContentDatabase database, LocalizationTable localization, string fileName, IContentConfig config, List<ContentIssue> issues)

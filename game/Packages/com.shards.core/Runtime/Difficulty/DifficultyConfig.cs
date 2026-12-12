@@ -50,6 +50,10 @@ namespace Shards.Core.Difficulty
         [JsonProperty(Required = Required.Always)]
         public EnemyRulesConfig EnemyRules { get; set; }
 
+        /// <summary>战力评分表:每种携带物品按稀有度的分值。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public PowerScoreConfig PowerScore { get; set; }
+
         /// <summary>某一层的难度表;没有这一层时返回 null。</summary>
         public LayerDifficultyDef FindLayer(int layer)
         {
@@ -108,6 +112,7 @@ namespace Shards.Core.Difficulty
             StatScaling.Validate(issues, "statScaling");
             Encounter.Validate(issues, "encounter");
             EnemyRules.Validate(issues, "enemyRules");
+            PowerScore.Validate(issues, "powerScore");
         }
 
         private void ValidateLayers(ContentIssueReporter issues)

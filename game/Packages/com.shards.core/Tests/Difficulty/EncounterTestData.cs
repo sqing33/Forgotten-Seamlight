@@ -31,6 +31,7 @@ namespace Shards.Core.Tests.Difficulty
 
             source.Set(CombatConfig.FileName, real.ReadText(CombatConfig.FileName));
             source.Set(DifficultyConfig.FileName, real.ReadText(DifficultyConfig.FileName));
+            source.Set(BuildConfig.FileName, real.ReadText(BuildConfig.FileName));
             source.Set("localization/zh-Hans.json", real.ReadText("localization/zh-Hans.json"));
             return source;
         }
