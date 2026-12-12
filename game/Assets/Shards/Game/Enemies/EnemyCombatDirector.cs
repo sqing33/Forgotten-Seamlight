@@ -5,6 +5,7 @@ using Shards.Game.Enemies.Warnings;
 using Shards.Game.Movement;
 using Shards.Game.Projectiles;
 using Shards.Game.Rendering.Readability;
+using Shards.Game.Views;
 using UnityEngine;
 
 namespace Shards.Game.Enemies
@@ -55,12 +56,13 @@ namespace Shards.Game.Enemies
             ProjectileSystem projectiles,
             ReadabilityKit readability,
             Camera camera,
-            EnemyRuntimeConfig config = null)
+            EnemyRuntimeConfig config = null,
+            Func<ViewModeId?> viewMode = null)
         {
             var host = new GameObject("Enemies");
             host.transform.SetParent(parent, false);
             var director = host.AddComponent<EnemyCombatDirector>();
-            director.Initialize(world, displacement, projectiles, readability, camera, config);
+            director.Initialize(world, displacement, projectiles, readability, camera, config, viewMode);
             return director;
         }
 
@@ -130,7 +132,8 @@ namespace Shards.Game.Enemies
             ProjectileSystem projectiles,
             ReadabilityKit readability,
             Camera camera,
-            EnemyRuntimeConfig config)
+            EnemyRuntimeConfig config,
+            Func<ViewModeId?> viewMode)
         {
             _world = world ? world : throw new ArgumentNullException(nameof(world));
             Config = config ?? new EnemyRuntimeConfig();
@@ -139,7 +142,7 @@ namespace Shards.Game.Enemies
             var simultaneous = rules != null ? rules.SimultaneousAttacks : 2;
             var offscreen = rules != null ? rules.OffscreenMeleeAttacks : 1;
 
-            Warnings = new EnemyWarningSystem(transform, readability, camera, minimumWarning, Config.OffscreenMargin);
+            Warnings = new EnemyWarningSystem(transform, readability, camera, minimumWarning, Config.OffscreenMargin, viewMode);
             Tokens = new EnemyActionTokenManager(simultaneous, offscreen);
             _context = new EnemyContext(
                 world,

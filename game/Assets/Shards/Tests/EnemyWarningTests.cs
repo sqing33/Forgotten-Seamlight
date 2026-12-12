@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using Shards.Game.Enemies.Warnings;
 using Shards.Game.TestFixtures;
+using Shards.Game.Views;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -26,7 +27,8 @@ namespace Shards.Tests
                 Bootstrap.transform,
                 Bootstrap.Rendering.Readability,
                 Bootstrap.MainCamera,
-                Combat.Content.Difficulty.EnemyRules.MinWarning);
+                Combat.Content.Difficulty.EnemyRules.MinWarning,
+                viewMode: () => Bootstrap.Views.IsActive ? Bootstrap.Views.Current.Id : (ViewModeId?)null);
             Combat.AddTickable(_warnings);
         }
 
@@ -147,6 +149,40 @@ namespace Shards.Tests
                 Source = behind.Actor,
             });
             Assert.That(cues, Has.Count.EqualTo(1), "画面内的、以及近战的来源不产生方向提示。");
+        }
+
+        /// <summary>屏幕外方向提示只在有"视野外"的档位发出:2D 俯视不发,越肩发。</summary>
+        [UnityTest]
+        public IEnumerator OffscreenCue_IsSuppressedInTopDown2D()
+        {
+            yield return SpawnPlayerInView(ViewModeId.TopDown2D);
+            var cues = new List<EnemyOffscreenCue>();
+            _warnings.OffscreenCueRaised += cues.Add;
+            var far = TestDummy.Create(Combat, new Vector3(0f, Floor, -22f), "far-behind");
+
+            _warnings.Show(RangedLine(far.Actor, new Vector3(0f, Floor, -21f)));
+            Assert.That(cues, Is.Empty, "2D 俯视没有视野外的概念,不发方向提示。");
+
+            Views.Enter(ViewModeId.OverTheShoulder, ArenaContext());
+            yield return WaitFrames(2);
+            _warnings.Show(RangedLine(far.Actor, new Vector3(0f, Floor, -21f)));
+            Assert.That(cues, Has.Count.EqualTo(1), "越肩下同样的预警会发出方向提示。");
+        }
+
+        private static EnemyWarningRequest RangedLine(Shards.Game.Combat.CombatActor source, Vector3 position)
+        {
+            return new EnemyWarningRequest
+            {
+                Shape = EnemyWarningShape.Line,
+                Position = position,
+                Direction = Vector3.forward,
+                Length = 6f,
+                Width = 0.3f,
+                Duration = 1f,
+                Parryable = true,
+                Delivery = EnemyWarningDelivery.Ranged,
+                Source = source,
+            };
         }
 
         private static EnemyWarningRequest Request(bool parryable, Vector3 position)

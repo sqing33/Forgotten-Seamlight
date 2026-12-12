@@ -77,6 +77,7 @@ namespace Shards.Game.Enemies
         private EffectScope _subscriptions;
         private bool _staggered;
         private bool _fired;
+        private float _age;
         private bool _activeEntered;
 
         /// <summary>一次攻击开始(起手),已经拿到令牌并显示预警。</summary>
@@ -110,8 +111,11 @@ namespace Shards.Game.Enemies
         /// <summary>正在显示的预警;不在起手或攻击时为上一次的(已经结束)。</summary>
         public EnemyWarning CurrentWarning => _warning;
 
-        /// <summary>出现的时间(受缩放的游戏时间)。</summary>
+        /// <summary>出现时的墙上时间(诊断与日志用;不参与规则计时)。</summary>
         public float SpawnedAt { get; private set; }
+
+        /// <summary>出现之后经过的受缩放游戏时间(秒);暂停时不会前进,出现保护按它计时。</summary>
+        public float Age => _age;
 
         /// <summary>受伤之后为真:敌人需要显示生命条(任务 12.4)。</summary>
         public bool HealthBarVisible { get; private set; }
@@ -162,6 +166,7 @@ namespace Shards.Game.Enemies
             Actor.Damaged += OnDamaged;
             Actor.Died += OnDied;
             SpawnedAt = Time.time;
+            _age = 0f;
             State = EnemyState.Spawn;
         }
 
@@ -178,6 +183,9 @@ namespace Shards.Game.Enemies
             {
                 return;
             }
+
+            // 出现保护、硬直恢复等按这个受缩放的游戏时间算,不读 Time.time,暂停不会消耗它们。
+            _age += deltaTime;
 
             if (Unit.IsDead)
             {
@@ -536,7 +544,7 @@ namespace Shards.Game.Enemies
                 return false;
             }
 
-            if (Time.time - SpawnedAt < _context.Config.SpawnProtection)
+            if (_age < _context.Config.SpawnProtection)
             {
                 return false;
             }

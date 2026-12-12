@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Shards.Game.Combat;
 using Shards.Game.Presentation;
 using Shards.Game.Rendering.Readability;
+using Shards.Game.Views;
 using UnityEngine;
 
 namespace Shards.Game.Enemies.Warnings
@@ -26,15 +27,28 @@ namespace Shards.Game.Enemies.Warnings
         private readonly ReadabilityKit _kit;
         private readonly Camera _camera;
         private readonly float _offscreenMargin;
+        private readonly Func<ViewModeId?> _viewMode;
+        private static readonly int CoreSizeId = Shader.PropertyToID("_CoreSize");
 
-        public EnemyWarningSystem(Transform parent, ReadabilityKit kit, Camera camera, float minimumDuration, float offscreenMargin = 0.02f)
+        /// <param name="viewMode">当前视角档位;2D 俯视没有"视野外"的概念,不发屏幕外方向提示。留空表示不知道档位。</param>
+        public EnemyWarningSystem(
+            Transform parent,
+            ReadabilityKit kit,
+            Camera camera,
+            float minimumDuration,
+            float offscreenMargin = 0.02f,
+            Func<ViewModeId?> viewMode = null)
         {
             _parent = parent != null ? parent : throw new ArgumentNullException(nameof(parent));
             _kit = kit ?? throw new ArgumentNullException(nameof(kit));
             _camera = camera;
             _offscreenMargin = Mathf.Max(0f, offscreenMargin);
+            _viewMode = viewMode;
             MinimumDuration = minimumDuration > 0f ? minimumDuration : EnemyRuntimeConfig.DefaultMinimumWarning;
         }
+
+        /// <summary>档位里有没有"视野外"这回事:越肩与第一人称有,2D 俯视没有。</summary>
+        private bool HasOffscreenConcept => _viewMode?.Invoke() != ViewModeId.TopDown2D;
 
         /// <summary>预警时长下限(秒):数据里的 enemyRules.minWarning。</summary>
         public float MinimumDuration { get; }
@@ -102,7 +116,10 @@ namespace Shards.Game.Enemies.Warnings
                 request.Parryable,
                 request.Source));
 
-            if (request.Delivery == EnemyWarningDelivery.Ranged && request.Source != null && IsOffscreen(request.Source.Center))
+            if (request.Delivery == EnemyWarningDelivery.Ranged
+                && request.Source != null
+                && HasOffscreenConcept
+                && IsOffscreen(request.Source.Center))
             {
                 var fromCamera = Planar(request.Source.Center - (_camera != null ? _camera.transform.position : Vector3.zero));
                 OffscreenCueRaised?.Invoke(new EnemyOffscreenCue(request.Source, request.Source.Center, fromCamera, request.Delivery));
@@ -185,7 +202,16 @@ namespace Shards.Game.Enemies.Warnings
                 Color.white,
                 solid: false);
             plate.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
-            _kit.ApplySolid(plate.GetComponent<Renderer>(), ReadabilityRole.HostileWarning);
+            var renderer = plate.GetComponent<Renderer>();
+            _kit.ApplySolid(renderer, ReadabilityRole.HostileWarning);
+
+            // 可读性立体着色器在正对镜头处取高亮芯色,而警示色的芯几乎是米白;截图里标识因此被读成米白。
+            // 只给这一块复制一份材质,把"芯 → 主色"的边界压到镜头之外,让标识整体是警示色(橙)加对比描边。
+            var material = new Material(renderer.sharedMaterial) { name = "Readability Unparryable badge" };
+            material.SetFloat(CoreSizeId, -0.25f);
+            renderer.sharedMaterial = material;
+            var owned = root.AddComponent<WarningBadgeMaterial>();
+            owned.Material = material;
 
             var billboard = root.AddComponent<WarningBillboard>();
             billboard.Camera = _camera;
@@ -196,6 +222,21 @@ namespace Shards.Game.Enemies.Warnings
         {
             var planar = new Vector3(direction.x, 0f, direction.z);
             return planar.sqrMagnitude > 1e-6f ? planar.normalized : Vector3.forward;
+        }
+    }
+
+    /// <summary>标识自己的材质副本:随标识一起销毁,不改共享材质(其他立体可读性元素照旧)。</summary>
+    [DisallowMultipleComponent]
+    public sealed class WarningBadgeMaterial : MonoBehaviour
+    {
+        public Material Material { get; set; }
+
+        private void OnDestroy()
+        {
+            if (Material != null)
+            {
+                Destroy(Material);
+            }
         }
     }
 

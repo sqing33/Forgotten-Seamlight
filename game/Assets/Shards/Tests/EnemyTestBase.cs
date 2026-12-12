@@ -1,6 +1,7 @@
 using System.Collections;
 using Shards.Game.Enemies;
 using Shards.Game.Enemies.Warnings;
+using Shards.Game.Views;
 
 namespace Shards.Tests
 {
@@ -24,7 +25,8 @@ namespace Shards.Tests
                 Bootstrap.Displacement,
                 Bootstrap.Projectiles,
                 Bootstrap.Rendering.Readability,
-                Bootstrap.MainCamera);
+                Bootstrap.MainCamera,
+                viewMode: () => Bootstrap.Views.IsActive ? Bootstrap.Views.Current.Id : (ViewModeId?)null);
         }
 
         /// <summary>让玩家打不死,测试才看得到完整的过程(攻击仍然照常发生,只是穿过无敌的目标)。</summary>
