@@ -76,6 +76,13 @@ namespace Shards.Game.UI
         {
         }
 
+        /// <summary>
+        /// 作为栈顶的模态界面时玩家按了"取消"(Esc)。缺省什么都不做;可以直接返回的界面在这里收起自己。
+        /// </summary>
+        protected virtual void OnCancel()
+        {
+        }
+
         /// <summary>按名字找一个元素;找不到就抛异常(UXML 与代码对不上时尽早暴露)。</summary>
         protected T Require<T>(string name) where T : VisualElement
         {
@@ -102,6 +109,8 @@ namespace Shards.Game.UI
             IsOpen = true;
             OnOpen();
         }
+
+        internal void NotifyCancel() => OnCancel();
 
         internal void NotifyClosed()
         {

@@ -13,6 +13,7 @@ namespace Shards.Game.Boot
         public const string ScreenshotArgument = "-shardsScreenshot";
         public const string ScreenshotDirectoryArgument = "-shardsScreenshotDir";
         public const string DataDirectoryArgument = "-shardsDataDir";
+        public const string UserDataDirectoryArgument = "-shardsUserDataDir";
 
         /// <summary>命令行指定的随机种子;未指定时为空。</summary>
         public int? Seed { get; private set; }
@@ -26,6 +27,15 @@ namespace Shards.Game.Boot
         /// <summary>内容数据表的目录;未指定时用 StreamingAssets 下的缺省位置。</summary>
         public string DataDirectory { get; private set; }
 
+        /// <summary>用户数据目录(设置文件所在的位置);未指定时用系统给这个程序的用户数据目录。</summary>
+        public string UserDataDirectory { get; private set; }
+
+        /// <summary>
+        /// 命令行里有没有 Unity 播放器的窗口参数(<c>-screen-fullscreen</c> 等)。
+        /// 有的话这一次启动以命令行为准,不套用存下来的显示模式(自动化运行靠它固定窗口)。
+        /// </summary>
+        public bool HasWindowArguments { get; private set; }
+
         public bool IsScreenshotRun => !string.IsNullOrEmpty(ScreenshotPoint);
 
         public static LaunchOptions FromCommandLine() => Parse(Environment.GetCommandLineArgs());
@@ -37,6 +47,9 @@ namespace Shards.Game.Boot
                 ScreenshotPoint = GetValue(arguments, ScreenshotArgument),
                 ScreenshotDirectory = GetValue(arguments, ScreenshotDirectoryArgument),
                 DataDirectory = GetValue(arguments, DataDirectoryArgument),
+                UserDataDirectory = GetValue(arguments, UserDataDirectoryArgument),
+                HasWindowArguments = HasFlag(arguments, "-screen-fullscreen") || HasFlag(arguments, "-screen-width")
+                                     || HasFlag(arguments, "-screen-height") || HasFlag(arguments, "-window-mode"),
             };
 
             var seedText = GetValue(arguments, SeedArgument);

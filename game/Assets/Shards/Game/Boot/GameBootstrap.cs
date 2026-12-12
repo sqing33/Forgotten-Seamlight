@@ -40,6 +40,15 @@ namespace Shards.Game.Boot
         /// </summary>
         public string DataDirectoryOverride { get; set; }
 
+        /// <summary>
+        /// 用户数据目录(设置文件所在的位置);留空时按 <see cref="SettingsService.ResolveUserDataDirectory"/> 的次序决定。
+        /// 要在启动对象激活之前设置。
+        /// </summary>
+        public string UserDataDirectoryOverride { get; set; }
+
+        /// <summary>把显示设置落到窗口上的实现;留空时用缺省实现。测试里换成记录调用的假实现。要在启动对象激活之前设置。</summary>
+        public IDisplayDriver DisplayDriverOverride { get; set; }
+
         /// <summary>启动失败时是否结束进程。测试里关掉它,只检查失败本身。</summary>
         public bool QuitOnStartupFailure { get; set; } = true;
 
@@ -73,8 +82,11 @@ namespace Shards.Game.Boot
 
         public Camera MainCamera { get; private set; }
 
-        /// <summary>玩家设置在内存里的当前值。持久化与设置界面是任务 12.10,届时接到这个对象上。</summary>
+        /// <summary>玩家设置在内存里的当前值;启动时由 <see cref="SettingsService"/> 从设置文件读入,改动后自动存盘。</summary>
         public GameSettings Settings { get; private set; }
+
+        /// <summary>设置的存取与显示设置的落地(design.md D20)。</summary>
+        public SettingsService SettingsService { get; private set; }
 
         /// <summary>视角档位的切换与运转(design.md D6);同时是战斗代码读移动基与瞄准结果的地方。</summary>
         public ViewModeController Views { get; private set; }
@@ -115,6 +127,12 @@ namespace Shards.Game.Boot
             Displacement = new DisplacementEntry();
             Interactions = new InteractionRegistry();
             Settings = new GameSettings(Tuning.Settings);
+            SettingsService = SettingsService.Create(
+                transform,
+                Settings,
+                SettingsService.ResolveUserDataDirectory(UserDataDirectoryOverride, Options),
+                DisplayDriverOverride ?? SettingsService.CreateDefaultDisplayDriver(),
+                applyDisplayModeAtStartup: !Options.IsScreenshotRun && !Options.HasWindowArguments);
             MainCamera = CreateMainCamera();
             Views = CreateViews();
             Transitions = Views.gameObject.AddComponent<ViewModeTransition>();

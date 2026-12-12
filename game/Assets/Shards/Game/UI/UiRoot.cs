@@ -4,6 +4,7 @@ using Shards.Core.Localization;
 using Shards.Game.Input;
 using Shards.Game.Timing;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Shards.Game.UI
@@ -37,6 +38,7 @@ namespace Shards.Game.UI
         private TimeScaleRequest _pause;
         private InputMode _inputModeBeforeModals;
         private bool _capturing;
+        private InputAction _cancel;
 
         /// <summary>模态界面栈变化后触发(打开或收起)。</summary>
         public event Action ModalsChanged;
@@ -245,6 +247,8 @@ namespace Shards.Game.UI
             _time = time ?? throw new ArgumentNullException(nameof(time));
             _camera = camera != null ? camera : throw new ArgumentNullException(nameof(camera));
             Text = new UiText(localizer);
+            _cancel = input.UiMap.FindAction(InputNames.Ui.Cancel, true);
+            _cancel.performed += OnCancelPerformed;
 
             var source = Resources.Load<PanelSettings>(UiTheme.PanelSettingsResourcePath);
             if (source == null)
@@ -327,8 +331,19 @@ namespace Shards.Game.UI
             _input.SetMode(_modals.Count > 0 ? InputMode.Ui : _inputModeBeforeModals);
         }
 
+        /// <summary>界面动作表的"取消"(Esc):交给栈顶的模态界面处理。</summary>
+        private void OnCancelPerformed(InputAction.CallbackContext context)
+        {
+            TopModal?.NotifyCancel();
+        }
+
         private void OnDestroy()
         {
+            if (_cancel != null)
+            {
+                _cancel.performed -= OnCancelPerformed;
+            }
+
             _pause?.Release();
             _pause = null;
             if (_panelSettings != null)
