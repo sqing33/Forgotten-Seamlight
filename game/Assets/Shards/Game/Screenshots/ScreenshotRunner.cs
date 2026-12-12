@@ -16,7 +16,7 @@ namespace Shards.Game.Screenshots
     /// </summary>
     /// <remarks>
     /// 批处理模式的编辑器没有 Game 视图,所以这里显式提交一次渲染请求,而不是截屏幕。
-    /// 这条路径只包含镜头渲染的内容;屏幕空间的 UI Toolkit 界面要进截图时,由界面任务把面板的目标纹理接进来。
+    /// 屏幕空间的 UI Toolkit 界面通过 <c>UiRoot.BeginCapture</c> 画到同一张离屏纹理上,所以截图里也有界面。
     /// </remarks>
     public sealed class ScreenshotRunner : MonoBehaviour
     {
@@ -114,6 +114,9 @@ namespace Shards.Game.Screenshots
             var target = RenderTexture.GetTemporary(new RenderTextureDescriptor(Width, Height, RenderTextureFormat.ARGB32, 24) { sRGB = true });
             try
             {
+                // 界面叠在镜头画面之上:镜头在这里(Update 之后)画进目标纹理,UI Toolkit 面板随后在同一帧的
+                // 渲染阶段不清屏地画到同一张纹理上。下面的循环每帧先画镜头再让出一帧,读回时面板已经画过了。
+                bootstrap.Ui.BeginCapture(target);
                 for (var i = 0; i < SettleFrames; i++)
                 {
                     try
@@ -152,6 +155,11 @@ namespace Shards.Game.Screenshots
             }
             finally
             {
+                if (bootstrap.Ui != null)
+                {
+                    bootstrap.Ui.EndCapture();
+                }
+
                 RenderTexture.ReleaseTemporary(target);
             }
 

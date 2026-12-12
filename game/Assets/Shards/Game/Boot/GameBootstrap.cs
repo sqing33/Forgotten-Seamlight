@@ -1,5 +1,6 @@
 using System;
 using Shards.Core.Data;
+using Shards.Core.Localization;
 using Shards.Game.Combat;
 using Shards.Game.Config;
 using Shards.Game.Flow;
@@ -9,6 +10,7 @@ using Shards.Game.Movement;
 using Shards.Game.Screenshots;
 using Shards.Game.Settings;
 using Shards.Game.Timing;
+using Shards.Game.UI;
 using Shards.Game.Views;
 using UnityEngine;
 
@@ -83,6 +85,12 @@ namespace Shards.Game.Boot
         /// <summary>鼠标的锁定与瞄准指示(design.md D18)。</summary>
         public CursorController Pointer { get; private set; }
 
+        /// <summary>本地化查表(design.md D20):界面上的每一段文字都从这里取。</summary>
+        public Localizer Localizer { get; private set; }
+
+        /// <summary>界面服务(design.md D17):UI Toolkit 面板、图层、模态界面栈与本地化绑定。</summary>
+        public UiRoot Ui { get; private set; }
+
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
@@ -115,6 +123,8 @@ namespace Shards.Game.Boot
             Input.ModeChanged += OnInputModeChanged;
             Views.ModeChanged += OnViewModeChanged;
             RefreshPointer();
+            Localizer = UiServices.CreateLocalizer(Combat.Localization);
+            Ui = UiRoot.Create(transform, Localizer, Input, TimeControl, MainCamera);
 
             Flow = GameFlow.CreateMachine();
             Flow.StateChanged += LogStateChange;

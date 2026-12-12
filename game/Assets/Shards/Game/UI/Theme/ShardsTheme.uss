@@ -1,0 +1,312 @@
+/* ===========================================================================
+   Shards 全局主题(design.md D17,hud-and-menus 规格"文字可读性")。
+
+   约定:
+   - 颜色、字号都定义成 :root 上的变量,界面只用变量和下面的类,不在各自的 USS 里写颜色字面量。
+     以后"HUD 随世界换肤"就是换一份只改外观变量的 USS;警示色、己方色、稀有度色不随世界改变。
+   - 字号以 1920×1080 为基准(面板按屏幕高度缩放)。正文不小于 18 像素:
+     --shards-font-size-small 是允许的最小字号,EditMode 测试会检查这个文件里没有更小的字号。
+   - 说明文字里的数值与关键词(文本表里的 <num>、<kw> 标记)用 --shards-color-number 与
+     --shards-color-keyword 着色,关键词另加粗;由 UiText 读这两个变量拼成富文本标签。
+   =========================================================================== */
+
+:root {
+    /* 字体:Noto Sans SC(OFL 1.1,见 docs/third-party.md)。动态字形图集,用到哪个字才栅格化哪个字。 */
+    -unity-font-definition: url("/Assets/Authored/Fonts/NotoSansSC/NotoSansSC-Regular.otf");
+
+    /* 字号 */
+    --shards-font-size-small: 18px;
+    --shards-font-size-body: 20px;
+    --shards-font-size-heading: 26px;
+    --shards-font-size-title: 40px;
+
+    /* 正文与底色 */
+    --shards-color-text: rgb(242, 238, 227);
+    --shards-color-text-dim: rgb(185, 180, 166);
+    --shards-color-text-disabled: rgb(120, 118, 112);
+    --shards-color-panel: rgba(22, 25, 32, 0.94);
+    --shards-color-panel-raised: rgba(44, 49, 60, 0.96);
+    --shards-color-panel-border: rgb(92, 99, 114);
+    --shards-color-scrim: rgba(8, 9, 12, 0.62);
+    --shards-color-accent: rgb(231, 183, 95);
+    --shards-color-accent-text: rgb(28, 24, 16);
+
+    /* 稀有度色(build-system:普通、稀有、史诗、传说) */
+    --shards-color-rarity-common: rgb(201, 205, 211);
+    --shards-color-rarity-rare: rgb(90, 169, 240);
+    --shards-color-rarity-epic: rgb(183, 123, 234);
+    --shards-color-rarity-legendary: rgb(245, 160, 58);
+
+    /* 可读性颜色语言(shard-worlds:敌方警示色是红、橙色系,己方色是白、蓝色系);任何世界都不改 */
+    --shards-color-warning: rgb(255, 90, 54);
+    --shards-color-warning-strong: rgb(255, 48, 48);
+    --shards-color-friendly: rgb(111, 200, 255);
+    --shards-color-positive: rgb(126, 211, 121);
+
+    /* 说明文字里的数值与关键词 */
+    --shards-color-number: rgb(255, 215, 114);
+    --shards-color-keyword: rgb(127, 224, 195);
+
+    color: var(--shards-color-text);
+    font-size: var(--shards-font-size-body);
+}
+
+/* ---------- 根与图层 ---------- */
+
+.shards-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--shards-color-text);
+    font-size: var(--shards-font-size-body);
+}
+
+.shards-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* 一个界面的根:铺满所在图层 */
+.shards-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* 模态界面的压暗底:盖住整个画面并挡住下面的点击,内容居中 */
+.shards-scrim {
+    background-color: var(--shards-color-scrim);
+    align-items: center;
+    justify-content: center;
+}
+
+/* 跟随世界物体的元素的锚点:没有尺寸,由代码用 translate 摆到投影位置;子元素以它为中心。
+   要换成别的对齐方式(例如生命条的底边对准锚点)时,在子元素自己的类里改 translate。 */
+.shards-world-anchor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+}
+
+.shards-world-anchor > * {
+    position: absolute;
+    translate: -50% -50%;
+}
+
+/* ---------- 文字 ---------- */
+
+.shards-text {
+    font-size: var(--shards-font-size-body);
+    color: var(--shards-color-text);
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+}
+
+.shards-text--small {
+    font-size: var(--shards-font-size-small);
+}
+
+.shards-text--dim {
+    color: var(--shards-color-text-dim);
+}
+
+.shards-heading {
+    font-size: var(--shards-font-size-heading);
+    -unity-font-definition: url("/Assets/Authored/Fonts/NotoSansSC/NotoSansSC-Bold.otf");
+    color: var(--shards-color-text);
+    margin: 0;
+    padding: 0;
+}
+
+.shards-title {
+    font-size: var(--shards-font-size-title);
+    -unity-font-definition: url("/Assets/Authored/Fonts/NotoSansSC/NotoSansSC-Bold.otf");
+    color: var(--shards-color-text);
+    margin: 0;
+    padding: 0;
+}
+
+.shards-text--warning {
+    color: var(--shards-color-warning);
+}
+
+.shards-text--friendly {
+    color: var(--shards-color-friendly);
+}
+
+.shards-text--positive {
+    color: var(--shards-color-positive);
+}
+
+/* ---------- 稀有度 ---------- */
+
+.shards-rarity-common {
+    color: var(--shards-color-rarity-common);
+    border-color: var(--shards-color-rarity-common);
+}
+
+.shards-rarity-rare {
+    color: var(--shards-color-rarity-rare);
+    border-color: var(--shards-color-rarity-rare);
+}
+
+.shards-rarity-epic {
+    color: var(--shards-color-rarity-epic);
+    border-color: var(--shards-color-rarity-epic);
+}
+
+.shards-rarity-legendary {
+    color: var(--shards-color-rarity-legendary);
+    border-color: var(--shards-color-rarity-legendary);
+}
+
+/* ---------- 面板 ---------- */
+
+.shards-panel {
+    background-color: var(--shards-color-panel);
+    border-color: var(--shards-color-panel-border);
+    border-width: 2px;
+    border-radius: 10px;
+    padding: 28px 36px;
+}
+
+.shards-panel--raised {
+    background-color: var(--shards-color-panel-raised);
+}
+
+.shards-divider {
+    height: 2px;
+    background-color: var(--shards-color-panel-border);
+    margin: 14px 0;
+}
+
+.shards-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 52px;
+}
+
+.shards-row__label {
+    width: 260px;
+    flex-shrink: 0;
+    font-size: var(--shards-font-size-body);
+    color: var(--shards-color-text);
+}
+
+.shards-row__value {
+    width: 84px;
+    flex-shrink: 0;
+    -unity-text-align: middle-right;
+    font-size: var(--shards-font-size-body);
+    color: var(--shards-color-number);
+}
+
+.shards-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    margin-right: 10px;
+    background-color: var(--shards-color-text);
+}
+
+.shards-swatch--warning {
+    background-color: var(--shards-color-warning);
+}
+
+.shards-swatch--friendly {
+    background-color: var(--shards-color-friendly);
+}
+
+/* ---------- 按钮 ---------- */
+
+.shards-button {
+    font-size: var(--shards-font-size-body);
+    color: var(--shards-color-text);
+    background-color: var(--shards-color-panel-raised);
+    border-color: var(--shards-color-panel-border);
+    border-width: 2px;
+    border-radius: 8px;
+    padding: 8px 22px;
+    margin: 4px 6px;
+    min-height: 44px;
+    -unity-text-align: middle-center;
+}
+
+.shards-button:hover {
+    border-color: var(--shards-color-accent);
+}
+
+.shards-button:active {
+    background-color: var(--shards-color-accent);
+    color: var(--shards-color-accent-text);
+}
+
+.shards-button:disabled {
+    color: var(--shards-color-text-disabled);
+}
+
+.shards-button--primary {
+    border-color: var(--shards-color-accent);
+}
+
+/* 多选一里当前选中的那一项 */
+.shards-button--selected {
+    background-color: var(--shards-color-accent);
+    border-color: var(--shards-color-accent);
+    color: var(--shards-color-accent-text);
+}
+
+/* ---------- 滑杆 ---------- */
+
+.shards-slider {
+    flex-grow: 1;
+    margin: 0 12px 0 0;
+    min-height: 32px;
+}
+
+.shards-slider .unity-base-slider__tracker {
+    background-color: var(--shards-color-panel-raised);
+    border-color: var(--shards-color-panel-border);
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 4px;
+}
+
+.shards-slider .unity-base-slider__dragger {
+    background-color: var(--shards-color-accent);
+    border-color: var(--shards-color-accent);
+    width: 18px;
+    height: 26px;
+    margin-top: -13px;
+    border-radius: 5px;
+}
+
+/* ---------- 开关 ---------- */
+
+.shards-toggle {
+    margin: 0;
+}
+
+.shards-toggle .unity-toggle__checkmark {
+    width: 28px;
+    height: 28px;
+    background-color: var(--shards-color-panel-raised);
+    border-color: var(--shards-color-panel-border);
+    border-width: 2px;
+    border-radius: 6px;
+    -unity-background-image-tint-color: var(--shards-color-accent);
+}
+
+.shards-toggle:hover .unity-toggle__checkmark {
+    border-color: var(--shards-color-accent);
+}

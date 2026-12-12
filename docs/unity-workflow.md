@@ -135,11 +135,25 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
   | `view-ots-wall` | 越肩第三人称:角色背靠南墙,镜头避让墙体后的画面(任务 7.2) |
   | `view-first-person` | 第一人称:身体不渲染,手持武器挂在视图锚点上(任务 7.3) |
   | `view-topdown-2d` | 2D 俯视:正上方的正交镜头 |
+  | `ui-theme` | 界面主题校验:中文正文(20 与 18 像素)、稀有度色、警示色与己方色、说明里的数值与关键词、几个控件、一个跟随世界坐标的标签(任务 12.1) |
 
   `view-*` 由 `Shards.Game.TestFixtures.ViewModeScreenshotPoint` 登记,用的是测试场地夹具(`TestArena`),不是游戏房间。
 - 新增场景点:在 `Shards.Game` 里实现 `IScreenshotPoint`(`Id`、`Description`、`Setup` 协程),并在某个 `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]` 方法里调用 `ScreenshotPoints.Register(...)`。`Setup` 拿到种子和主镜头,负责把画面摆成要验收的样子。登记要用 `BeforeSceneLoad`:截图流程在启动对象的 `Awake` 里就去查场景点,默认的 `AfterSceneLoad` 来不及。
 - 截图运行期间输入停在界面模式(战斗动作表没有启用),画面不受开发机上真实键鼠的影响;要等画面稳定时按游戏时间等,不要按帧数等(批处理模式的帧率不固定)。
-- 限制:截图是把主镜头渲染到离屏纹理再读回,只包含镜头渲染的内容。屏幕空间的 UI Toolkit 界面要进截图时,需要在界面任务里把面板的目标纹理接到截图流程(见 `ScreenshotRunner` 的注释)。
+- 界面也在截图里:截图期间 `UiRoot.BeginCapture` 把 UI Toolkit 面板的目标纹理指到同一张离屏纹理并关掉清屏,镜头先画、面板随后叠在上面。场景点的 `Setup` 里照常用 `context.Bootstrap.Ui` 打开界面即可。
+
+## 界面(UI Toolkit)
+
+界面用 UI Toolkit(design.md D17):结构是 UXML,样式是 USS,都是文本。代码在 `game/Assets/Shards/Game/UI/`。
+
+- **界面服务** `GameBootstrap.Ui`(`UiRoot`)持有唯一的面板,分四个图层,从下到上:世界(跟随世界物体的元素)、HUD、模态、覆盖。
+- **写一个界面**:UXML 放在 `Game/UI/Resources/UI/` 下,写一个继承 `UiScreen` 的类(`TreePath` 是 Resources 路径,`OnCreate` 里用 `Require<T>(名字)` 找元素、挂事件),然后 `Ui.Show(screen, UiLayer.Hud)` 或 `Ui.PushModal(screen)`;收起用 `screen.Close()`。
+- **模态界面是一个栈**:只有栈顶可见、可操作;栈非空时输入切到界面动作表,清空后恢复打开之前的模式;`UiScreen.PausesGame` 为真的界面在栈里期间持有一个暂停请求。要切换流程状态的界面先收起自己再切。
+- **文字一律来自文本表**:UXML 里带文字的属性(`text`、`label` 等)只能留空或写成 `loc:键名`,载入时自动换成 `zh-Hans.json` 里的文字;带参数或运行时才知道键的文字用 `Ui.Text.Set(元素, 键, 参数)`,只换参数用 `Ui.Text.SetArgs`。文本表里的 `<num>`、`<kw>` 标记按主题的数值色与关键词色显示。EditMode 测试 `UiFoundationScanTests` 扫描全部 UXML,出现字面文本就失败,用到的键不存在也失败。
+- **主题** `Game/UI/Theme/ShardsTheme.uss`:颜色(稀有度色、警示色、己方色、数值色、关键词色)与字号都是 `:root` 上的变量,界面只用变量和 `shards-` 开头的类(常量在 `UiTheme`)。字号以 1920×1080 为基准,面板按屏幕高度缩放;最小字号 18 像素,测试会检查全部 USS 和 UXML 内联样式。
+- **跟随世界物体的元素**:`Ui.CreateWorldAnchor()` 得到一个世界图层里的锚点,把内容加为它的子元素,每帧 `Ui.PlaceAtWorld(锚点, 世界坐标)`;点在镜头后面时自动隐藏。换算按视口比例做,不依赖屏幕像素尺寸。
+- **面板设置** `Assets/Generated/Resources/Shards/UiPanelSettings.asset` 由 `UiAssetsGenerator` 生成。它不能在运行时凭空创建:资产里序列化着 UI Toolkit 自己的着色器引用,独立构建靠它们把着色器带进包里。
+- **字体** Noto Sans SC(OFL,见 `docs/third-party.md`),在主题里用 `-unity-font-definition: url(...)` 直接引用字体文件,运行时动态生成字形图集,不需要字体资产。
 
 ## PlayMode 测试里的模拟输入
 
@@ -184,6 +198,7 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 - **包签名**:6.7 新建的工程默认使用 `TrustedOnly` 的包安全策略(`ProjectSettings/PackageManager.policy`),只接受有签名的注册表与压缩包形式的包;本工程用到的 Unity 官方包都满足。放在 `game/Packages/` 下的嵌入式包不受这条策略限制(用一个未签名的嵌入式包实测通过)。
 - **嵌入式包的测试**:嵌入式包里的测试程序集不用在 `manifest.json` 里登记 `testables`,`editmode` 会直接发现并运行它们。Unity 第一次导入嵌入式包时会为其中每个文件和文件夹生成 `.meta`,并在 `packages-lock.json` 里加一条 `"source": "embedded"` 的记录,这些都要入库。
 - **编辑器会改写设置资产**:第一次用 URP 17.7 打开、第一次构建之后,`Assets/Settings/` 与 `ProjectSettings/` 下的若干资产被 Unity 升级了序列化内容,这类变化已经入库。例外是 URP 的全局设置资产:构建期间它会带着 `m_RuntimeSettings` 清单写盘,构建之外这份清单是空的;`BuildScript` 在构建后重新保存它,所以构建不会在工作区留下改动。
+- **UI Toolkit**(任务 12.1 实测):运行时中文与富文本(`<color>`、`<b>`)可用,不需要退回 uGUI。批处理模式(包括 `-nographics`)下面板照常解析样式和布局,`resolvedStyle`、`worldBound` 可以在测试里断言;设了目标纹理的面板在没有 Game 视图的批处理模式里也会每帧重画。`:root` 上定义的 USS 变量用 `customStyle` 只能在面板根元素(`panel.visualTree`)上读到,子元素上读不到。
 - **换行符**:Unity 写出的文本资产用 LF。`.gitattributes` 已为 `*.asset`、`*.unity`、`*.prefab`、`*.mat`、`*.meta`、`*.asmdef`、`*.inputactions` 指定 `eol=lf`,否则在 `core.autocrlf=true` 的机器上会出现只有换行符不同的改动。
 
 ## 全新克隆后的首次运行

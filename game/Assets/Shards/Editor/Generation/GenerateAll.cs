@@ -9,6 +9,7 @@ namespace Shards.Editor.Generation
         public static void Run()
         {
             MainSceneGenerator.Generate();
+            UiAssetsGenerator.Generate();
             ProjectSetup.Apply();
         }
     }
