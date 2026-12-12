@@ -104,6 +104,7 @@ namespace Shards.Core.Data
             }
 
             StatusBehaviors.Register(registry);
+            Shards.Core.Enemies.AffixBehaviors.Register(registry);
         }
     }
 }

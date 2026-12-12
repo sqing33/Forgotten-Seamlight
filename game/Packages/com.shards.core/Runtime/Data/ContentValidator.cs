@@ -51,6 +51,7 @@ namespace Shards.Core.Data
 
             CheckConfig(database, localization, CombatConfig.FileName, database.Combat, issues);
             CheckConfig(database, localization, DifficultyConfig.FileName, database.Difficulty, issues);
+            Shards.Core.Enemies.EnemyDataRules.Validate(database, issues);
         }
 
         private static void CheckConfig(ContentDatabase database, LocalizationTable localization, string fileName, IContentConfig config, List<ContentIssue> issues)

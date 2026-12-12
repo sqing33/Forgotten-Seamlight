@@ -8,14 +8,35 @@
     {
       "layer": 1,
       "rooms": [
-        { "expectedPower": 100, "baseBudget": 50 },
-        { "expectedPower": 125, "baseBudget": 56 },
-        { "expectedPower": 150, "baseBudget": 62 },
-        { "expectedPower": 175, "baseBudget": 68 },
-        { "expectedPower": 200, "baseBudget": 74 },
-        { "expectedPower": 225, "baseBudget": 80 }
+        { "expectedPower": 100, "baseBudget": 56 },
+        { "expectedPower": 125, "baseBudget": 62 },
+        { "expectedPower": 150, "baseBudget": 68 },
+        { "expectedPower": 175, "baseBudget": 74 },
+        { "expectedPower": 200, "baseBudget": 80 },
+        { "expectedPower": 225, "baseBudget": 86 }
       ],
       "boss": { "expectedPower": 250 }
     }
-  ]
+  ],
+  "statScaling": {
+    "healthShare": 1.0,
+    "damageShare": 0.5,
+    "maxHealthMultiplier": 1.5,
+    "maxDamageMultiplier": 1.25,
+    "minMultiplier": 0.75
+  },
+  "encounter": {
+    "minEnemies": 2,
+    "maxWaves": 3,
+    "maxEnemiesPerWave": 7,
+    "targetEnemiesPerWave": 4,
+    "maxAffixesPerElite": 2,
+    "varietyBonus": 1.5,
+    "combat": { "minElites": 0, "maxElites": 1, "eliteWeight": 0.12, "extraAffixWeight": 0.1 },
+    "elite": { "minElites": 1, "maxElites": 2, "eliteWeight": 0.25, "extraAffixWeight": 0.25 },
+    "hard": { "minElites": 1, "maxElites": 3, "eliteWeight": 0.4, "extraAffixWeight": 0.4 }
+  },
+  "enemyRules": {
+    "minWarning": 0.4
+  }
 }

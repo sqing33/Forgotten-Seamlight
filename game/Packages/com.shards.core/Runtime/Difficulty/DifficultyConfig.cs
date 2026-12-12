@@ -38,6 +38,18 @@ namespace Shards.Core.Difficulty
         [JsonProperty(Required = Required.Always)]
         public List<LayerDifficultyDef> Layers { get; set; }
 
+        /// <summary>数值倍率的折算方式与上下限。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public StatScalingConfig StatScaling { get; set; }
+
+        /// <summary>预算式编组器的参数。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public EncounterConfig Encounter { get; set; }
+
+        /// <summary>敌人数据必须满足的公平性约束。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public EnemyRulesConfig EnemyRules { get; set; }
+
         /// <summary>某一层的难度表;没有这一层时返回 null。</summary>
         public LayerDifficultyDef FindLayer(int layer)
         {
@@ -93,6 +105,9 @@ namespace Shards.Core.Difficulty
             }
 
             ValidateLayers(issues);
+            StatScaling.Validate(issues, "statScaling");
+            Encounter.Validate(issues, "encounter");
+            EnemyRules.Validate(issues, "enemyRules");
         }
 
         private void ValidateLayers(ContentIssueReporter issues)
