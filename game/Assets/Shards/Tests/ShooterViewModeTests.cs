@@ -41,6 +41,54 @@ namespace Shards.Tests
             yield return RunScenario(ViewModeId.TopDown2D);
         }
 
+        /// <summary>
+        /// 任务 9.2 的线形预警朝向:射手在玩家斜 45° 方向开火时,地面线形预警的**物体朝向**必须跟着攻击方向转,
+        /// 而不是恒为世界 Z。这条断言读预警物体的 transform(不是请求里的方向字段),所以漏转会被抓住。
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Shooter_WarningMarkIsRotatedTowardsTheShotOffAxis()
+        {
+            yield return SpawnPlayerInView(ViewModeId.OverTheShoulder);
+            DisablePlayerCrits();
+            MakePlayerInvincible();
+
+            // 把射手放在玩家的斜 45° 方向:两者的连线不沿世界 Z。
+            var offAxis = Quaternion.Euler(0f, 45f, 0f) * Vector3.forward;
+            var spawn = Player.Position + offAxis * 6f;
+            var shooter = Enemies.Spawn("enemy.shooter", new Vector3(spawn.x, Arena.FloorHeight, spawn.z));
+
+            var shots = new List<Projectile>();
+            Bootstrap.Projectiles.Spawned += projectile =>
+            {
+                if (ReferenceEquals(projectile.State.Owner, shooter.Unit))
+                {
+                    shots.Add(projectile);
+                }
+            };
+
+            Vector3? markForward = null;
+            Warnings.WarningStarted += warning =>
+            {
+                if (warning.Shape == EnemyWarningShape.Line && markForward == null && warning.Mark != null)
+                {
+                    // 读物体的实际朝向:线形的长边是物体局部 Z。
+                    markForward = Planar(warning.Mark.transform.rotation * Vector3.forward).normalized;
+                }
+            };
+
+            yield return WaitGameSeconds(6f);
+            Assert.That(markForward.HasValue, Is.True, "前提:射手发出了线形预警。");
+            Assert.That(shots, Is.Not.Empty, "前提:预警之后开火。");
+
+            var shotDirection = Planar(shots[0].Direction).normalized;
+            Assert.That(Vector3.Angle(shotDirection, Vector3.forward), Is.GreaterThan(30f),
+                "前提:这一发不沿世界 Z,否则这条断言抓不到漏转。");
+
+            var angle = Vector3.Angle(markForward.Value, shotDirection);
+            Assert.That(angle, Is.LessThan(15f),
+                $"线形预警的物体朝向是 {markForward.Value:F3},弹道是 {shotDirection:F3},相差 {angle:F1} 度。");
+        }
+
         private IEnumerator RunScenario(ViewModeId mode)
         {
             yield return SpawnPlayerInView(mode);

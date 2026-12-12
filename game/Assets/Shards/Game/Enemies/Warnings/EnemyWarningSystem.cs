@@ -62,7 +62,10 @@ namespace Shards.Game.Enemies.Warnings
             var facing = Planar(request.Direction);
             var mark = _kit.CreateGroundMark($"Warning {request.Shape}", ReadabilityRole.HostileDanger, _parent);
             mark.transform.position = position;
-            if (request.Shape == EnemyWarningShape.Sector || request.Shape == EnemyWarningShape.Box)
+            // 扇形朝 +Z 张开、矩形与线形的长边沿物体 Z:三者都要按攻击方向摆放,只有圆不需要。
+            if (request.Shape == EnemyWarningShape.Sector
+                || request.Shape == EnemyWarningShape.Box
+                || request.Shape == EnemyWarningShape.Line)
             {
                 mark.transform.rotation = Quaternion.LookRotation(facing, Vector3.up);
             }
