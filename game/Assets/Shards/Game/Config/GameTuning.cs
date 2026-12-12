@@ -21,5 +21,8 @@ namespace Shards.Game.Config
 
         /// <summary>设置项的取值范围与默认值。</summary>
         public SettingsConfig Settings { get; set; } = new SettingsConfig();
+
+        /// <summary>房间搭建、导航烘焙与模板校验的数值(design.md D12)。</summary>
+        public Shards.Game.Rooms.RoomBuildConfig Rooms { get; set; } = new Shards.Game.Rooms.RoomBuildConfig();
     }
 }

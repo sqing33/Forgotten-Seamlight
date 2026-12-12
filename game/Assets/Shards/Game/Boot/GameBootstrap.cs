@@ -71,6 +71,11 @@ namespace Shards.Game.Boot
 
         public Camera MainCamera { get; private set; }
 
+        /// <summary>
+        /// 房间模板的来源(design.md D12):房间流程按 <c>RoomPlan</c> 里的模板 id 从这里取模板,再调用它的 <c>Build</c>。
+        /// </summary>
+        public Rooms.IRoomTemplateSource RoomTemplates { get; private set; }
+
         /// <summary>玩家设置在内存里的当前值。持久化与设置界面是任务 12.10,届时接到这个对象上。</summary>
         public GameSettings Settings { get; private set; }
 
@@ -100,8 +105,20 @@ namespace Shards.Game.Boot
                 return;
             }
 
-            TimeControl = new TimeController();
             Tuning = new GameTuning();
+
+            // 房间模板与其余内容数据一样在启动时读出并校验(design.md D4、D12)。
+            try
+            {
+                RoomTemplates = Rooms.LayoutRoomTemplateSource.LoadOrThrow(new DirectoryContentSource(dataDirectory), Tuning.Rooms);
+            }
+            catch (ContentValidationException exception)
+            {
+                FailStartup($"内容数据目录 {dataDirectory} 里的房间模板没有通过启动校验。\n{exception.Message}");
+                return;
+            }
+
+            TimeControl = new TimeController();
             Combat = CreateCombat(content);
             Input = ShardsInput.Load();
             Displacement = new DisplacementEntry();
@@ -122,6 +139,7 @@ namespace Shards.Game.Boot
 
             if (Options.IsScreenshotRun)
             {
+                Rooms.RoomScreenshotPoint.RegisterAll(RoomTemplates);
                 gameObject.AddComponent<ScreenshotRunner>().Begin(this);
             }
         }
