@@ -4,6 +4,7 @@ using Shards.Core.Combat;
 using Shards.Core.Data;
 using Shards.Core.Difficulty;
 using Shards.Core.Randomness;
+using Shards.Core.Run;
 
 namespace Shards.Core.Tests
 {
@@ -49,9 +50,22 @@ namespace Shards.Core.Tests
             source.Set(CombatConfig.FileName, RealSource().ReadText(CombatConfig.FileName));
             source.Set(DifficultyConfig.FileName, RealSource().ReadText(DifficultyConfig.FileName));
             source.Set(BuildConfig.FileName, RealSource().ReadText(BuildConfig.FileName));
+            source.Set(RunConfig.FileName, RunConfigWithoutStartingWeapons());
             source.Set("statuses.json", RealSource().ReadText("statuses.json"));
+
+            // 碎片世界和房间模板不是物品表:局编排参数引用它们,所以也沿用正式版本。
+            source.Set("worlds.json", RealSource().ReadText("worlds.json"));
+            source.Set("room_templates.json", RealSource().ReadText("room_templates.json"));
             source.Set("localization/zh-Hans.json", BaseLocalization(string.Empty));
             return source;
+        }
+
+        /// <summary>正式的局编排参数,去掉开局武器(物品表为空时它们引用的武器不存在)。</summary>
+        private static string RunConfigWithoutStartingWeapons()
+        {
+            Newtonsoft.Json.Linq.JObject root = Newtonsoft.Json.Linq.JObject.Parse(RealSource().ReadText(RunConfig.FileName));
+            root["startingWeapons"] = new Newtonsoft.Json.Linq.JArray();
+            return root.ToString();
         }
 
         /// <summary>

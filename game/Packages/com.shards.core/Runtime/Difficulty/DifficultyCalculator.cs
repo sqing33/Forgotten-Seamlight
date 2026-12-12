@@ -69,6 +69,64 @@ namespace Shards.Core.Difficulty
         }
 
         /// <summary>
+        /// 高难门出现的概率(dynamic-difficulty"高难门"):战力不高于预期战力时为 0;
+        /// 高于时随领先幅度线性增加,不超过上限。
+        /// </summary>
+        public static float HardDoorChance(DifficultyConfig config, float playerPower, float expectedPower)
+        {
+            if (config == null)
+            {
+                throw new ArgumentNullException(nameof(config));
+            }
+
+            if (!(playerPower >= 0f) || float.IsInfinity(playerPower))
+            {
+                throw new ArgumentOutOfRangeException(nameof(playerPower), "战力评分不能为负,也不能是无穷大。");
+            }
+
+            if (!(expectedPower > 0f))
+            {
+                throw new ArgumentOutOfRangeException(nameof(expectedPower), "预期战力必须大于 0。");
+            }
+
+            float lead = playerPower / expectedPower - 1f;
+            if (!(lead > 0f))
+            {
+                return 0f;
+            }
+
+            HardDoorConfig hardDoor = config.HardDoor;
+            return Math.Max(0f, Math.Min(hardDoor.MaxChance, hardDoor.BaseChance + hardDoor.ChancePerLead * lead));
+        }
+
+        /// <summary>某个房间位置的预期战力。难度表里没有这个位置时抛出异常。</summary>
+        public static float ExpectedPower(DifficultyConfig config, RoomPosition position)
+        {
+            if (config == null)
+            {
+                throw new ArgumentNullException(nameof(config));
+            }
+
+            LayerDifficultyDef layer = config.FindLayer(position.Layer);
+            if (layer == null)
+            {
+                throw new ArgumentOutOfRangeException(nameof(position), "难度表里没有第 " + position.Layer + " 层。");
+            }
+
+            if (position.IsBoss)
+            {
+                return layer.Boss.ExpectedPower;
+            }
+
+            if (position.Room < 1 || position.Room > layer.Rooms.Count)
+            {
+                throw new ArgumentOutOfRangeException(nameof(position), "难度表的第 " + position.Layer + " 层只有 " + layer.Rooms.Count + " 个房间位置,没有第 " + position.Room + " 个。");
+            }
+
+            return layer.Rooms[position.Room - 1].ExpectedPower;
+        }
+
+        /// <summary>
         /// 由(战力评分、房间位置、难度档)得出房间的难度倍率与预算。
         /// 普通档部分跟随战力;高难档用固定的更高倍率;Boss 房间用更低的跟随系数,没有高难档。
         /// 难度表里没有这个位置时抛出异常,不做外推。

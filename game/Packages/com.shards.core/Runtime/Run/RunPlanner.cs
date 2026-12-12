@@ -1,0 +1,523 @@
+using System;
+using System.Collections.Generic;
+using Shards.Core.Build;
+using Shards.Core.Data;
+using Shards.Core.Difficulty;
+using Shards.Core.Randomness;
+
+namespace Shards.Core.Run
+{
+    /// <summary>
+    /// 局编排器(D13):生成起始房间和每一次提供的门,每扇门携带一份已经定稿的 <see cref="RoomPlan"/>。
+    /// <para>
+    /// 一层的编排:起始房间 → N 个战斗类房间 → 休整 → Boss(N 来自 run.json)。
+    /// 起始房间、最后一个战斗类房间、休整房间之后各只有一扇门;其间的每个选择点提供 2 到 3 扇门:
+    /// </para>
+    /// <list type="bullet">
+    /// <item>各扇门的奖励类别互不相同;至少有一扇是普通的战斗门。</item>
+    /// <item>尽量通向不同的房间类别;同一个视角档位不会连续出现超过上限(存在其他可用档位时)。</item>
+    /// <item>模板不与玩家刚经过的房间重复(该类别只有一个模板时除外)。</item>
+    /// <item>每层至少提供一次精英门:到最后一个选择点还没出现过,就必定出现一扇。</item>
+    /// <item>战力高于下一个位置的预期战力时,按概率额外出现一扇高难门,领先越多概率越高;
+    /// 高难门占用最少门数之外的名额,所以同时总有普通门。</item>
+    /// <item>敌人编组按生成门时的战力定稿,写进门携带的计划。</item>
+    /// </list>
+    /// 全部随机来自按"用途 + 房间位置 + 门的序号"派生的子流:门的构成用 <see cref="SeedPurposes.Doors"/>,
+    /// 模板用 <see cref="SeedPurposes.Template"/>,敌人编组用 <see cref="SeedPurposes.Enemies"/>。
+    /// 所以结果只取决于种子、玩家走过的门和当时的构筑,与战斗内随机无关。
+    /// </summary>
+    public static class RunPlanner
+    {
+        private sealed class DoorDraft
+        {
+            public RoomFunction Function;
+            public RewardCategory Reward;
+            public HardRewardBonus Bonus;
+        }
+
+        /// <summary>某一层的起始房间。它是这一层的第 0 个位置,没有敌人也没有奖励。</summary>
+        /// <param name="roomIndex">它是一局里的第几个房间(第一层的起始房间是 0)。</param>
+        public static RoomPlan PlanStart(ContentDatabase content, RunRandom random, int layer, int roomIndex, float playerPower)
+        {
+            RunConfig config = ConfigOf(content);
+            if (random == null)
+            {
+                throw new ArgumentNullException(nameof(random));
+            }
+
+            LayerPlanDef layerDef = LayerOf(config, layer);
+            Rng stream = random.CreateStream(SeedPurposes.Template, roomIndex, 0);
+            List<RoomCategory> categories = CategoriesFor(content, layerDef, RoomFunction.Start);
+            if (categories.Count == 0)
+            {
+                throw new InvalidOperationException("第 " + layer + " 层的房间类别里没有起始房间的模板。");
+            }
+
+            RoomCategory category = stream.Pick(categories);
+            string template = stream.Pick(RoomTemplates.For(content, category, RoomFunction.Start)).Id;
+            return new RoomPlan(layer, 0, roomIndex, 0, RoomFunction.Start, category, template, RewardCategory.None, HardRewardBonus.None,
+                playerPower, 0f, null, random.DeriveSeed(SeedPurposes.Room, roomIndex, 0));
+        }
+
+        /// <summary>
+        /// 生成从当前房间通向下一个房间的门。Boss 房间之后没有门(返回空列表)。
+        /// </summary>
+        /// <param name="content">已通过启动校验的内容数据。</param>
+        /// <param name="random">这一局的随机源。</param>
+        /// <param name="build">玩家的构筑:用来判断各奖励类别现在还有没有可发的物品。</param>
+        /// <param name="context">生成门时的局面。</param>
+        public static List<RoomPlan> PlanDoors(ContentDatabase content, RunRandom random, PlayerBuild build, DoorContext context)
+        {
+            RunConfig config = ConfigOf(content);
+            if (random == null)
+            {
+                throw new ArgumentNullException(nameof(random));
+            }
+
+            if (build == null)
+            {
+                throw new ArgumentNullException(nameof(build));
+            }
+
+            if (context == null)
+            {
+                throw new ArgumentNullException(nameof(context));
+            }
+
+            RoomPlan current = context.Current;
+            if (current == null)
+            {
+                throw new ArgumentException("生成门需要玩家所在的房间。", nameof(context));
+            }
+
+            if (!(context.PlayerPower >= 0f) || float.IsInfinity(context.PlayerPower))
+            {
+                throw new ArgumentOutOfRangeException(nameof(context), "战力评分不能为负,也不能是无穷大。");
+            }
+
+            LayerPlanDef layer = LayerOf(config, current.Layer);
+            var doors = new List<RoomPlan>();
+            if (current.Function == RoomFunction.Boss)
+            {
+                return doors;
+            }
+
+            int nextStep = current.Step + 1;
+            Rng stream = random.CreateStream(SeedPurposes.Doors, current.RoomIndex, 0);
+            List<DoorDraft> drafts;
+            if (nextStep > layer.CombatRooms)
+            {
+                // 最后一个战斗类房间之后是休整,休整之后是 Boss:各只有一扇门。
+                drafts = new List<DoorDraft>
+                {
+                    new DoorDraft { Function = nextStep == layer.CombatRooms + 1 ? RoomFunction.Rest : RoomFunction.Boss },
+                };
+            }
+            else if (nextStep == 1)
+            {
+                drafts = DraftFirstDoor(content, build, context, stream);
+            }
+            else
+            {
+                drafts = DraftChoice(content, build, context, layer, nextStep, stream);
+            }
+
+            var usedCategories = new List<RoomCategory>();
+            var usedTemplates = new List<string>();
+            for (int i = 0; i < drafts.Count; i++)
+            {
+                RoomPlan plan = Resolve(content, random, context, layer, nextStep, i, drafts[i], stream, usedCategories, usedTemplates);
+                usedCategories.Add(plan.Category);
+                usedTemplates.Add(plan.TemplateId);
+                doors.Add(plan);
+            }
+
+            return doors;
+        }
+
+        /// <summary>
+        /// 这个奖励类别现在能不能标在门上:权重大于 0,并且扣掉当前房间还没领的奖励之后,
+        /// 玩家还能从这个类别里获得至少一件物品(治疗总是可以)。
+        /// </summary>
+        public static bool IsOfferable(ContentDatabase content, PlayerBuild build, DoorContext context, RewardCategory category)
+        {
+            RunConfig config = ConfigOf(content);
+            if (!(config.Rewards.CategoryWeights.Get(category) > 0f))
+            {
+                return false;
+            }
+
+            return category == RewardCategory.Heal || Available(build, context, category) >= 1;
+        }
+
+        /// <summary>起始房间之后唯一的一扇门:通向第一个战斗类房间,普通的战斗门。</summary>
+        private static List<DoorDraft> DraftFirstDoor(ContentDatabase content, PlayerBuild build, DoorContext context, Rng stream)
+        {
+            List<RewardCategory> pool = OfferableCategories(content, build, context, false);
+            if (pool.Count == 0)
+            {
+                throw new InvalidOperationException("没有任何奖励类别可以标在门上:检查 run.json 的 rewards.categoryWeights 和物品表。");
+            }
+
+            // 开局时玩家是满血的,第一个房间不发治疗(只要还有三选一的类别可发)。
+            return new List<DoorDraft>
+            {
+                new DoorDraft { Function = RoomFunction.Combat, Reward = TakeCategory(content, pool, CountChoices(pool) > 0, stream) },
+            };
+        }
+
+        /// <summary>一个选择点上的门:决定门数、哪些是精英门、有没有高难门,以及各自的奖励类别。</summary>
+        private static List<DoorDraft> DraftChoice(ContentDatabase content, PlayerBuild build, DoorContext context, LayerPlanDef layer, int nextStep, Rng stream)
+        {
+            RunConfig config = content.Run;
+            DoorRulesConfig rules = config.Doors;
+            DifficultyConfig difficulty = DifficultyOf(content);
+
+            List<RewardCategory> pool = OfferableCategories(content, build, context, false);
+            if (pool.Count == 0)
+            {
+                throw new InvalidOperationException("没有任何奖励类别可以标在门上:检查 run.json 的 rewards.categoryWeights 和物品表。");
+            }
+
+            int choiceCategories = CountChoices(pool);
+            bool canElite = CategoriesFor(content, layer, RoomFunction.Elite).Count > 0;
+            bool canHard = CategoriesFor(content, layer, RoomFunction.Hard).Count > 0;
+            bool needElite = nextStep == layer.CombatRooms && !context.EliteDoorOffered && canElite;
+
+            // 高难门:战力高于下一个位置的预期战力时按概率出现,占用最少门数之外的名额。
+            float expected = DifficultyCalculator.ExpectedPower(difficulty, RoomPosition.Combat(layer.Layer, nextStep));
+            bool hard = stream.Chance(DifficultyCalculator.HardDoorChance(difficulty, context.PlayerPower, expected));
+            int count = rules.MinDoors;
+            for (int i = rules.MinDoors; i < rules.MaxDoors; i++)
+            {
+                if (stream.Chance(rules.ExtraDoorChance))
+                {
+                    count++;
+                }
+            }
+
+            hard = hard && canHard && choiceCategories > 0;
+            if (hard)
+            {
+                count = Math.Min(rules.MaxDoors, Math.Max(count, rules.MinDoors + 1));
+            }
+
+            // 各扇门的奖励类别互不相同:可以标在门上的类别不够时,宁可少给门。
+            count = Math.Min(count, pool.Count);
+            int normal = hard ? count - 1 : count;
+            if (hard && (normal < 1 || (needElite && normal < 2)))
+            {
+                // 高难门不能挤掉普通门,也不能挤掉这一层必须出现的精英门。
+                hard = false;
+                normal = count;
+            }
+
+            // 第一扇非高难的门总是普通的战斗门;其余的按概率成为精英门。
+            int elites = 0;
+            for (int slot = 1; slot < normal; slot++)
+            {
+                if (stream.Chance(rules.EliteDoorChance) && canElite && elites < rules.MaxEliteDoors)
+                {
+                    elites++;
+                }
+            }
+
+            if (needElite && elites == 0 && normal >= 2)
+            {
+                elites = 1;
+            }
+
+            // 精英门和高难门只发三选一的奖励;三选一的类别不够时,先保必须出现的精英门,再保高难门。
+            int requiredElites = needElite && normal >= 2 ? 1 : 0;
+            while (elites + (hard ? 1 : 0) > choiceCategories)
+            {
+                if (elites > requiredElites)
+                {
+                    elites--;
+                }
+                else if (hard)
+                {
+                    hard = false;
+                    normal = count;
+                }
+                else
+                {
+                    elites--;
+                }
+            }
+
+            var drafts = new List<DoorDraft>();
+            for (int i = 0; i < elites; i++)
+            {
+                drafts.Add(new DoorDraft { Function = RoomFunction.Elite, Reward = TakeCategory(content, pool, true, stream) });
+            }
+
+            if (hard)
+            {
+                var draft = new DoorDraft { Function = RoomFunction.Hard, Reward = TakeCategory(content, pool, true, stream) };
+                draft.Bonus = HardRewardBonuses.Roll(config, stream);
+                if (draft.Bonus == HardRewardBonus.ExtraPick && Available(build, context, draft.Reward) < 2 && config.Rewards.HardBonus.RarityUpWeight > 0f)
+                {
+                    // 只剩一个候选时"多选一件"没有意义,改成"稀有度提升"。
+                    draft.Bonus = HardRewardBonus.RarityUp;
+                }
+
+                drafts.Add(draft);
+            }
+
+            for (int i = elites; i < normal; i++)
+            {
+                drafts.Add(new DoorDraft { Function = RoomFunction.Combat, Reward = TakeCategory(content, pool, false, stream) });
+            }
+
+            // 门的排列顺序也由种子决定,高难门和精英门不固定在某一个位置。
+            stream.Shuffle(drafts);
+            return drafts;
+        }
+
+        /// <summary>把一扇门定稿:选房间类别和模板,按当时的战力编组敌人。</summary>
+        private static RoomPlan Resolve(ContentDatabase content, RunRandom random, DoorContext context, LayerPlanDef layer, int nextStep, int doorIndex,
+            DoorDraft draft, Rng stream, List<RoomCategory> usedCategories, List<string> usedTemplates)
+        {
+            RoomPlan current = context.Current;
+            int roomIndex = current.RoomIndex + 1;
+            RoomCategory category = PickCategory(content, context, layer, nextStep, draft.Function, usedCategories, stream);
+            string template = PickTemplate(content, category, draft.Function, current.TemplateId, usedTemplates,
+                random.CreateStream(SeedPurposes.Template, roomIndex, doorIndex));
+
+            EncounterPlan encounter = null;
+            float expected = 0f;
+            if (RoomFunctions.HasEnemies(draft.Function))
+            {
+                RoomPosition position = draft.Function == RoomFunction.Boss ? RoomPosition.Boss(layer.Layer) : RoomPosition.Combat(layer.Layer, nextStep);
+                expected = DifficultyCalculator.ExpectedPower(DifficultyOf(content), position);
+                var request = new EncounterRequest
+                {
+                    PlayerPower = context.PlayerPower,
+                    Position = position,
+                    Function = draft.Function,
+                    WorldId = category.WorldId,
+                    ViewMode = category.ViewMode,
+                };
+                encounter = EncounterPlanner.Plan(content, request, random.CreateStream(SeedPurposes.Enemies, roomIndex, doorIndex));
+            }
+
+            return new RoomPlan(layer.Layer, nextStep, roomIndex, doorIndex, draft.Function, category, template, draft.Reward, draft.Bonus,
+                context.PlayerPower, expected, encounter, random.DeriveSeed(SeedPurposes.Room, roomIndex, doorIndex));
+        }
+
+        /// <summary>
+        /// 为一扇门选房间类别:只在有对应模板的类别里选;排除会让同一视角档位连续出现超过上限的类别
+        /// (全都会超过时不排除);尽量不与这一次已经生成的门重复。
+        /// </summary>
+        private static RoomCategory PickCategory(ContentDatabase content, DoorContext context, LayerPlanDef layer, int nextStep, RoomFunction function,
+            List<RoomCategory> usedCategories, Rng stream)
+        {
+            List<RoomCategory> candidates = CategoriesFor(content, layer, function);
+            if (candidates.Count == 0)
+            {
+                throw new InvalidOperationException("第 " + layer.Layer + " 层的房间类别里没有可用于 " + function + " 房间的模板。");
+            }
+
+            int limit = content.Run.Doors.MaxViewModeStreak;
+            var allowed = new List<RoomCategory>();
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                if (StreakIfChosen(content, context, layer, nextStep, candidates[i].ViewMode) <= limit)
+                {
+                    allowed.Add(candidates[i]);
+                }
+            }
+
+            if (allowed.Count == 0)
+            {
+                allowed = candidates;
+            }
+
+            var fresh = new List<RoomCategory>();
+            for (int i = 0; i < allowed.Count; i++)
+            {
+                if (!usedCategories.Contains(allowed[i]))
+                {
+                    fresh.Add(allowed[i]);
+                }
+            }
+
+            return stream.Pick(fresh.Count > 0 ? fresh : allowed);
+        }
+
+        /// <summary>
+        /// 下一个房间用这个视角档位时,同一档位会连续出现几个房间:
+        /// 已经连续的个数 + 这一个 + 紧跟其后、类别没有选择余地的房间(休整、Boss)里同档位的个数。
+        /// </summary>
+        private static int StreakIfChosen(ContentDatabase content, DoorContext context, LayerPlanDef layer, int nextStep, ViewMode mode)
+        {
+            int streak = context.Current.ViewMode == mode ? Math.Max(1, context.ViewModeStreak) : 0;
+            streak++;
+
+            // 最后一个战斗类房间之后是休整和 Boss;休整之后是 Boss。它们只有一种类别可选时,提前算进来。
+            int step = nextStep;
+            while (step >= layer.CombatRooms && step < layer.CombatRooms + 2)
+            {
+                step++;
+                RoomFunction function = step == layer.CombatRooms + 1 ? RoomFunction.Rest : RoomFunction.Boss;
+                List<RoomCategory> forced = CategoriesFor(content, layer, function);
+                if (forced.Count != 1 || forced[0].ViewMode != mode)
+                {
+                    break;
+                }
+
+                streak++;
+            }
+
+            return streak;
+        }
+
+        /// <summary>
+        /// 选模板:不与玩家刚经过的房间重复,也尽量不与这一次已经生成的门重复;
+        /// 该类别只有一个模板时只能用它。
+        /// </summary>
+        private static string PickTemplate(ContentDatabase content, RoomCategory category, RoomFunction function, string previousTemplate,
+            List<string> usedTemplates, Rng stream)
+        {
+            List<RoomTemplateDef> candidates = RoomTemplates.For(content, category, function);
+            var notPrevious = new List<RoomTemplateDef>();
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                if (!string.Equals(candidates[i].Id, previousTemplate, StringComparison.Ordinal))
+                {
+                    notPrevious.Add(candidates[i]);
+                }
+            }
+
+            if (notPrevious.Count > 0)
+            {
+                candidates = notPrevious;
+            }
+
+            var fresh = new List<RoomTemplateDef>();
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                if (!usedTemplates.Contains(candidates[i].Id))
+                {
+                    fresh.Add(candidates[i]);
+                }
+            }
+
+            return stream.Pick(fresh.Count > 0 ? fresh : candidates).Id;
+        }
+
+        /// <summary>这一层的房间类别里,有可用于给定功能类型的模板的那些(按 run.json 里的顺序)。</summary>
+        private static List<RoomCategory> CategoriesFor(ContentDatabase content, LayerPlanDef layer, RoomFunction function)
+        {
+            var list = new List<RoomCategory>();
+            for (int i = 0; i < layer.RoomCategories.Count; i++)
+            {
+                RoomCategory category = layer.RoomCategories[i].ToCategory();
+                if (RoomTemplates.Any(content, category, function))
+                {
+                    list.Add(category);
+                }
+            }
+
+            return list;
+        }
+
+        private static List<RewardCategory> OfferableCategories(ContentDatabase content, PlayerBuild build, DoorContext context, bool choicesOnly)
+        {
+            var list = new List<RewardCategory>();
+            for (int i = 0; i < RewardCategories.All.Length; i++)
+            {
+                RewardCategory category = RewardCategories.All[i];
+                if ((!choicesOnly || RewardCategories.IsChoice(category)) && IsOfferable(content, build, context, category))
+                {
+                    list.Add(category);
+                }
+            }
+
+            return list;
+        }
+
+        /// <summary>扣掉当前房间还没领的奖励之后,玩家还能从这个类别里获得几种物品。</summary>
+        private static int Available(PlayerBuild build, DoorContext context, RewardCategory category)
+        {
+            int eligible = RewardGenerator.CountEligible(build, category);
+            if (context.PendingReward == category)
+            {
+                eligible -= Math.Max(0, context.PendingPicks);
+            }
+
+            return eligible;
+        }
+
+        private static int CountChoices(List<RewardCategory> pool)
+        {
+            int count = 0;
+            for (int i = 0; i < pool.Count; i++)
+            {
+                if (RewardCategories.IsChoice(pool[i]))
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        /// <summary>按权重从还没用过的类别里取一个并移出池子;choicesOnly 时只取三选一的类别。</summary>
+        private static RewardCategory TakeCategory(ContentDatabase content, List<RewardCategory> pool, bool choicesOnly, Rng stream)
+        {
+            RewardCategoryWeights weights = content.Run.Rewards.CategoryWeights;
+            var candidates = new List<RewardCategory>();
+            var list = new List<float>();
+            for (int i = 0; i < pool.Count; i++)
+            {
+                if (!choicesOnly || RewardCategories.IsChoice(pool[i]))
+                {
+                    candidates.Add(pool[i]);
+                    list.Add(weights.Get(pool[i]));
+                }
+            }
+
+            RewardCategory picked = candidates[stream.PickWeightedIndex(list)];
+            pool.Remove(picked);
+            return picked;
+        }
+
+        private static RunConfig ConfigOf(ContentDatabase content)
+        {
+            if (content == null)
+            {
+                throw new ArgumentNullException(nameof(content));
+            }
+
+            if (content.Run == null)
+            {
+                throw new ArgumentException("内容数据里没有局编排参数(run.json 没有加载成功)。", nameof(content));
+            }
+
+            return content.Run;
+        }
+
+        private static DifficultyConfig DifficultyOf(ContentDatabase content)
+        {
+            if (content.Difficulty == null)
+            {
+                throw new ArgumentException("内容数据里没有难度参数(difficulty.json 没有加载成功)。", nameof(content));
+            }
+
+            return content.Difficulty;
+        }
+
+        private static LayerPlanDef LayerOf(RunConfig config, int layer)
+        {
+            LayerPlanDef def = config.FindLayer(layer);
+            if (def == null)
+            {
+                throw new ArgumentOutOfRangeException(nameof(layer), "run.json 里没有第 " + layer + " 层的编排。");
+            }
+
+            return def;
+        }
+    }
+}

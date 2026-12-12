@@ -37,8 +37,43 @@ namespace Shards.Core.Difficulty
         Hard = 1,
     }
 
+    public static class DifficultyTiers
+    {
+        /// <summary>难度档名称的本地化键:difficulty.tier.normal、difficulty.tier.hard。</summary>
+        public static string NameKey(DifficultyTier tier)
+        {
+            return tier == DifficultyTier.Hard ? "difficulty.tier.hard" : "difficulty.tier.normal";
+        }
+    }
+
     public static class RoomFunctions
     {
+        /// <summary>第一阶段的全部功能类型。</summary>
+        public static readonly RoomFunction[] All =
+        {
+            RoomFunction.Start, RoomFunction.Combat, RoomFunction.Elite, RoomFunction.Hard, RoomFunction.Rest, RoomFunction.Boss,
+        };
+
+        /// <summary>功能类型名称的本地化键,例如 room.function.elite。</summary>
+        public static string NameKey(RoomFunction function)
+        {
+            switch (function)
+            {
+                case RoomFunction.Start: return "room.function.start";
+                case RoomFunction.Combat: return "room.function.combat";
+                case RoomFunction.Elite: return "room.function.elite";
+                case RoomFunction.Hard: return "room.function.hard";
+                case RoomFunction.Rest: return "room.function.rest";
+                default: return "room.function.boss";
+            }
+        }
+
+        /// <summary>是否是经选门进入的战斗类房间(战斗、精英、高难):占难度表里的房间位置,清房后发奖励。</summary>
+        public static bool IsCombatType(RoomFunction function)
+        {
+            return function == RoomFunction.Combat || function == RoomFunction.Elite || function == RoomFunction.Hard;
+        }
+
         /// <summary>这种房间里有没有敌人(需要编组)。</summary>
         public static bool HasEnemies(RoomFunction function)
         {

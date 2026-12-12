@@ -50,6 +50,22 @@ namespace Shards.Core.Data
             get { return Common + Rare + Epic + Legendary; }
         }
 
+        /// <summary>
+        /// "稀有度提高一档"之后的权重:每一档的权重挪到高一档上,已经到 cap 的(以及更高的)都并入 cap。
+        /// cap 取候选里实际存在的最高一档,这样提高后的权重不会落在没有物品的档位上。
+        /// </summary>
+        public RarityWeightSet ShiftedUp(Rarity cap)
+        {
+            var shifted = new float[4];
+            for (int i = 0; i < 4; i++)
+            {
+                int target = Math.Min(i + 1, (int)cap);
+                shifted[target] += Get((Rarity)i);
+            }
+
+            return new RarityWeightSet { Common = shifted[0], Rare = shifted[1], Epic = shifted[2], Legendary = shifted[3] };
+        }
+
         /// <summary>高稀有度(稀有及以上)所占的比例。</summary>
         [JsonIgnore]
         public float HighRarityShare
@@ -157,7 +173,30 @@ namespace Shards.Core.Data
                 return null;
             }
 
-            RarityWeightSet weights = GetWeights(tier, floor);
+            return Pick(rng, candidates, GetWeights(tier, floor));
+        }
+
+        /// <summary>
+        /// 同 <see cref="Pick{T}(Rng, IReadOnlyList{T}, RewardRoomTier, int)"/>,但直接给出各档稀有度的权重
+        /// (例如高难房间"稀有度提升"之后的权重,见 <see cref="RarityWeightSet.ShiftedUp"/>)。
+        /// </summary>
+        public T Pick<T>(Rng rng, IReadOnlyList<T> candidates, RarityWeightSet weights) where T : ContentDef
+        {
+            if (rng == null)
+            {
+                throw new ArgumentNullException(nameof(rng));
+            }
+
+            if (weights == null)
+            {
+                throw new ArgumentNullException(nameof(weights));
+            }
+
+            if (candidates == null || candidates.Count == 0)
+            {
+                return null;
+            }
+
             var list = new float[Order.Length];
             bool any = false;
             for (int i = 0; i < Order.Length; i++)

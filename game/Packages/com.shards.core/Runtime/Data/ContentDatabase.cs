@@ -4,6 +4,7 @@ using Shards.Core.Combat;
 using Shards.Core.Difficulty;
 using Shards.Core.Enemies;
 using Shards.Core.Localization;
+using Shards.Core.Run;
 
 namespace Shards.Core.Data
 {
@@ -28,6 +29,10 @@ namespace Shards.Core.Data
             Affixes = Register(new ContentTable<AffixDef>(ContentTables.Affixes, "affixes.json"));
             // 武器与构筑(任务组 3)
             Weapons = Register(new ContentTable<WeaponDef>(ContentTables.Weapons, "weapons.json"));
+
+            // 碎片世界与房间模板(任务 4.5)
+            Worlds = Register(new ContentTable<WorldDef>(ContentTables.Worlds, "worlds.json"));
+            RoomTemplates = Register(new ContentTable<RoomTemplateDef>(ContentTables.RoomTemplates, "room_templates.json"));
         }
 
         public ContentTable<TagDef> Tags { get; }
@@ -61,6 +66,15 @@ namespace Shards.Core.Data
 
         /// <summary>武器与构筑的规则参数(build.json)。文件缺失或损坏时为 null,此时加载结果里有对应的问题。</summary>
         public BuildConfig Build { get; internal set; }
+
+        /// <summary>碎片世界。</summary>
+        public ContentTable<WorldDef> Worlds { get; }
+
+        /// <summary>房间模板的登记项(id、房间类别、功能类型);布局由游戏层按同一个 id 提供。</summary>
+        public ContentTable<RoomTemplateDef> RoomTemplates { get; }
+
+        /// <summary>局编排参数(run.json)。文件缺失或损坏时为 null,此时加载结果里有对应的问题。</summary>
+        public RunConfig Run { get; internal set; }
 
         /// <summary>全部表,按登记顺序。</summary>
         public IReadOnlyList<IContentTable> Tables

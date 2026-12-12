@@ -26,4 +26,27 @@ namespace Shards.Core.Difficulty
         /// <summary>2D 俯视。</summary>
         TopDown2D = 5,
     }
+
+    public static class ViewModes
+    {
+        /// <summary>全部六个视角档位。</summary>
+        public static readonly ViewMode[] All =
+        {
+            ViewMode.FirstPerson, ViewMode.OverShoulder, ViewMode.TopDown3D, ViewMode.SideScroll25D, ViewMode.SideScroll2D, ViewMode.TopDown2D,
+        };
+
+        /// <summary>视角档位名称的本地化键,例如 viewmode.overShoulder。</summary>
+        public static string NameKey(ViewMode viewMode)
+        {
+            switch (viewMode)
+            {
+                case ViewMode.FirstPerson: return "viewmode.firstPerson";
+                case ViewMode.OverShoulder: return "viewmode.overShoulder";
+                case ViewMode.TopDown3D: return "viewmode.topDown3D";
+                case ViewMode.SideScroll25D: return "viewmode.sideScroll25D";
+                case ViewMode.SideScroll2D: return "viewmode.sideScroll2D";
+                default: return "viewmode.topDown2D";
+            }
+        }
+    }
 }
