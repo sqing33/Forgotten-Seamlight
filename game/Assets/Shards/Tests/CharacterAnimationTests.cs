@@ -523,7 +523,7 @@ namespace Shards.Tests
                     Assert.That(offset, Is.LessThan(radius), $"{Driver.ActionMotion}:身体不应该被剪辑带出角色的碰撞体(髋部偏了 {offset:F2} 米)。");
                 }
 
-                Combat.Bus.Publish(new DodgeEndedEvent(Player.Unit));
+                Combat.Bus.Publish(new DodgeEndedEvent(Player.Unit, DodgePhase.Recovery, true));
                 yield return WaitFrames(12);
             }
 

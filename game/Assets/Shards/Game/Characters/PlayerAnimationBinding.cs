@@ -41,12 +41,13 @@ namespace Shards.Game.Characters
         private static float DodgeProgress(PlayerCharacter character)
         {
             var dodge = character.Unit.Dodge;
-            if (dodge == null || dodge.Config.Duration <= 0f)
+            var duration = dodge != null ? dodge.TotalDuration : 0f;
+            if (duration <= 0f)
             {
                 return 1f;
             }
 
-            return Mathf.Clamp01(dodge.Elapsed / dodge.Config.Duration);
+            return Mathf.Clamp01(dodge.Elapsed / duration);
         }
 
         private sealed class MotorMotionSource : ICharacterMotionSource
