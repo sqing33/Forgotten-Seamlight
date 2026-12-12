@@ -12,6 +12,8 @@ namespace Shards.Game.Player
 
         public PlayerMovementConfig Movement { get; set; } = new PlayerMovementConfig();
 
+        public PlayerJumpConfig Jump { get; set; } = new PlayerJumpConfig();
+
         /// <summary>换算成角色马达用的参数。</summary>
         public CharacterMotorSettings CreateMotorSettings()
         {
@@ -23,6 +25,8 @@ namespace Shards.Game.Player
                 Deceleration = movement.MoveSpeed * movement.MoveSpeed / (2f * movement.StopDistance),
                 Gravity = movement.Gravity,
                 GroundStickSpeed = movement.GroundStickSpeed,
+                JumpHeight = Jump.JumpHeight,
+                AirControl = Jump.AirControl,
             };
         }
     }
@@ -71,5 +75,14 @@ namespace Shards.Game.Player
         public float Gravity = 25f;
 
         public float GroundStickSpeed = 2f;
+    }
+
+    public sealed class PlayerJumpConfig
+    {
+        /// <summary>跳跃能达到的高度(米)。能跳上低于这个高度的平台。</summary>
+        public float JumpHeight = 1.2f;
+
+        /// <summary>空中的方向控制:空中的水平加减速是地面的多少倍(0 到 1)。</summary>
+        public float AirControl = 0.6f;
     }
 }

@@ -129,6 +129,12 @@ namespace Shards.Game.Player
                 TurnTowards(view.Aim.PlanarDirection, deltaTime);
             }
 
+            // 跳跃能不能用由活动空间约束决定(马达去问位移入口),这里不判断档位。
+            if (input.Jump.WasPressedThisFrame())
+            {
+                _motor.TryJump();
+            }
+
             _motor.Simulate(wish * CurrentMoveSpeed, deltaTime);
         }
 
