@@ -7,7 +7,7 @@
 ## ADDED Requirements
 
 ### Requirement: 战斗 HUD 的内容
-[P1] 战斗中 HUD MUST 始终显示:角色生命、当前手持武器与其他携带武器、当前武器的武器技能冷却、主动技能冷却、闪避冷却。手持枪时 MUST 显示热量。HUD MUST NOT 显示耐力、法力或弹药数量。
+[P1] 战斗中 HUD MUST 始终显示:角色生命、当前手持武器与其他携带武器、当前武器的武器技能冷却、主动技能冷却。手持枪时 MUST 显示热量。HUD MUST NOT 显示耐力、法力或弹药数量。
 
 #### Scenario: 冷却可见
 - **WHEN** 玩家释放武器技能
