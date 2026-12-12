@@ -1,10 +1,13 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using Shards.Game.Boot;
 using Shards.Game.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 
 namespace Shards.Tests
@@ -24,6 +27,7 @@ namespace Shards.Tests
         public const float FrameSeconds = 1f / 60f;
 
         private readonly InputTestFixture _fixture = new InputTestFixture();
+        private readonly HashSet<Key> _pressedKeys = new HashSet<Key>();
 
         protected Keyboard Keyboard { get; private set; }
 
@@ -37,6 +41,7 @@ namespace Shards.Tests
         public IEnumerator SetUpSimulatedInput()
         {
             _fixture.Setup();
+            _pressedKeys.Clear();
             Keyboard = InputSystem.AddDevice<Keyboard>();
             Mouse = InputSystem.AddDevice<Mouse>();
             Time.captureDeltaTime = FrameSeconds;
@@ -68,9 +73,39 @@ namespace Shards.Tests
         }
 
         /// <summary>按下一个键或鼠标键;下一帧的输入更新里生效。</summary>
-        protected void Press(ButtonControl button) => _fixture.Press(button, queueEventOnly: true);
+        protected void Press(ButtonControl button) => SetPressed(button, true);
 
-        protected void Release(ButtonControl button) => _fixture.Release(button, queueEventOnly: true);
+        protected void Release(ButtonControl button) => SetPressed(button, false);
+
+        private void SetPressed(ButtonControl button, bool pressed)
+        {
+            if (button is KeyControl key)
+            {
+                // 键盘按键在状态里一个键占一位。测试夹具的 Press/Release 发的是"增量状态事件",
+                // 它会把同一个字节里其他键当时的状态一起带上:同一帧里先松 W 再按 S(两者同字节)时,
+                // 第二个事件会把 W 又按回去。所以键盘这里自己记着按下的键,每次发整份键盘状态。
+                if (pressed)
+                {
+                    _pressedKeys.Add(key.keyCode);
+                }
+                else
+                {
+                    _pressedKeys.Remove(key.keyCode);
+                }
+
+                InputSystem.QueueStateEvent(Keyboard, new KeyboardState(_pressedKeys.ToArray()));
+                return;
+            }
+
+            if (pressed)
+            {
+                _fixture.Press(button, queueEventOnly: true);
+            }
+            else
+            {
+                _fixture.Release(button, queueEventOnly: true);
+            }
+        }
 
         /// <summary>设置一个控件的值(鼠标位移、滚轮、位置等);下一帧的输入更新里生效。</summary>
         protected void Set<TValue>(InputControl<TValue> control, TValue value)

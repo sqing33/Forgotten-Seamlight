@@ -1,0 +1,75 @@
+using System.Collections;
+using NUnit.Framework;
+using Shards.Game.Input;
+using Shards.Game.Player;
+using Shards.Game.TestFixtures;
+using Shards.Game.Views;
+using UnityEngine;
+
+namespace Shards.Tests
+{
+    /// <summary>
+    /// 需要一个可操作角色的 PlayMode 测试的底座:在模拟输入的基础上搭好测试场地,并提供生成玩家的方法。
+    /// </summary>
+    public abstract class GameplayTestBase : SimulatedInputTestBase
+    {
+        protected TestArena Arena { get; private set; }
+
+        protected PlayerCharacter Player { get; private set; }
+
+        protected override IEnumerator OnSceneReady()
+        {
+            Arena = TestArena.Build();
+            GameInput.SetMode(InputMode.Gameplay);
+            yield return null;
+        }
+
+        /// <summary>在测试场地里生成玩家(默认在场地的出生点,面朝 +Z)。</summary>
+        protected PlayerCharacter SpawnPlayer(IGameplayView view = null, Vector3? position = null, float yawDegrees = 0f)
+        {
+            Player = PlayerFactory.Create(
+                new PlayerDependencies
+                {
+                    Config = Bootstrap.Tuning.Player,
+                    Input = GameInput,
+                    Displacement = Bootstrap.Displacement,
+                    View = view,
+                },
+                position ?? Arena.PlayerSpawn,
+                yawDegrees);
+            return Player;
+        }
+
+        /// <summary>
+        /// 生成玩家并配一台临时的固定镜头(任务 6.2)。镜头在角色后上方,水平朝向是 <paramref name="cameraYawDegrees"/>。
+        /// </summary>
+        protected FixedCameraView SpawnPlayerWithFixedCamera(float cameraYawDegrees = 0f, Vector3? position = null)
+        {
+            var spawn = position ?? Arena.PlayerSpawn;
+            var back = Quaternion.Euler(0f, cameraYawDegrees, 0f) * Vector3.back;
+            var view = new FixedCameraView(
+                Bootstrap.MainCamera,
+                spawn + back * 10f + Vector3.up * 8f,
+                spawn + Vector3.up,
+                () => Player.AimOrigin);
+            SpawnPlayer(view, spawn, cameraYawDegrees);
+            return view;
+        }
+
+        /// <summary>等角色落稳在地面上。</summary>
+        protected IEnumerator WaitUntilGrounded(int maxFrames = 120)
+        {
+            for (var i = 0; i < maxFrames && !Player.Motor.IsGrounded; i++)
+            {
+                yield return null;
+            }
+
+            Assert.That(Player.Motor.IsGrounded, Is.True, "角色没有落到地面上。");
+            yield return null;
+        }
+
+        protected static Vector3 Planar(Vector3 value) => new Vector3(value.x, 0f, value.z);
+
+        protected float PlanarSpeed => Planar(Player.Motor.Velocity).magnitude;
+    }
+}

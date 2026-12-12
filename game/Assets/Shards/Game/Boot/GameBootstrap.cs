@@ -1,5 +1,7 @@
+using Shards.Game.Config;
 using Shards.Game.Flow;
 using Shards.Game.Input;
+using Shards.Game.Movement;
 using Shards.Game.Screenshots;
 using Shards.Game.Timing;
 using UnityEngine;
@@ -25,13 +27,21 @@ namespace Shards.Game.Boot
         /// <summary>输入动作的运行时实例(design.md D18)。启动时处于界面模式,进入战斗时由流程切到战斗模式。</summary>
         public ShardsInput Input { get; private set; }
 
+        /// <summary>调节数值的根;逻辑里的数值都从这里读。</summary>
+        public GameTuning Tuning { get; private set; }
+
+        /// <summary>统一的位移入口(design.md D6):角色、敌人、投射物的位移都从这里过。</summary>
+        public DisplacementEntry Displacement { get; private set; }
+
         public Camera MainCamera { get; private set; }
 
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
             TimeControl = new TimeController();
+            Tuning = new GameTuning();
             Input = ShardsInput.Load();
+            Displacement = new DisplacementEntry();
             MainCamera = CreateMainCamera();
 
             Flow = GameFlow.CreateMachine();
