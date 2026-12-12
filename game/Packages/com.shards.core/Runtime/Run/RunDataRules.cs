@@ -36,6 +36,8 @@ namespace Shards.Core.Run
                 return;
             }
 
+            CheckStartingWeapons(database, run, issues);
+
             for (int i = 0; i < run.Layers.Count; i++)
             {
                 if (run.Layers[i] != null && run.Layers[i].RoomCategories != null)
@@ -76,6 +78,30 @@ namespace Shards.Core.Run
                         issues.Add(new ContentIssue(ContentIssueCode.DanglingReference, ContentTables.Enemies, enemy.Id, "worlds[" + i + "]",
                             "引用的 " + enemy.Worlds[i] + " 在表 " + ContentTables.Worlds + " 里不存在"));
                     }
+                }
+            }
+        }
+
+        /// <summary>开局武器放得进武器栏位,品质在 build.json 里配置过。</summary>
+        private static void CheckStartingWeapons(ContentDatabase database, RunConfig run, List<ContentIssue> issues)
+        {
+            if (run.StartingWeapons == null || database.Build == null || database.Build.Weapons == null)
+            {
+                return;
+            }
+
+            WeaponRulesConfig rules = database.Build.Weapons;
+            if (run.StartingWeapons.Count > rules.CarryLimit)
+            {
+                Report(issues, "startingWeapons", "开局武器有 " + run.StartingWeapons.Count + " 把,超过了武器携带上限 " + rules.CarryLimit);
+            }
+
+            for (int i = 0; i < run.StartingWeapons.Count; i++)
+            {
+                StartingWeaponDef weapon = run.StartingWeapons[i];
+                if (weapon != null && rules.Qualities != null && rules.Qualities.Get(weapon.Quality) == null)
+                {
+                    Report(issues, "startingWeapons[" + i + "].quality", "build.json 里没有配置品质 " + weapon.Quality);
                 }
             }
         }

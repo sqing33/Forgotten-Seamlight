@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using Shards.Core.Build;
+using Shards.Core.Combat;
 using Shards.Core.Data;
 using Shards.Core.Difficulty;
 using Shards.Core.Randomness;
+using Shards.Core.Weapons;
 
 namespace Shards.Core.Run
 {
@@ -37,16 +39,19 @@ namespace Shards.Core.Run
     }
 
     /// <summary>
-    /// 一局的状态(D13):玩家在哪个房间、眼前有哪些门、清房奖励领到哪一步。
+    /// 一局的状态(D13):玩家在哪个房间、眼前有哪些门、清房奖励领到哪一步,以及结算要用的统计。
     /// <para>游戏层的流程这样用它:</para>
     /// <list type="number">
-    /// <item><see cref="Start(ContentDatabase, RunRandom, PlayerBuild)"/> 开局:玩家在起始房间,<see cref="Doors"/> 里是通向第一个战斗房间的那扇门。</item>
+    /// <item>新建战斗环境、玩家和一份全新的 <see cref="PlayerBuild"/>,调用 <see cref="Start(ContentDatabase, RunRandom, PlayerBuild)"/>:
+    /// 玩家带着开局武器出现在起始房间,<see cref="Doors"/> 里是通向第一个战斗房间的那扇门。</item>
     /// <item>玩家走进一扇门:<see cref="EnterDoor"/>,得到要搭建的房间的 <see cref="RoomPlan"/>(模板、类别、敌人编组)。</item>
     /// <item>房间的最后一波敌人被击败:<see cref="CompleteRoom"/>。此时生成清房奖励 <see cref="Reward"/> 和下一次的门 <see cref="Doors"/>。</item>
     /// <item>玩家领奖(<see cref="RewardOffer"/> 上的操作)、选门,回到第 2 步。没有敌人的房间(休整)进门后立即处于"已清空"。</item>
-    /// <item>Boss 房间清空后这一局以通关结束。</item>
+    /// <item>Boss 房间清空后这一局以通关结束;玩家死亡或放弃时以对应的结局结束。结束后 <see cref="Result"/> 是结算数据。</item>
     /// </list>
     /// 门在清房的那一刻按当时的战力生成:之后才领取的奖励不会改变已经生成的门。
+    /// 每帧调用 <see cref="Tick"/> 累计用时;击败数和玩家死亡从战斗事件总线上得知。
+    /// 敌人存活标记(<see cref="PlayerBuild.EnemiesAlive"/>)和清房事件仍由游戏层的房间流程维护。
     /// </summary>
     public sealed class RunState
     {
@@ -55,6 +60,7 @@ namespace Shards.Core.Run
         private readonly List<RoomPlan> _history = new List<RoomPlan>();
         private readonly List<IReadOnlyList<RoomPlan>> _doorHistory = new List<IReadOnlyList<RoomPlan>>();
         private IReadOnlyList<RoomPlan> _doors = NoDoors;
+        private bool _restPointUsed;
 
         private RunState(ContentDatabase content, RunRandom random, PlayerBuild build)
         {
@@ -69,7 +75,7 @@ namespace Shards.Core.Run
         /// <summary>这一局的随机源。战斗内随机用它的 <see cref="RunRandom.Combat"/>。</summary>
         public RunRandom Random { get; }
 
-        /// <summary>这一局的种子。结算界面显示它。</summary>
+        /// <summary>这一局的种子。结算界面显示它(文字形式见 <see cref="RunSeeds.Format"/>)。</summary>
         public ulong Seed
         {
             get { return Random.Seed; }
@@ -87,6 +93,9 @@ namespace Shards.Core.Run
         {
             get { return Phase == RunPhase.Ended; }
         }
+
+        /// <summary>结算数据;这一局还没结束时为 null。</summary>
+        public RunResult Result { get; private set; }
 
         /// <summary>玩家所在的房间。</summary>
         public RoomPlan CurrentRoom { get; private set; }
@@ -141,10 +150,36 @@ namespace Shards.Core.Run
             get { return Difficulty.PowerScore.Evaluate(Build); }
         }
 
-        /// <summary>开始一局。</summary>
+        /// <summary>到达的房间数:进过的房间里不算起始房间。在第 4 个房间死亡时是 4。</summary>
+        public int RoomsReached
+        {
+            get { return _history.Count - 1; }
+        }
+
+        /// <summary>已经清空的战斗类房间和 Boss 房间的数量。</summary>
+        public int RoomsCleared { get; private set; }
+
+        /// <summary>这一局的用时(秒):由 <see cref="Tick"/> 累计的游戏时间,暂停时不前进。</summary>
+        public float ElapsedSeconds { get; private set; }
+
+        /// <summary>击败的敌人数。</summary>
+        public int Kills { get; private set; }
+
+        /// <summary>当前房间是休整房间且恢复点还没用过。</summary>
+        public bool CanUseRestPoint
+        {
+            get { return !IsEnded && CurrentRoom.Function == RoomFunction.Rest && !_restPointUsed; }
+        }
+
+        /// <summary>
+        /// 开始一局:把开局武器(run.json 的 startingWeapons)交给玩家,生成起始房间和通向第一个房间的门。
+        /// </summary>
         /// <param name="content">已通过启动校验的内容数据。</param>
         /// <param name="random">这一局的随机源(决定种子)。</param>
-        /// <param name="build">玩家的构筑。</param>
+        /// <param name="build">
+        /// 一份全新的构筑:没有任何武器、模组、遗物、加成和主动技能。每一局都从相同的初始状态开始,
+        /// 所以不接受上一局用过的构筑。
+        /// </param>
         public static RunState Start(ContentDatabase content, RunRandom random, PlayerBuild build)
         {
             if (content == null)
@@ -167,7 +202,28 @@ namespace Shards.Core.Run
                 throw new ArgumentException("构筑使用的内容数据和这一局的不是同一份。", nameof(build));
             }
 
+            if (content.Run == null)
+            {
+                throw new ArgumentException("内容数据里没有局编排参数(run.json 没有加载成功)。", nameof(content));
+            }
+
+            if (!IsFresh(build))
+            {
+                throw new ArgumentException("新的一局必须用一份全新的构筑:上一局的武器和构筑不保留。", nameof(build));
+            }
+
+            List<StartingWeaponDef> weapons = content.Run.StartingWeapons;
+            for (int i = 0; i < weapons.Count; i++)
+            {
+                AcquireResult given = build.AcquireWeapon(content.Weapons.Get(weapons[i].Weapon), weapons[i].Quality);
+                if (!given.Succeeded)
+                {
+                    throw new InvalidOperationException("开局武器 " + weapons[i].Weapon + " 放不进武器栏位(run.json 的 startingWeapons 超过了携带上限)。");
+                }
+            }
+
             var run = new RunState(content, random, build);
+            build.Context.Bus.Subscribe<UnitKilledEvent>(run.OnUnitKilled, run);
             run.Enter(RunPlanner.PlanStart(content, random, 1, 0, run.PowerScore));
             return run;
         }
@@ -176,6 +232,36 @@ namespace Shards.Core.Run
         public static RunState Start(ContentDatabase content, ulong seed, PlayerBuild build)
         {
             return Start(content, new RunRandom(seed), build);
+        }
+
+        /// <summary>
+        /// "再来一局":这一局已经结束,用一份全新的构筑和新的种子开始下一局。
+        /// 上一局的武器和构筑不保留;新一局的初始状态和任何一局开始时都相同。
+        /// </summary>
+        public RunState PlayAgain(ulong seed, PlayerBuild freshBuild)
+        {
+            if (!IsEnded)
+            {
+                throw new InvalidOperationException("这一局还没有结束。");
+            }
+
+            if (ReferenceEquals(freshBuild, Build))
+            {
+                throw new ArgumentException("新的一局必须用一份全新的构筑:上一局的武器和构筑不保留。", nameof(freshBuild));
+            }
+
+            return Start(Content, seed, freshBuild);
+        }
+
+        /// <summary>经过 dt 秒游戏时间:累计这一局的用时。暂停时游戏时间不前进,不要调用。</summary>
+        public void Tick(float dt)
+        {
+            if (IsEnded || !(dt > 0f))
+            {
+                return;
+            }
+
+            ElapsedSeconds += dt;
         }
 
         /// <summary>
@@ -190,6 +276,7 @@ namespace Shards.Core.Run
             }
 
             RoomPlan room = CurrentRoom;
+            RoomsCleared++;
             if (room.Function == RoomFunction.Boss)
             {
                 // 第一阶段:击败唯一的 Boss 即通关。
@@ -234,12 +321,79 @@ namespace Shards.Core.Run
             return next;
         }
 
+        /// <summary>
+        /// 使用休整房间的恢复点:恢复生命上限的一部分(比例来自 run.json 的 rest.healFraction),返回实际恢复的量。
+        /// 同一个恢复点只能用一次。
+        /// </summary>
+        public float UseRestPoint()
+        {
+            if (!CanUseRestPoint)
+            {
+                throw new InvalidOperationException("现在没有可用的恢复点(不在休整房间,或者已经用过了)。");
+            }
+
+            _restPointUsed = true;
+            CombatUnit player = Build.Player;
+            float healed = player.Heal(player.MaxHealth * Content.Run.Rest.HealFraction);
+            Build.Context.Bus.Publish(new UnitHealedEvent(player, healed, this));
+            return healed;
+        }
+
+        /// <summary>
+        /// 玩家死亡:这一局以死亡结束。玩家被击杀时会从战斗事件总线上自动得知;
+        /// 生命因为别的原因归零时由游戏层调用。已经结束的局不受影响。
+        /// </summary>
+        public void PlayerDied()
+        {
+            if (!IsEnded)
+            {
+                End(RunOutcome.Death);
+            }
+        }
+
+        /// <summary>玩家放弃本局(第一阶段:从暂停界面退出)。已经结束的局不受影响。</summary>
+        public void Abandon()
+        {
+            if (!IsEnded)
+            {
+                End(RunOutcome.Abandoned);
+            }
+        }
+
+        private static bool IsFresh(PlayerBuild build)
+        {
+            return build.Weapons.Count == 0
+                && build.Weapons.DroppedInRoom.Count == 0
+                && build.Mods.GetAll().Count == 0
+                && build.Relics.Items.Count == 0
+                && build.Boons.Items.Count == 0
+                && build.Skills.GetEquipped().Count == 0;
+        }
+
+        private void OnUnitKilled(UnitKilledEvent evt)
+        {
+            if (IsEnded || evt.Unit == null)
+            {
+                return;
+            }
+
+            if (ReferenceEquals(evt.Unit, Build.Player))
+            {
+                PlayerDied();
+            }
+            else if (evt.Unit.Faction == Faction.Enemy)
+            {
+                Kills++;
+            }
+        }
+
         private void Enter(RoomPlan room)
         {
             CurrentRoom = room;
             _history.Add(room);
             _doors = NoDoors;
             Reward = null;
+            _restPointUsed = false;
             if (room.HasEnemies)
             {
                 Phase = RunPhase.InRoom;
@@ -278,6 +432,13 @@ namespace Shards.Core.Run
             Outcome = outcome;
             Phase = RunPhase.Ended;
             _doors = NoDoors;
+            if (Reward != null && Reward.HasUnclaimed)
+            {
+                Reward.Skip();
+            }
+
+            Build.Context.Bus.UnsubscribeSource(this);
+            Result = RunResult.Capture(this);
         }
     }
 }

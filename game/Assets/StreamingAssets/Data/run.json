@@ -1,4 +1,8 @@
 {
+  "startingWeapons": [
+    { "weapon": "weapon.iron_blade", "quality": "common" },
+    { "weapon": "weapon.rifle", "quality": "common" }
+  ],
   "layers": [
     {
       "layer": 1,
@@ -23,5 +27,8 @@
     "categoryWeights": { "weapon": 1.0, "mod": 2.0, "relic": 2.0, "boon": 2.5, "skill": 1.0, "heal": 1.0 },
     "healFraction": 0.35,
     "hardBonus": { "rarityUpWeight": 1.0, "extraPickWeight": 1.0, "extraPicks": 1 }
+  },
+  "rest": {
+    "healFraction": 0.5
   }
 }

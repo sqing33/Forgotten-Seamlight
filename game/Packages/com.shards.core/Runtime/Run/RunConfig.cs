@@ -7,13 +7,20 @@ namespace Shards.Core.Run
 {
     /// <summary>
     /// 局编排的全部参数,来自数据目录下的 run.json(单个对象)。
-    /// 奖励的发放方式、层的编排、门的规则都在这个文件里,代码里不写这些数字。
+    /// 开局携带、层的编排、门的规则、奖励的发放方式、休整房间的恢复量都在这个文件里,代码里不写这些数字。
     /// 所有字段必填。
     /// </summary>
     public sealed class RunConfig : IContentConfig
     {
         /// <summary>相对数据根目录的文件名。</summary>
         public const string FileName = "run.json";
+
+        /// <summary>
+        /// 开局携带的武器,按栏位顺序。第一阶段固定为一把剑和一把枪,不显示选择界面;
+        /// 数量不能超过武器携带上限。
+        /// </summary>
+        [JsonProperty(Required = Required.Always)]
+        public List<StartingWeaponDef> StartingWeapons { get; set; }
 
         /// <summary>各层的编排,按层数从 1 起依次排列。第一阶段只有一层。</summary>
         [JsonProperty(Required = Required.Always)]
@@ -26,6 +33,10 @@ namespace Shards.Core.Run
         /// <summary>清房奖励的发放方式。</summary>
         [JsonProperty(Required = Required.Always)]
         public RewardsConfig Rewards { get; set; }
+
+        /// <summary>休整房间。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public RestConfig Rest { get; set; }
 
         /// <summary>某一层的编排;没有这一层时返回 null。</summary>
         public LayerPlanDef FindLayer(int layer)
@@ -48,6 +59,17 @@ namespace Shards.Core.Run
 
         public void CollectReferences(ContentReferenceCollector references)
         {
+            if (StartingWeapons != null)
+            {
+                for (int i = 0; i < StartingWeapons.Count; i++)
+                {
+                    if (StartingWeapons[i] != null)
+                    {
+                        references.Add(ContentTables.Weapons, StartingWeapons[i].Weapon, "startingWeapons[" + i + "].weapon");
+                    }
+                }
+            }
+
             if (Layers == null)
             {
                 return;
@@ -92,9 +114,21 @@ namespace Shards.Core.Run
 
         public void Validate(ContentIssueReporter issues)
         {
+            if (StartingWeapons != null)
+            {
+                for (int i = 0; i < StartingWeapons.Count; i++)
+                {
+                    if (StartingWeapons[i] == null)
+                    {
+                        issues.Invalid("startingWeapons[" + i + "]", "不能为空");
+                    }
+                }
+            }
+
             ValidateLayers(issues);
             Doors.Validate(issues, "doors");
             Rewards.Validate(issues, "rewards");
+            Rest.Validate(issues, "rest");
         }
 
         private void ValidateLayers(ContentIssueReporter issues)
@@ -125,6 +159,34 @@ namespace Shards.Core.Run
                 }
 
                 Layers[i].Validate(issues, prefix);
+            }
+        }
+    }
+
+    /// <summary>开局携带的一把武器(run.json 的 startingWeapons 一节)。</summary>
+    public sealed class StartingWeaponDef
+    {
+        /// <summary>武器,引用 weapons 表。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Weapon { get; set; }
+
+        /// <summary>品质。build.json 里要配置了这一档。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public Rarity Quality { get; set; }
+    }
+
+    /// <summary>休整房间(run.json 的 rest 一节)。</summary>
+    public sealed class RestConfig
+    {
+        /// <summary>使用恢复点恢复的生命占生命上限的比例。同一个恢复点只能用一次。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float HealFraction { get; set; }
+
+        public void Validate(ContentIssueReporter issues, string prefix)
+        {
+            if (!(HealFraction > 0f && HealFraction <= 1f))
+            {
+                issues.Invalid(prefix + ".healFraction", "恢复比例必须大于 0 且不超过 1");
             }
         }
     }

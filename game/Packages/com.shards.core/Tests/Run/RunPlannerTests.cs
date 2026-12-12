@@ -1219,13 +1219,13 @@ namespace Shards.Core.Tests.Run
         [Test]
         public void 门的规则来自数据表_改表后门随之变化()
         {
-            // 固定三扇门、每扇非高难的门都尽量是精英门。
+            // 固定三扇门、每扇非高难的门都尽量是精英门:仍然留一扇普通的战斗门。
             ContentLoadResult three = RunFixtures.LoadWithRun(root =>
             {
                 root["doors"]["minDoors"] = 3;
                 root["doors"]["maxDoors"] = 3;
                 root["doors"]["eliteDoorChance"] = 1.0;
-                root["doors"]["maxEliteDoors"] = 2;
+                root["doors"]["maxEliteDoors"] = 3;
             });
             Assert.IsTrue(three.Ok, RunFixtures.Describe(three));
             for (ulong seed = 1; seed <= 30; seed++)

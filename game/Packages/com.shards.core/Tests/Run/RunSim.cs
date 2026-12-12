@@ -89,7 +89,8 @@ namespace Shards.Core.Tests.Run
 
         public static RunSim Start(ContentDatabase content, ulong seed, ulong choiceSeed)
         {
-            BuildHarness harness = RunFixtures.StartingBuild(content);
+            // 一份全新的构筑:开局武器由 RunState.Start 按 run.json 发放。
+            BuildHarness harness = RunFixtures.EmptyBuild(content);
             RunState run = RunState.Start(content, new RunRandom(seed), harness.Build);
             return new RunSim(harness, run, choiceSeed);
         }
