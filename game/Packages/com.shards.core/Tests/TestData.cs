@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using Shards.Core.Combat;
 using Shards.Core.Data;
+using Shards.Core.Randomness;
 
 namespace Shards.Core.Tests
 {
@@ -42,14 +44,49 @@ namespace Shards.Core.Tests
                 source.Set(database.Tables[i].FileName, "[]");
             }
 
-            source.Set("localization/zh-Hans.json", BaseLocalization("") );
+            // 参数文件和文本表沿用仓库里的正式版本。
+            source.Set(CombatConfig.FileName, RealSource().ReadText(CombatConfig.FileName));
+            source.Set("localization/zh-Hans.json", BaseLocalization(string.Empty));
             return source;
         }
 
-        /// <summary>带稀有度名称的简体中文文本表,extraEntries 是追加的"键: 文本"片段(以逗号开头)。</summary>
+        /// <summary>
+        /// 仓库里的简体中文文本表,末尾追加 extraEntries(以逗号开头的"键: 文本"片段)。
+        /// </summary>
         public static string BaseLocalization(string extraEntries)
         {
-            return "{ \"rarity.common\": \"普通\", \"rarity.rare\": \"稀有\", \"rarity.epic\": \"史诗\", \"rarity.legendary\": \"传说\"" + extraEntries + " }";
+            string text = RealSource().ReadText("localization/zh-Hans.json").TrimEnd();
+            if (!text.EndsWith("}", StringComparison.Ordinal))
+            {
+                throw new InvalidOperationException("zh-Hans.json 应当以 } 结尾。");
+            }
+
+            return text.Substring(0, text.Length - 1) + extraEntries + " }";
+        }
+
+        private static ContentLoadResult _real;
+
+        /// <summary>仓库里正式数据的加载结果(已通过校验),各测试共用,不要修改其中的对象。</summary>
+        public static ContentLoadResult RealContent()
+        {
+            if (_real == null)
+            {
+                _real = ContentLoader.Load(RealSource()).ThrowIfInvalid();
+            }
+
+            return _real;
+        }
+
+        /// <summary>正式的战斗调优参数。</summary>
+        public static CombatConfig Combat()
+        {
+            return RealContent().Database.Combat;
+        }
+
+        /// <summary>用正式的战斗参数和固定种子建一个战斗环境。</summary>
+        public static CombatContext NewCombat(ulong seed)
+        {
+            return new CombatContext(Combat(), new Rng(seed), null);
         }
 
         private static string Locate()

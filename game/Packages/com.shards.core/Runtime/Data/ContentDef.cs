@@ -102,6 +102,19 @@ namespace Shards.Core.Data
         }
     }
 
+    /// <summary>
+    /// 单例的参数文件(例如战斗调优参数)。文件内容是一个对象而不是定义数组,
+    /// 但同样参加"引用存在、本地化键存在、取值合规"的启动校验。
+    /// </summary>
+    public interface IContentConfig
+    {
+        void CollectReferences(ContentReferenceCollector references);
+
+        void CollectLocalizationKeys(LocalizationKeyCollector keys);
+
+        void Validate(ContentIssueReporter issues);
+    }
+
     /// <summary>对另一条定义的引用。</summary>
     public readonly struct ContentReference
     {

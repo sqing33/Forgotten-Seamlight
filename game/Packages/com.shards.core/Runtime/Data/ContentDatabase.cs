@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Shards.Core.Combat;
 using Shards.Core.Localization;
 
 namespace Shards.Core.Data
@@ -29,6 +30,9 @@ namespace Shards.Core.Data
         public ContentTable<BoonDef> Boons { get; }
 
         public ContentTable<SkillDef> Skills { get; }
+
+        /// <summary>战斗调优参数(combat.json)。文件缺失或损坏时为 null,此时加载结果里有对应的问题。</summary>
+        public CombatConfig Combat { get; internal set; }
 
         /// <summary>全部表,按登记顺序。</summary>
         public IReadOnlyList<IContentTable> Tables

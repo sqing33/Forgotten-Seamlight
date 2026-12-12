@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Shards.Core.Combat;
 using Shards.Core.Localization;
 
 namespace Shards.Core.Data
@@ -52,6 +53,8 @@ namespace Shards.Core.Data
                 }
             }
 
+            database.Combat = ReadConfig<CombatConfig>(source, CombatConfig.FileName, serializer, issues);
+
             LocalizationTable localization = LoadFallbackLocalization(source, issues);
             ContentValidator.Validate(database, localization, behaviors, issues);
             return new ContentLoadResult(database, localization, issues);
@@ -73,6 +76,32 @@ namespace Shards.Core.Data
             catch (JsonException e)
             {
                 issues.Add(new ContentIssue(ContentIssueCode.ParseError, fileName, null, null, "不是合法的 JSON:" + e.Message));
+                return null;
+            }
+        }
+
+        /// <summary>读取一个单例参数文件。文件缺失、不是合法 JSON 或字段不对时记一条问题并返回 null。</summary>
+        private static T ReadConfig<T>(IContentSource source, string fileName, JsonSerializer serializer, List<ContentIssue> issues) where T : class
+        {
+            JToken root = ReadFile(source, fileName, issues);
+            if (root == null)
+            {
+                return null;
+            }
+
+            if (!(root is JObject))
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.ParseError, fileName, null, null, "文件内容必须是一个对象"));
+                return null;
+            }
+
+            try
+            {
+                return root.ToObject<T>(serializer);
+            }
+            catch (JsonException e)
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.ParseError, fileName, null, null, "解析失败:" + e.Message));
                 return null;
             }
         }

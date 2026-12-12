@@ -105,9 +105,12 @@ dotnet test tools/core-dotnet
 | `relics.json` | 被动遗物 | `RelicDef` |
 | `boons.json` | 三选一加成 | `BoonDef` |
 | `skills.json` | 角色主动技能 | `SkillDef` |
+| `combat.json` | 战斗调优参数(单个对象,不是数组;所有字段必填) | `CombatConfig` |
 | `localization/zh-Hans.json` | 简体中文文本表 | `LocalizationTable` |
 
-后续任务会继续往这个目录加表(战斗参数、状态效果、武器、敌人等),本表随之补充。
+后续任务会继续往这个目录加表(状态效果、武器、敌人等),本表随之补充。
+
+规格里写明"起始默认值"的战斗数字(暴击倍率、弹反窗口、闪避无敌时间等)都在 `combat.json` 里,代码里不写这些数字;调手感改这个文件即可。
 
 ### 一条定义长什么样
 

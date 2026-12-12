@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Shards.Core.Combat;
 using Shards.Core.Localization;
 
 namespace Shards.Core.Data
@@ -45,6 +46,21 @@ namespace Shards.Core.Data
                     def.Validate(new ContentIssueReporter(issues, table.Name, def.Id));
                 }
             }
+
+            CheckConfig(database, localization, CombatConfig.FileName, database.Combat, issues);
+        }
+
+        private static void CheckConfig(ContentDatabase database, LocalizationTable localization, string fileName, IContentConfig config, List<ContentIssue> issues)
+        {
+            if (config == null)
+            {
+                // 文件缺失或解析失败,加载阶段已经报过。
+                return;
+            }
+
+            CheckReferences(database, fileName, null, config.CollectReferences, issues);
+            CheckLocalizationKeys(localization, fileName, null, config.CollectLocalizationKeys, issues);
+            config.Validate(new ContentIssueReporter(issues, fileName, null));
         }
 
         private static void CheckIds(ContentDatabase database, List<ContentIssue> issues)
