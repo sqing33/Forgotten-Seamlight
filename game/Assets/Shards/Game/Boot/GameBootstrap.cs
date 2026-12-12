@@ -4,6 +4,7 @@ using Shards.Core.Localization;
 using Shards.Game.Audio;
 using Shards.Game.Combat;
 using Shards.Game.Config;
+using Shards.Game.Enemies;
 using Shards.Game.Flow;
 using Shards.Game.Input;
 using Shards.Game.Interaction;
@@ -103,6 +104,13 @@ namespace Shards.Game.Boot
         /// <summary>渲染服务:可读性元素的材质(D16 全局色表)与当前世界的风格档案。</summary>
         public RenderingServices Rendering { get; private set; }
 
+        /// <summary>
+        /// 一个房间的敌人调度器(任务 9.3–9.5,design.md D11):持有预警系统与出手令牌。
+        /// 它挂在启动对象下面,由 <see cref="CombatWorld"/> 按受缩放的游戏时间推进,所以暂停时敌人与预警一起停住。
+        /// 出怪与清房由房间流程按编组调用(任务 10.5),这里不含任何房间判断。
+        /// </summary>
+        public EnemyCombatDirector Enemies { get; private set; }
+
         /// <summary>玩家设置在内存里的当前值;启动时由 <see cref="SettingsService"/> 从设置文件读入,改动后自动存盘。</summary>
         public GameSettings Settings { get; private set; }
 
@@ -166,6 +174,10 @@ namespace Shards.Game.Boot
             Displacement = new DisplacementEntry();
             Projectiles = CreateProjectiles();
             Interactions = new InteractionRegistry();
+
+            // 清房时把地上还没被捡走的武器一并收走(任务 8.9,weapons 规格"离开房间前可以换回")。
+            // 发布方是房间流程(任务 10.6),在那之前这条订阅不会收到事件。
+            Combat.Bus.Subscribe<Shards.Core.Combat.RoomClearedEvent>(OnRoomCleared, this);
             Settings = new GameSettings(Tuning.Settings);
             SettingsService = SettingsService.Create(
                 transform,
@@ -177,6 +189,7 @@ namespace Shards.Game.Boot
             MainCamera = CreateMainCamera();
             Rendering = gameObject.AddComponent<RenderingServices>();
             Views = CreateViews();
+            Enemies = CreateEnemies();
             Transitions = Views.gameObject.AddComponent<ViewModeTransition>();
             Transitions.Initialize(Views, Combat, Tuning.Views.Transition);
             Pointer = new CursorController();
@@ -229,6 +242,7 @@ namespace Shards.Game.Boot
 
             if (Combat != null)
             {
+                Combat.Bus.UnsubscribeSource(this);
                 Combat.PlayerDied -= OnPlayerDied;
             }
 
@@ -292,6 +306,35 @@ namespace Shards.Game.Boot
 
         /// <summary>暂停类界面打开时释放鼠标;回到战斗时按当前档位的瞄准方式决定是否锁定(design.md D18)。</summary>
         private void RefreshPointer() => Pointer.Apply(Input.Mode, Views.PointerMode);
+
+        /// <summary>
+        /// 建一个房间的敌人调度器(任务 9.3–9.5)。数量上限与预警时长下限由它自己从 difficulty.json 的
+        /// <c>enemyRules</c> 读,这里只把启动对象上的服务交给它——与 <c>EnemyTestBase</c> 走的是同一条路径。
+        /// </summary>
+        private EnemyCombatDirector CreateEnemies()
+        {
+            return EnemyCombatDirector.Create(
+                transform,
+                Combat,
+                Displacement,
+                Projectiles,
+                Rendering.Readability,
+                MainCamera,
+                viewMode: () => Views.IsActive ? Views.Current.Id : (ViewModeId?)null);
+        }
+
+        /// <summary>清房:地上剩下的可拾取武器消失,规则核心的掉落清单一起清空(任务 8.9)。</summary>
+        private void OnRoomCleared(Shards.Core.Combat.RoomClearedEvent cleared) => WeaponPickup.ClearRoom();
+
+        /// <summary>
+        /// 在房间里放一把可以捡的武器(任务 8.9):登记进交互表并落在场景里。
+        /// 掉落时机属于奖励与房间流程(任务 10.x),那部分接上后由它调用这里;
+        /// 在这之前没有任何流程会自动掉武器,所以调用方必须显式调用。
+        /// </summary>
+        public WeaponPickup DropWeapon(Shards.Core.Weapons.WeaponInstance weapon, Vector3 position)
+        {
+            return WeaponPickup.Create(Interactions, weapon, position, transform);
+        }
 
         private ViewModeController CreateViews()
         {
