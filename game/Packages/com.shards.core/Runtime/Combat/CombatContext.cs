@@ -97,7 +97,9 @@ namespace Shards.Core.Combat
             CombatUnit unit = CreateUnit(id, Faction.Player, maxHealth, Config.Player.Poise);
             unit.Stats.SetBase(StatIds.CritChance, Config.Player.CritChance);
             unit.MaxControlLoss = Config.Player.MaxControlLoss;
+            unit.HurtProtectionDuration = Config.Player.HurtProtection;
             unit.EnableGuard(Config.Guard);
+            unit.EnableDodge(Config.Dodge);
             return unit;
         }
     }
@@ -146,6 +148,11 @@ namespace Shards.Core.Combat
             if (target.IsInvincible)
             {
                 result.Outcome = HitOutcome.PassedThrough;
+                if (target.Invincibility.Has(InvincibilitySources.Dodge) && hit.Kind != AttackKind.Status)
+                {
+                    _context.Bus.Publish(new AttackEvadedEvent(target, hit));
+                }
+
                 _context.Bus.Publish(new AfterHitEvent(result));
                 return result;
             }
@@ -183,6 +190,12 @@ namespace Shards.Core.Combat
             {
                 ApplyStaggerAndKnockback(hit, damage, result);
                 ApplyOnHitStatuses(hit, result);
+
+                // 受击保护:受到一次伤害后短暂无敌。状态的持续伤害不触发它,否则燃烧会让角色一直无敌。
+                if (target.HurtProtectionDuration > 0f && result.HealthLost > 0f && hit.Kind != AttackKind.Status)
+                {
+                    target.Invincibility.Add(InvincibilitySources.HurtProtection, target.HurtProtectionDuration);
+                }
             }
 
             if (blocked)

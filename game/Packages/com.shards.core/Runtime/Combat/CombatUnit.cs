@@ -76,6 +76,14 @@ namespace Shards.Core.Combat
         /// <summary>格挡状态;不能格挡的单位为 null。能否格挡还取决于手持的武器,由武器系统决定何时调用。</summary>
         public GuardState Guard { get; private set; }
 
+        /// <summary>闪避状态;不能闪避的单位为 null。</summary>
+        public DodgeState Dodge { get; private set; }
+
+        /// <summary>
+        /// 受击保护的时长(秒):受到一次伤害后获得这么久的无敌,期间不再受到新的伤害。0 表示没有。
+        /// </summary>
+        public float HurtProtectionDuration { get; set; }
+
         /// <summary>弹反成功后的"下一击加成"。</summary>
         public NextAttackBonus NextAttackBonus { get; } = new NextAttackBonus();
 
@@ -154,6 +162,17 @@ namespace Shards.Core.Combat
             {
                 Guard.Tick(dt);
             }
+
+            if (Dodge != null)
+            {
+                Dodge.Tick(dt);
+            }
+        }
+
+        /// <summary>让这个单位可以闪避。</summary>
+        internal void EnableDodge(DodgeConfig config)
+        {
+            Dodge = new DodgeState(this, config);
         }
 
         /// <summary>让这个单位可以格挡与弹反。</summary>

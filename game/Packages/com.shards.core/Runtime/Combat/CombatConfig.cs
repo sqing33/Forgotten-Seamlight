@@ -25,6 +25,10 @@ namespace Shards.Core.Combat
         [JsonProperty(Required = Required.Always)]
         public GuardConfig Guard { get; set; }
 
+        /// <summary>闪避。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public DodgeConfig Dodge { get; set; }
+
         public void CollectReferences(ContentReferenceCollector references)
         {
             Guard.CollectReferences(references);
@@ -39,6 +43,7 @@ namespace Shards.Core.Combat
             Damage.Validate(issues);
             Player.Validate(issues);
             Guard.Validate(issues);
+            Dodge.Validate(issues);
         }
     }
 
@@ -78,6 +83,10 @@ namespace Shards.Core.Combat
         [JsonProperty(Required = Required.Always)]
         public float MaxControlLoss { get; set; }
 
+        /// <summary>受击保护:受到一次伤害后的无敌时间(秒)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float HurtProtection { get; set; }
+
         /// <summary>玩家的韧性与硬直参数。</summary>
         [JsonProperty(Required = Required.Always)]
         public PoiseDef Poise { get; set; }
@@ -86,6 +95,7 @@ namespace Shards.Core.Combat
         {
             issues.RequireRange("player.critChance", CritChance, 0f, 1f);
             issues.RequirePositive("player.maxControlLoss", MaxControlLoss);
+            issues.RequirePositive("player.hurtProtection", HurtProtection);
             Poise.Validate(issues, "player.poise");
             if (Poise.StaggerDuration > MaxControlLoss)
             {

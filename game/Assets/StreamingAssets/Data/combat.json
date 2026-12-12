@@ -5,6 +5,7 @@
   },
   "player": {
     "critChance": 0.05,
+    "hurtProtection": 0.5,
     "maxControlLoss": 1.0,
     "poise": {
       "toughness": 30,
@@ -22,5 +23,10 @@
     "parryBonusDuration": 3,
     "parryAttackerStatus": "status.offbalance",
     "unparryableIgnoresBlock": true
+  },
+  "dodge": {
+    "duration": 0.35,
+    "invincibleDuration": 0.3,
+    "cooldown": 0.8
   }
 }
