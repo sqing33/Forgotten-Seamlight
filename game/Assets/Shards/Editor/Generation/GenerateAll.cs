@@ -10,6 +10,7 @@ namespace Shards.Editor.Generation
         {
             MainSceneGenerator.Generate();
             ProjectSetup.Apply();
+            RenderingProjectSetup.Apply();
         }
     }
 }
