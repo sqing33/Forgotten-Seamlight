@@ -52,6 +52,14 @@ namespace Shards.Game.Views
 
         public void LateTick(float deltaTime) => PlaceCamera();
 
+        public void SetEntrySettle(float amount)
+        {
+            // 正交镜头没有"距离":从略大的画面范围收回到设定值,就是它自己的推近。
+            var zoom = 1f + Mathf.Clamp01(amount) * _context.Config.Transition.SettleZoom;
+            _context.Camera.orthographicSize = _context.Config.TopDown2D.OrthographicSize * zoom;
+            PlaceCamera();
+        }
+
         private void PlaceCamera()
         {
             var config = _context.Config.TopDown2D;

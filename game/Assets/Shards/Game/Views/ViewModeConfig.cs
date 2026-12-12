@@ -14,6 +14,61 @@ namespace Shards.Game.Views
         public FirstPersonConfig FirstPerson { get; set; } = new FirstPersonConfig();
 
         public TopDown2DConfig TopDown2D { get; set; } = new TopDown2DConfig();
+
+        public ViewTransitionConfig Transition { get; set; } = new ViewTransitionConfig();
+    }
+
+    /// <summary>
+    /// 换房间时的视角过渡(design.md D7):裂隙遮罩盖住画面 → 切换房间与镜头装置 → 画面揭开,
+    /// 同时镜头在新档位自己的投影方式内推近落位。
+    /// </summary>
+    public sealed class ViewTransitionConfig
+    {
+        /// <summary>裂隙遮罩合拢、把画面盖住用多久(秒)。</summary>
+        public float CoverSeconds = 0.3f;
+
+        /// <summary>画面完全盖住之后停多久(秒):房间与镜头装置在这段时间里切换。</summary>
+        public float HoldSeconds = 0.1f;
+
+        /// <summary>画面揭开、镜头推近落位用多久(秒)。</summary>
+        public float SettleSeconds = 0.6f;
+
+        /// <summary>
+        /// 整段过渡的时长上限(秒),view-modes 规格"换房间时的视角过渡"要求不超过 1.5 秒。
+        /// 上面三段加起来超过它时按比例压缩。
+        /// </summary>
+        public float MaxTotalSeconds = 1.5f;
+
+        /// <summary>
+        /// 落位开始时镜头比就位时"远"多少(比例):透视装置把视野或镜头距离放大这么多,正交装置把画面范围放大这么多,
+        /// 然后收回到 0。
+        /// </summary>
+        public float SettleZoom = 0.14f;
+
+        /// <summary>裂隙遮罩的底色。</summary>
+        public Color CoverColor = new Color(0.07f, 0.04f, 0.13f, 1f);
+
+        /// <summary>裂隙边缘的亮色。</summary>
+        public Color CoverEdgeColor = new Color(0.72f, 0.56f, 1f, 1f);
+
+        /// <summary>裂隙边缘亮线的宽度,占画面宽度的比例。</summary>
+        public float CoverEdgeWidth = 0.006f;
+
+        /// <summary>三段时长,已经按上限压缩过。</summary>
+        public void GetPhaseDurations(out float cover, out float hold, out float settle)
+        {
+            cover = Mathf.Max(0f, CoverSeconds);
+            hold = Mathf.Max(0f, HoldSeconds);
+            settle = Mathf.Max(0f, SettleSeconds);
+            var total = cover + hold + settle;
+            if (total > MaxTotalSeconds && total > 0f)
+            {
+                var scale = MaxTotalSeconds / total;
+                cover *= scale;
+                hold *= scale;
+                settle *= scale;
+            }
+        }
     }
 
     /// <summary>鼠标转动视线的换算。</summary>

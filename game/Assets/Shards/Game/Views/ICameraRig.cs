@@ -117,6 +117,12 @@ namespace Shards.Game.Views
 
         /// <summary>在角色这一帧的位移结算之后摆放镜头。</summary>
         void LateTick(float deltaTime);
+
+        /// <summary>
+        /// 进入房间时的落位(design.md D7):<paramref name="amount"/> 从 1 收到 0,1 是刚揭开画面时"最远"的样子,0 是就位。
+        /// 每个装置在自己的投影方式内完成这段推近——透视装置改视野或镜头距离,正交装置改画面范围,不做投影之间的插值。
+        /// </summary>
+        void SetEntrySettle(float amount);
     }
 
     /// <summary>

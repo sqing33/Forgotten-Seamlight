@@ -8,6 +8,9 @@ namespace Shards.Game.Views
     /// </summary>
     public sealed class FirstPersonRig : ICameraRig
     {
+        /// <summary>透视镜头视野的上限(度)。</summary>
+        private const float MaxFieldOfView = 170f;
+
         private readonly OrbitLook _look = new OrbitLook();
         private CameraRigContext _context;
         private Transform _viewAnchor;
@@ -68,6 +71,13 @@ namespace Shards.Game.Views
         }
 
         public void LateTick(float deltaTime) => PlaceCamera();
+
+        public void SetEntrySettle(float amount)
+        {
+            // 眼位不能挪,所以用视野来推近:从略宽的视野收回到设定值。
+            var zoom = 1f + Mathf.Clamp01(amount) * _context.Config.Transition.SettleZoom;
+            _context.Camera.fieldOfView = Mathf.Min(_context.Config.FirstPerson.FieldOfView * zoom, MaxFieldOfView);
+        }
 
         private void PlaceCamera()
         {

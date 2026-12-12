@@ -77,6 +77,9 @@ namespace Shards.Game.Boot
         /// <summary>视角档位的切换与运转(design.md D6);同时是战斗代码读移动基与瞄准结果的地方。</summary>
         public ViewModeController Views { get; private set; }
 
+        /// <summary>换房间时的视角过渡(design.md D7):房间流程通过它进入新房间的档位。</summary>
+        public ViewModeTransition Transitions { get; private set; }
+
         /// <summary>鼠标的锁定与瞄准指示(design.md D18)。</summary>
         public CursorController Pointer { get; private set; }
 
@@ -106,6 +109,8 @@ namespace Shards.Game.Boot
             Settings = new GameSettings(Tuning.Settings);
             MainCamera = CreateMainCamera();
             Views = CreateViews();
+            Transitions = Views.gameObject.AddComponent<ViewModeTransition>();
+            Transitions.Initialize(Views, Combat, Tuning.Views.Transition);
             Pointer = new CursorController();
             Input.ModeChanged += OnInputModeChanged;
             Views.ModeChanged += OnViewModeChanged;
