@@ -85,7 +85,7 @@ Shader "Shards/WatercolorSky"
                 half low = SAMPLE_TEXTURE2D(_PaperNoise, sampler_PaperNoise, uv).r;
                 half mid = SAMPLE_TEXTURE2D(_PaperNoise, sampler_PaperNoise, uv * 2.3 + 0.37).a;
                 half high = SAMPLE_TEXTURE2D(_PaperNoise, sampler_PaperNoise, uv * 5.9 + 0.11).b;
-                return low * 0.58 + mid * 0.3 + high * 0.12;
+                return low * 0.52 + mid * 0.3 + high * 0.18;
             }
 
             half4 SkyFragment(Varyings input) : SV_Target
@@ -109,7 +109,7 @@ Shader "Shards/WatercolorSky"
                 half shade = saturate((above - field) * 9.0 + (field - threshold) * 1.5);
                 half3 cloudColor = lerp(_CloudColor.rgb, _CloudShadeColor.rgb, saturate(shade));
 
-                cloud *= smoothstep(0.0, 0.1, direction.y);
+                cloud *= smoothstep(-0.01, 0.035, direction.y);
                 color = lerp(color, cloudColor, cloud);
 
                 half grain = ShardsPaperGrain(input.positionCS);

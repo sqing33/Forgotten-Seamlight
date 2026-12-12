@@ -16,6 +16,22 @@ namespace Shards.Game.Rendering
 
         public static Texture2D CreateNoise(int seed = DefaultSeed)
         {
+            var texture = new Texture2D(Size, Size, TextureFormat.RGBA32, true, true)
+            {
+                name = "Shards Paper Noise",
+                wrapMode = TextureWrapMode.Repeat,
+                filterMode = FilterMode.Trilinear,
+                anisoLevel = 4,
+            };
+            texture.SetPixels32(GenerateNoisePixels(seed));
+            // 上传后不保留内存里的副本。
+            texture.Apply(true, true);
+            return texture;
+        }
+
+        /// <summary>噪声贴图的像素(按行,<see cref="Size"/> × <see cref="Size"/>)。</summary>
+        public static Color32[] GenerateNoisePixels(int seed = DefaultSeed)
+        {
             var low = new float[Size * Size];
             var grain = new float[Size * Size];
             var mid = new float[Size * Size];
@@ -48,16 +64,7 @@ namespace Shards.Game.Rendering
                 pixels[i] = new Color32(ToByte(low[i]), ToByte(grain[i]), ToByte(mid[i]), ToByte(low2[i]));
             }
 
-            var texture = new Texture2D(Size, Size, TextureFormat.RGBA32, true, true)
-            {
-                name = "Shards Paper Noise",
-                wrapMode = TextureWrapMode.Repeat,
-                filterMode = FilterMode.Trilinear,
-                anisoLevel = 4,
-            };
-            texture.SetPixels32(pixels);
-            texture.Apply(true, true);
-            return texture;
+            return pixels;
         }
 
         private static byte ToByte(float value) => (byte)Mathf.Clamp(Mathf.RoundToInt(value * 255f), 0, 255);

@@ -72,21 +72,24 @@ namespace Shards.Game.Rendering.Capture
 
             Primitive(PrimitiveType.Cube, "Ground", scenery, new Vector3(0f, -0.5f, 40f), new Vector3(400f, 1f, 400f), Quaternion.identity, StyleSlot.Ground);
 
-            // 左后方的大树:树冠伸进画面左上角。
-            Tree(scenery, new Vector3(-8.2f, 0f, 5.5f), 1.25f, 0);
-            Tree(scenery, new Vector3(10.5f, 0f, 19f), 0.9f, 1);
-            Tree(scenery, new Vector3(-17f, 0f, 24f), 1f, 2);
-            Tree(scenery, new Vector3(19f, 0f, 33f), 1.1f, 3);
-            Tree(scenery, new Vector3(2.5f, 0f, 42f), 0.95f, 4);
-            Tree(scenery, new Vector3(-9f, 0f, 52f), 1.2f, 5);
-            Tree(scenery, new Vector3(30f, 0f, 58f), 1.3f, 6);
-            Tree(scenery, new Vector3(-30f, 0f, 46f), 1.2f, 7);
-            Tree(scenery, new Vector3(-24f, 0f, 9f), 1.15f, 8);
-            Tree(scenery, new Vector3(-21f, 0f, -6f), 1f, 9);
+            // 左后方的大树:树干在画面左缘,树冠伸进画面左上角。
+            Tree(scenery, new Vector3(-8.4f, 0f, 5.2f), 1.55f, 0);
+            Tree(scenery, new Vector3(11.5f, 0f, 21f), 0.9f, 1);
+            Tree(scenery, new Vector3(-17f, 0f, 27f), 1f, 2);
+            Tree(scenery, new Vector3(21f, 0f, 36f), 1.1f, 3);
+            Tree(scenery, new Vector3(3.5f, 0f, 46f), 0.95f, 4);
+            Tree(scenery, new Vector3(-9f, 0f, 58f), 1.2f, 5);
+            Tree(scenery, new Vector3(34f, 0f, 62f), 1.3f, 6);
+            Tree(scenery, new Vector3(-34f, 0f, 50f), 1.2f, 7);
+            Tree(scenery, new Vector3(-27f, 0f, 12f), 1.15f, 8);
+            Tree(scenery, new Vector3(-22f, 0f, -8f), 1f, 9);
+            Tree(scenery, new Vector3(16f, 0f, 78f), 1.4f, 10);
+            Tree(scenery, new Vector3(-48f, 0f, 84f), 1.5f, 11);
+            Tree(scenery, new Vector3(52f, 0f, 92f), 1.5f, 12);
 
             // 残垣拱门。
             var arch = Group("Ruin Arch", scenery);
-            arch.localPosition = new Vector3(-5.2f, 0f, 12.5f);
+            arch.localPosition = new Vector3(-4.2f, 0f, 13.5f);
             arch.localRotation = Quaternion.Euler(0f, 14f, 0f);
             Primitive(PrimitiveType.Cube, "Pillar L", arch, new Vector3(-1.5f, 1.6f, 0f), new Vector3(0.9f, 3.2f, 0.9f), Quaternion.Euler(0f, 0f, 1.5f), StyleSlot.Wall);
             Primitive(PrimitiveType.Cube, "Pillar R", arch, new Vector3(1.5f, 1.45f, 0f), new Vector3(0.9f, 2.9f, 0.9f), Quaternion.Euler(0f, 4f, -2f), StyleSlot.Wall);
@@ -97,8 +100,8 @@ namespace Shards.Game.Rendering.Capture
 
             // 近处左下角的矮石墙。
             var wall = Group("Stone Wall", scenery);
-            wall.localPosition = new Vector3(-6.4f, 0f, -3.4f);
-            wall.localRotation = Quaternion.Euler(0f, -32f, 0f);
+            wall.localPosition = new Vector3(-5.4f, 0f, -1.5f);
+            wall.localRotation = Quaternion.Euler(0f, 38f, 0f);
             var wallHeights = new[] { 1.15f, 0.95f, 1.05f, 0.7f, 0.5f, 0.32f };
             for (var i = 0; i < wallHeights.Length; i++)
             {
@@ -110,27 +113,29 @@ namespace Shards.Game.Rendering.Capture
             }
 
             // 石头。
-            Rock(scenery, new Vector3(6.6f, 0f, 2.4f), new Vector3(2.4f, 1.5f, 1.9f), 20f);
-            Rock(scenery, new Vector3(8.1f, 0f, 1.3f), new Vector3(1.2f, 0.8f, 1.1f), -30f);
-            Rock(scenery, new Vector3(7.4f, 0f, -3.6f), new Vector3(2.0f, 1.0f, 1.6f), 65f);
-            Rock(scenery, new Vector3(-2.4f, 0f, 7.6f), new Vector3(1.0f, 0.55f, 0.8f), 10f);
+            Rock(scenery, new Vector3(6.4f, 0f, 3.4f), new Vector3(2.2f, 1.4f, 1.8f), 20f);
+            Rock(scenery, new Vector3(7.6f, 0f, 1.9f), new Vector3(1.1f, 0.75f, 1f), -30f);
+            Rock(scenery, new Vector3(4.9f, 0f, -2.7f), new Vector3(1.5f, 0.8f, 1.2f), 65f);
+            Rock(scenery, new Vector3(-2.6f, 0f, 8.4f), new Vector3(1.0f, 0.55f, 0.8f), 10f);
             Rock(scenery, new Vector3(12f, 0f, 9f), new Vector3(1.8f, 1.2f, 1.5f), 100f);
             Rock(scenery, new Vector3(-12.5f, 0f, 2.5f), new Vector3(1.5f, 0.9f, 1.3f), 45f);
 
             // 灌木。
-            Bush(scenery, new Vector3(4.2f, 0f, 9.5f), 1.1f);
-            Bush(scenery, new Vector3(-11f, 0f, 10f), 1.4f);
+            Bush(scenery, new Vector3(4.6f, 0f, 10.5f), 1.1f);
+            Bush(scenery, new Vector3(-11f, 0f, 11f), 1.4f);
             Bush(scenery, new Vector3(14f, 0f, 14f), 1.3f);
             Bush(scenery, new Vector3(9.5f, 0f, -5.5f), 0.9f);
+            Bush(scenery, new Vector3(-1.5f, 0f, 19f), 1.5f);
+            Bush(scenery, new Vector3(8f, 0f, 30f), 1.8f);
 
             // 草丛:近处密,远处疏。
             var grass = Group("Grass", scenery);
-            for (var i = 0; i < 150; i++)
+            for (var i = 0; i < 220; i++)
             {
                 var angle = _layout.Range(0f, Mathf.PI * 2f);
-                var radius = Mathf.Lerp(1.6f, 22f, Mathf.Pow(_layout.Next(), 0.7f));
+                var radius = Mathf.Lerp(1.4f, 24f, Mathf.Pow(_layout.Next(), 0.75f));
                 var position = new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius + 3f);
-                var size = _layout.Range(0.32f, 0.6f);
+                var size = _layout.Range(0.26f, 0.5f);
                 var tuft = new GameObject($"Tuft {i}");
                 tuft.transform.SetParent(grass, false);
                 tuft.transform.localPosition = position;
@@ -142,7 +147,7 @@ namespace Shards.Game.Rendering.Capture
                 _style.Bind(renderer, StyleSlot.Grass);
             }
 
-            // 远山与山上的村子。
+            // 远山(四周一圈)与山上的村子。
             var distant = Group("Distant", scenery);
             Hill(distant, new Vector3(-110f, -30f, 250f), new Vector3(260f, 110f, 150f));
             Hill(distant, new Vector3(60f, -38f, 300f), new Vector3(340f, 150f, 170f));
@@ -150,9 +155,15 @@ namespace Shards.Game.Rendering.Capture
             Hill(distant, new Vector3(-250f, -30f, 210f), new Vector3(240f, 120f, 150f));
             Hill(distant, new Vector3(20f, -22f, 150f), new Vector3(190f, 52f, 90f));
             Hill(distant, new Vector3(-70f, -16f, 120f), new Vector3(120f, 36f, 70f));
+            Hill(distant, new Vector3(-300f, -34f, 70f), new Vector3(170f, 130f, 280f));
+            Hill(distant, new Vector3(-260f, -30f, -110f), new Vector3(150f, 104f, 240f));
+            Hill(distant, new Vector3(-170f, -18f, 20f), new Vector3(90f, 48f, 170f));
+            Hill(distant, new Vector3(300f, -34f, 40f), new Vector3(170f, 120f, 280f));
+            Hill(distant, new Vector3(250f, -28f, -140f), new Vector3(150f, 96f, 220f));
+            Hill(distant, new Vector3(0f, -36f, -300f), new Vector3(380f, 120f, 160f));
 
             var village = Group("Village", distant);
-            village.localPosition = new Vector3(46f, 3.2f, 118f);
+            village.localPosition = new Vector3(14f, 2.6f, 112f);
             var houses = new[]
             {
                 new Vector4(0f, 0f, 3.2f, 2.6f), new Vector4(4.4f, -0.3f, 2.6f, 2.2f), new Vector4(-4.2f, -0.2f, 2.8f, 2.4f),
@@ -175,7 +186,7 @@ namespace Shards.Game.Rendering.Capture
             tree.localScale = Vector3.one * size;
 
             Primitive(PrimitiveType.Cylinder, "Trunk", tree, new Vector3(0f, 2.1f, 0f), new Vector3(0.95f, 2.1f, 0.95f), Quaternion.Euler(0f, 0f, _layout.Range(-4f, 4f)), StyleSlot.Wood);
-            Primitive(PrimitiveType.Cylinder, "Root Flare", tree, new Vector3(0f, 0.35f, 0f), new Vector3(1.35f, 0.4f, 1.35f), Quaternion.identity, StyleSlot.Wood);
+            Primitive(PrimitiveType.Cylinder, "Root Flare", tree, new Vector3(0f, 0.2f, 0f), new Vector3(1.18f, 0.3f, 1.18f), Quaternion.identity, StyleSlot.Wood);
             Primitive(PrimitiveType.Cylinder, "Branch", tree, new Vector3(1.2f, 4.2f, 0.2f), new Vector3(0.4f, 1.3f, 0.4f), Quaternion.Euler(0f, 0f, -52f), StyleSlot.Wood);
 
             var crown = new[]
@@ -248,51 +259,54 @@ namespace Shards.Game.Rendering.Capture
         {
             var enemies = Group("Enemies");
 
-            // 绒球(追击者的替身):参考图里的深色毛团。
-            FuzzBall(enemies, "Fuzz A", new Vector3(-4.6f, 0f, 1.5f), 0.62f, -CharacterForward, false);
-            FuzzBall(enemies, "Fuzz B", new Vector3(-2.2f, 0f, 5.2f), 0.55f, new Vector3(0.3f, 0f, -1f), false);
-            FuzzBall(enemies, "Fuzz C", new Vector3(3.4f, 0f, 4.4f), 0.58f, new Vector3(-0.5f, 0f, -1f), false);
-            FuzzBall(enemies, "Fuzz D", new Vector3(-3.6f, 0f, -2.6f), 0.6f, new Vector3(0.7f, 0f, 0.6f), false);
-            FuzzBall(enemies, "Fuzz E", new Vector3(1.6f, 0f, -3.4f), 0.52f, new Vector3(-0.3f, 0f, 1f), false);
+            // 绒球(追击者的替身):参考图里的深色毛团,都看向玩家。
+            FuzzBall(enemies, "Fuzz A", new Vector3(-3.5f, 0f, 1.25f), 0.45f, false);
+            FuzzBall(enemies, "Fuzz B", new Vector3(-1.7f, 0f, 4.6f), 0.42f, false);
+            FuzzBall(enemies, "Fuzz C", new Vector3(2.7f, 0f, 3.9f), 0.44f, false);
+            FuzzBall(enemies, "Fuzz D", new Vector3(-2.6f, 0f, -2.1f), 0.46f, false);
+            FuzzBall(enemies, "Fuzz E", new Vector3(3.6f, 0f, -1.5f), 0.43f, false);
+            FuzzBall(enemies, "Fuzz F", new Vector3(4.6f, 0f, 1.2f), 0.4f, false);
 
             // 精英:放大,加固定标记。
-            FuzzBall(enemies, "Fuzz Elite", new Vector3(5.2f, 0f, -0.6f), 0.95f, new Vector3(-1f, 0f, 0.1f), true);
+            FuzzBall(enemies, "Fuzz Elite", new Vector3(5.6f, 0f, 6.2f), 0.72f, true);
 
             // 射手的替身:高瘦的轮廓。
             var shooter = Group("Shooter", enemies);
-            shooter.localPosition = new Vector3(-7.2f, 0f, -0.6f);
-            shooter.localRotation = Quaternion.LookRotation(new Vector3(1f, 0f, 0.1f));
-            EnemyBodies.Add(Primitive(PrimitiveType.Capsule, "Body", shooter, new Vector3(0f, 0.9f, 0f), new Vector3(0.62f, 0.9f, 0.62f), Quaternion.identity, StyleSlot.EnemyBody));
-            EnemyBodies.Add(Primitive(PrimitiveType.Cube, "Hat", shooter, new Vector3(0f, 1.78f, 0f), new Vector3(0.95f, 0.16f, 0.95f), Quaternion.Euler(0f, 45f, 0f), StyleSlot.EnemyBody));
-            EnemyBodies.Add(Primitive(PrimitiveType.Cylinder, "Barrel", shooter, new Vector3(0f, 1.05f, 0.5f), new Vector3(0.2f, 0.42f, 0.2f), Quaternion.Euler(90f, 0f, 0f), StyleSlot.EnemyBody));
-            Eyes(shooter, new Vector3(0f, 1.42f, 0.26f), 0.13f, 0.085f);
+            shooter.localPosition = new Vector3(-6.4f, 0f, 3.4f);
+            shooter.localRotation = Quaternion.LookRotation(new Vector3(6.4f, 0f, -3.4f).normalized);
+            EnemyBodies.Add(Primitive(PrimitiveType.Capsule, "Body", shooter, new Vector3(0f, 0.75f, 0f), new Vector3(0.52f, 0.75f, 0.52f), Quaternion.identity, StyleSlot.EnemyBody));
+            EnemyBodies.Add(Primitive(PrimitiveType.Cube, "Hat", shooter, new Vector3(0f, 1.5f, 0f), new Vector3(0.8f, 0.14f, 0.8f), Quaternion.Euler(0f, 45f, 0f), StyleSlot.EnemyBody));
+            EnemyBodies.Add(Primitive(PrimitiveType.Cylinder, "Barrel", shooter, new Vector3(0f, 0.88f, 0.42f), new Vector3(0.17f, 0.36f, 0.17f), Quaternion.Euler(90f, 0f, 0f), StyleSlot.EnemyBody));
+            Eyes(shooter, new Vector3(0f, 1.2f, 0.2f), 0.11f, 0.11f);
 
             // 冲锋者的替身:宽扁带角,用立方体拼(硬边网格的描边靠平滑法线)。
             var charger = Group("Charger", enemies);
-            charger.localPosition = new Vector3(3.2f, 0f, -0.2f);
-            charger.localRotation = Quaternion.LookRotation(new Vector3(-1f, 0f, 0.05f));
-            EnemyBodies.Add(Primitive(PrimitiveType.Cube, "Body", charger, new Vector3(0f, 0.55f, 0f), new Vector3(1.1f, 0.9f, 1.5f), Quaternion.identity, StyleSlot.EnemyBody));
-            EnemyBodies.Add(Primitive(PrimitiveType.Cube, "Horn L", charger, new Vector3(-0.42f, 1.02f, 0.72f), new Vector3(0.16f, 0.16f, 0.62f), Quaternion.Euler(-28f, -14f, 0f), StyleSlot.EnemyBody));
-            EnemyBodies.Add(Primitive(PrimitiveType.Cube, "Horn R", charger, new Vector3(0.42f, 1.02f, 0.72f), new Vector3(0.16f, 0.16f, 0.62f), Quaternion.Euler(-28f, 14f, 0f), StyleSlot.EnemyBody));
-            Eyes(charger, new Vector3(0f, 0.72f, 0.76f), 0.26f, 0.1f);
+            charger.localPosition = new Vector3(7.2f, 0f, -0.9f);
+            charger.localRotation = Quaternion.LookRotation(new Vector3(-7.2f, 0f, 0.9f).normalized);
+            EnemyBodies.Add(Primitive(PrimitiveType.Cube, "Body", charger, new Vector3(0f, 0.45f, 0f), new Vector3(0.9f, 0.75f, 1.2f), Quaternion.identity, StyleSlot.EnemyBody));
+            EnemyBodies.Add(Primitive(PrimitiveType.Cube, "Horn L", charger, new Vector3(-0.34f, 0.84f, 0.58f), new Vector3(0.13f, 0.13f, 0.5f), Quaternion.Euler(-28f, -14f, 0f), StyleSlot.EnemyBody));
+            EnemyBodies.Add(Primitive(PrimitiveType.Cube, "Horn R", charger, new Vector3(0.34f, 0.84f, 0.58f), new Vector3(0.13f, 0.13f, 0.5f), Quaternion.Euler(-28f, 14f, 0f), StyleSlot.EnemyBody));
+            Eyes(charger, new Vector3(0f, 0.58f, 0.6f), 0.2f, 0.12f);
         }
 
-        private void FuzzBall(Transform parent, string name, Vector3 position, float radius, Vector3 facing, bool elite)
+        private void FuzzBall(Transform parent, string name, Vector3 position, float radius, bool elite)
         {
             var enemy = Group(name, parent);
             enemy.localPosition = position;
-            enemy.localRotation = Quaternion.LookRotation(facing.normalized, Vector3.up);
+            // 看向玩家(原点)。
+            enemy.localRotation = Quaternion.LookRotation(new Vector3(-position.x, 0f, -position.z).normalized, Vector3.up);
 
             var body = new GameObject("Body");
             body.transform.SetParent(enemy, false);
-            body.transform.localPosition = new Vector3(0f, radius * 0.92f, 0f);
+            body.transform.localPosition = new Vector3(0f, radius * 1.05f, 0f);
             body.transform.localScale = Vector3.one * radius;
             body.AddComponent<MeshFilter>().sharedMesh = _fuzzMesh;
             var renderer = body.AddComponent<MeshRenderer>();
             _style.Bind(renderer, StyleSlot.EnemyBody);
             EnemyBodies.Add(renderer);
 
-            Eyes(enemy, new Vector3(0f, radius * 1.05f, radius * 0.86f), radius * 0.3f, radius * 0.17f);
+            // 眼睛要露在毛尖外面,略朝上,斜俯视下也看得见。
+            Eyes(enemy, new Vector3(0f, radius * 1.42f, radius * 0.98f), radius * 0.36f, radius * 0.3f);
 
             if (elite)
             {
@@ -318,7 +332,8 @@ namespace Shards.Game.Rendering.Capture
             for (var side = -1; side <= 1; side += 2)
             {
                 var eye = Primitive(PrimitiveType.Sphere, side < 0 ? "Eye L" : "Eye R", parent,
-                    center + new Vector3(side * halfSpacing, 0f, 0f), new Vector3(size, size * 1.35f, size * 0.6f), Quaternion.identity, StyleSlot.EnemyAccent);
+                    center + new Vector3(side * halfSpacing, 0f, 0f), new Vector3(size * 0.8f, size * 1.15f, size * 0.55f),
+                    Quaternion.Euler(-24f, 0f, side * -8f), StyleSlot.EnemyAccent);
                 eye.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
         }
@@ -330,58 +345,58 @@ namespace Shards.Game.Rendering.Capture
             var marks = Group("Readability");
             var lift = new Vector3(0f, ReadabilityKit.GroundLift, 0f);
 
-            // 精英脚下的圆形预警(红),推进到一半多。
+            // 右前方绒球脚下的圆形预警(红),推进到一半多。
             var circle = _readability.CreateGroundMark("Danger Circle", ReadabilityRole.HostileDanger, marks);
-            circle.transform.localPosition = new Vector3(2.2f, 0f, -2.6f) + lift;
-            circle.SetCircle(1.7f);
+            circle.transform.localPosition = new Vector3(3.6f, 0f, -1.5f) + lift;
+            circle.SetCircle(1.25f);
             circle.Progress = 0.55f;
 
             // 冲锋者面前的扇形预警(橙)。
             var sector = _readability.CreateGroundMark("Warning Sector", ReadabilityRole.HostileWarning, marks);
-            sector.transform.localPosition = new Vector3(2.6f, 0f, -0.2f) + lift;
-            sector.transform.localRotation = Quaternion.LookRotation(new Vector3(-1f, 0f, 0.05f));
-            sector.SetSector(2.6f, 36f);
+            sector.transform.localPosition = new Vector3(6.7f, 0f, -0.84f) + lift;
+            sector.transform.localRotation = Quaternion.LookRotation(new Vector3(-7.2f, 0f, 0.9f).normalized);
+            sector.SetSector(2.4f, 30f);
             sector.Progress = 0.3f;
 
             // 射手朝玩家的直线预警(红)。
             var line = _readability.CreateGroundMark("Danger Line", ReadabilityRole.HostileDanger, marks);
-            var lineFrom = new Vector3(-6.6f, 0f, -0.55f);
-            var lineTo = new Vector3(-1.2f, 0f, -0.1f);
+            var lineFrom = new Vector3(-5.9f, 0f, 3.15f);
+            var lineTo = new Vector3(-1.1f, 0f, 0.6f);
             line.transform.localPosition = (lineFrom + lineTo) * 0.5f + lift;
             line.transform.localRotation = Quaternion.LookRotation(lineTo - lineFrom);
-            line.SetLine(0.5f, (lineTo - lineFrom).magnitude);
+            line.SetLine(0.42f, (lineTo - lineFrom).magnitude);
             line.Progress = 0.7f;
 
             // 敌方投射物:从后方的绒球飞向玩家。
-            Projectiles(marks, "Hostile Shot", ReadabilityRole.HostileProjectile, new Vector3(-2.0f, 0.95f, 4.6f), new Vector3(-0.35f, 1.1f, 0.9f), 3, 0.2f);
-            Projectiles(marks, "Hostile Shot Far", ReadabilityRole.HostileProjectile, new Vector3(3.1f, 0.9f, 3.9f), new Vector3(1.2f, 1.1f, 1.4f), 2, 0.2f);
+            Projectiles(marks, "Hostile Shot", ReadabilityRole.HostileProjectile, new Vector3(2.5f, 0.8f, 3.6f), new Vector3(0.5f, 1.15f, 0.7f), 3, 0.17f);
+            Projectiles(marks, "Hostile Shot Far", ReadabilityRole.HostileProjectile, new Vector3(-1.6f, 0.8f, 4.2f), new Vector3(-0.6f, 1.1f, 1.8f), 2, 0.17f);
 
             // 己方投射物:从玩家飞向左前方的绒球。
-            var muzzle = new Vector3(0f, 1.25f, 0f) + CharacterForward * 0.7f;
-            Projectiles(marks, "Friendly Shot", ReadabilityRole.FriendlyProjectile, muzzle, new Vector3(-3.9f, 0.85f, 1.35f), 3, 0.15f);
+            var muzzle = new Vector3(0f, 1.2f, 0f) + CharacterForward * 0.75f;
+            Projectiles(marks, "Friendly Shot", ReadabilityRole.FriendlyProjectile, muzzle, new Vector3(-3.1f, 0.62f, 1.1f), 3, 0.13f);
 
-            // 刀光:玩家右侧的一道斩击弧。
+            // 刀光:玩家身前偏右的一道斩击弧。
             var slash = new GameObject("Slash Trail");
             slash.transform.SetParent(marks, false);
-            slash.transform.localPosition = new Vector3(0.25f, 1.02f, -0.15f);
-            slash.transform.localRotation = Quaternion.LookRotation(-CharacterForward, Vector3.up) * Quaternion.Euler(-14f, 0f, 8f);
-            slash.AddComponent<MeshFilter>().sharedMesh = _owned.Own(ReadabilityMeshes.CreateArcRibbon(1.15f, 2.1f, -75f, 95f, 40));
+            slash.transform.localPosition = new Vector3(0.1f, 1.0f, 0f);
+            slash.transform.localRotation = Quaternion.LookRotation(new Vector3(0.75f, 0f, -0.66f).normalized, Vector3.up) * Quaternion.Euler(-10f, 0f, -12f);
+            slash.AddComponent<MeshFilter>().sharedMesh = _owned.Own(ReadabilityMeshes.CreateArcRibbon(0.95f, 1.55f, -70f, 75f, 40));
             _readability.ApplyTrail(slash.AddComponent<MeshRenderer>(), ReadabilityRole.FriendlyAttack);
 
             // 拾取物:发光体加地上的光圈。
-            var pickupPosition = new Vector3(0.9f, 0f, 3.1f);
+            var pickupPosition = new Vector3(0.9f, 0f, 2.4f);
             var pickup = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             Object.Destroy(pickup.GetComponent<Collider>());
             pickup.name = "Pickup";
             pickup.transform.SetParent(marks, false);
-            pickup.transform.localPosition = pickupPosition + new Vector3(0f, 0.55f, 0f);
-            pickup.transform.localScale = new Vector3(0.34f, 0.44f, 0.34f);
+            pickup.transform.localPosition = pickupPosition + new Vector3(0f, 0.5f, 0f);
+            pickup.transform.localScale = new Vector3(0.28f, 0.36f, 0.28f);
             _readability.ApplySolid(pickup.GetComponent<Renderer>(), ReadabilityRole.Pickup);
 
             var ring = _readability.CreateGroundMark("Pickup Ring", ReadabilityRole.Pickup, marks);
             ring.transform.localPosition = pickupPosition + lift;
             ring.SetHatch(0f);
-            ring.SetCircle(0.55f);
+            ring.SetCircle(0.45f);
         }
 
         private void Projectiles(Transform parent, string name, ReadabilityRole role, Vector3 from, Vector3 to, int count, float size)

@@ -11,7 +11,7 @@ Shader "Shards/Readability/Trail"
         _Role ("Role (index into the global colour table)", Float) = 3
         _Life ("Life (1 = full, 0 = gone)", Range(0, 1)) = 1
         _TaperPower ("Tail Taper Power", Range(0.2, 4)) = 0.9
-        _HeadRound ("Head Rounding (fraction of length)", Range(0.001, 0.5)) = 0.07
+        _HeadRound ("Head Rounding (fraction of length)", Range(0.001, 0.5)) = 0.16
         _EdgePixels ("Contrast Edge Width (pixels at 1080p)", Range(0.5, 8)) = 2.2
         _BandWidth ("Colour Band Width (fraction of width)", Range(0, 0.5)) = 0.13
     }
@@ -83,9 +83,11 @@ Shader "Shards/Readability/Trail"
 
                 // 沿长度的位置按剩余寿命重新归一:寿命减少时尾巴向头部收回。
                 float along = input.uv.x / max(_Life, 1e-3);
+                // 头部是一段圆弧形的收口,尾部按幂次收窄。
+                float head = saturate(along / _HeadRound);
                 float halfWidth = 0.5
                     * pow(saturate(1.0 - along), _TaperPower)
-                    * smoothstep(0.0, _HeadRound, along);
+                    * sqrt(saturate(head * (2.0 - head)));
 
                 // 横向的有符号距离,单位是"带宽的比例",内部为负。
                 float dist = abs(input.uv.y - 0.5) - halfWidth;

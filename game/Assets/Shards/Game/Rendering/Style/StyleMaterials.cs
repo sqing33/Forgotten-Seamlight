@@ -177,10 +177,11 @@ namespace Shards.Game.Rendering.Style
 
         public float PatchCoverage;
 
-        /// <summary>地面上的小色点(野花):两种颜色与密度;密度 0 = 没有。只画在朝上的面上。</summary>
+        /// <summary>地面上的小色点(野花):三种颜色与密度;密度 0 = 没有。只画在朝上的面上。</summary>
         public Color FleckColorA = Color.white;
 
         public Color FleckColorB = new Color(0.98f, 0.82f, 0.25f);
+        public Color FleckColorC = new Color(0.9f, 0.3f, 0.25f);
         public float FleckDensity;
         public float FleckSize = 0.07f;
 
@@ -215,6 +216,7 @@ namespace Shards.Game.Rendering.Style
             material.SetFloat("_PatchCoverage", PatchCoverage);
             material.SetColor("_FleckColorA", FleckColorA);
             material.SetColor("_FleckColorB", FleckColorB);
+            material.SetColor("_FleckColorC", FleckColorC);
             material.SetFloat("_FleckDensity", FleckDensity);
             material.SetFloat("_FleckSize", FleckSize);
             material.SetFloat("_DistanceWash", DistanceWash);

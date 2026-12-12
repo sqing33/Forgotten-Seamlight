@@ -8,7 +8,7 @@ Shader "Shards/Readability/Solid"
     Properties
     {
         _Role ("Role (index into the global colour table)", Float) = 2
-        _CoreSize ("Core Size (0..1)", Range(0, 1)) = 0.5
+        _CoreSize ("Core Size (0..1)", Range(0, 1)) = 0.2
         _CoreSoftness ("Core Softness", Range(0.005, 0.5)) = 0.06
         _OutlineWidth ("Outline Width (pixels at 1080p)", Range(0, 8)) = 2.5
         _OutlineMaxWorld ("Outline Max World Width (m)", Float) = 0.06

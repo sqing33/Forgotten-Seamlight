@@ -12,32 +12,38 @@ namespace Shards.Game.Rendering.Capture
         /// </summary>
         public static readonly Quaternion CharacterModelFacing = Quaternion.Euler(0f, 180f, 0f);
 
-        /// <summary>毛团:半径约为 1 的球,表面交错地拉出尖刺,轮廓是参差的。</summary>
+        /// <summary>
+        /// 毛团:半径约为 1 的球,表面细密地交错拉出毛尖,轮廓是参差的。
+        /// 法线用球面的方向而不是毛尖的面法线,这样明暗仍是一个干净的球,只有轮廓带毛刺。
+        /// </summary>
         public static Mesh CreateFuzzBall(int seed)
         {
-            const int rings = 14;
-            const int segments = 26;
+            const int rings = 22;
+            const int segments = 44;
             var random = new System.Random(seed * 7919 + 13);
 
-            var vertices = new List<Vector3> { new Vector3(0f, 1.08f, 0f) };
+            var vertices = new List<Vector3> { new Vector3(0f, 1.1f, 0f) };
+            var normals = new List<Vector3> { Vector3.up };
             for (var ring = 1; ring < rings; ring++)
             {
                 var polar = Mathf.PI * ring / rings;
                 for (var segment = 0; segment < segments; segment++)
                 {
-                    var azimuth = Mathf.PI * 2f * segment / segments;
+                    var azimuth = Mathf.PI * 2f * (segment + (ring % 2) * 0.5f) / segments;
                     var direction = new Vector3(Mathf.Sin(polar) * Mathf.Cos(azimuth), Mathf.Cos(polar), Mathf.Sin(polar) * Mathf.Sin(azimuth));
-                    var spike = (ring + segment) % 2 == 0;
+                    var spike = segment % 2 == 0;
                     var length = spike
-                        ? 1.12f + 0.3f * (float)random.NextDouble()
-                        : 0.9f + 0.06f * (float)random.NextDouble();
+                        ? 1.1f + 0.2f * (float)random.NextDouble()
+                        : 0.93f + 0.05f * (float)random.NextDouble();
                     // 下半部分收一点,坐在地上。
-                    var squash = direction.y < 0f ? Mathf.Lerp(1f, 0.82f, -direction.y) : 1f;
+                    var squash = direction.y < 0f ? Mathf.Lerp(1f, 0.84f, -direction.y) : 1f;
                     vertices.Add(new Vector3(direction.x * length, direction.y * length * squash, direction.z * length));
+                    normals.Add(direction);
                 }
             }
 
-            vertices.Add(new Vector3(0f, -0.8f, 0f));
+            vertices.Add(new Vector3(0f, -0.84f, 0f));
+            normals.Add(Vector3.down);
             var bottom = vertices.Count - 1;
 
             var triangles = new List<int>();
@@ -72,8 +78,8 @@ namespace Shards.Game.Rendering.Capture
 
             var mesh = new Mesh { name = "Showcase Fuzz Ball" };
             mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
             mesh.SetTriangles(triangles, 0);
-            mesh.RecalculateNormals();
             mesh.RecalculateBounds();
             return mesh;
         }

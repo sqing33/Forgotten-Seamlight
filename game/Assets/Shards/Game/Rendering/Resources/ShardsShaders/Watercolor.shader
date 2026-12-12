@@ -8,7 +8,7 @@
 // - 轮廓处颜料堆积(_RimDarken);纸纹与颗粒沉积(_PaperGrain),薄涂处透出纸色(_PaperShow);
 // - 斑块(泥地、苔)与地面上的小色点(野花),都由噪声生成,不需要额外的几何体;
 // - 远景被洗向天际色(全局的 _ShardsDistanceWash*,由世界风格档案的环境设置写入)。
-// 只算主光。开销:六次世界空间取样加一次屏幕空间取样,都是同一张 256 的小贴图。
+// 只算主光。开销:七次世界空间取样加一次屏幕空间取样,都是同一张 256 的小贴图。
 Shader "Shards/Watercolor"
 {
     Properties
@@ -37,6 +37,7 @@ Shader "Shards/Watercolor"
         _PatchCoverage ("Patch Coverage (0 = none)", Range(0, 1)) = 0
         _FleckColorA ("Fleck Colour A (flowers)", Color) = (1, 1, 1, 1)
         _FleckColorB ("Fleck Colour B", Color) = (0.98, 0.82, 0.25, 1)
+        _FleckColorC ("Fleck Colour C", Color) = (0.9, 0.3, 0.25, 1)
         _FleckDensity ("Fleck Density (0 = none)", Range(0, 1)) = 0
         _FleckSize ("Fleck Size (m)", Range(0.01, 0.5)) = 0.07
 
@@ -69,6 +70,7 @@ Shader "Shards/Watercolor"
             half4 _PatchColor;
             half4 _FleckColorA;
             half4 _FleckColorB;
+            half4 _FleckColorC;
             half _PatchCoverage;
             half _FleckDensity;
             half _FleckSize;
@@ -155,10 +157,27 @@ Shader "Shards/Watercolor"
                 half3 normalWS = normalize(input.normalWS);
                 half3 viewWS = GetWorldSpaceNormalizeViewDir(positionWS);
 
-                // 两个尺度的世界空间噪声;第二份换个朝向和偏移,避免和第一份的重复对齐。
-                half4 wash = ShardsTriplanarNoise(positionWS, normalWS, _WashScale);
-                half4 detail = ShardsTriplanarNoise(positionWS.zxy * float3(1.0, 1.0, -1.0) + 3.7, normalWS.zxy, _WashScale * 0.29);
+                // 透视镜头下,细碎的纹理随距离淡出:远处只剩大块的色彩起伏,不会出现贴图重复的条纹。
+                float viewDistance = length(GetCurrentViewPosition() - positionWS);
+                bool perspective = IsPerspectiveProjection();
+                half nearness = perspective ? 1.0 - saturate((viewDistance - 16.0) / 55.0) : 1.0;
+
+                // 三个尺度的世界空间噪声。第二份绕竖轴转了 33 度,第三份(大尺度,单次平面取样)转了 -17 度,
+                // 三份的重复周期互不对齐。
+                half4 neutral = half4(0.5, 0.5, 0.5, 0.5);
+                half4 wash = lerp(neutral, ShardsTriplanarNoise(positionWS, normalWS, _WashScale), nearness);
+                float3 detailPosition = float3(
+                    dot(positionWS.xz, float2(0.8387, -0.5446)), positionWS.y, dot(positionWS.xz, float2(0.5446, 0.8387))) + 3.7;
+                half3 detailNormal = half3(
+                    dot(normalWS.xz, half2(0.8387, -0.5446)), normalWS.y, dot(normalWS.xz, half2(0.5446, 0.8387)));
+                half4 detail = lerp(neutral, ShardsTriplanarNoise(detailPosition, detailNormal, _WashScale * 0.37), nearness);
+                float2 macroUV = float2(dot(positionWS.xz, float2(0.9563, 0.2924)), dot(positionWS.xz, float2(-0.2924, 0.9563)))
+                    + positionWS.y * float2(0.37, 0.61);
+                half4 macro = SAMPLE_TEXTURE2D(_PaperNoise, sampler_PaperNoise, macroUV / (_WashScale * 4.7));
                 half grain = ShardsPaperGrain(input.positionCS);
+
+                half low = 0.5 + ((wash.r - 0.5) + (macro.r - 0.5)) * 0.75;
+                half low2 = 0.5 + ((wash.a - 0.5) + (macro.a - 0.5)) * 0.75;
 
                 // 明暗:宽过渡的半兰伯特,交界被中频噪声推得参差不齐。
                 Light mainLight = GetMainLight();
@@ -172,18 +191,18 @@ Shader "Shards/Watercolor"
                 half shadow = ShardsMainLightShadow(shadowPosition);
                 half lit = diffuse * shadow * ShardsMainLightPresence(mainLight.color);
 
-                // 颜料:两种颜料色之间的低频摆动,再叠顶部色渐变。
-                half variation = smoothstep(0.3, 0.7, wash.r + (detail.a - 0.5) * 0.35);
+                // 颜料:两种颜料色之间的低频摆动(湿画法的软过渡),再叠顶部色渐变。
+                half variation = smoothstep(0.2, 0.8, low + (detail.a - 0.5) * 0.2);
                 half3 pigment = lerp(_BaseColor.rgb, _WashColor.rgb, variation * _ColorVariation);
                 pigment = lerp(pigment, _TopColor.rgb, input.top * _TopBlend);
 
                 // 斑块(泥地、苔):低频噪声高处换成另一种颜料,边缘被中频噪声推得不齐。
-                half patchField = wash.a * 0.55 + detail.r * 0.3 + detail.b * 0.15;
+                half patchField = 0.5 + ((low2 - 0.5) * 0.7 + (detail.r - 0.5) * 0.2 + (detail.b - 0.5) * 0.1) * 1.6;
                 half patchEdge = 1.0 - _PatchCoverage;
-                half patchMask = smoothstep(patchEdge - 0.04, patchEdge + 0.04, patchField) * step(0.001, _PatchCoverage);
+                half patchMask = smoothstep(patchEdge - 0.035, patchEdge + 0.035, patchField) * step(0.001, _PatchCoverage);
                 pigment = lerp(pigment, _PatchColor.rgb, patchMask);
 
-                // 小色点(野花):只画在朝上的面上,泥地上没有。
+                // 小色点(野花):只画在朝上的面上,泥地上没有,远处淡出。
                 if (_FleckDensity > 0.001)
                 {
                     float cell = _FleckSize * 4.0;
@@ -195,8 +214,9 @@ Shader "Shards/Watercolor"
                     half exists = step(frac(random.x * 13.7 + random.y * 5.9), _FleckDensity);
                     float fleckDistance = length(frac(grid) - center) * cell;
                     half fleck = smoothstep(_FleckSize * 0.5, _FleckSize * 0.32, fleckDistance);
-                    fleck *= exists * (1.0 - patchMask) * saturate(normalWS.y * 4.0 - 2.5);
-                    pigment = lerp(pigment, pick < 0.55 ? _FleckColorA.rgb : _FleckColorB.rgb, fleck);
+                    fleck *= exists * (1.0 - patchMask) * saturate(normalWS.y * 4.0 - 2.5) * nearness;
+                    half3 fleckColor = pick < 0.5 ? _FleckColorA.rgb : (pick < 0.8 ? _FleckColorB.rgb : _FleckColorC.rgb);
+                    pigment = lerp(pigment, fleckColor, fleck);
                 }
 
                 half3 color = lerp(pigment * _ShadowTint.rgb, pigment * lightColor, lit);
@@ -206,17 +226,17 @@ Shader "Shards/Watercolor"
                 color *= 1.0 - edge * edge * _EdgeDarken;
 
                 // 浓淡不匀:浓处压深,淡处透出纸色。
-                half density = (wash.a - 0.5) * 2.0;
+                half density = (low2 - 0.5) * 2.0;
                 color *= 1.0 - max(density, 0.0) * _WashStrength;
                 half thin = saturate(-density + grain * 1.5);
                 color = lerp(color, _PaperColor.rgb, thin * _PaperShow);
 
-                // 回渗:等值线上一圈略深,圈内略浅。
-                half bloomField = detail.b + (wash.r - 0.5) * 0.4;
-                half bloomRing = saturate(1.0 - abs(bloomField - 0.62) * 22.0);
-                half bloomInside = smoothstep(0.62, 0.7, bloomField);
-                color *= 1.0 - bloomRing * _BloomStrength;
-                color = lerp(color, _PaperColor.rgb, bloomInside * _BloomStrength * 0.45);
+                // 回渗(水渍花):等值线上一圈略深,圈内略浅。
+                half bloomField = detail.b + (low - 0.5) * 0.4;
+                half bloomRing = saturate(1.0 - abs(bloomField - 0.66) * 10.0);
+                half bloomInside = smoothstep(0.66, 0.78, bloomField);
+                color *= 1.0 - bloomRing * bloomRing * _BloomStrength * 0.8;
+                color = lerp(color, _PaperColor.rgb, bloomInside * _BloomStrength * 0.5);
 
                 // 轮廓处颜料堆积。
                 half rim = 1.0 - saturate(dot(normalWS, viewWS));
@@ -227,9 +247,8 @@ Shader "Shards/Watercolor"
                 color *= 1.0 - grain * 2.0 * _PaperGrain;
 
                 // 远景洗向天际色(只在透视镜头下有意义)。
-                if (IsPerspectiveProjection())
+                if (perspective)
                 {
-                    float viewDistance = length(GetCurrentViewPosition() - positionWS);
                     half washAmount = saturate((viewDistance - _ShardsDistanceWashRange.x) * _ShardsDistanceWashRange.y);
                     color = lerp(color, _ShardsDistanceWashColor.rgb, washAmount * _ShardsDistanceWashColor.a * _DistanceWash);
                 }

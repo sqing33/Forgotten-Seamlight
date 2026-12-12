@@ -35,15 +35,15 @@ namespace Shards.Game.Rendering.Capture
             ScreenshotPoints.Register(new ReadabilityPoint(ReadabilityDark, "可读性元素在暗背景上(无主光、浓雾里的深色地面)。", false));
         }
 
-        /// <summary>参考图的构图:镜头在角色前下方约 20 度俯角,地平线落在画面上方。</summary>
+        /// <summary>参考图的构图:镜头在角色前方、略高,俯角约 16 度,地平线落在画面上方。</summary>
         public static void FrameThreeQuarter(Camera camera, StyleShowcase showcase)
         {
             camera.orthographic = false;
-            camera.fieldOfView = 52f;
+            camera.fieldOfView = 46f;
             camera.nearClipPlane = 0.3f;
             camera.farClipPlane = 1200f;
-            camera.transform.position = new Vector3(0.4f, 4.5f, -9.2f);
-            camera.transform.LookAt(new Vector3(0f, 1.15f, 0.6f));
+            camera.transform.position = new Vector3(0.5f, 3.35f, -7.6f);
+            camera.transform.LookAt(new Vector3(0.2f, 1.2f, 0.2f));
         }
 
         /// <summary>越肩镜头:在角色右后方、略高于肩,看向角色面朝的方向。</summary>
