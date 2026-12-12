@@ -12,7 +12,7 @@
 | 许可证 | **Unity Hub 保持运行并已登录**。批处理模式的许可证检查是连到 Hub 的许可证服务完成的 |
 | 终端 | PowerShell 7(`pwsh`) |
 
-全新克隆后不需要任何手工步骤:第一次运行下面任意一条命令时,Unity 会自己解析依赖包并重建 `game/Library/`(几分钟,之后每次启动约十秒)。
+全新克隆后不需要任何手工步骤:第一次运行下面任意一条命令时,Unity 会自己解析依赖包并重建 `game/Library/`(实测不到一分钟,之后每次启动约十秒)。
 
 ```powershell
 pwsh tools/unity.ps1 compile     # 编译检查
@@ -143,7 +143,7 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 
 ## Unity 6.7 批处理模式的实测记录(2026-12-12,6000.7.0f1)
 
-- **耗时**:从模板新建工程约 40 秒;`Library` 已建好时 `compile` / `editmode` / `playmode` / `screenshot` 各约 10 秒;首次构建约 45 秒;全新克隆后第一次 `compile`(重建 `Library`)见文末。
+- **耗时**:从模板新建工程约 40 秒;`Library` 已建好时 `compile` / `editmode` / `playmode` / `screenshot` 各约 10 秒;构建约 45 秒;全新克隆后第一次 `compile`(重建 `Library`)约 40–50 秒。
 - **工程锁**:编辑器(含批处理)打开工程期间独占 `game/Temp/UnityLockfile`,正常退出后文件被删除。脚本同时检查这个文件和命令行里带本工程路径的 `Unity.exe` 进程。
 - **`-runTests` 不能和 `-quit` 一起用**(文档明示):测试跑完编辑器自己退出;测试失败时退出码是 2。
 - **编译错误**:批处理模式下直接以退出码 1 结束,日志里有 `error CS…` 和 `Scripts have compiler errors`。
@@ -154,14 +154,18 @@ pwsh tools/unity.ps1 screenshot -Shot calibration -Seed 7
 - **着色器异步编译**:编辑器默认异步编译着色器变体,没编完的物体先用占位着色器画。截图运行期间用 `ShaderUtil.allowAsyncCompilation = false` 关掉。
 - **进入播放不重载域**:模板默认开启 Enter Play Mode Options(日志里是 `Entering Playmode with Reload Domain disabled`)。静态字段在编辑器里跨多次播放保留,所以运行时代码不要把可变状态放在静态字段里;全局服务都挂在启动对象上。
 - **已废弃的接口**:`Object.FindFirstObjectByType` 在 6.7 已标记废弃,用 `FindAnyObjectByType`。
-- **包签名**:6.7 新建的工程默认使用 `TrustedOnly` 的包安全策略(`ProjectSettings/PackageManager.policy`),只接受有签名的注册表与压缩包形式的包;本工程用到的 Unity 官方包都满足。
-- **编辑器会改写设置资产**:第一次用 URP 17.7 打开、第一次构建之后,`Assets/Settings/` 与 `ProjectSettings/` 下的若干资产被 Unity 升级了序列化内容。这类由 Unity 写出的变化直接提交即可。
+- **包签名**:6.7 新建的工程默认使用 `TrustedOnly` 的包安全策略(`ProjectSettings/PackageManager.policy`),只接受有签名的注册表与压缩包形式的包;本工程用到的 Unity 官方包都满足。放在 `game/Packages/` 下的嵌入式包不受这条策略限制(用一个未签名的嵌入式包实测通过)。
+- **嵌入式包的测试**:嵌入式包里的测试程序集不用在 `manifest.json` 里登记 `testables`,`editmode` 会直接发现并运行它们。Unity 第一次导入嵌入式包时会为其中每个文件和文件夹生成 `.meta`,并在 `packages-lock.json` 里加一条 `"source": "embedded"` 的记录,这些都要入库。
+- **编辑器会改写设置资产**:第一次用 URP 17.7 打开、第一次构建之后,`Assets/Settings/` 与 `ProjectSettings/` 下的若干资产被 Unity 升级了序列化内容,这类变化已经入库。例外是 URP 的全局设置资产:构建期间它会带着 `m_RuntimeSettings` 清单写盘,构建之外这份清单是空的;`BuildScript` 在构建后重新保存它,所以构建不会在工作区留下改动。
+- **换行符**:Unity 写出的文本资产用 LF。`.gitattributes` 已为 `*.asset`、`*.unity`、`*.prefab`、`*.mat`、`*.meta`、`*.asmdef`、`*.inputactions` 指定 `eol=lf`,否则在 `core.autocrlf=true` 的机器上会出现只有换行符不同的改动。
 
 ## 全新克隆后的首次运行
 
-第一次运行会重建 `game/Library/`(解析并导入依赖包、编译脚本、导入资产),耗时明显长于日常。实测数值:
+第一次运行会重建 `game/Library/`(解析并导入依赖包、编译脚本、导入资产)。2026-12-12 在开发机上用全新克隆实测两次:
 
-| 步骤 | 用时 |
-|---|---|
-| 第一次 `compile`(重建 `Library`) | 待实测 |
-| 随后的 `editmode` | 待实测 |
+| 步骤 | 用时 | 结果 |
+|---|---|---|
+| 第一次 `pwsh tools/unity.ps1 compile`(重建 `Library`) | 39–51 秒 | 退出码 0 |
+| 随后的 `pwsh tools/unity.ps1 editmode` | 7–8 秒 | 11 项全部通过,退出码 0 |
+
+两条命令跑完后 `git status` 是干净的。
