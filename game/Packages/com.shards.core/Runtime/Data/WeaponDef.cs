@@ -1,4 +1,3 @@
-using System;
 using Newtonsoft.Json;
 using Shards.Core.Combat;
 using Shards.Core.Localization;
@@ -184,8 +183,8 @@ namespace Shards.Core.Data
         /// <summary>枪的一发普攻的时间轴,射速由它的总时长决定。</summary>
         public AttackTimelineDef Shot { get; set; }
 
-        /// <summary>枪的热量参数。</summary>
-        public HeatDef Heat { get; set; }
+        /// <summary>枪的弹匣参数。</summary>
+        public MagazineDef Magazine { get; set; }
 
         /// <summary>枪的普攻子弹。</summary>
         public ProjectileDef Projectile { get; set; }
@@ -273,13 +272,13 @@ namespace Shards.Core.Data
                     Shot.Validate(issues, "shot");
                 }
 
-                if (Heat == null)
+                if (Magazine == null)
                 {
-                    issues.Invalid("heat", "枪必须有热量参数");
+                    issues.Invalid("magazine", "枪必须有弹匣参数");
                 }
                 else
                 {
-                    Heat.Validate(issues, "heat");
+                    Magazine.Validate(issues, "magazine");
                 }
 
                 if (Projectile == null)
@@ -315,7 +314,7 @@ namespace Shards.Core.Data
         /// 说明文本可以引用的参数:values 里的全部数值,加上从通用字段算出来的这些:
         /// baseDamage、skillCooldown、skillDamageScale、skillLunge;
         /// 剑另有 comboStages、finisherDamageScale;
-        /// 枪另有 shotsPerSecond、shotsToOverheat、overheatDuration、skillPierce、aimWeakPointMultiplier、aimMoveSpeedScale。
+        /// 枪另有 shotsPerSecond、magazineCapacity、reloadDuration、skillPierce、aimWeakPointMultiplier、aimMoveSpeedScale。
         /// </summary>
         public override LocArgs CreateLocArgs()
         {
@@ -351,13 +350,10 @@ namespace Shards.Core.Data
                 args["shotsPerSecond"] = 1f / Shot.TotalDuration;
             }
 
-            if (Heat != null)
+            if (Magazine != null)
             {
-                args["overheatDuration"] = Heat.OverheatDuration;
-                if (Heat.HeatPerShot > 0f)
-                {
-                    args["shotsToOverheat"] = (int)Math.Ceiling(Heat.MaxHeat / Heat.HeatPerShot);
-                }
+                args["magazineCapacity"] = Magazine.Capacity;
+                args["reloadDuration"] = Magazine.ReloadDuration;
             }
 
             if (Aim != null)

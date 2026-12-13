@@ -333,6 +333,18 @@ namespace Shards.Core.Weapons
             return Held.Combo.Press();
         }
 
+        /// <summary>手持枪时可在射击收招期间换弹,不打断当前动作或瞄准。</summary>
+        public bool TryReload()
+        {
+            if (!CanAttack || Held.Gun == null)
+            {
+                return false;
+            }
+
+            Held.SyncDerived();
+            return Held.Gun.Magazine.TryReload();
+        }
+
         /// <summary>按下专属动作键:持剑时格挡(支持弹反),持枪时进入瞄准。换武动作中无效。</summary>
         public bool BeginSpecial()
         {
@@ -450,7 +462,7 @@ namespace Shards.Core.Weapons
             _dropped.Clear();
         }
 
-        /// <summary>经过 dt 秒游戏时间:推进换武动作和每一把武器的状态(收起的枪照常散热)。</summary>
+        /// <summary>经过 dt 秒游戏时间:推进换武动作和每一把武器的状态(收起的枪继续换弹)。</summary>
         internal void Tick(float dt)
         {
             if (!(dt > 0f))
@@ -588,7 +600,7 @@ namespace Shards.Core.Weapons
         public WeaponInstance Held { get; }
     }
 
-    /// <summary>手持的武器变了。界面据此更新手持武器、热量指示等;表现层据此更换手持模型。</summary>
+    /// <summary>手持的武器变了。界面据此更新手持武器、弹匣指示等;表现层据此更换手持模型。</summary>
     public sealed class HeldWeaponChangedEvent
     {
         public HeldWeaponChangedEvent(WeaponInstance previous, WeaponInstance current)

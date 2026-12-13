@@ -153,7 +153,7 @@ namespace Shards.Core.Tests.Build
                 + Weapon(Sword, "sword", 20, @"""combo"": " + WeaponFixtures.SwordComboJson + @", ""skill"": " + swordSkill)
                 + "," + Weapon(Rapier, "sword", 14, @"""combo"": " + rapierCombo + @", ""skill"": " + rapierSkill)
                 + "," + Weapon(Gun, "gun", 6,
-                    @"""shot"": " + WeaponFixtures.GunShotJson + @", ""heat"": " + WeaponFixtures.GunHeatJson
+                    @"""shot"": " + WeaponFixtures.GunShotJson + @", ""magazine"": " + WeaponFixtures.GunMagazineJson
                     + @", ""projectile"": { ""visual"": ""bullet"", ""speed"": 60, ""range"": 30, ""radius"": 0.05 }"
                     + @", ""spread"": 2, ""aim"": { ""weakPointDamageMultiplier"": 1.5, ""moveSpeedScale"": 0.5, ""spreadScale"": 0.25 }"
                     + @", ""skill"": " + gunSkill)

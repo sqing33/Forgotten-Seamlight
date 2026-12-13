@@ -312,9 +312,9 @@ namespace Shards.Core.Weapons
                 info.Add(WeaponStatKeys.DamagePerSecond, damage * def.Shot.DamageScale / interval, false);
             }
 
-            if (def.Heat != null && def.Heat.HeatPerShot > 0f)
+            if (def.Magazine != null)
             {
-                info.Add(WeaponStatKeys.ShotsToOverheat, (float)Math.Ceiling(def.Heat.MaxHeat / def.Heat.HeatPerShot), false);
+                info.Add(WeaponStatKeys.MagazineCapacity, def.Magazine.Capacity, false);
             }
 
             info.Add(WeaponStatKeys.SkillDamage, damage * def.Skill.Timeline.DamageScale, false);

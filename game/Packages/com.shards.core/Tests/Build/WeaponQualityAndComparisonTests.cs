@@ -179,7 +179,7 @@ namespace Shards.Core.Tests.Build
             Assert.AreEqual(StatVerdict.Higher, comparison.GetRow(WeaponStatKeys.AttackRate).Verdict);
             Assert.IsNotNull(comparison.GetRow(WeaponStatKeys.DamagePerSecond));
             Assert.IsNotNull(comparison.GetRow(WeaponStatKeys.SkillDamage));
-            Assert.IsNull(comparison.GetRow(WeaponStatKeys.ShotsToOverheat), "剑没有热量这一项");
+            Assert.IsNull(comparison.GetRow(WeaponStatKeys.MagazineCapacity), "剑没有弹匣容量这一项");
         }
 
         [Test]
@@ -204,7 +204,7 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 枪的基础数值包含射速与过热前可连射的发数()
+        public void 枪的基础数值包含射速与弹匣容量()
         {
             WeaponInstance gun = _weapons.Create(BuildFixtures.Gun, Rarity.Common);
 
@@ -212,7 +212,7 @@ namespace Shards.Core.Tests.Build
 
             Assert.AreEqual(1f / gun.Def.Shot.TotalDuration, info.GetStat(WeaponStatKeys.AttackRate).Value, 1e-3f);
             Assert.AreEqual(gun.Def.BaseDamage * gun.Def.Shot.DamageScale / gun.Def.Shot.TotalDuration, info.GetStat(WeaponStatKeys.DamagePerSecond).Value, 1e-3f);
-            Assert.AreEqual(System.Math.Ceiling(gun.Def.Heat.MaxHeat / gun.Def.Heat.HeatPerShot), info.GetStat(WeaponStatKeys.ShotsToOverheat).Value, 1e-3f);
+            Assert.AreEqual(gun.Def.Magazine.Capacity, info.GetStat(WeaponStatKeys.MagazineCapacity).Value, 1e-3f);
             Assert.AreEqual(gun.Def.BaseDamage * gun.Def.Skill.Timeline.DamageScale, info.GetStat(WeaponStatKeys.SkillDamage).Value, 1e-3f);
             Assert.IsNull(info.GetStat(WeaponStatKeys.ComboStages));
             Assert.AreEqual("weapon.type.gun", info.TypeNameKey);
@@ -259,8 +259,8 @@ namespace Shards.Core.Tests.Build
         {
             string weapons = BuildFixtures.Source().ReadText("weapons.json");
 
-            string gunWithoutHeat = BuildFixtures.Mutate(weapons, root => BuildFixtures.Entry(root, BuildFixtures.Gun).Remove("heat"));
-            Assert.IsTrue(HasIssue(Load(BuildFixtures.Source().Set("weapons.json", gunWithoutHeat)), "heat"));
+            string gunWithoutMagazine = BuildFixtures.Mutate(weapons, root => BuildFixtures.Entry(root, BuildFixtures.Gun).Remove("magazine"));
+            Assert.IsTrue(HasIssue(Load(BuildFixtures.Source().Set("weapons.json", gunWithoutMagazine)), "magazine"));
 
             string gunWithoutAim = BuildFixtures.Mutate(weapons, root => BuildFixtures.Entry(root, BuildFixtures.Gun).Remove("aim"));
             Assert.IsTrue(HasIssue(Load(BuildFixtures.Source().Set("weapons.json", gunWithoutAim)), "aim"));

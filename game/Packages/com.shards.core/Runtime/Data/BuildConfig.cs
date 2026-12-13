@@ -257,14 +257,14 @@ namespace Shards.Core.Data
         /// <summary>普攻每秒出手次数。</summary>
         public const string AttackRate = "attackRate";
 
-        /// <summary>普攻每秒伤害(持续输出,不计过热)。</summary>
+        /// <summary>普攻每秒伤害(不计换弹时间)。</summary>
         public const string DamagePerSecond = "dps";
 
         /// <summary>连击段数(剑)。</summary>
         public const string ComboStages = "comboStages";
 
-        /// <summary>连续射击多少发后过热(枪)。</summary>
-        public const string ShotsToOverheat = "shotsToOverheat";
+        /// <summary>弹匣容量(枪)。</summary>
+        public const string MagazineCapacity = "magazineCapacity";
 
         /// <summary>武器技能的伤害。</summary>
         public const string SkillDamage = "skillDamage";
@@ -277,7 +277,7 @@ namespace Shards.Core.Data
 
         public static readonly string[] All =
         {
-            Damage, AttackRate, DamagePerSecond, ComboStages, ShotsToOverheat, SkillDamage, SkillCooldown, ModSlots,
+            Damage, AttackRate, DamagePerSecond, ComboStages, MagazineCapacity, SkillDamage, SkillCooldown, ModSlots,
         };
 
         /// <summary>比较项名称的本地化键,例如 weapon.stat.damage。</summary>

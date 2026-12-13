@@ -8,82 +8,133 @@ using UnityEngine.TestTools;
 
 namespace Shards.Tests
 {
-    /// <summary>
-    /// 任务 8.4:枪——按住连射与热量、按住瞄准(精度与弱点伤害提高、移动减速)、可穿透的蓄能弹,以及步枪与手炮两把枪。
-    /// 对应 weapons 规格"枪"的四个场景。
-    /// </summary>
+    /// <summary>枪的弹匣、换弹、瞄准、蓄能弹穿透以及步枪与手炮的差异。</summary>
     public sealed class GunWeaponTests : WeaponCombatTestBase
     {
-        /// <summary>
-        /// weapons"枪"/场景"过热后强制冷却":持续按住普攻直到热量达到上限,枪停止射击并进入强制冷却,冷却结束前不能射击。
-        /// </summary>
         [UnityTest]
-        public IEnumerator Rifle_HeldUntilOverheated_StopsFiringAndCannotShootUntilTheForcedCooldownEnds()
+        public IEnumerator Rifle_HeldThroughTwoEmptyMagazines_AutoReloadsAndKeepsFiring()
         {
             yield return SpawnArmed("weapon.rifle");
             var rifle = Weapons.Held;
-            var heat = rifle.Gun.Heat;
-            var dummy = DummyInFront(6f);
+            var magazine = rifle.Gun.Magazine;
+            var dummy = DummyInFront(2.5f);
             var shots = 0;
-            var overheated = 0;
             Combat.Bus.Subscribe<ShotFiredEvent>(_ => shots++, this);
-            Combat.Bus.Subscribe<GunOverheatedEvent>(_ => overheated++, this);
+            Assert.That(magazine.Capacity, Is.EqualTo(17));
+            Assert.That(magazine.Remaining, Is.EqualTo(magazine.Capacity));
 
             Press(Mouse.leftButton);
-            for (var i = 0; i < 1200 && !heat.IsOverheated; i++)
+            for (var round = 1; round <= 2; round++)
+            {
+                var expectedShots = round * magazine.Capacity;
+                for (var i = 0; i < 600 && !magazine.IsReloading; i++)
+                {
+                    yield return null;
+                    Assert.That(magazine.Remaining, Is.EqualTo(expectedShots - shots), "每发普攻只消耗一发子弹。");
+                }
+
+                Assert.That(shots, Is.EqualTo(expectedShots), "打完一整匣才换弹。");
+                Assert.That(magazine.Remaining, Is.Zero);
+                Assert.That(magazine.IsReloading, Is.True);
+                Assert.That(magazine.ReloadRemaining, Is.EqualTo(2f).Within(FrameSeconds * 2f));
+                yield return WaitGameSeconds(1.8f);
+                Assert.That(magazine.IsReloading, Is.True);
+                Assert.That(magazine.Remaining, Is.Zero);
+                Assert.That(shots, Is.EqualTo(expectedShots), "换弹期间按住普攻也不能射击。");
+
+                // 换弹完成的同一帧就可能开火，直接等下一发，避免依赖满匣持续一帧。
+                for (var i = 0; i < 30 && shots == expectedShots; i++)
+                {
+                    yield return null;
+                }
+
+                Assert.That(magazine.IsReloading, Is.False);
+                Assert.That(shots, Is.EqualTo(expectedShots + 1), "无需松开再按，补满后继续射击。");
+                Assert.That(magazine.Remaining, Is.EqualTo(magazine.Capacity - 1));
+            }
+
+            Release(Mouse.leftButton);
+            yield return WaitFrames(2);
+            Assert.That(dummy.DamagingHits, Is.GreaterThan(0), "普攻发出的子弹实际命中靶子。");
+        }
+
+        [UnityTest]
+        public IEnumerator Rifle_HalfMagazine_StaysPartialUntilTKeyReloadsIt()
+        {
+            yield return SpawnArmed("weapon.rifle");
+            var magazine = Weapons.Held.Gun.Magazine;
+            var shots = 0;
+            Combat.Bus.Subscribe<ShotFiredEvent>(_ => shots++, this);
+            Press(Mouse.leftButton);
+            for (var i = 0; i < 300 && shots < 8; i++)
             {
                 yield return null;
             }
 
-            Assert.That(heat.IsOverheated, Is.True, "持续连射应该把热量打满并进入强制冷却。");
-            Assert.That(overheated, Is.EqualTo(1));
-            Assert.That(heat.Fraction, Is.EqualTo(1f).Within(0.001f), "热量顶到上限。");
-            Assert.That(shots, Is.GreaterThanOrEqualTo(2), "过热之前打出了好几发。");
-
-            // 冷却期间按着不发火,也不能发射。
-            var shotsAtOverheat = shots;
-            var heatAtOverheat = heat.Heat;
-            yield return WaitGameSeconds(0.4f);
-            Assert.That(shots, Is.EqualTo(shotsAtOverheat), "强制冷却期间按着也不射击。");
-            Assert.That(heat.Heat, Is.LessThan(heatAtOverheat), "强制冷却期间热量在往下掉。");
-            Assert.That(heat.CanFire, Is.False);
-            Assert.That(dummy.DamagingHits, Is.LessThanOrEqualTo(shotsAtOverheat));
-
-            // 冷却结束:恢复射击。
-            yield return WaitGameSeconds(rifle.Def.Heat.OverheatDuration + FrameSeconds * 3f);
-            Assert.That(heat.IsOverheated, Is.False, "强制冷却结束。");
-            var shotsAfterCooldown = shots;
-            yield return WaitGameSeconds(0.3f);
-            Assert.That(shots, Is.GreaterThan(shotsAfterCooldown), "冷却结束之后按住又继续射击。");
             Release(Mouse.leftButton);
             yield return WaitFrames(2);
+            Assert.That(shots, Is.EqualTo(8));
+            Assert.That(magazine.Remaining, Is.EqualTo(9));
+            Assert.That(magazine.IsReloading, Is.False);
+            yield return WaitGameSeconds(3f);
+            Assert.That(magazine.Remaining, Is.EqualTo(9), "停火超过一次换弹时长也不会自动补弹。");
+            Assert.That(magazine.IsReloading, Is.False);
+
+            yield return Tap(Keyboard.tKey);
+            Assert.That(magazine.IsReloading, Is.True);
+            Assert.That(magazine.ReloadRemaining, Is.EqualTo(2f).Within(FrameSeconds * 4f));
+            yield return WaitGameSeconds(1f);
+            Assert.That(magazine.Remaining, Is.EqualTo(9), "手动换弹完成前保留原弹量。");
+            Assert.That(magazine.IsReloading, Is.True);
+            yield return WaitGameSeconds(1f + FrameSeconds * 3f);
+            Assert.That(magazine.IsReloading, Is.False);
+            Assert.That(magazine.Remaining, Is.EqualTo(magazine.Capacity));
+            Assert.That(shots, Is.EqualTo(8));
         }
 
-        /// <summary>
-        /// weapons"枪"/场景"停火散热":热量未满时停止射击,热量随时间降低。
-        /// </summary>
         [UnityTest]
-        public IEnumerator Rifle_ReleasedBeforeOverheating_CoolsDownOverTime()
+        public IEnumerator HandCannon_ReloadContinuesWhileHolstered()
+        {
+            yield return SpawnArmed("weapon.hand_cannon");
+            var cannon = Weapons.Held;
+            var magazine = cannon.Gun.Magazine;
+            var rifle = Weapons.Give("weapon.rifle");
+            yield return SingleShot(cannon);
+            Assert.That(magazine.Remaining, Is.EqualTo(4));
+            Assert.That(Weapons.Inventory.TryReload(), Is.True);
+            Assert.That(magazine.ReloadRemaining, Is.EqualTo(2.5f).Within(FrameSeconds));
+            Assert.That(Weapons.Inventory.SwitchTo(rifle.SlotIndex), Is.True);
+            yield return WaitGameSeconds(Weapons.Inventory.SwapDuration + FrameSeconds * 3f);
+            Assert.That(Weapons.Held, Is.SameAs(rifle));
+            Assert.That(magazine.IsReloading, Is.True);
+            var remaining = magazine.ReloadRemaining;
+            yield return WaitGameSeconds(remaining + FrameSeconds * 3f);
+            Assert.That(Weapons.Held, Is.SameAs(rifle));
+            Assert.That(magazine.IsReloading, Is.False);
+            Assert.That(magazine.Remaining, Is.EqualTo(5), "收起的手炮继续换弹，无需切回来。");
+        }
+
+        [UnityTest]
+        public IEnumerator Rifle_PauseFreezesReload_ResumeCompletesIt()
         {
             yield return SpawnArmed("weapon.rifle");
-            var heat = Weapons.Held.Gun.Heat;
-            DummyInFront(6f);
+            var rifle = Weapons.Held;
+            var magazine = rifle.Gun.Magazine;
+            yield return SingleShot(rifle);
+            yield return Tap(Keyboard.tKey);
+            yield return WaitGameSeconds(0.5f);
+            Assert.That(magazine.IsReloading, Is.True);
+            var remaining = magazine.ReloadRemaining;
+            using (Bootstrap.TimeControl.RequestPause("test"))
+            {
+                yield return WaitFrames(30);
+                Assert.That(magazine.ReloadRemaining, Is.EqualTo(remaining).Within(0.001f));
+                Assert.That(magazine.Remaining, Is.EqualTo(16));
+            }
 
-            Press(Mouse.leftButton);
-            yield return WaitGameSeconds(0.45f);
-            Release(Mouse.leftButton);
-            yield return null;
-
-            var heatAfterFiring = heat.Heat;
-            Assert.That(heatAfterFiring, Is.GreaterThan(0f), "开过枪,热量大于零。");
-            Assert.That(heat.IsOverheated, Is.False, "还不到过热。");
-
-            yield return WaitGameSeconds(Weapons.Held.Def.Heat.CoolDelay + 0.3f);
-            Assert.That(heat.Heat, Is.LessThan(heatAfterFiring), "停火之后热量降低。");
-
-            // 一直等下去会完全散掉。
-            yield return WaitGameSeconds(3f);
-            Assert.That(heat.Heat, Is.Zero.Within(0.001f), "热量最终归零。");
+            yield return WaitGameSeconds(remaining + FrameSeconds * 3f);
+            Assert.That(magazine.IsReloading, Is.False);
+            Assert.That(magazine.Remaining, Is.EqualTo(magazine.Capacity));
         }
 
         /// <summary>
@@ -192,13 +243,14 @@ namespace Shards.Tests
             Assert.That(third.DamagingHits, Is.EqualTo(1), "第三个敌人也被命中。");
             Assert.That(offLine.Hits, Is.Empty, "不在一条线上的敌人不受影响。");
             Assert.That(gun.SkillCooldown.IsReady, Is.False, "武器技能进入冷却。");
+            Assert.That(gun.Gun.Magazine.Remaining, Is.EqualTo(gun.Gun.Magazine.Capacity), "蓄能弹不消耗普攻弹药。");
         }
 
         /// <summary>
-        /// weapons"同类型的不同武器":步枪与手炮都是枪,共享瞄准这个专属动作,但射速、单发伤害与热量不同。
+        /// weapons"同类型的不同武器":步枪与手炮都是枪,共享瞄准这个专属动作,但射速、单发伤害与弹匣不同。
         /// </summary>
         [UnityTest]
-        public IEnumerator RifleAndHandCannon_ShareTheAimSpecial_ButTheirShotsAndHeatDiffer()
+        public IEnumerator RifleAndHandCannon_ShareTheAimSpecial_ButTheirShotsAndMagazinesDiffer()
         {
             yield return SpawnArmed("weapon.rifle");
             var rifle = Weapons.Held;
@@ -209,7 +261,10 @@ namespace Shards.Tests
             Assert.That(cannon.Def.SpecialDescKey, Is.EqualTo(rifle.Def.SpecialDescKey), "同类型共享专属动作的说明(都是瞄准)。");
             Assert.That(cannon.Def.Shot.TotalDuration, Is.GreaterThan(rifle.Def.Shot.TotalDuration), "手炮射速更低。");
             Assert.That(cannon.Def.BaseDamage, Is.GreaterThan(rifle.Def.BaseDamage), "手炮单发伤害更高。");
-            Assert.That(cannon.Def.Heat.HeatPerShot, Is.GreaterThan(rifle.Def.Heat.HeatPerShot), "手炮每发热量更高。");
+            Assert.That(rifle.Def.Magazine.Capacity, Is.EqualTo(17));
+            Assert.That(rifle.Def.Magazine.ReloadDuration, Is.EqualTo(2f));
+            Assert.That(cannon.Def.Magazine.Capacity, Is.EqualTo(5));
+            Assert.That(cannon.Def.Magazine.ReloadDuration, Is.EqualTo(2.5f));
 
             Assert.That(Weapons.Inventory.SwitchTo(cannon.SlotIndex), Is.True);
             yield return WaitGameSeconds(Weapons.Inventory.SwapDuration + FrameSeconds * 3f);

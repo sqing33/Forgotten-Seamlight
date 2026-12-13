@@ -47,8 +47,8 @@ namespace Shards.Core.Tests.Combat
             ""shape"": { ""kind"": ""line"", ""length"": 30, ""radius"": 0.05 }
         }";
 
-        public const string GunHeatJson = @"{
-            ""maxHeat"": 100, ""heatPerShot"": 8, ""coolDelay"": 0.4, ""coolPerSecond"": 40, ""overheatDuration"": 2
+        public const string GunMagazineJson = @"{
+            ""capacity"": 17, ""reloadDuration"": 2
         }";
 
         public static T Parse<T>(string json)
@@ -66,9 +66,9 @@ namespace Shards.Core.Tests.Combat
             return Parse<AttackTimelineDef>(GunShotJson);
         }
 
-        public static HeatDef GunHeat()
+        public static MagazineDef GunMagazine()
         {
-            return Parse<HeatDef>(GunHeatJson);
+            return Parse<MagazineDef>(GunMagazineJson);
         }
 
         public static List<ContentIssue> Validate(System.Action<ContentIssueReporter> validate)
@@ -540,178 +540,111 @@ namespace Shards.Core.Tests.Combat
         }
     }
 
-    /// <summary>任务 2.8:枪的热量模型。场景出自 weapons 规格"枪"。</summary>
-    public class GunHeatTests
+    public class GunMagazineTests
     {
         private const float Frame = WeaponFixtures.Frame;
-
-        private CombatContext _combat;
         private CombatUnit _player;
-        private HeatDef _heatDef;
         private GunFireController _gun;
+        private MagazineState _magazine;
         private List<ShotFiredEvent> _shots;
 
         [SetUp]
         public void SetUp()
         {
-            _combat = TestData.NewCombat(810UL);
-            _player = _combat.CreatePlayer("player", 100f);
-            _heatDef = WeaponFixtures.GunHeat();
-            _gun = new GunFireController(_player, WeaponFixtures.GunShot(), _heatDef);
+            CombatContext combat = TestData.NewCombat(810UL);
+            _player = combat.CreatePlayer("player", 100f);
+            _gun = new GunFireController(_player, WeaponFixtures.GunShot(), WeaponFixtures.GunMagazine());
+            _magazine = _gun.Magazine;
             _shots = new List<ShotFiredEvent>();
-            _combat.Bus.Subscribe<ShotFiredEvent>(_shots.Add);
-        }
-
-        private void Hold(float seconds, bool triggerHeld)
-        {
-            int frames = (int)System.Math.Round(seconds / Frame);
-            for (int i = 0; i < frames; i++)
-            {
-                _gun.Tick(Frame, triggerHeld);
-                _player.Tick(Frame);
-            }
+            combat.Bus.Subscribe<ShotFiredEvent>(_shots.Add);
         }
 
         [Test]
-        public void 场景_过热后强制冷却_持续按住普攻直到热量达到上限()
+        public void 满匣起步_每枪消耗一发_打空自动换弹_持续按住继续连射()
         {
-            var overheated = new List<GunOverheatedEvent>();
-            var cooled = new List<GunCooledEvent>();
-            _combat.Bus.Subscribe<GunOverheatedEvent>(overheated.Add);
-            _combat.Bus.Subscribe<GunCooledEvent>(cooled.Add);
-
-            // 持续按住普攻:连续射击,热量一路累积。
-            float time = 0f;
-            float previousHeat = 0f;
-            while (!_gun.Heat.IsOverheated && time < 20f)
+            int capacity = _magazine.Capacity;
+            Assert.AreEqual(capacity, _magazine.Remaining);
+            Assert.IsFalse(_magazine.TryReload());
+            for (int shot = 1; shot <= capacity; shot++)
             {
-                _gun.Tick(Frame, true);
-                Assert.IsTrue(_gun.Heat.Heat >= previousHeat, "连续射击期间热量只增不减");
-                previousHeat = _gun.Heat.Heat;
-                time += Frame;
+                Assert.IsTrue(_gun.Tick(_gun.Shot.TotalDuration, true));
+                Assert.AreEqual(capacity - shot, _magazine.Remaining);
+                Assert.AreEqual(shot, _shots.Count);
+                Assert.AreEqual((float)shot / capacity, _shots[shot - 1].MagazineSpentFraction, 1e-6f);
             }
 
-            // 热量达到上限:枪停止射击并进入强制冷却。
-            Assert.IsTrue(_gun.Heat.IsOverheated);
-            Assert.AreEqual(1, overheated.Count);
-            Assert.AreEqual(1f, _gun.Heat.Fraction, 1e-5f);
-            int shotsUntilOverheat = (int)System.Math.Ceiling(_heatDef.MaxHeat / _heatDef.HeatPerShot);
-            Assert.AreEqual(shotsUntilOverheat, _shots.Count, "连续射击了若干发才过热");
-            Assert.IsFalse(_gun.Heat.CanFire);
-            Assert.IsFalse(_gun.Heat.TryAddShot());
-
-            // 冷却结束前继续按着也不能射击。
-            Hold(_heatDef.OverheatDuration - 0.1f, true);
-            Assert.AreEqual(shotsUntilOverheat, _shots.Count, "强制冷却期间一发都没有射出");
-            Assert.IsTrue(_gun.Heat.IsOverheated);
-            Assert.AreEqual(0, cooled.Count);
-
-            // 冷却结束:可以再次射击。
-            Hold(0.3f, true);
-            Assert.IsFalse(_gun.Heat.IsOverheated);
-            Assert.AreEqual(1, cooled.Count);
-            Assert.IsTrue(_shots.Count > shotsUntilOverheat, "冷却结束后恢复射击");
+            Assert.IsTrue(_magazine.IsReloading);
+            Assert.AreEqual(_magazine.Def.ReloadDuration, _magazine.ReloadRemaining);
+            Assert.IsFalse(_magazine.TryFire());
+            Assert.IsFalse(_gun.Tick(_magazine.Def.ReloadDuration - 0.25f, true));
+            Assert.AreEqual(capacity, _shots.Count);
+            Assert.AreEqual(0, _magazine.Remaining);
+            Assert.IsTrue(_gun.Tick(0.25f, true));
+            Assert.AreEqual(capacity + 1, _shots.Count);
+            Assert.AreEqual(capacity - 1, _magazine.Remaining);
+            Assert.AreEqual(1f / capacity, _shots[capacity].MagazineSpentFraction, 1e-6f);
+            Assert.IsFalse(_magazine.IsReloading);
         }
 
         [Test]
-        public void 场景_停火散热_热量未满时停止射击热量随时间降低()
+        public void 普攻收招和暂停时不扣弹_闲置不补弹_手动换弹不重复计时()
         {
-            // 打几枪,热量未满。
-            Hold(0.5f, true);
-            float heatAtRelease = _gun.Heat.Heat;
-            Assert.IsTrue(heatAtRelease > 0f && heatAtRelease < _heatDef.MaxHeat);
-            Assert.IsFalse(_gun.Heat.IsOverheated);
-            int shots = _shots.Count;
-
-            // 停止射击:过了散热延迟之后热量开始降低。
-            Hold(_heatDef.CoolDelay + 0.5f, false);
-            float later = _gun.Heat.Heat;
-            Assert.IsTrue(later < heatAtRelease, "热量随时间降低");
-            Assert.AreEqual(shots, _shots.Count);
-
-            Hold(0.25f, false);
-            Assert.IsTrue(_gun.Heat.Heat < later, "继续降低");
-
-            // 足够久之后回到零,不会降到负数。
-            Hold(_heatDef.MaxHeat / _heatDef.CoolPerSecond + 1f, false);
-            Assert.AreEqual(0f, _gun.Heat.Heat);
-            Assert.AreEqual(0f, _gun.Heat.Fraction);
+            Assert.IsFalse(_gun.Tick(0f, true));
+            Assert.IsTrue(_gun.Tick(Frame, true));
+            Assert.IsFalse(_gun.Tick(Frame, true));
+            _gun.Tick(10f, false);
+            Assert.AreEqual(_magazine.Capacity - 1, _magazine.Remaining);
+            Assert.IsTrue(_magazine.TryReload());
+            Assert.IsFalse(_gun.Tick(0.5f, true));
+            Assert.IsFalse(_magazine.TryReload());
+            Assert.IsFalse(_gun.Tick(0f, true));
+            Assert.AreEqual(_magazine.Def.ReloadDuration - 0.5f, _magazine.ReloadRemaining);
+            Assert.AreEqual(_magazine.Capacity - 1, _magazine.Remaining);
+            _gun.Tick(_magazine.ReloadRemaining, false);
+            Assert.AreEqual(0f, _magazine.ReloadRemaining);
+            Assert.AreEqual(_magazine.Capacity, _magazine.Remaining);
+            Assert.AreEqual(1, _shots.Count);
         }
 
-        [Test]
-        public void 按住时按时间轴的总时长连续射击_每一枪累积固定的热量()
+        [TestCase(2f, 100)]
+        [TestCase(2.5f, 125)]
+        public void 固定步长下换弹到时当帧续射(float duration, int frames)
         {
-            Hold(1f, true);
-
-            // 一枪的时间轴总长 0.125 秒:1 秒内 8 发左右。
-            Assert.IsTrue(_shots.Count >= 7 && _shots.Count <= 9, "1 秒内射出 " + _shots.Count + " 发");
-            Assert.AreEqual(_shots.Count * _heatDef.HeatPerShot, _gun.Heat.Heat, 1e-3f, "射击间隔短于散热延迟,期间不散热");
-            Assert.AreEqual(0f, _shots[0].HeatFractionBefore, 1e-6f);
-            Assert.IsTrue(_shots[_shots.Count - 1].HeatFractionBefore > _shots[1].HeatFractionBefore, "事件里带着开枪前的热量比例");
-            Assert.AreNotEqual(_shots[0].AttackId, _shots[1].AttackId, "每一枪有自己的攻击编号");
-        }
-
-        [Test]
-        public void 收起的枪照常散热_散热倍率加快散热()
-        {
-            Hold(0.5f, true);
-            float heat = _gun.Heat.Heat;
-
-            // 切到别的武器:不再按住,但热量状态照常随时间推进。
-            var normal = new HeatState(_heatDef, null);
-            var fast = new HeatState(_heatDef, null) { CoolRateScale = 2f };
-            for (int i = 0; i < 4; i++)
+            var def = new MagazineDef { Capacity = 2, ReloadDuration = duration };
+            var gun = new GunFireController(_player, WeaponFixtures.GunShot(), def);
+            Assert.IsTrue(gun.Tick(0.02f, true));
+            Assert.IsTrue(gun.Magazine.TryReload());
+            for (int i = 1; i < frames; i++)
             {
-                normal.TryAddShot();
-                fast.TryAddShot();
+                Assert.IsFalse(gun.Tick(0.02f, true));
             }
 
-            for (int i = 0; i < 60; i++)
-            {
-                normal.Tick(Frame);
-                fast.Tick(Frame);
-                _gun.Tick(Frame, false);
-            }
-
-            Assert.IsTrue(_gun.Heat.Heat < heat);
-            Assert.IsTrue(fast.Heat < normal.Heat, "散热倍率为 2 的那把降得更快");
+            Assert.IsTrue(gun.Tick(0.02f, true));
+            Assert.AreEqual(1, gun.Magazine.Remaining);
         }
 
         [Test]
-        public void 不能行动时不射击_过热的最后一枪照常射出()
+        public void 冻结中不能射击也不扣弹()
         {
-            int maxStacks = _combat.Content.Statuses.Get(StatusIds.Freeze).MaxStacks;
+            int maxStacks = _player.Context.Content.Statuses.Get(StatusIds.Freeze).MaxStacks;
             _player.Statuses.Apply(StatusIds.Freeze, maxStacks, null);
-            Hold(0.3f, true);
-            Assert.AreEqual(0, _shots.Count, "冻结中不能射击");
-
-            // 让热量达到上限的那一枪本身是射出去的,之后才进入强制冷却。
-            var heat = new HeatState(_heatDef, null);
-            int accepted = 0;
-            for (int i = 0; i < 100; i++)
-            {
-                if (heat.TryAddShot())
-                {
-                    accepted++;
-                }
-            }
-
-            Assert.AreEqual((int)System.Math.Ceiling(_heatDef.MaxHeat / _heatDef.HeatPerShot), accepted);
+            Assert.IsFalse(_gun.Tick(Frame, true));
+            Assert.AreEqual(_magazine.Capacity, _magazine.Remaining);
+            Assert.AreEqual(0, _shots.Count);
         }
 
         [Test]
-        public void 热量数据的取值规则()
+        public void 弹匣容量与换弹时长都必须为正()
         {
-            Assert.AreEqual(0, WeaponFixtures.Validate(r => _heatDef.Validate(r, "heat")).Count);
-
-            HeatDef bad = WeaponFixtures.Parse<HeatDef>(@"{ ""maxHeat"": 0, ""heatPerShot"": 8, ""coolDelay"": -1, ""coolPerSecond"": 40, ""overheatDuration"": 2 }");
+            Assert.AreEqual(0, WeaponFixtures.Validate(r => _magazine.Def.Validate(r, "magazine")).Count);
+            var bad = new MagazineDef { Capacity = 0, ReloadDuration = -1f };
             var fields = new List<string>();
-            foreach (ContentIssue issue in WeaponFixtures.Validate(r => bad.Validate(r, "heat")))
+            foreach (ContentIssue issue in WeaponFixtures.Validate(r => bad.Validate(r, "magazine")))
             {
                 fields.Add(issue.Field);
             }
 
-            CollectionAssert.AreEquivalent(new[] { "heat.maxHeat", "heat.coolDelay" }, fields);
+            CollectionAssert.AreEquivalent(new[] { "magazine.capacity", "magazine.reloadDuration" }, fields);
         }
     }
 }

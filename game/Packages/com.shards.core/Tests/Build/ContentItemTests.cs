@@ -264,7 +264,7 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 手炮相对步枪_射速低单发高每发热量高_蓄能弹更粗()
+        public void 手炮相对步枪_射速低单发高弹匣小换弹慢_蓄能弹更粗()
         {
             BuildHarness h = RealContent.NewHarness(362UL);
             WeaponInstance rifle = h.Build.Weapons.Create(RealContent.Rifle, Rarity.Common);
@@ -272,13 +272,16 @@ namespace Shards.Core.Tests.Build
 
             Assert.Greater(cannon.Def.Shot.TotalDuration, rifle.Def.Shot.TotalDuration);
             Assert.Greater(cannon.Def.BaseDamage, rifle.Def.BaseDamage);
-            Assert.Greater(cannon.Def.Heat.HeatPerShot, rifle.Def.Heat.HeatPerShot);
+            Assert.AreEqual(17, rifle.Gun.Magazine.Remaining);
+            Assert.AreEqual(2f, rifle.Def.Magazine.ReloadDuration);
+            Assert.AreEqual(5, cannon.Gun.Magazine.Remaining);
+            Assert.AreEqual(2.5f, cannon.Def.Magazine.ReloadDuration);
             Assert.Greater(cannon.Def.Skill.Projectile.Radius, rifle.Def.Skill.Projectile.Radius);
 
             WeaponComparison comparison = WeaponComparer.Compare(cannon, rifle);
             Assert.AreEqual(StatVerdict.Lower, comparison.GetRow(WeaponStatKeys.AttackRate).Verdict);
             Assert.AreEqual(StatVerdict.Higher, comparison.GetRow(WeaponStatKeys.Damage).Verdict);
-            Assert.AreEqual(StatVerdict.Lower, comparison.GetRow(WeaponStatKeys.ShotsToOverheat).Verdict);
+            Assert.AreEqual(StatVerdict.Lower, comparison.GetRow(WeaponStatKeys.MagazineCapacity).Verdict);
         }
 
         [Test]
@@ -423,6 +426,7 @@ namespace Shards.Core.Tests.Build
             Assert.AreSame(target, shards.AnchorUnit, "从命中处分裂");
             Assert.AreSame(target, shards.IgnoreUnit, "小弹不会立刻再打到刚被命中的敌人");
             Assert.AreSame(shot.Projectiles[0], shards.AlongProjectile);
+            Assert.AreEqual(1f / _rifle.Def.Magazine.Capacity, shards.Projectiles[0].MagazineSpentFraction, 1e-6f);
             Assert.AreEqual(def.GetValue("shardFanAngle"), shards.FanAngle, 1e-5f);
             Assert.AreSame(_rifle, shards.Weapon);
             HitResult shard = _h.Combat.Hits.Resolve(shards.Projectiles[0].CreateHit(_h.Enemy()));
@@ -628,34 +632,28 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 过载装在枪上_热量越高伤害越高_满热量时达到说明里的幅度()
+        public void 过载装在枪上_按本匣含本发的消耗比例增伤_换弹后命中仍用开火时的比例()
         {
-            float atMax = Def("mod.overload").GetValue("damageAtMaxHeat");
+            float atEmpty = Def("mod.overload").GetValue("damageAtEmpty");
             _h.GiveModOn("mod.overload", _rifle);
             _h.Hold(_rifle);
             float plain = _rifle.Damage * _rifle.Def.Shot.DamageScale;
-
-            float previous = 0f;
-            for (int shot = 0; shot < 5; shot++)
+            MagazineState magazine = _rifle.Gun.Magazine;
+            var bullets = new List<ProjectileState>();
+            for (int i = 0; i < magazine.Capacity; i++)
             {
-                SpawnProjectileRequest request = _h.FireOnce();
-                float heat = request.Projectiles[0].HeatFraction;
-                Assert.Greater(heat, 0f);
-                float damage = _h.Combat.Hits.Resolve(request.Projectiles[0].CreateHit(_h.Enemy())).Damage;
-                Assert.AreEqual(plain * (1f + atMax * heat), damage, 1e-3f);
-                Assert.Greater(damage, previous, "连续射击热量上升,伤害随之上升");
-                previous = damage;
+                bullets.Add(_h.FireOnce().Projectiles[0]);
             }
 
-            // 热量满(过热的那一发)时提高的幅度就是数据里的值。
-            var full = new ProjectileState(_h.Player, _h.Combat.NextAttackId())
+            _h.Advance(magazine.Def.ReloadDuration);
+            Assert.AreEqual(magazine.Capacity, magazine.Remaining);
+            for (int i = 0; i < bullets.Count; i++)
             {
-                BaseDamage = plain,
-                AttackerStats = _rifle.Stats,
-                Weapon = _rifle,
-                HeatFraction = 1f,
-            };
-            Assert.AreEqual(plain * (1f + atMax), _h.Combat.Hits.Resolve(full.CreateHit(_h.Enemy())).Damage, 1e-3f);
+                float spent = (i + 1f) / magazine.Capacity;
+                Assert.AreEqual(spent, bullets[i].MagazineSpentFraction, 1e-6f);
+                float damage = _h.Combat.Hits.Resolve(bullets[i].CreateHit(_h.Enemy())).Damage;
+                Assert.AreEqual(plain * (1f + atEmpty * spent), damage, 1e-3f);
+            }
         }
 
         // ---------- 轻量 ----------
@@ -695,30 +693,22 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 轻量装在枪上_散热加快()
+        public void 轻量装在枪上_按倍率加快换弹()
         {
-            float bonus = Def("mod.lightweight").GetValue("coolRateBonus");
-            HeatDef heat = _rifle.Def.Heat;
+            float bonus = Def("mod.lightweight").GetValue("reloadRateBonus");
             _h.GiveModOn("mod.lightweight", _rifle);
             _h.Hold(_rifle);
-
-            for (int i = 0; i < 6; i++)
-            {
-                _h.FireOnce();
-            }
-
-            Assert.AreEqual(1f + bonus, _rifle.Gun.Heat.CoolRateScale, 1e-6f);
-            float before = _rifle.Gun.Heat.Heat;
-            Assert.Greater(before, 0f);
-
-            // 等过开始散热的延迟,再看 0.25 秒里降了多少。
-            _h.Advance(heat.CoolDelay + Frame);
-            float start = _rifle.Gun.Heat.Heat;
-            _h.Advance(0.25f);
-            float dropped = start - _rifle.Gun.Heat.Heat;
-
-            Assert.AreEqual(heat.CoolPerSecond * (1f + bonus) * 0.25f, dropped, heat.CoolPerSecond * (1f + bonus) * Frame * 2f);
-            Assert.AreEqual(1f, _blade.Stats.Get(BuildStatIds.HeatCoolRate), 1e-6f);
+            _h.FireOnce();
+            Assert.IsTrue(_h.Build.Weapons.TryReload());
+            MagazineState magazine = _rifle.Gun.Magazine;
+            float duration = magazine.Def.ReloadDuration / (1f + bonus);
+            Assert.AreEqual(1f + bonus, magazine.ReloadRateScale, 1e-6f);
+            Assert.AreEqual(duration, magazine.ReloadRemaining, 1e-6f);
+            _h.Advance(duration - Frame);
+            Assert.IsTrue(magazine.IsReloading);
+            _h.Advance(2f * Frame);
+            Assert.AreEqual(magazine.Capacity, magazine.Remaining);
+            Assert.AreEqual(1f, _blade.Stats.Get(BuildStatIds.ReloadRate), 1e-6f);
         }
     }
 }

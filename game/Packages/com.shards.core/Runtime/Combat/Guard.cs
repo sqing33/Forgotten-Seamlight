@@ -326,8 +326,8 @@ namespace Shards.Core.Combat
         /// <summary>这发投射物是否参与暴击判定。</summary>
         public bool CanCrit { get; set; } = true;
 
-        /// <summary>发射时枪的热量占上限的比例(已计入这一发),0 到 1;不是枪打出的为 0。</summary>
-        public float HeatFraction { get; set; }
+        /// <summary>普攻开火时本匣已消耗的比例(包含本发),其他攻击为 0。</summary>
+        public float MagazineSpentFraction { get; set; }
 
         /// <summary>是否在瞄准状态下打出。</summary>
         public bool IsAimed { get; set; }
@@ -377,7 +377,7 @@ namespace Shards.Core.Combat
                 AttackerStats = AttackerStats,
                 Weapon = Weapon,
                 CanCrit = CanCrit,
-                HeatFraction = HeatFraction,
+                MagazineSpentFraction = MagazineSpentFraction,
                 IsAimed = IsAimed,
                 Stagger = Stagger,
                 Knockback = Knockback,

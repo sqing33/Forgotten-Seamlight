@@ -200,7 +200,7 @@ namespace Shards.Core.Build
                         AttackerStats = weapon.Stats,
                         Weapon = weapon,
                         IsAimed = source.IsAimed,
-                        HeatFraction = source.HeatFraction,
+                        MagazineSpentFraction = source.MagazineSpentFraction,
                         IsDerived = true,
                     };
                 }
@@ -351,8 +351,8 @@ namespace Shards.Core.Build
     }
 
     /// <summary>
-    /// 过载。近战:连击段越高伤害越高;远程:热量越高伤害越高。
-    /// 数值:damagePerStage(每进一段提高的伤害比例)、damageAtMaxHeat(热量满时提高的伤害比例)。
+    /// 过载。近战按连击段增伤,远程按本匣已消耗的比例增伤。
+    /// 数值:damagePerStage(每进一段提高的伤害比例)、damageAtEmpty(最后一发提高的伤害比例)。
     /// </summary>
     public sealed class OverloadModBehavior : ModBehavior
     {
@@ -360,7 +360,7 @@ namespace Shards.Core.Build
 
         public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
         {
-            ItemValues.RequirePositive(def, issues, "damagePerStage", "damageAtMaxHeat");
+            ItemValues.RequirePositive(def, issues, "damagePerStage", "damageAtEmpty");
         }
 
         protected override void InstallMelee(ModContext context)
@@ -381,21 +381,21 @@ namespace Shards.Core.Build
         protected override void InstallRanged(ModContext context)
         {
             WeaponInstance weapon = context.Weapon;
-            float atMaxHeat = context.Value("damageAtMaxHeat");
+            float atEmpty = context.Value("damageAtEmpty");
             context.Effects.Subscribe<DamageStageEvent>(evt =>
             {
                 HitRequest hit = evt.Context.Hit;
                 if (evt.Stage == DamageStage.Attacker && ReferenceEquals(hit.Weapon, weapon) && hit.Kind == AttackKind.Ranged)
                 {
-                    evt.Context.Amount *= 1f + atMaxHeat * Math.Max(0f, Math.Min(1f, hit.HeatFraction));
+                    evt.Context.Amount *= 1f + atEmpty * Math.Max(0f, Math.Min(1f, hit.MagazineSpentFraction));
                 }
             });
         }
     }
 
     /// <summary>
-    /// 轻量。近战:这把武器所有攻击的收招缩短;远程:散热加快。
-    /// 数值:recoveryReduction、coolRateBonus。
+    /// 轻量。近战:这把武器所有攻击的收招缩短;远程:换弹加快。
+    /// 数值:recoveryReduction、reloadRateBonus。
     /// </summary>
     public sealed class LightweightModBehavior : ModBehavior
     {
@@ -404,7 +404,7 @@ namespace Shards.Core.Build
         public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
         {
             ItemValues.RequireFraction(def, issues, "recoveryReduction");
-            ItemValues.RequirePositive(def, issues, "coolRateBonus");
+            ItemValues.RequirePositive(def, issues, "reloadRateBonus");
         }
 
         protected override void InstallMelee(ModContext context)
@@ -414,7 +414,7 @@ namespace Shards.Core.Build
 
         protected override void InstallRanged(ModContext context)
         {
-            context.Effects.AddModifier(context.Weapon.Stats, BuildStatIds.HeatCoolRate, ModifierKind.Multiply, 1f + context.Value("coolRateBonus"));
+            context.Effects.AddModifier(context.Weapon.Stats, BuildStatIds.ReloadRate, ModifierKind.Multiply, 1f + context.Value("reloadRateBonus"));
         }
     }
 

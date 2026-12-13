@@ -244,18 +244,71 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 游戏不会自动替玩家换武_枪过热后仍然手持枪()
+        public void 打空自动换弹时仍手持枪_不自动换武()
         {
             _h.Give(BuildFixtures.Sword, Rarity.Common);
             WeaponInstance gun = _h.Give(BuildFixtures.Gun, Rarity.Common);
             _h.Hold(gun);
-
             _weapons.TriggerHeld = true;
-            _h.Advance(5f);
-
-            Assert.IsTrue(gun.Gun.Heat.IsOverheated || gun.Gun.Heat.Heat > 0f);
+            _h.Advance(3f);
+            Assert.IsTrue(gun.Gun.Magazine.IsReloading);
             Assert.AreSame(gun, _weapons.Held);
             Assert.IsFalse(_weapons.IsSwapping);
+        }
+
+        [Test]
+        public void 收招期间可手动换弹且不退出瞄准_收起后继续换弹()
+        {
+            Assert.IsFalse(_weapons.TryReload());
+            WeaponInstance sword = _h.Give(BuildFixtures.Sword, Rarity.Common);
+            Assert.IsFalse(_weapons.TryReload());
+            WeaponInstance gun = _h.Give(BuildFixtures.Gun, Rarity.Common);
+            _h.Hold(gun);
+            Assert.IsTrue(_weapons.BeginSpecial());
+            _weapons.TriggerHeld = true;
+            _h.Advance(Frame);
+            _weapons.TriggerHeld = false;
+            Assert.AreEqual(AttackPhase.Recovery, gun.Gun.Runner.Phase);
+            Assert.IsTrue(_weapons.TryReload());
+            Assert.IsTrue(gun.IsAiming);
+            _h.Hold(sword);
+            _h.Advance(gun.Def.Magazine.ReloadDuration);
+            Assert.AreEqual(gun.Def.Magazine.Capacity, gun.Gun.Magazine.Remaining);
+            Assert.IsFalse(gun.Gun.Magazine.IsReloading);
+        }
+
+        [Test]
+        public void 换武或无法行动时不能手动换弹_收起后不自动补弹()
+        {
+            WeaponInstance gun = _h.Give(BuildFixtures.Gun, Rarity.Common);
+            _h.Give(BuildFixtures.Sword, Rarity.Common);
+            _h.FireOnce();
+            Assert.IsTrue(_weapons.SwitchNext());
+            Assert.IsFalse(_weapons.TryReload());
+            _h.Advance(gun.Def.Magazine.ReloadDuration + _weapons.SwapDuration);
+            _h.Hold(gun);
+            Assert.AreEqual(gun.Def.Magazine.Capacity - 1, gun.Gun.Magazine.Remaining);
+            int maxStacks = _h.Combat.Content.Statuses.Get(StatusIds.Freeze).MaxStacks;
+            _h.Player.Statuses.Apply(StatusIds.Freeze, maxStacks, null);
+            Assert.IsFalse(_weapons.TryReload());
+        }
+
+        [Test]
+        public void 换弹中可使用枪技能_不耗弹且冷却独立()
+        {
+            WeaponInstance gun = _h.Give(BuildFixtures.Gun, Rarity.Common);
+            _h.FireOnce();
+            Assert.IsTrue(_weapons.TryReload());
+            List<SpawnProjectileRequest> requests = _h.Capture<SpawnProjectileRequest>();
+            Assert.IsTrue(_weapons.TryUseSkill());
+            _h.Advance(gun.Def.Skill.Timeline.TotalDuration + 2f * Frame);
+            Assert.AreEqual(1, requests.Count);
+            Assert.AreEqual(0f, requests[0].Projectiles[0].MagazineSpentFraction);
+            Assert.AreEqual(gun.Def.Magazine.Capacity - 1, gun.Gun.Magazine.Remaining);
+            Assert.IsTrue(gun.Gun.Magazine.IsReloading);
+            _h.Advance(gun.Def.Magazine.ReloadDuration);
+            Assert.AreEqual(gun.Def.Magazine.Capacity, gun.Gun.Magazine.Remaining);
+            Assert.IsFalse(gun.SkillCooldown.IsReady);
         }
 
         [Test]

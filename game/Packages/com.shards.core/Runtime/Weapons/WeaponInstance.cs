@@ -40,7 +40,7 @@ namespace Shards.Core.Weapons
             Stats.SetBase(BuildStatIds.WeaponDamage, def.BaseDamage * qualityDef.DamageScale);
             Stats.SetBase(BuildStatIds.MeleeRange, 1f);
             Stats.SetBase(BuildStatIds.RecoveryTime, 1f);
-            Stats.SetBase(BuildStatIds.HeatCoolRate, 1f);
+            Stats.SetBase(BuildStatIds.ReloadRate, 1f);
             Stats.SetBase(BuildStatIds.ProjectilePierce, 0f);
 
             SkillRunner = new AttackRunner(player);
@@ -50,7 +50,7 @@ namespace Shards.Core.Weapons
             }
             else
             {
-                Gun = new GunFireController(player, def.Shot, def.Heat);
+                Gun = new GunFireController(player, def.Shot, def.Magazine);
             }
         }
 
@@ -96,7 +96,7 @@ namespace Shards.Core.Weapons
         /// <summary>剑的普攻连击;不是剑时为 null。</summary>
         public ComboController Combo { get; }
 
-        /// <summary>枪的普攻连射与热量;不是枪时为 null。</summary>
+        /// <summary>枪的普攻连射与弹匣;不是枪时为 null。</summary>
         public GunFireController Gun { get; }
 
         /// <summary>推进武器技能时间轴的状态机。</summary>
@@ -315,7 +315,6 @@ namespace Shards.Core.Weapons
                 AttackerStats = Stats,
                 Weapon = this,
                 IsAimed = IsAiming,
-                HeatFraction = Gun != null ? Gun.Heat.Fraction : 0f,
             };
         }
 
@@ -351,7 +350,7 @@ namespace Shards.Core.Weapons
             return true;
         }
 
-        /// <summary>把收招时长、散热速度这些由属性决定的参数同步到状态机上。</summary>
+        /// <summary>把收招时长、换弹速度这些由属性决定的参数同步到状态机上。</summary>
         internal void SyncDerived()
         {
             float recovery = Stats.Get(BuildStatIds.RecoveryTime);
@@ -364,7 +363,7 @@ namespace Shards.Core.Weapons
             if (Gun != null)
             {
                 Gun.Runner.RecoveryScale = recovery;
-                Gun.Heat.CoolRateScale = Stats.Get(BuildStatIds.HeatCoolRate);
+                Gun.Magazine.ReloadRateScale = Stats.Get(BuildStatIds.ReloadRate);
             }
         }
 
@@ -473,6 +472,7 @@ namespace Shards.Core.Weapons
             }
 
             ProjectileState projectile = CreateProjectile(evt.AttackId, Def.Shot.DamageScale, AttackAction.Normal);
+            projectile.MagazineSpentFraction = evt.MagazineSpentFraction;
             projectile.Stagger = Def.Shot.Stagger;
             projectile.Knockback = Def.Shot.Knockback;
             Publish(projectile, Def.Projectile);

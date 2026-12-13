@@ -69,7 +69,7 @@ roguelike-game/
 | `Shards.Core.Weapons` | 武器实例 `WeaponInstance`、武器库存 `WeaponInventory`(携带、切换、拾取与替换)、武器比较 `WeaponComparer` |
 | `Shards.Core.Build` | 一局的全部携带物 `PlayerBuild`:模组 `ModLoadout`、遗物、加成、主动技能槽、标签与共鸣 `ResonanceTracker`;"获得—待决定—替换或放弃"流程 `AcquireResult` / `PendingAcquisition`;物品卡片 `ItemCards`;请求事件 `SpawnProjectileRequest` / `AreaEffectRequest`;各物品的行为类 |
 | `Shards.Core.Events` | 战斗事件总线 `CombatEventBus`、来源的生效范围 `EffectScope` |
-| `Shards.Core.Combat` | 战斗环境 `CombatContext`、战斗单位 `CombatUnit`、命中结算 `HitResolver`、伤害管线 `DamagePipeline`、冷却、状态效果与附魔、韧性与硬直、无敌标记、格挡与弹反、闪避、攻击时间轴 `AttackTimelineDef` / `AttackRunner`、连击 `ComboController`、热量 `HeatState` |
+| `Shards.Core.Combat` | 战斗环境 `CombatContext`、战斗单位 `CombatUnit`、命中结算 `HitResolver`、伤害管线 `DamagePipeline`、冷却、状态效果与附魔、韧性与硬直、无敌标记、格挡与弹反、闪避、攻击时间轴 `AttackTimelineDef` / `AttackRunner`、连击 `ComboController`、弹匣 `MagazineState` |
 | `Shards.Core.Enemies` | 敌人与 Boss 的定义 `EnemyDef`、词缀定义 `AffixDef` 与词缀规则(护盾量、分裂产生的个体)、敌人实际生效的数值 `EnemyRules.Resolve` / `EnemyStats`、敌人数据的跨表校验 `EnemyDataRules` |
 | `Shards.Core.Difficulty` | 难度参数 `DifficultyConfig`、战力评分 `PowerScore`、难度倍率与房间预算与高难门概率 `DifficultyCalculator`、预算式编组器 `EncounterBuilder` 与编组结果 `EncounterPlan`、一站式入口 `EncounterPlanner`、敌人池 `EnemyPool`,以及房间功能类型 `RoomFunction`、难度档 `DifficultyTier`、视角档位 `ViewMode`、房间位置 `RoomPosition` |
 | `Shards.Core.Run` | 局编排参数 `RunConfig`、碎片世界 `WorldDef`、房间模板登记 `RoomTemplateDef`、房间类别 `RoomCategory`;局编排器 `RunPlanner` 与门携带的房间计划 `RoomPlan`;奖励候选 `RewardGenerator` 与领取进度 `RewardOffer`;一局的状态 `RunState`、结算数据 `RunResult`、种子的文字形式 `RunSeeds`;局编排数据的跨表校验 `RunDataRules` |
@@ -134,7 +134,7 @@ dotnet test tools/core-dotnet
 
 | 文件 | 内容 | 定义类 |
 |---|---|---|
-| `weapons.json` | 武器(连击、射击与热量、武器技能;品质不写在这里) | `WeaponDef` |
+| `weapons.json` | 武器(连击、射击与弹匣与换弹、武器技能;品质不写在这里) | `WeaponDef` |
 | `tags.json` | 标签及各档共鸣 | `TagDef` |
 | `mods.json` | 武器模组 | `ModDef` |
 | `relics.json` | 被动遗物 | `RelicDef` |
@@ -253,7 +253,7 @@ dotnet test tools/core-dotnet
 | 想调的东西 | 文件与字段 | 改完看什么 |
 |---|---|---|
 | 暴击、弱点、弹反窗口、闪避、受击保护、玩家韧性 | `combat.json` | `Name~场景_` 开头的战斗规则测试;规格数字被改掉时对应场景会失败 |
-| 某把武器的伤害、连击时间轴、热量、武器技能 | `weapons.json` | `Name~正式数据`(校验);手感在游戏里试 |
+| 某把武器的伤害、连击时间轴、弹匣与换弹、武器技能 | `weapons.json` | `Name~正式数据`(校验);手感在游戏里试 |
 | 某件模组、遗物、加成、主动技能的效果数值 | `mods.json` / `relics.json` / `boons.json` / `skills.json` 的 `values`(加成是 `levels`) | `Name~正式数据`;说明文本里的数字自动跟着变 |
 | 共鸣的门槛与效果 | `tags.json` 的 `resonances` | 同上 |
 | 武器携带上限、换武时长、各品质的槽数与伤害倍率、模组储备与遗物上限 | `build.json` 的 `weapons` / `mods` / `relics` / `skills` | `Name~武器` / `Name~模组` 等 |

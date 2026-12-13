@@ -119,8 +119,8 @@ namespace Shards.Core.Combat
         /// <summary>是否是连击的终结段。</summary>
         public bool IsFinisher { get; set; }
 
-        /// <summary>开火时枪的热量占上限的比例,0 到 1;不是枪时为 0。</summary>
-        public float HeatFraction { get; set; }
+        /// <summary>普攻开火时本匣已消耗的比例(包含本发),其他攻击为 0。</summary>
+        public float MagazineSpentFraction { get; set; }
 
         /// <summary>是否在瞄准状态下打出。</summary>
         public bool IsAimed { get; set; }

@@ -22,8 +22,8 @@ namespace Shards.Core.Build
         /// <summary>收招时长的倍率,基础值 1;小于 1 表示收招更短。</summary>
         public const string RecoveryTime = "recoveryTime";
 
-        /// <summary>散热速度的倍率,基础值 1。</summary>
-        public const string HeatCoolRate = "heatCoolRate";
+        /// <summary>换弹速度的倍率,基础值 1。</summary>
+        public const string ReloadRate = "reloadRate";
 
         /// <summary>投射物额外的穿透数(加算),基础值 0。</summary>
         public const string ProjectilePierce = "projectilePierce";
