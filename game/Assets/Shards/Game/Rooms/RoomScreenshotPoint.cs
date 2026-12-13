@@ -186,6 +186,9 @@ namespace Shards.Game.Rooms
                 throw new InvalidOperationException($"房间模板 {_templateId} 没有通过校验:\n  " + string.Join("\n  ", issues));
             }
 
+            // 布局调试图从南墙外取景。隐藏合批的墙顶、远景和装饰,避免挡住布局标记。
+            var scenery = room.Root.Find(RoomBuilder.SceneryName);
+            if (scenery != null) scenery.gameObject.SetActive(false);
             RoomDebugMarkers.Build(room, config);
 
             var sun = new GameObject("Sun").AddComponent<Light>();

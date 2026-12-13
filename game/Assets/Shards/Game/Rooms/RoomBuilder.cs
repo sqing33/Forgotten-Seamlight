@@ -24,6 +24,7 @@ namespace Shards.Game.Rooms
         public const string PlatformsName = "Platforms";
         public const string RampsName = "Ramps";
         public const string PropsName = "Props";
+        public const string SceneryName = "Pastoral Scenery";
 
         /// <summary>四面围墙的名字;顺序是南(-Z)、北(+Z)、西(-X)、东(+X)。</summary>
         public static readonly IReadOnlyList<string> PerimeterWallNames = new[] { "South", "North", "West", "East" };
@@ -88,6 +89,17 @@ namespace Shards.Game.Rooms
                 BuildBoxes(PlatformsName, _layout.Platforms, RoomStyleSlots.Platform, walkable: true);
                 BuildRamps();
                 var propRoot = NewNode(PropsName, _root);
+                var doors = BuildDoorSockets(_context.Origin);
+                if (_layout.World == "world.pastoral")
+                {
+                    var scenery = new PastoralRoomScenery(_layout, ResolveMaterial(RoomStyleSlots.Wall), _ownedAssets);
+                    var layer = NewNode(SceneryName, _root);
+                    scenery.Build(layer, doors, _context.Origin);
+                    if (_layout.ViewMode != Views.ViewModeId.TopDown2D)
+                    {
+                        scenery.BuildHorizon(NewNode("Horizon", layer));
+                    }
+                }
 
                 // 刚创建的碰撞体要同步后才能被物理查询和烘焙看到。
                 Physics.SyncTransforms();
@@ -116,7 +128,7 @@ namespace Shards.Game.Rooms
                     PlayerSpawn = origin + _layout.PlayerSpawn.Position,
                     PlayerSpawnYaw = _layout.PlayerSpawn.Yaw,
                     EnemySpawns = new List<RoomSpawnPoint>(),
-                    Doors = BuildDoorSockets(origin),
+                    Doors = doors,
                     WindFlags = new List<Vector3>(),
                     GrassPatches = new List<RoomGrassArea>(),
                     RewardSpot = origin + _layout.RewardSpot,
