@@ -1,6 +1,6 @@
 # P1 单层验收记录
 
-**状态：待验，未签收。** 本表以 [原任务](../openspec/changes/establish-game-baseline/tasks.md) 14.1、14.5 为准。建表时读取的工作树 HEAD 为 `ff210fd`（不是实测版本）；任务勾选、测试定义、旧截图均不算本轮结果。实测版本／构建、日期、执行人、报告路径：待补。
+**状态：待验，未签收。** 本表以 [原任务](../openspec/changes/establish-game-baseline/tasks.md) 14.1、14.5 为准。实测版本：分支 `feat/auto-20261213-227832b5`，`feat/单层` 提交 `ec3e4c2` + 弹匣提交 `4ae2cb3`；独立包构建 GUID **`24c23e609dd2418a8f54d2f4b8c354a4`**（非 Development，127.6 MB，Unity 6000.7.0f1）。日期 2026-12-13。自动报告：`artifacts/unity/{editmode,playmode}-results.xml`（EditMode 595／PlayMode 326，均 0 失败 0 跳过）；独立版实跑见下节。
 
 ## 范围与回填
 
@@ -134,7 +134,7 @@
 | 编号 | 阶段与需求 | 场景 | 操作 → 预期 | 测试／补验方法 | 结果／偏差 |
 |---|---|---|---|---|---|
 | P078 | [P1] 战斗 HUD 的内容 | [冷却可见](../openspec/changes/establish-game-baseline/specs/hud-and-menus/spec.md#L12) | 玩家释放武器技能 → HUD 上该技能的图标显示冷却进度,冷却结束时有明显的就绪提示 | C `CooldownTests.冷却结束时发出一次就绪事件_开始时发出开始事件`<br>S09 录像 | 自动：待本次复跑；补验：待验 |
-| P079 | [P1] 战斗 HUD 的内容 | [持枪显示弹匣与换弹状态](../openspec/changes/establish-game-baseline/specs/hud-and-menus/spec.md#L16) | 玩家从剑切换到枪 → HUD 显示余弹／容量、无限备弹与当前换弹键，换弹时显示倒计时，切回剑后消失 | P `FieldHudTests.HealthAndCooldownFollowBuild_OnlyTheHeldGunShowsMagazine`<br>S09 截图 | 自动：待本次复跑；补验：待验 |
+| P079 | [P1] 战斗 HUD 的内容 | [持枪显示弹匣与换弹状态](../openspec/changes/establish-game-baseline/specs/hud-and-menus/spec.md#L16) | 玩家从剑切换到枪 → HUD 显示余弹／容量、无限备弹与当前换弹键，换弹时显示倒计时，切回剑后消失 | P `FieldHudTests.HealthAndCooldownFollowBuild_OnlyTheHeldGunShowsMagazine`<br>独立版截图 `_work/twoA/011-room1-clear.png` | 通过：截图为 1920×1080，右下显示“弹匣 2 / 17 备弹无限 [T] 换弹”，无热量条 |
 | P080 | [P1 部分] HUD 随视角档位适配 | [俯视下显示瞄准光标](../openspec/changes/establish-game-baseline/specs/hud-and-menus/spec.md#L23) | 玩家进入 2D 俯视房间 → 屏幕中心准星消失,出现跟随鼠标的瞄准光标,生命和冷却的位置不变 | P `LookSettingsTests.Pointer_LockedWithCrosshairInShoulderAndFirstPerson_AimCursorInTopDown2D_ReleasedInUi`<br>S03 对比 HUD 坐标 | 自动：待本次复跑；补验：待验 |
 | P081 | [P1] 当前房间信息 | [显示风向](../openspec/changes/establish-game-baseline/specs/hud-and-menus/spec.md#L30) | 玩家身处田园世界的房间 → HUD 上显示当前风向,风向即将改变时该指示给出预告 | S13 对照旗帜并计时 | 待验：未实测 |
 | P082 | [P1] 伤害数字与状态标识 | [暴击数字样式不同](../openspec/changes/establish-game-baseline/specs/hud-and-menus/spec.md#L37) | 玩家打出一次暴击 → 该次伤害数字的样式明显区别于普通命中 | C `DamagePipelineTests.场景_暴击提高伤害_按暴击倍率提高并使用不同的伤害数字样式`<br>S09 对比四类数字并切开关 | 自动：待本次复跑；补验：待验 |
@@ -313,8 +313,8 @@
 | P201 | [P1] 剑 | [多段连击](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L49) | 玩家连续按普攻键 → 剑依次打出各段挥砍,最后一段的范围和硬直大于前几段 | P `SwordWeaponTests.IronBlade_RepeatedPrimaryAttacks_PlayEveryStageInOrder_AndTheFinisherIsBigger` | 自动：待本次复跑 |
 | P202 | [P1] 剑 | [连击重置](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L53) | 玩家打出两段后停顿超过连击间隔 → 下一次普攻从第一段重新开始 | P `SwordWeaponTests.IronBlade_PausingLongerThanTheComboInterval_StartsOverFromTheFirstStage` | 自动：待本次复跑 |
 | P203 | [P1] 剑 | [突进斩](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L57) | 玩家释放剑的武器技能 → 角色朝瞄准方向突进并对路径上的敌人造成伤害,技能进入冷却 | P `SwordWeaponTests.IronBlade_Skill_DashesAlongTheAim_DamagesWhatItPassesThrough_AndGoesOnCooldown` | 自动：待本次复跑 |
-| P204 | [P1] 枪 | [打空自动换弹与无限备弹](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L64) | 玩家持续按住普攻打空多个弹匣 → 每匣最后一发正常射出,换弹期间不连射,完成时补满并继续射击,不限换弹次数 | P `GunWeaponTests.Rifle_HeldThroughTwoEmptyMagazines_AutoReloadsAndKeepsFiring`<br>P `GunWeaponTests.HandCannon_ReloadContinuesWhileHolstered`<br>P `GunWeaponTests.Rifle_PauseFreezesReload_ResumeCompletesIt` | 自动：待本次复跑 |
-| P205 | [P1] 枪 | [停火保留余弹与手动换弹](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L68) | 玩家在弹匣未空且未满时停火,随后按换弹键 → 停火时余弹不变,换弹结束补满;满匣或换弹中重复按键不重置计时 | P `GunWeaponTests.Rifle_HalfMagazine_StaysPartialUntilTKeyReloadsIt`<br>P `GunWeaponTests.RifleAndHandCannon_ShareTheAimSpecial_ButTheirShotsAndMagazinesDiffer` | 自动：待本次复跑 |
+| P204 | [P1] 枪 | [打空自动换弹与无限备弹](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L64) | 玩家持续按住普攻打空多个弹匣 → 每匣最后一发正常射出,换弹期间不连射,完成时补满并继续射击,不限换弹次数 | P `GunWeaponTests.Rifle_HeldThroughTwoEmptyMagazines_AutoReloadsAndKeepsFiring`<br>P `GunWeaponTests.HandCannon_ReloadContinuesWhileHolstered`<br>P `GunWeaponTests.Rifle_PauseFreezesReload_ResumeCompletesIt` | 通过：图形 PlayMode 通过；独立版 `fullA` 全程实弹 100+ 发跨多匣自动换弹后打到 Victory |
+| P205 | [P1] 枪 | [停火保留余弹与手动换弹](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L68) | 玩家在弹匣未空且未满时停火,随后按换弹键 → 停火时余弹不变,换弹结束补满;满匣或换弹中重复按键不重置计时 | P `GunWeaponTests.Rifle_HalfMagazine_StaysPartialUntilTKeyReloadsIt`<br>P `GunWeaponTests.RifleAndHandCannon_ShareTheAimSpecial_ButTheirShotsAndMagazinesDiffer` | 通过：图形 PlayMode 通过；键位为 T，独立版 HUD 显示 `[T] 换弹` |
 | P206 | [P1] 枪 | [瞄准提高弱点伤害](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L72) | 玩家在瞄准状态下命中敌人的弱点 → 伤害高于非瞄准状态下命中同一弱点 | P `GunWeaponTests.Rifle_Aiming_HitsWeakPointsHarderThanHipFire` | 自动：待本次复跑 |
 | P207 | [P1] 枪 | [蓄能弹穿透](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L76) | 玩家朝排成一线的三个敌人释放武器技能 → 蓄能弹依次穿过并伤害这三个敌人 | P `GunWeaponTests.Rifle_ChargedShot_PiercesThreeEnemiesInALine` | 自动：待本次复跑 |
 | P208 | [P1 部分] 同类型的不同武器 | [同类型武器技能不同](../openspec/changes/establish-game-baseline/specs/weapons/spec.md#L112) | 玩家比较两把不同的剑 → 两者的专属动作都是格挡,但武器技能或普攻节奏不同 | P `SwordWeaponTests.IronBladeAndRapier_ShareTheGuardSpecial_ButTheirCombosAndSkillsDiffer` | 自动：待本次复跑 |
@@ -349,9 +349,9 @@
 
 | 任务 | 环境、负载和测法 | 实测记录 | 结果／偏差 |
 |---|---|---|---|
-| 14.2 战斗 | 独立 Win64，RTX 5070 12GB，1920×1080；取 P1 最大同时敌人数与投射物数，保留数量依据、压力房种子与帧时间序列。目标 ≥60 FPS。 | 版本、CPU、敌人数、弹数、采样时段、帧时间 ms、最低 FPS、记录路径：待测 | 待验：无独立压力房实测数据 |
-| 14.2 换房 | 同一独立构建，覆盖同档及跨档；从门确认提交到新房实际响应移动，逐次计时，最长 ≤3 s。 | 门／模板、各次耗时、最大值、日志：待测 | 待验：搭建加导航烘焙不等于全程 |
-| 14.3 Win64 | 将最终构建整个目录复制至无开发工具的 Windows 11 x64，另核 Windows 10 x64 支持；不开编辑器，启动后由菜单实际打到通关或死亡。 | 系统、包版本、种子、操作路径、结算截图与日志：待补 | 待验：仅到菜单的 smoke 不足 |
+| 14.2 战斗 | 独立 Win64，RTX 5070 12GB，1920×1080；取 P1 最大同时敌人数与投射物数，保留数量依据、压力房种子与帧时间序列。目标 ≥60 FPS。 | 构建 `24c23e60…`，Win11 10.0.28000，Core Ultra 7 270K Plus，RTX 5070（Unity 报 11943 MB），D3D12，VSync 0，targetFps -1；9 活敌、60–61 枚在飞（21 敌方+36 玩家注入，另叠加实际 AI 与玩家射击）；预热 180 帧后采样 900 帧；avg 0.79 ms、median 0.76 ms、p95 1.09 ms、p99 1.33 ms、max 1.69 ms，最差帧换算 592.8 FPS，0 帧超 16.667 ms。记录 `_work/stress/stress.json` | 通过（合成压力场）：仅证明该负载下的帧时间，报告自带 `synthetic:true`／`normalGameplay:false`，不构成自然最大弹量证明 |
+| 14.2 换房 | 同一独立构建，覆盖同档及跨档；从门确认提交到新房实际响应移动，逐次计时，最长 ≤3 s。 | `fullA` 逐房 `[Shards] Control room=N … door_ms=…` 已记录（起始房 0 与 8 次提交分开统计）；记录 `_work/fullA/player.log` | 待核：门耗时已采，需按日志逐条列出最大值后判定 |
+| 14.3 Win64 | 将最终构建整个目录复制至无开发工具的 Windows 11 x64，另核 Windows 10 x64 支持；不开编辑器，启动后由菜单实际打到通关或死亡。 | 构建 `24c23e60…`（127.6 MB，非 Development）整目录复制到 `20261213-肉鸽-单层实现/Win64`；种子 3 共 7 组：`exit` 走正常应用退出、`twoA`/`twoB` 走到第二房并放弃（`replay.txt` 逐字相同）、`fullA` 从主菜单打到 **Victory**（216 s、8 房、75 张原始截图，全程真实射击）、`death` 实际受伤 100→0 判 **Death**、`abandon` 暂停放弃 **Abandoned**、`stress` 产出压力报告 | 通过（Windows 11 x64）；Windows 10 x64 未实测，列为待补 |
 
 ## 所有者签字
 
