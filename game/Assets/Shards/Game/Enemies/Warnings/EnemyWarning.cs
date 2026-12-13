@@ -37,7 +37,7 @@ namespace Shards.Game.Enemies.Warnings
         /// <summary>形状的基准点(贴地,世界坐标)。扇形的圆心、圆的圆心、矩形与线的中心。</summary>
         public Vector3 Position;
 
-        /// <summary>形状的朝向(水平方向;只在扇形和矩形上生效)。</summary>
+        /// <summary>形状的朝向(水平方向;用于扇形、矩形与线)。</summary>
         public Vector3 Direction;
 
         /// <summary>圆与扇形的半径(米)。</summary>
@@ -147,7 +147,7 @@ namespace Shards.Game.Enemies.Warnings
 
         public EnemyWarningShape Shape { get; }
 
-        /// <summary>形状的水平朝向(单位向量);圆与线用不到,但保留下来给表现与测试。</summary>
+        /// <summary>形状的水平朝向(单位向量);圆用不到,但保留下来给表现与测试。</summary>
         public Vector3 Direction { get; }
 
         /// <summary>实际时长:请求的时长被抬到系统下限之后的值。</summary>
@@ -206,11 +206,13 @@ namespace Shards.Game.Enemies.Warnings
             IsFinished = true;
             if (Mark != null)
             {
+                Mark.gameObject.SetActive(false);
                 UnityEngine.Object.Destroy(Mark.gameObject);
             }
 
             if (_marker != null)
             {
+                _marker.SetActive(false);
                 UnityEngine.Object.Destroy(_marker);
             }
 

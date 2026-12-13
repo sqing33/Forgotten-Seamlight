@@ -67,12 +67,19 @@ namespace Shards.Tests
             };
 
             Vector3? markForward = null;
+            Vector3? arrowForward = null;
             Warnings.WarningStarted += warning =>
             {
                 if (warning.Shape == EnemyWarningShape.Line && markForward == null && warning.Mark != null)
                 {
                     // 读物体的实际朝向:线形的长边是物体局部 Z。
                     markForward = Planar(warning.Mark.transform.rotation * Vector3.forward).normalized;
+                    var child = warning.Mark.transform.Find("Warning Chevrons");
+                    if (child != null)
+                    {
+                        var vertices = child.GetComponent<MeshFilter>().sharedMesh.vertices;
+                        arrowForward = child.TransformVector(vertices[2] - (vertices[0] + vertices[4]) * 0.5f);
+                    }
                 }
             };
 
@@ -84,6 +91,9 @@ namespace Shards.Tests
             Assert.That(Vector3.Angle(shotDirection, Vector3.forward), Is.GreaterThan(30f),
                 "前提:这一发不沿世界 Z,否则这条断言抓不到漏转。");
 
+            Assert.That(arrowForward.HasValue, Is.True, "前提:读到地面箭头的真实网格");
+            Assert.That(arrowForward.Value.magnitude, Is.GreaterThan(0.01f));
+            Assert.That(Vector3.Angle(arrowForward.Value, shotDirection), Is.LessThan(0.5f));
             var angle = Vector3.Angle(markForward.Value, shotDirection);
             Assert.That(angle, Is.LessThan(15f),
                 $"线形预警的物体朝向是 {markForward.Value:F3},弹道是 {shotDirection:F3},相差 {angle:F1} 度。");

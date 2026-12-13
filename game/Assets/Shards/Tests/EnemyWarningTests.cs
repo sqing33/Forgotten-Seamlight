@@ -169,6 +169,67 @@ namespace Shards.Tests
             Assert.That(cues, Has.Count.EqualTo(1), "越肩下同样的预警会发出方向提示。");
         }
 
+        [UnityTest]
+        public IEnumerator Chevrons_StayInsideTheLockedShape_AndDisappearOnCancelOrClear()
+        {
+            SpawnPlayerWithFixedCamera(0f, Vector3.up * Floor);
+            yield return WaitUntilGrounded();
+            var direction = new Vector3(-4f, 0f, 3f).normalized;
+            Assert.That(Mathf.Abs(direction.x), Is.GreaterThan(0.5f), "前提:方向明显偏离世界 Z");
+            foreach (var sector in new[] { false, true })
+            {
+                var request = RangedLine(null, new Vector3(1f, Floor, 2f));
+                request.Direction = direction;
+                request.Parryable = false;
+                if (sector)
+                {
+                    request.Shape = EnemyWarningShape.Sector;
+                    request.Angle = 100f;
+                    request.Radius = 2f;
+                }
+
+                var warning = _warnings.Show(request);
+                var child = warning.Mark.transform.Find("Warning Chevrons");
+                Assert.That(child, Is.Not.Null, "前提:已生成可见箭纹网格");
+                Assert.That(child.GetComponent<Renderer>().enabled, Is.True);
+                var mesh = child.GetComponent<MeshFilter>().sharedMesh;
+                var vertices = mesh.vertices;
+                Assert.That(vertices.Length, Is.GreaterThanOrEqualTo(6));
+                for (var i = 0; i < vertices.Length; i += 6)
+                {
+                    var tail = child.TransformPoint((vertices[i] + vertices[i + 4]) * 0.5f);
+                    var tip = child.TransformPoint(vertices[i + 2]);
+                    Assert.That(Vector3.Angle(tip - tail, direction), Is.LessThan(0.1f));
+                }
+
+                foreach (var vertex in vertices)
+                {
+                    var offset = Planar(child.TransformPoint(vertex) - request.Position);
+                    if (sector)
+                    {
+                        Assert.That(Vector3.Angle(offset, direction), Is.LessThan(request.Angle / 2f));
+                        Assert.That(offset.magnitude, Is.LessThan(request.Radius));
+                    }
+                    else
+                    {
+                        Assert.That(Mathf.Abs(Vector3.Dot(offset, direction)), Is.LessThan((request.Length - request.Width) / 2f));
+                        Assert.That(Vector3.Cross(offset, direction).magnitude, Is.LessThan(request.Width / 2f));
+                    }
+                }
+
+                var badge = warning.UnparryableMarker;
+                warning.Cancel();
+                warning.Cancel();
+                Assert.That(child.gameObject.activeInHierarchy || badge.activeInHierarchy, Is.False);
+                var next = _warnings.Show(request);
+                _warnings.ClearAll();
+                Assert.That(next.Mark.gameObject.activeInHierarchy, Is.False);
+                yield return null;
+                yield return null;
+                Assert.That(mesh == null && child == null && next.Mark == null, Is.True);
+            }
+        }
+
         private static EnemyWarningRequest RangedLine(Shards.Game.Combat.CombatActor source, Vector3 position)
         {
             return new EnemyWarningRequest

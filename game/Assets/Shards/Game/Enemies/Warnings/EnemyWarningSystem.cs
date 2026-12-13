@@ -100,6 +100,7 @@ namespace Shards.Game.Enemies.Warnings
                     break;
             }
 
+            WarningChevrons.Attach(mark, _kit, request);
             GameObject marker = null;
             if (!request.Parryable)
             {
