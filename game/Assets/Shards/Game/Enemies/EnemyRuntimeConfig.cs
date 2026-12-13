@@ -40,5 +40,9 @@ namespace Shards.Game.Enemies
 
         /// <summary>受击闪白的时长(秒)。</summary>
         public float HitFlash = 0.08f;
+
+        public float ReinforcementWarning = 0.65f;
+        public float WatchdogInterval = 0.4f;
+        public float StuckTimeout = 2.4f;
     }
 }

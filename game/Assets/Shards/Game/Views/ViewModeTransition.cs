@@ -138,6 +138,13 @@ namespace Shards.Game.Views
         /// <summary>新的一局开始:忘掉上一局进入过哪些档位,"本局首次"重新算起。</summary>
         public void BeginRun() => _seenThisRun.Clear();
 
+        internal void ResetWorld(CombatWorld combat)
+        {
+            Abort();
+            _combat = combat;
+            BeginRun();
+        }
+
         /// <summary>带着过渡进入档位清单里的一个档位。</summary>
         public void Begin(ViewModeId mode, ViewModeContext context, Action whileCovered = null)
         {
@@ -225,6 +232,7 @@ namespace Shards.Game.Views
                 _phaseElapsed -= _coverSeconds;
                 SetCoverage(1f);
                 Switch();
+                if (!IsRunning) return;
             }
 
             if (Phase == ViewTransitionPhase.Hold)
@@ -259,6 +267,7 @@ namespace Shards.Game.Views
             var whileCovered = _whileCovered;
             _whileCovered = null;
             whileCovered?.Invoke();
+            if (!IsRunning) return; // 搭建失败，房间流程已终止本次切换。
 
             _views.Enter(_targetProfile, _targetContext);
             _views.SetEntrySettle(1f);
@@ -294,7 +303,7 @@ namespace Shards.Game.Views
         }
 
         /// <summary>组件被停用或销毁时过渡还没走完:撤掉遮罩和无敌标记,不留半截状态。</summary>
-        private void Abort()
+        internal void Abort()
         {
             if (!IsRunning)
             {

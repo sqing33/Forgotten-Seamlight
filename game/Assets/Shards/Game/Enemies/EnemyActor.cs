@@ -42,6 +42,7 @@ namespace Shards.Game.Enemies
 
         /// <summary>已被击败。</summary>
         Dead = 8,
+        PhaseChange = 9,
     }
 
     /// <summary>
@@ -55,10 +56,9 @@ namespace Shards.Game.Enemies
     /// <item>被硬直、冻结或死亡时当前的预警与令牌立即收回;被击败后关掉碰撞体、倒下并移除。</item>
     /// </list>
     /// 由 <see cref="EnemyCombatDirector"/> 在受缩放的游戏时间里推进(暂停时整个房间停住)。
-    /// 具体的敌人种类(追击者、射手)由数据与 <see cref="EnemySilhouettes"/> 决定,这里不含种类分支。
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class EnemyActor : MonoBehaviour
+    public sealed partial class EnemyActor : MonoBehaviour
     {
         private readonly List<HitCandidate> _candidates = new List<HitCandidate>();
         private EnemyContext _context;
@@ -152,7 +152,8 @@ namespace Shards.Game.Enemies
         /// <summary>出手位置(远程攻击从这里发射)。</summary>
         public Vector3 AimOrigin => transform.position + Vector3.up * (_context != null ? _context.Config.AimHeight : 1.2f);
 
-        internal void Initialize(EnemyContext context, EnemyDef def, CombatActor actor, EnemySilhouette silhouette, EnemyNavigator navigator)
+        internal void Initialize(EnemyContext context, EnemyDef def, CombatActor actor, EnemySilhouette silhouette, EnemyNavigator navigator,
+            EnemyStats stats, int packId, EnemyActor summoner)
         {
             _context = context ?? throw new ArgumentNullException(nameof(context));
             Def = def ?? throw new ArgumentNullException(nameof(def));
@@ -162,6 +163,7 @@ namespace Shards.Game.Enemies
             _attack = new AttackRunner(actor.Unit);
             _subscriptions = new EffectScope(this, context.World.Bus);
             _subscriptions.Subscribe<AttackPhaseChangedEvent>(OnAttackPhaseChanged);
+            InitializeTraits(stats, packId, summoner);
             Actor.AimSource = ProvideAim;
             Actor.Damaged += OnDamaged;
             Actor.Died += OnDied;
@@ -192,6 +194,8 @@ namespace Shards.Game.Enemies
                 Die();
                 return;
             }
+
+            if (TickTraits(deltaTime)) return;
 
             // 硬直、冻结:动作已经被规则核心打断,这里收回预警和令牌,等恢复。
             if (!Unit.CanAct)
@@ -240,16 +244,20 @@ namespace Shards.Game.Enemies
         {
             if (this != null && gameObject != null)
             {
+                ReleaseTraits();
+                AbandonAttack();
+                gameObject.SetActive(false);
                 Destroy(gameObject);
             }
         }
 
         private void TickAttack(float deltaTime)
         {
+            var wasActive = _attack.IsActiveWindow;
             _attack.Tick(deltaTime);
 
             // 生效窗口可能短于一帧(射手是瞬时的):进入过就要结算一次,不能只看推进之后还在不在。
-            var activeNow = _activeEntered || _attack.Phase == AttackPhase.Active;
+            var activeNow = _activeEntered || wasActive || _attack.Phase == AttackPhase.Active;
             _activeEntered = false;
             if (activeNow)
             {
@@ -262,8 +270,17 @@ namespace Shards.Game.Enemies
                         _fired = true;
                     }
                 }
+                else if (_currentAttack.Delivery == EnemyAttackDelivery.Charge)
+                {
+                    TickCharge(deltaTime);
+                }
                 else
                 {
+                    if (!_fired && _currentAttack.Aim == EnemyAttackAim.Wind)
+                    {
+                        _fired = true;
+                        _context.Director.RequestGust();
+                    }
                     QueryMeleeHits();
                 }
             }
@@ -320,6 +337,14 @@ namespace Shards.Game.Enemies
 
             planar.Normalize();
 
+            if (attack.Aim == EnemyAttackAim.Wind)
+            {
+                var wind = _context.Director.WindDirection?.Invoke() ?? Vector3.zero;
+                wind.y = 0f;
+                if (wind.sqrMagnitude > 1e-6f) planar = wind.normalized;
+                aimDirection = planar;
+            }
+
             // 越肩与第一人称下,画面外的近战敌人用更小的令牌池。
             var offscreenMelee = EnemyAttackGeometry.DeliveryOf(attack) != EnemyWarningDelivery.Ranged
                                  && _context.Warnings.IsOffscreen(Actor.Center);
@@ -328,12 +353,14 @@ namespace Shards.Game.Enemies
                 return;
             }
 
+            _navigator.Stop();
             transform.rotation = Quaternion.LookRotation(planar, Vector3.up);
 
             // 起手时长抬到系统的预警下限;预警显示的时长与实际起手是同一个值。
-            var windup = Mathf.Max(attack.Timeline.Windup, _context.Warnings.MinimumDuration);
-            _warning = _context.Warnings.Show(EnemyAttackGeometry.BuildWarning(
-                attack, Actor, transform.position, planar, _context.Config.AimHeight, windup));
+            var windup = Mathf.Max(attack.Timeline.Windup * (Phase?.WindupScale ?? 1f), _context.Warnings.MinimumDuration);
+            var request = EnemyAttackGeometry.BuildWarning(attack, Actor, Position, planar, _context.Config.AimHeight, windup);
+            if (IsBoss) request.MarkerPosition = Position + Vector3.up * 4.15f;
+            _warning = _context.Warnings.Show(request);
 
             if (!_attack.Start(EnemyAttackGeometry.WithWindup(attack.Timeline, windup)))
             {
@@ -344,6 +371,8 @@ namespace Shards.Game.Enemies
             }
 
             _currentAttack = attack;
+            _chargeDistance = 0f;
+            if (IsBoss) _nextAttack = (Phase.Attacks.IndexOf(attack.Id) + 1) % Phase.Attacks.Count;
             _attackPlanarDirection = planar;
             _attackAimDirection = aimDirection;
             _fired = false;
@@ -364,7 +393,7 @@ namespace Shards.Game.Enemies
             }
 
             _context.Tokens.Release(this);
-            _gapRemaining = attack != null ? Mathf.Max(0f, attack.Gap) : 0f;
+            _gapRemaining = attack != null ? Mathf.Max(0f, attack.Gap * (Phase?.GapScale ?? 1f)) : 0f;
             State = EnemyState.Gap;
             if (attack != null)
             {
@@ -381,6 +410,7 @@ namespace Shards.Game.Enemies
                 _warning = null;
             }
 
+            _attack?.Interrupt(IsDead ? InterruptReason.Death : InterruptReason.Stagger);
             _currentAttack = null;
             _fired = false;
             if (_context != null)
@@ -389,10 +419,10 @@ namespace Shards.Game.Enemies
             }
         }
 
-        private void QueryMeleeHits()
+        private void QueryMeleeHits(HitShapeDef swept = null, Vector3? from = null)
         {
-            var shape = _currentAttack.Timeline.Shape;
-            var pose = new AttackPose(transform.position, AimOrigin, _attackAimDirection, _attackPlanarDirection);
+            var shape = swept ?? _currentAttack.Timeline.Shape;
+            var pose = new AttackPose(from ?? Position, AimOrigin, _attackAimDirection, _attackPlanarDirection);
             _context.World.HitQuery.Collect(shape, pose, Actor, _candidates);
             for (var i = 0; i < _candidates.Count; i++)
             {
@@ -402,7 +432,8 @@ namespace Shards.Game.Enemies
                     continue;
                 }
 
-                var direction = target.Position - transform.position;
+                var direction = _currentAttack.Aim == EnemyAttackAim.Wind || swept != null
+                    ? _attackPlanarDirection : target.Position - transform.position;
                 direction.y = 0f;
                 if (direction.sqrMagnitude < 1e-6f)
                 {
@@ -469,11 +500,14 @@ namespace Shards.Game.Enemies
             FaceTowards(direction, deltaTime);
 
             var preferred = Def.Movement.PreferredRange;
+            if (Def.Attacks[0].Delivery == EnemyAttackDelivery.Charge) preferred = Def.Attacks[0].Range;
             float wantedDistance;
             if (preferred != null)
             {
                 // 射手:太近就后退,太远就接近,在想要的距离里站住。
                 wantedDistance = Mathf.Clamp(distance, preferred.Min, preferred.Max);
+                if (Def.Attacks[0].Delivery == EnemyAttackDelivery.Charge && !preferred.Contains(distance))
+                    wantedDistance = (preferred.Min + preferred.Max) * 0.5f;
             }
             else
             {
@@ -555,12 +589,23 @@ namespace Shards.Game.Enemies
                 return false;
             }
 
-            return SelectAttack(DistanceToPlayer) != null;
+            return true;
         }
 
         /// <summary>按距离与权重挑一种攻击;都不在距离内时为 null。</summary>
         private EnemyAttackDef SelectAttack(float distance)
         {
+            if (IsBoss)
+            {
+                // 按阶段表轮换,跳过当前距离不可用的招式。只有成功起手才消耗顺序。
+                for (var i = 0; i < Phase.Attacks.Count; i++)
+                {
+                    var candidate = Def.FindAttack(Phase.Attacks[(_nextAttack + i) % Phase.Attacks.Count]);
+                    if (candidate.Range == null || candidate.Range.Contains(distance)) return candidate;
+                }
+                return null;
+            }
+
             var attacks = Def.Attacks;
             if (attacks == null || attacks.Count == 0)
             {
@@ -617,11 +662,12 @@ namespace Shards.Game.Enemies
                 return;
             }
 
+            if (IsBoss && !Unit.IsDead) CheckPhase();
             HealthBarVisible = true;
             HealthChanged?.Invoke(this, HealthFraction);
             if (_silhouette.BodyRenderer != null)
             {
-                _silhouette.BodyRenderer.material.color = Color.white;
+                _silhouette.BodyRenderer.SetPropertyBlock(_flash);
                 _flashUntil = Time.time + _context.Config.HitFlash;
             }
         }
@@ -636,6 +682,7 @@ namespace Shards.Game.Enemies
             }
 
             State = EnemyState.Dead;
+            ReleaseTraits();
             AbandonAttack();
             _navigator.Stop();
             HealthBarVisible = false;
@@ -655,7 +702,7 @@ namespace Shards.Game.Enemies
             _deathTimer += Mathf.Max(0f, deltaTime);
             var duration = Mathf.Max(0.01f, _context.Config.DeathDuration);
             var t = Mathf.Clamp01(_deathTimer / duration);
-            transform.position = _deathPosition + Vector3.down * (_context.Config.DeathSink * t);
+            transform.position = _context.Displacement.ResolvePosition(_deathPosition + Vector3.down * (_context.Config.DeathSink * t));
             transform.rotation = _deathRotation * Quaternion.Euler(-78f * t, 0f, 0f);
             if (_deathTimer >= duration + _context.Config.DeathLinger)
             {
@@ -693,14 +740,14 @@ namespace Shards.Game.Enemies
                 _flashUntil = 0f;
                 if (_silhouette.BodyRenderer != null)
                 {
-                    _silhouette.BodyRenderer.material.color = _silhouette.BodyColor;
+                    _silhouette.BodyRenderer.SetPropertyBlock(null);
                 }
             }
         }
 
         private void OnDestroy()
         {
-            _subscriptions?.Revoke();
+            ReleaseTraits();
             if (Actor != null)
             {
                 Actor.Damaged -= OnDamaged;

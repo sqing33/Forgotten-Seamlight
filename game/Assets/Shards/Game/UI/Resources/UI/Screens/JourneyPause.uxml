@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Journey.uss" />
+    <ui:VisualElement class="shards-screen shards-scrim">
+        <ui:VisualElement class="shards-panel journey-panel journey-pause">
+            <ui:Label text="loc:journey.pause.title" class="shards-title" />
+            <ui:Label name="pause-world" class="shards-heading journey-accent journey-line" />
+            <ui:Label name="pause-rule" text="loc:world.pastoral.rule.desc" class="shards-text journey-line" />
+            <ui:VisualElement class="shards-divider" />
+            <ui:Button name="pause-resume" text="loc:journey.pause.resume" class="shards-button journey-action journey-primary" />
+            <ui:Button name="pause-build" text="loc:journey.pause.build" class="shards-button journey-action" />
+            <ui:Button name="pause-rules" text="loc:journey.pause.rules" class="shards-button journey-action" />
+            <ui:Button name="pause-controls" text="loc:journey.pause.controls" class="shards-button journey-action" />
+            <ui:Button name="pause-settings" text="loc:settings.title" class="shards-button journey-action" />
+            <ui:VisualElement class="shards-divider" />
+            <ui:Button name="pause-abandon" text="loc:journey.pause.abandon" class="shards-button journey-action journey-danger" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

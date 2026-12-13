@@ -15,7 +15,7 @@ namespace Shards.Game.Weapons
     /// 武器运行时(任务 8.1):规则核心的武器库存(<see cref="WeaponInventory"/>)在游戏层的那一半。
     /// <list type="bullet">
     /// <item>三个固定的语义动作对应手持武器的三种操作:普攻、专属动作、武器技能(weapons 规格"每把武器三种操作")。
-    /// 连击、连射与热量、格挡与瞄准、技能冷却都是规则核心的事,这里只把按键交过去。</item>
+    /// 连击、连射与弹匣、格挡与瞄准、技能冷却都是规则核心的事,这里只把按键交过去。</item>
     /// <item>攻击按规则核心的时间轴推进(design.md D8);近战攻击在生效窗口里,用当前的瞄准结果把时间轴的判定形状摆到世界里
     /// 做重叠查询,碰到的每个目标每次攻击只交给命中结算一次。远程攻击由规则核心发出生成投射物的请求。</item>
     /// <item>攻击期间的移动减速走 <see cref="PlayerController.BeginAttackSlowdown"/>;时间轴带突进距离时在起手与生效窗口里走完。</item>
@@ -175,13 +175,18 @@ namespace Shards.Game.Weapons
 
         private void Update()
         {
-            if (_character == null || Time.deltaTime <= 0f)
+            if (_character == null || Time.deltaTime <= 0f || _character.Input.Mode != Input.InputMode.Gameplay)
             {
                 return;
             }
 
             // 三个固定的语义动作(design.md D18):按键不随武器、也不随视角档位改变。
             var input = _character.Input;
+            if (input.Reload.WasPressedThisFrame())
+            {
+                Inventory.TryReload();
+            }
+
             if (input.PrimaryAttack.WasPressedThisFrame())
             {
                 PressPrimary();

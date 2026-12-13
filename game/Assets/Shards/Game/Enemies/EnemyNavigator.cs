@@ -36,10 +36,18 @@ namespace Shards.Game.Enemies
         public float Speed => _speed;
 
         /// <summary>是否真的挂在导航网格上(没有烘焙导航网格时为假)。</summary>
-        public bool UsesNavMesh => _agent != null && _agent.isOnNavMesh;
+        public bool UsesNavMesh => _agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh;
 
         /// <summary>这一步是否真的移动了。</summary>
         public bool IsMoving { get; private set; }
+
+        internal bool PathFailed => UsesNavMesh && _hasDestination && !_agent.pathPending
+            && _agent.pathStatus != NavMeshPathStatus.PathComplete;
+
+        internal void Charge(Vector3 direction, float distance, float dt)
+        {
+            if (distance > 0f && dt > 0f) Step(direction * (distance / dt), dt, true);
+        }
 
         /// <summary>朝 <paramref name="target"/> 走一步。已经靠近时自然停下。</summary>
         public void MoveTowards(Vector3 target, float deltaTime)
@@ -92,17 +100,12 @@ namespace Shards.Game.Enemies
         /// <summary>直接放到某个位置(出生、被重新放置);导航代理跟着同步。</summary>
         public void Teleport(Vector3 position)
         {
+            position = _entry.ResolvePosition(position);
             _root.position = position;
             _hasDestination = false;
-            if (_agent != null)
-            {
-                if (_agent.isOnNavMesh)
-                {
-                    _agent.Warp(position);
-                }
-
-                _agent.nextPosition = _root.position;
-            }
+            if (_agent == null) TryCreateAgent();
+            if (_agent != null && _agent.isActiveAndEnabled && _agent.Warp(position)) _agent.ResetPath();
+            _root.position = position;
         }
 
         public void Dispose()
@@ -114,7 +117,7 @@ namespace Shards.Game.Enemies
             }
         }
 
-        private void Step(Vector3 desiredVelocity, float deltaTime)
+        private void Step(Vector3 desiredVelocity, float deltaTime, bool charge = false)
         {
             var wanted = new Vector3(desiredVelocity.x, 0f, desiredVelocity.z) * deltaTime;
             var allowed = _entry.Resolve(new DisplacementRequest(
@@ -125,12 +128,17 @@ namespace Shards.Game.Enemies
                 _root));
 
             // 位移入口可能把这一步收口成零(2D 俯视里没有竖直分量、世界规则挡住);那就真的不动。
-            _root.position += allowed;
-            IsMoving = allowed.sqrMagnitude > 1e-8f;
-            if (_agent != null && _agent.isOnNavMesh)
+            if (charge) allowed = Vector3.ClampMagnitude(allowed, wanted.magnitude);
+            var before = _root.position;
+            var next = before + allowed;
+            if (UsesNavMesh)
             {
-                _agent.nextPosition = _root.position;
+                if (charge && _agent.Raycast(next, out var hit)) next = hit.position;
+                _agent.nextPosition = next;
+                next = _agent.nextPosition;
             }
+            _root.position = _entry.ResolvePosition(next);
+            IsMoving = (_root.position - before).sqrMagnitude > 1e-8f;
         }
 
         private void TryCreateAgent()
@@ -142,6 +150,8 @@ namespace Shards.Game.Enemies
                 return;
             }
 
+            // 添加代理时 Unity 会把根节点吸到烘焙面的体素高度；代理只负责寻路。
+            var feet = _root.position;
             var agent = _root.gameObject.AddComponent<NavMeshAgent>();
             agent.agentTypeID = _agentTypeId;
             agent.speed = _speed;
@@ -151,6 +161,8 @@ namespace Shards.Game.Enemies
             agent.stoppingDistance = 0f;
             agent.updatePosition = false;
             agent.updateRotation = false;
+            agent.updateUpAxis = false;
+            _root.position = feet;
             _agent = agent;
         }
     }

@@ -24,6 +24,7 @@ namespace Shards.Game.Input
             public const string PrimaryAttack = "PrimaryAttack";
             public const string WeaponAction = "WeaponAction";
             public const string WeaponSkill = "WeaponSkill";
+            public const string Reload = "Reload";
             public const string ActiveSkill1 = "ActiveSkill1";
             public const string ActiveSkill2 = "ActiveSkill2";
             public const string Dodge = "Dodge";
@@ -41,7 +42,7 @@ namespace Shards.Game.Input
             /// <summary>战斗动作表里应该有的全部动作;测试用它核对资产没有多也没有少。</summary>
             public static readonly IReadOnlyList<string> All = new[]
             {
-                Move, Look, Point, PrimaryAttack, WeaponAction, WeaponSkill, ActiveSkill1, ActiveSkill2, Dodge, Jump,
+                Move, Look, Point, PrimaryAttack, WeaponAction, WeaponSkill, Reload, ActiveSkill1, ActiveSkill2, Dodge, Jump,
                 PreviousWeapon, NextWeapon, WeaponSlot1, WeaponSlot2, WeaponSlot3, WeaponSlot4, Interact, BuildPanel, Pause,
             };
         }

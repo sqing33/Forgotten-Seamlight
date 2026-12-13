@@ -65,7 +65,7 @@ namespace Shards.Game.Interaction
 
             SetCurrent(Select());
 
-            if (Current != null && _character.Input.Interact.WasPressedThisFrame())
+            if (Current != null && _character.Input.Mode == Input.InputMode.Gameplay && _character.Input.Interact.WasPressedThisFrame())
             {
                 var target = Current;
                 target.Interact(this);

@@ -1,0 +1,91 @@
+/* 战斗界面沿用 ShardsTheme 的色表和字体。世界投影与固定层共用这份样式。 */
+.fh-row { flex-direction: row; align-items: center; }
+.fh-plate {
+    background-color: var(--shards-color-panel);
+    border-width: 1px;
+    border-color: var(--shards-color-panel-border);
+    border-radius: 9px;
+    padding: 9px 16px;
+}
+.fh-divider { width: 2px; height: 22px; margin: 0 14px; background-color: var(--shards-color-panel-border); }
+.fh-symbol { width: 32px; height: 32px; margin: 0 6px; flex-shrink: 0; }
+.fh-jade { color: var(--shards-color-keyword); }
+.fh-gold { color: var(--shards-color-number); }
+.fh-track { height: 12px; border-radius: 4px; overflow: hidden; background-color: var(--shards-color-panel-raised); }
+.fh-track > * { height: 100%; }
+.fh-key {
+    margin: 0 9px 0 0;
+    padding: 1px 6px;
+    min-width: 28px;
+    -unity-text-align: middle-center;
+    background-color: var(--shards-color-panel-raised);
+    color: var(--shards-color-text);
+    border-width: 1px;
+    border-bottom-width: 3px;
+    border-radius: 5px;
+    border-color: var(--shards-color-panel-border);
+    font-size: var(--shards-font-size-small);
+}
+#hud-room, #hud-wind { position: absolute; top: 32px; height: 60px; padding: 0 18px 0 10px; }
+#hud-room { left: 36px; border-left-width: 4px; border-left-color: var(--shards-color-keyword); }
+#hud-wind { right: 36px; padding: 0 8px 0 18px; }
+#hud-wind.fh-changing { border-color: var(--shards-color-accent); }
+#hud-vitals { position: absolute; left: 36px; bottom: 36px; width: 320px; height: 88px; justify-content: space-between; padding: 9px 16px 16px; }
+#hud-heart { margin-left: 0; }
+#hud-health-value { flex-grow: 1; -unity-text-align: middle-right; }
+#hud-health-fill { background-color: var(--shards-color-keyword); }
+#hud-health-fill.fh-low { background-color: var(--shards-color-warning); }
+#hud-player-status { position: absolute; left: 36px; bottom: 134px; }
+#hud-inventory { position: absolute; right: 36px; bottom: 36px; align-items: flex-end; }
+#hud-magazine { margin-bottom: 8px; padding: 6px 13px; }
+#hud-magazine-caption { -unity-font-style: bold; }
+.fh-weapon { margin-left: 7px; padding: 8px 10px; height: 60px; }
+.fh-weapon .fh-symbol { margin: 0 5px 0 0; width: 28px; height: 28px; }
+.fh-held { height: 76px; border-color: var(--shards-color-accent); border-bottom-width: 4px; }
+.fh-held .fh-key, .fh-prompt .fh-key { background-color: var(--shards-color-accent); border-color: var(--shards-color-accent); color: var(--shards-color-accent-text); }
+#hud-skills { position: absolute; bottom: 36px; left: 50%; translate: -50% 0; }
+.fh-skill { height: 88px; min-width: 168px; padding: 7px 12px; margin: 0 5px; justify-content: space-between; }
+.fh-skill .fh-symbol { margin: 0 0 0 12px; width: 28px; height: 28px; }
+.fh-skill-value { -unity-text-align: middle-center; color: var(--shards-color-number); }
+.fh-ready { border-color: var(--shards-color-keyword); }
+.fh-ready .fh-skill-value, .fh-ready .fh-symbol { color: var(--shards-color-keyword); }
+.fh-empty { opacity: 0.78; }
+.fh-empty .fh-skill-value { color: var(--shards-color-text-dim); }
+.fh-aim { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+#hud-crosshair { left: 50%; top: 50%; }
+.fh-aim > * { position: absolute; border-width: 1px; border-color: var(--shards-color-panel); border-radius: 3px; background-color: var(--shards-color-text); }
+.fh-dot { width: 6px; height: 6px; left: -3px; top: -3px; }
+.fh-north, .fh-south { width: 4px; height: 11px; left: -2px; }
+.fh-east, .fh-west { width: 11px; height: 4px; top: -2px; }
+.fh-north { top: -18px; }
+.fh-south { top: 7px; }
+.fh-east { left: 7px; }
+.fh-west { left: -18px; }
+#hud-cursor .fh-reticle { left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 16px; background-color: transparent; border-width: 3px; border-color: var(--shards-color-number); }
+#hud-cursor .fh-dot { background-color: var(--shards-color-number); }
+#hud-boss { position: absolute; left: 50%; translate: -50% 0; top: 32px; width: 35%; padding: 6px 16px 12px; }
+#hud-boss-name { -unity-text-align: middle-center; margin-bottom: 5px; }
+#hud-boss-status { position: absolute; top: 100%; align-self: center; }
+.fh-phase { position: absolute; top: 0; width: 5px; translate: -50% 0; background-color: var(--shards-color-text); border-color: var(--shards-color-panel); border-left-width: 1px; border-right-width: 1px; }
+.fh-floating { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+.fh-floating > * { position: absolute; translate: -50% -50%; }
+.fh-nameplate { align-items: center; }
+.fh-nameplate .fh-track { width: 108px; height: 10px; border-width: 2px; border-color: var(--shards-color-panel); }
+.fh-nameplate .fh-elite { width: 148px; height: 13px; border-color: var(--shards-color-accent); }
+.fh-enemy-fill { background-color: var(--shards-color-warning); }
+.fh-status { background-color: var(--shards-color-panel); margin: 2px; padding: 1px 6px 1px 1px; border-radius: 5px; }
+.fh-status .fh-symbol { width: 23px; height: 23px; margin: 0 3px; }
+.fh-number { -unity-text-outline-width: 2px; -unity-text-outline-color: var(--shards-color-panel); -unity-text-align: middle-center; }
+.fh-crit { color: var(--shards-color-number); font-size: var(--shards-font-size-title); }
+.fh-weak { color: var(--shards-color-friendly); font-size: 32px; }
+.fh-status-hit { color: var(--shards-color-keyword); font-size: var(--shards-font-size-body); }
+.fh-alert { width: 50px; height: 50px; border-radius: 25px; background-color: var(--shards-color-panel); border-width: 2px; border-color: var(--shards-color-warning); color: var(--shards-color-warning); }
+.fh-door { align-items: center; padding: 8px 12px; border-bottom-width: 3px; border-bottom-color: var(--shards-color-friendly); }
+.fh-door .fh-symbol { width: 34px; height: 34px; margin: 0 3px; }
+.fh-door .fh-divider { margin: 0 6px; }
+.fh-door-title { margin-right: 7px; }
+.fh-door-detail { margin-top: 4px; }
+.fh-hard { border-color: var(--shards-color-warning); border-width: 3px; }
+.fh-hard .fh-tier, .fh-hard .fh-door-title { color: var(--shards-color-warning); }
+.fh-bonus { margin-top: 4px; color: var(--shards-color-number); }
+.fh-prompt { border-color: var(--shards-color-accent); padding: 8px 14px; }

@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Journey.uss" />
+    <ui:VisualElement class="shards-screen journey-main">
+        <ui:VisualElement class="journey-rift">
+            <ui:VisualElement class="journey-ring journey-ring-outer" />
+            <ui:VisualElement class="journey-ring journey-ring-inner" />
+            <ui:VisualElement class="journey-shard journey-shard-left" />
+            <ui:VisualElement class="journey-shard journey-shard-right" />
+            <ui:VisualElement class="journey-shard journey-shard-small" />
+        </ui:VisualElement>
+        <ui:VisualElement class="journey-menu">
+            <ui:Label text="loc:journey.main.chapter" class="shards-text journey-accent" />
+            <ui:Label name="main-title" text="loc:journey.main.title" class="shards-title journey-wordmark" />
+            <ui:Label text="loc:journey.main.subtitle" class="shards-text shards-text--dim journey-subtitle" />
+            <ui:Button name="main-start" text="loc:journey.main.start" class="shards-button journey-action journey-primary" />
+            <ui:Button name="main-settings" text="loc:settings.title" class="shards-button journey-action" />
+            <ui:Button name="main-exit" text="loc:journey.main.exit" class="shards-button journey-action" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -41,6 +41,7 @@ namespace Shards.Game.Input
             PrimaryAttack = _gameplay.FindAction(InputNames.Gameplay.PrimaryAttack, true);
             WeaponAction = _gameplay.FindAction(InputNames.Gameplay.WeaponAction, true);
             WeaponSkill = _gameplay.FindAction(InputNames.Gameplay.WeaponSkill, true);
+            Reload = _gameplay.FindAction(InputNames.Gameplay.Reload, true);
             ActiveSkill1 = _gameplay.FindAction(InputNames.Gameplay.ActiveSkill1, true);
             ActiveSkill2 = _gameplay.FindAction(InputNames.Gameplay.ActiveSkill2, true);
             Dodge = _gameplay.FindAction(InputNames.Gameplay.Dodge, true);
@@ -84,6 +85,8 @@ namespace Shards.Game.Input
         public InputAction WeaponAction { get; }
 
         public InputAction WeaponSkill { get; }
+
+        public InputAction Reload { get; }
 
         public InputAction ActiveSkill1 { get; }
 

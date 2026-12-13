@@ -48,6 +48,7 @@ namespace Shards.Tests
             yield return AssertButton(Mouse.leftButton, InputNames.Gameplay.PrimaryAttack);
             yield return AssertButton(Mouse.rightButton, InputNames.Gameplay.WeaponAction);
             yield return AssertButton(Keyboard.qKey, InputNames.Gameplay.WeaponSkill);
+            yield return AssertButton(Keyboard.tKey, InputNames.Gameplay.Reload);
             yield return AssertButton(Keyboard.eKey, InputNames.Gameplay.ActiveSkill1);
             yield return AssertButton(Keyboard.rKey, InputNames.Gameplay.ActiveSkill2);
             yield return AssertButton(Keyboard.leftShiftKey, InputNames.Gameplay.Dodge);
@@ -95,6 +96,7 @@ namespace Shards.Tests
                 { InputNames.Gameplay.PrimaryAttack, new[] { "<Mouse>/leftButton" } },
                 { InputNames.Gameplay.WeaponAction, new[] { "<Mouse>/rightButton" } },
                 { InputNames.Gameplay.WeaponSkill, new[] { "<Keyboard>/q" } },
+                { InputNames.Gameplay.Reload, new[] { "<Keyboard>/t" } },
                 { InputNames.Gameplay.ActiveSkill1, new[] { "<Keyboard>/e" } },
                 { InputNames.Gameplay.ActiveSkill2, new[] { "<Keyboard>/r" } },
                 { InputNames.Gameplay.Dodge, new[] { "<Keyboard>/shift" } },

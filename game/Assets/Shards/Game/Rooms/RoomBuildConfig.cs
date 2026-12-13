@@ -17,6 +17,7 @@ namespace Shards.Game.Rooms
 
         /// <summary>掉落回收平面在地面以下多深:低于它的角色算作掉出场景。</summary>
         public float FallPlaneDepth = 6f;
+        public float RecoveryDamage = 5f;
 
         /// <summary>水平方向超出可活动范围多远算作出界。</summary>
         public float OutOfBoundsMargin = 0.5f;

@@ -136,6 +136,9 @@ namespace Shards.Game.Boot
         /// <summary>界面服务(design.md D17):UI Toolkit 面板、图层、模态界面栈与本地化绑定。</summary>
         public UiRoot Ui { get; private set; }
 
+        public JourneyController Journey { get; private set; }
+        private ContentLoadResult _content;
+
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
@@ -168,6 +171,7 @@ namespace Shards.Game.Boot
             }
 
             TimeControl = new TimeController();
+            _content = content;
             Combat = CreateCombat(content);
             AttackDebug = Combat.gameObject.AddComponent<AttackDebugOverlay>();
             AttackDebug.Initialize(Combat, Tuning.AttackDebug);
@@ -177,9 +181,6 @@ namespace Shards.Game.Boot
             Projectiles = CreateProjectiles();
             Interactions = new InteractionRegistry();
 
-            // 清房时把地上还没被捡走的武器一并收走(任务 8.9,weapons 规格"离开房间前可以换回")。
-            // 发布方是房间流程(任务 10.6),在那之前这条订阅不会收到事件。
-            Combat.Bus.Subscribe<Shards.Core.Combat.RoomClearedEvent>(OnRoomCleared, this);
             Settings = new GameSettings(Tuning.Settings);
             SettingsService = SettingsService.Create(
                 transform,
@@ -210,7 +211,27 @@ namespace Shards.Game.Boot
                 Rooms.RoomScreenshotPoint.RegisterAll(RoomTemplates);
                 gameObject.AddComponent<ScreenshotRunner>().Begin(this);
             }
+            else if (LaunchOptions.HasFlag(Environment.GetCommandLineArgs(), "-shardsStress"))
+            {
+                PastoralStress.Install(this);
+            }
+            else
+            {
+                Journey = new JourneyController(this);
+                JourneyPilot.Install(this);
+            }
         }
+
+#if UNITY_EDITOR
+        // PlayMode 仅在菜单注入与独立版相同的启动参数，不替换计划、局或玩家。
+        public void ConfigureReplay(string[] args)
+        {
+            if (Journey?.Run != null || Flow.Current != FlowStateId.MainMenu) throw new InvalidOperationException();
+            Options = LaunchOptions.Parse(args);
+            var options = JourneyPilotOptions.Parse(args);
+            if (options != null) gameObject.AddComponent<JourneyPilot>().BeginTest(this, options);
+        }
+#endif
 
         private void Update()
         {
@@ -221,10 +242,19 @@ namespace Shards.Game.Boot
 
             TimeControl.Tick(Time.unscaledDeltaTime);
             Flow.Tick(Time.deltaTime);
+            Journey?.ReadInput();
+        }
+
+        private void LateUpdate() => Journey?.Tick(Time.deltaTime);
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused) Journey?.FocusLost();
         }
 
         private void OnDestroy()
         {
+            Journey?.Dispose();
             if (Flow != null)
             {
                 Flow.Stop();
@@ -290,7 +320,8 @@ namespace Shards.Game.Boot
         /// <summary>玩家角色死亡:一局结束(player-character 规格"生命与死亡")。进行中的任何状态都可以直接进入结算。</summary>
         private void OnPlayerDied(CombatActor player)
         {
-            if (Flow != null && Flow.CanTransition(FlowStateId.Results))
+            // 正式局等同一轮事件派发结束，由 RunState 固化结果；裸战斗夹具没有 RunState。
+            if (Journey?.Run == null && Flow != null && Flow.CanTransition(FlowStateId.Results))
             {
                 Flow.TransitionTo(FlowStateId.Results);
             }
@@ -325,8 +356,25 @@ namespace Shards.Game.Boot
                 viewMode: () => Views.IsActive ? Views.Current.Id : (ViewModeId?)null);
         }
 
-        /// <summary>清房:地上剩下的可拾取武器消失,规则核心的掉落清单一起清空(任务 8.9)。</summary>
-        private void OnRoomCleared(Shards.Core.Combat.RoomClearedEvent cleared) => WeaponPickup.ClearRoom();
+        /// <summary>上一局已卸载后才能重建。服务对象不能二次 Initialize，UI、设置和相机跨局保留。</summary>
+        internal void RenewCombat()
+        {
+            Combat.PlayerDied -= OnPlayerDied;
+            Combat.Bus.UnsubscribeSource(this);
+            foreach (var host in new[] { Enemies.gameObject, Projectiles.gameObject, Combat.gameObject })
+            {
+                host.SetActive(false);
+                Destroy(host);
+            }
+            Combat = CreateCombat(_content);
+            AttackDebug = Combat.gameObject.AddComponent<AttackDebugOverlay>();
+            AttackDebug.Initialize(Combat, Tuning.AttackDebug);
+            AttackDebug.Visible = Options.DebugAttacks;
+            Interactions = new InteractionRegistry();
+            Projectiles = CreateProjectiles();
+            Enemies = CreateEnemies();
+            Transitions.ResetWorld(Combat);
+        }
 
         /// <summary>
         /// 在房间里放一把可以捡的武器(任务 8.9):登记进交互表并落在场景里。

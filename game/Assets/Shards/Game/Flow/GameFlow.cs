@@ -48,6 +48,10 @@ namespace Shards.Game.Flow
             machine.Allow(FlowStateId.RoomTransition, FlowStateId.RoomRulePrompt);
             machine.Allow(FlowStateId.RoomRulePrompt, FlowStateId.RoomSealEntrance);
             machine.Allow(FlowStateId.RoomSealEntrance, FlowStateId.RoomWaves);
+            machine.Allow(FlowStateId.RoomSealEntrance, FlowStateId.DoorChoice);
+            machine.Allow(FlowStateId.RoomSealEntrance, FlowStateId.Rest);
+            machine.Allow(FlowStateId.RoomSealEntrance, FlowStateId.Boss);
+            machine.Allow(FlowStateId.Rest, FlowStateId.RoomEnter);
             machine.Allow(FlowStateId.RoomWaves, FlowStateId.RoomCleared);
             machine.Allow(FlowStateId.RoomCleared, FlowStateId.RoomReward);
             machine.Allow(FlowStateId.RoomReward, FlowStateId.DoorChoice);

@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Journey.uss" />
+    <ui:VisualElement class="shards-screen shards-scrim">
+        <ui:VisualElement class="shards-panel journey-panel journey-results">
+            <ui:Label name="results-title" class="shards-title" />
+            <ui:Label name="results-ending" text="loc:journey.results.ending" class="shards-text journey-line" />
+            <ui:VisualElement class="journey-stats">
+                <ui:VisualElement class="journey-stat">
+                    <ui:Label text="loc:journey.results.layer" class="shards-text shards-text--dim" />
+                    <ui:Label name="results-layer" class="shards-title journey-accent" />
+                </ui:VisualElement>
+                <ui:VisualElement class="journey-stat">
+                    <ui:Label text="loc:journey.results.rooms" class="shards-text shards-text--dim" />
+                    <ui:Label name="results-rooms" class="shards-title journey-accent" />
+                </ui:VisualElement>
+                <ui:VisualElement class="journey-stat">
+                    <ui:Label text="loc:journey.results.time" class="shards-text shards-text--dim" />
+                    <ui:Label name="results-time" class="shards-title journey-accent" />
+                </ui:VisualElement>
+                <ui:VisualElement class="journey-stat">
+                    <ui:Label text="loc:journey.results.kills" class="shards-text shards-text--dim" />
+                    <ui:Label name="results-kills" class="shards-title journey-accent" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="loc:journey.pause.build" class="shards-heading" />
+            <ui:ScrollView name="results-build" class="journey-body" />
+            <ui:VisualElement class="shards-divider" />
+            <ui:VisualElement class="journey-buttons">
+                <ui:Label name="results-seed" class="shards-text journey-accent" />
+                <ui:Button name="results-menu" text="loc:journey.results.menu" class="shards-button" />
+                <ui:Button name="results-again" text="loc:journey.results.again" class="shards-button journey-primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

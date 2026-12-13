@@ -48,6 +48,7 @@ namespace Shards.Tests
                 (Mouse.leftButton, InputNames.Gameplay.PrimaryAttack),
                 (Mouse.rightButton, InputNames.Gameplay.WeaponAction),
                 (Keyboard.qKey, InputNames.Gameplay.WeaponSkill),
+                (Keyboard.tKey, InputNames.Gameplay.Reload),
                 (Keyboard.eKey, InputNames.Gameplay.ActiveSkill1),
                 (Keyboard.rKey, InputNames.Gameplay.ActiveSkill2),
                 (Keyboard.leftShiftKey, InputNames.Gameplay.Dodge),

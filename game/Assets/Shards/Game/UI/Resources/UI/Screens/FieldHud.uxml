@@ -1,0 +1,56 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="field-hud" class="shards-screen">
+        <ui:VisualElement name="hud-room" class="fh-plate fh-row">
+            <ui:VisualElement name="hud-world-symbol" class="fh-symbol fh-jade" />
+            <ui:Label name="hud-world" class="shards-heading" />
+            <ui:VisualElement class="fh-divider" />
+            <ui:VisualElement name="hud-view-symbol" class="fh-symbol fh-gold" />
+            <ui:Label name="hud-view" class="shards-text" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hud-wind" class="fh-plate fh-row">
+            <ui:VisualElement name="hud-forecast" class="fh-row">
+                <ui:Label name="hud-countdown" class="shards-text fh-gold" />
+                <ui:VisualElement name="hud-next-direction" class="fh-symbol fh-gold" />
+                <ui:VisualElement class="fh-divider" />
+            </ui:VisualElement>
+            <ui:Label name="hud-wind-caption" class="shards-text" />
+            <ui:VisualElement name="hud-direction" class="fh-symbol fh-jade" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hud-boss" class="fh-plate">
+            <ui:Label name="hud-boss-name" class="shards-heading" />
+            <ui:VisualElement name="hud-boss-gauge" class="fh-track">
+                <ui:VisualElement name="hud-boss-fill" class="fh-enemy-fill" />
+            </ui:VisualElement>
+            <ui:VisualElement name="hud-boss-status" class="fh-row" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hud-vitals" class="fh-plate">
+            <ui:VisualElement class="fh-row">
+                <ui:VisualElement name="hud-heart" class="fh-symbol fh-jade" />
+                <ui:Label text="loc:hud.health" class="shards-text" />
+                <ui:Label name="hud-health-value" class="shards-heading" />
+            </ui:VisualElement>
+            <ui:VisualElement class="fh-track">
+                <ui:VisualElement name="hud-health-fill" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="hud-player-status" class="fh-row" />
+        <ui:VisualElement name="hud-skills" class="fh-row" />
+        <ui:VisualElement name="hud-inventory">
+            <ui:VisualElement name="hud-magazine" class="fh-row fh-plate">
+                <ui:Label name="hud-magazine-caption" class="shards-text shards-text--small" />
+            </ui:VisualElement>
+            <ui:VisualElement name="hud-weapons" class="fh-row" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hud-crosshair" class="fh-aim">
+            <ui:VisualElement class="fh-dot" />
+            <ui:VisualElement class="fh-tick fh-north" />
+            <ui:VisualElement class="fh-tick fh-east" />
+            <ui:VisualElement class="fh-tick fh-south" />
+            <ui:VisualElement class="fh-tick fh-west" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hud-cursor" class="fh-aim">
+            <ui:VisualElement class="fh-reticle" />
+            <ui:VisualElement class="fh-dot" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

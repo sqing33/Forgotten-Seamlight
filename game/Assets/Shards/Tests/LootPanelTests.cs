@@ -1,0 +1,308 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using Shards.Core.Build;
+using Shards.Core.Run;
+using Shards.Core.Weapons;
+using Shards.Game.UI;
+using Shards.Game.UI.Screens;
+using Shards.Game.Weapons;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace Shards.Tests
+{
+    /// <summary>用正式表和局计划准备奖励,通过 UI Toolkit 的提交事件操作实际按钮。</summary>
+    public sealed class LootPanelTests : GameplayTestBase
+    {
+        private UiRoot Ui => Bootstrap.Ui;
+
+        internal static void Click(UiRoot ui, string name)
+        {
+            var button = ui.TopModal.Root.Q<Button>(name);
+            Assert.That(button, Is.Not.Null, name);
+            Assert.That(button.enabledInHierarchy, Is.True, name);
+            using var submit = NavigationSubmitEvent.GetPooled();
+            submit.target = button;
+            button.SendEvent(submit);
+        }
+
+        internal static bool HasLine(UiRoot ui, string key) =>
+            ui.Root.Query<Label>().ToList().Any(label => ui.Text.GetKey(label) == key);
+
+        private RunState StartRun(ulong seed)
+        {
+            SpawnPlayerWithFixedCamera();
+            var run = RunState.Start(Combat.Content, seed, Player.Build);
+            run.EnterDoor(0);
+            return run;
+        }
+
+        private ModInstance GiveMod(string id) => (ModInstance)Player.Build.AcquireMod(Combat.Content.Mods.Get(id)).Item;
+
+        [UnityTest]
+        public IEnumerator Reward_PausesHighlightsResonanceAndNumbers_CancelPreservesOffer_SkipOnlyOnce()
+        {
+            var run = StartRun(3);
+            GiveMod("mod.frost_pattern");
+            run.CompleteRoom();
+            var offer = run.Reward;
+            Assert.That(offer.Category, Is.EqualTo(RewardCategory.Relic));
+            using var panels = new LootPanels(Bootstrap, run);
+            var closed = 0;
+            panels.RewardClosed += () => closed++;
+            panels.OpenReward();
+            panels.OpenReward();
+            yield return WaitFrames(2);
+            Assert.That(Ui.Modals.Count, Is.EqualTo(1));
+            Assert.That(Bootstrap.TimeControl.IsPaused, Is.True);
+            Assert.That(HasLine(Ui, "loot.activates"), Is.True);
+            Assert.That(HasLine(Ui, "tag.frost.name"), Is.True);
+            var text = Ui.TopModal.Root.Query<Label>().ToList().First(l => Ui.Text.GetKey(l) == "relic.frost_heart.desc");
+            Assert.That(text.text, Does.Contain(Ui.Text.Style.KeywordOpen).And.Contain(Ui.Text.Style.NumberOpen));
+            Assert.That(text.resolvedStyle.fontSize, Is.GreaterThanOrEqualTo(UiTheme.MinimumFontSize));
+            yield return Tap(Keyboard.escapeKey);
+            Assert.That(closed, Is.Zero);
+            Assert.That(run.Reward, Is.SameAs(offer));
+            Assert.That(offer.HasUnclaimed, Is.True);
+            panels.OpenReward();
+            Click(Ui, "loot-skip");
+            panels.OpenReward();
+            Assert.That(offer.IsSkipped, Is.True);
+            Assert.That(closed, Is.EqualTo(1));
+            Assert.That(run.Build.Relics.Items, Is.Empty);
+            Assert.That(Bootstrap.TimeControl.IsPaused, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator WeaponReward_CancelThenReplaceSecondSlot_OneDropAndNoDuplicateListener()
+        {
+            var run = StartRun(34);
+            var inventory = run.Build.Weapons;
+            var held = inventory.Held;
+            var old = inventory.Slots[1];
+            var mod = GiveMod("mod.split");
+            Assert.That(run.Build.Mods.Install(mod, old, 0), Is.EqualTo(ModChangeResult.Ok));
+            run.CompleteRoom();
+            var offer = run.Reward;
+            var candidate = offer.Candidates[0];
+            var before = Combat.Bus.SubscriberCount<WeaponDroppedEvent>();
+            using var panels = new LootPanels(Bootstrap, run);
+            var closed = 0;
+            panels.RewardClosed += () => closed++;
+            panels.OpenReward();
+            Assert.That(HasLine(Ui, "loot.compared"), Is.True);
+            Click(Ui, "loot-pick-0");
+            Assert.That(offer.Pending, Is.Not.Null);
+            Assert.That(inventory.Slots[1], Is.SameAs(old));
+            Click(Ui, "loot-cancel");
+            Assert.That(offer.Pending, Is.Null);
+            Assert.That(offer.PicksTaken, Is.Zero);
+            Assert.That(offer.Candidates[0], Is.SameAs(candidate));
+            Assert.That(old.GetMod(0), Is.SameAs(mod));
+            Assert.That(Bootstrap.TimeControl.IsPaused, Is.True);
+            Click(Ui, "loot-pick-0");
+            Click(Ui, "loot-replace-1");
+            Assert.That(inventory.Held, Is.SameAs(held));
+            Assert.That(inventory.Slots[1], Is.SameAs(candidate.Weapon));
+            Assert.That(run.Build.Mods.Reserve.Single(), Is.SameAs(mod));
+            Assert.That(inventory.DroppedInRoom.Single(), Is.SameAs(old));
+            Assert.That(Bootstrap.Interactions.Items.OfType<WeaponPickup>().Single().Weapon, Is.SameAs(old));
+            Assert.That(closed, Is.EqualTo(1));
+            Assert.That(Ui.IsModalOpen, Is.False);
+            panels.Dispose();
+            Assert.That(Combat.Bus.SubscriberCount<WeaponDroppedEvent>(), Is.EqualTo(before));
+            WeaponPickup.ClearRoom();
+            Assert.That(WeaponPickup.StandingCount, Is.Zero);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator FullReserve_OffersFreeSlots_OrRequiresExplicitDiscardWhenAllOccupied()
+        {
+            var run = StartRun(1);
+            var build = run.Build;
+            for (var i = 0; i < build.Mods.ReserveLimit; i++)
+            {
+                GiveMod("mod.split");
+            }
+
+            run.CompleteRoom();
+            using var panels = new LootPanels(Bootstrap, run);
+            panels.OpenReward();
+            Click(Ui, "loot-pick-0");
+            Assert.That(Ui.TopModal.Root.Q<Button>("loot-place-0"), Is.Not.Null);
+            Click(Ui, "loot-cancel");
+            Click(Ui, "loot-cancel");
+            foreach (var weapon in build.Weapons.GetCarried())
+            {
+                Assert.That(build.Mods.Install(build.Mods.Reserve[0], weapon, 0), Is.EqualTo(ModChangeResult.Ok));
+                GiveMod("mod.pierce");
+            }
+
+            panels.OpenReward();
+            Click(Ui, "loot-pick-0");
+            Assert.That(Ui.TopModal.Root.Q<Button>("loot-place-0"), Is.Null);
+            Assert.That(run.Reward.PicksTaken, Is.Zero);
+            var removed = run.Reward.Pending.Candidates[0];
+            Click(Ui, "loot-replace-0");
+            Assert.That(build.Mods.GetAll(), Has.No.Member(removed));
+            Assert.That(run.Reward.PicksTaken, Is.EqualTo(1));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator SkillPool_OnlyEligibleCandidateIsShown_FullSlotRequiresConfirmation()
+        {
+            var run = StartRun(20);
+            var old = run.Build.AcquireSkill(Combat.Content.Skills.Items[0]).Item;
+            run.CompleteRoom();
+            using var panels = new LootPanels(Bootstrap, run);
+            panels.OpenReward();
+            Assert.That(run.Reward.Candidates, Has.Count.EqualTo(1));
+            Assert.That(Ui.TopModal.Root.Q<Button>("loot-pick-1"), Is.Null);
+            Click(Ui, "loot-pick-0");
+            Assert.That(run.Build.Skills.Get(0), Is.SameAs(old));
+            Click(Ui, "loot-replace-0");
+            Assert.That(run.Build.Skills.Get(0).Def, Is.SameAs(run.Reward.Candidates[0].Def));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator RelicCapacity_ListsEveryExistingRelicBeforeConfirmation()
+        {
+            // 正式表只有六件遗物,默认上限八件；仅在创建测试构筑时降低上限。
+            var rules = Combat.Content.Build.Relics;
+            var limit = rules.CarryLimit;
+            RunState run;
+            try
+            {
+                rules.CarryLimit = 2;
+                run = StartRun(3);
+            }
+            finally
+            {
+                rules.CarryLimit = limit;
+            }
+
+            var first = run.Build.AcquireRelic(Combat.Content.Relics.Items[0]).Item;
+            var second = run.Build.AcquireRelic(Combat.Content.Relics.Items[1]).Item;
+            run.CompleteRoom();
+            using var panels = new LootPanels(Bootstrap, run);
+            panels.OpenReward();
+            Click(Ui, "loot-pick-0");
+            Assert.That(run.Reward.Pending.Candidates, Is.EqualTo(new[] { first, second }));
+            Assert.That(Ui.TopModal.Root.Q<Button>("loot-replace-0"), Is.Not.Null);
+            Click(Ui, "loot-replace-1");
+            Assert.That(run.Build.Relics.Items, Has.Member(first).And.No.Member(second));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Build_LocksInCombatThenInstallsMovesAndUninstallsWithoutLoss()
+        {
+            var run = StartRun(0);
+            var build = run.Build;
+            var mod = GiveMod("mod.ember_core");
+            build.AcquireRelic(Combat.Content.Relics.Get("relic.ember_charm"));
+            build.AcquireSkill(Combat.Content.Skills.Items[0]);
+            build.AcquireBoon(Combat.Content.Boons.Items[0]);
+            using var panels = new LootPanels(Bootstrap, run);
+            build.EnemiesAlive = true;
+            panels.OpenBuild();
+            Assert.That(Bootstrap.TimeControl.IsPaused, Is.True);
+            Assert.That(Ui.TopModal.Root.Q<Button>("loot-reserve-0").enabledSelf, Is.False);
+            Assert.That(HasLine(Ui, "loot.level"), Is.True);
+            Assert.That(HasLine(Ui, "loot.gap"), Is.True);
+            Assert.That(HasLine(Ui, "tag.fire.resonance1"), Is.True);
+            Assert.That(HasLine(Ui, build.Skills.Get(0).Def.NameKey), Is.True);
+            Assert.That(HasLine(Ui, "relic.ember_charm.name"), Is.True);
+            Click(Ui, "loot-cancel");
+            build.EnemiesAlive = false;
+            run.CompleteRoom();
+            panels.OpenBuild();
+            Click(Ui, "loot-reserve-0");
+            Click(Ui, "loot-slot-0-0");
+            Assert.That(build.Weapons.Slots[0].GetMod(0), Is.SameAs(mod));
+            Click(Ui, "loot-slot-0-0");
+            Click(Ui, "loot-slot-1-0");
+            Assert.That(build.Weapons.Slots[1].GetMod(0), Is.SameAs(mod));
+            Click(Ui, "loot-slot-1-0");
+            Click(Ui, "loot-uninstall");
+            Assert.That(build.Mods.GetAll().Single(), Is.SameAs(mod));
+            Assert.That(build.Mods.Reserve.Single(), Is.SameAs(mod));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ExtraPick_KeepsOriginalIndicesUntilLastChoice_UpgradeOnlyOnce()
+        {
+            var run = StartRun(32);
+            GiveMod("mod.split");
+            run.CompleteRoom();
+            run.EnterDoor(0);
+            run.Build.AcquireBoon(Combat.Content.Boons.Get("boon.fire_enchant"));
+            run.CompleteRoom();
+            var offer = run.Reward;
+            Assert.That(offer.Bonus, Is.EqualTo(HardRewardBonus.ExtraPick));
+            using var panels = new LootPanels(Bootstrap, run);
+            var closed = 0;
+            panels.RewardClosed += () => closed++;
+            panels.OpenReward();
+            Assert.That(HasLine(Ui, "loot.upgrade"), Is.True);
+            Click(Ui, "loot-pick-0");
+            Assert.That(run.Build.Boons.LevelOf("boon.fire_enchant"), Is.EqualTo(2));
+            Assert.That(offer.HasUnclaimed, Is.True);
+            Assert.That(closed, Is.Zero);
+            Assert.That(Ui.TopModal.Root.Q<Button>("loot-pick-0"), Is.Null);
+            Click(Ui, "loot-pick-1");
+            Assert.That(offer.PicksTaken, Is.EqualTo(2));
+            Assert.That(closed, Is.EqualTo(1));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator FullReserve_AcceptsDirectPlacementWithoutDiscarding()
+        {
+            var run = StartRun(1);
+            var mods = run.Build.Mods;
+            for (var i = 0; i < mods.ReserveLimit; i++)
+            {
+                GiveMod("mod.split");
+            }
+
+            run.CompleteRoom();
+            var reserve = mods.Reserve.ToArray();
+            using var panels = new LootPanels(Bootstrap, run);
+            panels.OpenReward();
+            Click(Ui, "loot-pick-0");
+            var slot = run.Reward.Pending.EmptySlots[0];
+            Click(Ui, "loot-place-0");
+            Assert.That(slot.Weapon.GetMod(slot.Slot).Def, Is.SameAs(run.Reward.Candidates[0].Def));
+            Assert.That(mods.Reserve, Is.EqualTo(reserve));
+            Assert.That(run.Reward.IsResolved, Is.True);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Heal_IsImmediateCappedAndNotifiedOnce()
+        {
+            var run = StartRun(2);
+            run.CompleteRoom();
+            run.EnterDoor(2);
+            run.CompleteRoom();
+            Assert.That(run.Reward.Category, Is.EqualTo(RewardCategory.Heal));
+            Strike(CreateEnemyUnit(), Player.Unit, 10f);
+            Assert.That(Player.Unit.Health, Is.LessThan(Player.Unit.MaxHealth));
+            using var panels = new LootPanels(Bootstrap, run);
+            var count = 0;
+            panels.RewardClosed += () => count++;
+            panels.OpenReward();
+            panels.OpenReward();
+            Assert.That(Ui.IsModalOpen, Is.False);
+            Assert.That(Player.Unit.Health, Is.EqualTo(Player.Unit.MaxHealth));
+            Assert.That(count, Is.EqualTo(1));
+            yield return null;
+        }
+    }
+}

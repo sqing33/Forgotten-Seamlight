@@ -13,9 +13,8 @@ namespace Shards.Game.Weapons
     /// 交给交互器(玩家在原地面向它按交互键)处理拾取与替换。
     /// <list type="bullet">
     /// <item>栏位没满:直接放进空栏位,规则核心负责发放(weapons 规格"拾取与替换武器")。</item>
-    /// <item>栏位已满:替换当前手持的那把,被换下来的武器在同一个位置变成新的可拾取物——玩家离开房间前可以走回来换回它。
-    /// 要选哪一把替换是玩家的决定,这里给的是缺省动作(换手里那把);界面的选择框接在 <see cref="ReplaceRequested"/> 上。</item>
-    /// <item>离开房间:<see cref="ClearRoom"/> 把地上所有的武器清掉(规则核心那边的掉落清单也一起清),之后不再保留。</item>
+    /// <item>栏位已满:只发起替换请求。确认后由规则核心发出掉落事件,统一生成旧武器的场景物体。</item>
+    /// <item>离开房间:<see cref="ClearRoom"/> 只清场景物体,不推进规则状态。</item>
     /// </list>
     /// </summary>
     [DisallowMultipleComponent]
@@ -32,7 +31,7 @@ namespace Shards.Game.Weapons
 
         private InteractionRegistry _registry;
         private Transform _modelRoot;
-        private Renderer[] _renderers;
+        private bool _removed;
 
         /// <summary>地上这把武器在规则核心里的实例。</summary>
         public WeaponInstance Weapon { get; private set; }
@@ -53,9 +52,9 @@ namespace Shards.Game.Weapons
 
         public string PromptKey => Weapon != null && Weapon.Build.Weapons.IsFull ? ReplacePromptKey : PickupPromptKey;
 
-        public bool IsAvailable => Weapon != null && !Weapon.IsCarried;
+        public bool IsAvailable => !_removed && Weapon != null && !Weapon.IsCarried;
 
-        /// <summary>规则核心那边被替换下来、还留在房间里的武器数(离开房间前可以换回)。</summary>
+        /// <summary>场景里还留在房间里的武器数(离开房间前可以换回)。</summary>
         public static int StandingCount => Spawned.Count;
 
         /// <summary>在一个位置放一把可拾取的武器,并登记进交互表。</summary>
@@ -90,7 +89,7 @@ namespace Shards.Game.Weapons
             return Create(registry, weapon, position, parent);
         }
 
-        /// <summary>离开房间:地上所有的武器消失,规则核心的掉落清单也清空。</summary>
+        /// <summary>离房或结束时只清理场景。规则核心的掉落清单由局流程管理。</summary>
         public static void ClearRoom()
         {
             for (var i = Spawned.Count - 1; i >= 0; i--)
@@ -101,7 +100,7 @@ namespace Shards.Game.Weapons
                     continue;
                 }
 
-                pickup.Weapon?.Build.Weapons.LeaveRoom();
+                pickup._removed = true;
                 pickup._registry?.Unregister(pickup);
                 Destroy(pickup.gameObject);
             }
@@ -144,59 +143,40 @@ namespace Shards.Game.Weapons
                 return;
             }
 
-            var existing = inventory.Held ?? FirstCarried(inventory);
-            if (existing == null)
-            {
-                return;
-            }
-
-            // 栏位满:缺省动作是替换手里那把。界面接上 ReplaceRequested 后由玩家选,没接时也能继续玩。
             ReplaceRequested?.Invoke(this, Weapon);
-            ReplaceExisting(existing);
         }
 
         /// <summary>用地上这把武器替换掉携带中的一把;被换下来的武器在原地变成新的可拾取物。</summary>
         public WeaponInstance ReplaceExisting(WeaponInstance existing)
         {
-            if (!IsAvailable || existing == null)
+            if (!IsAvailable || existing == null || !existing.IsCarried || existing.Build != Weapon.Build)
             {
                 return null;
             }
 
-            var inventory = Weapon.Build.Weapons;
-            var position = transform.position;
-            var dropped = inventory.Replace(existing, Weapon);
+            // Replace 同步发布 WeaponDroppedEvent。订阅方在 Consume 注销前可读取这个物体的落点。
+            var dropped = Weapon.Build.Weapons.Replace(existing, Weapon);
             Consume();
-            if (dropped != null && _registry != null)
-            {
-                Drop(_registry, dropped, position, transform.parent);
-            }
-
             return dropped;
-        }
-
-        private static WeaponInstance FirstCarried(WeaponInventory inventory)
-        {
-            for (var i = 0; i < inventory.Slots.Count; i++)
-            {
-                if (inventory.Slots[i] != null)
-                {
-                    return inventory.Slots[i];
-                }
-            }
-
-            return null;
         }
 
         private void Consume()
         {
-            Taken?.Invoke(this);
+            _removed = true;
             Spawned.Remove(this);
-            _registry?.Unregister(this);
+            _registry.Unregister(this);
+            Taken?.Invoke(this);
             Destroy(gameObject);
         }
 
-        private void OnDestroy() => Spawned.Remove(this);
+        private void OnDestroy()
+        {
+            if (!_removed)
+            {
+                _registry?.Unregister(this);
+                Spawned.Remove(this);
+            }
+        }
 
         /// <summary>地上武器的样子:握柄加一段刃/枪管,按品质上色。只是占位外观(design.md D4)。</summary>
         private void BuildModel()
@@ -215,7 +195,6 @@ namespace Shards.Game.Weapons
                 QualityColor(Weapon.Quality),
                 solid: false);
 
-            _renderers = GetComponentsInChildren<Renderer>(true);
             transform.rotation = Quaternion.Euler(0f, 20f, 0f);
         }
 

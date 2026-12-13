@@ -1,0 +1,92 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using Shards.Core.Difficulty;
+using Shards.Core.Run;
+
+namespace Shards.Game.Boot
+{
+    /// <summary>独立版: -shardsPilot [full|two|death|abandon|high|low|exit] -shardsSeed 42 -shardsPilotDir PATH
+    /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0]。门按战斗房编号,从首战清房后开始,下标从 0 起。</summary>
+    public sealed class JourneyPilotOptions
+    {
+        public string Mode { get; private set; }
+        public string Directory { get; private set; }
+        public int Timeout { get; private set; }
+        public bool God { get; private set; }
+        private readonly List<int> _doors = new List<int>();
+
+        public static JourneyPilotOptions Parse(IReadOnlyList<string> args)
+        {
+            if (!LaunchOptions.HasFlag(args, "-shardsPilot")) return null;
+            var launch = LaunchOptions.Parse(args);
+            var mode = LaunchOptions.GetValue(args, "-shardsPilot");
+            if (mode == null || mode.StartsWith("-", StringComparison.Ordinal)) mode = "full";
+            var god = LaunchOptions.HasFlag(args, "-shardsGod");
+            switch (mode)
+            {
+                case "exit": case "two": case "death": case "abandon":
+                    if (god) throw new ArgumentException("-shardsGod conflicts with " + mode);
+                    break;
+                case "full": case "high": case "low": break;
+#if UNITY_EDITOR
+                case "leave": break;
+#endif
+                default: throw new ArgumentException("Unknown -shardsPilot mode: " + mode);
+            }
+
+            var path = LaunchOptions.GetValue(args, "-shardsPilotDir") ?? launch.ScreenshotDirectory;
+            if (string.IsNullOrWhiteSpace(path) || path.StartsWith("-", StringComparison.Ordinal)
+                || !launch.Seed.HasValue || launch.IsScreenshotRun)
+                throw new ArgumentException("Pilot requires -shardsSeed and -shardsPilotDir, without -shardsScreenshot");
+            var timeout = LaunchOptions.HasFlag(args, "-shardsTimeout") ? LaunchOptions.GetValue(args, "-shardsTimeout") : "600";
+            if (!int.TryParse(timeout, NumberStyles.None, CultureInfo.InvariantCulture, out var seconds) || seconds < 1)
+                throw new ArgumentException("Invalid -shardsTimeout (seconds)");
+            var options = new JourneyPilotOptions { Mode = mode, Directory = Path.GetFullPath(path), God = god, Timeout = seconds };
+            if (LaunchOptions.HasFlag(args, "-shardsDoors"))
+            {
+                foreach (var token in (LaunchOptions.GetValue(args, "-shardsDoors") ?? "").Split(','))
+                {
+                    if (!int.TryParse(token, NumberStyles.None, CultureInfo.InvariantCulture, out var door) || door > 2)
+                        throw new ArgumentException("Invalid -shardsDoors index: " + token);
+                    options._doors.Add(door);
+                }
+            }
+            return options;
+        }
+
+        public int Door(RunState run)
+        {
+            var index = run.RoomsReached - 1;
+            if (index >= 0 && index < _doors.Count) return _doors[index];
+            // 两组走同一种普通门策略,差异只来自真实领奖或跳过。
+            var normal = 0;
+            for (var i = 0; i < run.Doors.Count; i++)
+            {
+                if (run.Doors[i].Function != RoomFunction.Combat) continue;
+                normal = i;
+                if (run.Doors[i].Reward != RewardCategory.Heal) return i;
+            }
+            return normal;
+        }
+
+        public int Pick(RunState run)
+        {
+            var best = -1;
+            var value = float.NegativeInfinity;
+            for (var i = 0; i < run.Reward.Candidates.Count; i++)
+            {
+                var candidate = run.Reward.Candidates[i];
+                if (candidate.IsTaken) continue;
+                if (Mode != "high") return i;
+                var score = candidate.Weapon != null ? PowerScore.ScoreOfWeapon(run.Content, candidate.Rarity)
+                    : PowerScore.ScoreOfItem(run.Content, candidate.Def);
+                if (score <= value) continue;
+                value = score;
+                best = i;
+            }
+            return best;
+        }
+    }
+}

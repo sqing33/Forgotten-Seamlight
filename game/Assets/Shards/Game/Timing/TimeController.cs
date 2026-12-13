@@ -70,6 +70,8 @@ namespace Shards.Game.Timing
         }
 
         /// <summary>撤销全部请求并把时间缩放恢复为 1。</summary>
+        internal void ResetRun() => _stack.Clear();
+
         public void Dispose()
         {
             if (_disposed)

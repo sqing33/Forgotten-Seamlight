@@ -1,0 +1,245 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using Shards.Core.Build;
+using Shards.Core.Combat;
+using Shards.Core.Run;
+using Shards.Core.Weapons;
+using Shards.Game.Enemies;
+using UnityEngine;
+
+namespace Shards.Game.Boot
+{
+    public sealed partial class JourneyPilot
+    {
+        private TextWriter _progress, _replay;
+        private string _error, _picture, _clickDetail;
+        private bool _done, _success, _moved, _dodged, _swapped, _skill, _hurt, _dealt;
+        private int _shots, _pictures, _room = -1, _wave = -1, _doorsRecorded = -1, _picks;
+        private float _nextReport;
+        private Vector3 _entry;
+        private double Elapsed => Time.realtimeSinceStartupAsDouble - _start;
+
+        private void StartRecording()
+        {
+            if (_fixture)
+            {
+                _progress = _replay = TextWriter.Null;
+                return;
+            }
+            _progress = new StreamWriter(Path.Combine(_options.Directory, "progress.log"), false) { AutoFlush = true };
+            _replay = new StreamWriter(Path.Combine(_options.Directory, "replay.txt"), false) { AutoFlush = true };
+            Application.logMessageReceived += OnLog;
+            Log($"version={Application.version} build={Application.buildGUID} unity={Application.unityVersion} " +
+                $"mode={_options.Mode} seed={_boot.Options.Seed} god={_options.God} timeout={_options.Timeout} " +
+                $"resolution={Screen.width}x{Screen.height}");
+        }
+
+        private void OnLog(string message, string trace, LogType type)
+        {
+            if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+                _error ??= message + "\n" + trace;
+        }
+
+        private void Log(string message) => _progress.WriteLine($"{Elapsed:F3} room={Step} {message}");
+
+        private string Status() => $"flow={_boot.Flow.Current} focus={Application.isFocused} input={_boot.Input.Mode} " +
+            $"click={_clickName} wave={Journey.Waves?.WaveIndex} alive={_boot.Enemies.AliveCount} " +
+            $"pos={Player?.Position} hp={Player?.Health} shots={_shots} enemy={_target?.Def.Id}";
+
+        private string Loadout()
+        {
+            var build = _run.Build;
+            return $"power={_run.PowerScore:R} held={build.Weapons.HeldIndex} weapons=" +
+                string.Join(",", build.Weapons.GetCarried().Select(w => w.InstanceId + ":" + w.Def.Id + ":" + w.Quality)) +
+                " mods=" + string.Join(",", build.Mods.GetAll().Select(m => m.Def.Id)) +
+                " relics=" + string.Join(",", build.Relics.Items.Select(i => i.Def.Id)) +
+                " boons=" + string.Join(",", build.Boons.Items.Select(i => i.Def.Id + ":" + i.Level)) +
+                " skills=" + string.Join(",", build.Skills.GetEquipped().Select(i => i.Def.Id));
+        }
+
+        private string ChoiceDetail(string name)
+        {
+            var pending = _run?.Reward?.Pending;
+            if (pending == null) return name;
+            if (pending.EmptySlots.Count > 0)
+            {
+                var slot = pending.EmptySlots[0];
+                return $"{name} {slot.Weapon.InstanceId}:{slot.Slot}";
+            }
+            return name + " " + (pending.Candidates[0] switch
+            {
+                WeaponInstance w => w.InstanceId + ":" + w.Def.Id,
+                ModInstance m => m.Def.Id,
+                RelicInstance r => r.Def.Id,
+                SkillInstance s => s.Def.Id,
+                _ => throw new InvalidOperationException("Unknown replacement target"),
+            });
+        }
+
+        private void Observe()
+        {
+            if (Elapsed >= _nextReport)
+            {
+                _nextReport = (float)Elapsed + 3f;
+                Log(Status());
+            }
+            if (_run == null && Journey.Run != null)
+            {
+                _run = Journey.Run;
+                if (_run.Seed != unchecked((ulong)_boot.Options.Seed.Value)) throw new InvalidOperationException("Seed mismatch");
+                _replay.WriteLine($"seed={_run.Seed} mode={_options.Mode} god={_options.God}");
+                if (_options.God) _run.Build.Player.Invincibility.Add(GodSource);
+                _boot.Enemies.Spawned += Spawned;
+                var bus = _run.Build.Context.Bus;
+                bus.Subscribe<AfterHitEvent>(Hit, this);
+                bus.Subscribe<DodgeStartedEvent>(e => { if (e.Unit == _run.Build.Player) { _dodged = true; Log("dodge"); } }, this);
+                bus.Subscribe<WeaponSwapCompletedEvent>(e => { _swapped = true; Log("swapped " + e.Held.Def.Id); }, this);
+                bus.Subscribe<ShotFiredEvent>(e => { if (e.Gun.Owner == _run.Build.Player && ++_shots == 1) Log("first shot"); }, this);
+                bus.Subscribe<WeaponSkillUsedEvent>(e => { _skill = true; Log("skill " + e.Weapon.Def.Id); }, this);
+                bus.Subscribe<ActiveSkillUsedEvent>(e => Log("active " + e.Skill.Def.Id), this);
+            }
+            if (_run == null || _run.IsEnded || Journey.Room == null || _boot.Transitions.IsRunning || !Player.Controller.enabled) return;
+            if (_room != Step)
+            {
+                _room = Step;
+                _wave = -1;
+                _picks = _shots = 0;
+                _clickDetail = null;
+                _dealt = _hurt = _moved = _dodged = _swapped = _skill = false;
+                _target = null;
+                _entry = _anchor = Player.Position;
+                _stalledSince = Time.time;
+                var room = $"enter {_run.CurrentRoom} layout={Journey.Room.TemplateId} view={Journey.Room.ViewMode}";
+                _replay.WriteLine(room);
+                Log($"{room} hp={Player.Health} {Loadout()}");
+                Picture("entry");
+            }
+            if (!_moved && Player.Controller.MoveInput.sqrMagnitude > 0f && Flat(Player.Position - _entry).magnitude > 0.25f)
+            {
+                _moved = true;
+                Log($"moved {_entry} -> {Player.Position}");
+            }
+            if (Journey.Waves != null && _wave != Journey.Waves.WaveIndex)
+            {
+                _wave = Journey.Waves.WaveIndex;
+                Log($"preview wave={_wave}");
+                Picture("preview-" + _wave);
+            }
+            if (_run.Phase != RunPhase.RoomCleared) return;
+            var reward = _run.Reward;
+            if (_doorsRecorded != Step)
+            {
+                _doorsRecorded = Step;
+                foreach (var door in _run.Doors) _replay.WriteLine("door " + door);
+                if (reward != null)
+                {
+                    _replay.WriteLine($"reward={reward.Category} picks={reward.PicksAllowed} " +
+                        string.Join(",", reward.Candidates.Select(c => c.Def.Id + ":" + c.Rarity)));
+                    Log($"clear hp={Player.Health} shots={_shots} {Loadout()}");
+                    Picture("clear");
+                }
+            }
+            if (reward == null) return;
+            var taken = reward.IsSkipped || reward.IsHealClaimed ? -1 : reward.PicksTaken;
+            if (_picks != taken)
+            {
+                _picks = taken;
+                var selection = $"taken={string.Join(",", reward.Candidates.Select((c, i) => c.IsTaken ? i : -1).Where(i => i >= 0))} " +
+                    $"skip={reward.IsSkipped} heal={reward.IsHealClaimed} {_clickDetail} {Loadout()}";
+                _replay.WriteLine(selection);
+                Log(selection);
+            }
+        }
+
+        private void Spawned(EnemyActor enemy)
+        {
+            var wave = Journey.Waves?.WaveIndex;
+            Log($"spawn wave={wave} id={enemy.Def.Id} pack={enemy.PackId} elite={enemy.IsElite} " +
+                $"affixes={string.Join(",", enemy.Affixes)} hp={enemy.Unit.MaxHealth:R} damageScale={enemy.Stats.DamageMultiplier:R} at={enemy.Position}");
+            Picture("spawn-" + wave);
+        }
+
+        private void Hit(AfterHitEvent evt)
+        {
+            if (evt.Result.HealthLost <= 0f) return;
+            if (evt.Hit.Target == _run.Build.Player)
+            {
+                if (!_hurt) Picture("hurt");
+                _hurt = true;
+                Log($"hurt={evt.Result.HealthLost} remaining={evt.Hit.Target.Health}");
+            }
+            else if (evt.Hit.Attacker == _run.Build.Player && evt.Hit.Target.Faction == Faction.Enemy)
+            {
+                _lastHit = Time.time;
+                if (!_dealt) Picture("hit");
+                _dealt = true;
+                Log($"dealt={evt.Result.HealthLost} action={evt.Hit.Action} target={evt.Hit.Target.Id} remaining={evt.Hit.Target.Health}");
+            }
+        }
+
+        private void CheckFirstRoom()
+        {
+            if (!_moved || !_dodged || !_swapped || !_skill || _shots == 0 || !_dealt || !_pausedOnce
+                || _run.Reward?.Candidates.Count != 3 || _run.Reward.PicksTaken < 1)
+                throw new InvalidOperationException($"S11 first room incomplete: moved={_moved} dodge={_dodged} swap={_swapped} " +
+                    $"skill={_skill} shots={_shots} dealt={_dealt} pause={_pausedOnce} candidates={_run.Reward?.Candidates.Count} taken={_picks}");
+        }
+
+        private void Picture(string point) => _picture = point;
+
+        private void Complete(bool success, string detail)
+        {
+#if UNITY_EDITOR
+            Diagnostic = detail;
+#endif
+            _done = true;
+            _success = success;
+            Picture(success ? "finished" : "failed");
+            Log($"{(success ? "PASS" : "FAIL")} {detail}");
+        }
+
+        private IEnumerator CaptureFrames()
+        {
+            var wait = new WaitForEndOfFrame();
+            while (true)
+            {
+                yield return wait;
+                if (_picture == null) continue;
+                Texture2D frame = null;
+                try
+                {
+                    var file = $"{++_pictures:D3}-room{Step}-{_picture}.png";
+                    frame = ScreenCapture.CaptureScreenshotAsTexture();
+                    File.WriteAllBytes(Path.Combine(_options.Directory, file), frame.EncodeToPNG());
+                    Log("image=" + file);
+                    _picture = null;
+                }
+                catch (Exception error)
+                {
+                    Debug.LogException(error);
+                    _done = true;
+                    _success = false;
+                }
+                finally
+                {
+                    if (frame) Destroy(frame);
+                }
+                if (!_done) continue;
+                AppExit.Quit(_success && _error == null ? 0 : 5);
+                yield break;
+            }
+        }
+
+        private void StopRecording()
+        {
+            Application.logMessageReceived -= OnLog;
+            if (_boot != null && _boot.Enemies != null) _boot.Enemies.Spawned -= Spawned;
+            _run?.Build.Context.Bus.UnsubscribeSource(this);
+            if (_options.God) _run?.Build.Player.Invincibility.Remove(GodSource);
+            _progress?.Dispose();
+            _replay?.Dispose();
+        }
+    }
+}

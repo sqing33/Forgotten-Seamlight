@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Shards.Core.Difficulty;
+using Shards.Game.Rooms;
 using Shards.Game.Combat;
 using Shards.Game.Enemies.Warnings;
 using Shards.Game.Movement;
@@ -11,17 +13,12 @@ using UnityEngine;
 namespace Shards.Game.Enemies
 {
     /// <summary>
-    /// 一个房间的敌人调度器(任务 9.3–9.5,design.md D11):持有预警系统与出手令牌管理器,
+    /// 一个房间的敌人调度器(任务 9.3–9.9,design.md D11):持有预警系统与出手令牌管理器,
     /// 生成与推进房间里的敌人。每帧由 <see cref="CombatWorld"/> 用受缩放的游戏时间推进,
     /// 所以暂停时敌人、预警和令牌一起停住。
     /// </summary>
-    /// <remarks>
-    /// 房间与波次(任务 10.5)以后调用 <see cref="Spawn"/> 出怪、<see cref="Clear"/> 清房;
-    /// 这里不含任何与房间流程有关的判断。启动装配要在 <c>GameBootstrap</c> 里创建它,
-    /// 接线代码见任务 9.x 的交付说明。
-    /// </remarks>
     [DisallowMultipleComponent]
-    public sealed class EnemyCombatDirector : MonoBehaviour, ICombatTickable
+    public sealed partial class EnemyCombatDirector : MonoBehaviour, ICombatTickable
     {
         private readonly List<EnemyActor> _enemies = new List<EnemyActor>();
         private EnemyContext _context;
@@ -42,7 +39,16 @@ namespace Shards.Game.Enemies
 
         public event Action<EnemyActor> Defeated;
 
-        /// <summary>清房完成。</summary>
+        public event Action GustRequested;
+        public Func<Vector3> WindDirection { get; set; }
+        public Room Room { get; private set; }
+        public int PendingEffects => _effects.Count;
+
+        public void BindRoom(Room room) => Room = room;
+
+        internal void RequestGust() => GustRequested?.Invoke();
+
+        /// <summary>回收通知,不是胜负判定。</summary>
         public event Action Cleared;
 
         /// <summary>
@@ -69,16 +75,29 @@ namespace Shards.Game.Enemies
         /// <summary>生成一个敌人;波次系统按编组调用它。</summary>
         public EnemyActor Spawn(string enemyId, Vector3 position, int agentTypeId = 0)
         {
-            var enemy = EnemyFactory.Create(_context, enemyId, position, agentTypeId);
+            return Register(EnemyFactory.Create(_context, enemyId, position, agentTypeId));
+        }
+
+        public EnemyActor Spawn(EncounterEnemy plan, Vector3 position)
+        {
+            if (plan == null) throw new ArgumentNullException(nameof(plan));
+            return Register(EnemyFactory.Create(_context, plan.Resolve(_world.Content), position, plan.PackId));
+        }
+
+        private EnemyActor Register(EnemyActor enemy)
+        {
             _enemies.Add(enemy);
             enemy.Defeated += OnDefeated;
             Spawned?.Invoke(enemy);
+            enemy.AnnounceHealth();
             return enemy;
         }
 
         /// <summary>清房:收回所有预警与令牌,移除场上的敌人。</summary>
         public void Clear()
         {
+            ClearEffects();
+            Room = null;
             Warnings.ClearAll();
             Tokens.Reset();
             var copy = _enemies.ToArray();
@@ -115,7 +134,9 @@ namespace Shards.Game.Enemies
 
         void ICombatTickable.CombatTick(float deltaTime)
         {
+            if (!(deltaTime > 0f)) return;
             Warnings.Tick(deltaTime);
+            TickEffects(deltaTime);
             for (var i = 0; i < _enemies.Count; i++)
             {
                 var enemy = _enemies[i];
@@ -136,6 +157,7 @@ namespace Shards.Game.Enemies
             Func<ViewModeId?> viewMode)
         {
             _world = world ? world : throw new ArgumentNullException(nameof(world));
+            _readability = readability;
             Config = config ?? new EnemyRuntimeConfig();
             var rules = world.Content != null && world.Content.Difficulty != null ? world.Content.Difficulty.EnemyRules : null;
             var minimumWarning = rules != null && rules.MinWarning > 0f ? rules.MinWarning : Config.FallbackMinimumWarning;
@@ -156,10 +178,17 @@ namespace Shards.Game.Enemies
             world.AddTickable(this);
         }
 
-        private void OnDefeated(EnemyActor enemy) => Defeated?.Invoke(enemy);
+        private void OnDefeated(EnemyActor enemy)
+        {
+            // 先登记后续危险再通知波次,最后一击回调里也不会误报全灭。
+            if (enemy.IsBoss) CancelSummons(enemy);
+            if (!enemy.WasRemoved) QueueDeathEffects(enemy);
+            Defeated?.Invoke(enemy);
+        }
 
         private void OnDestroy()
         {
+            ClearEffects();
             Warnings?.ClearAll();
             if (_world != null)
             {

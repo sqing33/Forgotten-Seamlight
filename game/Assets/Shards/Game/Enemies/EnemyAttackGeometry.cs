@@ -58,8 +58,8 @@ namespace Shards.Game.Enemies
 
                 case HitShapeKind.Box:
                     request.Shape = EnemyWarningShape.Box;
-                    request.Position = basePosition + direction * (shape.Offset + shape.Length * 0.5f);
-                    request.Length = shape.Length;
+                    request.Length = shape.Length + (attack.Delivery == EnemyAttackDelivery.Charge ? attack.Timeline.Lunge : 0f);
+                    request.Position = basePosition + direction * (shape.Offset + request.Length * 0.5f);
                     request.Width = shape.Width;
                     break;
 

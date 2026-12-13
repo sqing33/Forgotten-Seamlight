@@ -1,10 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
+using Shards.Core.Build;
 using Shards.Core.Data;
+using Shards.Core.Run;
 using Shards.Core.Weapons;
 using Shards.Game.Interaction;
 using Shards.Game.TestFixtures;
+using Shards.Game.UI.Screens;
 using Shards.Game.Weapons;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -58,9 +61,12 @@ namespace Shards.Tests
         [UnityTest]
         public IEnumerator ReplacingAWeapon_DropsTheOldOne_WhichCanBeSwappedBackUntilTheRoomIsLeft()
         {
-            yield return SpawnArmed("weapon.iron_blade");
+            SpawnPlayerWithFixedCamera(0f, Vector3.up * Arena.FloorHeight);
+            yield return WaitUntilGrounded();
+            var run = RunState.Start(Combat.Content, 34UL, Player.Build);
+            using var panels = new LootPanels(Bootstrap, run);
             var blade = Weapons.Held;
-            var rifle = Weapons.Give("weapon.rifle");
+            var rifle = Weapons.Inventory.Slots[1];
             Assert.That(Weapons.Inventory.IsFull, Is.True, "前提:携带已满(2 把)。");
 
             var candidate = Player.Build.Weapons.Create("weapon.rapier", Rarity.Rare);
@@ -71,11 +77,23 @@ namespace Shards.Tests
             Assert.That(pickup.PromptKey, Is.EqualTo(WeaponPickup.ReplacePromptKey), "栏位满时提示是替换。");
             Assert.That(WeaponPickup.StandingCount, Is.EqualTo(1));
 
-            // 与它交互:替换手里那把。被替换下来的剑掉在同一个位置。
+            var point = pickup.transform.position;
+            Assert.That(LootPanelTests.HasLine(Bootstrap.Ui, candidate.Def.NameKey), Is.True);
+            Assert.That(LootPanelTests.HasLine(Bootstrap.Ui, "loot.compared"), Is.True);
+            // 交互只发起请求；取消不动地面物和库存。
             yield return Tap(Keyboard.fKey);
             yield return WaitFrames(5);
 
             Assert.That(replaceRequests, Is.EqualTo(1), "满栏时发起了一次替换。");
+            Assert.That(Weapons.Held, Is.SameAs(blade));
+            Assert.That(Weapons.Inventory.DroppedInRoom, Is.Empty);
+            LootPanelTests.Click(Bootstrap.Ui, "loot-cancel");
+            Assert.That(pickup.IsAvailable, Is.True);
+            Assert.That(Weapons.Held, Is.SameAs(blade));
+            yield return Tap(Keyboard.fKey);
+            LootPanelTests.Click(Bootstrap.Ui, "loot-replace-0");
+            Assert.That(pickup.ReplaceExisting(rifle), Is.Null, "已消费的场景物不能重复确认。");
+            yield return WaitFrames(5);
             Assert.That(Weapons.Held.Def.Id, Is.EqualTo("weapon.rapier"), "手里换成了新武器。");
             Assert.That(Weapons.Inventory.DroppedInRoom, Has.Count.EqualTo(1), "规则核心里记着一把掉在房间里的武器。");
             Assert.That(Weapons.Inventory.DroppedInRoom[0], Is.SameAs(blade));
@@ -84,13 +102,22 @@ namespace Shards.Tests
             Assert.That(Weapons.Inventory.Count, Is.EqualTo(2), "携带数不变,另一把枪还在。");
 
             // 走回去与掉在地上的剑交互:换回来。
-            var dropped = Object.FindObjectsByType<WeaponPickup>(FindObjectsSortMode.None);
+            var dropped = Object.FindObjectsByType<WeaponPickup>();
             Assert.That(dropped, Has.Length.EqualTo(1));
             Assert.That(dropped[0].Weapon, Is.SameAs(blade));
+            Assert.That(dropped[0].transform.position, Is.EqualTo(point));
             yield return WaitFrames(10);
             Assert.That(Player.Interactor.Current, Is.SameAs(dropped[0]), "角色站在原地就够得着它。");
 
+            var mods = run.Build.Mods;
+            var first = (ModInstance)run.Build.AcquireMod(Combat.Content.Mods.Get("mod.split")).Item;
+            var second = (ModInstance)run.Build.AcquireMod(Combat.Content.Mods.Get("mod.pierce")).Item;
+            Assert.That(mods.Install(first, candidate, 0), Is.EqualTo(ModChangeResult.Ok));
+            Assert.That(mods.Install(second, candidate, 1), Is.EqualTo(ModChangeResult.Ok));
             yield return Tap(Keyboard.fKey);
+            LootPanelTests.Click(Bootstrap.Ui, "loot-replace-0");
+            Assert.That(mods.Reserve, Is.EquivalentTo(new[] { first, second }));
+            Assert.That(candidate.InstalledModCount, Is.Zero);
             yield return WaitFrames(5);
             Assert.That(Weapons.Held, Is.SameAs(blade), "离开房间之前可以把旧武器换回来。");
             Assert.That(Weapons.Inventory.DroppedInRoom, Has.Count.EqualTo(1));
@@ -98,7 +125,15 @@ namespace Shards.Tests
             Assert.That(Weapons.Inventory.GetCarried().Contains(rifle), Is.True, "另一把枪一直在携带中。");
 
             // 离开房间:地上掉的东西不再保留。
+            var remaining = Object.FindAnyObjectByType<WeaponPickup>();
+            Assert.That(remaining.Weapon, Is.SameAs(candidate));
+            Assert.That(remaining.transform.position, Is.EqualTo(point));
             WeaponPickup.ClearRoom();
+            Assert.That(Bootstrap.Interactions.Items, Has.No.Member(remaining));
+            Assert.That(remaining.ReplaceExisting(blade), Is.Null);
+            Assert.That(Weapons.Inventory.DroppedInRoom, Has.Count.EqualTo(1), "场景清理不碰规则清单。");
+            run.EnterDoor(0);
+            Combat.Bus.Publish(new WeaponDroppedEvent(candidate, blade)); // 离房前的迟到事件不能在新房重建掉落。
             yield return WaitFrames(3);
             Assert.That(WeaponPickup.StandingCount, Is.Zero, "离开房间后地上的武器消失。");
             Assert.That(Weapons.Inventory.DroppedInRoom, Is.Empty, "规则核心的掉落清单也清空了。");

@@ -1,5 +1,5 @@
 using Shards.Core.Enemies;
-using Shards.Game.Combat;
+using Shards.Game.Rendering.Style;
 using UnityEngine;
 
 namespace Shards.Game.Enemies
@@ -29,11 +29,9 @@ namespace Shards.Game.Enemies
     }
 
     /// <summary>
-    /// 第一阶段敌人的占位外观(design.md D11):追击者是矮壮、前倾、带角与臂刃的近战轮廓;
-    /// 射手是高瘦、胸口伸出一根长枪管的远程轮廓。两者只用基础几何体,材质是占位色,
-    /// 世界风格档案接管换肤是任务 10.3 的事。
+    /// 在世界风格档案上绑定轮廓部件。身体、亮色部位、精英标识分别取对应材质槽。
     /// </summary>
-    public static class EnemySilhouettes
+    public static partial class EnemySilhouettes
     {
         private static readonly Color ChaserBody = new Color(0.62f, 0.18f, 0.20f);
         private static readonly Color ChaserDark = new Color(0.38f, 0.10f, 0.12f);
@@ -44,10 +42,14 @@ namespace Shards.Game.Enemies
         private static readonly Color GenericBody = new Color(0.45f, 0.30f, 0.36f);
 
         /// <summary>按敌人 id 拼出轮廓;未知的敌人给一个普通的胶囊,尺寸按生命粗略放大。</summary>
-        public static EnemySilhouette Build(EnemyDef def, Transform parent)
+        public static EnemySilhouette Build(EnemyDef def, Transform parent, bool elite = false)
         {
+            if (elite) Crown(parent);
             switch (def.Id)
             {
+                case "enemy.charger": return Charger(parent);
+                case "enemy.fluff": return Fluff(parent);
+                case "enemy.boss.scarecrow": return Scarecrow(parent);
                 case "enemy.chaser":
                     return BuildChaser(parent);
 
@@ -116,7 +118,8 @@ namespace Shards.Game.Enemies
 
         private static GameObject Part(PrimitiveType type, string name, Transform parent, Vector3 localPosition, Vector3 localScale, Color color, bool solid)
         {
-            return Presentation.PrimitiveKit.Create(type, name, parent, localPosition, localScale, color, solid);
+            var slot = color == ChaserHorn || color == ShooterMetal ? StyleSlot.EnemyAccent : StyleSlot.EnemyBody;
+            return Styled(parent, type, name, localPosition, localScale, slot, solid);
         }
     }
 }

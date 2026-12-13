@@ -34,3 +34,16 @@ OFL 允许随软件一起分发和嵌入字体;不允许单独出售字体文件
 - 许可:CC0 1.0,作者在 `LICENSE.txt` 里写明可免费用于个人、教育和商业项目;署名不是必须的。
 - 导入设置(缩放、骨架类型、剪辑切分、循环标记、抹平位移)不由手工改 `.meta`,全部来自 `Shards.Editor.Characters.CharacterAssetPostprocessor` 和 `KayKitAdventurers` 里的动作表;改了这张表要把 `CharacterAssetPostprocessor.Version` 加一,Unity 才会重新导入。
 - 这是占位角色。游戏自己的角色美术到位后,换一份动作表和模型文件即可,玩法代码不需要改。
+
+## 单层旅程音频（任务 13.2）
+
+2026-12-13 从作者在 OpenGameArt 的发布页下载，选用文件放在 `game/Assets/Authored/Resources/JourneyAudio/`。四个发布页均标注 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，可商用、修改和再分发，无须署名。同目录的 `CC0-1.0.txt` 为 [Creative Commons 许可全文](https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt)。
+
+| 作者与发布页 | 原始下载 | 使用文件与用途 | 授权记录 |
+|---|---|---|---|
+| Kenney Vleugels · [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | [RPGsounds_Kenney.zip](https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip) 的 `OGG/` | `chop.ogg` 命中、`knifeSlice2.ogg` 主动与武器技能、`cloth1.ogg` 风向预告（放慢的旗帜布料声） | 包内 `license.txt` → `License-rpg.txt` |
+| Kenney · [Sci-Fi Sounds](https://opengameart.org/content/sci-fi-sounds) | [sci-fi_sounds.zip](https://opengameart.org/sites/default/files/sci-fi_sounds.zip) 的 `Audio/` | `impactMetal_004.ogg` 玩家受击 | 包内 `License.txt` → `License-scifi.txt` |
+| Kenney · [Interface Sounds](https://opengameart.org/content/interface-sounds) | [kenney_interfaceSounds.zip](https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip) 的 `Audio/` | `error_002.ogg` 可弹反预警、`error_003.ogg` 不可弹反预警、`confirmation_002.ogg` 清房、`click_004.ogg` 界面操作 | 包内 `License.txt` → `License-interface.txt` |
+| Emma_MA · [Determined Pursuit (epic orchestra loop)](https://opengameart.org/content/determined-pursuit-epic-orchestra-loop) | [determined_pursuit_loop.wav](https://opengameart.org/sites/default/files/determined_pursuit_loop.wav) | `determined_pursuit_loop.ogg` 局内循环背景乐 | 发布页 License(s): CC0；作者原文：“This track is in the public domain as of January 2017. No attribution necessary.” |
+
+Kenney 音效原样提取，未转码。背景乐用 FFmpeg `-c:a libvorbis -q:a 5` 转码，保留完整 108 秒、44.1 kHz 双声道；原 WAV 的 SHA-256 为 `e4f3be098b50213b56a60aefe60fffae79cd9f7c9008088f93c187ef1bbc856b`。

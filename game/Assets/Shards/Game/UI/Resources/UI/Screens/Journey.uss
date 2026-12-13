@@ -1,0 +1,78 @@
+/* 主菜单的裂隙由主题色绘制，不依赖场景镜头或额外贴图。 */
+.journey-main {
+    background-color: var(--shards-color-panel);
+    justify-content: center;
+    padding-left: 13%;
+    overflow: hidden;
+}
+
+.journey-menu { width: 430px; max-width: 84%; }
+.journey-wordmark { font-size: 86px; letter-spacing: 5px; }
+.journey-subtitle { margin-bottom: 56px; }
+.journey-accent { color: var(--shards-color-accent); }
+
+.journey-rift {
+    position: absolute;
+    top: 50%;
+    left: 72%;
+    translate: -50% -50%;
+    width: 650px;
+    height: 650px;
+    align-items: center;
+    justify-content: center;
+    rotate: 14deg;
+}
+
+.journey-ring {
+    position: absolute;
+    border-radius: 400px;
+    border-color: var(--shards-color-panel-border);
+    border-width: 2px;
+}
+
+.journey-ring-outer { width: 640px; height: 640px; opacity: 0.4; }
+.journey-ring-inner { width: 510px; height: 510px; border-top-color: var(--shards-color-accent); }
+.journey-shard { position: absolute; rotate: 45deg; background-color: var(--shards-color-keyword); }
+.journey-shard-left { width: 302px; height: 302px; scale: 0.42 1.65; left: 124px; top: 140px; }
+.journey-shard-right { width: 196px; height: 196px; scale: 0.37 1.8; right: 130px; bottom: 130px; background-color: var(--shards-color-accent); }
+.journey-shard-small { width: 48px; height: 48px; left: 350px; top: 114px; }
+
+.journey-panel { max-width: 94%; max-height: 94%; border-top-color: var(--shards-color-accent); }
+.journey-pause { width: 550px; }
+.journey-dialog { width: 880px; }
+.journey-line { margin-top: 12px; white-space: normal; flex-shrink: 0; }
+.journey-body { margin-top: 14px; min-height: 100px; max-height: 630px; flex-grow: 0; }
+.journey-body .unity-scroll-view__content-container { width: 100%; }
+
+.journey-buttons { flex-direction: row; align-items: center; justify-content: flex-end; }
+.journey-buttons > .shards-button { min-width: 164px; min-height: 54px; }
+.journey-action { min-height: 58px; margin: 6px 0; }
+.journey-primary { background-color: var(--shards-color-accent); color: var(--shards-color-accent-text); border-color: var(--shards-color-accent); }
+.journey-primary:hover { background-color: var(--shards-color-number); border-color: var(--shards-color-text); }
+.journey-danger { color: var(--shards-color-warning); }
+.journey-danger:hover { border-color: var(--shards-color-warning); }
+
+.journey-results { width: 1100px; height: 900px; }
+.journey-results .journey-body { flex-grow: 1; min-height: 0; flex-basis: 0; }
+.journey-stats { flex-direction: row; background-color: var(--shards-color-panel-raised); margin: 24px 0; border-radius: 8px; }
+.journey-stat { width: 25%; padding: 16px 24px; }
+.journey-item { flex-shrink: 0; min-height: 42px; flex-direction: row; align-items: flex-start; padding: 5px 0; }
+.journey-item > .shards-text--dim { width: 178px; flex-shrink: 0; }
+.journey-item-value { flex-grow: 1; flex-basis: 0; }
+#results-seed { flex-grow: 1; letter-spacing: 1px; }
+
+/* 不占据准星；同一条通知更新时只替换自己的文字和寿命。 */
+.journey-notices { position: absolute; top: 12%; left: 10%; right: 10%; align-items: center; }
+.journey-notice {
+    display: none;
+    background-color: var(--shards-color-panel);
+    border-left-width: 4px;
+    border-left-color: var(--shards-color-accent);
+    border-radius: 4px;
+    margin: 4px 0;
+    padding: 10px 24px;
+    max-width: 100%;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+#journey-hint { border-left-color: var(--shards-color-keyword); }

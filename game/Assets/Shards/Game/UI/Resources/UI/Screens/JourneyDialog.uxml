@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Journey.uss" />
+    <ui:VisualElement class="shards-screen shards-scrim">
+        <ui:VisualElement class="shards-panel journey-panel journey-dialog">
+            <ui:Label name="dialog-title" class="shards-title" />
+            <ui:ScrollView name="dialog-body" class="journey-body" />
+            <ui:VisualElement class="shards-divider" />
+            <ui:VisualElement class="journey-buttons">
+                <ui:Button name="back" text="loc:ui.common.back" class="shards-button journey-primary" />
+                <ui:Button name="confirm" class="shards-button journey-danger" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

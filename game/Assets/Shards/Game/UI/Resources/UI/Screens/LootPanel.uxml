@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="LootPanel.uss" />
+    <ui:VisualElement name="loot-scrim" class="shards-screen shards-scrim">
+        <ui:VisualElement name="loot-panel" class="shards-panel loot-panel">
+            <ui:VisualElement class="loot-bar">
+                <ui:Label name="loot-title" class="shards-title" />
+                <ui:Label name="loot-hint" class="shards-text loot-hint" />
+            </ui:VisualElement>
+            <ui:VisualElement name="loot-columns" class="loot-columns" />
+            <ui:VisualElement name="loot-footer" class="loot-bar">
+                <ui:Button name="loot-cancel" text="loc:loot.back" class="shards-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
