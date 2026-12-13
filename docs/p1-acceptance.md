@@ -1,6 +1,6 @@
 # P1 单层验收记录
 
-**状态：待验，未签收。** 本表以 [原任务](../openspec/changes/establish-game-baseline/tasks.md) 14.1、14.5 为准。实测版本：分支 `feat/auto-20261213-227832b5`，`feat/单层` 提交 `ec3e4c2` + 弹匣提交 `4ae2cb3`；独立包构建 GUID **`24c23e609dd2418a8f54d2f4b8c354a4`**（非 Development，解压后目录 127.6 MB，交付 zip 58,167,343 字节，Unity 6000.7.0f1）。日期 2026-12-13。自动报告：`artifacts/unity/{editmode,playmode}-results.xml`（EditMode 595／PlayMode 326，均 0 失败 0 跳过）；独立版实跑见下节。
+**状态：待验，未签收。** 本表以 [原任务](../openspec/changes/establish-game-baseline/tasks.md) 14.1、14.5 为准。实测版本：分支 `feat/auto-20261213-227832b5`，`feat/单层` 提交 `ec3e4c2` + 弹匣提交 `4ae2cb3` + 场景与战斗反馈接入 `da3836b`（测试修正 `5329470`）；独立包构建 GUID **`5c9a234437bd4677a099390442e1bd3a`**（非 Development，解压后目录 127.6 MB，交付 zip 59,369,918 字节，Unity 6000.7.0f1）。日期 2026-12-13。自动报告：`artifacts/unity/{editmode,playmode}-results.xml`（EditMode 595／PlayMode 334，均 0 失败 0 跳过；PlayMode 带 `-Graphics`，EditMode 另跑 `_work/editmode-graphics-results.xml` 595 项 0 跳过）；独立版实跑见下节。
 
 ## 范围与回填
 
@@ -17,9 +17,13 @@
 
 受影响并已同步的条目：weapons "枪"需求与其两个场景（原"过热后强制冷却""停火散热"）、hud-and-menus "战斗 HUD 的内容"及场景（原"持枪显示热量"）、player-character "没有其他资源条"（改为"没有有限备弹条"，弹匣读数视为武器状态）、platform-support 默认按键表、view-modes 同键同义动作清单、design.md 数据与模组说明、docs/dev-setup.md，以及本表 P079／P109／P204／P205 与 S09 行。代码侧 `Heat`/`HeatState` 已改名为 `Magazine`/`MagazineState`，远程模组"过载"改为按本匣消耗比例增伤、"轻量"改为加快换弹，全程无残留过热字段、提示或资源条。
 
+### 接入变更 · 2026-12-13 场景精修与战斗反馈
+
+本次在单层版接入两批纯表现层改动。场景精修覆盖田园九房：墙顶压边与垂藤、墙脚灌木野花、出口青瓦路柱与麦穗纹、平台木板与贴坡踏板、绕开固定掩体的铺石小径、越肩/第一人称墙外远景；不改布局、碰撞、导航、门位与刷怪。战斗反馈覆盖预警来向箭纹、同目标命中碎芒合并、受击渐隐窄边；不改伤害、射程、时序、判定、共享材质与色表。场景版 `PastoralScenery` 与单层版风旗版同名冲突，处理为：风旗版保留 `PastoralScenery` 原名，九房布景类改名 `PastoralRoomScenery`，两者分别挂在 `Pastoral Wind` 与 `Pastoral Scenery` 节点，互不覆盖。公共文件 `GameBootstrap`、`tasks.md`、`zh-Hans.json` 经核对无净变更（两批提交未触及，本批无新增界面文本）。PlayMode 新增 8 个用例（九房布景 1、战斗可读性 4、命中/受击 2、预警 1），全量 334 项 0 失败 0 跳过。接入记录见 [20261213-肉鸽-场景与战斗反馈接入](../20261213-肉鸽-场景与战斗反馈接入/接入记录.md)。
+
 ### 回填结论（227 行 = 214 场景 + 13 组 S）
 
-- **通过 214 行**：其中 182 行按 `playmode-results.xml`（326 项）与 `editmode-results.xml`（595 项）逐条匹配用例名，均 0 失败 0 跳过；其余 32 行按专用 PlayMode 用例、独立版实跑日志或截图逐条写明依据。
+- **通过 214 行**：其中 182 行按 `playmode-results.xml`（334 项）与 `editmode-results.xml`（595 项）逐条匹配用例名，均 0 失败 0 跳过；其余 32 行按专用 PlayMode 用例、独立版实跑日志或截图逐条写明依据。
 - **部分通过 3 行**：S06（三选一候选不足，见差异 A）、S12（无无敌局在 Boss 阵亡）、S13（高低战力两组未跑；唯一通关局为无敌局）。
 - **阻塞 1 项**：差异 A，正式主动技能仅 2 种，与“三个互异可获得候选”冲突，待所有者裁定补内容或批准例外。
 - **未验 1 行**：P168“后处理不模糊子弹轮廓”，本轮无对应用例与画面证据。
@@ -30,6 +34,14 @@
 
 - **差异 A · 候选不足，待裁定。** [正式技能表](../game/Assets/StreamingAssets/Data/skills.json) 只有两种，[RewardTests.cs:449](../game/Packages/com.shards.core/Tests/Run/RewardTests.cs#L449) 不足三个时按可用数给，与三选一的三个互异候选要求有出入。S06 分开记录充足和不足池；规则测试即使通过也不能关闭偏差，需补内容或批准例外后复验。
 - **差异 B · 满遗物栏前提，待补证。** [正式遗物表](../game/Assets/StreamingAssets/Data/relics.json) 有 6 种，[上限测试](../game/Packages/com.shards.core/Tests/Build/RelicBoonSkillTests.cs#L80) 为 8，不能以普通流程声称已验满栏替换。S07 单列满栏夹具与实际界面；未能构造时保留待验。
+
+### 本次接入新增遗留
+
+- **新包未做全量独立验证。** `5c9a234437bd4677a099390442e1bd3a` 只跑了 `two`×2（seed 3，无无敌）与 `exit` 菜单冒烟；旧包 `24c23e60…` 的 14.2 压力/换房、14.3 全程、死亡/放弃等数据不适用于新包，新包未重跑。
+- **场景布景只覆盖田园九房。** 其他碎片世界暂无同类局部布景与墙外远景，新增世界需要另做表现层。
+- **布景类名已改。** 风旗版仍为 `PastoralScenery`（`PastoralWind` 使用），九房布景为 `PastoralRoomScenery`；后续按类型查找九房布景时必须用新名字。
+- **战斗可读性测试截图默认目录仍是参考任务名。** `CombatReadabilityTests` 默认写到 `20261213-肉鸽-战斗反馈/_work`；本次产物已收进本任务 `_work/combat-readability`，后续复跑建议设 `SHARDS_COMBAT_FRAMES`。
+- **清房断言口径已收窄。** `JourneyFlowTests` 原“场上所有投射物为空”在图形模式下会撞上玩家同帧射出的子弹；按 room-system 规格只要求清除敌方残留，现只断言非玩家阵营为空。若未来要求玩家子弹也清，需要改产品逻辑并恢复严格断言。
 
 ## 逐场景记录
 
@@ -71,8 +83,8 @@
 |---|---|---|---|---|---|
 | P024 | [P1] 伤害结算 | [相同条件结果相同](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L12) | 同一把武器在相同加成下两次非暴击命中同一种敌人 → 两次造成的伤害相同 | C `DamagePipelineTests.场景_相同条件结果相同_同一把武器相同加成两次非暴击命中同一种敌人` | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
 | P025 | [P1] 伤害结算 | [暴击提高伤害](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L16) | 一次命中判定为暴击 → 伤害按暴击倍率提高,并以不同样式的伤害数字显示 | C `DamagePipelineTests.场景_暴击提高伤害_按暴击倍率提高并使用不同的伤害数字样式`<br>S09 截图 | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
-| P026 | [P1] 命中反馈 | [近战命中顿帧](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L23) | 玩家用剑命中敌人 → 画面出现短暂顿帧,并伴随命中特效、音效和伤害数字 | P `CombatFeedbackTests.ShakeStrengthZero_KeepsTheCameraStill_WhileEveryOtherFeedbackStillFires`<br>P `CombatFeedbackTests.HitEffect_AndHurtIndicator_AreVisibleInTheRenderedFrame`<br>13.2 试听、14.4 试玩 | 通过：P 2 项实测通过（artifacts/unity/playmode-results.xml） |
-| P027 | [P1] 命中反馈 | [玩家受击提示](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L27) | 玩家受到伤害 → 画面边缘出现受击提示,镜头轻微震动,并播放受击音效 | P `CombatFeedbackTests.HitEffect_AndHurtIndicator_AreVisibleInTheRenderedFrame`<br>13.2 试听、实看震动 | 通过：P 1 项实测通过（artifacts/unity/playmode-results.xml） |
+| P026 | [P1] 命中反馈 | [近战命中顿帧](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L23) | 玩家用剑命中敌人 → 画面出现短暂顿帧,并伴随命中特效、音效和伤害数字 | P `CombatFeedbackTests.ShakeStrengthZero_KeepsTheCameraStill_WhileEveryOtherFeedbackStillFires`<br>P `CombatFeedbackTests.HitEffect_AndHurtIndicator_AreVisibleInTheRenderedFrame`<br>P `CombatFeedbackTests.RepeatedDamage_ReusesOneVisibleBurst_AndDoesNotSuppressEvents`<br>P `CombatReadabilityTests.Orchard_SwipeAndCounter`<br>13.2 试听、14.4 试玩 | 通过：P 4 项实测通过（artifacts/unity/playmode-results.xml） |
+| P027 | [P1] 命中反馈 | [玩家受击提示](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L27) | 玩家受到伤害 → 画面边缘出现受击提示,镜头轻微震动,并播放受击音效 | P `CombatFeedbackTests.HitEffect_AndHurtIndicator_AreVisibleInTheRenderedFrame`<br>P `CombatFeedbackTests.HurtRim_FitsBothProjections_FadesAndIsRemovedWithPlayer`<br>P `CombatReadabilityTests.Orchard_SwipeAndCounter`<br>13.2 试听、实看震动 | 通过：P 3 项实测通过（artifacts/unity/playmode-results.xml） |
 | P028 | [P1] 反馈强度可调 | [关闭镜头震动](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L34) | 玩家把镜头震动强度设为零后命中敌人 → 镜头不震动,命中特效和音效照常出现 | P `CombatFeedbackTests.ShakeStrengthZero_KeepsTheCameraStill_WhileEveryOtherFeedbackStillFires`<br>13.2 试听 | 通过：P 1 项实测通过（artifacts/unity/playmode-results.xml） |
 | P029 | [P1] 硬直与击退 | [普通敌人被打断](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L41) | 玩家的重击命中一个正在出招的普通敌人 → 该敌人的出招被打断并进入硬直 | C `AttackTimelineTests.场景_普通敌人被打断_真实时间轴上正在出招的敌人被重击打断` | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
 | P030 | [P1] 硬直与击退 | [Boss 不会被连续硬直](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L45) | Boss 刚从一次硬直中恢复,玩家立即再次打出足以造成硬直的攻击 → Boss 不会立即再次硬直 | C `PoiseAndInvincibilityTests.场景_Boss不会被连续硬直_刚从硬直中恢复时再次打出足以硬直的攻击`<br>S12 实战 | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
@@ -87,7 +99,7 @@
 | P039 | [P1 部分] 状态效果 | [冰冻叠满冻结](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L96) | 敌人的冰冻层数叠到上限 → 该敌人被冻结一小段时间,期间不能行动,之后层数清空 | C `StatusEffectTests.场景_冰冻叠满冻结_冻结一小段时间期间不能行动之后层数清空` | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
 | P040 | [P1 部分] 附魔 | [火焰附魔施加燃烧](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L103) | 玩家用带有火焰附魔的剑命中敌人 → 该敌人被施加燃烧,剑的挥砍轨迹呈现火焰外观 | C `StatusEffectTests.场景_火焰附魔施加燃烧_带火焰附魔的剑命中敌人`<br>P `WeaponBoonAndSkillTests.FireAndFrostEnchant_RecolorTheSwingTrail`<br>实看剑轨迹 | 通过：P 2 项实测通过（artifacts/unity/playmode-results.xml） |
 | P041 | [P1 部分] 附魔 | [附魔对枪同样生效](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L107) | 玩家用带有冰霜附魔的枪命中敌人 → 该敌人获得冰冻层数 | C `StatusEffectTests.场景_附魔对枪同样生效_带冰霜附魔的枪命中敌人获得冰冻层数` | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
-| P042 | [P1] 敌方攻击必须有预警 | [近战攻击有起手](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L114) | 敌人准备近战攻击 → 攻击命中前至少 0.4 秒,敌人做出明显的起手动作并显示攻击范围 | P `EnemyBehaviourTests.Enemy_WarningDuration_MatchesItsWindupAndIsNeverShorterThanTheMinimum`<br>P `EnemyWarningTests.Warning_RequestedShorterThanTheMinimum_IsExtendedToTheMinimum`<br>三档录像计时 | 通过：P 2 项实测通过（artifacts/unity/playmode-results.xml） |
+| P042 | [P1] 敌方攻击必须有预警 | [近战攻击有起手](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L114) | 敌人准备近战攻击 → 攻击命中前至少 0.4 秒,敌人做出明显的起手动作并显示攻击范围 | P `EnemyBehaviourTests.Enemy_WarningDuration_MatchesItsWindupAndIsNeverShorterThanTheMinimum`<br>P `EnemyWarningTests.Warning_RequestedShorterThanTheMinimum_IsExtendedToTheMinimum`<br>P `CombatReadabilityTests.Orchard_SwipeAndCounter`（真实起手、预警物体朝向与箭纹渲染）<br>三档录像计时 | 通过：P 3 项实测通过（artifacts/unity/playmode-results.xml） |
 | P043 | [P1] 敌方攻击必须有预警 | [屏幕外攻击有方向提示](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L118) | 玩家视野外的敌人朝玩家开火 → 画面边缘出现指向该敌人方向的提示 | P `EnemyWarningTests.RangedWarning_FromOutsideTheCameraView_RaisesTheDirectionCue`<br>S09 检查画面指向 | 通过：P 1 项实测通过（artifacts/unity/playmode-results.xml） |
 | P044 | [P1] 友伤规则 | [敌人不误伤同伴](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L125) | 一个敌人的范围攻击覆盖了另一个敌人 → 另一个敌人不受伤害 | C `GuardAndFriendlyFireTests.场景_敌人不误伤同伴_范围攻击覆盖了另一个敌人` | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
 | P045 | [P1] 友伤规则 | [弹反的子弹伤害敌人](../openspec/changes/establish-game-baseline/specs/combat-core/spec.md#L129) | 玩家弹反的敌方子弹命中另一个敌人 → 该敌人受到伤害 | C `GuardAndFriendlyFireTests.场景_弹反的子弹伤害敌人_弹反的敌方子弹命中另一个敌人` | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
@@ -171,7 +183,7 @@
 
 | 编号 | 阶段与需求 | 场景 | 操作 → 预期 | 测试／补验方法 | 结果／偏差 |
 |---|---|---|---|---|---|
-| P095 | [P1] 目标平台 | [构建产物可独立运行](../openspec/changes/establish-game-baseline/specs/platform-support/spec.md#L12) | 把构建产物复制到一台未安装开发工具的 Windows 11 电脑上并启动 → 游戏正常启动并可以进行完整的一局 | 14.3 整包实机 | 通过：构建 `24c23e60…` 整目录可复制；本轮解压交付 zip 后直接运行，菜单退出码 0（`_work/exitcodes.txt`）。Windows 10 x64 未实测 |
+| P095 | [P1] 目标平台 | [构建产物可独立运行](../openspec/changes/establish-game-baseline/specs/platform-support/spec.md#L12) | 把构建产物复制到一台未安装开发工具的 Windows 11 电脑上并启动 → 游戏正常启动并可以进行完整的一局 | 14.3 整包实机 | 通过：构建 `5c9a2344…` 整目录可复制；本任务解压交付 zip 后直接运行，菜单退出码 0（`_work/zipcheck-run/progress.log`）；完整一局只沿用旧包 `24c23e60…` 的 14.3 记录，新包未重跑。Windows 10 x64 未实测 |
 | P096 | [P1] 性能目标 | [高负载房间保持帧率](../openspec/changes/establish-game-baseline/specs/platform-support/spec.md#L19) | 在参考硬件上以 1080p 进行敌人和投射物数量最多的战斗房间 → 帧率保持在 60 帧每秒以上 | 14.2 独立压力房 | 通过（合成压力场）：9 活敌、60–61 枚在飞，p99 1.33 ms、0 帧超 16.667 ms；报告自标 synthetic，不代表自然战斗峰值 |
 | P097 | [P1] 性能目标 | [换房间加载时间](../openspec/changes/establish-game-baseline/specs/platform-support/spec.md#L23) | 玩家进入一扇门 → 3 秒内进入下一个房间并可以操作 | P `RoomTemplateCatalogTests.EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit`<br>14.2 全程计时；搭建耗时仅供拆分 | 通过：P 1 项实测通过（artifacts/unity/playmode-results.xml） |
 | P098 | [P1] 键鼠输入 | [默认按键可完成全部操作](../openspec/changes/establish-game-baseline/specs/platform-support/spec.md#L37) | 玩家只使用键盘和鼠标的默认按键 → 可以完成移动、战斗、切换武器、交互、打开界面等全部操作 | P `InputActionsTests.KeyboardMouseInput_DefaultKeysTriggerEverySemanticAction`（含 T 手动换弹）<br>P `InputActionsTests.ActionAsset_DefaultBindingsMatchTheSpecList`<br>P `CrossModeConsistencyTests`（三档 T 键同义）<br>S11 实操与界面操作 | 通过：P 2 项实测通过（artifacts/unity/playmode-results.xml） |
@@ -213,7 +225,7 @@
 
 | 编号 | 阶段与需求 | 场景 | 操作 → 预期 | 测试／补验方法 | 结果／偏差 |
 |---|---|---|---|---|---|
-| P123 | [P1] 房间类别 | [类别决定房间表现](../openspec/changes/establish-game-baseline/specs/room-system/spec.md#L12) | 玩家进入一个类别为"田园 × 2D 俯视"的房间 → 房间使用田园画风和风场规则,镜头为正上方正交俯视 | P `TopDown2DViewTests.TopDown2D_CameraIsOrthographicFromAbove_FollowsThePlayer_AndStaysInsideTheRoom`<br>P `RoomTemplateCatalogTests.EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec`<br>S03、S13 实房核风场与画风 | 通过：P 2 项实测通过（artifacts/unity/playmode-results.xml） |
+| P123 | [P1] 房间类别 | [类别决定房间表现](../openspec/changes/establish-game-baseline/specs/room-system/spec.md#L12) | 玩家进入一个类别为"田园 × 2D 俯视"的房间 → 房间使用田园画风和风场规则,镜头为正上方正交俯视 | P `TopDown2DViewTests.TopDown2D_CameraIsOrthographicFromAbove_FollowsThePlayer_AndStaysInsideTheRoom`<br>P `RoomTemplateCatalogTests.EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec`<br>P `RoomSceneryTests.Catalog_EntersEachRoomWithGameplayCamera`（九房布景、出口可达、切房回收）<br>S03、S13 实房核风场与画风 | 通过：P 3 项实测通过（artifacts/unity/playmode-results.xml） |
 | P124 | [P1] 房间类别 | [不允许的组合不会出现](../openspec/changes/establish-game-baseline/specs/room-system/spec.md#L16) | 某个碎片世界的可用档位清单不包含第一人称 → 一局中不会生成该世界的第一人称房间 | C `RunPlannerTests.场景_不允许的组合不会出现_世界的可用档位清单不包含的档位被校验拒绝`<br>C `RunPlannerTests.性质_房间类别都在世界的可用档位清单内_模板属于房间的类别和功能类型` | 通过：E 2 项实测通过（artifacts/unity/editmode-results.xml） |
 | P125 | [P1] 房间内类别不变 | [Boss 房间也不切换](../openspec/changes/establish-game-baseline/specs/room-system/spec.md#L23) | 玩家在 Boss 房间里把 Boss 打进下一阶段 → 房间的视角档位和画风保持不变 | S12 阶段前后截图 | 通过：P `JourneyFlowTests.ActualInputs_SixFightsRestBossVictory` 逐帧断言 `PlanLayouts.Mode(plan.ViewMode)==Room.ViewMode` 且 `Rendering.Style` 引用不变（含 Boss 房） |
 | P126 | [P1 部分] 房间模板 | [同类别房间有变化](../openspec/changes/establish-game-baseline/specs/room-system/spec.md#L30) | 玩家在一局中两次进入同一类别的战斗房间 → 两个房间有机会使用不同的模板 | P `RoomTemplateCatalogTests.SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts`<br>C `RunPlannerTests.第一阶段的模板登记_三个房间类别各两个战斗模板_外加Boss起始休整各一个`<br>S01、S11 比布局及所选模板 | 通过：P 2 项实测通过（artifacts/unity/playmode-results.xml） |
@@ -350,7 +362,7 @@
 | [S08](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L108) | 未领提醒、取消与单次提交（10.9、11.1–11.2、12.5） | 未领、部分领、领完、放弃各走一次，远看三门再靠近，验标识、绑定、额外回报；未领才每意图提醒一次，取消不变。连按 F、双门与迟到回调只提交一次；清旧物和交互，实房与清房时定稿计划一致。 | 通过：P `JourneyFlowTests.ActualInputs_CancelThenConfirmUnclaimed`、`LootPanelTests.Reward_PausesHighlightsResonanceAndNumbers_CancelPreservesOffer_SkipOnlyOnce`、`RiftSitesTests.Cleared_RewardAndDoorsSurviveCancel_CommitRetiresEveryOldCallback` |
 | [S09](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L115) | 暂停不偷跑，恢复不穿透（11.5、12.2–12.4、12.8–12.10） | 敌人／弹丸移动、冷却中按 Esc、Tab、切窗及顿帧中暂停；检查局时、波次和战斗冻结，子页逐层返回、聚焦仍暂停，继续不穿透。战中禁改、战后移模组；查构筑全栏、双冷却、弹匣余量与换弹倒计时、血条状态、四类数字与开关、屏外指向、风向。 | 通过：P `JourneyFlowTests.PausingWithFlyingShotAndCooldown_FreezesUntilManualResume`（Esc／Tab／失焦／顿帧四路）、`MenuSettingsCrossMode_PauseFocusAndFreshRestarts`、`LootPanelTests.Build_LocksInCombatThenInstallsMovesAndUninstallsWithoutLoss` |
 | [S10](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L120) | 死亡、放弃、再来和回菜单（11.4、12.9、12.11） | 致命伤、其他归零、放弃取消再确认及选奖迟到回调分别测试；只结算一次，对快照房间数（不含起始）、楼层、用时、击败数、构筑、武器、种子。回菜单再连续重开两次；不继承玩家、掉落、订阅、计时、提示或暂停，设置保留。 | 通过：P `JourneyClearTests.LastEnemyAndPlayerDieSameFrame_DeathWinsWithoutClearOrReward`、`DeathDuringReward_LatePickCannotChangeResult`、`PlayerHealthTests.Health_DamageBringingHealthToZero_KillsTheCharacterAndEndsTheRun`、`JourneyMenuTests.Results_ReadSnapshotAndSeed_OnlyVictoryShowsEnding_BothExitsPopFirst`；独立版 `death`／`abandon` 各 1 局实测。独立版“再来一局”重开**未取得**：出包的自动游玩只有 exit／two／death／abandon／full／high／low 七种模式，没有点击“再来一局”的路径，补该模式需改运行时并重建，按本轮“只有查出阻塞才重建”的约定未做；重开仅由编辑器内真实按钮路径（连按两次）覆盖 |
-| [S11](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L126) | 两房试玩放行（11.1–11.2、11.4–11.6、12.11） | 选首奖足三项的正式种子，从菜单用 F 进首战，移动、闪避、普攻、切武、技能、清房、领奖、选门，次房移动且造成／承受伤害。无无敌或跳转；同选择两遍对比布局、门、编组、候选及跨房生命构筑，另验 S08–S10。只放行两房。 | 通过：独立版 `twoA`／`twoB` 种子 3，`replay.txt` 逐字相同；两次清房分别 49／55 发实弹、真实掉血（100→90 与 100）、领取 `relic.frost_heart`（战力 100→122）、进第二房第一人称 |
+| [S11](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L126) | 两房试玩放行（11.1–11.2、11.4–11.6、12.11） | 选首奖足三项的正式种子，从菜单用 F 进首战，移动、闪避、普攻、切武、技能、清房、领奖、选门，次房移动且造成／承受伤害。无无敌或跳转；同选择两遍对比布局、门、编组、候选及跨房生命构筑，另验 S08–S10。只放行两房。 | 通过：新独立包 `twoA`／`twoB`（seed 3，`god=False`）`replay.txt` 逐字相同；两次清房 54／53 发实弹、两次真实受击（95.81 与 95.81，均 100→95.81）、领取 `relic.frost_heart`（战力 100→122）、进第二房第一人称并造成 13.13 伤害；截图 002／004／016 可见新布景、2D 场景与受击渐隐窄边 |
 | [S12](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L133) | 单层可通关，休整与 Boss 不套用普通房逻辑（9.6–9.9、10.9–10.10、11.3–11.4） | 完整走起始→6 战→休整→越肩田园 Boss；补精英、高难、三档种子。核门数、类别去重、模板与档位；残血休整两次只回一次上限 50% 且不溢出。核冲锋弱点、絮团、先破盾／分裂／爆裂、Boss 三招与不可弹反砸地、转场双免、阵风召唤；胜利清场、说明及结算，无过层门。 | 部分：无敌局 `fullA` 216 s 通关；本轮补的无敌关闭局在第 8 房 Boss 阵亡——进 Boss 时 89.5 生命，被稻草人连续命中 20 次（单次 4.05–24.29）降到 0，Boss 尚余约 477 生命；休整 39.5→89.5（上限 50%）已验；精英与高难分支见 `P1EnemyTests`／`P1EnemyBossTests` |
 | [S13](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L137) | 全局复现、战力差异与风场表现（10.3、10.7–10.8、11.6、12.3–12.4、13.2） | 记录是否无敌。固定输入、种子和选择从菜单通关两次，逐房对模板、门、编组、候选和异常。另在生成前证明同进度评分有差异，再对普通门预算及实敌。三档顺／逆／无风对照玩家、普通敌、絮团和双方弹速；至少提前 2 s 声画提示，草、旗帜、HUD 朝向与实测一致，实房交 10.3。 | 部分：`twoA`／`twoB` 回放一致；**唯一一次全程通关 `fullA` 显式 `-shardsGod`，不是无无敌证据**；高低战力两组未跑；风向断言由 `PastoralWindTests` 覆盖；10.3 并排与 13.2 试听仍待所有者 |
 
@@ -360,7 +372,7 @@
 |---|---|---|---|
 | 14.2 战斗 | 独立 Win64，RTX 5070 12GB，1920×1080；取 P1 最大同时敌人数与投射物数，保留数量依据、压力房种子与帧时间序列。目标 ≥60 FPS。 | 构建 `24c23e60…`，Win11 10.0.28000，Core Ultra 7 270K Plus，RTX 5070（Unity 报 11943 MB），D3D12，VSync 0，targetFps -1；9 活敌、60–61 枚在飞（21 敌方+36 玩家注入，另叠加实际 AI 与玩家射击）；预热 180 帧后采样 900 帧；avg 0.79 ms、median 0.76 ms、p95 1.09 ms、p99 1.33 ms、max 1.69 ms，最差帧换算 592.8 FPS，0 帧超 16.667 ms。记录 `_work/stress/stress.json` | 通过（合成压力场）：仅证明该负载下的帧时间，报告自带 `synthetic:true`／`normalGameplay:false`，不构成自然最大弹量证明 |
 | 14.2 换房 | 同一独立构建，覆盖同档及跨档；从门确认提交到新房实际响应移动，逐次计时，最长 ≤3 s。 | `fullA` 日志 `[Shards] Control room=N … door_ms=…`：起始房 712.7 ms（不计）；8 次门提交→可操作 998.4／995.7／995.5／995.6／994.8／997.1／998.5／999.6 ms，最大 999.6 ms；覆盖同档（俯视→俯视、越肩→越肩）与跨档（俯视→第一人称、第一人称→俯视）。记录 `_work/fullA/player.log` | 通过：最大 999.6 ms ≤ 3 s，且为落位到实际可移动而非仅 Build |
-| 14.3 Win64 | 将最终构建整个目录复制至无开发工具的 Windows 11 x64，另核 Windows 10 x64 支持；不开编辑器，启动后由菜单实际打到通关或死亡。 | 构建 `24c23e60…`（非 Development）：解压后目录 127.6 MB，交付压缩包 `Shards-Win64.zip` 58,167,343 字节（约 58 MB）。种子 3 共 8 局：`exit` 菜单退出**退出码 0**（`_work/exitcodes.txt`）、`twoA`／`twoB` 走到第二房（`replay.txt` 逐字相同）、`fullA` 从主菜单打到 **Victory**（216 s、8 房、75 张原始截图，**该局显式 `-shardsGod`，不是无无敌通关**）、`death` 实际受伤 100→0 判 **Death**、`abandon` 暂停放弃 **Abandoned**、`stress` 产出压力报告、`fullNoGod`（本轮补跑，**关闭无敌**）在第 8 房 Boss 阵亡判 **Death** | 部分通过（Windows 11 x64）：死亡结算与菜单退出已实跑；“一局打到通关”仅有无敌局，无无敌局未通关；Windows 10 x64 与独立版“再来一局”重开未实测 |
+| 14.3 Win64 | 将最终构建整个目录复制至无开发工具的 Windows 11 x64，另核 Windows 10 x64 支持；不开编辑器，启动后由菜单实际打到通关或死亡。 | 构建 `24c23e60…`（非 Development）：解压后目录 127.6 MB，交付压缩包 `Shards-Win64.zip` 58,167,343 字节（约 58 MB）。种子 3 共 8 局：`exit` 菜单退出**退出码 0**（`_work/exitcodes.txt`）、`twoA`／`twoB` 走到第二房（`replay.txt` 逐字相同）、`fullA` 从主菜单打到 **Victory**（216 s、8 房、75 张原始截图，**该局显式 `-shardsGod`，不是无无敌通关**）、`death` 实际受伤 100→0 判 **Death**、`abandon` 暂停放弃 **Abandoned**、`stress` 产出压力报告、`fullNoGod`（本轮补跑，**关闭无敌**）在第 8 房 Boss 阵亡判 **Death**。本任务另重建新包 `5c9a2344…`（`Shards-Win64-场景与战斗反馈.zip` 59,369,918 字节），只跑 `two`×2 与 `exit` 冒烟，未重跑本行其余项目 | 部分通过（Windows 11 x64）：死亡结算与菜单退出已实跑；“一局打到通关”仅有无敌局，无无敌局未通关；Windows 10 x64 与独立版“再来一局”重开未实测。新包 `5c9a2344…` 只确认两房与菜单退出，全程/死亡/放弃/压力未重跑 |
 
 ## 所有者签字
 
