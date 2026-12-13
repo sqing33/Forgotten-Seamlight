@@ -5,7 +5,6 @@ using NUnit.Framework;
 using Shards.Core.Combat;
 using Shards.Game.Enemies;
 using Shards.Game.Enemies.Warnings;
-using Shards.Game.Projectiles;
 using Shards.Game.Views;
 using Shards.Game.Weapons;
 using UnityEngine;
@@ -57,12 +56,13 @@ namespace Shards.Tests
             var spawn = Player.Position + offAxis * 6f;
             var shooter = Enemies.Spawn("enemy.shooter", new Vector3(spawn.x, Arena.FloorHeight, spawn.z));
 
-            var shots = new List<Projectile>();
+            // 投射物会被回收再用。只在首发回调中复制方向，后续发射不能覆盖它。
+            Vector3? firstDirection = null;
             Bootstrap.Projectiles.Spawned += projectile =>
             {
-                if (ReferenceEquals(projectile.State.Owner, shooter.Unit))
+                if (!firstDirection.HasValue && ReferenceEquals(projectile.State.Owner, shooter.Unit))
                 {
-                    shots.Add(projectile);
+                    firstDirection = projectile.Direction;
                 }
             };
 
@@ -85,11 +85,11 @@ namespace Shards.Tests
 
             yield return WaitGameSeconds(6f);
             Assert.That(markForward.HasValue, Is.True, "前提:射手发出了线形预警。");
-            Assert.That(shots, Is.Not.Empty, "前提:预警之后开火。");
+            Assert.That(firstDirection.HasValue, Is.True, "前提:预警之后开火。");
 
-            var shotDirection = Planar(shots[0].Direction).normalized;
-            Assert.That(Vector3.Angle(shotDirection, Vector3.forward), Is.GreaterThan(30f),
-                "前提:这一发不沿世界 Z,否则这条断言抓不到漏转。");
+            var shotDirection = Planar(firstDirection.Value).normalized;
+            Assert.That(Mathf.Abs(shotDirection.x), Is.GreaterThan(0.5f), "前提:首发偏离正负 Z 轴超过 30°");
+            Assert.That(Mathf.Abs(shotDirection.z), Is.GreaterThan(0.5f), "前提:首发偏离正负 X 轴超过 30°");
 
             Assert.That(arrowForward.HasValue, Is.True, "前提:读到地面箭头的真实网格");
             Assert.That(arrowForward.Value.magnitude, Is.GreaterThan(0.01f));
@@ -110,20 +110,20 @@ namespace Shards.Tests
             var shooter = Enemies.Spawn("enemy.shooter", new Vector3(spawn.x, floor, spawn.z));
 
             var warnings = new List<EnemyWarning>();
-            var shots = new List<Projectile>();
+            (Vector3 Direction, Faction Faction)? firstShot = null;
             Warnings.WarningStarted += warnings.Add;
             Bootstrap.Projectiles.Spawned += projectile =>
             {
-                if (ReferenceEquals(projectile.State.Owner, shooter.Unit))
+                if (!firstShot.HasValue && ReferenceEquals(projectile.State.Owner, shooter.Unit))
                 {
-                    shots.Add(projectile);
+                    firstShot = (projectile.Direction, projectile.Faction);
                 }
             };
 
             var startPosition = shooter.Position;
             var moved = 0f;
             var until = Time.time + 8f;
-            while (Time.time < until && (shots.Count == 0 || moved < 0.5f))
+            while (Time.time < until && (!firstShot.HasValue || moved < 0.5f))
             {
                 var delta = shooter.Position - startPosition;
                 delta.y = 0f;
@@ -149,11 +149,11 @@ namespace Shards.Tests
             var aimAngle = Vector3.Angle(new Vector3(warning.Direction.x, 0f, warning.Direction.z), toPlayer.normalized);
             Assert.That(aimAngle, Is.LessThan(15f), $"预警朝着玩家({aimAngle:F1} 度)。");
 
-            Assert.That(shots, Is.Not.Empty, "预警之后开火。");
-            var shotDirection = new Vector3(shots[0].Direction.x, 0f, shots[0].Direction.z);
+            Assert.That(firstShot.HasValue, Is.True, "预警之后开火。");
+            var shotDirection = Planar(firstShot.Value.Direction);
             var shotAngle = Vector3.Angle(shotDirection, toPlayer.normalized);
             Assert.That(shotAngle, Is.LessThan(15f), $"子弹朝玩家飞出({shotAngle:F1} 度)。");
-            Assert.That(shots[0].Faction, Is.EqualTo(Faction.Enemy));
+            Assert.That(firstShot.Value.Faction, Is.EqualTo(Faction.Enemy));
 
             // 可被玩家命中:玩家的判定查询找得到它,命中结算能造成伤害。
             var candidates = new List<HitCandidate>();
