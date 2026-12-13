@@ -55,7 +55,7 @@ namespace Shards.Tests
 
             yield return WaitUntilIdle();
             Assert.That(sawHit, Is.True, "命中反馈事件照常发出。");
-            Assert.That(feedback.ActiveEffectCount, Is.GreaterThanOrEqualTo(0));
+            Assert.That(feedback.ActiveEffectCount, Is.Zero, "收招后不留命中碎芒。");
             Assert.That(raised, Contains.Item(FeedbackKind.Hit));
             Assert.That(feedback.HitStopCount, Is.GreaterThanOrEqualTo(1), "近战命中的顿帧照常触发(顿帧不是镜头震动)。");
 
@@ -100,6 +100,99 @@ namespace Shards.Tests
             Assert.That(moved, Is.GreaterThan(0.001f), "震动强度不为零时镜头确实在动。");
         }
 
+        [UnityTest]
+        public IEnumerator RepeatedDamage_ReusesOneVisibleBurst_AndDoesNotSuppressEvents()
+        {
+            yield return SpawnArmed("weapon.iron_blade");
+            Bootstrap.Settings.CameraShakeStrength = 0f;
+            var dummy = DummyInFront(2f);
+            dummy.Unit.Invincibility.Add("test");
+            var miss = Strike(Player.Unit, dummy.Unit, 1f, AttackKind.Ranged);
+            Assert.That(miss.Outcome, Is.EqualTo(HitOutcome.PassedThrough), "前提:无敌穿过");
+            Assert.That(GameObject.Find("Hit Spark"), Is.Null);
+            dummy.Unit.Invincibility.Remove("test");
+
+            var hits = 0;
+            Feedback.Raised += (kind, _) => { if (kind == FeedbackKind.Hit) hits++; };
+            GameObject spark = null;
+            for (var i = 0; i < 3; i++)
+            {
+                var result = Strike(Player.Unit, dummy.Unit, 1f, AttackKind.Ranged);
+                Assert.That(result.HealthLost, Is.Positive, "前提:连续三次确实扣血");
+                if (i == 0) spark = GameObject.Find("Hit Spark");
+                Assert.That(spark, Is.Not.Null);
+                Assert.That(GameObject.Find("Hit Spark"), Is.SameAs(spark));
+                Assert.That(spark.GetComponent<Renderer>().enabled, Is.True);
+                Assert.That(spark.GetComponent<Collider>(), Is.Null);
+                Assert.That(Feedback.ActiveEffectCount, Is.EqualTo(1));
+                yield return null;
+            }
+
+            Assert.That(hits, Is.EqualTo(3));
+            var mesh = spark.GetComponent<MeshFilter>().sharedMesh;
+            var kill = Strike(Player.Unit, dummy.Unit, dummy.Unit.MaxHealth * 2f, AttackKind.Ranged);
+            Assert.That(kill.Killed, Is.True, "前提:同一目标被击杀");
+            Assert.That(spark.GetComponent<MeshFilter>().sharedMesh.vertexCount, Is.GreaterThan(mesh.vertexCount));
+            for (var i = 0; i < 10; i++)
+            {
+                var other = DummyAt(Player.Position, i * 30f, 4f, "other" + i);
+                Assert.That(Strike(Player.Unit, other.Unit, 1f, AttackKind.Ranged).HealthLost, Is.Positive);
+            }
+
+            Assert.That(Feedback.ActiveEffectCount, Is.EqualTo(8));
+            Assert.That(spark.activeInHierarchy, Is.True, "击杀不被普通命中挤掉");
+            yield return WaitGameSeconds(0.25f);
+            Assert.That(GameObject.Find("Hit Spark"), Is.Null);
+            Assert.That(Feedback.ActiveEffectCount, Is.Zero);
+        }
+
+        [UnityTest]
+        public IEnumerator HurtRim_FitsBothProjections_FadesAndIsRemovedWithPlayer()
+        {
+            yield return SpawnArmed("weapon.iron_blade");
+            Bootstrap.Settings.CameraShakeStrength = 0f;
+            var camera = Bootstrap.MainCamera;
+            var enemy = CreateEnemyUnit();
+            var tint = new MaterialPropertyBlock();
+            Renderer rim = null;
+            foreach (var orthographic in new[] { false, true })
+            {
+                camera.orthographic = orthographic;
+                camera.aspect = orthographic ? 4f / 3f : 16f / 9f;
+                var result = Strike(enemy, Player.Unit, 2f);
+                Assert.That(result.HealthLost, Is.Positive, "前提:真实扣血");
+                if (rim == null) rim = Feedback.HurtRenderer;
+                Assert.That(Feedback.HurtRenderer, Is.SameAs(rim));
+                Assert.That(rim.gameObject.activeInHierarchy, Is.True);
+                Assert.That(rim.transform.parent, Is.SameAs(camera.transform));
+                var vertices = rim.GetComponent<MeshFilter>().sharedMesh.vertices;
+                Assert.That(vertices.Length, Is.GreaterThan(0));
+                foreach (var vertex in vertices)
+                {
+                    var uv = camera.WorldToViewportPoint(rim.transform.TransformPoint(vertex));
+                    Assert.That(uv.z, Is.GreaterThan(camera.nearClipPlane));
+                    Assert.That(uv.x < 0.026f || uv.x > 0.974f || uv.y < 0.046f || uv.y > 0.954f, Is.True,
+                        "边框不能伸入中心区域");
+                }
+
+                rim.GetPropertyBlock(tint);
+                var alpha = tint.GetColor("_Color").a;
+                Assert.That(alpha, Is.Positive);
+                yield return WaitFrames(8);
+                rim.GetPropertyBlock(tint);
+                Assert.That(tint.GetColor("_Color").a, Is.InRange(0.001f, alpha - 0.01f));
+                yield return WaitGameSeconds(Combat.Config.Player.HurtProtection + 0.35f);
+                Assert.That(rim.gameObject.activeSelf, Is.False);
+            }
+
+            Assert.That(Strike(enemy, Player.Unit, 2f).HealthLost, Is.Positive);
+            Assert.That(rim.gameObject.activeSelf, Is.True);
+            Object.Destroy(Player.gameObject);
+            yield return null;
+            yield return null;
+            Assert.That(rim == null, Is.True, "销毁玩家时一并回收挂在镜头上的边框");
+        }
+
         /// <summary>
         /// 命中特效与玩家受击提示都画在画面里(任务 8.7"截图确认特效可见")。
         /// 这一条要真的渲染:不带图形设备时跳过。
@@ -111,6 +204,9 @@ namespace Shards.Tests
             yield return SpawnArmed("weapon.iron_blade");
             var feedback = Feedback;
             var dummy = DummyInFront(2f);
+            Bootstrap.Settings.CameraShakeStrength = 0f;
+            Vector3? impact = null;
+            feedback.Raised += (kind, point) => { if (kind == FeedbackKind.Hit) impact = point; };
 
             // 命中:特效出现在命中点附近的画面里。
             yield return Tap(Mouse.leftButton);
@@ -129,33 +225,53 @@ namespace Shards.Tests
             yield return WaitUntilIdle();
             Assert.That(hitFrame, Is.Not.Null, "命中之后读回了一帧。");
             var hitColor = (Color32)CombatVisualKit.HitColor;
-            hitVisible = hitFrame.Count(pixel => RenderProbe.Near(pixel, hitColor, 30));
+            Assert.That(impact.HasValue, Is.True, "前提:收到实击落点");
+            var center = hitFrame.PixelOf(impact.Value);
+            Assert.That(center.x, Is.InRange(56, RenderProbe.Width - 56));
+            Assert.That(center.y, Is.InRange(56, RenderProbe.Height - 56));
+            for (var x = center.x - 55; x <= center.x + 55; x++)
+            for (var y = center.y - 55; y <= center.y + 55; y++)
+            {
+                if (RenderProbe.Near(hitFrame.At(x, y), hitColor, 30)) hitVisible++;
+            }
             Assert.That(hitVisible, Is.GreaterThan(20), $"命中特效在画面里可见(数到 {hitVisible} 个像素)。");
             var image = ToTexture(hitFrame);
             var path = SaveSnapshot("8.7-hit-effect.png", image);
             Assert.That(System.IO.File.Exists(path), Is.True);
             Object.Destroy(image);
 
-            // 玩家受击:屏幕边缘出现提示条。
+            // 关闭震动后在同一机位对照。不能拿场景本来的红色当作受击边框。
+            RenderProbe.Frame clean = null;
+            yield return RenderProbe.Capture(Bootstrap.MainCamera, frame => clean = frame);
+            Assert.That(feedback.HurtIndicatorVisible, Is.False, "前提:对照帧未受击");
             var enemy = CreateEnemyUnit("attacker", 100f);
             Strike(enemy, Player.Unit, 5f);
             yield return WaitFrames(2);
             Assert.That(feedback.HurtIndicatorVisible, Is.True);
+            Assert.That(feedback.HurtRenderer.sharedMaterial.shader.name, Is.EqualTo("Shards/Weapons/CombatPulse"));
+            Assert.That(feedback.HurtRenderer.sharedMaterial.shader.isSupported, Is.True);
             RenderProbe.Frame hurtFrame = null;
             yield return RenderProbe.Capture(Bootstrap.MainCamera, frame => hurtFrame = frame);
             Assert.That(hurtFrame, Is.Not.Null);
             var hurtVisible = 0;
+            var covered = 0;
             for (var x = 0; x < RenderProbe.Width; x += 4)
             {
                 var top = hurtFrame.At(x, RenderProbe.Height - 12);
                 var bottom = hurtFrame.At(x, 12);
-                if (top.r > top.b + 20 || bottom.r > bottom.b + 20)
+                var beforeTop = clean.At(x, RenderProbe.Height - 12);
+                var beforeBottom = clean.At(x, 12);
+                if (top.r - top.b > beforeTop.r - beforeTop.b + 20
+                    || bottom.r - bottom.b > beforeBottom.r - beforeBottom.b + 20) hurtVisible++;
+                if (x < 100 || x >= RenderProbe.Width - 100) continue;
+                foreach (var y in new[] { 90, RenderProbe.Height - 90 })
                 {
-                    hurtVisible++;
+                    if (RenderProbe.MaxChannelDifference(clean.At(x, y), hurtFrame.At(x, y)) > 12) covered++;
                 }
             }
 
             Assert.That(hurtVisible, Is.GreaterThan(50), $"受击提示沿画面边缘可见(数到 {hurtVisible} 个偏红的取样点)。");
+            Assert.That(covered, Is.LessThan(50), "边框不应像旧版那样染红上下各 90 像素处的场景");
             var hurtImage = ToTexture(hurtFrame);
             SaveSnapshot("8.7-hurt-indicator.png", hurtImage);
             Object.Destroy(hurtImage);

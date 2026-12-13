@@ -5,6 +5,7 @@ using Shards.Core.Events;
 using Shards.Game.Boot;
 using Shards.Game.Combat;
 using Shards.Game.Player;
+using Shards.Game.Rendering.Readability;
 using Shards.Game.Settings;
 using Shards.Game.Timing;
 using UnityEngine;
@@ -49,15 +50,25 @@ namespace Shards.Game.Weapons
         private const float HurtFlashSeconds = 0.3f;
         private const float EffectSeconds = 0.16f;
 
+        private const int MaxBursts = 8;
+
         private sealed class Effect
         {
-            public Transform Transform;
+            public MeshRenderer Renderer;
+            public CombatUnit Target;
+            public CombatActor Actor;
+            public Vector3 Point;
+            public Bounds? Body;
+            public bool Killed;
             public float Elapsed;
-            public float EndScale;
         }
 
         private readonly List<Effect> _effects = new List<Effect>();
-        private readonly List<Transform> _hurtBands = new List<Transform>();
+        private MaterialPropertyBlock _tint;
+        private Mesh _hitMesh;
+        private Mesh _killMesh;
+        private Mesh _hurtMesh;
+        private Shader _pulseShader;
         private PlayerCharacter _character;
         private CombatWorld _world;
         private EffectScope _subscriptions;
@@ -132,19 +143,23 @@ namespace Shards.Game.Weapons
             }
 
             _subscriptions?.Revoke();
+            ClearVisuals();
+            if (_hurtRoot != null) Destroy(_hurtRoot.gameObject);
+            if (_hitMesh != null) Destroy(_hitMesh);
+            if (_killMesh != null) Destroy(_killMesh);
+            if (_hurtMesh != null) Destroy(_hurtMesh);
             ReleaseMaterial(ref _hitMaterial);
             ReleaseMaterial(ref _killMaterial);
             ReleaseMaterial(ref _hurtMaterial);
+        }
 
-            for (var i = 0; i < _effects.Count; i++)
-            {
-                if (_effects[i].Transform != null)
-                {
-                    Destroy(_effects[i].Transform.gameObject);
-                }
-            }
+        private void OnDisable() => ClearVisuals();
 
-            _effects.Clear();
+        private void ClearVisuals()
+        {
+            _hurtRemaining = 0f;
+            if (_hurtRoot != null) _hurtRoot.gameObject.SetActive(false);
+            for (var i = _effects.Count - 1; i >= 0; i--) RemoveEffect(i);
         }
 
         /// <summary>玩家打出的一次命中:命中特效、近战顿帧;击杀时加强。</summary>
@@ -157,7 +172,13 @@ namespace Shards.Game.Weapons
 
             var result = delivery.Result;
             var killed = result != null && result.Killed;
-            SpawnBurst(delivery.Point, killed ? 7 : 3, killed ? CombatVisualKit.KillColor : CombatVisualKit.HitColor, killed ? 0.42f : 0.3f);
+            // 只有实际扣血才画命中确认。穿透无敌、被弹反等结算不冒假火花;
+            // 原来的外发事件、近战顿帧和震动仍逐次处理,与视觉合并无关。
+            if (isActiveAndEnabled && result != null && result.HealthLost > 0f)
+            {
+                SpawnBurst(delivery, killed);
+            }
+
             Raised?.Invoke(killed ? FeedbackKind.Kill : FeedbackKind.Hit, delivery.Point);
 
             if (result != null && result.Hit != null && result.Hit.Kind == AttackKind.Melee)
@@ -179,11 +200,10 @@ namespace Shards.Game.Weapons
                 return;
             }
 
-            _hurtRemaining = HurtFlashSeconds;
-            var indicator = HurtRoot();
-            if (indicator != null)
+            if (isActiveAndEnabled)
             {
-                indicator.gameObject.SetActive(true);
+                _hurtRemaining = HurtFlashSeconds;
+                ShowHurt();
             }
 
             Raised?.Invoke(FeedbackKind.PlayerHurt, _character.Center);
@@ -280,19 +300,13 @@ namespace Shards.Game.Weapons
 
         private void UpdateHurt()
         {
-            if (_hurtRemaining <= 0f)
+            if (_hurtRemaining <= 0f) return;
+            _hurtRemaining = Mathf.Max(0f, _hurtRemaining - Time.deltaTime);
+            if (_hurtRemaining > 0f && !_character.IsDead)
             {
-                return;
+                ShowHurt();
             }
-
-            _hurtRemaining -= Time.deltaTime;
-            if (_hurtRemaining > 0f)
-            {
-                LayoutBands();
-                return;
-            }
-
-            if (_hurtRoot != null)
+            else if (_hurtRoot != null)
             {
                 _hurtRoot.gameObject.SetActive(false);
             }
@@ -304,164 +318,164 @@ namespace Shards.Game.Weapons
             {
                 var effect = _effects[i];
                 effect.Elapsed += Time.deltaTime;
-                var t = Mathf.Clamp01(effect.Elapsed / EffectSeconds);
-                if (effect.Transform == null || t >= 1f)
+                if (effect.Renderer == null || effect.Elapsed >= EffectSeconds
+                    || (!ReferenceEquals(effect.Actor, null) && effect.Actor == null))
                 {
-                    if (effect.Transform != null)
-                    {
-                        Destroy(effect.Transform.gameObject);
-                    }
-
-                    _effects.RemoveAt(i);
+                    RemoveEffect(i);
                     continue;
                 }
 
-                var scale = Mathf.Lerp(0.12f, effect.EndScale, t);
-                effect.Transform.localScale = Vector3.one * scale;
+                LayoutBurst(effect);
             }
         }
 
-        /// <summary>命中闪光:一小团几何体在命中点快速放大又消失。同一个材质共用,不逐个建。</summary>
-        private void SpawnBurst(Vector3 point, int count, Color color, float scale)
+        private void RemoveEffect(int index)
         {
-            var material = color == CombatVisualKit.KillColor ? KillMaterial() : HitMaterial();
-            for (var i = 0; i < count; i++)
+            var renderer = _effects[index].Renderer;
+            if (renderer != null)
             {
-                var direction = i == 0 ? Vector3.zero : UnityEngine.Random.onUnitSphere * 0.22f;
-                var body = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                body.name = "Hit Spark";
-                DestroyImmediate(body.GetComponent<Collider>());
-                body.transform.position = point + direction;
-                body.transform.localScale = Vector3.one * 0.12f;
-                var renderer = body.GetComponent<Renderer>();
-                renderer.sharedMaterial = material;
-                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                _effects.Add(new Effect { Transform = body.transform, EndScale = scale });
+                renderer.gameObject.SetActive(false);
+                Destroy(renderer.gameObject);
             }
+            _effects.RemoveAt(index);
         }
 
-        private Material HitMaterial()
+        private void SpawnBurst(HitDelivery delivery, bool killed)
         {
-            if (_hitMaterial == null)
+            var target = delivery.Result.Hit.Target;
+            // 一个目标只有一枚碎芒。相邻帧重复触发只刷新位置与寿命,不叠加透明层。
+            var effect = _effects.Find(e => ReferenceEquals(e.Target, target));
+            if (effect == null)
             {
-                _hitMaterial = CombatVisualKit.CreateMaterial(CombatVisualKit.HitColor);
-            }
+                if (_effects.Count == MaxBursts)
+                {
+                    // 优先让最早的普通命中让位,不让普通命中挤掉整组击杀。
+                    var oldest = _effects.FindIndex(e => !e.Killed);
+                    if (oldest < 0 && !killed) return;
+                    RemoveEffect(Mathf.Max(0, oldest));
+                }
 
-            return _hitMaterial;
-        }
-
-        private Material KillMaterial()
-        {
-            if (_killMaterial == null)
-            {
-                _killMaterial = CombatVisualKit.CreateMaterial(CombatVisualKit.KillColor);
-            }
-
-            return _killMaterial;
-        }
-
-        /// <summary>屏幕边缘提示:四条贴在镜头画面边缘的半透明色带,受击时亮起、片刻后消失。</summary>
-        private Transform HurtRoot()
-        {
-            if (_hurtRoot != null)
-            {
-                return _hurtRoot;
-            }
-
-            _camera = _camera != null ? _camera : Camera.main;
-            if (_camera == null)
-            {
-                return null;
-            }
-
-            if (_hurtMaterial == null)
-            {
-                var color = CombatVisualKit.HurtColor;
-                color.a = 0.55f;
-                _hurtMaterial = CombatVisualKit.CreateTransparentMaterial(color);
-            }
-
-            var root = new GameObject("Hurt Indicator").transform;
-            root.SetParent(_camera.transform, false);
-            root.localPosition = new Vector3(0f, 0f, 0.6f);
-            root.localRotation = Quaternion.identity;
-
-            // 镜头看向 +Z,四边形正面默认朝 -Z,转半圈才对着镜头。
-            var facing = Quaternion.Euler(0f, 180f, 0f);
-            _hurtBands.Add(AddBand(root, "Top", facing));
-            _hurtBands.Add(AddBand(root, "Bottom", facing));
-            _hurtBands.Add(AddBand(root, "Left", facing));
-            _hurtBands.Add(AddBand(root, "Right", facing));
-            LayoutBands();
-            _hurtRoot = root;
-            _hurtRoot.gameObject.SetActive(false);
-            return _hurtRoot;
-        }
-
-        private Transform AddBand(Transform parent, string name, Quaternion rotation)
-        {
-            // 用薄板(立方体)而不是四边形:四边形有背面剔除,朝向不对就整条看不见。
-            var band = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            band.name = "Hurt Band " + name;
-            DestroyImmediate(band.GetComponent<Collider>());
-            band.transform.SetParent(parent, false);
-            band.transform.localRotation = rotation;
-            var renderer = band.GetComponent<Renderer>();
-            renderer.sharedMaterial = _hurtMaterial;
-            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            if (HurtRenderer == null)
-            {
-                HurtRenderer = renderer;
-            }
-
-            return band.transform;
-        }
-
-        /// <summary>
-        /// 四条色带贴着这一帧的画面边缘:位置与大小按镜头投影算——透视镜头用视野,正交镜头用画面高度。
-        /// 这样换档、改分辨率之后提示仍然刚好在边缘上。
-        /// </summary>
-        private void LayoutBands()
-        {
-            if (_hurtRoot == null || _hurtBands.Count < 4)
-            {
-                return;
-            }
-
-            _camera = _camera != null ? _camera : Camera.main;
-            if (_camera == null)
-            {
-                return;
-            }
-
-            const float distance = 0.7f;
-            float height;
-            float width;
-            if (_camera.orthographic)
-            {
-                height = _camera.orthographicSize * 2f;
-                width = height * _camera.aspect;
+                effect = new Effect { Renderer = CreateRenderer("Hit Spark"), Target = target };
             }
             else
             {
-                height = 2f * distance * Mathf.Tan(_camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
-                width = height * _camera.aspect;
+                _effects.Remove(effect);
+            }
+            _effects.Add(effect);
+
+            effect.Point = delivery.Point;
+            effect.Actor = delivery.Target;
+            // 只取命中瞬间的身体包围盒。俯视时接触点常在躯干下,只推到目标自身的近表面。
+            var body = delivery.Target != null ? delivery.Target.GetComponentInChildren<Renderer>() : null;
+            effect.Body = body != null ? body.bounds : (Bounds?)null;
+            effect.Killed = killed;
+            effect.Elapsed = 0f;
+            if (killed)
+            {
+                _killMesh ??= CombatPulseMeshes.Burst(8);
+                _killMaterial ??= PulseMaterial(CombatVisualKit.KillColor);
+                effect.Renderer.GetComponent<MeshFilter>().sharedMesh = _killMesh;
+                effect.Renderer.sharedMaterial = _killMaterial;
+            }
+            else
+            {
+                _hitMesh ??= CombatPulseMeshes.Burst(4);
+                _hitMaterial ??= PulseMaterial(CombatVisualKit.HitColor);
+                effect.Renderer.GetComponent<MeshFilter>().sharedMesh = _hitMesh;
+                effect.Renderer.sharedMaterial = _hitMaterial;
             }
 
-            var band = Mathf.Max(0.12f, height * 0.18f);
-            var thickness = Mathf.Max(0.06f, width * 0.035f);
-            _hurtRoot.localPosition = new Vector3(0f, 0f, distance);
+            LayoutBurst(effect);
+        }
 
-            // 上下两条横贯画面,左右两条贴着两侧:四条合成一圈边框。厚度取得很薄,不会挡住画面中间。
-            var depth = 0.01f;
-            _hurtBands[0].localPosition = new Vector3(0f, height * 0.5f - band * 0.5f, 0f);
-            _hurtBands[0].localScale = new Vector3(width, band, depth);
-            _hurtBands[1].localPosition = new Vector3(0f, -height * 0.5f + band * 0.5f, 0f);
-            _hurtBands[1].localScale = new Vector3(width, band, depth);
-            _hurtBands[2].localPosition = new Vector3(-width * 0.5f + thickness * 0.5f, 0f, 0f);
-            _hurtBands[2].localScale = new Vector3(thickness, height, depth);
-            _hurtBands[3].localPosition = new Vector3(width * 0.5f - thickness * 0.5f, 0f, 0f);
-            _hurtBands[3].localScale = new Vector3(thickness, height, depth);
+        private void LayoutBurst(Effect effect)
+        {
+            _camera = _camera != null ? _camera : Camera.main;
+            if (_camera == null)
+            {
+                effect.Renderer.enabled = false;
+                return;
+            }
+            var t = effect.Elapsed / EffectSeconds;
+            var depth = _camera.WorldToViewportPoint(effect.Point).z;
+            effect.Renderer.enabled = depth > _camera.nearClipPlane;
+            if (!effect.Renderer.enabled) return;
+
+            // 沿视线轻推到接触面前,屏幕落点不变,仍做场景深度测试。不随近距离放大盖住敌人。
+            var view = _camera.transform;
+            var ray = _camera.orthographic ? view.forward : (effect.Point - view.position).normalized;
+            var lift = 0.06f;
+            if (effect.Body.HasValue)
+            {
+                var bounds = effect.Body.Value;
+                var extents = bounds.extents;
+                var nearSurface = Vector3.Dot(effect.Point - bounds.center, ray)
+                    + Vector3.Dot(extents, new Vector3(Mathf.Abs(ray.x), Mathf.Abs(ray.y), Mathf.Abs(ray.z)));
+                lift += Mathf.Clamp(nearSurface, 0f, 1.2f);
+            }
+            lift = Mathf.Min(lift, (depth - _camera.nearClipPlane) * 0.8f);
+            var spark = effect.Renderer.transform;
+            spark.SetPositionAndRotation(effect.Point - ray * lift, view.rotation);
+            var height = ProjectionHeight(depth - lift * Vector3.Dot(ray, view.forward));
+            var radius = Mathf.Min(effect.Killed ? 0.48f : 0.35f, height * (effect.Killed ? 0.065f : 0.046f));
+            spark.localScale = Vector3.one * (radius * Mathf.Lerp(0.74f, 1f, t * 2f));
+            var color = effect.Killed ? CombatVisualKit.KillColor : CombatVisualKit.HitColor;
+            color.a = 1f - Mathf.SmoothStep(0f, 1f, (t - 0.45f) / 0.55f);
+            Tint(effect.Renderer, color);
+        }
+
+        private void ShowHurt()
+        {
+            _camera = _camera != null ? _camera : Camera.main;
+            if (_camera == null) return;
+            if (_hurtRoot == null)
+            {
+                _hurtMesh ??= CombatPulseMeshes.HurtFrame();
+                _hurtMaterial ??= PulseMaterial(CombatVisualKit.HurtColor);
+                HurtRenderer = CreateRenderer("Hurt Indicator");
+                HurtRenderer.GetComponent<MeshFilter>().sharedMesh = _hurtMesh;
+                HurtRenderer.sharedMaterial = _hurtMaterial;
+                _hurtRoot = HurtRenderer.transform;
+                _hurtRoot.SetParent(_camera.transform, false);
+            }
+
+            var distance = _camera.nearClipPlane + 0.02f;
+            var height = ProjectionHeight(distance);
+            _hurtRoot.localPosition = Vector3.forward * distance;
+            _hurtRoot.localScale = new Vector3(height * _camera.aspect, height, 1f);
+            var color = CombatVisualKit.HurtColor;
+            color.a = 0.74f * Mathf.SmoothStep(0f, 1f, _hurtRemaining / HurtFlashSeconds);
+            Tint(HurtRenderer, color);
+            _hurtRoot.gameObject.SetActive(true);
+        }
+
+        private float ProjectionHeight(float distance) => _camera.orthographic
+            ? 2f * _camera.orthographicSize
+            : 2f * distance * Mathf.Tan(_camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+
+        private static MeshRenderer CreateRenderer(string name)
+        {
+            var body = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+            var renderer = body.GetComponent<MeshRenderer>();
+            ReadabilityKit.ConfigureRenderer(renderer);
+            return renderer;
+        }
+
+        private Material PulseMaterial(Color color)
+        {
+            _pulseShader ??= Resources.Load<Shader>("ShardsCombatPulse");
+            // 缺少局部资源时仍可用原透明材质画轮廓,不要中断同一次命中的顿帧和事件。
+            return _pulseShader != null && _pulseShader.isSupported
+                ? new Material(_pulseShader) { name = "Combat Pulse", color = color }
+                : CombatVisualKit.CreateTransparentMaterial(color);
+        }
+
+        private void Tint(Renderer renderer, Color color)
+        {
+            _tint ??= new MaterialPropertyBlock();
+            _tint.SetColor("_Color", color);
+            _tint.SetColor("_BaseColor", color);
+            renderer.SetPropertyBlock(_tint);
         }
 
         private static void ReleaseMaterial(ref Material material)
