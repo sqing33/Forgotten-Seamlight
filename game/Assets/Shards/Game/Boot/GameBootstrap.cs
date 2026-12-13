@@ -100,6 +100,7 @@ namespace Shards.Game.Boot
         /// 房间模板的来源(design.md D12):房间流程按 <c>RoomPlan</c> 里的模板 id 从这里取模板,再调用它的 <c>Build</c>。
         /// </summary>
         public Rooms.IRoomTemplateSource RoomTemplates { get; private set; }
+        public Rooms.PlanLayouts Layouts { get; private set; }
 
         /// <summary>渲染服务:可读性元素的材质(D16 全局色表)与当前世界的风格档案。</summary>
         public RenderingServices Rendering { get; private set; }
@@ -158,6 +159,7 @@ namespace Shards.Game.Boot
             try
             {
                 RoomTemplates = Rooms.LayoutRoomTemplateSource.LoadOrThrow(new DirectoryContentSource(dataDirectory), Tuning.Rooms);
+                Layouts = new Rooms.PlanLayouts(content.Database, RoomTemplates);
             }
             catch (ContentValidationException exception)
             {
