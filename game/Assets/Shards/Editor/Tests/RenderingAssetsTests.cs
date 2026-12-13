@@ -28,6 +28,7 @@ namespace Shards.Editor.Tests
             {
                 ShardsShaders.CelName, ShardsShaders.WatercolorName, ShardsShaders.WatercolorSkyName,
                 ShardsShaders.ReadabilityGroundName, ShardsShaders.ReadabilitySolidName, ShardsShaders.ReadabilityTrailName,
+                ShardsShaders.ReadabilityChevronsName,
             }));
         }
 

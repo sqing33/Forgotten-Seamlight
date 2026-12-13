@@ -260,7 +260,10 @@ namespace Shards.Tests
                 }
                 Assert.That(run.Doors.Select(d => d.Reward).Distinct().Count(), Is.EqualTo(run.Doors.Count));
                 Assert.That(Bootstrap.Enemies.AliveCount, Is.Zero);
-                Assert.That(Bootstrap.Projectiles.Active, Is.Empty);
+                // 清房只要求收走敌方的残留投射物；玩家在同一帧射出的子弹可以继续飞。
+                var activeProjectiles = Bootstrap.Projectiles.Active;
+                Assert.That(activeProjectiles.Where(p => p.Faction != Faction.Player), Is.Empty,
+                    string.Join(",", activeProjectiles.Select(p => p.name + ":" + p.Faction)));
                 Assert.That(run.Doors.Count, clears == 6 ? Is.EqualTo(1) : Is.InRange(2, 3));
                 Assert.That(Game.Room.PropRoot.Find("Rift Sites/Rift 0"), Is.Not.Null);
             }
