@@ -15,6 +15,7 @@ namespace Shards.Game.Rendering
         public const string ReadabilityGroundName = "Shards/Readability/Ground";
         public const string ReadabilitySolidName = "Shards/Readability/Solid";
         public const string ReadabilityTrailName = "Shards/Readability/Trail";
+        public const string ReadabilityChevronsName = "Shards/Readability/Chevrons";
 
         /// <summary>可读性着色器族的名称前缀。</summary>
         public const string ReadabilityPrefix = "Shards/Readability/";
@@ -33,10 +34,12 @@ namespace Shards.Game.Rendering
 
         public static Shader ReadabilityTrail => Load("ReadabilityTrail", ReadabilityTrailName);
 
+        public static Shader ReadabilityChevrons => Load("ReadabilityChevrons", ReadabilityChevronsName);
+
         /// <summary>全部着色器,用于测试与构建后的自检。</summary>
         public static Shader[] All => new[]
         {
-            Cel, Watercolor, WatercolorSky, ReadabilityGround, ReadabilitySolid, ReadabilityTrail,
+            Cel, Watercolor, WatercolorSky, ReadabilityGround, ReadabilitySolid, ReadabilityTrail, ReadabilityChevrons,
         };
 
         private static Shader Load(string file, string expectedName)

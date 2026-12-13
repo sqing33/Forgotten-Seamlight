@@ -200,7 +200,9 @@ namespace Shards.Tests
             var best = 0;
             foreach (var count in perArrow) best = Mathf.Max(best, count);
             // 通过时也打印实测值,便于核对阈值余量(日志在 artifacts/unity/playmode.log)。
-            Debug.Log($"[Chevrons] {id} pixels={changed.Count} perArrow={string.Join("/", perArrow)} best={best}");
+            var cream = 0;
+            foreach (var index in changed) if (RenderProbe.Near(visible[index], core, 40)) cream++;
+            Debug.Log($"[Chevrons] {id} pixels={changed.Count} cream={cream} perArrow={string.Join("/", perArrow)} best={best}");
             Assert.That(changed.Count, Is.GreaterThanOrEqualTo(8),
                 $"{id}:箭纹在实际画面里只贡献 {changed.Count} 个预警色像素({string.Join("/", perArrow)}),检查是否被遮挡或没有渲染");
             Assert.That(best, Is.GreaterThanOrEqualTo(6),
