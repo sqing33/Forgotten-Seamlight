@@ -376,6 +376,15 @@ namespace Shards.Core.Tests.Narrative
             Assert.IsFalse(proto.IsRunEnded);
             Assert.AreEqual(new[] { "story.open.first" }, Keys(proto.Archive));
             Assert.IsEmpty(Camp(proto));
+
+            StoryJournal futureLayer = NewJournal();
+            FinishOpening(futureLayer, StoryRunMode.CrossingSample, 10, new List<string>());
+            Assert.IsEmpty(Observe(futureLayer, Snap(3, 8, StoryRoomKind.Boss, "world.paper", StoryObservation.Defeat)));
+            Assert.IsEmpty(Observe(futureLayer, Snap(3, 8, StoryRoomKind.Boss, "world.paper", StoryObservation.Abandoned)));
+            Assert.IsFalse(futureLayer.IsRunEnded);
+            StoryJournal restored = NewJournal();
+            Assert.DoesNotThrow(() => restored.ImportState(futureLayer.ExportState()));
+            Assert.IsFalse(restored.IsRunEnded);
         }
 
         [Test]

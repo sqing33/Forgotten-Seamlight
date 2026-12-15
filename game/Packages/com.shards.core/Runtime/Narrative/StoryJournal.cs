@@ -86,6 +86,9 @@ namespace Shards.Core.Narrative
             var added = new List<StoryCue>();
             if (run.Ended) return added.AsReadOnly();
 
+            bool allowedLayer = run.Mode == StoryRunMode.Prototype ? snapshot.Layer == 1 : snapshot.Layer == 1 || snapshot.Layer == 2;
+            if (!allowedLayer) return added.AsReadOnly();
+
             if (snapshot.Observation == StoryObservation.Defeat)
             {
                 EndRun(run, StoryRunResult.Failed, snapshot.Layer);
@@ -96,9 +99,6 @@ namespace Shards.Core.Narrative
                 EndRun(run, StoryRunResult.Abandoned, snapshot.Layer);
                 return added.AsReadOnly();
             }
-
-            bool allowedLayer = run.Mode == StoryRunMode.Prototype ? snapshot.Layer == 1 : snapshot.Layer == 1 || snapshot.Layer == 2;
-            if (!allowedLayer) return added.AsReadOnly();
 
             if (snapshot.Observation == StoryObservation.Victory)
             {
