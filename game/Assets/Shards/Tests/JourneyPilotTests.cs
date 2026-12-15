@@ -18,6 +18,7 @@ namespace Shards.Tests
             Assert.That(JourneyPilotOptions.Parse(new[] { "-shardsGod", "-shardsSeed", "17" }), Is.Null);
         }
 
+        [TestCase("defend", false)]
         [TestCase("full", false)]
         [TestCase("high", true)]
         [TestCase("low", true)]
@@ -47,6 +48,7 @@ namespace Shards.Tests
         [TestCase("-shardsPilot -shardsPilotDir evidence")]
         [TestCase("-shardsPilot two -shardsSeed 42 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot death -shardsSeed 42 -shardsPilotDir evidence -shardsGod")]
+        [TestCase("-shardsPilot defend -shardsSeed 3 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot unknown -shardsSeed 42 -shardsPilotDir evidence")]
         [TestCase("-shardsPilot -shardsSeed 42 -shardsPilotDir evidence -shardsTimeout 0")]
         [TestCase("-shardsPilot -shardsSeed 42 -shardsPilotDir evidence -shardsDoors 3")]

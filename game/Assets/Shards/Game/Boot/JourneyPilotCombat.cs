@@ -54,6 +54,22 @@ namespace Shards.Game.Boot
             else if (stuck || !_moved) Move(sideways);
             else if (retreat) Move(Player.Position - enemy.Position);
 
+            if (_options.Mode == "defend" && _run.CurrentRoom.Function == Shards.Core.Difficulty.RoomFunction.Boss
+                && !blocked && distance <= 12f && !stuck)
+            {
+                // 横移绕开已经锁向的攻击，靠边时优先朝场地内侧走。
+                var away = Flat(Player.Position - enemy.Position).normalized;
+                var inward = Flat(Journey.Room.Bounds.center - Player.Position);
+                var orbit = sideways.normalized;
+                if (inward.magnitude > 9f && Vector3.Dot(orbit, inward) < 0f) orbit = -orbit;
+                Move(orbit + away * Mathf.Clamp((7f - distance) * 0.6f, -1f, 1.5f));
+                if (!Player.Controller.IsDodging && ThreatNear())
+                {
+                    Tap(Key.LeftShift);
+                    return;
+                }
+            }
+
             var inventory = Player.Weapons.Inventory;
             if (inventory.IsSwapping) return;
             if (inventory.HeldIndex != 1)
@@ -85,6 +101,27 @@ namespace Shards.Game.Boot
             }
         }
 
+        // 只看已出现的预警与场上的飞行物。用正常动作按键，是否接受闪避由角色控制器决定。
+        private bool ThreatNear()
+        {
+            foreach (var foe in _boot.Enemies.Enemies)
+            {
+                if (!foe || foe.State != EnemyState.Windup || foe.CurrentWarning == null) continue;
+                var mark = foe.CurrentWarning;
+                if (mark.Duration - mark.Elapsed <= 0.19f && foe.DistanceToPlayer < (foe.IsBoss ? 6f : 3f))
+                    return true;
+            }
+            foreach (var shot in _boot.Projectiles.Active)
+            {
+                if (!shot.IsFlying || shot.Faction != Shards.Core.Combat.Faction.Enemy) continue;
+                var offset = Flat(Player.Position - shot.Position);
+                var along = Vector3.Dot(offset, shot.Direction);
+                if (along > 0f && along < shot.Spec.Speed * 0.22f && (offset - along * shot.Direction).sqrMagnitude < 1.44f)
+                    return true;
+            }
+            return false;
+        }
+
         private void Tap(Key key)
         {
             if (Time.time < _nextTap) return;
@@ -103,7 +140,7 @@ namespace Shards.Game.Boot
                 var blocked = Physics.Linecast(Player.AimOrigin, enemy.Center, out var hit,
                     Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && Journey.Room.Owns(hit.collider);
                 var cost = Vector3.Distance(Player.Position, enemy.Position) + (blocked ? 40f : 0f)
-                    - (enemy.IsBoss ? 24f : 0f) - (enemy == _target ? 1.5f : 0f);
+                    - (enemy.IsBoss && _options.Mode != "defend" ? 24f : 0f) - (enemy == _target ? 1.5f : 0f);
                 if (cost >= score) continue;
                 best = enemy;
                 score = cost;

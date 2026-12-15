@@ -223,11 +223,29 @@ namespace Shards.Tests
         [UnityTest, Timeout(480000)]
         public IEnumerator ActualInputs_SixFightsRestBossVictory() => Replay("full");
 
+        [UnityTest, Timeout(480000)]
+        public IEnumerator ActualInputs_DefendWithoutGod() => Replay("defend");
+
         IEnumerator Replay(string mode)
         {
-            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", mode, "-shardsPilotDir", "unused", "-shardsGod" });
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", mode, "-shardsPilotDir", "unused",
+                mode == "defend" ? "-windowed" : "-shardsGod" });
             var pilot = Bootstrap.GetComponent<JourneyPilot>();
-            int count = 0, clears = 0, reminders = 0;
+            int count = 0, clears = 0, reminders = 0, bossDodges = 0;
+            if (mode == "defend")
+            {
+                Game.ControlGranted += plan =>
+                {
+                    if (plan.Function != Function.Boss) return;
+                    var bus = Game.Run.Build.Context.Bus;
+                    bus.Subscribe<DodgeStartedEvent>(e => { if (e.Unit == Game.Player.Unit) bossDodges++; });
+                    bus.Subscribe<AfterHitEvent>(e =>
+                    {
+                        if (e.Hit.Target == Game.Player.Unit && e.Result.HealthLost > 0)
+                            Debug.Log($"Boss fight: hp={e.Hit.Target.Health} dodges={bossDodges} source={e.Hit.Attacker?.Id}");
+                    });
+                };
+            }
             var style = Bootstrap.Rendering.Style;
             bool phaseTwo = false;
             RunResult result = null;
@@ -288,6 +306,7 @@ namespace Shards.Tests
                 Assert.That(count, Is.EqualTo(3));
                 yield break;
             }
+            if (mode == "defend") Assert.That(bossDodges, Is.Positive);
             Assert.That(Game.Timing.Rooms.Count, Is.EqualTo(9));
             Assert.That(Game.Timing.Rooms.Count(r => r.Fight > 0), Is.EqualTo(7));
             Assert.That(Game.Timing.Rooms.Any(r => r.Choice > 0), Is.True);

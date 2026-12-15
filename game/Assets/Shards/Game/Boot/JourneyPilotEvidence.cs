@@ -17,6 +17,7 @@ namespace Shards.Game.Boot
         private string _error, _picture, _clickDetail;
         private bool _done, _success, _moved, _dodged, _swapped, _skill, _hurt, _dealt;
         private int _shots, _pictures, _room = -1, _wave = -1, _doorsRecorded = -1, _picks;
+        private int _bossPhase = -1;
         private float _nextReport;
         private Vector3 _entry;
         private double Elapsed => Time.realtimeSinceStartupAsDouble - _start;
@@ -94,7 +95,7 @@ namespace Shards.Game.Boot
                 _boot.Enemies.Spawned += Spawned;
                 var bus = _run.Build.Context.Bus;
                 bus.Subscribe<AfterHitEvent>(Hit, this);
-                bus.Subscribe<DodgeStartedEvent>(e => { if (e.Unit == _run.Build.Player) { _dodged = true; Log("dodge"); } }, this);
+                bus.Subscribe<DodgeStartedEvent>(e => { if (e.Unit == _run.Build.Player) { _dodged = true; Log($"dodge game={_run.ElapsedSeconds:F3} hp={_run.Build.Player.Health} phase={_bossPhase + 1}"); } }, this);
                 bus.Subscribe<WeaponSwapCompletedEvent>(e => { _swapped = true; Log("swapped " + e.Held.Def.Id); }, this);
                 bus.Subscribe<ShotFiredEvent>(e => { if (e.Gun.Owner == _run.Build.Player && ++_shots == 1) Log("first shot"); }, this);
                 bus.Subscribe<WeaponSkillUsedEvent>(e => { _skill = true; Log("skill " + e.Weapon.Def.Id); }, this);
@@ -115,6 +116,12 @@ namespace Shards.Game.Boot
                 _replay.WriteLine(room);
                 Log($"{room} hp={Player.Health} {Loadout()}");
                 Picture("entry");
+            }
+            foreach (var actor in _boot.Enemies.Enemies)
+            {
+                if (!actor || !actor.IsBoss || _bossPhase == actor.PhaseIndex) continue;
+                _bossPhase = actor.PhaseIndex;
+                Log($"bossPhase={_bossPhase + 1} game={_run.ElapsedSeconds:F3} bossHp={actor.Unit.Health} hp={Player.Health}");
             }
             if (!_moved && Player.Controller.MoveInput.sqrMagnitude > 0f && Flat(Player.Position - _entry).magnitude > 0.25f)
             {
@@ -168,7 +175,7 @@ namespace Shards.Game.Boot
             {
                 if (!_hurt) Picture("hurt");
                 _hurt = true;
-                Log($"hurt={evt.Result.HealthLost} remaining={evt.Hit.Target.Health}");
+                Log($"hurt={evt.Result.HealthLost} remaining={evt.Hit.Target.Health} game={_run.ElapsedSeconds:F3} phase={_bossPhase + 1} action={evt.Hit.Action}");
             }
             else if (evt.Hit.Attacker == _run.Build.Player && evt.Hit.Target.Faction == Faction.Enemy)
             {
