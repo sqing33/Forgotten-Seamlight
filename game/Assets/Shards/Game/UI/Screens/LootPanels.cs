@@ -142,7 +142,7 @@ namespace Shards.Game.UI.Screens
                 return;
             }
 
-            ShowReplace(offer.Candidates[index].CreateCard(_run.Build), pending.Candidates, pending.EmptySlots, target =>
+            ShowReplace(offer.Candidates[index].CreateCard(_run.Build), pending.Candidates, pending.EmptySlots, (target, discards) =>
             {
                 if (offer != _run.Reward || offer.Pending != pending)
                 {
@@ -151,7 +151,7 @@ namespace Shards.Game.UI.Screens
 
                 var resolved = target is ModSlotRef slot
                     ? offer.ResolvePlaceInSlot(slot.Weapon, slot.Slot)
-                    : offer.ResolveReplace(target);
+                    : offer.ResolveReplace(target, discards);
                 return resolved.Succeeded;
             });
             _replace.Closed += _ =>
@@ -185,9 +185,11 @@ namespace Shards.Game.UI.Screens
             RewardClosed?.Invoke();
         }
 
-        private void ShowReplace(ItemCard incoming, IReadOnlyList<object> choices, IReadOnlyList<ModSlotRef> slots, Func<object, bool> commit)
+        private void ShowReplace(ItemCard incoming, IReadOnlyList<object> choices, IReadOnlyList<ModSlotRef> slots, Func<object, IReadOnlyList<ModInstance>, bool> commit)
         {
             var room = _run.CurrentRoom;
+            WeaponInstance outgoing = null;
+            var discards = new List<ModInstance>();
             _replace = new LootPanel(panel =>
             {
                 panel.Title("loot.replace");
@@ -198,7 +200,13 @@ namespace Shards.Game.UI.Screens
                 var right = panel.Column(out _);
                 void Confirm(object target)
                 {
-                    if (Active && room == _run.CurrentRoom && commit(target))
+                    if (outgoing == null && target is WeaponInstance weapon && _run.Build.Mods.RequiredDiscards(weapon) > 0)
+                    {
+                        outgoing = weapon;
+                        panel.Refresh();
+                        return;
+                    }
+                    if (Active && room == _run.CurrentRoom && commit(target, discards))
                     {
                         panel.Close();
                     }
@@ -206,6 +214,32 @@ namespace Shards.Game.UI.Screens
                     {
                         panel.Hint("loot.unavailable");
                     }
+                }
+
+                if (outgoing != null)
+                {
+                    var mods = _run.Build.Mods;
+                    int required = mods.RequiredDiscards(outgoing);
+                    panel.Hint("loot.reserveChoice", new LocArgs { { "count", required } });
+                    panel.Section(left, "loot.returningMods");
+                    for (int i = 0; i < outgoing.ModSlotCount; i++)
+                        if (outgoing.GetMod(i) is ModInstance mod) panel.Card(OwnedCard(mod), left);
+                    panel.Section(right, "loot.reserve");
+                    panel.ActionButton(right, "loot-discard-confirm", "loot.commitDiscard", () => Confirm(outgoing))
+                        .SetEnabled(discards.Count == required);
+                    for (int i = 0; i < mods.Reserve.Count; i++)
+                    {
+                        var entry = mods.Reserve[i];
+                        var card = panel.Card(OwnedCard(entry), right);
+                        bool selected = discards.Contains(entry);
+                        panel.ActionButton(card, "loot-discard-" + i, selected ? "loot.keepMod" : "loot.markDiscard", () =>
+                        {
+                            if (selected) discards.Remove(entry);
+                            else discards.Add(entry);
+                            panel.Refresh();
+                        }).SetEnabled(selected || discards.Count < required);
+                    }
+                    return;
                 }
 
                 for (var i = 0; i < slots.Count; i++)
@@ -288,9 +322,9 @@ namespace Shards.Game.UI.Screens
                 return;
             }
 
-            ShowReplace(ItemCards.ForWeapon(weapon), _run.Build.Weapons.GetCarried(), Array.Empty<ModSlotRef>(), target =>
+            ShowReplace(ItemCards.ForWeapon(weapon), _run.Build.Weapons.GetCarried(), Array.Empty<ModSlotRef>(), (target, discards) =>
             {
-                if (pickup == null || pickup != _focused || pickup.ReplaceExisting((WeaponInstance)target) == null)
+                if (pickup == null || pickup != _focused || pickup.ReplaceExisting((WeaponInstance)target, discards) == null)
                 {
                     return false;
                 }

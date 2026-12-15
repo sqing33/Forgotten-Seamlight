@@ -417,10 +417,24 @@ namespace Shards.Core.Tests.Build
             }
 
             WeaponInstance rapier = _weapons.Create(BuildFixtures.Rapier, Rarity.Common);
-            _weapons.PickUp(rapier).Pending.Replace(sword);
-
-            Assert.AreEqual(_h.Build.Mods.ReserveLimit + 2, _h.Build.Mods.Reserve.Count);
-            Assert.AreEqual(2, _h.Build.Mods.ReserveOverflow);
+            var mods = _h.Build.Mods;
+            var pending = _weapons.PickUp(rapier).Pending;
+            var reserve = new System.Collections.Generic.List<ModInstance>(mods.Reserve);
+            var installed = mods.GetInstalled();
+            Assert.AreEqual(2, mods.RequiredDiscards(sword));
+            Assert.IsFalse(pending.Replace(sword).Succeeded);
+            Assert.IsFalse(pending.Replace(sword, new[] { reserve[0], reserve[0] }).Succeeded);
+            Assert.IsFalse(pending.Replace(sword, new[] { reserve[1], installed[0] }).Succeeded);
+            Assert.IsFalse(pending.IsResolved);
+            CollectionAssert.AreEqual(reserve, mods.Reserve);
+            CollectionAssert.AreEquivalent(installed, mods.GetInstalled());
+            Assert.IsTrue(sword.IsCarried);
+            Assert.IsEmpty(_weapons.DroppedInRoom);
+            Assert.IsTrue(pending.Replace(sword, new[] { reserve[0], reserve[2] }).Succeeded);
+            Assert.AreEqual(mods.ReserveLimit, mods.Reserve.Count);
+            Assert.AreEqual(0, mods.ReserveOverflow);
+            CollectionAssert.IsSubsetOf(installed, mods.Reserve);
+            CollectionAssert.Contains(mods.Reserve, reserve[1]);
             Assert.IsTrue(_h.Build.Mods.IsReserveFull);
         }
 

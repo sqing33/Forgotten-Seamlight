@@ -358,10 +358,10 @@ namespace Shards.Core.Run
         }
 
         /// <summary>待决定时:用选中的候选替换一件现有物品(<see cref="PendingAcquisition.Candidates"/> 之一)。</summary>
-        public AcquireResult ResolveReplace(object existing)
+        public AcquireResult ResolveReplace(object existing, IReadOnlyList<ModInstance> discards = null)
         {
             PendingAcquisition pending = RequirePending();
-            AcquireResult result = pending.Replace(existing);
+            AcquireResult result = pending.Replace(existing, discards);
             FinishPending(result);
             return result;
         }
