@@ -1,0 +1,31 @@
+{
+  "id": "pastoral.td2d.rest.well",
+  "description": "洗布井。中央井位供整备，东西两侧空道绕过晾布架，北门通往环砚池。",
+  "world": "world.pastoral",
+  "viewMode": "topDown2D",
+  "function": "rest",
+  "arena": { "size": [24, 18], "wallHeight": 4 },
+  "cover": [
+    { "center": [-6, -3.5], "size": [2, 3], "height": 2.2 },
+    { "center": [-6, 3.5], "size": [2, 3], "height": 2.2 },
+    { "center": [6, -3.5], "size": [2, 3], "height": 2.2 },
+    { "center": [6, 3.5], "size": [2, 3], "height": 2.2 }
+  ],
+  "playerSpawn": { "position": [0, 0, -6], "yaw": 0 },
+  "enemySpawns": [],
+  "doors": [
+    { "role": "entry", "position": [0, -9] },
+    { "role": "exit", "position": [0, 9] }
+  ],
+  "props": {
+    "windFlags": [
+      [-9, 0, -6],
+      [9, 0, 6]
+    ],
+    "grassPatches": [
+      { "position": [-8, 0, 0], "radius": 1.5 },
+      { "position": [8, 0, 0], "radius": 1.5 }
+    ]
+  },
+  "rewardSpot": [0, 0, 0]
+}

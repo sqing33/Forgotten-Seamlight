@@ -1,0 +1,48 @@
+{
+  "id": "ink.fp.combat.gallery",
+  "description": "印廊。南端凹位对准前列，印石交错留横移口。右坡越半墙至侧窗，尽头绕屏走回形出口。",
+  "world": "world.ink",
+  "viewMode": "firstPerson",
+  "function": "combat",
+  "arena": { "size": [28, 38], "wallHeight": 6 },
+  "walls": [
+    { "center": [-4, -16], "size": [1, 6], "height": 3 },
+    { "center": [4, -16], "size": [1, 6], "height": 3 },
+    { "center": [0, 13], "size": [8, 1], "height": 3 }
+  ],
+  "cover": [
+    { "center": [-4, -8], "size": [2, 2], "height": 3 },
+    { "center": [-4, 0], "size": [2, 2], "height": 3 },
+    { "center": [-4, 8], "size": [2, 2], "height": 3 },
+    { "center": [4, -5], "size": [2, 2], "height": 3 },
+    { "center": [4, 3], "size": [2, 2], "height": 3 },
+    { "center": [4, 10], "size": [2, 2], "height": 3 },
+    { "center": [6, 3], "size": [2, 1], "height": 1.2 }
+  ],
+  "platforms": [
+    { "center": [10.5, 4], "size": [7, 8], "height": 1.5 }
+  ],
+  "ramps": [
+    { "center": [10, -3], "size": [4, 6], "rise": 1.5, "yaw": 0 },
+    { "center": [10, 11], "size": [4, 6], "rise": 1.5, "yaw": 180 }
+  ],
+  "playerSpawn": { "position": [0, 0, -16], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [0, 0, 2], "tags": ["ground"] },
+    { "position": [10, 1.5, 5], "tags": ["elevated"] },
+    { "position": [-9, 0, 6], "tags": ["ground"] },
+    { "position": [0, 0, 9], "tags": ["ground"] },
+    { "position": [-10, 0, -5], "tags": ["ground"] },
+    { "position": [7, 0, -10], "tags": ["ground"] },
+    { "position": [-9, 0, 13], "tags": ["ground"] },
+    { "position": [0, 0, -5], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -19] },
+    { "role": "exit", "position": [-8, 19] },
+    { "role": "exit", "position": [8, 19] },
+    { "role": "exit", "position": [0, 19] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 6]
+}
