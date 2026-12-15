@@ -34,6 +34,7 @@ namespace Shards.Game.Boot
         private string _clickName;
         private float _nextClick, _nextInteraction;
         private bool _pausedOnce, _cancelled, _returning, _twoComplete;
+        private bool _restarting, _restarted;
         private double _start;
         private bool _previousBackground;
 
@@ -122,12 +123,21 @@ namespace Shards.Game.Boot
                 var expected = _options.Mode switch
                 {
                     "death" => RunOutcome.Death,
-                    "two" or "abandon" => RunOutcome.Abandoned,
+                    "two" or "abandon" or "again" => RunOutcome.Abandoned,
                     _ => RunOutcome.Victory,
                 };
                 if (_run?.Result?.Outcome != expected || (_options.Mode == "two" && !_twoComplete)
-                    || (_options.Mode == "death" && !_hurt) || (_options.Mode == "abandon" && !_cancelled))
+                    || (_options.Mode == "death" && !_hurt) || ((_options.Mode == "abandon" || _options.Mode == "again") && !_cancelled))
                     throw new InvalidOperationException($"Unexpected result: {_run?.Outcome}, expected {expected}");
+                if (_options.Mode == "again" && !_restarted)
+                {
+                    if (!_restarting && Click("results-again"))
+                    {
+                        _restarting = true;
+                        DetachRun();
+                    }
+                    return;
+                }
                 if (Click("results-menu")) _returning = true;
                 return;
             }
@@ -137,7 +147,8 @@ namespace Shards.Game.Boot
                 Complete(_cancelled, "unclaimed: cancel then confirm");
                 return;
             }
-            var abandon = _twoComplete || (_options.Mode == "abandon" && Step == 1 && _boot.Enemies.AliveCount > 0);
+            var abandon = _twoComplete || ((_options.Mode == "abandon" || _options.Mode == "again")
+                && Step == 1 && _boot.Enemies.AliveCount > 0);
             if (_boot.Ui.IsModalOpen)
             {
                 if (Ready("leave-yes") != null)

@@ -86,10 +86,20 @@ namespace Shards.Game.Boot
                 _nextReport = (float)Elapsed + 3f;
                 Log(Status());
             }
+            if (_restarting && Journey.Run != null && Journey.Run != _run)
+            {
+                if (Journey.Run.Build == _run.Build || Journey.Run.Build.Context == _run.Build.Context || Journey.Run.IsEnded)
+                    throw new InvalidOperationException("Restart reused the previous run");
+                Log($"restart previous={_run.Seed} next={Journey.Run.Seed}");
+                _restarted = true;
+                _restarting = _cancelled = false;
+                _room = _wave = _doorsRecorded = _bossPhase = -1;
+                _run = null;
+            }
             if (_run == null && Journey.Run != null)
             {
                 _run = Journey.Run;
-                if (_run.Seed != unchecked((ulong)_boot.Options.Seed.Value)) throw new InvalidOperationException("Seed mismatch");
+                if (!_restarted && _run.Seed != unchecked((ulong)_boot.Options.Seed.Value)) throw new InvalidOperationException("Seed mismatch");
                 _replay.WriteLine($"seed={_run.Seed} mode={_options.Mode} god={_options.God}");
                 if (_options.God) _run.Build.Player.Invincibility.Add(GodSource);
                 _boot.Enemies.Spawned += Spawned;
@@ -239,12 +249,17 @@ namespace Shards.Game.Boot
             }
         }
 
-        private void StopRecording()
+        private void DetachRun()
         {
-            Application.logMessageReceived -= OnLog;
             if (_boot != null && _boot.Enemies != null) _boot.Enemies.Spawned -= Spawned;
             _run?.Build.Context.Bus.UnsubscribeSource(this);
             if (_options.God) _run?.Build.Player.Invincibility.Remove(GodSource);
+        }
+
+        private void StopRecording()
+        {
+            Application.logMessageReceived -= OnLog;
+            DetachRun();
             _progress?.Dispose();
             _replay?.Dispose();
         }

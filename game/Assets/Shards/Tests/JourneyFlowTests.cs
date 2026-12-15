@@ -226,6 +226,44 @@ namespace Shards.Tests
         [UnityTest, Timeout(480000)]
         public IEnumerator ActualInputs_DefendWithoutGod() => Replay("defend");
 
+        [UnityTest, Timeout(120000)]
+        public IEnumerator ActualInputs_AgainStartsFreshRunAndReturnsToMenu()
+        {
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "again", "-shardsPilotDir", "unused" });
+            var pilot = Bootstrap.GetComponent<JourneyPilot>();
+            RunState first = null;
+            int starts = 0, results = 0;
+            Game.ControlGranted += plan =>
+            {
+                starts++;
+                if (Game.Run.RoomsReached == 1) return;
+                if (first == null) first = Game.Run;
+                else
+                {
+                    Assert.That(Game.Run, Is.Not.SameAs(first));
+                    Assert.That(Game.Run.Build.Player, Is.Not.SameAs(first.Build.Player));
+                    Assert.That(first.Outcome, Is.EqualTo(RunOutcome.Abandoned));
+                }
+                Assert.That(Game.Run.RoomsReached, Is.Zero);
+            };
+            Game.ResultShown += result =>
+            {
+                Assert.That(result.Outcome, Is.EqualTo(RunOutcome.Abandoned));
+                Assert.That(Game.Run.RoomsReached, Is.EqualTo(1));
+                results++;
+            };
+            for (var i = 0; i < 7200 && !pilot.Finished; i++)
+            {
+                yield return null;
+                UiInputPump.Pump();
+            }
+            Assert.That(pilot.Passed, Is.True, pilot.Diagnostic ?? $"starts={starts} results={results} " +
+                $"time={Game.Run?.ElapsedSeconds} mode={Bootstrap.Input.Mode} modal={Ui.TopModal?.Root?.name} alive={Bootstrap.Enemies.AliveCount}");
+            Assert.That(starts, Is.EqualTo(4));
+            Assert.That(results, Is.EqualTo(2));
+            Assert.That(Game.Run, Is.Null);
+        }
+
         IEnumerator Replay(string mode)
         {
             Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", mode, "-shardsPilotDir", "unused",

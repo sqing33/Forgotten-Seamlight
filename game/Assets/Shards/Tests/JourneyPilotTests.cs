@@ -25,6 +25,7 @@ namespace Shards.Tests
         [TestCase("two", false)]
         [TestCase("death", false)]
         [TestCase("abandon", false)]
+        [TestCase("again", false)]
         public void OnlyExplicitGodFlagEnablesProtection(string mode, bool god)
         {
             var options = JourneyPilotOptions.Parse(new[] { "-shardsPilot", mode, "-shardsSeed", "17",
@@ -49,6 +50,7 @@ namespace Shards.Tests
         [TestCase("-shardsPilot two -shardsSeed 42 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot death -shardsSeed 42 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot defend -shardsSeed 3 -shardsPilotDir evidence -shardsGod")]
+        [TestCase("-shardsPilot again -shardsSeed 3 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot unknown -shardsSeed 42 -shardsPilotDir evidence")]
         [TestCase("-shardsPilot -shardsSeed 42 -shardsPilotDir evidence -shardsTimeout 0")]
         [TestCase("-shardsPilot -shardsSeed 42 -shardsPilotDir evidence -shardsDoors 3")]

@@ -7,7 +7,7 @@ using Shards.Core.Run;
 
 namespace Shards.Game.Boot
 {
-    /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|high|low|exit] -shardsSeed 42 -shardsPilotDir PATH
+    /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|again|high|low|exit] -shardsSeed 42 -shardsPilotDir PATH
     /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0]。门按战斗房编号,从首战清房后开始,下标从 0 起。</summary>
     public sealed class JourneyPilotOptions
     {
@@ -26,7 +26,7 @@ namespace Shards.Game.Boot
             var god = LaunchOptions.HasFlag(args, "-shardsGod");
             switch (mode)
             {
-                case "defend": case "exit": case "two": case "death": case "abandon":
+                case "again": case "defend": case "exit": case "two": case "death": case "abandon":
                     if (god) throw new ArgumentException("-shardsGod conflicts with " + mode);
                     break;
                 case "full": case "high": case "low": break;
