@@ -15,6 +15,7 @@ namespace Shards.Core.Run
     /// </summary>
     public sealed class RoomPlan
     {
+        [Newtonsoft.Json.JsonConstructor]
         internal RoomPlan(int layer, int step, int roomIndex, int doorIndex, RoomFunction function, RoomCategory category, string templateId,
             RewardCategory reward, HardRewardBonus bonus, float playerPower, float expectedPower, EncounterPlan encounter, ulong seed)
         {

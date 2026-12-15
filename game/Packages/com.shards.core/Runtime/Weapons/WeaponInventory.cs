@@ -527,6 +527,16 @@ namespace Shards.Core.Weapons
             weapon.OnCarried(slot);
         }
 
+        internal void RestoreHeld(int index)
+        {
+            if (index < 0 || index >= _slots.Count || _slots[index] == null)
+            {
+                throw new InvalidOperationException("存档中的手持武器栏位无效。");
+            }
+
+            HeldIndex = index;
+        }
+
         private void BeginSwap(int target)
         {
             WeaponInstance from = Held;

@@ -78,6 +78,17 @@ namespace Shards.Core.Combat
             Remaining = CurrentDuration;
         }
 
+        internal void Restore(float currentDuration, float remaining)
+        {
+            if (currentDuration < 0f || remaining < 0f || remaining > currentDuration)
+            {
+                throw new InvalidOperationException("冷却快照的时长无效。");
+            }
+
+            CurrentDuration = currentDuration;
+            Remaining = remaining;
+        }
+
         /// <summary>立即就绪。</summary>
         public void Reset()
         {

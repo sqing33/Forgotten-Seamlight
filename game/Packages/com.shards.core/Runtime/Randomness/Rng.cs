@@ -54,6 +54,14 @@ namespace Shards.Core.Randomness
             return new Rng(state.State, state.Increment, true);
         }
 
+        // 恢复时保留战斗环境持有的生成器引用。
+        internal void Restore(RngState state)
+        {
+            if ((state.Increment & 1UL) == 0) throw new InvalidOperationException("无效的随机流。");
+            _state = state.State;
+            _increment = state.Increment;
+        }
+
         /// <summary>下一个 32 位无符号整数,均匀分布。</summary>
         public uint NextUInt()
         {
@@ -220,6 +228,7 @@ namespace Shards.Core.Randomness
     /// <summary>生成器内部状态的快照。</summary>
     public readonly struct RngState : IEquatable<RngState>
     {
+        [Newtonsoft.Json.JsonConstructor]
         public RngState(ulong state, ulong increment)
         {
             State = state;

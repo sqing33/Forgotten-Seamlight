@@ -1,0 +1,314 @@
+using System;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using Shards.Core.Build;
+using Shards.Core.Combat;
+using Shards.Core.Data;
+using Shards.Core.Difficulty;
+using Shards.Core.Randomness;
+using Shards.Core.Weapons;
+
+namespace Shards.Core.Run
+{
+    /// <summary>两层样局的纯规则断点。它只描述规则状态，不负责文件或 Unity 生命周期。</summary>
+    [JsonObject(MemberSerialization.OptIn)]
+    public sealed class CrossingCheckpoint
+    {
+        [JsonProperty(Required = Required.Always)] public string RunId { get; private set; }
+        [JsonProperty(Required = Required.Always)] public ulong Seed { get; private set; }
+        [JsonProperty(Required = Required.Always)] public int RoomIndex { get; private set; }
+        [JsonProperty(Required = Required.Always)] public bool IsCrossing { get; private set; }
+        [JsonProperty(Required = Required.Always)] public RunPhase Phase { get; private set; }
+        [JsonProperty(Required = Required.Always)] public RunOutcome Outcome { get; private set; }
+        [JsonProperty(Required = Required.Always)] public List<RoomPlan> History { get; private set; }
+        [JsonProperty(Required = Required.Always)] public List<RoomPlan> Doors { get; private set; }
+        [JsonProperty(Required = Required.Always)] public List<List<RoomPlan>> DoorHistory { get; private set; }
+        [JsonProperty(Required = Required.AllowNull)] public RewardSnapshot Reward { get; private set; }
+        [JsonProperty(Required = Required.Always)] public BuildSnapshot Build { get; private set; }
+        [JsonProperty(Required = Required.Always)] public int RoomsCleared { get; private set; }
+        [JsonProperty(Required = Required.Always)] public float ElapsedSeconds { get; private set; }
+        [JsonProperty(Required = Required.Always)] public int Kills { get; private set; }
+        [JsonProperty(Required = Required.Always)] public bool EliteDoorOffered { get; private set; }
+        [JsonProperty(Required = Required.Always)] public bool RestPointUsed { get; private set; }
+        [JsonProperty(Required = Required.Always)] public RngState CombatRandom { get; private set; }
+
+        public static CrossingCheckpoint Capture(RunState run, string runId)
+        {
+            if (run == null) throw new ArgumentNullException(nameof(run));
+            if (string.IsNullOrWhiteSpace(runId)) throw new ArgumentException("局号不能为空。", nameof(runId));
+            if (!run.IsCrossing) throw new InvalidOperationException("CrossingCheckpoint 只能捕获两层样局。");
+            if (run.IsEnded) throw new InvalidOperationException("已结束的样局不能捕获继续战斗的断点。");
+            if (run.CurrentRoom == null) throw new InvalidOperationException("当前房间尚未建立。");
+            if (run.Build.Weapons.Count != 2 || run.Build.Weapons.DroppedInRoom.Count != 0)
+                throw new InvalidOperationException("两层样局必须保持两把固定武器，不能带有掉落武器。");
+
+            var checkpoint = new CrossingCheckpoint
+            {
+                RunId = runId,
+                Seed = run.Seed,
+                RoomIndex = run.CurrentRoom.RoomIndex,
+                IsCrossing = true,
+                Phase = run.Phase,
+                Outcome = run.Outcome,
+                History = new List<RoomPlan>(run.History),
+                Doors = new List<RoomPlan>(run.Doors),
+                DoorHistory = CopyDoorHistory(run.DoorHistory),
+                Reward = CaptureReward(run.Reward),
+                Build = CaptureBuild(run.Build),
+                RoomsCleared = run.RoomsCleared,
+                ElapsedSeconds = run.ElapsedSeconds,
+                Kills = run.Kills,
+                EliteDoorOffered = run.EliteDoorOffered,
+                RestPointUsed = !run.CanUseRestPoint && run.CurrentRoom.Function == RoomFunction.Rest,
+                CombatRandom = run.Random.Combat.State,
+            };
+            return checkpoint;
+        }
+
+        public RunState Restore(ContentDatabase content, PlayerBuild freshBuild)
+        {
+            ValidateEnvelope(content, freshBuild);
+            RunState run = RunState.StartCrossing(content, Seed, freshBuild);
+            RestoreBuild(content, freshBuild);
+            RewardOffer reward = RestoreReward(content, freshBuild, Reward);
+            var history = History ?? throw new InvalidOperationException("快照缺少房间历史。");
+            var doors = Doors ?? throw new InvalidOperationException("快照缺少当前门。");
+            var doorHistory = new List<IReadOnlyList<RoomPlan>>();
+            if (DoorHistory == null) throw new InvalidOperationException("快照缺少门历史。");
+            for (int i = 0; i < DoorHistory.Count; i++) doorHistory.Add(DoorHistory[i]);
+
+            if (RoomIndex != history[history.Count - 1].RoomIndex)
+                throw new InvalidOperationException("快照的当前房间索引与历史不一致。");
+            run.RestoreCheckpointState(history, doorHistory, doors, reward, Phase, Outcome, RoomsCleared,
+                ElapsedSeconds, Kills, EliteDoorOffered, RestPointUsed, Build.EnemiesAlive, CombatRandom);
+
+            if (Reward != null && Reward.PendingCandidateIndex >= 0)
+            {
+                if (reward == null) throw new InvalidOperationException("快照记录了待决定奖励，但奖励本身缺失。");
+                AcquireResult result = reward.Take(Reward.PendingCandidateIndex);
+                if (result.Status != AcquireStatus.NeedsDecision)
+                    throw new InvalidOperationException("快照中的待决定奖励无法恢复为待决定状态。");
+            }
+
+            return run;
+        }
+
+        private void ValidateEnvelope(ContentDatabase content, PlayerBuild freshBuild)
+        {
+            if (content == null) throw new ArgumentNullException(nameof(content));
+            if (freshBuild == null) throw new ArgumentNullException(nameof(freshBuild));
+            if (!IsCrossing) throw new InvalidOperationException("这不是两层样局快照。");
+            if (Phase == RunPhase.Ended) throw new InvalidOperationException("已结束的样局没有可恢复的战斗断点。");
+            if (string.IsNullOrEmpty(RunId)) throw new InvalidOperationException("快照缺少局号。");
+            if (History == null || History.Count == 0 || History.Count > 18) throw new InvalidOperationException("快照房间历史不完整。");
+            if (Doors == null || DoorHistory == null) throw new InvalidOperationException("快照路线不完整。");
+            if (Build == null) throw new InvalidOperationException("快照缺少构筑。");
+            if (!ReferenceEquals(freshBuild.Content, content)) throw new ArgumentException("新构筑使用的内容数据不是恢复内容。", nameof(freshBuild));
+            if (content.Run == null || content.Run.Rewards == null || content.Build == null || content.Difficulty == null)
+                throw new InvalidOperationException("恢复需要完整的 run、build 和 difficulty 配置。");
+            RunState.ValidateCrossing(content);
+            if (RoomIndex < 0 || RoomIndex >= 18) throw new InvalidOperationException("快照房间索引超出两层样局范围。");
+            if (History[History.Count - 1].RoomIndex != RoomIndex) throw new InvalidOperationException("快照当前房间与历史不一致。");
+        }
+
+        private void RestoreBuild(ContentDatabase content, PlayerBuild build)
+        {
+            if (Build.Weapons == null || Build.Weapons.Count != 2 || build.Weapons.Count != 2)
+                throw new InvalidOperationException("恢复要求两把固定武器。");
+            build.EnemiesAlive = false;
+            for (int i = 0; i < Build.Weapons.Count; i++)
+            {
+                WeaponSnapshot snapshot = Build.Weapons[i];
+                WeaponInstance weapon = build.Weapons.Slots[i];
+                if (weapon == null || weapon.Def.Id != snapshot.DefId || weapon.Quality != snapshot.Quality)
+                    throw new InvalidOperationException("快照武器与当前样局开局武器不一致。");
+                if (snapshot.Mods == null || snapshot.Mods.Count != weapon.ModSlotCount)
+                    throw new InvalidOperationException("武器模组槽快照与内容配置不一致。");
+                for (int slot = 0; slot < snapshot.Mods.Count; slot++)
+                {
+                    string modId = snapshot.Mods[slot];
+                    if (modId == null) continue;
+                    AcquireResult acquired = build.AcquireMod(content.Mods.Get(modId));
+                    var mod = acquired.Item as ModInstance;
+                    if (mod == null || build.Mods.Install(mod, weapon, slot) != ModChangeResult.Ok)
+                        throw new InvalidOperationException("快照中的已装模组无法恢复。");
+                }
+                weapon.Gun?.Magazine.Restore(snapshot.MagazineRemaining, snapshot.ReloadWork);
+            }
+            if (Build.ModReserve == null) throw new InvalidOperationException("快照缺少模组储备。");
+            for (int i = 0; i < Build.ModReserve.Count; i++) RequireSucceeded(build.AcquireMod(content.Mods.Get(Build.ModReserve[i])), "模组储备");
+            if (Build.Relics == null || Build.Boons == null || Build.Skills == null || Build.Cooldowns == null)
+                throw new InvalidOperationException("快照构筑数据不完整。");
+            for (int i = 0; i < Build.Relics.Count; i++)
+                RequireSucceeded(build.AcquireRelic(content.Relics.Get(Build.Relics[i])), "遗物");
+            for (int i = 0; i < Build.Boons.Count; i++)
+            {
+                BoonSnapshot boon = Build.Boons[i];
+                for (int level = 0; level < boon.Level; level++) RequireSucceeded(build.AcquireBoon(content.Boons.Get(boon.DefId)), "加成");
+            }
+            for (int i = 0; i < Build.Skills.Count; i++)
+            {
+                SkillSnapshot skill = Build.Skills[i];
+                if (skill != null) build.Skills.Equip(content.Skills.Get(skill.DefId), i);
+            }
+            for (int i = 0; i < build.Weapons.Slots.Count; i++)
+                if (build.Weapons.Slots[i] != null) build.Weapons.Slots[i].SyncDerived();
+            build.Player.SetHealth(Build.Health);
+            build.Weapons.RestoreHeld(Build.HeldIndex);
+            for (int i = 0; i < Build.Cooldowns.Count; i++)
+            {
+                CooldownSnapshot cooldown = Build.Cooldowns[i];
+                if (!build.Cooldowns.Contains(cooldown.Key)) throw new InvalidOperationException("快照冷却在当前配置中不存在: " + cooldown.Key);
+                build.Cooldowns.Get(cooldown.Key).Restore(cooldown.CurrentDuration, cooldown.Remaining);
+            }
+            build.EnemiesAlive = Build.EnemiesAlive;
+        }
+
+        private static RewardOffer RestoreReward(ContentDatabase content, PlayerBuild build, RewardSnapshot snapshot)
+        {
+            if (snapshot == null) return null;
+            if (snapshot.Candidates == null) throw new InvalidOperationException("快照奖励候选缺失。");
+            var candidates = new List<RewardCandidate>();
+            for (int i = 0; i < snapshot.Candidates.Count; i++)
+            {
+                CandidateSnapshot item = snapshot.Candidates[i];
+                ContentDef def = content.Find(item.DefId);
+                if (def == null || (!item.IsTaken && item.Kind != ItemKind.Weapon && !build.CanAcquire(def)))
+                    throw new InvalidOperationException("快照奖励候选在当前配置中不存在或已不可获得: " + item.DefId);
+                WeaponInstance weapon = item.Kind == ItemKind.Weapon
+                    ? build.Weapons.Create(content.Weapons.Get(item.DefId), item.Rarity)
+                    : null;
+                var candidate = new RewardCandidate(def, item.Kind, item.Rarity, weapon) { IsTaken = item.IsTaken };
+                candidates.Add(candidate);
+            }
+            return new RewardOffer(build, snapshot.Category, snapshot.RoomTier, snapshot.Floor, snapshot.Bonus,
+                candidates, snapshot.PicksAllowed, snapshot.HealFraction, snapshot.IsHealClaimed, snapshot.IsSkipped);
+        }
+
+        private static RewardSnapshot CaptureReward(RewardOffer reward)
+        {
+            if (reward == null) return null;
+            var snapshot = new RewardSnapshot
+            {
+                Category = reward.Category, RoomTier = reward.RoomTier, Floor = reward.Floor, Bonus = reward.Bonus,
+                PicksAllowed = reward.PicksAllowed, HealFraction = reward.HealFraction,
+                IsHealClaimed = reward.IsHealClaimed, IsSkipped = reward.IsSkipped, PendingCandidateIndex = -1,
+                Candidates = new List<CandidateSnapshot>(),
+            };
+            PendingAcquisition pending = reward.Pending;
+            for (int i = 0; i < reward.Candidates.Count; i++)
+            {
+                RewardCandidate candidate = reward.Candidates[i];
+                snapshot.Candidates.Add(new CandidateSnapshot
+                {
+                    DefId = candidate.Def.Id, Kind = candidate.Kind, Rarity = candidate.Rarity, IsTaken = candidate.IsTaken,
+                });
+                if (pending != null && candidate.Def.Id == pending.Def.Id && !candidate.IsTaken)
+                    snapshot.PendingCandidateIndex = i;
+            }
+            return snapshot;
+        }
+
+        private static BuildSnapshot CaptureBuild(PlayerBuild build)
+        {
+            var snapshot = new BuildSnapshot
+            {
+                Health = build.Player.Health, HeldIndex = build.Weapons.HeldIndex, EnemiesAlive = build.EnemiesAlive,
+                Weapons = new List<WeaponSnapshot>(), ModReserve = new List<string>(), Relics = new List<string>(),
+                Boons = new List<BoonSnapshot>(), Skills = new List<SkillSnapshot>(), Cooldowns = new List<CooldownSnapshot>(),
+            };
+            for (int i = 0; i < build.Weapons.Slots.Count; i++)
+            {
+                WeaponInstance weapon = build.Weapons.Slots[i];
+                if (weapon == null) throw new InvalidOperationException("固定武器栏位不能为空。");
+                var state = new WeaponSnapshot { DefId = weapon.Def.Id, Quality = weapon.Quality, Mods = new List<string>(), MagazineRemaining = weapon.Gun?.Magazine.Remaining ?? 0, ReloadWork = weapon.Gun?.Magazine.ReloadWork ?? 0 };
+                for (int slot = 0; slot < weapon.ModSlotCount; slot++) state.Mods.Add(weapon.GetMod(slot)?.Def.Id);
+                snapshot.Weapons.Add(state);
+            }
+            for (int i = 0; i < build.Mods.Reserve.Count; i++) snapshot.ModReserve.Add(build.Mods.Reserve[i].Def.Id);
+            for (int i = 0; i < build.Relics.Items.Count; i++) snapshot.Relics.Add(build.Relics.Items[i].Def.Id);
+            for (int i = 0; i < build.Boons.Items.Count; i++) snapshot.Boons.Add(new BoonSnapshot { DefId = build.Boons.Items[i].Def.Id, Level = build.Boons.Items[i].Level });
+            for (int i = 0; i < build.Skills.Slots.Count; i++) snapshot.Skills.Add(build.Skills.Slots[i] == null ? null : new SkillSnapshot { DefId = build.Skills.Slots[i].Def.Id });
+            for (int i = 0; i < build.Cooldowns.All.Count; i++)
+            {
+                Cooldown c = build.Cooldowns.All[i];
+                snapshot.Cooldowns.Add(new CooldownSnapshot { Key = c.Key, CurrentDuration = c.CurrentDuration, Remaining = c.Remaining });
+            }
+            return snapshot;
+        }
+
+        private static List<List<RoomPlan>> CopyDoorHistory(IReadOnlyList<IReadOnlyList<RoomPlan>> source)
+        {
+            var copy = new List<List<RoomPlan>>();
+            for (int i = 0; i < source.Count; i++) copy.Add(new List<RoomPlan>(source[i]));
+            return copy;
+        }
+
+        private static void RequireSucceeded(AcquireResult result, string label)
+        {
+            if (!result.Succeeded) throw new InvalidOperationException("快照中的" + label + "无法恢复。");
+        }
+
+        public sealed class RewardSnapshot
+        {
+            [JsonProperty(Required = Required.Always)] public RewardCategory Category { get; set; }
+            [JsonProperty(Required = Required.Always)] public RewardRoomTier RoomTier { get; set; }
+            [JsonProperty(Required = Required.Always)] public int Floor { get; set; }
+            [JsonProperty(Required = Required.Always)] public HardRewardBonus Bonus { get; set; }
+            [JsonProperty(Required = Required.Always)] public int PicksAllowed { get; set; }
+            [JsonProperty(Required = Required.Always)] public float HealFraction { get; set; }
+            [JsonProperty(Required = Required.Always)] public bool IsHealClaimed { get; set; }
+            [JsonProperty(Required = Required.Always)] public bool IsSkipped { get; set; }
+            [JsonProperty(Required = Required.Always)] public int PendingCandidateIndex { get; set; }
+            [JsonProperty(Required = Required.Always)] public List<CandidateSnapshot> Candidates { get; set; }
+        }
+
+        public sealed class CandidateSnapshot
+        {
+            [JsonProperty(Required = Required.Always)] public string DefId { get; set; }
+            [JsonProperty(Required = Required.Always)] public ItemKind Kind { get; set; }
+            [JsonProperty(Required = Required.Always)] public Rarity Rarity { get; set; }
+            [JsonProperty(Required = Required.Always)] public bool IsTaken { get; set; }
+        }
+
+        public sealed class BuildSnapshot
+        {
+            [JsonProperty(Required = Required.Always)] public float Health { get; set; }
+            [JsonProperty(Required = Required.Always)] public int HeldIndex { get; set; }
+            [JsonProperty(Required = Required.Always)] public bool EnemiesAlive { get; set; }
+            [JsonProperty(Required = Required.Always)] public List<WeaponSnapshot> Weapons { get; set; }
+            [JsonProperty(Required = Required.Always)] public List<string> ModReserve { get; set; }
+            [JsonProperty(Required = Required.Always)] public List<string> Relics { get; set; }
+            [JsonProperty(Required = Required.Always)] public List<BoonSnapshot> Boons { get; set; }
+            [JsonProperty(Required = Required.AllowNull)] public List<SkillSnapshot> Skills { get; set; }
+            [JsonProperty(Required = Required.Always)] public List<CooldownSnapshot> Cooldowns { get; set; }
+        }
+
+        public sealed class WeaponSnapshot
+        {
+            [JsonProperty(Required = Required.Always)] public string DefId { get; set; }
+            [JsonProperty(Required = Required.Always)] public Rarity Quality { get; set; }
+            [JsonProperty(Required = Required.Always)] public List<string> Mods { get; set; }
+            [JsonProperty(Required = Required.Always)] public int MagazineRemaining { get; set; }
+            [JsonProperty(Required = Required.Always)] public double ReloadWork { get; set; }
+        }
+
+        public sealed class BoonSnapshot
+        {
+            [JsonProperty(Required = Required.Always)] public string DefId { get; set; }
+            [JsonProperty(Required = Required.Always)] public int Level { get; set; }
+        }
+
+        public sealed class SkillSnapshot
+        {
+            [JsonProperty(Required = Required.Always)] public string DefId { get; set; }
+        }
+
+        public sealed class CooldownSnapshot
+        {
+            [JsonProperty(Required = Required.Always)] public string Key { get; set; }
+            [JsonProperty(Required = Required.Always)] public float CurrentDuration { get; set; }
+            [JsonProperty(Required = Required.Always)] public float Remaining { get; set; }
+        }
+    }
+}

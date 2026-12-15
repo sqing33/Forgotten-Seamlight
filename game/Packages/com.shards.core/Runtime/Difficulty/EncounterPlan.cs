@@ -10,6 +10,7 @@ namespace Shards.Core.Difficulty
     /// <summary>编组里的一个敌人。</summary>
     public sealed class EncounterEnemy
     {
+        [Newtonsoft.Json.JsonConstructor]
         internal EncounterEnemy(string enemyId, bool isElite, IReadOnlyList<string> affixes, float healthMultiplier, float damageMultiplier, int packId)
         {
             EnemyId = enemyId;
@@ -56,6 +57,7 @@ namespace Shards.Core.Difficulty
     /// <summary>一波敌人。</summary>
     public sealed class EncounterWave
     {
+        [Newtonsoft.Json.JsonConstructor]
         internal EncounterWave(IReadOnlyList<EncounterEnemy> enemies)
         {
             Enemies = enemies;
@@ -70,6 +72,7 @@ namespace Shards.Core.Difficulty
     /// </summary>
     public sealed class EncounterPlan
     {
+        [Newtonsoft.Json.JsonConstructor]
         internal EncounterPlan(RoomFunction function, float baseBudget, float budget, float compositionCost, float healthMultiplier, float damageMultiplier, IReadOnlyList<EncounterWave> waves)
         {
             Function = function;

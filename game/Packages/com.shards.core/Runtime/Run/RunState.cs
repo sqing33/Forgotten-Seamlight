@@ -457,6 +457,52 @@ namespace Shards.Core.Run
             Phase = RunPhase.RoomCleared;
         }
 
+        internal void RestoreCheckpointState(
+            IReadOnlyList<RoomPlan> history,
+            IReadOnlyList<IReadOnlyList<RoomPlan>> doorHistory,
+            IReadOnlyList<RoomPlan> doors,
+            RewardOffer reward,
+            RunPhase phase,
+            RunOutcome outcome,
+            int roomsCleared,
+            float elapsedSeconds,
+            int kills,
+            bool eliteDoorOffered,
+            bool restPointUsed,
+            bool enemiesAlive,
+            RngState combatState)
+        {
+            if (history == null || history.Count == 0 || doors == null || doorHistory == null)
+            {
+                throw new ArgumentException("恢复快照缺少路线状态。");
+            }
+
+            if (roomsCleared < 0 || elapsedSeconds < 0f || kills < 0 ||
+                phase == RunPhase.RoomCleared && doors.Count == 0 ||
+                phase == RunPhase.InRoom && doors.Count != 0 ||
+                phase == RunPhase.Ended && doors.Count != 0)
+            {
+                throw new ArgumentException("恢复快照的房间阶段或统计无效。");
+            }
+
+            _history.Clear();
+            _history.AddRange(history);
+            _doorHistory.Clear();
+            for (int i = 0; i < doorHistory.Count; i++) _doorHistory.Add(doorHistory[i]);
+            CurrentRoom = _history[_history.Count - 1];
+            _doors = new List<RoomPlan>(doors);
+            Reward = reward;
+            Phase = phase;
+            Outcome = outcome;
+            RoomsCleared = roomsCleared;
+            ElapsedSeconds = elapsedSeconds;
+            Kills = kills;
+            EliteDoorOffered = eliteDoorOffered;
+            _restPointUsed = restPointUsed;
+            Build.EnemiesAlive = enemiesAlive;
+            Random.Combat.Restore(combatState);
+        }
+
         private void End(RunOutcome outcome)
         {
             Outcome = outcome;

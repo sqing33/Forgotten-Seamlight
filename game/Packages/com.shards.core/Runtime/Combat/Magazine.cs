@@ -43,6 +43,20 @@ namespace Shards.Core.Combat
         public float ReloadRemaining => IsReloading ? (float)(_reloadWork / ReloadRateScale) : 0f;
         public float ReloadRateScale { get; set; } = 1f;
 
+        internal double ReloadWork => _reloadWork;
+
+        internal void Restore(int remaining, double reloadWork)
+        {
+            if (remaining < 0 || remaining > Capacity || !(reloadWork >= 0 && reloadWork <= Def.ReloadDuration) ||
+                (remaining == 0 && reloadWork == 0) || (remaining == Capacity && reloadWork > 0))
+            {
+                throw new InvalidOperationException("弹匣余量或换弹进度与配置不符。");
+            }
+
+            Remaining = remaining;
+            _reloadWork = reloadWork;
+        }
+
         public bool TryFire()
         {
             if (!CanFire)
