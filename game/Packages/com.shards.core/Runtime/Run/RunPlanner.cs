@@ -137,7 +137,7 @@ namespace Shards.Core.Run
 
         /// <summary>
         /// 这个奖励类别现在能不能标在门上:权重大于 0,并且扣掉当前房间还没领的奖励之后,
-        /// 候选数要够本次选择。主动技能沿用原有的可获得性判断,治疗总是可以。
+        /// 候选数要够本次选择。治疗不抽卡。
         /// </summary>
         public static bool IsOfferable(ContentDatabase content, PlayerBuild build, DoorContext context, RewardCategory category)
         {
@@ -147,8 +147,7 @@ namespace Shards.Core.Run
                 return false;
             }
 
-            int required = category == RewardCategory.Skill ? 1 : config.Rewards.Choices;
-            return category == RewardCategory.Heal || Available(build, context, category) >= required;
+            return category == RewardCategory.Heal || Available(build, context, category) >= config.Rewards.Choices;
         }
 
         /// <summary>起始房间之后唯一的一扇门:通向第一个战斗类房间,普通的战斗门。</summary>
@@ -306,7 +305,7 @@ namespace Shards.Core.Run
         private static HardRewardBonus ResolveBonus(RewardsConfig rewards, PlayerBuild build, DoorContext context, RewardCategory category, HardRewardBonus rolled)
         {
             List<ContentDef> pool = RewardGenerator.Eligible(build, category);
-            int available = pool.Count - PendingPicks(context, category);
+            int available = pool.Count - PendingPicks(build, context, category);
             HardBonusConfig bonus = rewards.HardBonus;
             bool extra = bonus.ExtraPickWeight > 0f && Math.Min(available, rewards.Choices) > bonus.ExtraPicks;
             if (rolled == HardRewardBonus.ExtraPick && extra)
@@ -525,12 +524,17 @@ namespace Shards.Core.Run
         /// <summary>扣掉当前房间还没领的奖励之后,玩家还能从这个类别里获得几种物品。</summary>
         private static int Available(PlayerBuild build, DoorContext context, RewardCategory category)
         {
-            return RewardGenerator.CountEligible(build, category) - PendingPicks(context, category);
+            return RewardGenerator.CountEligible(build, category) - PendingPicks(build, context, category);
         }
 
-        private static int PendingPicks(DoorContext context, RewardCategory category)
+        private static int PendingPicks(PlayerBuild build, DoorContext context, RewardCategory category)
         {
-            return context.PendingReward == category ? Math.Max(0, context.PendingPicks) : 0;
+            if (context.PendingReward != category) return 0;
+            // 单槽技能被替换后，上一件重新入池，多取也只会额外占用一个空槽。
+            int pending = Math.Max(0, context.PendingPicks);
+            if (category == RewardCategory.Skill)
+                return Math.Min(pending, build.Skills.Slots.Count - build.Skills.GetEquipped().Count);
+            return pending;
         }
 
         private static int CountChoices(List<RewardCategory> pool)

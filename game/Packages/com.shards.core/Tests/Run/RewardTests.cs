@@ -446,25 +446,31 @@ namespace Shards.Core.Tests.Run
         }
 
         [Test]
-        public void 可获得的物品不足三个时_有几个给几个_不拿别的类别凑数()
+        public void 单槽主动技能_无论已装哪件都给三个不同且可获得的候选()
         {
-            // 第一阶段只有两个主动技能:主动技能奖励只有两个候选。
-            BuildHarness run = RunFixtures.StartingBuild();
-            RewardOffer two = Offer(run, RewardCategory.Skill, 3UL);
-            Assert.AreEqual(2, two.Candidates.Count);
-            Assert.AreEqual(1, two.PicksAllowed);
-            Assert.IsTrue(two.HasUnclaimed);
-            foreach (RewardCandidate candidate in two.Candidates)
+            foreach (var equipped in RunFixtures.Db().Skills.Items)
             {
-                Assert.IsInstanceOf<SkillDef>(candidate.Def);
+                BuildHarness build = RunFixtures.StartingBuild();
+                var empty = Offer(build, RewardCategory.Skill, 3UL);
+                Assert.AreEqual(3, empty.Candidates.Count);
+                CollectionAssert.AllItemsAreUnique(Ids(empty));
+                Own(build, equipped.Id);
+                for (ulong seed = 1; seed <= 32; seed++)
+                {
+                    var offer = Offer(build, RewardCategory.Skill, RewardRoomTier.Hard, HardRewardBonus.ExtraPick, seed, 1);
+                    Assert.AreEqual(3, offer.Candidates.Count);
+                    CollectionAssert.AllItemsAreUnique(Ids(offer));
+                    CollectionAssert.DoesNotContain(Ids(offer), equipped.Id);
+                    Assert.AreEqual(2, offer.PicksAllowed);
+                    foreach (var candidate in offer.Candidates) Assert.IsInstanceOf<SkillDef>(candidate.Def);
+                }
             }
+        }
 
-            // 装上一个之后只剩一个候选;"多选一件"也不会超过候选数。
-            Own(run, "skill.shockwave");
-            RewardOffer one = Offer(run, RewardCategory.Skill, RewardRoomTier.Hard, HardRewardBonus.ExtraPick, 3UL, 1);
-            CollectionAssert.AreEqual(new[] { "skill.flying_blade" }, Ids(one));
-            Assert.AreEqual(1, one.PicksAllowed);
-
+        [Test]
+        public void 遗物全部持有时没有可领候选()
+        {
+            BuildHarness run = RunFixtures.StartingBuild();
             // 六件遗物全部带上之后,遗物奖励没有候选:这份奖励没有什么可领的。
             foreach (RelicDef relic in RunFixtures.Db().Relics.Items)
             {

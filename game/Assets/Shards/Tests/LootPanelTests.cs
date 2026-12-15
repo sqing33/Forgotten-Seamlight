@@ -152,15 +152,24 @@ namespace Shards.Tests
         }
 
         [UnityTest]
-        public IEnumerator SkillPool_OnlyEligibleCandidateIsShown_FullSlotRequiresConfirmation()
+        public IEnumerator SkillPool_ThreeDistinctAlternatives_CancelThenReplaceFullSlot()
         {
             var run = StartRun(20);
             var old = run.Build.AcquireSkill(Combat.Content.Skills.Items[0]).Item;
             run.CompleteRoom();
             using var panels = new LootPanels(Bootstrap, run);
             panels.OpenReward();
-            Assert.That(run.Reward.Candidates, Has.Count.EqualTo(1));
-            Assert.That(Ui.TopModal.Root.Q<Button>("loot-pick-1"), Is.Null);
+            var ids = run.Reward.Candidates.Select(c => c.Def.Id).ToArray();
+            Assert.That(ids.Distinct().Count(), Is.EqualTo(3));
+            Assert.That(ids, Has.No.Member(Combat.Content.Skills.Items[0].Id));
+            for (var i = 0; i < 3; i++)
+            {
+                Assert.That(HasLine(Ui, run.Reward.Candidates[i].Def.NameKey), Is.True);
+                Click(Ui, "loot-pick-" + i);
+                Click(Ui, "loot-cancel");
+                Assert.That(run.Reward.PicksTaken, Is.Zero);
+                Assert.That(run.Build.Skills.Get(0), Is.SameAs(old));
+            }
             Click(Ui, "loot-pick-0");
             Assert.That(run.Build.Skills.Get(0), Is.SameAs(old));
             Click(Ui, "loot-replace-0");

@@ -338,6 +338,50 @@ namespace Shards.Core.Build
         }
     }
 
+    /// <summary>护身:独立的限时无敌来源,不触发闪避效果。</summary>
+    public sealed class WardSkillBehavior : SkillBehavior
+    {
+        public const string BehaviorId = "skill.ward";
+
+        public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            ItemValues.RequirePositive(def, issues, "duration");
+        }
+
+        public override void Use(SkillContext context)
+        {
+            context.Player.Invincibility.Add(BehaviorId, context.Value("duration"));
+        }
+    }
+
+    /// <summary>疾步:由游戏层按施放者当前的水平瞄准方向执行一次受碰撞约束的位移。</summary>
+    public sealed class DashRequest
+    {
+        public DashRequest(CombatUnit owner, float distance)
+        {
+            Owner = owner;
+            Distance = distance;
+        }
+
+        public CombatUnit Owner { get; }
+        public float Distance { get; }
+    }
+
+    public sealed class DashSkillBehavior : SkillBehavior
+    {
+        public const string BehaviorId = "skill.dash";
+
+        public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            ItemValues.RequirePositive(def, issues, "distance");
+        }
+
+        public override void Use(SkillContext context)
+        {
+            context.Bus.Publish(new DashRequest(context.Player, context.Value("distance")));
+        }
+    }
+
     /// <summary>加成与主动技能行为的注册。</summary>
     public static class BoonAndSkillBehaviors
     {
@@ -355,6 +399,8 @@ namespace Shards.Core.Build
 
             registry.Register<ISkillBehavior>(ShockwaveSkillBehavior.BehaviorId, () => new ShockwaveSkillBehavior());
             registry.Register<ISkillBehavior>(FlyingBladeSkillBehavior.BehaviorId, () => new FlyingBladeSkillBehavior());
+            registry.Register<ISkillBehavior>(WardSkillBehavior.BehaviorId, () => new WardSkillBehavior());
+            registry.Register<ISkillBehavior>(DashSkillBehavior.BehaviorId, () => new DashSkillBehavior());
         }
     }
 }

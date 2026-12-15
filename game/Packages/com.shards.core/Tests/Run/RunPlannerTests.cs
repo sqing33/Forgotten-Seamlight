@@ -742,11 +742,7 @@ namespace Shards.Core.Tests.Run
                     RoomPlan room = sim.Step(seed % 3UL == 0UL ? DoorPolicy.Hardest : DoorPolicy.Random);
                     if (!sim.Run.IsEnded && sim.Run.Reward != null && sim.Run.Reward.IsChoice)
                     {
-                        Assert.That(sim.Run.Reward.Candidates.Count, Is.GreaterThanOrEqualTo(1), room.ToString());
-                        if (room.Reward != RewardCategory.Skill)
-                        {
-                            Assert.AreEqual(3, sim.Run.Reward.Candidates.Count, room.ToString());
-                        }
+                        Assert.AreEqual(3, sim.Run.Reward.Candidates.Count, room.ToString());
 
                         Assert.IsTrue(sim.Run.Reward.HasUnclaimed);
                     }
@@ -755,32 +751,17 @@ namespace Shards.Core.Tests.Run
         }
 
         [Test]
-        public void 当前房间没领的奖励可能拿走最后一件时_这个类别不再标在下一次的门上()
+        public void 单槽技能多取不减少后续合法候选_遗物全持有则不出门()
         {
             RunSim sim = RunSim.Start(3UL);
             sim.Step(DoorPolicy.First);
             BuildHarness harness = sim.Harness;
-
-            // 装着一个主动技能:还能获得的主动技能只剩一个。
-            Assert.IsTrue(harness.Acquire("skill.shockwave").Succeeded);
-            Assert.AreEqual(1, RewardGenerator.CountEligible(harness.Build, RewardCategory.Skill));
-
-            var context = new DoorContext { Current = sim.Run.CurrentRoom, PlayerPower = 100f };
+            var context = new DoorContext { Current = sim.Run.CurrentRoom, PlayerPower = 100f,
+                PendingReward = RewardCategory.Skill, PendingPicks = 2 };
             Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
-
-            // 当前房间没领的奖励正好是主动技能:领了之后就没有可发的了,所以下一次的门不标主动技能。
-            context.PendingReward = RewardCategory.Skill;
-            context.PendingPicks = 1;
-            Assert.IsFalse(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
-            Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Boon));
-            Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Heal));
-            for (ulong seed = 1; seed <= 100; seed++)
-            {
-                foreach (RoomPlan door in RunPlanner.PlanDoors(Db(), new RunRandom(seed), harness.Build, context))
-                {
-                    Assert.AreNotEqual(RewardCategory.Skill, door.Reward);
-                }
-            }
+            Assert.IsTrue(harness.Acquire("skill.shockwave").Succeeded);
+            Assert.AreEqual(3, RewardGenerator.CountEligible(harness.Build, RewardCategory.Skill));
+            Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
 
             // 六件遗物都带上之后,遗物也不再出现在门上。
             foreach (RelicDef relic in Db().Relics.Items)
@@ -1202,13 +1183,13 @@ namespace Shards.Core.Tests.Run
         }
 
         [Test]
-        public void 高难技能门只能兑现多取_已有待领技能时保留普通选择()
+        public void 高难技能门待领后只剩三个候选时兑现多取()
         {
             float power = Expected(2) * 2f;
             List<RoomPlan> doors = PlanAt(3UL, 1, power, null);
             Assert.AreEqual(RewardCategory.Skill, doors[2].Reward);
             Assert.AreEqual(RoomFunction.Hard, doors[2].Function);
-            Assert.AreEqual(HardRewardBonus.ExtraPick, doors[2].Bonus);
+            Assert.AreNotEqual(HardRewardBonus.None, doors[2].Bonus);
 
             List<RoomPlan> pending = PlanAt(3UL, 1, power, c =>
             {
@@ -1216,8 +1197,8 @@ namespace Shards.Core.Tests.Run
                 c.PendingPicks = 1;
             });
             Assert.AreEqual(RewardCategory.Skill, pending[2].Reward);
-            Assert.AreEqual(RoomFunction.Combat, pending[2].Function);
-            Assert.AreEqual(HardRewardBonus.None, pending[2].Bonus);
+            Assert.AreEqual(RoomFunction.Hard, pending[2].Function);
+            Assert.AreEqual(HardRewardBonus.ExtraPick, pending[2].Bonus);
             Assert.AreEqual(Count(doors, RoomFunction.Elite), Count(pending, RoomFunction.Elite));
         }
 
