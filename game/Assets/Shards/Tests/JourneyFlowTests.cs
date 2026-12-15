@@ -101,10 +101,18 @@ namespace Shards.Tests
             Bootstrap.SendMessage("OnApplicationFocus", true);
             yield return WaitFrames(3);
             var frozen = enemy.Position;
+            var roomTime = Game.Timing.Rooms[1];
+            Assert.That(roomTime.Transition, Is.Positive);
+            Assert.That(roomTime.Fight, Is.Positive);
+            var paused = roomTime.Pause;
+            var fought = roomTime.Fight;
             var elapsed = Game.Run.ElapsedSeconds;
             yield return WaitFrames(30);
             Assert.That(enemy.Position, Is.EqualTo(frozen));
             Assert.That(Game.Run.ElapsedSeconds, Is.EqualTo(elapsed));
+            Assert.That(roomTime.Pause, Is.GreaterThan(paused));
+            Assert.That(roomTime.Fight, Is.EqualTo(fought));
+            Assert.That(roomTime.Choice, Is.Zero);
             yield return Click("pause-resume");
             yield return WaitFrames(10);
             Assert.That(Game.Run.ElapsedSeconds, Is.GreaterThan(elapsed));
@@ -120,7 +128,11 @@ namespace Shards.Tests
                 yield return Click("pause-abandon");
                 yield return Click("abandon-yes");
                 Assert.That(run.Result.Outcome, Is.EqualTo(RunOutcome.Abandoned));
+                var timing = Game.Timing;
+                Assert.That(timing.Rooms.Sum(r => r.Total), Is.EqualTo(timing.WallSeconds).Within(0.00001));
                 yield return Click("results-again");
+                Assert.That(Game.Timing, Is.Not.SameAs(timing));
+                Assert.That(Game.Timing.Rooms.Count, Is.EqualTo(1));
                 yield return Control();
                 Assert.That(Game.Run.Seed, Is.Not.EqualTo(run.Seed));
                 Assert.That(Game.Run.Build, Is.Not.SameAs(run.Build));
@@ -276,6 +288,10 @@ namespace Shards.Tests
                 Assert.That(count, Is.EqualTo(3));
                 yield break;
             }
+            Assert.That(Game.Timing.Rooms.Count, Is.EqualTo(9));
+            Assert.That(Game.Timing.Rooms.Count(r => r.Fight > 0), Is.EqualTo(7));
+            Assert.That(Game.Timing.Rooms.Any(r => r.Choice > 0), Is.True);
+            Assert.That(Game.Timing.Rooms.Sum(r => r.Total), Is.EqualTo(Game.Timing.WallSeconds).Within(0.00001));
             Assert.That(phaseTwo, Is.True, "未经历稻草人二阶段");
             Assert.That(clears, Is.EqualTo(6));
             Assert.That(count, Is.EqualTo(9));

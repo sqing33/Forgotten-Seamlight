@@ -20,6 +20,8 @@ namespace Shards.Game.Boot
         private const string GodSource = "shardsPilot";
         private GameBootstrap _boot;
         private JourneyPilotOptions _options;
+        internal string Mode => _options.Mode;
+        internal bool God => _options.God;
         private RunState _run;
         private JourneyController Journey => _boot.Journey;
         private PlayerCharacter Player => Journey.Player;

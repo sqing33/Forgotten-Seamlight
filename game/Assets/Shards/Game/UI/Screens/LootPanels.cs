@@ -27,6 +27,7 @@ namespace Shards.Game.UI.Screens
         private RewardOffer _notified;
         private bool _disposed;
 
+        internal bool ChoosingReward => _reward != null;
         public event Action RewardClosed;
 
         public LootPanels(GameBootstrap boot, RunState run)

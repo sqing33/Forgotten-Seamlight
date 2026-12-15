@@ -35,6 +35,7 @@ namespace Shards.Game.Flow
         float _geometryCheck;
         readonly Collider[] _overlaps = new Collider[12];
         public RunState Run { get; private set; }
+        public JourneyTiming Timing { get; private set; }
         public Room Room { get; private set; }
         public PlayerCharacter Player { get; private set; }
         public EncounterWaves Waves { get; private set; }
@@ -81,6 +82,7 @@ namespace Shards.Game.Flow
                     Input = _boot.Input, Interactions = _boot.Interactions, View = _boot.Views,
                 }, Vector3.zero, 0f);
                 Run = RunState.Start(_boot.Combat.Content, seed, Player.Build);
+                Timing = new JourneyTiming(Run, _boot.GetComponent<JourneyPilot>());
                 Debug.Log($"[Shards] Run seed={seed}");
                 _menuAudio?.Dispose();
                 _menuAudio = null;
@@ -221,6 +223,7 @@ namespace Shards.Game.Flow
                 _doorTime = Time.realtimeSinceStartupAsDouble;
                 _loading = true;
                 Run.EnterDoor(index);
+                Timing.Enter(plan);
                 _sites.Dispose();
                 _sites = null;
                 _hud.ClearDoors();
@@ -286,6 +289,7 @@ namespace Shards.Game.Flow
             {
                 if (!Run.IsEnded && Player.IsDead) Run.PlayerDied();
                 if (Run.IsEnded) { Finish(); return; }
+                Timing.Sample(Run, _loading, _loot.ChoosingReward, _boot.TimeControl.IsPaused);
                 if (_boot.TimeControl.IsPaused || dt <= 0f) return;
                 Run.Tick(dt);
                 if (_loading) return;
@@ -370,6 +374,7 @@ namespace Shards.Game.Flow
 
         void Finish()
         {
+            Timing.Finish(Run);
             var result = Run.Result;
             Debug.Log($"[Shards] Result {Run.Outcome} seed={Run.Seed} rooms={Run.RoomsReached} kills={Run.Kills} elapsed={Run.ElapsedSeconds:0.0}");
             Retire();

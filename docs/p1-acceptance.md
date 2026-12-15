@@ -412,11 +412,11 @@
 | [10.8](../openspec/changes/establish-game-baseline/tasks.md#L114) | PlayMode 测试覆盖 enemies"絮团受风影响"场景,截图确认旗帜方向与 HUD 状态一致 | S13 | 待验：原验证证据待补 |
 | [10.9](../openspec/changes/establish-game-baseline/tasks.md#L115) | PlayMode 测试覆盖 run-structure"选择不可撤回"与 player-character"休整房间恢复生命"场景,截图确认门的外观 | S08、S12 | 待验：原验证证据待补 |
 | [10.10](../openspec/changes/establish-game-baseline/tasks.md#L116) | PlayMode 测试覆盖 room-system"房间类别""房间内类别不变"和 shard-worlds"碎片世界的构成"的场景 | S01、S12、S13 | 待验：原验证证据待补 |
-| [11.1](../openspec/changes/establish-game-baseline/tasks.md#L120) | PlayMode 测试覆盖 run-structure"第一阶段直接开始""奖励与门一致"的场景 | S01、S02、S06 | 待验：原验证证据待补 |
+| [11.1](../openspec/changes/establish-game-baseline/tasks.md#L120) | PlayMode 测试覆盖 run-structure"第一阶段直接开始""奖励与门一致"的场景 | S01、S02、S06 | 通过。JourneyFlowTests.StartGame 与 ActualInputs_SixFightsRestBossVictory 对照起始装备、进门及六次清房奖励。 |
 | [11.2](../openspec/changes/establish-game-baseline/tasks.md#L121) | PlayMode 测试覆盖 room-system"未拾取奖励时提醒"场景和 run-structure"可以放弃"场景 | S06、S08 | 待验：原验证证据待补 |
-| [11.3](../openspec/changes/establish-game-baseline/tasks.md#L122) | PlayMode 测试覆盖 run-structure"Boss 前有休整""第一阶段的一局"的场景 | S12 | 待验：原验证证据待补 |
-| [11.4](../openspec/changes/establish-game-baseline/tasks.md#L123) | PlayMode 测试覆盖 run-structure"死亡后结算""再来一局"与 shard-worlds"开局说明设定"的场景 | S02、S10、S12 | 待验：原验证证据待补 |
-| [11.5](../openspec/changes/establish-game-baseline/tasks.md#L124) | PlayMode 测试覆盖 run-structure"暂停冻结战斗"和 platform-support"切出窗口自动暂停"的场景 | S09 | 待验：原验证证据待补 |
+| [11.3](../openspec/changes/establish-game-baseline/tasks.md#L122) | PlayMode 测试覆盖 run-structure"Boss 前有休整""第一阶段的一局"的场景 | S12 | 通过。ActualInputs_SixFightsRestBossVictory 逐房核对九张计划与二阶段，显式无敌，仅验流程。 |
+| [11.4](../openspec/changes/establish-game-baseline/tasks.md#L123) | PlayMode 测试覆盖 run-structure"死亡后结算""再来一局"与 shard-worlds"开局说明设定"的场景 | S02、S10、S12 | 通过。MenuSettingsCrossMode_PauseFocusAndFreshRestarts 验开局说明、放弃取消、连续重开和归零死亡结算，另由全程输入验证胜利。 |
+| [11.5](../openspec/changes/establish-game-baseline/tasks.md#L124) | PlayMode 测试覆盖 run-structure"暂停冻结战斗"和 platform-support"切出窗口自动暂停"的场景 | S09 | 通过。PausingWithFlyingShotAndCooldown_FreezesUntilManualResume 与 MenuSettingsCrossMode_PauseFocusAndFreshRestarts 实测敌人、飞行物、冷却和计时。 |
 | [11.6](../openspec/changes/establish-game-baseline/tasks.md#L125) | 自动游玩从主菜单到通关结算无异常,同一种子跑两次记录下的房间、门、候选序列完全相同,并按战力高低各跑一次确认普通房间的敌人配置随之变化 | S11、S13 | 待验：原验证证据待补 |
 | [12.2](../openspec/changes/establish-game-baseline/tasks.md#L130) | PlayMode 测试覆盖 hud-and-menus"战斗 HUD 的内容"的两个场景,截图确认布局 | S09 | 待验：原验证证据待补 |
 | [12.3](../openspec/changes/establish-game-baseline/tasks.md#L131) | PlayMode 测试覆盖"HUD 随视角档位适配""当前房间信息"的场景,三个档位各截一张图 | S03、S13 | 待验：原验证证据待补 |
