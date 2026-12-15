@@ -189,6 +189,8 @@ namespace Shards.Core.Run
             return StartCore(content, random, build, false);
         }
 
+        public static void ValidateCrossing(ContentDatabase content) => CrossingRoute.Validate(content);
+
         /// <summary>用独立样局内容开始田园、水墨两层旅程。构筑须使用同一份内容。</summary>
         public static RunState StartCrossing(ContentDatabase content, ulong seed, PlayerBuild build)
         {
