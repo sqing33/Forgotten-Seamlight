@@ -1,0 +1,218 @@
+using System;
+using System.Collections.Generic;
+using Shards.Game.Rendering;
+using Shards.Game.Rendering.Style;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+namespace Shards.Game.Rooms
+{
+    /// <summary>样房的宣纸、层峦和朱印。仅接管房间几何，战斗提示、门和角色不参与染色。</summary>
+    internal sealed class InkScenery : IDisposable
+    {
+        private static readonly Color Paper = new Color32(244, 236, 212, 255);
+        private static readonly Color Mist = new Color32(177, 188, 179, 255);
+        private static readonly Color Ink = new Color32(26, 35, 42, 255);
+        private static readonly Color Seal = new Color32(157, 49, 40, 255);
+
+        private readonly Dictionary<MeshRenderer, Material> _originals = new Dictionary<MeshRenderer, Material>();
+        private readonly List<Object> _owned = new List<Object>();
+        private readonly Material _oldSky = RenderSettings.skybox;
+        private readonly Material _sky;
+        private readonly GameObject _root = new GameObject("Ink Landscape");
+        private readonly Transform _pastoral;
+        private readonly Material _near;
+        private readonly MeshRenderer[] _strokes;
+
+        public InkScenery(Room room, Texture grain, int limit)
+        {
+            _root.transform.SetParent(room.PropRoot, false);
+            _root.transform.position = room.Bounds.center - Vector3.up * room.Bounds.extents.y;
+            _strokes = new MeshRenderer[limit];
+            var scenery = room.Root.Find(RoomBuilder.SceneryName);
+            if (scenery != null && scenery.gameObject.activeSelf)
+            {
+                _pastoral = scenery;
+                _pastoral.gameObject.SetActive(false);
+            }
+
+            try
+            {
+                Material Wash(string name, Color pigment, Color wash)
+                {
+                    var recipe = new WatercolorRecipe
+                    {
+                        BaseColor = pigment, WashColor = wash, PaperColor = Paper, PaperGrain = 0.17f,
+                        PaperShow = 0.06f, ShadowTint = new Color(0.76f, 0.79f, 0.8f), DistanceWash = 0f,
+                    };
+                    var material = recipe.CreateMaterial(grain);
+                    material.name = name;
+                    _owned.Add(material);
+                    return material;
+                }
+
+                var paper = Wash("Rice Paper", Paper, Color.Lerp(Paper, Mist, 0.55f));
+                var slate = Wash("Ink Stone", Color.Lerp(Mist, Ink, 0.58f), Ink);
+                var path = Wash("Pale Ink", Mist, Color.Lerp(Mist, Ink, 0.25f));
+                Replace(room, RoomBuilder.GroundName, paper);
+                Replace(room, RoomBuilder.PerimeterName, paper);
+                Replace(room, RoomBuilder.WallsName, slate);
+                Replace(room, RoomBuilder.CoverName, slate);
+                Replace(room, RoomBuilder.PlatformsName, path);
+                Replace(room, RoomBuilder.RampsName, path);
+
+                _near = Wash("Near Ink", Mist, Ink);
+                var brush = Wash("Brush Tip", Ink, Ink);
+                var stamp = Wash("Cinnabar", Seal, Seal);
+                var mural = new Mural(room.Bounds.extents);
+                mural.Ridges(0.65f, 0.02f, 7f);
+                AddMesh("Mist Peaks", mural, path);
+                mural.Ridges(0.39f, 0.04f, 31f);
+                AddMesh("Ink Peaks", mural, _near);
+                mural.Marks(-1);
+                AddMesh("Seal", mural, stamp);
+                for (var i = 0; i < limit; i++)
+                {
+                    mural.Marks(i);
+                    _strokes[i] = AddMesh("Ink Stroke " + (i + 1), mural, brush);
+                }
+                Show(0);
+
+                _sky = new Material(ShardsShaders.WatercolorSky) { name = "Ink Sky" };
+                _owned.Add(_sky);
+                _sky.SetTexture("_PaperNoise", grain);
+                _sky.SetColor("_ZenithColor", Mist);
+                _sky.SetColor("_HorizonColor", Paper);
+                _sky.SetColor("_GroundColor", Mist);
+                _sky.SetColor("_CloudColor", Paper);
+                _sky.SetColor("_CloudShadeColor", Mist);
+                RenderSettings.skybox = _sky;
+            }
+            catch
+            {
+                Dispose();
+                throw;
+            }
+        }
+
+        private void Replace(Room room, string group, Material material)
+        {
+            var node = room.Root.Find(group);
+            if (node == null) return;
+            foreach (var renderer in node.GetComponentsInChildren<MeshRenderer>())
+            {
+                _originals.Add(renderer, renderer.sharedMaterial);
+                renderer.sharedMaterial = material;
+            }
+        }
+
+        private MeshRenderer AddMesh(string name, Mural mural, Material paint)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(_root.transform, false);
+            var mesh = new Mesh { name = name };
+            _owned.Add(mesh);
+            mural.Flush(mesh);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = go.AddComponent<MeshRenderer>();
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.sharedMaterial = paint;
+            return renderer;
+        }
+
+        public void Show(int stacks)
+        {
+            var pigment = Color.Lerp(Mist, Ink, 0.29f + 0.63f * stacks / _strokes.Length);
+            _near.SetColor("_BaseColor", pigment);
+            _near.SetColor("_WashColor", Color.Lerp(pigment, Ink, 0.45f));
+            for (var i = 0; i < _strokes.Length; i++)
+                if (_strokes[i] != null) _strokes[i].enabled = i < stacks;
+        }
+
+        public void Dispose()
+        {
+            if (RenderSettings.skybox == _sky) RenderSettings.skybox = _oldSky;
+            foreach (var pair in _originals)
+                if (pair.Key != null) pair.Key.sharedMaterial = pair.Value;
+            if (_pastoral != null) _pastoral.gameObject.SetActive(true);
+            if (_root != null) _root.SetActive(false);
+            RoomObjects.Destroy(_root);
+            foreach (var asset in _owned) RoomObjects.Destroy(asset);
+        }
+
+        // 每种颜料将四面墙合成一个无碰撞网格。局部 +Z 朝向室内，画面止于墙面，不越过战斗区。
+        private sealed class Mural
+        {
+            private readonly Vector3 _half;
+            private readonly List<Vector3> _vertices = new List<Vector3>();
+            private readonly List<int> _indices = new List<int>();
+
+            public Mural(Vector3 half) => _half = half;
+
+            public void Ridges(float height, float inset, float seed)
+            {
+                for (var side = 0; side < 4; side++)
+                {
+                    var width = side % 2 == 0 ? _half.x : _half.z;
+                    var steps = Mathf.CeilToInt(width * 12f);
+                    for (var i = 0; i <= steps; i++)
+                    {
+                        var x = Mathf.Lerp(-width, width, (float)i / steps);
+                        var t = seed + side * 10f;
+                        var rise = 0.12f + 0.68f * Mathf.PerlinNoise(x * 0.21f, t)
+                            + 0.2f * Mathf.PerlinNoise(x * 1.3f, t);
+                        Edge(side, x, 0f, _half.y * 2f * height * rise, inset, i == 0);
+                    }
+                }
+            }
+
+            // 朱印旁的四道笔锋随墨势出现，数形状即可读层数。每面重复，转身仍看得到。
+            public void Marks(int stroke)
+            {
+                for (var side = 0; side < 4; side++)
+                {
+                    var width = side % 2 == 0 ? _half.x : _half.z;
+                    var count = Mathf.Max(1, Mathf.RoundToInt(width / 4f));
+                    for (var i = 0; i < count; i++)
+                    {
+                        var x = Mathf.Lerp(-width, width, (i + 0.5f) / count) - 1.1f;
+                        var y = _half.y * 1.43f;
+                        if (stroke < 0)
+                        {
+                            Edge(side, x, y, y + 0.46f, 0.06f, true);
+                            Edge(side, x + 0.46f, y, y + 0.46f, 0.06f, false);
+                            continue;
+                        }
+                        x += 0.72f + stroke * 0.39f;
+                        Edge(side, x, y - 0.16f, y + 0.03f, 0.06f, true);
+                        Edge(side, x + 0.08f, y - 0.1f, y + 0.38f, 0.06f, false);
+                        Edge(side, x + 0.23f, y + 0.22f, y + 0.64f, 0.06f, false);
+                        Edge(side, x + 0.32f, y + 0.73f, y + 0.75f, 0.06f, false);
+                    }
+                }
+            }
+
+            private void Edge(int side, float x, float low, float high, float inset, bool first)
+            {
+                var depth = side % 2 == 0 ? _half.z : _half.x;
+                var p = Quaternion.Euler(0f, side * 90f, 0f) * new Vector3(x, 0f, inset - depth);
+                var n = _vertices.Count;
+                _vertices.Add(p + Vector3.up * low);
+                _vertices.Add(p + Vector3.up * high);
+                if (first) return;
+                _indices.Add(n - 2); _indices.Add(n); _indices.Add(n - 1);
+                _indices.Add(n - 1); _indices.Add(n); _indices.Add(n + 1);
+            }
+
+            public void Flush(Mesh mesh)
+            {
+                mesh.SetVertices(_vertices);
+                mesh.SetTriangles(_indices, 0);
+                mesh.RecalculateNormals();
+                _vertices.Clear();
+                _indices.Clear();
+            }
+        }
+    }
+}
