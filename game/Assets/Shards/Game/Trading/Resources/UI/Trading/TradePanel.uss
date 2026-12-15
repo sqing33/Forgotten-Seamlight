@@ -1,0 +1,46 @@
+/* 只属于交易面板；主题变量从现有 ShardsTheme 继承，不修改共享主题。 */
+.trade-panel {
+    width: 94%;
+    max-width: 1800px;
+    height: 90%;
+    padding: 24px 30px;
+    border-top-width: 5px;
+    border-top-color: var(--shards-color-accent);
+}
+.trade-ink { border-top-color: var(--shards-color-keyword); }
+.trade-head { flex-direction: row; align-items: center; }
+.trade-title { flex-grow: 1; }
+.trade-wallet { flex-direction: row; }
+.trade-wallet .shards-text { color: var(--shards-color-number); margin-left: 26px; }
+.trade-columns { flex-direction: row; flex-grow: 1; min-height: 0; margin: 14px 0; }
+.trade-scene { width: 33%; padding: 18px; margin-right: 18px; background-color: var(--shards-color-panel-raised); border-radius: 10px; border-left-width: 3px; border-left-color: var(--shards-color-panel-border); }
+.trade-body { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; flex-direction: column; }
+.trade-list { flex-grow: 1; min-height: 0; padding-right: 8px; }
+.trade-message { flex-shrink: 0; margin-top: 8px; color: var(--shards-color-accent); white-space: normal; }
+.trade-line { flex-shrink: 0; padding: 12px 14px; margin-bottom: 10px; background-color: var(--shards-color-panel-raised); border-radius: 7px; border-left-width: 3px; border-left-color: var(--shards-color-panel-border); }
+.trade-sold { opacity: 0.55; border-left-color: var(--shards-color-text-disabled); }
+.trade-name { font-size: var(--shards-font-size-heading); }
+.trade-tags { flex-direction: row; flex-wrap: wrap; margin-top: 3px; }
+.trade-tag { font-size: var(--shards-font-size-small); color: var(--shards-color-text-dim); margin-right: 14px; white-space: normal; }
+.trade-label { font-size: var(--shards-font-size-small); color: var(--shards-color-keyword); margin-top: 5px; white-space: normal; }
+.trade-desc { font-size: var(--shards-font-size-body); color: var(--shards-color-text-dim); white-space: normal; margin-top: 3px; }
+.trade-price { font-size: var(--shards-font-size-body); color: var(--shards-color-number); margin-top: 4px; }
+.trade-error { color: var(--shards-color-warning); }
+.trade-button { min-height: 50px; margin-top: 9px; white-space: normal; }
+.trade-section { font-size: var(--shards-font-size-body); color: var(--shards-color-accent); margin-top: 10px; margin-bottom: 4px; white-space: normal; }
+.trade-footer { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.trade-footer .shards-button { min-width: 180px; min-height: 52px; margin-left: 12px; }
+.trade-result { flex-grow: 1; white-space: normal; color: var(--shards-color-positive); }
+.trade-incoming { display: none; width: 34%; padding: 16px; margin-left: 18px; background-color: var(--shards-color-panel-raised); border-radius: 10px; flex-shrink: 0; }
+.trade-incoming .trade-button { width: 100%; }
+/* 布条用独立几何图层表现：折起是窄布；展开只打开背印，不引入外部素材。 */
+.trade-cloth { position: relative; height: 250px; margin: 10px 0 16px 0; overflow: hidden; border-radius: 8px; background-color: var(--shards-color-panel); }
+.trade-fabric { position: absolute; top: 26px; left: 36%; width: 28%; height: 166px; rotate: -13deg; background-color: var(--shards-color-accent); border-left-width: 3px; border-left-color: var(--shards-color-text); border-bottom-width: 3px; border-bottom-color: var(--shards-color-panel-border); }
+.trade-thread { position: absolute; top: 78px; left: 40%; width: 20%; height: 5px; rotate: -26deg; background-color: var(--shards-color-panel-border); }
+.trade-thread-lower { top: 136px; rotate: 19deg; height: 4px; }
+.trade-back { display: none; position: absolute; top: 54px; left: 8%; width: 84%; height: 140px; padding: 12px; align-items: center; justify-content: center; rotate: 2deg; background-color: var(--shards-color-panel-raised); border-width: 3px; border-color: var(--shards-color-keyword); border-radius: 5px; }
+.trade-unfolded .trade-fabric { left: 4%; top: 93px; width: 91%; height: 72px; rotate: 2deg; opacity: 0.7; }
+.trade-unfolded .trade-back { display: flex; }
+.trade-cloth-name { font-size: var(--shards-font-size-body); color: var(--shards-color-keyword); white-space: normal; }
+.trade-rumor { color: var(--shards-color-text); border-left-width: 3px; border-left-color: var(--shards-color-accent); padding-left: 14px; white-space: normal; }
+.trade-ink .trade-cloth-name { color: var(--shards-color-accent); }
