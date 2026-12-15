@@ -1,0 +1,38 @@
+{
+  "id": "ink.ots.combat.bay",
+  "description": "砚湾。南滩进，西砚内外两弧可绕，外弧不设刷怪点。北岸首波，东台次波沿缓坡下场。",
+  "world": "world.ink",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": { "size": [32, 30], "wallHeight": 6 },
+  "cover": [
+    { "center": [-6, 1], "size": [5, 6], "height": 2.1 },
+    { "center": [4, -6], "size": [2, 2], "height": 1.3 },
+    { "center": [5, 8], "size": [2, 2], "height": 2.4 }
+  ],
+  "platforms": [
+    { "center": [11, 5], "size": [6, 8], "height": 1.5 }
+  ],
+  "ramps": [
+    { "center": [11, -2.5], "size": [4, 7], "rise": 1.5, "yaw": 0 }
+  ],
+  "playerSpawn": { "position": [0, 0, -12], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [0, 0, 8], "tags": ["ground"] },
+    { "position": [11, 1.5, 5], "tags": ["elevated"] },
+    { "position": [5, 0, 1], "tags": ["ground"] },
+    { "position": [-5, 0, 10], "tags": ["ground"] },
+    { "position": [10, 0, 12], "tags": ["ground"] },
+    { "position": [4, 0, 12], "tags": ["ground"] },
+    { "position": [11, 0, -9], "tags": ["ground"] },
+    { "position": [0, 0, 2], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -15] },
+    { "role": "exit", "position": [-8, 15] },
+    { "role": "exit", "position": [8, 15] },
+    { "role": "exit", "position": [0, 15] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 5]
+}

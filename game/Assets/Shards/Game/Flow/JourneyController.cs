@@ -1,13 +1,21 @@
 using System;
 using System.Linq;
 using Shards.Core.Combat;
+using Shards.Core.Data;
+using Shards.Core.Narrative;
 using Shards.Core.Run;
+using Shards.Core.Trading;
 using Shards.Game.Audio;
 using Shards.Game.Boot;
+using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Player;
+using Shards.Game.Progress;
 using Shards.Game.Rendering.Style;
 using Shards.Game.Rooms;
+using Shards.Game.Save;
+using Shards.Game.Settings;
+using Shards.Game.Trading;
 using Shards.Game.UI;
 using Shards.Game.UI.Screens;
 using Shards.Game.Views;
@@ -23,18 +31,28 @@ namespace Shards.Game.Flow
     {
         readonly GameBootstrap _boot;
         readonly JourneyMenus _menus;
+        readonly CrossingProgress _save;
+        readonly StoryJournal _story;
+        string _runId, _savedState, _shownCueId;
+        CrossingCheckpoint _checkpoint;
         JourneyAudio _audio;
         IDisposable _menuAudio;
         FieldHud _hud;
         LootPanels _loot;
         RiftSites _sites;
         PastoralWind _wind;
-        bool _loading, _finished, _disposed, _started;
+        InkWorld _ink;
+        RunMarket _market;
+        TradeVisit _visit;
+        TradePanel _trade;
+        public int InkStacks => _ink?.Stacks ?? 0;
+        bool _loading, _finished, _disposed, _started, _pendingSettlement;
         int _lastModalFrame = -1;
         double _doorTime;
         float _geometryCheck;
         readonly Collider[] _overlaps = new Collider[12];
         public RunState Run { get; private set; }
+        public JourneyTiming Timing { get; private set; }
         public Room Room { get; private set; }
         public PlayerCharacter Player { get; private set; }
         public EncounterWaves Waves { get; private set; }
@@ -48,11 +66,150 @@ namespace Shards.Game.Flow
         {
             _boot = boot;
             _menus = new JourneyMenus(boot);
+            var dataDirectory = boot.DataDirectoryOverride ?? boot.Options.DataDirectory ?? GameContent.DefaultDataDirectory;
+            StoryCatalog catalog = null;
+            try
+            {
+                catalog = StoryCatalog.Load(new DirectoryContentSource(dataDirectory), "zh-Hans");
+                _story = new StoryJournal(catalog);
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Shards] 叙事目录未加载: {error.Message}");
+            }
+            var userData = SettingsService.ResolveUserDataDirectory(boot.UserDataDirectoryOverride, boot.Options);
+            _save = new CrossingProgress(System.IO.Path.Combine(userData, CrossingProgress.FileName),
+                _boot.CrossingContent ?? _boot.Combat.Content, catalog);
             _menuAudio = JourneyAudio.BindMenus(boot);
             boot.Transitions.ControlHintRequested += OnHint;
             boot.Ui.ModalsChanged += OnModals;
-            _menus.ShowMain(Start);
+            OpenProfile();
+            ShowMainMenu();
         }
+
+        void OpenProfile()
+        {
+            try { _save.Open(); }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Shards] 读取进度失败: {error.Message}");
+                return;
+            }
+            if (_story == null) return;
+            var document = _save.Document;
+            if (document?.Profile != null && !string.IsNullOrEmpty(document.Profile.StoryState))
+            {
+                try { _story.ImportState(document.Profile.StoryState); }
+                catch (Exception error) { Debug.LogWarning($"[Shards] 叙事状态读取失败: {error.Message}"); }
+            }
+            if (_story.HasActiveRun && !_story.IsRunEnded && document?.Checkpoint == null && CanWrite())
+            {
+                try
+                {
+                    _story.Observe(AbandonedSnapshot());
+                    _save.Save(null, _story.ExportState());
+                }
+                catch (Exception error) { Debug.LogWarning($"[Shards] 未收尾叙事收口失败: {error.Message}"); }
+            }
+        }
+
+        bool CanWrite() => _save.Read != null && _save.Read.Status == ProgressStatus.Ready && !_save.LegacyUpgradeFailed;
+
+        static StorySnapshot AbandonedSnapshot() =>
+            new StorySnapshot(1, 0, StoryRoomKind.Start, "world.pastoral", StoryObservation.Abandoned);
+
+        string T(string key) => _boot.Localizer.Get(key);
+
+        void ShowMainMenu(string notice = null)
+        {
+            var read = _save.Read;
+            bool newRun = false;
+            Action resume = null;
+            string resumeKey = null;
+            var status = read?.Status ?? ProgressStatus.Unavailable;
+            var checkpoint = _save.Document?.Checkpoint;
+            switch (status)
+            {
+                case ProgressStatus.Missing:
+                    newRun = true;
+                    break;
+                case ProgressStatus.Ready:
+                    if (_save.LegacyUpgradeFailed)
+                    {
+                        notice ??= T("journey.save.unavailable");
+                        resume = RetryOpen;
+                        resumeKey = "journey.save.retry";
+                    }
+                    else if (checkpoint != null)
+                    {
+                        resume = Resume;
+                    }
+                    else newRun = true;
+                    break;
+                case ProgressStatus.Backup:
+                    notice ??= T("journey.save.backup");
+                    resume = ConfirmBackupRestore;
+                    resumeKey = "journey.save.restore";
+                    break;
+                case ProgressStatus.Damaged:
+                    notice ??= T(HasRestorableArchive() ? "journey.save.archive" : "journey.save.damaged");
+                    resume = ShowArchives;
+                    resumeKey = "journey.save.restore";
+                    break;
+                case ProgressStatus.Incompatible:
+                    notice ??= T("journey.save.future");
+                    break;
+                default:
+                    notice ??= T("journey.save.unavailable");
+                    resume = RetryOpen;
+                    resumeKey = "journey.save.retry";
+                    break;
+            }
+            _menus.ShowMain(() => Start(false), newRun && _boot.CrossingAvailable ? () => Start(true) : null,
+                resume, notice, resumeKey, newRun, _story != null ? (Action)ShowStoryArchive : null);
+        }
+
+        bool HasRestorableArchive()
+        {
+            foreach (var archive in _save.ListArchives())
+                if (archive.CanRestore) return true;
+            return false;
+        }
+
+        void RetryOpen()
+        {
+            OpenProfile();
+            ShowMainMenu();
+        }
+
+        void ConfirmBackupRestore() =>
+            _menus.RecoveryDialog("journey.save.backupTitle", "journey.save.backup", "journey.save.restore", () => HandleRestore(_save.Restore()));
+
+        void ShowArchives() => _menus.ChooseArchive(_save.ListArchives(), id => HandleRestore(_save.RestoreArchive(id)));
+
+        void HandleRestore(ProgressWrite write)
+        {
+            try { _save.Open(); }
+            catch (Exception error) { Debug.LogWarning($"[Shards] 恢复后重新读取失败: {error.Message}"); }
+            if (write == ProgressWrite.Saved)
+            {
+                if (_story != null && _save.Document?.Profile != null && !string.IsNullOrEmpty(_save.Document.Profile.StoryState))
+                {
+                    try { _story.ImportState(_save.Document.Profile.StoryState); }
+                    catch (Exception error) { Debug.LogWarning($"[Shards] 恢复后叙事状态读取失败: {error.Message}"); }
+                }
+                ShowMainMenu(T("journey.save.restored"));
+                return;
+            }
+            if (write == ProgressWrite.Changed)
+            {
+                ShowMainMenu(T("journey.save.conflict"));
+                return;
+            }
+            ShowMainMenu(T(write == ProgressWrite.Invalid ? "journey.save.damaged" : "journey.save.unavailable"));
+        }
+
+        void ShowStoryArchive() => _menus.ShowArchive(_story?.Archive ?? Array.Empty<StoryArchiveEntry>());
 
         void OnModals()
         {
@@ -60,7 +217,7 @@ namespace Shards.Game.Flow
             if (Player && _boot.Ui.IsModalOpen) Player.Weapons.SetPrimaryHeld(false);
         }
 
-        void Start()
+        void Start(bool crossing)
         {
             if (_disposed || !_boot.Flow.CanTransition(FlowStateId.RunIntro)) return;
             _boot.Flow.TransitionTo(FlowStateId.RunIntro);
@@ -68,8 +225,9 @@ namespace Shards.Game.Flow
             try
             {
                 _boot.Ui.CloseAllModals();
+                _menus.HideStory();
                 _boot.TimeControl.ResetRun();
-                if (_started) _boot.RenewCombat();
+                if (_started || crossing) _boot.RenewCombat(crossing);
                 var seed = !_started && _boot.Options.Seed.HasValue ? unchecked((ulong)_boot.Options.Seed.Value)
                     : unchecked((ulong)(Guid.NewGuid().GetHashCode() & int.MaxValue));
                 _started = true;
@@ -80,19 +238,211 @@ namespace Shards.Game.Flow
                     Config = _boot.Tuning.Player, Combat = _boot.Combat, Displacement = _boot.Displacement,
                     Input = _boot.Input, Interactions = _boot.Interactions, View = _boot.Views,
                 }, Vector3.zero, 0f);
-                Run = RunState.Start(_boot.Combat.Content, seed, Player.Build);
-                Debug.Log($"[Shards] Run seed={seed}");
-                _menuAudio?.Dispose();
-                _menuAudio = null;
-                _audio = new JourneyAudio(_boot);
-                _hud = new FieldHud(_boot);
-                _loot = new LootPanels(_boot, Run);
-                _loot.RewardClosed += OnRewardClosed;
-                _menus.Intro();
-                _doorTime = Time.realtimeSinceStartupAsDouble;
+                Run = crossing ? RunState.StartCrossing(_boot.Combat.Content, seed, Player.Build)
+                    : RunState.Start(_boot.Combat.Content, seed, Player.Build);
+                _runId = (crossing ? "cx-" : "pr-") + Guid.NewGuid().ToString("N");
+                _checkpoint = null;
+                _savedState = null;
+                _pendingSettlement = false;
+                if (_story != null)
+                {
+                    try
+                    {
+                        if (_story.HasActiveRun && !_story.IsRunEnded) _story.Observe(AbandonedSnapshot());
+                        _story.BeginRun(crossing ? StoryRunMode.CrossingSample : StoryRunMode.Prototype, Run.Seed);
+                    }
+                    catch (Exception error) { Debug.LogWarning($"[Shards] 叙事开局失败: {error.Message}"); }
+                }
+                AttachRun(crossing);
+                if (crossing) SaveCheckpoint();
+                else PersistStory();
+                ObserveStory();
                 Enter(_boot.Layouts.Resolve(Run.CurrentRoom));
             }
             catch (Exception error) { Fail(error); }
+        }
+
+        void Resume()
+        {
+            if (_disposed || !_boot.CrossingAvailable || !_boot.Flow.CanTransition(FlowStateId.RunIntro)) return;
+            var read = _save.Read;
+            if (read == null || read.Status != ProgressStatus.Ready || _save.LegacyUpgradeFailed) return;
+            var checkpoint = _save.Document?.Checkpoint;
+            if (checkpoint == null) return;
+            _boot.Flow.TransitionTo(FlowStateId.RunIntro);
+            _finished = false;
+            try
+            {
+                _boot.Ui.CloseAllModals();
+                _menus.HideStory();
+                _boot.TimeControl.ResetRun();
+                _boot.RenewCombat(true);
+                _started = true;
+                _boot.Transitions.BeginRun();
+                _boot.Rendering.Style.ApplyEnvironment(_boot.MainCamera);
+                Player = PlayerFactory.Create(new PlayerDependencies
+                {
+                    Config = _boot.Tuning.Player, Combat = _boot.Combat, Displacement = _boot.Displacement,
+                    Input = _boot.Input, Interactions = _boot.Interactions, View = _boot.Views,
+                }, Vector3.zero, 0f);
+                Run = checkpoint.Restore(_boot.Combat.Content, Player.Build);
+                _runId = checkpoint.RunId;
+                _checkpoint = checkpoint;
+                _savedState = null;
+                _pendingSettlement = false;
+                if (_story != null && !_story.HasActiveRun && !string.IsNullOrEmpty(checkpoint.StoryState))
+                {
+                    try { _story.ImportState(checkpoint.StoryState); }
+                    catch (Exception error) { Debug.LogWarning($"[Shards] 断点叙事状态读取失败: {error.Message}"); }
+                }
+                Debug.Log($"[Shards] Resume run={_runId} seed={Run.Seed} room={Run.CurrentRoom} phase={Run.Phase}");
+                AttachRun(true, checkpoint.Trade);
+                ObserveStory();
+                Enter(_boot.Layouts.Resolve(Run.CurrentRoom));
+            }
+            catch (Exception error) { Fail(error); }
+        }
+
+        void AttachRun(bool crossing, TradeLedger restored = null)
+        {
+            Timing = new JourneyTiming(Run, _boot.GetComponent<JourneyPilot>());
+            Debug.Log($"[Shards] Run seed={Run.Seed}");
+            _menuAudio?.Dispose();
+            _menuAudio = null;
+            _audio = new JourneyAudio(_boot);
+            _hud = new FieldHud(_boot);
+            _market = new RunMarket(Run.Build, HasFutureModChoice, _ => true, restored);
+            _loot = new LootPanels(_boot, Run, CanRedraw, TryRedraw, () => _market?.Rerolls ?? 0);
+            _loot.RewardClosed += OnRewardClosed;
+            _shownCueId = null;
+            _doorTime = Time.realtimeSinceStartupAsDouble;
+        }
+
+        bool HasFutureModChoice()
+        {
+            if (Run == null || Run.IsEnded || Run.CurrentRoom == null) return false;
+            var offer = Run.Reward;
+            if (offer != null && !offer.IsResolved && offer.Category == RewardCategory.Mod) return true;
+            var room = Run.CurrentRoom;
+            if (Run.IsCrossing) return room.Layer < 2 || (room.Layer == 2 && room.Step < 6);
+            return room.Layer == 1 && room.Step < 6;
+        }
+
+        bool CanRedraw(RewardOffer offer)
+        {
+            if (Run == null || _market == null || offer == null) return false;
+            if (offer != Run.Reward || offer.Category != RewardCategory.Mod) return false;
+            if (offer.Bonus == HardRewardBonus.RarityUp || offer.IsResolved || offer.Pending != null) return false;
+            if (offer.PicksTaken != 0 || offer.Candidates.Any(c => c.IsTaken)) return false;
+            return _market.Rerolls > 0;
+        }
+
+        bool TryRedraw(RewardOffer offer)
+        {
+            if (Run == null || _market == null || offer != Run.Reward) return false;
+            try
+            {
+                int seq = _market.Capture().Redraws.Count;
+                string operationId = $"{_runId}:r{Run.CurrentRoom.RoomIndex}:redraw:{seq}";
+                var stream = Run.Random.CreateStream("redraw", Run.CurrentRoom.RoomIndex, seq);
+                if (!_market.TryRedrawMods(operationId, offer, stream, out var next)) return false;
+                if (!Run.ReplaceReward(next)) throw new InvalidOperationException("新奖励未能安装。");
+                if (Run.IsCrossing) SaveCheckpoint();
+                else PersistStory();
+                Debug.Log($"[Shards] Redraw room={Run.CurrentRoom.RoomIndex} seq={seq} pool=" +
+                    string.Join(",", next.Candidates.Select(c => c.Def.Id)));
+                return true;
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Shards] 重掷失败: {error.Message}");
+                return false;
+            }
+        }
+
+        void ObserveStory()
+        {
+            if (_story == null) return;
+            if (Run != null)
+            {
+                try { _story.Observe(StorySnapshotMapper.FromRun(Run)); }
+                catch (Exception error) { Debug.LogWarning($"[Shards] 叙事观察失败: {error.Message}"); }
+            }
+            PersistStory();
+        }
+
+        void PersistStory()
+        {
+            if (_story == null) return;
+            string state = _story.ExportState();
+            try
+            {
+                if (Run == null)
+                {
+                    _save.Save(null, state);
+                    return;
+                }
+                if (Run.IsEnded)
+                {
+                    var settled = _save.SaveSettled(_runId, Run.Outcome, state);
+                    _pendingSettlement = settled != ProgressWrite.Saved;
+                    return;
+                }
+                if (!Run.IsCrossing)
+                {
+                    _save.Save(null, state);
+                    return;
+                }
+                if (Run.Phase == RunPhase.RoomCleared)
+                {
+                    SaveCheckpoint();
+                    return;
+                }
+                TradeLedger trade = CaptureTrade();
+                CrossingCheckpoint checkpoint = _checkpoint != null && _checkpoint.RoomIndex == Run.CurrentRoom.RoomIndex
+                    ? _checkpoint.WithStoryState(state, trade)
+                    : CrossingCheckpoint.Capture(Run, _runId, state, trade);
+                var write = _save.Save(checkpoint, state);
+                if (write == ProgressWrite.Saved) _checkpoint = checkpoint;
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Shards] 叙事持久化失败: {error.Message}");
+            }
+        }
+
+        TradeLedger CaptureTrade()
+        {
+            if (_market == null) return null;
+            try { return _market.Capture(); }
+            catch (InvalidOperationException)
+            {
+                Debug.LogWarning("[Shards] 交易提交中无法捕获账本，沿用上次快照。");
+                return _checkpoint?.Trade;
+            }
+        }
+
+        void PresentStoryCues()
+        {
+            if (_story == null || _disposed) return;
+            var pending = _story.Pending;
+            if (pending.Count == 0)
+            {
+                _shownCueId = null;
+                return;
+            }
+            var cue = pending[0];
+            if (cue.Id == _shownCueId) return;
+            _shownCueId = cue.Id;
+            float seconds = Mathf.Clamp(cue.Text.Length * 0.06f, 2.5f, 7f);
+            _menus.ShowStory(cue.Text, seconds, () =>
+            {
+                if (_disposed) return;
+                _story.Dismiss(cue.Id);
+                _shownCueId = null;
+                PersistStory();
+                PresentStoryCues();
+            });
         }
 
         void Enter(IRoomTemplate template)
@@ -125,11 +475,15 @@ namespace Shards.Game.Flow
                     Player.Teleport(Room.PlayerSpawn);
                     Player.SnapFacing(Quaternion.Euler(0, Room.PlayerSpawnYaw, 0) * Vector3.forward);
                     _sites = new RiftSites(_boot, Room);
-                    _wind = new PastoralWind(_boot, Room, plan.Seed);
-                    _wind.Warning += _audio.WindWarning;
                     _boot.Enemies.BindRoom(Room);
-                    _boot.Enemies.WindDirection = () => _wind.Direction;
-                    _boot.Enemies.GustRequested += _wind.Gust;
+                    if (plan.WorldId == "world.ink") _ink = new InkWorld(_boot, Room);
+                    else
+                    {
+                        _wind = new PastoralWind(_boot, Room, plan.Seed);
+                        _wind.Warning += _audio.WindWarning;
+                        _boot.Enemies.WindDirection = () => _wind.Direction;
+                        _boot.Enemies.GustRequested += _wind.Gust;
+                    }
                     Debug.Log($"[Shards] Enter {plan} layout={Room.TemplateId}");
                 }
                 catch (Exception error) { Fail(error); }
@@ -140,6 +494,57 @@ namespace Shards.Game.Flow
                 try { GrantControl(plan); }
                 catch (Exception error) { Fail(error); }
             });
+        }
+
+        void SaveCheckpoint()
+        {
+            if (Run == null || !Run.IsCrossing || Run.IsEnded) return;
+            string key = StateKey();
+            try
+            {
+                string story = _story?.ExportState();
+                TradeLedger trade = CaptureTrade();
+                CrossingCheckpoint checkpoint = CrossingCheckpoint.Capture(Run, _runId, story, trade);
+                var write = _save.Save(checkpoint, story);
+                _savedState = key;
+                if (write == ProgressWrite.Saved)
+                {
+                    _checkpoint = checkpoint;
+                    Debug.Log($"[Shards] Save run={_runId} room={checkpoint.RoomIndex} phase={checkpoint.Phase} picks={(checkpoint.Reward == null ? -1 : checkpoint.Reward.Candidates.Count(c => c.IsTaken))}");
+                }
+                else Debug.LogWarning($"[Shards] 样局断点写入失败: {write}");
+            }
+            catch (Exception error)
+            {
+                _savedState = key;
+                Debug.LogWarning($"[Shards] 样局断点写入失败: {error.Message}");
+            }
+        }
+
+        void SaveIfStateChanged()
+        {
+            if (Run == null || !Run.IsCrossing || Run.IsEnded || Run.Phase != RunPhase.RoomCleared) return;
+            if (StateKey() == _savedState) return;
+            SaveCheckpoint();
+        }
+
+        string StateKey()
+        {
+            var reward = Run.Reward;
+            string picks = reward == null ? "-" : string.Join("", reward.Candidates.Select(c => c.IsTaken ? "1" : "0"))
+                + ":" + reward.PicksTaken + ":" + reward.IsSkipped + ":" + reward.IsHealClaimed
+                + ":" + (reward.Pending?.Def.Id ?? "");
+            string trade = "-";
+            if (_market != null)
+            {
+                try
+                {
+                    var ledger = _market.Capture();
+                    trade = $"{ledger.Coins}|{ledger.Rerolls}|{ledger.Income.Count}|{ledger.Sold.Count}|{ledger.Declined.Count}|{ledger.Redraws.Count}";
+                }
+                catch (InvalidOperationException) { }
+            }
+            return $"{Run.CurrentRoom?.RoomIndex}:{Run.Phase}:{Run.RoomsCleared}:{picks}:{Run.CanUseRestPoint}:{trade}";
         }
 
         Material ResolveStyle(string slot) => _boot.Rendering.Style.GetMaterial(slot switch
@@ -159,7 +564,10 @@ namespace Shards.Game.Flow
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            _menus.Banner(_boot.Localizer.Get("journey.field.rule"), 3.5f);
+            var rule = _boot.Localizer.Get(_ink == null ? "journey.field.rule" : "crossing.ink");
+            if (_ink != null && (plan.Step == 3 || plan.Step == 6))
+                rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
+            _menus.Banner(rule, 3.5f);
             RuleShown?.Invoke(plan);
             _boot.Flow.TransitionTo(FlowStateId.RoomSealEntrance);
             _sites.SealEntrance();
@@ -167,14 +575,23 @@ namespace Shards.Game.Flow
             Player.Interactor.enabled = true;
             _boot.Input.SetMode(InputMode.Gameplay);
             _loading = false;
-            if (plan.HasEnemies)
+            ObserveStory();
+            if (plan.HasEnemies && Run.Phase == RunPhase.RoomCleared)
+            {
+                _boot.Flow.TransitionTo(FlowStateId.RoomCleared);
+                _boot.Flow.TransitionTo(FlowStateId.RoomReward);
+                PlaceRewardSite();
+                _boot.Flow.TransitionTo(FlowStateId.DoorChoice);
+                OpenDoors();
+            }
+            else if (plan.HasEnemies)
             {
                 _boot.Flow.TransitionTo(plan.Function == Function.Boss ? FlowStateId.Boss : FlowStateId.RoomWaves);
                 Waves = new EncounterWaves(_boot, Room, plan);
             }
             else
             {
-                if (plan.Function == Function.Rest)
+                if (plan.Function == Function.Rest && Run.CanUseRestPoint)
                 {
                     _boot.Flow.TransitionTo(FlowStateId.Rest);
                     _sites.AddRest(() =>
@@ -184,13 +601,99 @@ namespace Shards.Game.Flow
                         _sites.RemoveRest();
                         _menus.Banner(_boot.Localizer.Get("journey.field.rest") + $" +{healed:0.#}", 2f);
                         Debug.Log($"[Shards] Rest healed={healed} hp={Player.Health}");
+                        if (Run.IsCrossing) SaveCheckpoint();
+                        else PersistStory();
                     });
                 }
-                else _boot.Flow.TransitionTo(FlowStateId.DoorChoice);
+                else
+                {
+                    _boot.Flow.TransitionTo(FlowStateId.DoorChoice);
+                    RegisterTrade(plan);
+                }
                 OpenDoors();
             }
             Debug.Log($"[Shards] Control room={plan.RoomIndex} mode={Room.ViewMode} hp={Player.Health} door_ms={(Time.realtimeSinceStartupAsDouble - _doorTime) * 1000:0.0}");
             ControlGranted?.Invoke(plan);
+            PresentStoryCues();
+        }
+
+        void RegisterTrade(RoomPlan plan)
+        {
+            if (_market == null || _sites == null) return;
+            TradeSite? site = null;
+            if (plan.Function == Function.Shop) site = TradeSite.Market;
+            else if (plan.Function == Function.Event && _market.CanOfferInkStall) site = TradeSite.InkStall;
+            if (!site.HasValue) return;
+            var chosen = site.Value;
+            _sites.AddTrade(() =>
+            {
+                if (!InControl || Run == null || Run.CurrentRoom != plan) return;
+                OpenTrade(plan, chosen);
+            });
+        }
+
+        static string RoomKey(RoomPlan plan) => "L" + plan.Layer + "-r" + plan.RoomIndex + "-d" + plan.DoorIndex;
+
+        void OpenTrade(RoomPlan plan, TradeSite site)
+        {
+            if (_market == null || Run == null || Run.CurrentRoom != plan || !Live) return;
+            if (site == TradeSite.InkStall && !_market.CanOfferInkStall) return;
+            var visit = _market.Open(RoomKey(plan), site);
+            if (visit == null) return;
+            DetachTrade();
+            _visit = visit;
+            var panel = new TradePanel(_market, visit);
+            _trade = panel;
+            panel.Closed += OnTradeClosed;
+            _boot.Ui.PushModal(panel);
+        }
+
+        void OnTradeClosed(UiScreen screen)
+        {
+            screen.Closed -= OnTradeClosed;
+            bool paid = _visit?.PaidClue == true;
+            if (_visit != null && _visit.Active) _visit.Close();
+            _visit = null;
+            _trade = null;
+            if (_disposed || _finished || Run == null) return;
+            bool recorded = false;
+            if (paid && _story != null)
+            {
+                try
+                {
+                    recorded = _story.RecordWitness(StoryWitness.InkBackReflection) != null;
+                }
+                catch (Exception error) { Debug.LogWarning($"[Shards] 旁证记录失败: {error.Message}"); }
+            }
+            if (recorded) PersistStory();
+            if (Live)
+            {
+                if (Run.IsCrossing) SaveCheckpoint();
+                else PersistStory();
+            }
+            if (recorded)
+            {
+                PersistStory();
+                PresentStoryCues();
+            }
+        }
+
+        void DetachTrade()
+        {
+            var panel = _trade;
+            _trade = null;
+            if (panel != null)
+            {
+                panel.Closed -= OnTradeClosed;
+                panel.Close();
+            }
+            var visit = _visit;
+            _visit = null;
+            if (visit != null)
+            {
+                try { visit.Close(); }
+                catch (Exception error) { Debug.LogWarning($"[Shards] 收摊失败: {error.Message}"); }
+            }
         }
 
         void OpenDoors()
@@ -220,7 +723,13 @@ namespace Shards.Game.Flow
                 var template = _boot.Layouts.Resolve(plan);
                 _doorTime = Time.realtimeSinceStartupAsDouble;
                 _loading = true;
+                DetachTrade();
+                _menus.HideStory();
+                _shownCueId = null;
                 Run.EnterDoor(index);
+                ObserveStory();
+                if (_story == null) SaveCheckpoint();
+                Timing.Enter(plan);
                 _sites.Dispose();
                 _sites = null;
                 _hud.ClearDoors();
@@ -234,7 +743,22 @@ namespace Shards.Game.Flow
         void OnRewardClosed()
         {
             if (Live && Run.Reward?.IsResolved == true) _sites?.RemoveReward();
+            SaveIfStateChanged();
         }
+
+        void PlaceRewardSite()
+        {
+            if (Run.Reward == null || !Run.Reward.HasUnclaimed) return;
+            _sites.AddReward(() =>
+            {
+                if (InControl && Run != null && Run.Reward != null && Run.Reward.HasUnclaimed) _loot.OpenReward();
+            });
+            Debug.Log($"[Shards] Reward {Run.Reward.Category} picks={Run.Reward.PicksAllowed} candidates=" +
+                string.Join(",", Run.Reward.Candidates.Select(c => c.Def.Id + ":" + c.Rarity)));
+        }
+
+        bool IsCoinRoom(RoomPlan plan) =>
+            Run != null && Run.IsCrossing && plan != null && plan.Function == Function.Combat && plan.Reward == RewardCategory.None;
 
         void ClearFight()
         {
@@ -243,21 +767,26 @@ namespace Shards.Game.Flow
             _boot.Enemies.Clear();
             _boot.Projectiles.ClearAll();
             Run.Build.EnemiesAlive = false;
+            var room = Run.CurrentRoom;
             Run.CompleteRoom();
             _boot.Combat.Bus.Publish(new RoomClearedEvent());
-            if (Run.IsEnded) { Finish(); return; }
-            _boot.Flow.TransitionTo(FlowStateId.RoomCleared);
-            _menus.Banner(_boot.Localizer.Get("journey.field.clear"), 3f);
-            _boot.Flow.TransitionTo(FlowStateId.RoomReward);
-            var offer = Run.Reward;
-            if (offer != null && offer.HasUnclaimed)
+            if (!Run.IsEnded && IsCoinRoom(room) && _market != null)
             {
-                _sites.AddReward(() => { if (InControl && Run.Reward == offer) _loot.OpenReward(); });
-                Debug.Log($"[Shards] Reward {offer.Category} picks={offer.PicksAllowed} candidates=" +
-                    string.Join(",", offer.Candidates.Select(c => c.Def.Id + ":" + c.Rarity)));
+                string source = $"coin:L{room.Layer}-r{room.RoomIndex}-d{room.DoorIndex}";
+                if (_market.Credit(source, 12))
+                    Debug.Log($"[Shards] Coin +12 source={source} total={_market.Coins}");
+                else Debug.LogWarning($"[Shards] 币房入账被拒绝 source={source}");
             }
+            ObserveStory();
+            if (Run.IsEnded) { Finish(); return; }
+            if (_story == null) SaveCheckpoint();
+            _boot.Flow.TransitionTo(FlowStateId.RoomCleared);
+            _menus.Banner(_boot.Localizer.Get(Run.CurrentRoom.Function == Function.Boss ? "crossing.layer" : "journey.field.clear"), 3f);
+            _boot.Flow.TransitionTo(FlowStateId.RoomReward);
+            PlaceRewardSite();
             _boot.Flow.TransitionTo(FlowStateId.DoorChoice);
             OpenDoors();
+            PresentStoryCues();
         }
 
         internal void ReadInput()
@@ -275,7 +804,58 @@ namespace Shards.Game.Flow
         void Pause()
         {
             var run = Run;
-            _menus.Pause(_loot.OpenBuild, () => { if (Live && run == Run) run.Abandon(); });
+            _menus.Pause(_loot.OpenBuild, () => { if (Live && run == Run) run.Abandon(); },
+                Run?.IsCrossing == true ? SaveExit : null,
+                _story != null ? ShowStoryArchive : null);
+        }
+
+        void ShowSaveFailed(string key)
+        {
+            var run = Run;
+            _menus.SaveFailed(key, () => { if (Live && run == Run) SaveExit(); });
+        }
+
+        void SaveExit()
+        {
+            if (!Live || Run == null || !Run.IsCrossing) return;
+            try
+            {
+                string story = _story?.ExportState();
+                TradeLedger trade = CaptureTrade();
+                CrossingCheckpoint checkpoint;
+                if (Run.Phase == RunPhase.InRoom && _checkpoint != null && _checkpoint.RoomIndex == Run.CurrentRoom.RoomIndex)
+                    checkpoint = _checkpoint.WithStoryState(story, trade);
+                else
+                    checkpoint = CrossingCheckpoint.Capture(Run, _runId, story, trade);
+                var write = _save.Save(checkpoint, story);
+                if (write == ProgressWrite.Saved)
+                {
+                    _checkpoint = checkpoint;
+                    _savedState = StateKey();
+                    Debug.Log($"[Shards] SaveExit run={_runId} room={checkpoint.RoomIndex} phase={checkpoint.Phase}");
+                    Retire();
+                    Run = null;
+                    if (_boot.Flow.CanTransition(FlowStateId.MainMenu))
+                    {
+                        _boot.Flow.TransitionTo(FlowStateId.MainMenu);
+                        ShowMainMenu();
+                    }
+                    return;
+                }
+                if (write == ProgressWrite.Changed)
+                {
+                    try { _save.Open(); } catch (Exception error) { Debug.LogWarning($"[Shards] 重新读取失败: {error.Message}"); }
+                    ShowSaveFailed("journey.save.conflict");
+                    return;
+                }
+                ShowSaveFailed(write == ProgressWrite.Unavailable || write == ProgressWrite.Blocked
+                    ? "journey.save.unavailable" : "journey.save.failed");
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Shards] 保存退出失败: {error.Message}");
+                ShowSaveFailed("journey.save.failed");
+            }
         }
 
         // 在战斗和所有死亡订阅完成后才检查全灭。末击同帧归零优先判负，延迟爆裂由波次等待。
@@ -286,14 +866,17 @@ namespace Shards.Game.Flow
             {
                 if (!Run.IsEnded && Player.IsDead) Run.PlayerDied();
                 if (Run.IsEnded) { Finish(); return; }
+                SaveIfStateChanged();
+                Timing.Sample(Run, _loading, _loot.ChoosingReward, _boot.TimeControl.IsPaused);
                 if (_boot.TimeControl.IsPaused || dt <= 0f) return;
                 Run.Tick(dt);
                 if (_loading) return;
                 CheckBoundary(dt);
-                _wind.Tick(dt);
+                _wind?.Tick(dt);
+                _ink?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
-                if (Live) _hud.Refresh(Run, _wind.Direction, _wind.Forecast, _wind.WarningSeconds);
+                if (Live) _hud.Refresh(Run, _wind?.Direction ?? Vector3.zero, _wind?.Forecast ?? Vector3.zero, _wind?.WarningSeconds ?? 0f, InkStacks);
             }
             catch (Exception error) { Fail(error); }
         }
@@ -317,10 +900,13 @@ namespace Shards.Game.Flow
 
         void ReleaseRoom()
         {
+            DetachTrade();
             Waves?.Dispose();
             Waves = null;
             _sites?.Dispose();
             _sites = null;
+            _ink?.Dispose();
+            _ink = null;
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;
@@ -341,6 +927,12 @@ namespace Shards.Game.Flow
             _finished = true;
             _loading = false;
             _boot.Transitions.Abort();
+            DetachTrade();
+            try { _market?.EndRun(); }
+            catch (Exception error) { Debug.LogWarning($"[Shards] 结束交易失败: {error.Message}"); }
+            _market = null;
+            _menus.HideStory();
+            _shownCueId = null;
             _boot.Ui.CloseAllModals();
             _boot.Input.SetMode(InputMode.Ui);
             if (_loot != null)
@@ -370,20 +962,53 @@ namespace Shards.Game.Flow
 
         void Finish()
         {
+            Timing.Finish(Run);
+            ObserveStory();
+            if (_runId != null)
+            {
+                try
+                {
+                    var settled = _save.SaveSettled(_runId, Run.Outcome, _story?.ExportState());
+                    _pendingSettlement = settled != ProgressWrite.Saved;
+                }
+                catch (Exception error)
+                {
+                    _pendingSettlement = true;
+                    Debug.LogWarning($"[Shards] 结算保存失败: {error.Message}");
+                }
+            }
+            _savedState = null;
             var result = Run.Result;
             Debug.Log($"[Shards] Result {Run.Outcome} seed={Run.Seed} rooms={Run.RoomsReached} kills={Run.Kills} elapsed={Run.ElapsedSeconds:0.0}");
             Retire();
             _boot.Flow.TransitionTo(FlowStateId.Results);
-            _menus.ShowResult(result, Start, Menu);
+            _menus.ShowResult(result, () => Start(Run.IsCrossing), Menu, Run.IsCrossing);
             ResultShown?.Invoke(result);
+            PresentStoryCues();
         }
 
         void Menu()
         {
             if (_boot.Flow.Current != FlowStateId.Results) return;
+            if (_story != null && _story.IsRunEnded)
+            {
+                try { _story.VisitCamp(); }
+                catch (Exception error) { Debug.LogWarning($"[Shards] 营地迎接失败: {error.Message}"); }
+                PersistStory();
+            }
+            if (_pendingSettlement && Run != null)
+            {
+                try
+                {
+                    var settled = _save.SaveSettled(_runId, Run.Outcome, _story?.ExportState());
+                    _pendingSettlement = settled != ProgressWrite.Saved;
+                }
+                catch (Exception error) { Debug.LogWarning($"[Shards] 结算重试失败: {error.Message}"); }
+            }
             Run = null;
             _boot.Flow.TransitionTo(FlowStateId.MainMenu);
-            _menus.ShowMain(Start);
+            ShowMainMenu();
+            PresentStoryCues();
         }
 
         void Fail(Exception error)

@@ -214,10 +214,29 @@ namespace Shards.Core.Build
             get { return _reserve.Count >= ReserveLimit; }
         }
 
-        /// <summary>
-        /// 储备里超出容量的个数。只有替换武器时自动卸下的模组可能让储备暂时超出容量(模组不会因此丢失);
-        /// 超出期间储备按已满处理。
-        /// </summary>
+        /// <summary>换下武器时，必须先由玩家明确选择腾出的储备位数。</summary>
+        public int RequiredDiscards(WeaponInstance weapon)
+        {
+            return Math.Max(0, _reserve.Count + weapon.InstalledModCount - ReserveLimit);
+        }
+
+        internal bool MakeRoom(WeaponInstance weapon, IReadOnlyList<ModInstance> discards)
+        {
+            int required = RequiredDiscards(weapon);
+            if ((discards?.Count ?? 0) != required) return false;
+            if (required == 0) return true;
+
+            // 先校验全部实例再修改。重复、过期及已安装的选择都不能造成部分丢失。
+            var selected = new HashSet<ModInstance>();
+            foreach (var mod in discards)
+            {
+                if (!_reserve.Contains(mod) || !selected.Add(mod)) return false;
+            }
+            _reserve.RemoveAll(selected.Contains);
+            return true;
+        }
+
+        /// <summary>储备中超出容量的个数。</summary>
         public int ReserveOverflow
         {
             get { return Math.Max(0, _reserve.Count - ReserveLimit); }

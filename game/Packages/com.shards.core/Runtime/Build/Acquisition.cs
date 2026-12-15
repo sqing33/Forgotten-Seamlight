@@ -153,7 +153,7 @@ namespace Shards.Core.Build
         /// 模组:丢弃选中的模组,新模组进入它原来的位置(储备,或它所在的那个槽)。
         /// 选择无效时返回 <see cref="AcquireStatus.Rejected"/>,待决定项保持未处理。
         /// </summary>
-        public AcquireResult Replace(object existing)
+        public AcquireResult Replace(object existing, IReadOnlyList<ModInstance> discards = null)
         {
             if (IsResolved)
             {
@@ -165,7 +165,9 @@ namespace Shards.Core.Build
                 return AcquireResult.Rejected(Def, AcquireRejection.InvalidChoice);
             }
 
-            AcquireResult result = _build.ResolveReplace(this, existing);
+            if (Kind != ItemKind.Weapon && discards?.Count > 0)
+                return AcquireResult.Rejected(Def, AcquireRejection.InvalidChoice);
+            AcquireResult result = _build.ResolveReplace(this, existing, discards);
             if (result.Succeeded)
             {
                 IsResolved = true;

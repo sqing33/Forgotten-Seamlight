@@ -742,7 +742,8 @@ namespace Shards.Core.Tests.Run
                     RoomPlan room = sim.Step(seed % 3UL == 0UL ? DoorPolicy.Hardest : DoorPolicy.Random);
                     if (!sim.Run.IsEnded && sim.Run.Reward != null && sim.Run.Reward.IsChoice)
                     {
-                        Assert.That(sim.Run.Reward.Candidates.Count, Is.GreaterThanOrEqualTo(1), room.ToString());
+                        Assert.AreEqual(3, sim.Run.Reward.Candidates.Count, room.ToString());
+
                         Assert.IsTrue(sim.Run.Reward.HasUnclaimed);
                     }
                 }
@@ -750,32 +751,17 @@ namespace Shards.Core.Tests.Run
         }
 
         [Test]
-        public void 当前房间没领的奖励可能拿走最后一件时_这个类别不再标在下一次的门上()
+        public void 单槽技能多取不减少后续合法候选_遗物全持有则不出门()
         {
             RunSim sim = RunSim.Start(3UL);
             sim.Step(DoorPolicy.First);
             BuildHarness harness = sim.Harness;
-
-            // 装着一个主动技能:还能获得的主动技能只剩一个。
-            Assert.IsTrue(harness.Acquire("skill.shockwave").Succeeded);
-            Assert.AreEqual(1, RewardGenerator.CountEligible(harness.Build, RewardCategory.Skill));
-
-            var context = new DoorContext { Current = sim.Run.CurrentRoom, PlayerPower = 100f };
+            var context = new DoorContext { Current = sim.Run.CurrentRoom, PlayerPower = 100f,
+                PendingReward = RewardCategory.Skill, PendingPicks = 2 };
             Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
-
-            // 当前房间没领的奖励正好是主动技能:领了之后就没有可发的了,所以下一次的门不标主动技能。
-            context.PendingReward = RewardCategory.Skill;
-            context.PendingPicks = 1;
-            Assert.IsFalse(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
-            Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Boon));
-            Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Heal));
-            for (ulong seed = 1; seed <= 100; seed++)
-            {
-                foreach (RoomPlan door in RunPlanner.PlanDoors(Db(), new RunRandom(seed), harness.Build, context))
-                {
-                    Assert.AreNotEqual(RewardCategory.Skill, door.Reward);
-                }
-            }
+            Assert.IsTrue(harness.Acquire("skill.shockwave").Succeeded);
+            Assert.AreEqual(3, RewardGenerator.CountEligible(harness.Build, RewardCategory.Skill));
+            Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
 
             // 六件遗物都带上之后,遗物也不再出现在门上。
             foreach (RelicDef relic in Db().Relics.Items)
@@ -1112,7 +1098,109 @@ namespace Shards.Core.Tests.Run
             }, null);
         }
 
+        [Test]
+        public void 种子525_第二把史诗武器还没领时就排除只剩两种候选的武器门()
+        {
+            RunSim sim = RunSim.Start(525UL);
+            sim.Step(DoorPolicy.First);
+            Assert.AreEqual(Rarity.Epic, sim.Run.Reward.Candidates[2].Rarity);
+            Assert.AreEqual(AcquireStatus.NeedsDecision, sim.Run.Reward.Take(2).Status);
+            Assert.IsTrue(sim.Run.Reward.ResolveReplace(sim.Harness.Weapons.Slots[0]).Succeeded);
+
+            sim.Run.EnterDoor(1);
+            sim.Run.CompleteRoom();
+            Assert.AreEqual(3, sim.Run.Reward.Candidates.Count);
+            Assert.AreEqual(Rarity.Epic, sim.Run.Reward.Candidates[1].Rarity);
+            Assert.AreEqual(AcquireStatus.NeedsDecision, sim.Run.Reward.Take(1).Status);
+            Assert.IsTrue(sim.Run.Reward.ResolveReplace(sim.Harness.Weapons.Slots[1]).Succeeded);
+            Assert.AreEqual(2, RewardGenerator.CountEligible(sim.Build, RewardCategory.Weapon));
+            Assert.AreEqual(RewardCategory.Mod, sim.Run.Doors[0].Reward, Describe(sim.Run.Doors));
+            Assert.AreEqual(RewardCategory.Relic, sim.Run.Doors[1].Reward);
+            Assert.AreEqual(RoomFunction.Elite, sim.Run.Doors[2].Function);
+            Assert.AreEqual(RewardCategory.Boon, sim.Run.Doors[2].Reward);
+            sim.Run.EnterDoor(2);
+            sim.Run.CompleteRoom();
+            Assert.AreEqual(3, sim.Run.Reward.Candidates.Count);
+        }
+
         // ---------- dynamic-difficulty:高难门的回报 ----------
+
+        [TestCase(0, HardRewardBonus.RarityUp)]
+        [TestCase(2, HardRewardBonus.ExtraPick)]
+        public void 种子29_高难遗物门只在尚有抽取余地时提档(int thirdDoor, HardRewardBonus bonus)
+        {
+            RunSim sim = RunSim.Start(29UL);
+            for (int i = 0; i < 2; i++)
+            {
+                sim.Step(DoorPolicy.First);
+                sim.Claim(RewardPolicy.Best);
+            }
+
+            sim.Run.EnterDoor(thirdDoor);
+            sim.Run.CompleteRoom();
+            RoomPlan hard = sim.Run.Doors[2];
+            Assert.AreEqual(RoomFunction.Hard, hard.Function);
+            Assert.AreEqual(RewardCategory.Relic, hard.Reward);
+            Assert.AreEqual(bonus, hard.Bonus);
+            sim.Claim(RewardPolicy.Best);
+            sim.Run.EnterDoor(hard.DoorIndex);
+            sim.Run.CompleteRoom();
+            Assert.AreEqual(3, sim.Run.Reward.Candidates.Count);
+            Assert.AreEqual(bonus == HardRewardBonus.ExtraPick ? 2 : 1, sim.Run.Reward.PicksAllowed);
+        }
+
+        [Test]
+        public void 同档遗物不能提档_多取也要预留本房未领的两件()
+        {
+            ContentLoadResult result = LoadWithTable("relics.json", relics =>
+            {
+                foreach (JToken relic in relics)
+                {
+                    relic["rarity"] = "rare";
+                }
+            });
+            Assert.IsTrue(result.Ok, RunFixtures.Describe(result));
+            RunSim sim = RunSim.Start(result.Database, 29UL, 1UL);
+            for (int i = 0; i < 3; i++)
+            {
+                sim.Step(DoorPolicy.First);
+            }
+
+            var context = new DoorContext
+            {
+                Current = sim.Run.CurrentRoom,
+                PlayerPower = Expected(4) * 2f,
+                PendingReward = RewardCategory.Relic,
+                PendingPicks = 2,
+            };
+            List<RoomPlan> doors = RunPlanner.PlanDoors(result.Database, sim.Run.Random, sim.Build, context);
+            Assert.AreEqual(RewardCategory.Relic, doors[2].Reward);
+            Assert.AreEqual(HardRewardBonus.ExtraPick, doors[2].Bonus);
+            Assert.IsTrue(sim.Harness.Acquire(result.Database.Relics.Items[0].Id).Succeeded);
+            Assert.IsTrue(RunPlanner.IsOfferable(result.Database, sim.Build, context, RewardCategory.Relic));
+            Assert.IsTrue(sim.Harness.Acquire(result.Database.Relics.Items[1].Id).Succeeded);
+            Assert.IsFalse(RunPlanner.IsOfferable(result.Database, sim.Build, context, RewardCategory.Relic));
+        }
+
+        [Test]
+        public void 高难技能门待领后只剩三个候选时兑现多取()
+        {
+            float power = Expected(2) * 2f;
+            List<RoomPlan> doors = PlanAt(3UL, 1, power, null);
+            Assert.AreEqual(RewardCategory.Skill, doors[2].Reward);
+            Assert.AreEqual(RoomFunction.Hard, doors[2].Function);
+            Assert.AreNotEqual(HardRewardBonus.None, doors[2].Bonus);
+
+            List<RoomPlan> pending = PlanAt(3UL, 1, power, c =>
+            {
+                c.PendingReward = RewardCategory.Skill;
+                c.PendingPicks = 1;
+            });
+            Assert.AreEqual(RewardCategory.Skill, pending[2].Reward);
+            Assert.AreEqual(RoomFunction.Hard, pending[2].Function);
+            Assert.AreEqual(HardRewardBonus.ExtraPick, pending[2].Bonus);
+            Assert.AreEqual(Count(doors, RoomFunction.Elite), Count(pending, RoomFunction.Elite));
+        }
 
         [Test]
         public void 场景_门上标明回报()

@@ -15,6 +15,7 @@ namespace Shards.Core.Run
     /// </summary>
     public sealed class RoomPlan
     {
+        [Newtonsoft.Json.JsonConstructor]
         internal RoomPlan(int layer, int step, int roomIndex, int doorIndex, RoomFunction function, RoomCategory category, string templateId,
             RewardCategory reward, HardRewardBonus bonus, float playerPower, float expectedPower, EncounterPlan encounter, ulong seed)
         {
@@ -173,5 +174,8 @@ namespace Shards.Core.Run
         public RewardCategory PendingReward { get; set; }
 
         public int PendingPicks { get; set; }
+
+        /// <summary>洗字摊允许生成：当前合法模组池足以支撑一次完整新组，且之后仍有模组三选一。</summary>
+        public bool InkStallAllowed { get; set; } = true;
     }
 }

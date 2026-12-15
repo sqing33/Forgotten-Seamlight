@@ -17,6 +17,7 @@ namespace Shards.Game.Boot
         private string _error, _picture, _clickDetail;
         private bool _done, _success, _moved, _dodged, _swapped, _skill, _hurt, _dealt;
         private int _shots, _pictures, _room = -1, _wave = -1, _doorsRecorded = -1, _picks;
+        private int _bossPhase = -1;
         private float _nextReport;
         private Vector3 _entry;
         private double Elapsed => Time.realtimeSinceStartupAsDouble - _start;
@@ -32,7 +33,7 @@ namespace Shards.Game.Boot
             _replay = new StreamWriter(Path.Combine(_options.Directory, "replay.txt"), false) { AutoFlush = true };
             Application.logMessageReceived += OnLog;
             Log($"version={Application.version} build={Application.buildGUID} unity={Application.unityVersion} " +
-                $"mode={_options.Mode} seed={_boot.Options.Seed} god={_options.God} timeout={_options.Timeout} " +
+                $"mode={_options.Mode} fixedStep={_options.FixedStep} seed={_boot.Options.Seed} god={_options.God} timeout={_options.Timeout} " +
                 $"resolution={Screen.width}x{Screen.height}");
         }
 
@@ -85,16 +86,35 @@ namespace Shards.Game.Boot
                 _nextReport = (float)Elapsed + 3f;
                 Log(Status());
             }
+            if (_restarting && Journey.Run != null && Journey.Run != _run)
+            {
+                if (Journey.Run.Build == _run.Build || Journey.Run.Build.Context == _run.Build.Context || Journey.Run.IsEnded)
+                    throw new InvalidOperationException("Restart reused the previous run");
+                Log($"restart previous={_run.Seed} next={Journey.Run.Seed}");
+                _restarted = true;
+                _restarting = _cancelled = false;
+                _room = _wave = _doorsRecorded = _bossPhase = -1;
+                _run = null;
+            }
             if (_run == null && Journey.Run != null)
             {
                 _run = Journey.Run;
-                if (_run.Seed != unchecked((ulong)_boot.Options.Seed.Value)) throw new InvalidOperationException("Seed mismatch");
+                if (!_restarted && _run.Seed != unchecked((ulong)_boot.Options.Seed.Value)) throw new InvalidOperationException("Seed mismatch");
                 _replay.WriteLine($"seed={_run.Seed} mode={_options.Mode} god={_options.God}");
+                if (_options.Mode == "resume")
+                {
+                    if (!_run.IsCrossing) throw new InvalidOperationException("Resume loaded a non-crossing run");
+                    int marked = _run.Reward == null ? 0 : _run.Reward.Candidates.Count(c => c.IsTaken);
+                    if (marked != (_run.Reward?.PicksTaken ?? 0))
+                        throw new InvalidOperationException($"Resumed reward selection is inconsistent: taken={marked} picks={_run.Reward.PicksTaken}");
+                    Log($"resume room={_run.CurrentRoom.RoomIndex} phase={_run.Phase} picks={_run.Reward?.PicksTaken ?? -1} " +
+                        $"taken={string.Join(",", _run.Reward?.Candidates.Select((c, i) => c.IsTaken ? i : -1).Where(i => i >= 0) ?? Array.Empty<int>())} {Loadout()}");
+                }
                 if (_options.God) _run.Build.Player.Invincibility.Add(GodSource);
                 _boot.Enemies.Spawned += Spawned;
                 var bus = _run.Build.Context.Bus;
                 bus.Subscribe<AfterHitEvent>(Hit, this);
-                bus.Subscribe<DodgeStartedEvent>(e => { if (e.Unit == _run.Build.Player) { _dodged = true; Log("dodge"); } }, this);
+                bus.Subscribe<DodgeStartedEvent>(e => { if (e.Unit == _run.Build.Player) { _dodged = true; Log($"dodge game={_run.ElapsedSeconds:F3} hp={_run.Build.Player.Health} phase={_bossPhase + 1}"); } }, this);
                 bus.Subscribe<WeaponSwapCompletedEvent>(e => { _swapped = true; Log("swapped " + e.Held.Def.Id); }, this);
                 bus.Subscribe<ShotFiredEvent>(e => { if (e.Gun.Owner == _run.Build.Player && ++_shots == 1) Log("first shot"); }, this);
                 bus.Subscribe<WeaponSkillUsedEvent>(e => { _skill = true; Log("skill " + e.Weapon.Def.Id); }, this);
@@ -115,6 +135,12 @@ namespace Shards.Game.Boot
                 _replay.WriteLine(room);
                 Log($"{room} hp={Player.Health} {Loadout()}");
                 Picture("entry");
+            }
+            foreach (var actor in _boot.Enemies.Enemies)
+            {
+                if (!actor || !actor.IsBoss || _bossPhase == actor.PhaseIndex) continue;
+                _bossPhase = actor.PhaseIndex;
+                Log($"bossPhase={_bossPhase + 1} game={_run.ElapsedSeconds:F3} bossHp={actor.Unit.Health} hp={Player.Health}");
             }
             if (!_moved && Player.Controller.MoveInput.sqrMagnitude > 0f && Flat(Player.Position - _entry).magnitude > 0.25f)
             {
@@ -151,6 +177,13 @@ namespace Shards.Game.Boot
                 _replay.WriteLine(selection);
                 Log(selection);
             }
+            if (_options.Mode == "crossing-stop" && _stopCountdown < 0 && _run.Phase == RunPhase.RoomCleared
+                && _run.CurrentRoom.RoomIndex == 8 && _run.Reward != null && _run.Reward.PicksAllowed == 2
+                && _run.Reward.PicksTaken == 1 && _run.Reward.Candidates.Count(c => c.IsTaken) == 1)
+            {
+                _stopCountdown = 3;
+                Log($"stop-after-first-pick room={_run.CurrentRoom.RoomIndex} picks={_run.Reward.PicksTaken}/{_run.Reward.PicksAllowed} {Loadout()}");
+            }
         }
 
         private void Spawned(EnemyActor enemy)
@@ -168,7 +201,7 @@ namespace Shards.Game.Boot
             {
                 if (!_hurt) Picture("hurt");
                 _hurt = true;
-                Log($"hurt={evt.Result.HealthLost} remaining={evt.Hit.Target.Health}");
+                Log($"hurt={evt.Result.HealthLost} remaining={evt.Hit.Target.Health} game={_run.ElapsedSeconds:F3} phase={_bossPhase + 1} action={evt.Hit.Action}");
             }
             else if (evt.Hit.Attacker == _run.Build.Player && evt.Hit.Target.Faction == Faction.Enemy)
             {
@@ -232,12 +265,17 @@ namespace Shards.Game.Boot
             }
         }
 
-        private void StopRecording()
+        private void DetachRun()
         {
-            Application.logMessageReceived -= OnLog;
             if (_boot != null && _boot.Enemies != null) _boot.Enemies.Spawned -= Spawned;
             _run?.Build.Context.Bus.UnsubscribeSource(this);
             if (_options.God) _run?.Build.Player.Invincibility.Remove(GodSource);
+        }
+
+        private void StopRecording()
+        {
+            Application.logMessageReceived -= OnLog;
+            DetachRun();
             _progress?.Dispose();
             _replay?.Dispose();
         }

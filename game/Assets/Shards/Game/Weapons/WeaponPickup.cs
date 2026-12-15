@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Shards.Core.Build;
 using Shards.Core.Data;
 using Shards.Core.Weapons;
 using Shards.Game.Interaction;
@@ -147,7 +148,7 @@ namespace Shards.Game.Weapons
         }
 
         /// <summary>用地上这把武器替换掉携带中的一把;被换下来的武器在原地变成新的可拾取物。</summary>
-        public WeaponInstance ReplaceExisting(WeaponInstance existing)
+        public WeaponInstance ReplaceExisting(WeaponInstance existing, IReadOnlyList<ModInstance> discards = null)
         {
             if (!IsAvailable || existing == null || !existing.IsCarried || existing.Build != Weapon.Build)
             {
@@ -155,7 +156,8 @@ namespace Shards.Game.Weapons
             }
 
             // Replace 同步发布 WeaponDroppedEvent。订阅方在 Consume 注销前可读取这个物体的落点。
-            var dropped = Weapon.Build.Weapons.Replace(existing, Weapon);
+            var dropped = Weapon.Build.Weapons.Replace(existing, Weapon, discards);
+            if (dropped == null) return null;
             Consume();
             return dropped;
         }

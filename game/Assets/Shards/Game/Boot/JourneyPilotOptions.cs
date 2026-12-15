@@ -7,14 +7,16 @@ using Shards.Core.Run;
 
 namespace Shards.Game.Boot
 {
-    /// <summary>独立版: -shardsPilot [full|two|death|abandon|high|low|exit] -shardsSeed 42 -shardsPilotDir PATH
+    /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|again|high|low|exit|crossing|crossing-stop|resume] -shardsSeed 42 -shardsPilotDir PATH
     /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0]。门按战斗房编号,从首战清房后开始,下标从 0 起。</summary>
     public sealed class JourneyPilotOptions
     {
         public string Mode { get; private set; }
+        public bool FixedStep { get; private set; }
         public string Directory { get; private set; }
         public int Timeout { get; private set; }
         public bool God { get; private set; }
+        public bool IsCrossingMode => Mode == "crossing" || Mode == "crossing-stop" || Mode == "resume";
         private readonly List<int> _doors = new List<int>();
 
         public static JourneyPilotOptions Parse(IReadOnlyList<string> args)
@@ -26,10 +28,10 @@ namespace Shards.Game.Boot
             var god = LaunchOptions.HasFlag(args, "-shardsGod");
             switch (mode)
             {
-                case "exit": case "two": case "death": case "abandon":
+                case "again": case "defend": case "exit": case "two": case "death": case "abandon":
                     if (god) throw new ArgumentException("-shardsGod conflicts with " + mode);
                     break;
-                case "full": case "high": case "low": break;
+                case "full": case "high": case "low": case "crossing": case "crossing-stop": case "resume": break;
 #if UNITY_EDITOR
                 case "leave": break;
 #endif
@@ -43,7 +45,7 @@ namespace Shards.Game.Boot
             var timeout = LaunchOptions.HasFlag(args, "-shardsTimeout") ? LaunchOptions.GetValue(args, "-shardsTimeout") : "600";
             if (!int.TryParse(timeout, NumberStyles.None, CultureInfo.InvariantCulture, out var seconds) || seconds < 1)
                 throw new ArgumentException("Invalid -shardsTimeout (seconds)");
-            var options = new JourneyPilotOptions { Mode = mode, Directory = Path.GetFullPath(path), God = god, Timeout = seconds };
+            var options = new JourneyPilotOptions { FixedStep = LaunchOptions.HasFlag(args, "-shardsFixedStep"), Mode = mode, Directory = Path.GetFullPath(path), God = god, Timeout = seconds };
             if (LaunchOptions.HasFlag(args, "-shardsDoors"))
             {
                 foreach (var token in (LaunchOptions.GetValue(args, "-shardsDoors") ?? "").Split(','))

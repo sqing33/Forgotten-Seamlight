@@ -19,6 +19,7 @@ namespace Shards.Game.Rooms
         private readonly Site[] _doors;
         private Site _reward;
         private Site _rest;
+        private Site _trade;
         private bool _sealed;
         private bool _disposed;
 
@@ -58,8 +59,10 @@ namespace Shards.Game.Rooms
 
         public void AddReward(Action interact) => _reward = AddSpot(false, "interact.reward.claim", interact);
         public void AddRest(Action interact) => _rest = AddSpot(true, "interact.rest.heal", interact);
+        public void AddTrade(Action interact) => _trade = AddSpot(false, "interact.trade.browse", interact);
         public void RemoveReward() => Remove(ref _reward);
         public void RemoveRest() => Remove(ref _rest);
+        public void RemoveTrade() => Remove(ref _trade);
 
         public void Dispose()
         {
@@ -68,6 +71,7 @@ namespace Shards.Game.Rooms
             for (var i = 0; i < _doors.Length; i++) Remove(ref _doors[i]);
             RemoveReward();
             RemoveRest();
+            RemoveTrade();
             _visuals.Dispose();
         }
 
@@ -80,7 +84,7 @@ namespace Shards.Game.Rooms
         {
             CheckRoom();
             if (interact == null) throw new ArgumentNullException(nameof(interact));
-            if (_reward != null || _rest != null) throw new InvalidOperationException("奖励点已经被占用。");
+            if (_reward != null || _rest != null || _trade != null) throw new InvalidOperationException("奖励点已经被占用。");
             var point = _room.RewardSpot;
             return Register(_visuals.Spot(point, rest), point, point, prompt, interact, null);
         }

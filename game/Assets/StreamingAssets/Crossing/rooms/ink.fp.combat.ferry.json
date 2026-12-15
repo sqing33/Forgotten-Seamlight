@@ -1,0 +1,43 @@
+{
+  "id": "ink.fp.combat.ferry",
+  "description": "双砚渡。中央低岸直对两砚间的诱饵道，贴砚可过角，沿外坡可换边。两端均可下坡回到北岸奖励点。",
+  "world": "world.ink",
+  "viewMode": "firstPerson",
+  "function": "combat",
+  "arena": { "size": [36, 34], "wallHeight": 6 },
+  "cover": [
+    { "center": [-5, 0], "size": [4, 6], "height": 2.3 },
+    { "center": [5, 0], "size": [4, 6], "height": 2.3 },
+    { "center": [-6, 10], "size": [2, 2], "height": 1.3 },
+    { "center": [6, 10], "size": [2, 2], "height": 1.3 }
+  ],
+  "platforms": [
+    { "center": [-12.5, 0], "size": [5, 10], "height": 1.5 },
+    { "center": [12.5, 0], "size": [5, 10], "height": 1.5 }
+  ],
+  "ramps": [
+    { "center": [-12.5, -8], "size": [4, 6], "rise": 1.5, "yaw": 0 },
+    { "center": [-12.5, 8], "size": [4, 6], "rise": 1.5, "yaw": 180 },
+    { "center": [12.5, -8], "size": [4, 6], "rise": 1.5, "yaw": 0 },
+    { "center": [12.5, 8], "size": [4, 6], "rise": 1.5, "yaw": 180 }
+  ],
+  "playerSpawn": { "position": [0, 0, -14], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [0, 0, 6], "tags": ["ground"] },
+    { "position": [0, 0, 11], "tags": ["ground"] },
+    { "position": [-5, 0, 6], "tags": ["ground"] },
+    { "position": [5, 0, 6], "tags": ["ground"] },
+    { "position": [-12.5, 1.5, 0], "tags": ["elevated"] },
+    { "position": [12.5, 1.5, 0], "tags": ["elevated"] },
+    { "position": [-9, 0, 13], "tags": ["ground"] },
+    { "position": [9, 0, 13], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -17] },
+    { "role": "exit", "position": [-8, 17] },
+    { "role": "exit", "position": [8, 17] },
+    { "role": "exit", "position": [0, 17] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 8]
+}

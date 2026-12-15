@@ -312,7 +312,7 @@ namespace Shards.Core.Build
         }
 
         /// <summary>玩家在待决定项里选了一件现有物品来替换。</summary>
-        internal AcquireResult ResolveReplace(PendingAcquisition pending, object existing)
+        internal AcquireResult ResolveReplace(PendingAcquisition pending, object existing, IReadOnlyList<ModInstance> discards)
         {
             switch (pending.Kind)
             {
@@ -324,7 +324,8 @@ namespace Shards.Core.Build
                         return AcquireResult.Rejected(pending.Def, AcquireRejection.InvalidChoice);
                     }
 
-                    Weapons.Replace(weapon, pending.Weapon);
+                    if (Weapons.Replace(weapon, pending.Weapon, discards) == null)
+                        return AcquireResult.Rejected(pending.Def, AcquireRejection.InvalidChoice);
                     return AcquireResult.Replaced(pending.Def, pending.Weapon, weapon);
                 }
 

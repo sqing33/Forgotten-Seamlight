@@ -86,3 +86,16 @@
 ## Workflow follow-up
 
 - 归档仅在实施及签收之后进行。原 P1 按其自身条件独立处理，后续变更在对应实现与主规格同步时同提交归档。未进入发行清单的世界或扩展武器继续保留后续标记。
+
+## 整合进展记录（2026-12-16 · 工作树 feat/auto-20261215-0b5b0eaa）
+
+以下只记录本轮整合实际落地与验证的范围，未勾选的任务仍以原验证原文为准：
+
+- 2.3 两层计划和随机流：核心 `CrossingRoute` 已有两层 18 房路线、三门与无敌人布局编排，`CrossingRouteTests` 与 `CrossingCheckpointTests` 在核心 dotnet 590 项中通过；未单独验证“故意无解目录”整项验收。
+- 2.6 第二层首领与首层奖励：水墨首领房沿用现有首领模型，未制作两界首领独立美术资产；首层奖励只发一次由 `CrossingCheckpointTests` 与 `JourneyCrossingTests` 的结算去重覆盖。
+- 2.7 局号、房初快照和基础恢复：`ProgressStore`（storageVersion 2 信封）与 `CrossingCheckpoint` 接入控制器，`JourneyCrossingTests` 覆盖缺档、有效断点、备份确认恢复、旧档归档恢复、未知版本拒读、存储不可用重试与保存失败重试；未覆盖全部“错误配置不给空场”反例。
+- 3.2 局内币、商店库存与事件：`RunMarket`、`TradeVisit`、`TradePanel` 接入，43 条 `trade.*` 键并入共享 `zh-Hans.json`；`JourneyCrossingTests` 覆盖币房来源去重入账、洗字摊买重掷与布条摊开、离摊后断点持久化；五种商品与余额不足、满栏取消等由 `RunMarketTests` 与 `TradePanelTests` 覆盖。
+- 3.6 扩展保存退出：控制器级测试覆盖战斗中保存退出失败重试、首层首领处保存退出后新会话续玩至通关并只结算一次；复活后、重掷、替换、购买、领奖和过层处逐一重启未在独立包实跑。
+- 3.7 存档版本说明及迁移样本：`ProgressStoreTests` 与 `JourneyCrossingTests` 覆盖主档损坏、备份恢复、旧档保留、未知版本拒读与不可写；尚未形成独立迁移说明文档。
+- 6.1 键鼠重绑与手柄全程：未实现，保持未勾选。
+

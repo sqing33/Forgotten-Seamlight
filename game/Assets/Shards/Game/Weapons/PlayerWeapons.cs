@@ -106,6 +106,7 @@ namespace Shards.Game.Weapons
             _subscriptions.Subscribe<AttackPhaseChangedEvent>(OnAttackPhaseChanged);
             _subscriptions.Subscribe<AttackEndedEvent>(OnAttackEnded);
             _subscriptions.Subscribe<HeldWeaponChangedEvent>(OnHeldWeaponChanged);
+            _subscriptions.Subscribe<DashRequest>(OnDash);
 
             // 挥砍动作、刀光与命中反馈跟着武器运行时走:它们只看武器和结算事件,不判断视角档位(design.md D6、D9)。
             _presenter = gameObject.AddComponent<MeleeWeaponPresenter>();
@@ -253,6 +254,18 @@ namespace Shards.Game.Weapons
             {
                 Build.Skills.TryUse(1);
             }
+        }
+
+        private void OnDash(DashRequest request)
+        {
+            if (!ReferenceEquals(request.Owner, _character.Unit))
+            {
+                return;
+            }
+
+            // 一次走完,由角色马达处理碰撞和活动空间约束,结束后不保留突进速度。
+            var direction = AttackPose.FromActor(_character.Combat).PlanarDirection;
+            _character.Controller.BeginForcedMove(direction, request.Distance, DashSkillBehavior.BehaviorId).End(true);
         }
 
         private void OnDisable()

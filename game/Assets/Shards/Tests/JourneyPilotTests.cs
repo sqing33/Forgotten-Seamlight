@@ -18,12 +18,26 @@ namespace Shards.Tests
             Assert.That(JourneyPilotOptions.Parse(new[] { "-shardsGod", "-shardsSeed", "17" }), Is.Null);
         }
 
+        [Test]
+        public void ClockOverrideNeedsAnExplicitPilotAndFlag()
+        {
+            Assert.That(JourneyPilotOptions.Parse(new[] { "-shardsFixedStep" }), Is.Null);
+            const string args = "-shardsPilot defend -shardsSeed 3 -shardsPilotDir evidence";
+            Assert.That(JourneyPilotOptions.Parse(args.Split(' ')).FixedStep, Is.False);
+            Assert.That(JourneyPilotOptions.Parse((args + " -shardsFixedStep").Split(' ')).FixedStep, Is.True);
+        }
+
+        [TestCase("defend", false)]
         [TestCase("full", false)]
         [TestCase("high", true)]
         [TestCase("low", true)]
         [TestCase("two", false)]
         [TestCase("death", false)]
         [TestCase("abandon", false)]
+        [TestCase("again", false)]
+        [TestCase("crossing", true)]
+        [TestCase("crossing-stop", true)]
+        [TestCase("resume", true)]
         public void OnlyExplicitGodFlagEnablesProtection(string mode, bool god)
         {
             var options = JourneyPilotOptions.Parse(new[] { "-shardsPilot", mode, "-shardsSeed", "17",
@@ -47,6 +61,8 @@ namespace Shards.Tests
         [TestCase("-shardsPilot -shardsPilotDir evidence")]
         [TestCase("-shardsPilot two -shardsSeed 42 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot death -shardsSeed 42 -shardsPilotDir evidence -shardsGod")]
+        [TestCase("-shardsPilot defend -shardsSeed 3 -shardsPilotDir evidence -shardsGod")]
+        [TestCase("-shardsPilot again -shardsSeed 3 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot unknown -shardsSeed 42 -shardsPilotDir evidence")]
         [TestCase("-shardsPilot -shardsSeed 42 -shardsPilotDir evidence -shardsTimeout 0")]
         [TestCase("-shardsPilot -shardsSeed 42 -shardsPilotDir evidence -shardsDoors 3")]

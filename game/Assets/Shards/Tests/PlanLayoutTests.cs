@@ -11,6 +11,21 @@ namespace Shards.Tests
     public sealed class PlanLayoutTests : SimulatedInputTestBase
     {
         [UnityTest]
+        public IEnumerator CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone()
+        {
+            var single = Bootstrap.Combat.Content;
+            Assert.That(single.Worlds.Contains("world.ink"), Is.False);
+            Assert.That(single.Enemies.Contains("enemy.ink_shadow"), Is.False);
+            var two = Shards.Game.Combat.GameContent.LoadCrossing(Shards.Game.Combat.GameContent.DefaultDataDirectory).Database;
+            Assert.That(two.Worlds.Get("world.ink").Allows(Shards.Core.Difficulty.ViewMode.TopDown2D), Is.False);
+            Assert.That(two.Enemies.Get("enemy.boss.ink_tide").IsBoss, Is.True);
+            var ex = Assert.Throws<System.InvalidOperationException>(() => Bootstrap.Layouts.BindCrossing(two, Bootstrap.RoomTemplates));
+            Assert.That(ex.Message, Does.Contain("pastoral.td2d.start.yard"));
+            Assert.That(single.Enemies.Contains("enemy.boss.ink_tide"), Is.False);
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator AllRegisteredPlansHaveLayouts()
         {
             var plans = Bootstrap.Combat.Content.RoomTemplates.Items;

@@ -34,7 +34,11 @@ namespace Shards.Game.UI
             SetSymbol(direction, FieldSymbol.Arrow);
             SetSymbol(Add(row, "fh-symbol", "fh-gold"), FieldHudSymbols.Reward(plan));
             var title = Caption(row, UiTheme.HeadingClass, "fh-door-title");
-            var key = plan.Reward == RewardCategory.None ? RoomFunctions.NameKey(plan.Function) : RewardCategories.NameKey(plan.Reward);
+            var key = plan.Reward != RewardCategory.None ? RewardCategories.NameKey(plan.Reward)
+                : plan.Function == RoomFunction.Shop ? "trade.market"
+                : plan.Function == RoomFunction.Event ? "trade.stall"
+                : plan.Function == RoomFunction.Combat ? "room.function.coin"
+                : RoomFunctions.NameKey(plan.Function);
             if (plan.Function == RoomFunction.Elite)
                 _ui.Text.Set(title, "hud.eliteDoor", new LocArgs { ["reward"] = _boot.Localizer.Get(key) });
             else _ui.Text.Set(title, key);

@@ -15,6 +15,8 @@ namespace Shards.Game.Rooms
         Combat = 1,
         Rest = 2,
         Boss = 3,
+        Shop = 4,
+        Event = 5,
     }
 
     /// <summary>门位的角色:玩家进来的入口,或通往下一个房间的出口。</summary>

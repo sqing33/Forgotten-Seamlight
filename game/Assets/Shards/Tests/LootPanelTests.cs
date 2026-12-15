@@ -152,15 +152,24 @@ namespace Shards.Tests
         }
 
         [UnityTest]
-        public IEnumerator SkillPool_OnlyEligibleCandidateIsShown_FullSlotRequiresConfirmation()
+        public IEnumerator SkillPool_ThreeDistinctAlternatives_CancelThenReplaceFullSlot()
         {
             var run = StartRun(20);
             var old = run.Build.AcquireSkill(Combat.Content.Skills.Items[0]).Item;
             run.CompleteRoom();
             using var panels = new LootPanels(Bootstrap, run);
             panels.OpenReward();
-            Assert.That(run.Reward.Candidates, Has.Count.EqualTo(1));
-            Assert.That(Ui.TopModal.Root.Q<Button>("loot-pick-1"), Is.Null);
+            var ids = run.Reward.Candidates.Select(c => c.Def.Id).ToArray();
+            Assert.That(ids.Distinct().Count(), Is.EqualTo(3));
+            Assert.That(ids, Has.No.Member(Combat.Content.Skills.Items[0].Id));
+            for (var i = 0; i < 3; i++)
+            {
+                Assert.That(HasLine(Ui, run.Reward.Candidates[i].Def.NameKey), Is.True);
+                Click(Ui, "loot-pick-" + i);
+                Click(Ui, "loot-cancel");
+                Assert.That(run.Reward.PicksTaken, Is.Zero);
+                Assert.That(run.Build.Skills.Get(0), Is.SameAs(old));
+            }
             Click(Ui, "loot-pick-0");
             Assert.That(run.Build.Skills.Get(0), Is.SameAs(old));
             Click(Ui, "loot-replace-0");
@@ -235,6 +244,52 @@ namespace Shards.Tests
         }
 
         [UnityTest]
+        public IEnumerator ExtraPick_BothDroppedWeaponsCanBeFocusedAndExchangedIndependently()
+        {
+            var run = StartRun(127);
+            using var panels = new LootPanels(Bootstrap, run);
+            run.CompleteRoom();
+            panels.OpenReward();
+            int cloak = run.Reward.Candidates.ToList().FindIndex(c => c.Def.Id == "relic.rime_cloak");
+            Assert.That(cloak, Is.Not.Negative);
+            Click(Ui, "loot-pick-" + cloak);
+            run.EnterDoor(0);
+            run.CompleteRoom();
+            panels.OpenReward();
+            Click(Ui, "loot-skip");
+            run.EnterDoor(2);
+            run.CompleteRoom();
+            Assert.That(run.Reward.Category, Is.EqualTo(RewardCategory.Weapon));
+            Assert.That(run.Reward.Bonus, Is.EqualTo(HardRewardBonus.ExtraPick));
+            var old = run.Build.Weapons.Slots.ToArray();
+            panels.OpenReward();
+            for (int i = 0; i < 2; i++)
+            {
+                Click(Ui, "loot-pick-" + i);
+                Click(Ui, "loot-replace-" + i);
+            }
+            Assert.That(run.Reward.PicksTaken, Is.EqualTo(2));
+            var drops = Bootstrap.Interactions.Items.OfType<WeaponPickup>().ToArray();
+            Assert.That(drops.Length, Is.EqualTo(2));
+            Assert.That((drops[0].InteractionPoint - drops[1].InteractionPoint).magnitude, Is.GreaterThan(0.75f));
+            for (int i = 0; i < 2; i++)
+            {
+                var drop = drops.Single(p => p != null && p.Weapon == old[i]);
+                var point = drop.transform.position;
+                Player.Teleport(point);
+                yield return WaitFrames(2);
+                Assert.That(Player.Interactor.Current, Is.SameAs(drop));
+                drop.Interact(Player.Interactor);
+                Click(Ui, "loot-replace-" + i);
+                Assert.That(run.Build.Weapons.Slots[i], Is.SameAs(old[i]));
+                Assert.That(Bootstrap.Interactions.Items.OfType<WeaponPickup>().Single(p =>
+                    p.Weapon == run.Reward.Candidates[i].Weapon).transform.position, Is.EqualTo(point));
+            }
+            WeaponPickup.ClearRoom();
+            Assert.That(Bootstrap.Interactions.Items.OfType<WeaponPickup>(), Is.Empty);
+        }
+
+        [UnityTest]
         public IEnumerator ExtraPick_KeepsOriginalIndicesUntilLastChoice_UpgradeOnlyOnce()
         {
             var run = StartRun(32);
@@ -259,6 +314,62 @@ namespace Shards.Tests
             Assert.That(offer.PicksTaken, Is.EqualTo(2));
             Assert.That(closed, Is.EqualTo(1));
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator FullReserve_RewardAndGroundSwap_RequireExplicitDiscardOrCancel()
+        {
+            var run = StartRun(34);
+            var mods = run.Build.Mods;
+            var inventory = run.Build.Weapons;
+            var original = inventory.Slots[1];
+            var returned = GiveMod("mod.split");
+            Assert.That(mods.Install(returned, original, 0), Is.EqualTo(ModChangeResult.Ok));
+            for (int i = 0; i < mods.ReserveLimit; i++) GiveMod("mod.split");
+            var before = mods.Reserve.ToArray();
+            run.CompleteRoom();
+            using var panels = new LootPanels(Bootstrap, run);
+            panels.OpenReward();
+            Click(Ui, "loot-pick-0");
+            Click(Ui, "loot-replace-1");
+            Assert.That(HasLine(Ui, "loot.reserveChoice"), Is.True);
+            Assert.That(Ui.TopModal.Root.Q<Button>("loot-discard-confirm").enabledInHierarchy, Is.False);
+            Click(Ui, "loot-discard-0");
+            Click(Ui, "loot-cancel");
+            Assert.That(run.Reward.PicksTaken, Is.Zero);
+            Assert.That(run.Reward.Pending, Is.Null);
+            Assert.That(mods.Reserve, Is.EqualTo(before));
+            Assert.That(original.GetMod(0), Is.SameAs(returned));
+            Assert.That(inventory.DroppedInRoom, Is.Empty);
+            Click(Ui, "loot-pick-0");
+            Click(Ui, "loot-replace-1");
+            Click(Ui, "loot-discard-0");
+            Click(Ui, "loot-discard-0");
+            Click(Ui, "loot-discard-1");
+            Click(Ui, "loot-discard-confirm");
+            Assert.That(run.Reward.PicksTaken, Is.EqualTo(1));
+            Assert.That(mods.Reserve, Is.EquivalentTo(new[] { before[0], before[2], before[3], returned }));
+            var newWeapon = inventory.Slots[1];
+            Assert.That(mods.Install(returned, newWeapon, 0), Is.EqualTo(ModChangeResult.Ok));
+            var last = GiveMod("mod.split");
+            yield return WaitFrames(2);
+            var drop = Bootstrap.Interactions.Items.OfType<WeaponPickup>().Single();
+            Assert.That(Player.Interactor.Current, Is.SameAs(drop));
+            drop.Interact(Player.Interactor);
+            Click(Ui, "loot-replace-1");
+            Click(Ui, "loot-cancel");
+            Assert.That(drop.IsAvailable, Is.True);
+            Assert.That(newWeapon.GetMod(0), Is.SameAs(returned));
+            drop.Interact(Player.Interactor);
+            Click(Ui, "loot-replace-1");
+            Click(Ui, "loot-discard-3");
+            Click(Ui, "loot-discard-confirm");
+            Assert.That(inventory.Slots[1], Is.SameAs(original));
+            Assert.That(mods.Reserve.Contains(last), Is.False);
+            Assert.That(mods.Reserve.Contains(returned), Is.True);
+            Assert.That(mods.Reserve.Count, Is.EqualTo(mods.ReserveLimit));
+            Assert.That(Bootstrap.Interactions.Items.OfType<WeaponPickup>().Single().Weapon, Is.SameAs(newWeapon));
+            WeaponPickup.ClearRoom();
         }
 
         [UnityTest]

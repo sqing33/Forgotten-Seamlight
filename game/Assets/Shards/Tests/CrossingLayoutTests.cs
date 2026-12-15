@@ -1,0 +1,143 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using Shards.Game.Rooms;
+using Shards.Game.Views;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace Shards.Tests
+{
+    public sealed class CrossingLayoutTests : GameplayTestBase
+    {
+        // 只用待测房间的碰撞体和导航网格，不搭 TestArena。
+        protected override IEnumerator OnSceneReady() { yield break; }
+
+        private Room Build(string id) => CrossingLayouts.Resolve(id).Build(
+            new RoomBuildContext { Config = Bootstrap.Tuning.Rooms });
+
+        [TestCase("pastoral.td2d.start.yard", ViewModeId.TopDown2D, RoomFunction.Start)]
+        [TestCase("pastoral.td2d.rest.well", ViewModeId.TopDown2D, RoomFunction.Rest)]
+        [TestCase("ink.ots.combat.bay", ViewModeId.OverTheShoulder, RoomFunction.Combat)]
+        [TestCase("ink.ots.combat.bridge", ViewModeId.OverTheShoulder, RoomFunction.Combat)]
+        [TestCase("ink.fp.combat.gallery", ViewModeId.FirstPerson, RoomFunction.Combat)]
+        [TestCase("ink.fp.combat.ferry", ViewModeId.FirstPerson, RoomFunction.Combat)]
+        [TestCase("ink.fp.boss.pool", ViewModeId.FirstPerson, RoomFunction.Boss)]
+        public void BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(string id, ViewModeId mode, RoomFunction function)
+        {
+            Assert.That(Bootstrap.RoomTemplates.Templates.Count, Is.EqualTo(9));
+            Assert.That(Bootstrap.RoomTemplates.Find(id), Is.Null);
+            using var room = Build(id);
+            Assert.That(room.TemplateId, Is.EqualTo(id));
+            Assert.That(room.World, Is.EqualTo(mode == ViewModeId.TopDown2D ? "world.pastoral" : "world.ink"));
+            Assert.That(room.Function, Is.EqualTo(function));
+            Assert.That(room.Exits.Count, Is.EqualTo(function == RoomFunction.Combat ? 3 : 1));
+            var issues = RoomValidator.Validate(room, Bootstrap.Tuning.Rooms);
+            Assert.That(issues, Is.Empty, RoomTestSupport.Describe(issues));
+
+            SpawnPlayer(Views, room.PlayerSpawn, room.PlayerSpawnYaw);
+            Views.Enter(room.ViewMode, room.CreateViewContext(Player));
+            Assert.That(Views.Current.Id, Is.EqualTo(mode));
+            Assert.That(Bootstrap.Displacement.AllowsVerticalMotion, Is.EqualTo(mode != ViewModeId.TopDown2D));
+            using var sites = new RiftSites(Bootstrap, room);
+            sites.SealEntrance();
+            if (function == RoomFunction.Rest) sites.AddRest(() => { });
+            if (mode == ViewModeId.TopDown2D)
+            {
+                Assert.That(room.EnemySpawns, Is.Empty);
+                Assert.That(room.WindFlags, Is.Not.Empty);
+                return;
+            }
+
+            Assert.That(room.WindFlags, Is.Empty);
+            Bootstrap.Enemies.BindRoom(room);
+            try
+            {
+                // 用已有敌人验证锚点能实际生成并绑定导航，不依赖样局编组或水墨敌人。
+                foreach (var spawn in room.EnemySpawns)
+                {
+                    var enemyId = spawn.HasTag(RoomSpawnTags.Boss) ? "enemy.boss.scarecrow" :
+                        spawn.HasTag(RoomSpawnTags.Elevated) ? "enemy.shooter" : "enemy.chaser";
+                    var enemy = Bootstrap.Enemies.Spawn(enemyId, spawn.Position);
+                    Assert.That(enemy.Navigator.UsesNavMesh, Is.True, spawn.Position.ToString());
+                    Assert.That(Vector3.Distance(enemy.Position, spawn.Position), Is.LessThan(0.05f));
+                }
+            }
+            finally
+            {
+                Bootstrap.Enemies.Clear();
+            }
+        }
+
+        [Test]
+        public void Bay_WestCoverBlocksSightButLeavesAnOuterRetreat()
+        {
+            using var room = Build("ink.ots.combat.bay");
+            Assert.That(room.EnemySpawns[0].Position.z, Is.Positive);
+            Assert.That(room.EnemySpawns[1].HasTag(RoomSpawnTags.Elevated), Is.True);
+            Assert.That(room.EnemySpawns.All(s => s.Position.x > -8.5f), Is.True);
+            Assert.That(Physics.Linecast(new Vector3(-6, 1.6f, -5), new Vector3(-6, 1.6f, 7)), Is.True);
+            AssertClearPath(room, new Vector3(-12, 0, -6), new Vector3(-12, 0, 8));
+            AssertClearPath(room, room.PlayerSpawn, room.EnemySpawns[0].Position);
+        }
+
+        [Test]
+        public void Bridge_CentralBreakForcesADetourAndRecoversNearby()
+        {
+            using var room = Build("ink.ots.combat.bridge");
+            Assert.That(room.EnemySpawns[0].Position.y, Is.GreaterThan(room.PlayerSpawn.y));
+            Assert.That(room.EnemySpawns[1].HasTag(RoomSpawnTags.Ground), Is.True);
+            Assert.That(Physics.Linecast(room.PlayerSpawn + Vector3.up, room.RewardSpot + Vector3.up), Is.True);
+            AssertClearPath(room, new Vector3(-12, 0, 9), new Vector3(14, 0, 9));
+            AssertClearPath(room, new Vector3(-12, 0, -12), new Vector3(14, 0, -12));
+            var fallen = new Vector3(0, room.FallPlaneHeight - 1, 0);
+            Assert.That(room.IsOutOfBounds(fallen), Is.True);
+            var recovered = room.NearestValidPosition(fallen);
+            Assert.That(recovered.magnitude, Is.LessThan(5f));
+            Assert.That(room.IsReachable(recovered, room.PlayerSpawn), Is.True);
+        }
+
+        [TestCase("ink.fp.combat.gallery")]
+        [TestCase("ink.fp.combat.ferry")]
+        [TestCase("ink.fp.boss.pool")]
+        public void FirstPerson_SeesOpeningTargetAndCanSidestep(string id)
+        {
+            using var room = Build(id);
+            var target = room.EnemySpawns[0];
+            var forward = Quaternion.Euler(0, room.PlayerSpawnYaw, 0) * Vector3.forward;
+            Assert.That(Vector3.Dot(forward, (target.Position - room.PlayerSpawn).normalized), Is.GreaterThan(0.99f));
+            var eye = Vector3.up * 1.6f;
+            Assert.That(Physics.Linecast(room.PlayerSpawn + eye, target.Position + eye), Is.False);
+            AssertClearPath(room, room.PlayerSpawn - Vector3.right * 2.5f, room.PlayerSpawn + Vector3.right * 2.5f);
+            if (id == "ink.fp.combat.gallery")
+            {
+                Assert.That(room.EnemySpawns[1].HasTag(RoomSpawnTags.Elevated), Is.True);
+                AssertClearPath(room, new Vector3(10, 0, -8), new Vector3(10, 0, 16));
+                Assert.That(Physics.Linecast(new Vector3(-4, 1.6f, -11), new Vector3(-4, 1.6f, -5)), Is.True);
+                return;
+            }
+
+            var wings = room.EnemySpawns.Where(s => s.HasTag(RoomSpawnTags.Elevated)).ToArray();
+            Assert.That(wings.Count(s => s.Position.x < 0), Is.EqualTo(1));
+            Assert.That(wings.Count(s => s.Position.x > 0), Is.EqualTo(1));
+            foreach (var wing in wings)
+            {
+                var x = wing.Position.x;
+                AssertClearPath(room, new Vector3(x, 0, -13), new Vector3(x, 0, 13));
+                Assert.That(room.IsReachable(wing.Position, room.RewardSpot), Is.True);
+                if (room.Function == RoomFunction.Boss)
+                {
+                    Assert.That(target.HasTag(RoomSpawnTags.Boss), Is.True);
+                    Assert.That(Physics.Linecast(wing.Position + eye, target.Position + eye), Is.False);
+                }
+            }
+        }
+
+        private static void AssertClearPath(Room room, Vector3 from, Vector3 to)
+        {
+            Assert.That(room.TryProjectToNavMesh(from, out var a), Is.True, from.ToString());
+            Assert.That(room.TryProjectToNavMesh(to, out var b), Is.True, to.ToString());
+            Assert.That(NavMesh.Raycast(a, b, out _, NavMesh.AllAreas), Is.False, $"{from} -> {to}");
+        }
+    }
+}

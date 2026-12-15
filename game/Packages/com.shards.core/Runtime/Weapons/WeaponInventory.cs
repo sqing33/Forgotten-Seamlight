@@ -212,9 +212,10 @@ namespace Shards.Core.Weapons
 
         /// <summary>
         /// 用一把新武器替换携带的一把武器。被替换的武器掉在当前房间里,它上面的模组自动卸下并回到模组储备。
-        /// 返回被替换下来的那把武器。
+        /// 返回被替换下来的那把武器。储备不足或所选丢弃项无效时返回 null，构筑不变。
         /// </summary>
-        public WeaponInstance Replace(WeaponInstance existing, WeaponInstance replacement)
+        public WeaponInstance Replace(WeaponInstance existing, WeaponInstance replacement,
+            IReadOnlyList<ModInstance> discards = null)
         {
             if (existing == null)
             {
@@ -231,10 +232,12 @@ namespace Shards.Core.Weapons
                 throw new InvalidOperationException("要替换的武器不在携带中。");
             }
 
-            if (replacement.IsCarried)
+            if (replacement.IsCarried || replacement.Build != _build)
             {
-                throw new InvalidOperationException("新武器已经在携带中。");
+                throw new InvalidOperationException("新武器已经在携带中或不属于当前构筑。");
             }
+
+            if (!_build.Mods.MakeRoom(existing, discards)) return null;
 
             int slot = existing.SlotIndex;
             bool wasHeld = slot == HeldIndex;
@@ -522,6 +525,16 @@ namespace Shards.Core.Weapons
             _slots[slot] = weapon;
             _dropped.Remove(weapon);
             weapon.OnCarried(slot);
+        }
+
+        internal void RestoreHeld(int index)
+        {
+            if (index < 0 || index >= _slots.Count || _slots[index] == null)
+            {
+                throw new InvalidOperationException("存档中的手持武器栏位无效。");
+            }
+
+            HeldIndex = index;
         }
 
         private void BeginSwap(int target)

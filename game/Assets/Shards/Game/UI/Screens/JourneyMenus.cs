@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Shards.Core.Localization;
+using Shards.Core.Narrative;
 using Shards.Core.Run;
 using Shards.Game.Boot;
 using Shards.Game.Input;
+using Shards.Game.Progress;
 using Shards.Game.Views;
 using UnityEngine.UIElements;
 
@@ -16,6 +18,7 @@ namespace Shards.Game.UI.Screens
         private readonly GameBootstrap _boot;
         private readonly List<UiScreen> _owned = new List<UiScreen>();
         private readonly JourneyNotices _notices = new JourneyNotices();
+        private readonly JourneyStory _story = new JourneyStory();
         private Page _main;
         private Page _pause;
         private Page _leave;
@@ -26,7 +29,8 @@ namespace Shards.Game.UI.Screens
             _boot = boot ?? throw new ArgumentNullException(nameof(boot));
         }
 
-        public void ShowMain(Action start)
+        public void ShowMain(Action start, Action crossing = null, Action resume = null, string notice = null,
+            string resumeKey = null, bool newRunEnabled = true, Action archive = null)
         {
             ClearPages();
             if (_boot.Input.Mode != InputMode.Ui)
@@ -40,6 +44,40 @@ namespace Shards.Game.UI.Screens
             _boot.Input.ModeChanged += OnModeChanged;
             _main.Closed += OnMainClosed;
             _main.Click("main-start", start, close: true);
+            _main.Root.Q<Button>("main-start").SetEnabled(newRunEnabled);
+            var continueButton = _main.Root.Q<Button>("main-continue");
+            if (continueButton != null)
+            {
+                if (resume == null) continueButton.style.display = DisplayStyle.None;
+                else
+                {
+                    if (!string.IsNullOrEmpty(resumeKey)) Ui.Text.Set(continueButton, resumeKey);
+                    _main.Click("main-continue", resume, close: true);
+                }
+            }
+            var crossingButton = _main.Root.Q<Button>("main-crossing");
+            if (crossing == null) crossingButton.style.display = DisplayStyle.None;
+            else
+            {
+                _main.Click("main-crossing", crossing, close: true);
+                crossingButton.SetEnabled(newRunEnabled);
+            }
+            var noticeLabel = _main.Root.Q<Label>("main-notice");
+            if (noticeLabel != null)
+            {
+                if (string.IsNullOrEmpty(notice)) noticeLabel.style.display = DisplayStyle.None;
+                else
+                {
+                    noticeLabel.text = notice;
+                    noticeLabel.style.display = DisplayStyle.Flex;
+                }
+            }
+            var storyButton = _main.Root.Q<Button>("main-story");
+            if (storyButton != null)
+            {
+                if (archive == null) storyButton.style.display = DisplayStyle.None;
+                else _main.Click("main-story", archive);
+            }
             _main.Click("main-settings", Settings);
             _main.Click("main-exit", () => AppExit.Quit(0));
         }
@@ -59,7 +97,7 @@ namespace Shards.Game.UI.Screens
             _main = null;
         }
 
-        public void Pause(Action openBuild, Action abandon)
+        public void Pause(Action openBuild, Action abandon, Action saveExit = null, Action archive = null)
         {
             if (_pause?.IsOpen == true)
             {
@@ -73,13 +111,120 @@ namespace Shards.Game.UI.Screens
             page.Click("pause-build", openBuild);
             page.Click("pause-rules", Rules);
             page.Click("pause-controls", Controls);
+            var storyButton = page.Root.Q<Button>("pause-story");
+            if (storyButton != null)
+            {
+                if (archive == null) storyButton.style.display = DisplayStyle.None;
+                else page.Click("pause-story", archive);
+            }
             page.Click("pause-settings", Settings);
+            var saveButton = page.Root.Q<Button>("pause-save-exit");
+            if (saveButton != null)
+            {
+                if (saveExit == null) saveButton.style.display = DisplayStyle.None;
+                else page.Click("pause-save-exit", saveExit);
+            }
             page.Click("pause-abandon", () => Confirm("abandon", () =>
             {
                 page.Close();
                 abandon();
             }));
         }
+
+        public void SaveFailed(string messageKey, Action retry)
+        {
+            var page = Push(new Page("JourneyDialog"));
+            Ui.Text.Set(page.Root.Q<Label>("dialog-title"), "journey.save.failed");
+            page.Line(Ui.Text.Format(messageKey));
+            var back = page.Root.Q<Button>("back");
+            back.name = "save-cancel";
+            Ui.Text.Set(back, "ui.common.cancel");
+            page.Click("save-cancel", page.Close);
+            var confirm = page.Root.Q<Button>("confirm");
+            confirm.name = "save-retry";
+            confirm.style.display = DisplayStyle.Flex;
+            Ui.Text.Set(confirm, "journey.save.retry");
+            page.Click("save-retry", retry, close: true);
+        }
+
+        public void ChooseArchive(IReadOnlyList<ProgressArchive> archives, Action<string> pick)
+        {
+            var page = Push(new Page("JourneyDialog"));
+            Ui.Text.Set(page.Root.Q<Label>("dialog-title"), "journey.save.archiveTitle");
+            page.Line(Ui.Text.Format("journey.save.archive"));
+            var back = page.Root.Q<Button>("back");
+            back.name = "archive-cancel";
+            Ui.Text.Set(back, "ui.common.cancel");
+            page.Click("archive-cancel", page.Close, close: true);
+            page.Root.Q<Button>("confirm").style.display = DisplayStyle.None;
+            var body = page.Root.Q<ScrollView>("dialog-body");
+            for (var i = 0; i < archives.Count; i++)
+            {
+                if (!archives[i].CanRestore) continue;
+                var id = archives[i].Id;
+                page.Line(id, UiTheme.TextDimClass);
+                var button = new Button();
+                button.name = "archive-restore-" + i;
+                button.AddToClassList("shards-button");
+                button.AddToClassList("journey-action");
+                Ui.Text.Set(button, "journey.save.restore");
+                button.clicked += () =>
+                {
+                    if (!page.IsOpen || Ui.TopModal != page) return;
+                    page.Close();
+                    pick(id);
+                };
+                body.Add(button);
+            }
+        }
+
+        /// <summary>存档恢复/重试对话框：标题直接说明当前状态，确认执行重试或恢复，取消保留原件不动。</summary>
+        public void RecoveryDialog(string titleKey, string messageKey, string confirmKey, Action confirm, Action cancel = null)
+        {
+            var page = Push(new Page("JourneyDialog"));
+            Ui.Text.Set(page.Root.Q<Label>("dialog-title"), titleKey);
+            if (!string.IsNullOrEmpty(messageKey)) page.Line(Ui.Text.Format(messageKey));
+            var back = page.Root.Q<Button>("back");
+            back.name = "recovery-cancel";
+            Ui.Text.Set(back, "ui.common.cancel");
+            page.Click("recovery-cancel", cancel ?? (() => { }), close: true);
+            var confirmButton = page.Root.Q<Button>("confirm");
+            confirmButton.name = "recovery-yes";
+            confirmButton.style.display = DisplayStyle.Flex;
+            Ui.Text.Set(confirmButton, confirmKey);
+            page.Click("recovery-yes", confirm, close: true);
+        }
+
+        public void ShowArchive(IReadOnlyList<StoryArchiveEntry> entries, Action close = null)
+        {
+            var page = Push(new Page("JourneyDialog"));
+            Ui.Text.Set(page.Root.Q<Label>("dialog-title"), "journey.story.archive");
+            if (entries == null || entries.Count == 0)
+            {
+                page.Line(Ui.Text.Format("journey.story.empty"), UiTheme.TextDimClass);
+            }
+            else
+            {
+                for (var i = 0; i < entries.Count; i++)
+                {
+                    var label = page.Line(entries[i].Text);
+                    label.enableRichText = false;
+                }
+            }
+            var back = page.Root.Q<Button>("back");
+            back.name = "archive-close";
+            Ui.Text.Set(back, "journey.story.close");
+            page.Click("archive-close", close ?? (() => { }), close: true);
+            page.Root.Q<Button>("confirm").style.display = DisplayStyle.None;
+        }
+
+        public void ShowStory(string text, float seconds, Action done)
+        {
+            Ui.Show(_story, UiLayer.Overlay);
+            _story.Play(text, seconds, done);
+        }
+
+        public void HideStory() => _story.Close();
 
         public void ConfirmLeave(Action yes)
         {
@@ -176,11 +321,11 @@ namespace Shards.Game.UI.Screens
             }));
         }
 
-        public void ShowResult(RunResult result, Action restart, Action menu)
+        public void ShowResult(RunResult result, Action restart, Action menu, bool crossing = false)
         {
             ClearPages();
             var page = Push(new Page("JourneyResults", cancelable: false));
-            JourneyResults.Populate(page.Root, Ui.Text, result);
+            JourneyResults.Populate(page.Root, Ui.Text, result, crossing);
             page.Click("results-again", restart, close: true);
             page.Click("results-menu", menu, close: true);
         }
@@ -214,7 +359,8 @@ namespace Shards.Game.UI.Screens
         /// <summary>调用方传入已经本地化的提示，例如进房的世界规则或清房反馈。</summary>
         public void Banner(string text, float seconds) => Ui.Show(_notices, UiLayer.Hud).ShowLine("journey-banner", text, seconds);
 
-        public void Intro() => Ui.Show(_notices, UiLayer.Hud).ShowLine("journey-intro", Ui.Text.Format("journey.intro"), 6f);
+        public void Intro(bool crossing = false) => Ui.Show(_notices, UiLayer.Hud).ShowLine(
+            "journey-intro", Ui.Text.Format(crossing ? "crossing.intro" : "journey.intro"), 6f);
 
         public void Hint(ViewModeId mode, bool first) => Ui.Show(_notices, UiLayer.Hud).ShowLine(
             "journey-hint", ModeHint(ViewModeCatalog.Get(mode), first), first ? 6f : 3f);
@@ -237,6 +383,7 @@ namespace Shards.Game.UI.Screens
         private void ClearPages()
         {
             _notices.Close();
+            _story.Close();
             _main?.Close();
             // 构筑、奖励等由流程所有，不能用 CloseAllModals 连带弹出。
             for (var i = _owned.Count - 1; i >= 0; i--)

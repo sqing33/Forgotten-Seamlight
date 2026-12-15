@@ -6,6 +6,8 @@ using Shards.Core.Events;
 using Shards.Game.Combat;
 using Shards.Game.Movement;
 using Shards.Game.Presentation;
+using Shards.Game.Rendering;
+using Shards.Game.Rendering.Readability;
 using Shards.Game.Weapons;
 using UnityEngine;
 
@@ -526,7 +528,16 @@ namespace Shards.Game.Projectiles
 
                 if (_materials[slot] == null)
                 {
-                    _materials[slot] = PrimitiveKit.CreateMaterial(ColorOf((Faction)slot));
+                    // 与展示场景共用色表，材质由本池独占并在 OnDestroy 中释放。弹反后重新按阵营绑定。
+                    if (projectile.Faction == Faction.Enemy)
+                    {
+                        var hostile = new Material(ShardsShaders.ReadabilitySolid) { name = "Hostile projectile" };
+                        hostile.SetFloat(ReadabilityKit.RoleId, (int)ReadabilityRole.HostileProjectile);
+                        // 小弹丸的深色外壳在暗地面上会吞掉轮廓，保留亮色本体到边缘。
+                        hostile.SetFloat("_OutlineWidth", 1.5f);
+                        _materials[slot] = hostile;
+                    }
+                    else _materials[slot] = PrimitiveKit.CreateMaterial(ColorOf((Faction)slot));
                 }
 
                 projectile.Visual.sharedMaterial = _materials[slot];

@@ -117,6 +117,7 @@ namespace Shards.Core.Run
     /// <summary>房间类别(room-system"房间类别"):一个碎片世界加一个视角档位。</summary>
     public readonly struct RoomCategory : IEquatable<RoomCategory>
     {
+        [JsonConstructor]
         public RoomCategory(string worldId, ViewMode viewMode)
         {
             WorldId = worldId;

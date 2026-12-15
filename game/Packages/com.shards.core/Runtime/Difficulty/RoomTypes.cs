@@ -25,6 +25,12 @@ namespace Shards.Core.Difficulty
 
         /// <summary>Boss 房间。</summary>
         Boss = 5,
+
+        /// <summary>商店:两层样局的局内交易房间,没有敌人。</summary>
+        Shop = 6,
+
+        /// <summary>事件房间:两层样局的洗字摊等局内事件,没有敌人。</summary>
+        Event = 7,
     }
 
     /// <summary>门上标明的难度档。</summary>
@@ -64,6 +70,8 @@ namespace Shards.Core.Difficulty
                 case RoomFunction.Elite: return "room.function.elite";
                 case RoomFunction.Hard: return "room.function.hard";
                 case RoomFunction.Rest: return "room.function.rest";
+                case RoomFunction.Shop: return "room.function.shop";
+                case RoomFunction.Event: return "room.function.event";
                 default: return "room.function.boss";
             }
         }

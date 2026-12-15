@@ -35,7 +35,10 @@ namespace Shards.Tests
             Assert.That(Game.Run.Reward, Is.Null);
             Assert.That(Game.Run.Doors.Count, Is.EqualTo(1));
             Assert.That(Game.Run.Doors[0].Function, Is.EqualTo(Function.Combat));
-            Assert.That(Hud.Q<Label>("journey-intro").text, Does.Contain("裂源"));
+            Assert.That(Hud.Q<Label>("journey-intro").text ?? string.Empty, Does.Not.Contain("裂源"));
+            var story = Ui.GetLayer(UiLayer.Overlay).Q<Label>("story-text");
+            Assert.That(story, Is.Not.Null);
+            Assert.That(story.text, Is.Not.Empty);
         }
 
         IEnumerator Control()
@@ -101,10 +104,18 @@ namespace Shards.Tests
             Bootstrap.SendMessage("OnApplicationFocus", true);
             yield return WaitFrames(3);
             var frozen = enemy.Position;
+            var roomTime = Game.Timing.Rooms[1];
+            Assert.That(roomTime.Transition, Is.Positive);
+            Assert.That(roomTime.Fight, Is.Positive);
+            var paused = roomTime.Pause;
+            var fought = roomTime.Fight;
             var elapsed = Game.Run.ElapsedSeconds;
             yield return WaitFrames(30);
             Assert.That(enemy.Position, Is.EqualTo(frozen));
             Assert.That(Game.Run.ElapsedSeconds, Is.EqualTo(elapsed));
+            Assert.That(roomTime.Pause, Is.GreaterThan(paused));
+            Assert.That(roomTime.Fight, Is.EqualTo(fought));
+            Assert.That(roomTime.Choice, Is.Zero);
             yield return Click("pause-resume");
             yield return WaitFrames(10);
             Assert.That(Game.Run.ElapsedSeconds, Is.GreaterThan(elapsed));
@@ -120,7 +131,11 @@ namespace Shards.Tests
                 yield return Click("pause-abandon");
                 yield return Click("abandon-yes");
                 Assert.That(run.Result.Outcome, Is.EqualTo(RunOutcome.Abandoned));
+                var timing = Game.Timing;
+                Assert.That(timing.Rooms.Sum(r => r.Total), Is.EqualTo(timing.WallSeconds).Within(0.00001));
                 yield return Click("results-again");
+                Assert.That(Game.Timing, Is.Not.SameAs(timing));
+                Assert.That(Game.Timing.Rooms.Count, Is.EqualTo(1));
                 yield return Control();
                 Assert.That(Game.Run.Seed, Is.Not.EqualTo(run.Seed));
                 Assert.That(Game.Run.Build, Is.Not.SameAs(run.Build));
@@ -211,11 +226,67 @@ namespace Shards.Tests
         [UnityTest, Timeout(480000)]
         public IEnumerator ActualInputs_SixFightsRestBossVictory() => Replay("full");
 
+        [UnityTest, Timeout(480000)]
+        public IEnumerator ActualInputs_DefendWithoutGod() => Replay("defend");
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator ActualInputs_AgainStartsFreshRunAndReturnsToMenu()
+        {
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "again", "-shardsPilotDir", "unused" });
+            var pilot = Bootstrap.GetComponent<JourneyPilot>();
+            RunState first = null;
+            int starts = 0, results = 0;
+            Game.ControlGranted += plan =>
+            {
+                starts++;
+                if (Game.Run.RoomsReached == 1) return;
+                if (first == null) first = Game.Run;
+                else
+                {
+                    Assert.That(Game.Run, Is.Not.SameAs(first));
+                    Assert.That(Game.Run.Build.Player, Is.Not.SameAs(first.Build.Player));
+                    Assert.That(first.Outcome, Is.EqualTo(RunOutcome.Abandoned));
+                }
+                Assert.That(Game.Run.RoomsReached, Is.Zero);
+            };
+            Game.ResultShown += result =>
+            {
+                Assert.That(result.Outcome, Is.EqualTo(RunOutcome.Abandoned));
+                Assert.That(Game.Run.RoomsReached, Is.EqualTo(1));
+                results++;
+            };
+            for (var i = 0; i < 16000 && !pilot.Finished; i++)
+            {
+                yield return null;
+                UiInputPump.Pump();
+            }
+            Assert.That(pilot.Passed, Is.True, pilot.Diagnostic ?? $"starts={starts} results={results} " +
+                $"time={Game.Run?.ElapsedSeconds} mode={Bootstrap.Input.Mode} modal={Ui.TopModal?.Root?.name} alive={Bootstrap.Enemies.AliveCount}");
+            Assert.That(starts, Is.EqualTo(4));
+            Assert.That(results, Is.EqualTo(2));
+            Assert.That(Game.Run, Is.Null);
+        }
+
         IEnumerator Replay(string mode)
         {
-            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", mode, "-shardsPilotDir", "unused", "-shardsGod" });
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", mode, "-shardsPilotDir", "unused",
+                mode == "defend" ? "-windowed" : "-shardsGod" });
             var pilot = Bootstrap.GetComponent<JourneyPilot>();
-            int count = 0, clears = 0, reminders = 0;
+            int count = 0, clears = 0, reminders = 0, bossDodges = 0;
+            if (mode == "defend")
+            {
+                Game.ControlGranted += plan =>
+                {
+                    if (plan.Function != Function.Boss) return;
+                    var bus = Game.Run.Build.Context.Bus;
+                    bus.Subscribe<DodgeStartedEvent>(e => { if (e.Unit == Game.Player.Unit) bossDodges++; });
+                    bus.Subscribe<AfterHitEvent>(e =>
+                    {
+                        if (e.Hit.Target == Game.Player.Unit && e.Result.HealthLost > 0)
+                            Debug.Log($"Boss fight: hp={e.Hit.Target.Health} dodges={bossDodges} source={e.Hit.Attacker?.Id}");
+                    });
+                };
+            }
             var style = Bootstrap.Rendering.Style;
             bool phaseTwo = false;
             RunResult result = null;
@@ -224,7 +295,7 @@ namespace Shards.Tests
             Game.ControlGranted += plan => { count++; reported = plan; };
             Game.ResultShown += snapshot => result = snapshot;
             Button lastReminder = null;
-            for (int i = 0; i < 26000 && !pilot.Finished; i++)
+            for (int i = 0; i < (mode == "defend" ? 60000 : 26000) && !pilot.Finished; i++)
             {
                 yield return null;
                 UiInputPump.Pump();
@@ -276,6 +347,11 @@ namespace Shards.Tests
                 Assert.That(count, Is.EqualTo(3));
                 yield break;
             }
+            if (mode == "defend") Assert.That(bossDodges, Is.Positive);
+            Assert.That(Game.Timing.Rooms.Count, Is.EqualTo(9));
+            Assert.That(Game.Timing.Rooms.Count(r => r.Fight > 0), Is.EqualTo(7));
+            Assert.That(Game.Timing.Rooms.Any(r => r.Choice > 0), Is.True);
+            Assert.That(Game.Timing.Rooms.Sum(r => r.Total), Is.EqualTo(Game.Timing.WallSeconds).Within(0.00001));
             Assert.That(phaseTwo, Is.True, "未经历稻草人二阶段");
             Assert.That(clears, Is.EqualTo(6));
             Assert.That(count, Is.EqualTo(9));

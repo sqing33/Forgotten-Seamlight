@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 namespace Shards.Tests
 {
     /// <summary>
-    /// 任务 8.8:剑气、附魔的表现(终结段飞出的斩击、火焰与冰霜的轨迹外观)和两个主动技能(震荡、飞刃)的运行时,
+    /// 任务 8.8:剑气、附魔的表现(终结段飞出的斩击、火焰与冰霜的轨迹外观)和主动技能的运行时,
     /// 指向遵循当前档位的瞄准。对应 build-system"近战加成的典型形态"的两个场景与"主动技能与武器无关"。
     /// </summary>
     public sealed class WeaponBoonAndSkillTests : WeaponCombatTestBase
@@ -207,7 +207,7 @@ namespace Shards.Tests
 
         /// <summary>
         /// build-system"主动技能"/场景"释放主动技能":飞刃沿当前瞄准方向掷出,去程打到路径上的敌人,飞到最远处后返回。
-        /// 换掉技能之后再拿另一个:飞刃与震荡都能用同一套运行时(两个技能的运行时都在这里)。
+        /// 换掉技能之后再拿另一个:飞刃与震荡都能用同一套运行时。
         /// </summary>
         [UnityTest]
         public IEnumerator FlyingBlade_Skill_FliesDownTheAimAndComesBack()
@@ -234,6 +234,56 @@ namespace Shards.Tests
             Assert.That(dummy.DamagingHits, Is.GreaterThanOrEqualTo(1), "去程打到瞄准方向上的敌人。");
             Assert.That(dummy.DamagingHits, Is.LessThanOrEqualTo(2), "同一趟里对同一个目标最多去程、回程各一次。");
             Assert.That(offAim.Hits, Is.Empty, "不在瞄准方向上的敌人没被碰到。");
+        }
+
+        [UnityTest]
+        public IEnumerator Ward_BlocksDamageUntilExpiry_AndCannotRefreshDuringCooldown()
+        {
+            yield return SpawnArmed("weapon.iron_blade");
+            Assert.That(Acquire("skill.ward"), Is.True);
+            var skill = Player.Build.Skills.Get(0);
+            var enemy = CreateEnemyUnit();
+            var health = Player.Unit.Health;
+
+            yield return Tap(Keyboard.eKey);
+            Assert.That(Strike(enemy, Player.Unit, 10f).Outcome, Is.EqualTo(HitOutcome.PassedThrough));
+            Assert.That(Player.Unit.Health, Is.EqualTo(health));
+            var halfDuration = skill.Def.GetValue("duration") * 0.5f;
+            yield return WaitGameSeconds(halfDuration);
+            yield return Tap(Keyboard.eKey);
+            yield return WaitGameSeconds(halfDuration + FrameSeconds * 3f);
+
+            Assert.That(Player.Build.Skills.CooldownOf(0).IsReady, Is.False);
+            Assert.That(Player.Unit.IsInvincible, Is.False);
+            Strike(enemy, Player.Unit, 10f);
+            Assert.That(Player.Unit.Health, Is.LessThan(health));
+        }
+
+        [UnityTest]
+        public IEnumerator Dash_MovesOnceAlongAim_StopsAtObstacleAfterCooldown()
+        {
+            var block = Arena.TallBlock.bounds;
+            var distance = Combat.Content.Skills.Get("skill.dash").GetValue("distance");
+            var start = new Vector3(block.center.x, Arena.FloorHeight, block.min.z - distance - 2f);
+            yield return SpawnArmed("weapon.rifle", position: start);
+            Assert.That(Acquire("skill.dash"), Is.True);
+
+            yield return Tap(Keyboard.eKey);
+            yield return WaitFrames(3);
+            Assert.That(Player.Position.z - start.z, Is.EqualTo(distance).Within(0.05f));
+            Assert.That(Player.Position.x, Is.EqualTo(start.x).Within(0.05f));
+            Assert.That(Player.Controller.CurrentForcedMove, Is.Null);
+            var cooldown = Player.Build.Skills.CooldownOf(0);
+            Assert.That(cooldown.IsReady, Is.False);
+            yield return Tap(Keyboard.eKey);
+            Assert.That(Player.Position.z - start.z, Is.EqualTo(distance).Within(0.05f));
+
+            yield return WaitGameSeconds(cooldown.Remaining + FrameSeconds * 3f);
+            yield return Tap(Keyboard.eKey);
+            yield return WaitFrames(3);
+            Assert.That(Player.Position.z, Is.GreaterThan(start.z + distance + 0.5f));
+            Assert.That(Player.Position.z, Is.LessThan(block.min.z), "疾步应停在障碍物前。");
+            Assert.That(Player.Controller.CurrentForcedMove, Is.Null);
         }
 
         /// <summary>从内容数据里取得一件构筑物品并交给玩家的构筑;拿不到时返回假。</summary>

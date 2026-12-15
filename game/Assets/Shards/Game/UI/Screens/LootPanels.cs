@@ -8,6 +8,7 @@ using Shards.Core.Weapons;
 using Shards.Game.Boot;
 using Shards.Game.Interaction;
 using Shards.Game.Weapons;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Shards.Game.UI.Screens
@@ -19,6 +20,9 @@ namespace Shards.Game.UI.Screens
         private readonly RunState _run;
         private readonly Interactor _interactor;
         private readonly UiRoot _ui;
+        private readonly Func<RewardOffer, bool> _canRedraw;
+        private readonly Func<RewardOffer, bool> _redraw;
+        private readonly Func<int> _rerolls;
         private WeaponPickup _focused;
         private LootPanel _preview;
         private LootPanel _reward;
@@ -27,12 +31,17 @@ namespace Shards.Game.UI.Screens
         private RewardOffer _notified;
         private bool _disposed;
 
+        internal bool ChoosingReward => _reward != null;
         public event Action RewardClosed;
 
-        public LootPanels(GameBootstrap boot, RunState run)
+        public LootPanels(GameBootstrap boot, RunState run, Func<RewardOffer, bool> canRedraw = null,
+            Func<RewardOffer, bool> redraw = null, Func<int> rerolls = null)
         {
             _boot = boot;
             _run = run;
+            _canRedraw = canRedraw;
+            _redraw = redraw;
+            _rerolls = rerolls;
             _ui = boot.Ui;
             _interactor = boot.Combat.Player.GetComponent<Interactor>();
             _interactor.PromptShown += OnPrompt;
@@ -117,6 +126,20 @@ namespace Shards.Game.UI.Screens
                     }
                 });
             }
+
+            if (_canRedraw?.Invoke(offer) == true && panel.Footer.Q<Button>("loot-redraw") == null)
+            {
+                panel.ActionButton(panel.Footer, "loot-redraw", "loot.redraw", () =>
+                {
+                    if (!Active || offer != _run.Reward || offer.IsResolved || offer.Pending != null) return;
+                    if (_redraw == null || !_redraw(offer)) return;
+                    var next = _run.Reward;
+                    if (next == null || next == offer) return;
+                    // 旧组已封存，新组已装入 Run.Reward；收起旧面板后按当前奖励重开，避免继续操作旧 offer。
+                    _reward?.Close();
+                    OpenReward();
+                }, new LocArgs().With("count", _rerolls?.Invoke() ?? 0));
+            }
         }
 
         private void Pick(RewardOffer offer, int index)
@@ -140,7 +163,7 @@ namespace Shards.Game.UI.Screens
                 return;
             }
 
-            ShowReplace(offer.Candidates[index].CreateCard(_run.Build), pending.Candidates, pending.EmptySlots, target =>
+            ShowReplace(offer.Candidates[index].CreateCard(_run.Build), pending.Candidates, pending.EmptySlots, (target, discards) =>
             {
                 if (offer != _run.Reward || offer.Pending != pending)
                 {
@@ -149,7 +172,7 @@ namespace Shards.Game.UI.Screens
 
                 var resolved = target is ModSlotRef slot
                     ? offer.ResolvePlaceInSlot(slot.Weapon, slot.Slot)
-                    : offer.ResolveReplace(target);
+                    : offer.ResolveReplace(target, discards);
                 return resolved.Succeeded;
             });
             _replace.Closed += _ =>
@@ -183,9 +206,11 @@ namespace Shards.Game.UI.Screens
             RewardClosed?.Invoke();
         }
 
-        private void ShowReplace(ItemCard incoming, IReadOnlyList<object> choices, IReadOnlyList<ModSlotRef> slots, Func<object, bool> commit)
+        private void ShowReplace(ItemCard incoming, IReadOnlyList<object> choices, IReadOnlyList<ModSlotRef> slots, Func<object, IReadOnlyList<ModInstance>, bool> commit)
         {
             var room = _run.CurrentRoom;
+            WeaponInstance outgoing = null;
+            var discards = new List<ModInstance>();
             _replace = new LootPanel(panel =>
             {
                 panel.Title("loot.replace");
@@ -196,7 +221,13 @@ namespace Shards.Game.UI.Screens
                 var right = panel.Column(out _);
                 void Confirm(object target)
                 {
-                    if (Active && room == _run.CurrentRoom && commit(target))
+                    if (outgoing == null && target is WeaponInstance weapon && _run.Build.Mods.RequiredDiscards(weapon) > 0)
+                    {
+                        outgoing = weapon;
+                        panel.Refresh();
+                        return;
+                    }
+                    if (Active && room == _run.CurrentRoom && commit(target, discards))
                     {
                         panel.Close();
                     }
@@ -204,6 +235,32 @@ namespace Shards.Game.UI.Screens
                     {
                         panel.Hint("loot.unavailable");
                     }
+                }
+
+                if (outgoing != null)
+                {
+                    var mods = _run.Build.Mods;
+                    int required = mods.RequiredDiscards(outgoing);
+                    panel.Hint("loot.reserveChoice", new LocArgs { { "count", required } });
+                    panel.Section(left, "loot.returningMods");
+                    for (int i = 0; i < outgoing.ModSlotCount; i++)
+                        if (outgoing.GetMod(i) is ModInstance mod) panel.Card(OwnedCard(mod), left);
+                    panel.Section(right, "loot.reserve");
+                    panel.ActionButton(right, "loot-discard-confirm", "loot.commitDiscard", () => Confirm(outgoing))
+                        .SetEnabled(discards.Count == required);
+                    for (int i = 0; i < mods.Reserve.Count; i++)
+                    {
+                        var entry = mods.Reserve[i];
+                        var card = panel.Card(OwnedCard(entry), right);
+                        bool selected = discards.Contains(entry);
+                        panel.ActionButton(card, "loot-discard-" + i, selected ? "loot.keepMod" : "loot.markDiscard", () =>
+                        {
+                            if (selected) discards.Remove(entry);
+                            else discards.Add(entry);
+                            panel.Refresh();
+                        }).SetEnabled(selected || discards.Count < required);
+                    }
+                    return;
                 }
 
                 for (var i = 0; i < slots.Count; i++)
@@ -286,9 +343,9 @@ namespace Shards.Game.UI.Screens
                 return;
             }
 
-            ShowReplace(ItemCards.ForWeapon(weapon), _run.Build.Weapons.GetCarried(), Array.Empty<ModSlotRef>(), target =>
+            ShowReplace(ItemCards.ForWeapon(weapon), _run.Build.Weapons.GetCarried(), Array.Empty<ModSlotRef>(), (target, discards) =>
             {
-                if (pickup == null || pickup != _focused || pickup.ReplaceExisting((WeaponInstance)target) == null)
+                if (pickup == null || pickup != _focused || pickup.ReplaceExisting((WeaponInstance)target, discards) == null)
                 {
                     return false;
                 }
@@ -306,8 +363,9 @@ namespace Shards.Game.UI.Screens
                 return;
             }
 
-            // 地面换回时使用被拾取物的原位置；奖励替换则落在玩家脚下。重复通知不生成第二份。
+            // 地面换回时沿用原位置。多取奖励时第二件向奖励点一侧错开，避免两件共用交互点。
             var point = _interactor.transform.position;
+            bool exchanging = false, occupied = false;
             foreach (var target in _boot.Interactions.Items)
             {
                 if (target is WeaponPickup pickup && pickup != null)
@@ -320,10 +378,21 @@ namespace Shards.Game.UI.Screens
                     if (pickup.Weapon == evt.ReplacedBy)
                     {
                         point = pickup.transform.position;
+                        exchanging = true;
+                    }
+                    else if ((pickup.transform.position - point).sqrMagnitude < 0.64f)
+                    {
+                        occupied = true;
                     }
                 }
             }
 
+            if (!exchanging && occupied)
+            {
+                var towardSpot = (_boot.Journey?.Room?.RewardSpot ?? point) - point;
+                towardSpot.y = 0f;
+                point += towardSpot.sqrMagnitude > 0.25f ? towardSpot.normalized : Vector3.right;
+            }
             WeaponPickup.Drop(_boot.Interactions, evt.Dropped, point, _boot.transform);
         }
 

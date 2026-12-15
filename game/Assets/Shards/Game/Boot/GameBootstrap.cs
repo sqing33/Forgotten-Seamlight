@@ -137,7 +137,9 @@ namespace Shards.Game.Boot
         public UiRoot Ui { get; private set; }
 
         public JourneyController Journey { get; private set; }
-        private ContentLoadResult _content;
+        private ContentLoadResult _content, _crossing;
+        internal bool CrossingAvailable => _crossing != null;
+        internal ContentDatabase CrossingContent => _crossing?.Database;
 
         private void Awake()
         {
@@ -168,6 +170,19 @@ namespace Shards.Game.Boot
             {
                 FailStartup($"内容数据目录 {dataDirectory} 里的房间模板没有通过启动校验。\n{exception.Message}");
                 return;
+            }
+
+            try
+            {
+                var extra = GameContent.LoadCrossing(dataDirectory);
+                var folder = System.IO.Path.Combine(dataDirectory, "..", "Crossing");
+                Layouts.BindCrossing(extra.Database, Rooms.LayoutRoomTemplateSource.LoadOrThrow(
+                    new DirectoryContentSource(folder), Tuning.Rooms));
+                _crossing = extra;
+            }
+            catch (Exception problem)
+            {
+                Debug.LogWarning($"[Shards] 样局未开放，仍可游玩单层。{problem.Message}");
             }
 
             TimeControl = new TimeController();
@@ -357,7 +372,7 @@ namespace Shards.Game.Boot
         }
 
         /// <summary>上一局已卸载后才能重建。服务对象不能二次 Initialize，UI、设置和相机跨局保留。</summary>
-        internal void RenewCombat()
+        internal void RenewCombat(bool crossing = false)
         {
             Combat.PlayerDied -= OnPlayerDied;
             Combat.Bus.UnsubscribeSource(this);
@@ -366,7 +381,7 @@ namespace Shards.Game.Boot
                 host.SetActive(false);
                 Destroy(host);
             }
-            Combat = CreateCombat(_content);
+            Combat = CreateCombat(crossing ? _crossing : _content);
             AttackDebug = Combat.gameObject.AddComponent<AttackDebugOverlay>();
             AttackDebug.Initialize(Combat, Tuning.AttackDebug);
             AttackDebug.Visible = Options.DebugAttacks;

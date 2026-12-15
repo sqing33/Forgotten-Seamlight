@@ -76,6 +76,8 @@ namespace Shards.Game.Rooms
             Function.Rest => RoomFunction.Rest,
             Function.Boss => RoomFunction.Boss,
             Function.Combat or Function.Elite or Function.Hard => RoomFunction.Combat,
+            Function.Shop => RoomFunction.Shop,
+            Function.Event => RoomFunction.Event,
             _ => null,
         };
 
@@ -86,9 +88,40 @@ namespace Shards.Game.Rooms
             return template;
         }
 
+        public void BindCrossing(ContentDatabase content, IRoomTemplateSource source)
+        {
+            RunState.ValidateCrossing(content);
+            var checkedRooms = new Dictionary<string, IRoomTemplate>();
+            void Check(string id, string world, ViewMode view, RoomFunction kind)
+            {
+                int minExits = kind == RoomFunction.Combat ? 2 : kind == RoomFunction.Event ? 3 : kind == RoomFunction.Shop ? 2 : 1;
+                bool noEnemies = kind is RoomFunction.Shop or RoomFunction.Event;
+                if (!(source.Find(id) is LayoutRoomTemplate room) || room.World != world ||
+                    room.ViewMode != Mode(view) || room.Function != kind || !content.Worlds.Get(world).Allows(view) ||
+                    room.Layout.Doors.Count(d => d.Role == RoomDoorRole.Exit) < minExits ||
+                    (kind is RoomFunction.Combat or RoomFunction.Boss && room.Layout.EnemySpawns.Count == 0) ||
+                    (noEnemies && room.Layout.EnemySpawns.Count != 0))
+                    throw new InvalidOperationException($"{id}: 缺少样局布局或世界、视角、功能、出口、出生点不匹配");
+                checkedRooms.Add(id, room);
+            }
+            Check("pastoral.td2d.start.yard", "world.pastoral", ViewMode.TopDown2D, RoomFunction.Start);
+            Check("pastoral.td2d.rest.well", "world.pastoral", ViewMode.TopDown2D, RoomFunction.Rest);
+            Check("pastoral.td2d.shop.market", "world.pastoral", ViewMode.TopDown2D, RoomFunction.Shop);
+            Check("ink.ots.combat.bay", "world.ink", ViewMode.OverShoulder, RoomFunction.Combat);
+            Check("ink.ots.combat.bridge", "world.ink", ViewMode.OverShoulder, RoomFunction.Combat);
+            Check("ink.ots.event.inkstall", "world.ink", ViewMode.OverShoulder, RoomFunction.Event);
+            Check("ink.fp.combat.gallery", "world.ink", ViewMode.FirstPerson, RoomFunction.Combat);
+            Check("ink.fp.combat.ferry", "world.ink", ViewMode.FirstPerson, RoomFunction.Combat);
+            Check("ink.fp.boss.pool", "world.ink", ViewMode.FirstPerson, RoomFunction.Boss);
+            _crossing = checkedRooms;
+        }
+
+        Dictionary<string, IRoomTemplate> _crossing = new Dictionary<string, IRoomTemplate>();
+
         public IRoomTemplate Resolve(RoomPlan plan)
         {
-            var template = Resolve(plan.TemplateId, plan.Function);
+            if (!_crossing.TryGetValue(plan.TemplateId, out var template)) template = Resolve(plan.TemplateId, plan.Function);
+            if (Kind(plan.Function) != template.Function) throw new InvalidOperationException($"{plan}: 功能不符");
             if (plan.WorldId != template.World || Mode(plan.ViewMode) != template.ViewMode)
                 throw new InvalidOperationException($"{plan} -> {template.Id}: 类别不符");
             return template;

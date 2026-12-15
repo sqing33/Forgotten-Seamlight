@@ -206,7 +206,7 @@ namespace Shards.Core.Run
         private int _pendingOwnedBefore;
 
         internal RewardOffer(PlayerBuild build, RewardCategory category, RewardRoomTier roomTier, int floor, HardRewardBonus bonus,
-            List<RewardCandidate> candidates, int picksAllowed, float healFraction)
+            List<RewardCandidate> candidates, int picksAllowed, float healFraction, bool healClaimed = false, bool skipped = false)
         {
             _build = build;
             Category = category;
@@ -216,6 +216,13 @@ namespace Shards.Core.Run
             _candidates = candidates;
             PicksAllowed = picksAllowed;
             HealFraction = healFraction;
+            IsHealClaimed = healClaimed;
+            IsSkipped = skipped;
+            PicksTaken = candidates.FindAll(c => c.IsTaken).Count;
+            if (PicksTaken > picksAllowed || (healClaimed && category != RewardCategory.Heal))
+            {
+                throw new InvalidOperationException("清房奖励领取记录无效。");
+            }
         }
 
         /// <summary>奖励类别,与门上标明的一致。</summary>
@@ -358,10 +365,10 @@ namespace Shards.Core.Run
         }
 
         /// <summary>待决定时:用选中的候选替换一件现有物品(<see cref="PendingAcquisition.Candidates"/> 之一)。</summary>
-        public AcquireResult ResolveReplace(object existing)
+        public AcquireResult ResolveReplace(object existing, IReadOnlyList<ModInstance> discards = null)
         {
             PendingAcquisition pending = RequirePending();
-            AcquireResult result = pending.Replace(existing);
+            AcquireResult result = pending.Replace(existing, discards);
             FinishPending(result);
             return result;
         }

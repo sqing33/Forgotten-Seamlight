@@ -48,6 +48,7 @@ namespace Shards.Game.Flow
             machine.Allow(FlowStateId.RoomTransition, FlowStateId.RoomRulePrompt);
             machine.Allow(FlowStateId.RoomRulePrompt, FlowStateId.RoomSealEntrance);
             machine.Allow(FlowStateId.RoomSealEntrance, FlowStateId.RoomWaves);
+            machine.Allow(FlowStateId.RoomSealEntrance, FlowStateId.RoomCleared);
             machine.Allow(FlowStateId.RoomSealEntrance, FlowStateId.DoorChoice);
             machine.Allow(FlowStateId.RoomSealEntrance, FlowStateId.Rest);
             machine.Allow(FlowStateId.RoomSealEntrance, FlowStateId.Boss);
@@ -58,12 +59,14 @@ namespace Shards.Game.Flow
             machine.Allow(FlowStateId.DoorChoice, FlowStateId.RoomEnter);
             machine.Allow(FlowStateId.DoorChoice, FlowStateId.Rest);
             machine.Allow(FlowStateId.Rest, FlowStateId.Boss);
+            machine.Allow(FlowStateId.Boss, FlowStateId.RoomCleared);
             machine.Allow(FlowStateId.Boss, FlowStateId.Results);
 
-            // 死亡或放弃本局:进行中的任何状态 → 结算。
+            // 死亡或放弃本局:进行中的任何状态 → 结算;保存并退出则直接回主菜单。
             foreach (var state in InRunStates)
             {
                 machine.Allow(state, FlowStateId.Results);
+                machine.Allow(state, FlowStateId.MainMenu);
             }
 
             // 结算之后:再来一局,或回主菜单。
