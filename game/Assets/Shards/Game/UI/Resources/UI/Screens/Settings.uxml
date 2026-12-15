@@ -4,6 +4,7 @@
     <ui:VisualElement name="settings-scrim" class="shards-screen shards-scrim">
         <ui:VisualElement name="settings-panel" class="shards-panel" style="width: 860px;">
             <ui:Label name="settings-title" text="loc:settings.title" class="shards-title" />
+            <ui:Label name="settings-status" class="shards-text--small shards-text--warning" style="display: none;" />
             <ui:VisualElement class="shards-divider" />
 
             <ui:Label text="loc:settings.section.audio" class="shards-heading" />
@@ -46,6 +47,10 @@
                 <ui:Label text="loc:settings.controls.invertY" class="shards-row__label" />
                 <ui:Toggle name="invert-y" class="shards-toggle" />
             </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.accessibility.title" class="shards-row__label" />
+                <ui:Button name="accessibility" text="loc:settings.accessibility.title" class="shards-button" />
+            </ui:VisualElement>
             <ui:VisualElement class="shards-divider" />
 
             <ui:Label text="loc:settings.section.display" class="shards-heading" />
@@ -58,6 +63,11 @@
             <ui:VisualElement class="shards-row">
                 <ui:Label text="loc:settings.display.vsync" class="shards-row__label" />
                 <ui:Toggle name="vsync" class="shards-toggle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Label name="display-preview-status" text="loc:settings.display.mode" class="shards-row__label" />
+                <ui:Button name="display-preview-confirm" text="loc:ui.common.confirm" class="shards-button" />
+                <ui:Button name="display-preview-cancel" text="loc:ui.common.cancel" class="shards-button" />
             </ui:VisualElement>
             <ui:VisualElement class="shards-divider" />
 
