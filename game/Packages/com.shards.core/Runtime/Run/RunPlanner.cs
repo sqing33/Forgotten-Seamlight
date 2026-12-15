@@ -137,7 +137,7 @@ namespace Shards.Core.Run
 
         /// <summary>
         /// 这个奖励类别现在能不能标在门上:权重大于 0,并且扣掉当前房间还没领的奖励之后,
-        /// 玩家还能从这个类别里获得至少一件物品(治疗总是可以)。
+        /// 候选数要够本次选择。主动技能沿用原有的可获得性判断,治疗总是可以。
         /// </summary>
         public static bool IsOfferable(ContentDatabase content, PlayerBuild build, DoorContext context, RewardCategory category)
         {
@@ -147,13 +147,14 @@ namespace Shards.Core.Run
                 return false;
             }
 
-            return category == RewardCategory.Heal || Available(build, context, category) >= 1;
+            int required = category == RewardCategory.Skill ? 1 : config.Rewards.Choices;
+            return category == RewardCategory.Heal || Available(build, context, category) >= required;
         }
 
         /// <summary>起始房间之后唯一的一扇门:通向第一个战斗类房间,普通的战斗门。</summary>
         private static List<DoorDraft> DraftFirstDoor(ContentDatabase content, PlayerBuild build, DoorContext context, Rng stream)
         {
-            List<RewardCategory> pool = OfferableCategories(content, build, context, false);
+            List<RewardCategory> pool = OfferableCategories(content, build, context);
             if (pool.Count == 0)
             {
                 throw new InvalidOperationException("没有任何奖励类别可以标在门上:检查 run.json 的 rewards.categoryWeights 和物品表。");
@@ -173,13 +174,14 @@ namespace Shards.Core.Run
             DoorRulesConfig rules = config.Doors;
             DifficultyConfig difficulty = DifficultyOf(content);
 
-            List<RewardCategory> pool = OfferableCategories(content, build, context, false);
-            if (pool.Count == 0)
+            var pool = new List<RewardCategory>();
+            List<RewardCategory> valid = OfferableCategories(content, build, context, pool);
+            if (valid.Count == 0)
             {
                 throw new InvalidOperationException("没有任何奖励类别可以标在门上:检查 run.json 的 rewards.categoryWeights 和物品表。");
             }
 
-            int choiceCategories = CountChoices(pool);
+            int choiceCategories = CountChoices(valid);
             bool canElite = CategoriesFor(content, layer, RoomFunction.Elite).Count > 0;
             bool canHard = CategoriesFor(content, layer, RoomFunction.Hard).Count > 0;
             bool needElite = nextStep == layer.CombatRooms && !context.EliteDoorOffered && canElite;
@@ -203,7 +205,13 @@ namespace Shards.Core.Run
             }
 
             // 各扇门的奖励类别互不相同:可以标在门上的类别不够时,宁可少给门。
-            count = Math.Min(count, pool.Count);
+            count = Math.Min(count, valid.Count);
+            if (choiceCategories < count)
+            {
+                // 必须用到治疗时,直接从可兑现的类别里抽,避免精英门或高难门补选时只剩治疗。
+                pool = new List<RewardCategory>(valid);
+            }
+
             int normal = hard ? count - 1 : count;
             if (hard && (normal < 1 || (needElite && normal < 2)))
             {
@@ -256,12 +264,6 @@ namespace Shards.Core.Run
             {
                 var draft = new DoorDraft { Function = RoomFunction.Hard, Reward = TakeCategory(content, pool, true, stream) };
                 draft.Bonus = HardRewardBonuses.Roll(config, stream);
-                if (draft.Bonus == HardRewardBonus.ExtraPick && Available(build, context, draft.Reward) < 2 && config.Rewards.HardBonus.RarityUpWeight > 0f)
-                {
-                    // 只剩一个候选时"多选一件"没有意义,改成"稀有度提升"。
-                    draft.Bonus = HardRewardBonus.RarityUp;
-                }
-
                 drafts.Add(draft);
             }
 
@@ -270,9 +272,86 @@ namespace Shards.Core.Run
                 drafts.Add(new DoorDraft { Function = RoomFunction.Combat, Reward = TakeCategory(content, pool, false, stream) });
             }
 
+            // 先保留原种子抽中的有效类别,只补抽候选不足的门。用快照避免影响洗牌、模板和视角。
+            Rng replacement = null;
+            foreach (DoorDraft draft in drafts)
+            {
+                if (!valid.Contains(draft.Reward))
+                {
+                    if (replacement == null)
+                    {
+                        pool.RemoveAll(category => !valid.Contains(category));
+                        replacement = Rng.FromState(stream.State);
+                    }
+
+                    draft.Reward = TakeCategory(content, pool, draft.Function != RoomFunction.Combat, replacement);
+                }
+
+                if (draft.Function == RoomFunction.Hard)
+                {
+                    draft.Bonus = ResolveBonus(config.Rewards, build, context, draft.Reward, draft.Bonus);
+                    if (draft.Bonus == HardRewardBonus.None)
+                    {
+                        draft.Function = RoomFunction.Combat;
+                    }
+                }
+            }
+
             // 门的排列顺序也由种子决定,高难门和精英门不固定在某一个位置。
             stream.Shuffle(drafts);
             return drafts;
+        }
+
+        /// <summary>先沿用抽到的回报;不可兑现时只改用权重大于零的另一种,不额外消耗随机数。</summary>
+        private static HardRewardBonus ResolveBonus(RewardsConfig rewards, PlayerBuild build, DoorContext context, RewardCategory category, HardRewardBonus rolled)
+        {
+            List<ContentDef> pool = RewardGenerator.Eligible(build, category);
+            int available = pool.Count - PendingPicks(context, category);
+            HardBonusConfig bonus = rewards.HardBonus;
+            bool extra = bonus.ExtraPickWeight > 0f && Math.Min(available, rewards.Choices) > bonus.ExtraPicks;
+            if (rolled == HardRewardBonus.ExtraPick && extra)
+            {
+                return HardRewardBonus.ExtraPick;
+            }
+
+            if (bonus.RarityUpWeight > 0f && CanRaiseRarity(build, category, pool, available, rewards.Choices))
+            {
+                return HardRewardBonus.RarityUp;
+            }
+
+            return extra ? HardRewardBonus.ExtraPick : HardRewardBonus.None;
+        }
+
+        private static bool CanRaiseRarity(PlayerBuild build, RewardCategory category, List<ContentDef> pool, int available, int choices)
+        {
+            // 武器单独抽品质。固定稀有度的物品若全数入选,改变权重只能改变顺序。
+            if (category != RewardCategory.Weapon && available <= choices)
+            {
+                return false;
+            }
+
+            var counts = new Dictionary<Rarity, int>();
+            foreach (ContentDef def in pool)
+            {
+                // 可抽多档品质的武器不会锁在某一档,其余武器只能给最高品质。
+                if (def is WeaponDef weapon && RewardGenerator.AllowedQualities(build, weapon).Count > 1)
+                {
+                    continue;
+                }
+
+                // 同一档足以占满剩余池时,领走当前奖励后可能再也无法提档。
+                Rarity rarity = def.Rarity ?? Rarity.Common;
+                int count;
+                counts.TryGetValue(rarity, out count);
+                if (count + 1 >= available)
+                {
+                    return false;
+                }
+
+                counts[rarity] = count + 1;
+            }
+
+            return true;
         }
 
         /// <summary>把一扇门定稿:选房间类别和模板,按当时的战力编组敌人。</summary>
@@ -423,15 +502,20 @@ namespace Shards.Core.Run
             return list;
         }
 
-        private static List<RewardCategory> OfferableCategories(ContentDatabase content, PlayerBuild build, DoorContext context, bool choicesOnly)
+        private static List<RewardCategory> OfferableCategories(ContentDatabase content, PlayerBuild build, DoorContext context, List<RewardCategory> drawPool = null)
         {
             var list = new List<RewardCategory>();
             for (int i = 0; i < RewardCategories.All.Length; i++)
             {
                 RewardCategory category = RewardCategories.All[i];
-                if ((!choicesOnly || RewardCategories.IsChoice(category)) && IsOfferable(content, build, context, category))
+                if (IsOfferable(content, build, context, category))
                 {
                     list.Add(category);
+                    drawPool?.Add(category);
+                }
+                else if (drawPool != null && content.Run.Rewards.CategoryWeights.Get(category) > 0f && Available(build, context, category) > 0)
+                {
+                    drawPool.Add(category);
                 }
             }
 
@@ -441,13 +525,12 @@ namespace Shards.Core.Run
         /// <summary>扣掉当前房间还没领的奖励之后,玩家还能从这个类别里获得几种物品。</summary>
         private static int Available(PlayerBuild build, DoorContext context, RewardCategory category)
         {
-            int eligible = RewardGenerator.CountEligible(build, category);
-            if (context.PendingReward == category)
-            {
-                eligible -= Math.Max(0, context.PendingPicks);
-            }
+            return RewardGenerator.CountEligible(build, category) - PendingPicks(context, category);
+        }
 
-            return eligible;
+        private static int PendingPicks(DoorContext context, RewardCategory category)
+        {
+            return context.PendingReward == category ? Math.Max(0, context.PendingPicks) : 0;
         }
 
         private static int CountChoices(List<RewardCategory> pool)
