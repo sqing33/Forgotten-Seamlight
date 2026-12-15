@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Journey.uss" />
+    <ui:VisualElement class="journey-story" picking-mode="Ignore">
+        <ui:VisualElement class="shards-panel journey-story-panel">
+            <ui:Label name="story-text" class="shards-text journey-story-text" />
+            <ui:Button name="story-skip" text="loc:journey.story.skip" class="shards-button journey-story-skip" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

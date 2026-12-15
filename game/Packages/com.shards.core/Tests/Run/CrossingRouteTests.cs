@@ -57,10 +57,12 @@ namespace Shards.Core.Tests.Run
         public void AllTenForks_KeepPracticeRoomsAndDeliverEveryPromisedReward()
         {
             var seen = new HashSet<string>();
-            for (int mask = 0; mask < 1 << 10; mask++)
+            for (int mask = 0; mask < 1 << 11; mask++)
             {
                 var run = Start();
                 int bit = 0;
+                bool eventChosen = false;
+                bool shopChosen = false;
                 for (int index = 0; index < 18; index++)
                 {
                     RoomPlan room = run.CurrentRoom;
@@ -69,10 +71,22 @@ namespace Shards.Core.Tests.Run
                     Assert.AreEqual(index / 9 + 1, room.Layer);
                     Assert.AreEqual(index % 9, room.Step);
                     Assert.LessOrEqual(run.ViewModeStreak, 3);
-                    Assert.AreEqual(room.Step == 0 ? RoomFunction.Start : room.Step == 7 ? RoomFunction.Rest :
-                        room.Step == 8 ? RoomFunction.Boss : RoomFunction.Combat, room.Function == RoomFunction.Elite ? RoomFunction.Combat : room.Function);
-                    Assert.AreEqual(index == 10 || index == 12 || index == 14 || index == 15 || index == 17 ||
-                        (index == 13 && room.DoorIndex == 0) ? "world.ink" : "world.pastoral", room.WorldId);
+                    var expectedFunction = room.Step == 0 ? RoomFunction.Start : room.Step == 7 ? RoomFunction.Rest :
+                        room.Step == 8 ? RoomFunction.Boss : RoomFunction.Combat;
+                    if (index == 13 && room.DoorIndex == 1)
+                    {
+                        expectedFunction = RoomFunction.Event;
+                        eventChosen = true;
+                    }
+                    else if (index == 14 && room.Function == RoomFunction.Shop)
+                    {
+                        expectedFunction = RoomFunction.Shop;
+                        shopChosen = true;
+                    }
+                    Assert.AreEqual(expectedFunction, room.Function == RoomFunction.Elite ? RoomFunction.Combat : room.Function);
+                    bool inkRoom = index == 10 || index == 12 || index == 13 || index == 15 || index == 17 ||
+                        (index == 14 && room.Function != RoomFunction.Shop);
+                    Assert.AreEqual(inkRoom ? "world.ink" : "world.pastoral", room.WorldId);
                     if (room.WorldId == "world.ink")
                     {
                         Assert.AreEqual(index == 10 || index == 13 || index == 14 ? ViewMode.OverShoulder : ViewMode.FirstPerson, room.ViewMode);
@@ -81,6 +95,10 @@ namespace Shards.Core.Tests.Run
                     {
                         Assert.AreEqual(index == 13, room.ViewMode == ViewMode.FirstPerson);
                         Assert.Contains(room.ViewMode, new[] { ViewMode.TopDown2D, ViewMode.OverShoulder, ViewMode.FirstPerson });
+                    }
+                    if (index == 14 && room.Function == RoomFunction.Shop)
+                    {
+                        Assert.AreEqual(ViewMode.TopDown2D, room.ViewMode);
                     }
 
                     if (room.Step == 0) Assert.IsFalse(run.EliteDoorOffered);
@@ -97,27 +115,77 @@ namespace Shards.Core.Tests.Run
                         run.CompleteRoom();
                         Claim(run);
                     }
+                    else if (room.Step == 4 && room.Layer == 2)
+                    {
+                        Assert.AreEqual(13, index);
+                        Assert.IsNull(run.Reward);
+                        Assert.AreEqual(RoomFunction.Event, room.Function);
+                    }
+                    else if (room.Function == RoomFunction.Shop)
+                    {
+                        Assert.AreEqual(14, index);
+                        Assert.AreEqual("pastoral.td2d.shop.market", room.TemplateId);
+                        Assert.IsNull(run.Reward);
+                    }
 
                     if (index == 17) break;
                     bool fork = room.Step >= 1 && room.Step <= 5;
-                    Assert.AreEqual(fork ? 2 : 1, run.Doors.Count);
-                    if (fork)
+                    bool shopTier = run.Doors.Count == 3;
+                    Assert.AreEqual(shopTier ? 3 : fork ? 2 : 1, run.Doors.Count);
+                    if (shopTier)
+                    {
+                        Assert.AreEqual(13, index);
+                        Assert.AreEqual(RoomFunction.Combat, run.Doors[0].Function);
+                        Assert.AreEqual(RoomFunction.Elite, run.Doors[1].Function);
+                        Assert.AreEqual(RoomFunction.Shop, run.Doors[2].Function);
+                        Assert.AreEqual("pastoral.td2d.shop.market", run.Doors[2].TemplateId);
+                        Assert.IsFalse(run.Doors[2].HasEnemies);
+                        Assert.AreEqual(RewardCategory.None, run.Doors[2].Reward);
+                    }
+                    else if (fork)
                     {
                         Assert.AreNotEqual(run.Doors[0].Reward, run.Doors[1].Reward);
                         Assert.AreEqual(RoomFunction.Combat, run.Doors[0].Function);
+                        Assert.IsTrue(run.Doors[0].HasEnemies);
+                        if (run.Doors[1].Function == RoomFunction.Event)
+                        {
+                            Assert.AreEqual(12, index);
+                            Assert.AreEqual(4, run.Doors[1].Step);
+                            Assert.AreEqual("ink.ots.event.inkstall", run.Doors[1].TemplateId);
+                            Assert.AreEqual(RewardCategory.None, run.Doors[1].Reward);
+                            Assert.IsFalse(run.Doors[1].HasEnemies);
+                        }
+                        else
+                        {
+                            Assert.AreEqual(RoomFunction.Combat, run.Doors[1].Function == RoomFunction.Elite ? RoomFunction.Combat : run.Doors[1].Function);
+                            Assert.IsTrue(run.Doors[1].HasEnemies);
+                        }
                     }
 
-                    int selected = fork ? (mask >> bit++) & 1 : 0;
+                    int selected;
+                    if (shopTier)
+                    {
+                        selected = ((mask >> bit) & 3) % 3;
+                        bit += 2;
+                    }
+                    else if (fork)
+                    {
+                        selected = (mask >> bit++) & 1;
+                    }
+                    else
+                    {
+                        selected = 0;
+                    }
                     var door = run.Doors[selected];
                     Assert.AreNotEqual(room.TemplateId, door.TemplateId);
                     Assert.AreEqual(selected, door.DoorIndex);
                     Assert.AreSame(door, run.EnterDoor(selected));
                 }
 
-                Assert.AreEqual(10, bit);
+                Assert.AreEqual(11, bit);
                 Assert.AreEqual(18, run.History.Count);
                 Assert.AreEqual(17, run.DoorHistory.Count);
-                Assert.AreEqual(14, run.RoomsCleared);
+                Assert.AreEqual(14 - (eventChosen ? 1 : 0) - (shopChosen ? 1 : 0), run.RoomsCleared);
                 Assert.AreEqual(RunOutcome.Victory, run.Result.Outcome);
                 Assert.AreEqual(2, run.Result.Layer);
                 Assert.IsEmpty(run.Doors);
@@ -125,7 +193,8 @@ namespace Shards.Core.Tests.Run
             }
 
             CollectionAssert.IsSubsetOf(new[] { "pastoral.td2d.start.yard", "pastoral.td2d.rest.well", "ink.ots.combat.bay",
-                "ink.ots.combat.bridge", "ink.fp.combat.gallery", "ink.fp.combat.ferry", "ink.fp.boss.pool" }, seen);
+                "ink.ots.combat.bridge", "ink.ots.event.inkstall", "ink.fp.combat.gallery", "ink.fp.combat.ferry", "ink.fp.boss.pool",
+                "pastoral.td2d.shop.market", "room.pastoral.shoulder.b" }, seen);
         }
 
         private static void CheckEncounter(RunState run)
@@ -184,6 +253,11 @@ namespace Shards.Core.Tests.Run
         {
             var reward = run.Reward;
             if (run.IsEnded) return;
+            if (run.CurrentRoom.Reward == RewardCategory.None)
+            {
+                Assert.IsNull(reward);
+                return;
+            }
             Assert.AreEqual(run.CurrentRoom.Reward, reward.Category);
             Assert.AreEqual(run.CurrentRoom.Bonus, reward.Bonus);
             if (!reward.IsChoice)

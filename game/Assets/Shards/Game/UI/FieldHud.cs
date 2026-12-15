@@ -26,7 +26,7 @@ namespace Shards.Game.UI
         private readonly Shards.Core.Events.CombatEventBus _bus;
         private readonly VisualElement _hud, _world, _crosshair, _cursor, _healthFill, _magazine;
         private readonly VisualElement _wind, _direction, _forecast, _nextDirection, _viewSymbol;
-        private readonly Label _healthValue, _magazineCaption, _windCaption, _countdown;
+        private readonly Label _healthValue, _magazineCaption, _windCaption, _countdown, _inkCaption;
         private readonly StatusRow _playerStatus;
         private readonly List<WeaponSlot> _weapons = new List<WeaponSlot>();
         private readonly List<SkillSlot> _skills = new List<SkillSlot>();
@@ -64,6 +64,7 @@ namespace Shards.Game.UI
             _forecast = _hud.Q("hud-forecast");
             _nextDirection = _hud.Q("hud-next-direction");
             _countdown = _hud.Q<Label>("hud-countdown");
+            _inkCaption = _hud.Q<Label>("hud-ink");
             _viewSymbol = _hud.Q("hud-view-symbol");
             _viewSymbol.generateVisualContent += ctx => FieldHudSymbols.Draw(ctx, _viewIcon);
             SetSymbol(_hud.Q("hud-world-symbol"), FieldSymbol.Meadow);
@@ -95,7 +96,7 @@ namespace Shards.Game.UI
             _ui.GetLayer(layer).Add(tree);
         }
 
-        public void Refresh(RunState run, Vector3 wind, Vector3 forecast, float warningSeconds)
+        public void Refresh(RunState run, Vector3 wind, Vector3 forecast, float warningSeconds, int inkStacks = 0)
         {
             if (_disposed) return;
             var active = run != null && !run.IsEnded && _boot.Combat.Player != null;
@@ -107,6 +108,7 @@ namespace Shards.Game.UI
             if (_interactor == null) _interactor = _boot.Combat.Player.GetComponent<Interactor>();
             var basis = MoveBasis.FromCamera(_boot.MainCamera.transform);
             UpdateRoom(run.CurrentRoom, basis, wind, forecast, warningSeconds);
+            UpdateInk(run.CurrentRoom.WorldId == "world.ink", inkStacks);
             UpdateBuild(run.Build);
             UpdateEnemies();
             UpdateDamage();
@@ -187,6 +189,15 @@ namespace Shards.Game.UI
                 _tenths = tenths;
                 _ui.Text.Set(_countdown, "hud.turn", new LocArgs { ["seconds"] = tenths / 10f });
             }
+        }
+
+        private void UpdateInk(bool visible, int stacks)
+        {
+            Show(_inkCaption, visible);
+            if (visible) _ui.Text.Set(_inkCaption, "crossing.hud", new LocArgs
+            {
+                ["count"] = Mathf.Clamp(stacks, 0, 4), ["percent"] = Mathf.Clamp(stacks, 0, 4) * 10,
+            });
         }
 
         private void UpdateBuild(PlayerBuild build)

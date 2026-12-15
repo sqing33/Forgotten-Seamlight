@@ -6,6 +6,7 @@ using Shards.Core.Combat;
 using Shards.Core.Data;
 using Shards.Core.Difficulty;
 using Shards.Core.Randomness;
+using Shards.Core.Trading;
 using Shards.Core.Weapons;
 
 namespace Shards.Core.Run
@@ -31,8 +32,11 @@ namespace Shards.Core.Run
         [JsonProperty(Required = Required.Always)] public bool EliteDoorOffered { get; private set; }
         [JsonProperty(Required = Required.Always)] public bool RestPointUsed { get; private set; }
         [JsonProperty(Required = Required.Always)] public RngState CombatRandom { get; private set; }
+        // 以下两项为可选扩展：旧断点缺少时保持默认，不拒载。
+        [JsonProperty] public string StoryState { get; private set; }
+        [JsonProperty] public TradeLedger Trade { get; private set; }
 
-        public static CrossingCheckpoint Capture(RunState run, string runId)
+        public static CrossingCheckpoint Capture(RunState run, string runId, string storyState = null, TradeLedger trade = null)
         {
             if (run == null) throw new ArgumentNullException(nameof(run));
             if (string.IsNullOrWhiteSpace(runId)) throw new ArgumentException("局号不能为空。", nameof(runId));
@@ -61,8 +65,37 @@ namespace Shards.Core.Run
                 EliteDoorOffered = run.EliteDoorOffered,
                 RestPointUsed = !run.CanUseRestPoint && run.CurrentRoom.Function == RoomFunction.Rest,
                 CombatRandom = run.Random.Combat.State,
+                StoryState = storyState,
+                Trade = trade,
             };
             return checkpoint;
+        }
+
+        /// <summary>保持房间、构筑与奖励快照不变，只刷新随断点一起保存的叙事字符串。</summary>
+        public CrossingCheckpoint WithStoryState(string storyState, TradeLedger trade = null)
+        {
+            return new CrossingCheckpoint
+            {
+                RunId = RunId,
+                Seed = Seed,
+                RoomIndex = RoomIndex,
+                IsCrossing = IsCrossing,
+                Phase = Phase,
+                Outcome = Outcome,
+                History = History == null ? null : new List<RoomPlan>(History),
+                Doors = Doors == null ? null : new List<RoomPlan>(Doors),
+                DoorHistory = DoorHistory == null ? null : new List<List<RoomPlan>>(DoorHistory),
+                Reward = Reward,
+                Build = Build,
+                RoomsCleared = RoomsCleared,
+                ElapsedSeconds = ElapsedSeconds,
+                Kills = Kills,
+                EliteDoorOffered = EliteDoorOffered,
+                RestPointUsed = RestPointUsed,
+                CombatRandom = CombatRandom,
+                StoryState = storyState,
+                Trade = trade ?? Trade,
+            };
         }
 
         public RunState Restore(ContentDatabase content, PlayerBuild freshBuild)

@@ -57,7 +57,7 @@ namespace Shards.Game.Boot
             else if (stuck || !_moved) Move(sideways);
             else if (retreat) Move(Player.Position - enemy.Position);
 
-            if (_options.Mode == "defend" && _run.CurrentRoom.Function == Shards.Core.Difficulty.RoomFunction.Boss
+            if ((_options.Mode == "defend" || _options.IsCrossingMode) && _run.CurrentRoom.Function == Shards.Core.Difficulty.RoomFunction.Boss
                 && !blocked && distance <= 12f && !stuck)
             {
                 // 横移绕开已经锁向的攻击，靠边时优先朝场地内侧走。
@@ -143,7 +143,7 @@ namespace Shards.Game.Boot
                 var blocked = Physics.Linecast(Player.AimOrigin, enemy.Center, out var hit,
                     Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && Journey.Room.Owns(hit.collider);
                 var cost = Vector3.Distance(Player.Position, enemy.Position) + (blocked ? 40f : 0f)
-                    - (enemy.IsBoss && _options.Mode != "defend" ? 24f : 0f) - (enemy == _target ? 1.5f : 0f);
+                    - (enemy.IsBoss && _options.Mode != "defend" && !_options.IsCrossingMode ? 24f : 0f) - (enemy == _target ? 1.5f : 0f);
                 if (cost >= score) continue;
                 best = enemy;
                 score = cost;

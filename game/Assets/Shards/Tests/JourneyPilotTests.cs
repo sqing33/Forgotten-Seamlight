@@ -35,6 +35,9 @@ namespace Shards.Tests
         [TestCase("death", false)]
         [TestCase("abandon", false)]
         [TestCase("again", false)]
+        [TestCase("crossing", true)]
+        [TestCase("crossing-stop", true)]
+        [TestCase("resume", true)]
         public void OnlyExplicitGodFlagEnablesProtection(string mode, bool god)
         {
             var options = JourneyPilotOptions.Parse(new[] { "-shardsPilot", mode, "-shardsSeed", "17",

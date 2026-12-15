@@ -101,6 +101,15 @@ namespace Shards.Game.Boot
                 _run = Journey.Run;
                 if (!_restarted && _run.Seed != unchecked((ulong)_boot.Options.Seed.Value)) throw new InvalidOperationException("Seed mismatch");
                 _replay.WriteLine($"seed={_run.Seed} mode={_options.Mode} god={_options.God}");
+                if (_options.Mode == "resume")
+                {
+                    if (!_run.IsCrossing) throw new InvalidOperationException("Resume loaded a non-crossing run");
+                    int marked = _run.Reward == null ? 0 : _run.Reward.Candidates.Count(c => c.IsTaken);
+                    if (marked != (_run.Reward?.PicksTaken ?? 0))
+                        throw new InvalidOperationException($"Resumed reward selection is inconsistent: taken={marked} picks={_run.Reward.PicksTaken}");
+                    Log($"resume room={_run.CurrentRoom.RoomIndex} phase={_run.Phase} picks={_run.Reward?.PicksTaken ?? -1} " +
+                        $"taken={string.Join(",", _run.Reward?.Candidates.Select((c, i) => c.IsTaken ? i : -1).Where(i => i >= 0) ?? Array.Empty<int>())} {Loadout()}");
+                }
                 if (_options.God) _run.Build.Player.Invincibility.Add(GodSource);
                 _boot.Enemies.Spawned += Spawned;
                 var bus = _run.Build.Context.Bus;
@@ -167,6 +176,13 @@ namespace Shards.Game.Boot
                     $"skip={reward.IsSkipped} heal={reward.IsHealClaimed} {_clickDetail} {Loadout()}";
                 _replay.WriteLine(selection);
                 Log(selection);
+            }
+            if (_options.Mode == "crossing-stop" && _stopCountdown < 0 && _run.Phase == RunPhase.RoomCleared
+                && _run.CurrentRoom.RoomIndex == 8 && _run.Reward != null && _run.Reward.PicksAllowed == 2
+                && _run.Reward.PicksTaken == 1 && _run.Reward.Candidates.Count(c => c.IsTaken) == 1)
+            {
+                _stopCountdown = 3;
+                Log($"stop-after-first-pick room={_run.CurrentRoom.RoomIndex} picks={_run.Reward.PicksTaken}/{_run.Reward.PicksAllowed} {Loadout()}");
             }
         }
 

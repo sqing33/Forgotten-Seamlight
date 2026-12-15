@@ -7,7 +7,7 @@ using Shards.Core.Run;
 
 namespace Shards.Game.Boot
 {
-    /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|again|high|low|exit] -shardsSeed 42 -shardsPilotDir PATH
+    /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|again|high|low|exit|crossing|crossing-stop|resume] -shardsSeed 42 -shardsPilotDir PATH
     /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0]。门按战斗房编号,从首战清房后开始,下标从 0 起。</summary>
     public sealed class JourneyPilotOptions
     {
@@ -16,6 +16,7 @@ namespace Shards.Game.Boot
         public string Directory { get; private set; }
         public int Timeout { get; private set; }
         public bool God { get; private set; }
+        public bool IsCrossingMode => Mode == "crossing" || Mode == "crossing-stop" || Mode == "resume";
         private readonly List<int> _doors = new List<int>();
 
         public static JourneyPilotOptions Parse(IReadOnlyList<string> args)
@@ -30,7 +31,7 @@ namespace Shards.Game.Boot
                 case "again": case "defend": case "exit": case "two": case "death": case "abandon":
                     if (god) throw new ArgumentException("-shardsGod conflicts with " + mode);
                     break;
-                case "full": case "high": case "low": break;
+                case "full": case "high": case "low": case "crossing": case "crossing-stop": case "resume": break;
 #if UNITY_EDITOR
                 case "leave": break;
 #endif

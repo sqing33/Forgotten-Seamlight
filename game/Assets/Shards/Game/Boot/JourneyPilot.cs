@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Shards.Core.Run;
 using Shards.Game.Flow;
 using Shards.Game.Input;
@@ -34,6 +35,7 @@ namespace Shards.Game.Boot
         private string _clickName;
         private float _nextClick, _nextInteraction;
         private bool _pausedOnce, _cancelled, _returning, _twoComplete;
+        private int _stopCountdown = -1;
         private bool _restarting, _restarted;
         private double _start;
         private bool _previousBackground;
@@ -94,6 +96,15 @@ namespace Shards.Game.Boot
                 _keys = default;
                 _pointer = new MouseState { position = new Vector2(Screen.width, Screen.height) * 0.5f };
                 Observe();
+                if (_stopCountdown >= 0)
+                {
+                    if (_stopCountdown-- == 0)
+                    {
+                        Complete(true, $"crossing-stop room={_run.CurrentRoom.RoomIndex} picks={_run.Reward.PicksTaken}/{_run.Reward.PicksAllowed} " +
+                            $"taken={string.Join(",", _run.Reward.Candidates.Select((c, i) => c.IsTaken ? i : -1).Where(i => i >= 0))} {Loadout()}");
+                        return;
+                    }
+                }
                 Drive();
                 InputSystem.QueueStateEvent(_keyboard, _keys);
                 InputSystem.QueueStateEvent(_mouse, _pointer);
@@ -117,8 +128,9 @@ namespace Shards.Game.Boot
             if (_boot.Flow.Current == FlowStateId.MainMenu)
             {
                 if (_options.Mode == "exit") Click("main-exit");
-                else if (!_returning) Click("main-start");
-                else if (Ready("main-start") != null) Complete(true, _run.Outcome.ToString());
+                else if (!_returning) Click(MainButton());
+                else if (Ready(MainButton()) != null
+                    || (_options.Mode == "resume" && Ready("main-start") != null)) Complete(true, _run.Outcome.ToString());
                 return;
             }
             if (_boot.Flow.Current == FlowStateId.Results)
@@ -133,6 +145,9 @@ namespace Shards.Game.Boot
                 if (_run?.Result?.Outcome != expected || (_options.Mode == "two" && !_twoComplete)
                     || (_options.Mode == "death" && !_hurt) || ((_options.Mode == "abandon" || _options.Mode == "again") && !_cancelled))
                     throw new InvalidOperationException($"Unexpected result: {_run?.Outcome}, expected {expected}");
+                if ((_options.Mode == "crossing" || _options.Mode == "resume")
+                    && (!_run.IsCrossing || _run.History.Count != 18 || _run.CurrentRoom.Layer != 2))
+                    throw new InvalidOperationException($"Crossing result incomplete: rooms={_run.History.Count} layer={_run.CurrentRoom.Layer}");
                 if (_options.Mode == "again" && !_restarted)
                 {
                     if (!_restarting && Click("results-again"))
@@ -187,6 +202,9 @@ namespace Shards.Game.Boot
             if (_run.Phase == RunPhase.InRoom) Fight();
             else if (_run.Phase == RunPhase.RoomCleared) Travel();
         }
+
+        private string MainButton() => _options.Mode == "resume" ? "main-continue"
+            : (_options.Mode == "crossing" || _options.Mode == "crossing-stop" ? "main-crossing" : "main-start");
 
         private void Loot()
         {

@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Shards.Core.Build;
 using Shards.Core.Combat;
 using Shards.Core.Data;
 using Shards.Core.Difficulty;
 using Shards.Core.Run;
+using Shards.Core.Trading;
 
 namespace Shards.Core.Tests.Run
 {
@@ -127,6 +129,46 @@ namespace Shards.Core.Tests.Run
             Assert.AreEqual(gun.Gun.Magazine.ReloadRateScale, restored.Build.Weapons.Slots[1].Gun.Magazine.ReloadRateScale);
             Assert.AreEqual(run.Random.Combat.NextUInt(), restored.Random.Combat.NextUInt());
             Assert.AreEqual(run.Random.Combat.State, restored.Random.Combat.State);
+        }
+
+        [Test]
+        public void Capture_WithStoryAndTrade_RoundTripsAndOldJsonWithoutOptionalFieldsStillLoads()
+        {
+            var run = Start();
+            var ledger = new TradeLedger { Coins = 13, Rerolls = 1 };
+            ledger.Income.Add("coin:test");
+            ledger.Sold.Add("L1-r0-d0/Market/Heal");
+            ledger.Declined.Add("L1-r2-d0");
+            ledger.Redraws.Add("op:1");
+            CrossingCheckpoint checkpoint = CrossingCheckpoint.Capture(run, "crossing-test", "{\"version\":1}", ledger);
+            string json = JsonConvert.SerializeObject(checkpoint);
+            var decoded = JsonConvert.DeserializeObject<CrossingCheckpoint>(json);
+            Assert.AreEqual("{\"version\":1}", decoded.StoryState);
+            Assert.IsNotNull(decoded.Trade);
+            Assert.AreEqual(13, decoded.Trade.Coins);
+            Assert.AreEqual(1, decoded.Trade.Rerolls);
+            CollectionAssert.AreEqual(new[] { "coin:test" }, decoded.Trade.Income);
+            CollectionAssert.AreEqual(new[] { "L1-r0-d0/Market/Heal" }, decoded.Trade.Sold);
+            CollectionAssert.AreEqual(new[] { "L1-r2-d0" }, decoded.Trade.Declined);
+            CollectionAssert.AreEqual(new[] { "op:1" }, decoded.Trade.Redraws);
+            CrossingCheckpoint refreshed = decoded.WithStoryState("next");
+            Assert.AreEqual("next", refreshed.StoryState);
+            Assert.AreEqual(13, refreshed.Trade.Coins);
+            Assert.AreEqual(decoded.RoomIndex, refreshed.RoomIndex);
+            Assert.AreEqual(decoded.RoomIndex, restoredRoom(refreshed));
+
+            JObject oldShape = JObject.Parse(json);
+            oldShape.Remove("StoryState");
+            oldShape.Remove("Trade");
+            var legacy = oldShape.ToObject<CrossingCheckpoint>();
+            Assert.IsNull(legacy.StoryState);
+            Assert.IsNull(legacy.Trade);
+            Assert.AreEqual(decoded.RoomIndex, legacy.Restore(_content, RunFixtures.EmptyBuild(_content).Build).CurrentRoom.RoomIndex);
+
+            int restoredRoom(CrossingCheckpoint snapshot)
+            {
+                return snapshot.Restore(_content, RunFixtures.EmptyBuild(_content).Build).CurrentRoom.RoomIndex;
+            }
         }
 
         [Test]

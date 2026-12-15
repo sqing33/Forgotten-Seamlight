@@ -316,6 +316,14 @@ namespace Shards.Core.Run
             OpenDoors();
         }
 
+        /// <summary>重掷成功后的新奖励组替换已封存的旧组；只在旧组已跳过、新组未解决时生效。</summary>
+        public bool ReplaceReward(RewardOffer next)
+        {
+            if (IsEnded || next == null || Reward == null || !Reward.IsSkipped || next.IsResolved) return false;
+            Reward = next;
+            return true;
+        }
+
         /// <summary>
         /// 玩家走进第 doorIndex 扇门:到达对应的房间,其余的门失效,不能返回。
         /// 当前房间没领完的奖励视为放弃;掉在房间里的武器不再保留。
@@ -443,6 +451,8 @@ namespace Shards.Core.Run
                 EliteDoorOffered = EliteDoorOffered,
                 PendingReward = Reward != null && Reward.IsChoice ? Reward.Category : RewardCategory.None,
                 PendingPicks = Reward != null ? Reward.PicksAllowed : 0,
+                InkStallAllowed = IsCrossing && CurrentRoom != null && CurrentRoom.Step < 6
+                    && RewardGenerator.Eligible(Build, RewardCategory.Mod).Count >= 2 * Content.Run.Rewards.Choices,
             };
             List<RoomPlan> doors = IsCrossing
                 ? CrossingRoute.PlanDoors(Random, Build, context)

@@ -10,12 +10,15 @@ namespace Shards.Game.UI.Screens
     /// <summary>只读结束时的快照。固定区展示种子和统计，长构筑在独立区域滚动。</summary>
     internal static class JourneyResults
     {
-        public static void Populate(VisualElement root, UiText text, RunResult result)
+        public static void Populate(VisualElement root, UiText text, RunResult result, bool crossing = false)
         {
-            var title = result.IsVictory ? "journey.results.victory"
+            var title = result.IsVictory ? (crossing ? "crossing.victory" : "journey.results.victory")
                 : result.Outcome == RunOutcome.Abandoned ? "journey.results.abandoned" : "journey.results.death";
             text.Set(root.Q<Label>("results-title"), title);
-            root.Q<Label>("results-ending").style.display = result.IsVictory ? DisplayStyle.Flex : DisplayStyle.None;
+            // 旧“裂源终于合拢”文案不适用于单层原型或两层样局；收束由本局真实触发的叙事台词承担。
+            var ending = root.Q<Label>("results-ending");
+            ending.text = string.Empty;
+            ending.style.display = DisplayStyle.None;
             root.Q<Label>("results-layer").text = result.Layer.ToString();
             root.Q<Label>("results-rooms").text = result.RoomsReached.ToString();
             root.Q<Label>("results-kills").text = result.Kills.ToString();

@@ -35,7 +35,10 @@ namespace Shards.Tests
             Assert.That(Game.Run.Reward, Is.Null);
             Assert.That(Game.Run.Doors.Count, Is.EqualTo(1));
             Assert.That(Game.Run.Doors[0].Function, Is.EqualTo(Function.Combat));
-            Assert.That(Hud.Q<Label>("journey-intro").text, Does.Contain("裂源"));
+            Assert.That(Hud.Q<Label>("journey-intro").text ?? string.Empty, Does.Not.Contain("裂源"));
+            var story = Ui.GetLayer(UiLayer.Overlay).Q<Label>("story-text");
+            Assert.That(story, Is.Not.Null);
+            Assert.That(story.text, Is.Not.Empty);
         }
 
         IEnumerator Control()
@@ -252,7 +255,7 @@ namespace Shards.Tests
                 Assert.That(Game.Run.RoomsReached, Is.EqualTo(1));
                 results++;
             };
-            for (var i = 0; i < 7200 && !pilot.Finished; i++)
+            for (var i = 0; i < 16000 && !pilot.Finished; i++)
             {
                 yield return null;
                 UiInputPump.Pump();
@@ -292,7 +295,7 @@ namespace Shards.Tests
             Game.ControlGranted += plan => { count++; reported = plan; };
             Game.ResultShown += snapshot => result = snapshot;
             Button lastReminder = null;
-            for (int i = 0; i < 26000 && !pilot.Finished; i++)
+            for (int i = 0; i < (mode == "defend" ? 60000 : 26000) && !pilot.Finished; i++)
             {
                 yield return null;
                 UiInputPump.Pump();

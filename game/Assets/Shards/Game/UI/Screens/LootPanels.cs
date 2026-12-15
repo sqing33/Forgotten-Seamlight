@@ -20,6 +20,9 @@ namespace Shards.Game.UI.Screens
         private readonly RunState _run;
         private readonly Interactor _interactor;
         private readonly UiRoot _ui;
+        private readonly Func<RewardOffer, bool> _canRedraw;
+        private readonly Func<RewardOffer, bool> _redraw;
+        private readonly Func<int> _rerolls;
         private WeaponPickup _focused;
         private LootPanel _preview;
         private LootPanel _reward;
@@ -31,10 +34,14 @@ namespace Shards.Game.UI.Screens
         internal bool ChoosingReward => _reward != null;
         public event Action RewardClosed;
 
-        public LootPanels(GameBootstrap boot, RunState run)
+        public LootPanels(GameBootstrap boot, RunState run, Func<RewardOffer, bool> canRedraw = null,
+            Func<RewardOffer, bool> redraw = null, Func<int> rerolls = null)
         {
             _boot = boot;
             _run = run;
+            _canRedraw = canRedraw;
+            _redraw = redraw;
+            _rerolls = rerolls;
             _ui = boot.Ui;
             _interactor = boot.Combat.Player.GetComponent<Interactor>();
             _interactor.PromptShown += OnPrompt;
@@ -118,6 +125,20 @@ namespace Shards.Game.UI.Screens
                         Finish(offer);
                     }
                 });
+            }
+
+            if (_canRedraw?.Invoke(offer) == true && panel.Footer.Q<Button>("loot-redraw") == null)
+            {
+                panel.ActionButton(panel.Footer, "loot-redraw", "loot.redraw", () =>
+                {
+                    if (!Active || offer != _run.Reward || offer.IsResolved || offer.Pending != null) return;
+                    if (_redraw == null || !_redraw(offer)) return;
+                    var next = _run.Reward;
+                    if (next == null || next == offer) return;
+                    // 旧组已封存，新组已装入 Run.Reward；收起旧面板后按当前奖励重开，避免继续操作旧 offer。
+                    _reward?.Close();
+                    OpenReward();
+                }, new LocArgs().With("count", _rerolls?.Invoke() ?? 0));
             }
         }
 

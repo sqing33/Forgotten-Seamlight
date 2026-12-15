@@ -139,6 +139,7 @@ namespace Shards.Game.Boot
         public JourneyController Journey { get; private set; }
         private ContentLoadResult _content, _crossing;
         internal bool CrossingAvailable => _crossing != null;
+        internal ContentDatabase CrossingContent => _crossing?.Database;
 
         private void Awake()
         {

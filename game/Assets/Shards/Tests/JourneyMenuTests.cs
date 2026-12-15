@@ -140,7 +140,7 @@ namespace Shards.Tests
         }
 
         [UnityTest]
-        public IEnumerator Results_ReadSnapshotAndSeed_OnlyVictoryShowsEnding_BothExitsPopFirst()
+        public IEnumerator Results_ReadSnapshotAndSeed_HideLegacyEnding_BothExitsPopFirst()
         {
             using var menus = new JourneyMenus(Bootstrap);
             var context = Bootstrap.Combat.Context;
@@ -174,8 +174,8 @@ namespace Shards.Tests
             menus.ShowResult(won.Result, () => Assert.Fail(), () => returned = !Ui.IsModalOpen);
             yield return WaitFrames(2);
             var ending = Ui.TopModal.Root.Q<Label>("results-ending");
-            Assert.That(ending.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-            Assert.That(ending.text, Does.Contain("裂源"));
+            Assert.That(ending.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(ending.text, Is.Empty);
             yield return Click("results-menu");
             Assert.That(returned, Is.True);
         }

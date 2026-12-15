@@ -66,6 +66,7 @@ namespace Shards.Game.Rooms
                 var brush = Wash("Brush Tip", Ink, Ink);
                 var stamp = Wash("Cinnabar", Seal, Seal);
                 var mural = new Mural(room.Bounds.extents);
+                DressCrossing(room, mural, path, paper, brush, stamp);
                 mural.Ridges(0.65f, 0.02f, 7f);
                 AddMesh("Mist Peaks", mural, path);
                 mural.Ridges(0.39f, 0.04f, 31f);
@@ -94,6 +95,42 @@ namespace Shards.Game.Rooms
                 Dispose();
                 throw;
             }
+        }
+
+        private void DressCrossing(Room room, Mural mural, Material path, Material paper, Material brush, Material stamp)
+        {
+            // 各取一段平岸，避开坡脚和门口。滩面是纸上的薄染，不向水面投射贴花。
+            Vector3 bank;
+            switch (room.TemplateId)
+            {
+                case "ink.ots.combat.bay": bank = new Vector3(-3f, 0, -8f); break;
+                case "ink.ots.combat.bridge": bank = new Vector3(0, 0, -5f); break;
+                case "ink.fp.combat.gallery": bank = new Vector3(0, 0, -11f); break;
+                case "ink.fp.combat.ferry": bank = new Vector3(0, 0, -6f); break;
+                default: return;
+            }
+            mural.Shallows(bank);
+            AddMesh("Shallows", mural, path);
+
+            var bridge = room.TemplateId == "ink.ots.combat.bridge";
+            var toLocal = _root.transform.worldToLocalMatrix;
+            foreach (Transform block in room.Root.Find(RoomBuilder.CoverName))
+            {
+                var surface = toLocal * block.localToWorldMatrix;
+                if (block.localScale.x >= 4f) mural.Inkwell(surface);
+                else mural.Bands(surface, bridge);
+            }
+            AddMesh("Stone Carving", mural, brush);
+            if (!bridge)
+            {
+                foreach (Transform block in room.Root.Find(RoomBuilder.CoverName))
+                    if (block.localScale.x < 4f) mural.SealStone(toLocal * block.localToWorldMatrix);
+                AddMesh("Stone Seals", mural, stamp);
+            }
+            foreach (Transform ramp in room.Root.Find(RoomBuilder.RampsName))
+                mural.Slope(toLocal * ramp.localToWorldMatrix);
+            mural.Ripples(bank);
+            AddMesh("Dry Brush", mural, paper);
         }
 
         private void Replace(Room room, string group, Material material)
@@ -141,7 +178,7 @@ namespace Shards.Game.Rooms
             foreach (var asset in _owned) RoomObjects.Destroy(asset);
         }
 
-        // 每种颜料将四面墙合成一个无碰撞网格。局部 +Z 朝向室内，画面止于墙面，不越过战斗区。
+        // 同色笔触合成无碰撞网格，坐标相对房间地面中心。
         private sealed class Mural
         {
             private readonly Vector3 _half;
@@ -149,6 +186,94 @@ namespace Shards.Game.Rooms
             private readonly List<int> _indices = new List<int>();
 
             public Mural(Vector3 half) => _half = half;
+
+            // 滩面与留白均低于足印和危险线。两端收尖，横向断纹区别于进攻方向。
+            public void Shallows(Vector3 bank)
+            {
+                for (var i = 0; i <= 64; i++)
+                {
+                    var t = i / 64f;
+                    var p = bank + new Vector3(16f * t - 8f, 0.003f, 0.34f * Mathf.Sin(12f * t));
+                    var spread = Vector3.forward * (Mathf.Sin(Mathf.PI * t) * (0.96f + 0.2f * Mathf.Sin(31f * t)));
+                    Pair(p + spread, p - spread, i == 0);
+                }
+            }
+
+            public void Ripples(Vector3 bank)
+            {
+                for (var i = 0; i < 9; i++)
+                {
+                    var x = (i - 4) * 1.32f;
+                    var p = bank + new Vector3(x, 0.005f, 0.34f * Mathf.Sin(6f + 0.75f * x) + (i % 3 - 1) * 0.27f);
+                    Pair(p - Vector3.right * 0.54f, p - Vector3.right * 0.54f, true);
+                    Pair(p + Vector3.forward * 0.06f, p - Vector3.forward * 0.035f, false);
+                    Pair(p + Vector3.right * 0.98f, p + Vector3.right * 0.98f, false);
+                }
+            }
+
+            // 方砚顶面偏北的椭圆墨池。所有雕饰都在原掩体的单位立方体表面绘制。
+            public void Inkwell(Matrix4x4 surface)
+            {
+                for (var i = 0; i <= 24; i++)
+                {
+                    var angle = i * Mathf.PI / 24f;
+                    var x = -0.4f * Mathf.Cos(angle);
+                    var z = 0.25f * Mathf.Sin(angle);
+                    Pair(surface.MultiplyPoint3x4(new Vector3(x, 0.502f, 0.13f + z)),
+                        surface.MultiplyPoint3x4(new Vector3(x, 0.502f, 0.13f - z)), i == 0);
+                }
+                Bands(surface, false);
+            }
+
+            public void Bands(Matrix4x4 surface, bool pier)
+            {
+                for (var i = 0; i < 4; i++)
+                {
+                    var face = surface * Matrix4x4.Rotate(Quaternion.Euler(0, 90f * i, 0));
+                    Panel(face, -0.5f, 0.5f, 0.37f, 0.42f);
+                    Panel(face, -0.5f, 0.5f, -0.45f, -0.33f);
+                    if (pier)
+                    {
+                        Panel(face, -0.5f, 0.5f, 0.26f, 0.31f);
+                        Panel(face, -0.39f, -0.32f, -0.33f, 0.26f);
+                        Panel(face, 0.32f, 0.39f, -0.33f, 0.26f);
+                    }
+                }
+            }
+
+            public void SealStone(Matrix4x4 surface)
+            {
+                for (var i = 0; i < 4; i++)
+                {
+                    var face = surface * Matrix4x4.Rotate(Quaternion.Euler(0, 90f * i, 0));
+                    Panel(face, -0.19f, 0.19f, 0.17f, 0.21f);
+                    Panel(face, -0.19f, 0.19f, -0.09f, -0.05f);
+                    Panel(face, -0.19f, -0.14f, -0.05f, 0.17f);
+                    Panel(face, 0.14f, 0.19f, -0.05f, 0.17f);
+                    Panel(face, -0.065f, -0.02f, -0.05f, 0.11f);
+                    Panel(face, 0.02f, 0.065f, 0.01f, 0.17f);
+                }
+            }
+
+            private void Panel(Matrix4x4 face, float left, float right, float bottom, float top)
+            {
+                Vector3 Point(float x, float y) => face.MultiplyPoint3x4(new Vector3(x, y, -0.502f));
+                Pair(Point(left, top), Point(left, bottom), true);
+                Pair(Point(right, top), Point(right, bottom), false);
+            }
+
+            public void Slope(Matrix4x4 ramp)
+            {
+                // RoomBuilder 的单位楔体沿局部 +Z 升高，坡中留给预警。
+                Vector3 Point(float x, float z) => ramp.MultiplyPoint3x4(new Vector3(x, z + 0.504f, z));
+                for (var i = 0; i < 6; i++)
+                {
+                    var x = i % 2 == 0 ? -0.4f : 0.4f;
+                    var z = i * 0.16f - 0.4f;
+                    Pair(Point(x - 0.07f, z + 0.04f), Point(x - 0.07f, z), true);
+                    Pair(Point(x + 0.07f, z + 0.03f), Point(x + 0.07f, z + 0.02f), false);
+                }
+            }
 
             public void Ridges(float height, float inset, float seed)
             {
@@ -197,9 +322,14 @@ namespace Shards.Game.Rooms
             {
                 var depth = side % 2 == 0 ? _half.z : _half.x;
                 var p = Quaternion.Euler(0f, side * 90f, 0f) * new Vector3(x, 0f, inset - depth);
+                Pair(p + Vector3.up * low, p + Vector3.up * high, first);
+            }
+
+            private void Pair(Vector3 a, Vector3 b, bool first)
+            {
                 var n = _vertices.Count;
-                _vertices.Add(p + Vector3.up * low);
-                _vertices.Add(p + Vector3.up * high);
+                _vertices.Add(a);
+                _vertices.Add(b);
                 if (first) return;
                 _indices.Add(n - 2); _indices.Add(n); _indices.Add(n - 1);
                 _indices.Add(n - 1); _indices.Add(n); _indices.Add(n + 1);

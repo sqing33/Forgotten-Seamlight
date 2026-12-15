@@ -216,6 +216,8 @@ namespace Shards.Game.Rooms
                 {
                     case RoomFunction.Start:
                     case RoomFunction.Rest:
+                    case RoomFunction.Shop:
+                    case RoomFunction.Event:
                         if (spawns.Count > 0)
                         {
                             Error("enemySpawns", $"{RoomLayoutReader.EnumName(_layout.Function)} 房间里没有敌人,不能有敌人出现点。");

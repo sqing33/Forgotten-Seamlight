@@ -29,6 +29,8 @@ namespace Shards.Core.Run
         private const string Gallery = "ink.fp.combat.gallery";
         private const string Ferry = "ink.fp.combat.ferry";
         private const string Pool = "ink.fp.boss.pool";
+        private const string Market = "pastoral.td2d.shop.market";
+        private const string Stall = "ink.ots.event.inkstall";
 
         // 在发开局武器之前检查核心目录。新增的七张实图由游戏层的样局目录单独解析。
         internal static void Validate(ContentDatabase content)
@@ -85,8 +87,8 @@ namespace Shards.Core.Run
                 int door = doors.Count;
                 RoomCategory category = id switch
                 {
-                    Cloth or Well => new RoomCategory(Pastoral, ViewMode.TopDown2D),
-                    Bay or Bridge => new RoomCategory(Ink, ViewMode.OverShoulder),
+                    Cloth or Well or Market => new RoomCategory(Pastoral, ViewMode.TopDown2D),
+                    Bay or Bridge or Stall => new RoomCategory(Ink, ViewMode.OverShoulder),
                     Gallery or Ferry or Pool => new RoomCategory(Ink, ViewMode.FirstPerson),
                     _ => content.RoomTemplates.Get(id).Category,
                 };
@@ -159,7 +161,7 @@ namespace Shards.Core.Run
                 case (2, 0): Add(Cloth, RewardCategory.None, RoomFunction.Start); break;
                 case (2, 1): Add(Bay, RewardCategory.Mod); break;
                 case (2, 2):
-                    Add(Hay, RewardCategory.Boon);
+                    Add(Hay, RewardCategory.None);
                     Add(Yard, RewardCategory.Heal);
                     break;
                 case (2, 3):
@@ -168,11 +170,13 @@ namespace Shards.Core.Run
                     break;
                 case (2, 4):
                     Add(Bridge, RewardCategory.Mod);
-                    Add(Lane, RewardCategory.Heal);
+                    if (context.InkStallAllowed) Add(Stall, RewardCategory.None, RoomFunction.Event);
+                    else Add(Lane, RewardCategory.Heal);
                     break;
                 case (2, 5):
                     Add(Bay, RewardCategory.Boon);
                     Add(Bay, RewardCategory.Relic, RoomFunction.Elite);
+                    Add(Market, RewardCategory.None, RoomFunction.Shop);
                     break;
                 case (2, 6):
                     Add(Ferry, RewardCategory.Heal);
