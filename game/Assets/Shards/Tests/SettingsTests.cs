@@ -700,7 +700,14 @@ namespace Shards.Tests
             var additionsPath = Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName, "2026-12-16-隙光-设置与无障碍", "i18n-zh-Hans-additions.json");
             var entries = new Dictionary<string, string>();
             foreach (var p in JObject.Parse(File.ReadAllText(tablePath)).Properties()) entries[p.Name] = (string)p.Value;
-            foreach (var p in JObject.Parse(File.ReadAllText(additionsPath)).Properties()) entries[p.Name] = (string)p.Value;
+            // 独立键尚未并入共享表时，从任务清单补齐；并入后以共享表为准，测试也不再依赖任务目录。
+            if (File.Exists(additionsPath))
+            {
+                foreach (var p in JObject.Parse(File.ReadAllText(additionsPath)).Properties())
+                {
+                    if (!entries.ContainsKey(p.Name)) entries[p.Name] = (string)p.Value;
+                }
+            }
             _game.Ui.Text.Localizer.SetLanguage(new LocalizationTable(LocalizationTable.SimplifiedChinese, entries));
             _game.Ui.Text.Refresh();
         }

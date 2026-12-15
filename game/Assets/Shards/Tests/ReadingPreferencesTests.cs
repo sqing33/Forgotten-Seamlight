@@ -17,10 +17,15 @@ namespace Shards.Tests
         [SetUp]
         public void SetUp()
         {
-            var root = Directory.GetParent(Application.dataPath).Parent.FullName;
-            _directory = Path.Combine(root, "2026-12-16-隙光-设置与无障碍", "_work", Guid.NewGuid().ToString("N"));
+            _directory = Path.Combine(Application.temporaryCachePath, "shards-reading-test-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_directory);
             _reading = new ReadingPreferences(_directory);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (Directory.Exists(_directory)) Directory.Delete(_directory, true);
         }
 
         [Test]
