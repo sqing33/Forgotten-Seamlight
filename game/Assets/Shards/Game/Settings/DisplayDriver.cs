@@ -11,11 +11,24 @@ namespace Shards.Game.Settings
         void SetVSync(bool enabled);
     }
 
+    /// <summary>有实际窗口的驱动可回读结果。Unity 的窗口切换可能延迟到帧末。</summary>
+    public interface IDisplayModeStatus
+    {
+        DisplayMode CurrentMode { get; }
+    }
+
     /// <summary>
     /// 真正改窗口的实现:全屏和无边框窗口用显示器的原生分辨率,窗口模式用配置里的窗口尺寸(桌面放不下时缩小)。
     /// </summary>
-    public sealed class UnityDisplayDriver : IDisplayDriver
+    public sealed class UnityDisplayDriver : IDisplayDriver, IDisplayModeStatus
     {
+        public DisplayMode CurrentMode => Screen.fullScreenMode switch
+        {
+            FullScreenMode.ExclusiveFullScreen => DisplayMode.Fullscreen,
+            FullScreenMode.Windowed => DisplayMode.Windowed,
+            _ => DisplayMode.Borderless,
+        };
+
         /// <summary>窗口模式下窗口最多占桌面的比例,给标题栏和任务栏留出位置。</summary>
         public const float WindowedDesktopFraction = 0.9f;
 

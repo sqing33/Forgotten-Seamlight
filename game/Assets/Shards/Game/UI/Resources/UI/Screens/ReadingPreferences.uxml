@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="reading-scrim" class="shards-screen shards-scrim">
+        <ui:VisualElement name="reading-panel" class="shards-panel" style="width: 860px;">
+            <ui:Label name="reading-title" text="loc:settings.accessibility.title" class="shards-title" />
+            <ui:VisualElement class="shards-divider" />
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.accessibility.textScale" class="shards-row__label" />
+                <ui:Button name="text-scale-100" text="loc:settings.value.multiplier" class="shards-button" />
+                <ui:Button name="text-scale-115" text="loc:settings.value.multiplier" class="shards-button" />
+                <ui:Button name="text-scale-130" text="loc:settings.value.multiplier" class="shards-button" />
+                <ui:Label name="text-scale-value" class="shards-row__value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-row">
+                <ui:Label text="loc:settings.accessibility.highContrast" class="shards-row__label" />
+                <ui:Toggle name="high-contrast" class="shards-toggle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="shards-divider" />
+            <ui:VisualElement class="shards-row" style="justify-content: flex-end;">
+                <ui:Button name="reset-defaults" text="loc:settings.resetDefaults" class="shards-button" />
+                <ui:Button name="back" text="loc:ui.common.back" class="shards-button shards-button--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

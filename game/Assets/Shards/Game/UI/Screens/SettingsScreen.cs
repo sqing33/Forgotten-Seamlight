@@ -36,6 +36,11 @@ namespace Shards.Game.UI.Screens
         private Toggle _invertY;
         private Toggle _vsync;
         private Button[] _modeButtons;
+        private Button _previewConfirm;
+        private Button _previewCancel;
+        private Label _previewStatus;
+        private Label _status;
+        private SettingsFocusNavigation _focus;
 
         public SettingsScreen(GameSettings settings, SettingsService service)
         {
@@ -67,20 +72,36 @@ namespace Shards.Game.UI.Screens
             };
 
             Require<Button>("reset-defaults").clicked += _settings.ResetToDefaults;
+            Require<Button>("accessibility").clicked += OpenAccessibility;
+            _status = Require<Label>("settings-status");
+            _previewConfirm = Require<Button>("display-preview-confirm");
+            _previewCancel = Require<Button>("display-preview-cancel");
+            _previewStatus = Require<Label>("display-preview-status");
+            _previewConfirm.clicked += ConfirmDisplayPreview;
+            _previewCancel.clicked += CancelDisplayPreview;
             Require<Button>("back").clicked += Close;
         }
 
         protected override void OnOpen()
         {
             _settings.Changed += Refresh;
+            if (_service != null)
+            {
+                _service.StatusChanged += Refresh;
+            }
             Refresh();
+            _focus = SettingsFocusNavigation.For(Ui);
+            _focus.Track(Root, Close);
         }
 
         protected override void OnClose()
         {
             _settings.Changed -= Refresh;
+            _focus?.Untrack(Root);
             if (_service != null)
             {
+                _service.StatusChanged -= Refresh;
+                _service.CancelPreview();
                 _service.Flush();
             }
         }
@@ -107,7 +128,47 @@ namespace Shards.Game.UI.Screens
 
             for (var i = 0; i < _modeButtons.Length; i++)
             {
-                _modeButtons[i].EnableInClassList(UiTheme.ButtonSelectedClass, (DisplayMode)_modeButtons[i].userData == _settings.DisplayMode);
+                var selected = _service?.PreviewMode ?? _settings.DisplayMode;
+                _modeButtons[i].EnableInClassList(UiTheme.ButtonSelectedClass, (DisplayMode)_modeButtons[i].userData == selected);
+            }
+
+            var hasPreview = _service?.PreviewMode.HasValue == true;
+            _previewConfirm.SetEnabled(_service != null && _service.CanConfirm);
+            _previewCancel.SetEnabled(hasPreview);
+            if (hasPreview)
+            {
+                Ui.Text.Set(_previewStatus, "settings.display.preview", new LocArgs { { "seconds", _service.RemainingSeconds } });
+            }
+            else if (_service?.DisplayFailed == true)
+            {
+                Ui.Text.Set(_previewStatus, "settings.display.failed");
+            }
+            else
+            {
+                Ui.Text.Set(_previewStatus, "settings.display.mode");
+            }
+
+            UpdateStatus();
+        }
+
+        private void UpdateStatus()
+        {
+            string key = null;
+            if (_service != null)
+            {
+                if (_service.Store.IsReadOnly || _service.Reading.IsReadOnly) key = "settings.status.readOnly";
+                else if (_service.SaveFailed) key = "settings.status.saveFailed";
+            }
+
+            if (key == null)
+            {
+                _status.text = string.Empty;
+                _status.style.display = DisplayStyle.None;
+            }
+            else
+            {
+                _status.style.display = DisplayStyle.Flex;
+                Ui.Text.Set(_status, key);
             }
         }
 
@@ -115,6 +176,18 @@ namespace Shards.Game.UI.Screens
         {
             Ui.Text.Set(Require<Label>(labelName), PercentKey, new LocArgs { { "value", Mathf.RoundToInt(value * 100f) } });
         }
+
+        private void OpenAccessibility()
+        {
+            if (_service?.Reading != null)
+            {
+                Ui.PushModal(new ReadingPreferencesScreen(_service.Reading, _service));
+            }
+        }
+
+        private void ConfirmDisplayPreview() => _service?.ConfirmPreview();
+
+        private void CancelDisplayPreview() => _service?.CancelPreview();
 
         private Slider BindSlider(string name, Action<float> apply)
         {
@@ -134,7 +207,17 @@ namespace Shards.Game.UI.Screens
         {
             var button = Require<Button>(name);
             button.userData = mode;
-            button.clicked += () => _settings.DisplayMode = mode;
+            button.clicked += () =>
+            {
+                if (_service != null)
+                {
+                    _service.PreviewDisplayMode(mode);
+                }
+                else
+                {
+                    _settings.DisplayMode = mode;
+                }
+            };
             return button;
         }
     }
