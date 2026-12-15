@@ -16,8 +16,14 @@ namespace Shards.Game.Settings
         /// <summary>文件不存在:用默认设置。</summary>
         Missing = 1,
 
-        /// <summary>文件读不出来或内容无法解析:用默认设置,坏文件已经被默认设置覆盖。</summary>
+        /// <summary>内容无法解析,用默认设置并尝试覆盖坏文件。</summary>
         Corrupt = 2,
+
+        /// <summary>文件来自更新的版本,本次只使用内存设置。</summary>
+        UnsupportedVersion = 3,
+
+        /// <summary>无法读取原件,暂时禁止覆盖。</summary>
+        Unreadable = 4,
     }
 
     /// <summary>
@@ -30,6 +36,7 @@ namespace Shards.Game.Settings
         public const int FormatVersion = 1;
 
         private const string TempSuffix = ".tmp";
+        private bool _hasLoaded;
 
         public SettingsStore(string filePath)
         {
@@ -43,6 +50,8 @@ namespace Shards.Game.Settings
 
         /// <summary>设置文件的完整路径。</summary>
         public string FilePath { get; }
+
+        public bool IsReadOnly { get; private set; }
 
         /// <summary>问题日志的出口(坏文件、写盘失败);由上层接到自己的日志。</summary>
         public Action<string> Log { get; set; }
@@ -61,38 +70,57 @@ namespace Shards.Game.Settings
                 throw new ArgumentNullException(nameof(settings));
             }
 
-            string text;
-            try
+            var status = LoadJson(FormatVersion, out var root);
+            var defaults = SettingsData.Defaults(settings.Config);
+            settings.Apply(status == SettingsLoadStatus.Loaded ? FromJson(root, defaults) : defaults);
+            if (status == SettingsLoadStatus.Corrupt)
             {
-                if (!File.Exists(FilePath))
-                {
-                    settings.ResetToDefaults();
-                    return SettingsLoadStatus.Missing;
-                }
-
-                text = File.ReadAllText(FilePath, Encoding.UTF8);
-            }
-            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
-            {
-                return RecoverFromBadFile(settings, "读不出来:" + exception.Message);
+                Save(settings);
             }
 
-            JObject root;
+            return status;
+        }
+
+        // 九项设置和阅读偏好各自维护格式版本,共用文件保护和原子替换。
+        internal SettingsLoadStatus LoadJson(int supportedVersion, out JObject root)
+        {
+            _hasLoaded = true;
+            IsReadOnly = false;
+            root = null;
             try
             {
-                root = JToken.Parse(text) as JObject;
+                root = JToken.Parse(File.ReadAllText(FilePath, Encoding.UTF8)) as JObject;
+            }
+            catch (Exception exception) when (exception is FileNotFoundException || exception is DirectoryNotFoundException)
+            {
+                return SettingsLoadStatus.Missing;
+            }
+            catch (Exception exception) when (IsFileError(exception))
+            {
+                IsReadOnly = true;
+                Log?.Invoke($"设置文件 {FilePath} 读不出来:{exception.Message}。改用默认设置,保留原件。");
+                return SettingsLoadStatus.Unreadable;
             }
             catch (JsonException exception)
             {
-                return RecoverFromBadFile(settings, "不是合法的 JSON:" + exception.Message);
+                Log?.Invoke($"设置文件 {FilePath} 不是合法的 JSON:{exception.Message}。改用默认设置。");
+                return SettingsLoadStatus.Corrupt;
             }
 
             if (root == null)
             {
-                return RecoverFromBadFile(settings, "内容不是一个 JSON 对象");
+                Log?.Invoke($"设置文件 {FilePath} 内容不是一个 JSON 对象。改用默认设置。");
+                return SettingsLoadStatus.Corrupt;
             }
 
-            settings.Apply(FromJson(root, SettingsData.Defaults(settings.Config)));
+            var version = root["version"];
+            if (version != null && (version.Type != JTokenType.Integer || (double)version > supportedVersion || (double)version < 0))
+            {
+                IsReadOnly = true;
+                Log?.Invoke($"设置文件 {FilePath} 版本不兼容,保留原件,本次修改不会写盘。");
+                return SettingsLoadStatus.UnsupportedVersion;
+            }
+
             return SettingsLoadStatus.Loaded;
         }
 
@@ -104,6 +132,22 @@ namespace Shards.Game.Settings
                 throw new ArgumentNullException(nameof(settings));
             }
 
+            return SaveJson(ToJson(settings.Snapshot()));
+        }
+
+        internal bool SaveJson(JObject data)
+        {
+            // 即使调用方首次保存前未加载,也不能覆盖已有的未来版本。
+            if (!_hasLoaded && File.Exists(FilePath))
+            {
+                LoadJson((int)data["version"], out _);
+            }
+
+            if (IsReadOnly)
+            {
+                return false;
+            }
+
             var tempPath = FilePath + TempSuffix;
             try
             {
@@ -113,7 +157,7 @@ namespace Shards.Game.Settings
                     Directory.CreateDirectory(directory);
                 }
 
-                var bytes = new UTF8Encoding(false).GetBytes(ToJson(settings.Snapshot()).ToString(Formatting.Indented) + "\n");
+                var bytes = new UTF8Encoding(false).GetBytes(data.ToString(Formatting.Indented) + "\n");
                 using (var stream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None))
                 {
                     stream.Write(bytes, 0, bytes.Length);
@@ -131,7 +175,7 @@ namespace Shards.Game.Settings
 
                 return true;
             }
-            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
+            catch (Exception exception) when (IsFileError(exception))
             {
                 Log?.Invoke($"设置文件 {FilePath} 写入失败:{exception.Message}");
                 TryDelete(tempPath);
@@ -139,13 +183,12 @@ namespace Shards.Game.Settings
             }
         }
 
-        private SettingsLoadStatus RecoverFromBadFile(GameSettings settings, string reason)
-        {
-            Log?.Invoke($"设置文件 {FilePath} {reason}。改用默认设置,并用默认设置覆盖这个文件。");
-            settings.ResetToDefaults();
-            Save(settings);
-            return SettingsLoadStatus.Corrupt;
-        }
+        private static bool IsFileError(Exception exception) =>
+            exception is IOException || exception is UnauthorizedAccessException || exception is NotSupportedException ||
+            exception is System.Security.SecurityException || exception is ArgumentException;
+
+        internal static bool IsNumber(JToken token) =>
+            token != null && (token.Type == JTokenType.Float || token.Type == JTokenType.Integer);
 
         private static JObject ToJson(SettingsData data)
         {
@@ -188,9 +231,10 @@ namespace Shards.Game.Settings
         private static void ReadFloat(JObject root, string name, ref float target)
         {
             var token = root[name];
-            if (token != null && (token.Type == JTokenType.Float || token.Type == JTokenType.Integer))
+            if (IsNumber(token))
             {
-                var value = token.Value<double>();
+                // 显式转换也支持 Json.NET 为超出 Int64 的整数生成的 BigInteger。
+                var value = (double)token;
                 if (!double.IsNaN(value) && !double.IsInfinity(value))
                 {
                     target = (float)value;
@@ -251,7 +295,7 @@ namespace Shards.Game.Settings
                     File.Delete(path);
                 }
             }
-            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
+            catch (Exception exception) when (IsFileError(exception))
             {
                 // 临时文件删不掉不影响功能:下次写入会覆盖它。
             }

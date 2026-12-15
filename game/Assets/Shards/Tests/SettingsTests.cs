@@ -12,6 +12,8 @@ using Shards.Game.Settings;
 using Shards.Game.UI;
 using Shards.Game.UI.Screens;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
@@ -240,8 +242,11 @@ namespace Shards.Tests
             yield return WaitFrames(2);
             yield return Click(screen.Root.Q<Button>("display-windowed"));
 
-            Assert.That(_game.Settings.DisplayMode, Is.EqualTo(DisplayMode.Windowed));
-            Assert.That(display.Modes, Is.EqualTo(new[] { DisplayMode.Fullscreen, DisplayMode.Windowed }), "点下去的同时就请求切到窗口。");
+            Assert.That(_game.Settings.DisplayMode, Is.EqualTo(DisplayMode.Fullscreen), "试用期间磁盘设置不变。");
+            Assert.That(display.Modes, Is.EqualTo(new[] { DisplayMode.Fullscreen, DisplayMode.Windowed }), "点下去的同时就请求切到窗口试用。");
+            yield return WaitFrames(2);
+            yield return Click(screen.Root.Q<Button>("display-preview-confirm"));
+            Assert.That(_game.Settings.DisplayMode, Is.EqualTo(DisplayMode.Windowed), "确认后才提交窗口模式。");
             Assert.That(screen.Root.Q<Button>("display-windowed").ClassListContains(UiTheme.ButtonSelectedClass), Is.True);
             Assert.That(screen.Root.Q<Button>("display-fullscreen").ClassListContains(UiTheme.ButtonSelectedClass), Is.False);
 
@@ -326,7 +331,10 @@ namespace Shards.Tests
             Assert.That(settings.InvertY, Is.True);
 
             yield return Click(screen.Root.Q<Button>("display-fullscreen"));
-            Assert.That(settings.DisplayMode, Is.EqualTo(DisplayMode.Fullscreen));
+            Assert.That(settings.DisplayMode, Is.EqualTo(DisplayMode.Borderless), "点击全屏只开始试用,不改已确认的无边框模式。");
+            yield return WaitFrames(2);
+            yield return Click(screen.Root.Q<Button>("display-preview-confirm"));
+            Assert.That(settings.DisplayMode, Is.EqualTo(DisplayMode.Fullscreen), "确认后才提交全屏模式。");
 
             // 点在滑杆轨道靠左四分之一处:镜头震动强度从 1 降到 0 与 0.5 之间。
             var shake = screen.Root.Q<Slider>("camera-shake");
@@ -398,6 +406,49 @@ namespace Shards.Tests
 
         /// <summary>任务 12.10:设置界面按 Esc(界面动作表的"取消")收起,收起时把改动写盘。</summary>
         [UnityTest]
+        public IEnumerator ReadingPreferencesScreen_ChangesScaleAndContrast_AndSavesOnClose()
+        {
+            yield return StartGame();
+            var settings = OpenSettings();
+            yield return WaitFrames(2);
+            yield return Click(settings.Root.Q<Button>("accessibility"));
+            var reading = _game.Ui.TopModal as ReadingPreferencesScreen;
+            Assert.That(reading, Is.Not.Null, "可读性入口打开专属界面。");
+            var title = reading.Root.Q<Label>("reading-title");
+            var baseTitleSize = title.resolvedStyle.fontSize;
+            Assert.That(baseTitleSize, Is.GreaterThanOrEqualTo(40f), "前提:界面标题按主题 40 像素渲染。");
+            yield return Click(reading.Root.Q<Button>("text-scale-130"));
+            yield return WaitFrames(2);
+            Assert.That(_game.SettingsService.Reading.TextScale, Is.EqualTo(1.3f));
+            Assert.That(title.resolvedStyle.fontSize, Is.EqualTo(baseTitleSize * 1.3f).Within(0.5f), "1.3 倍字号落实到渲染后的标题样式。");
+            yield return Click(reading.Root.Q<Toggle>("high-contrast").Q(className: "unity-toggle__checkmark"));
+            yield return WaitFrames(2);
+            Assert.That(_game.SettingsService.Reading.HighContrast, Is.True);
+            Assert.That(title.resolvedStyle.color, Is.EqualTo(Color.white), "高对比度把文字色实际覆盖为纯白。");
+            yield return Click(reading.Root.Q<Button>("back"));
+            yield return WaitFrames(2);
+            Assert.That(reading.IsOpen, Is.False);
+            Assert.That(settings.Root.Q<Label>("settings-title").resolvedStyle.fontSize, Is.EqualTo(baseTitleSize * 1.3f).Within(0.5f), "返回主设置页后仍保持放大。");
+            yield return RestartGame();
+            Assert.That(_game.SettingsService.Reading.TextScale, Is.EqualTo(1.3f));
+            Assert.That(_game.SettingsService.Reading.HighContrast, Is.True);
+            var reopenedSettings = OpenSettings();
+            yield return WaitFrames(2);
+            yield return null;
+            var restartedTitle = reopenedSettings.Root.Q<Label>("settings-title");
+            Assert.That(restartedTitle.resolvedStyle.fontSize, Is.EqualTo(baseTitleSize * 1.3f).Within(0.5f),
+                "重启后无需进入无障碍页，设置界面已自动应用放大字号。");
+            Assert.That(restartedTitle.resolvedStyle.color, Is.EqualTo(Color.white),
+                "重启后无需进入无障碍页，设置界面已自动应用高对比度。");
+            yield return Click(reopenedSettings.Root.Q<Button>("accessibility"));
+            yield return WaitFrames(2);
+            var reopened = _game.Ui.TopModal as ReadingPreferencesScreen;
+            Assert.That(reopened, Is.Not.Null);
+            Assert.That(reopened.Root.Q<Label>("reading-title").resolvedStyle.color, Is.EqualTo(Color.white), "重启后打开专属界面仍应用高对比度。");
+            Assert.That(reopened.Root.Q<Label>("reading-title").resolvedStyle.fontSize, Is.GreaterThan(40f), "重启后打开专属界面仍应用放大字号。");
+        }
+
+        [UnityTest]
         public IEnumerator SettingsScreen_ClosesOnEscape_AndSavesOnClose()
         {
             yield return StartGame();
@@ -413,6 +464,223 @@ namespace Shards.Tests
             Assert.That((float)JObject.Parse(File.ReadAllText(SettingsFile))["musicVolume"], Is.EqualTo(0.1f).Within(1e-4f));
         }
 
+        /// <summary>键鼠可操作性的键盘部分：方向键/WASD 移动与调整、回车/空格确认，焦点有可见样式。</summary>
+        [UnityTest]
+        public IEnumerator SettingsScreen_IsOperableWithKeyboard_WithVisibleFocusAndImmediateChanges()
+        {
+            yield return StartGame();
+            var settings = _game.Settings;
+            settings.MasterVolume = 0.5f;
+            settings.MusicVolume = 0.5f;
+            settings.DamageNumbersEnabled = true;
+            settings.MouseSensitivity = 1f;
+            var screen = OpenSettings();
+            yield return WaitFrames(3);
+
+            var master = screen.Root.Q<Slider>("master-volume");
+            var music = screen.Root.Q<Slider>("music-volume");
+            var damage = screen.Root.Q<Toggle>("damage-numbers");
+            var sensitivity = screen.Root.Q<Slider>("mouse-sensitivity");
+            AssertFocused(master, "打开后焦点落在第一个控件上，并有可见边框。");
+            AssertNotFocused(music, "未聚焦控件不显示焦点高亮。");
+
+            yield return KeyTap(Keyboard.rightArrowKey);
+            Assert.That(settings.MasterVolume, Is.EqualTo(0.55f).Within(1e-4f), "方向键右键调大当前滑杆，并立即生效。");
+            Assert.That(screen.Root.Q<Label>("master-volume-value").text, Is.EqualTo("55%"));
+
+            yield return KeyTap(Keyboard.downArrowKey);
+            AssertFocused(music, "下方向键把焦点移到下一行控件。");
+            AssertNotFocused(master, "离开的控件恢复原来的边框样式。");
+            Assert.That(master.resolvedStyle.borderTopWidth, Is.LessThan(music.resolvedStyle.borderTopWidth), "焦点边框比原样式更醒目。");
+
+            yield return KeyTap(Keyboard.rightArrowKey);
+            Assert.That(settings.MusicVolume, Is.EqualTo(0.55f).Within(1e-4f));
+            yield return KeyTap(Keyboard.downArrowKey);
+            yield return KeyTap(Keyboard.downArrowKey);
+            yield return KeyTap(Keyboard.downArrowKey);
+            AssertFocused(damage, "连续向下移到伤害数字开关。");
+            Assert.That(settings.DamageNumbersEnabled, Is.True, "前提:伤害数字原本开启。");
+            yield return KeyTap(Keyboard.enterKey);
+            Assert.That(settings.DamageNumbersEnabled, Is.False, "回车确认把开关切到关闭。");
+            yield return KeyTap(Keyboard.spaceKey);
+            Assert.That(settings.DamageNumbersEnabled, Is.True, "空格同样可以确认开关。");
+
+            yield return KeyTap(Keyboard.sKey);
+            AssertFocused(sensitivity, "WASD 的 S 与方向键一样向下移动。");
+            yield return KeyTap(Keyboard.dKey);
+            Assert.That(settings.MouseSensitivity, Is.GreaterThan(1f), "WASD 的 D 调大鼠标灵敏度滑杆。");
+
+            yield return KeyTap(Keyboard.escapeKey);
+            Assert.That(screen.IsOpen, Is.False, "Esc 仍然收起设置界面。");
+        }
+
+        /// <summary>手柄可操作性：摇杆与十字键移动/调整、A 确认、B 逐层返回，并核对焦点在阅读子界面间保持。</summary>
+        [UnityTest]
+        public IEnumerator SettingsAndReading_AreOperableWithGamepadDpadStickAndButtons()
+        {
+            yield return StartGame();
+            var pad = InputSystem.AddDevice<Gamepad>();
+            var settings = _game.Settings;
+            settings.MusicVolume = 0.5f;
+            var screen = OpenSettings();
+            yield return WaitFrames(3);
+
+            var master = screen.Root.Q<Slider>("master-volume");
+            var music = screen.Root.Q<Slider>("music-volume");
+            AssertFocused(master, "打开后焦点落在第一个控件上。");
+            yield return PushStick(pad, new Vector2(0f, -1f));
+            AssertFocused(music, "左摇杆向下移动焦点。");
+            yield return GamepadTap(pad, GamepadButton.DpadRight);
+            Assert.That(settings.MusicVolume, Is.EqualTo(0.55f).Within(1e-4f), "十字键右键调大滑杆。");
+
+            for (var i = 0; i < 6; i++) yield return GamepadTap(pad, GamepadButton.DpadDown);
+            var accessibility = screen.Root.Q<Button>("accessibility");
+            AssertFocused(accessibility, "焦点移到阅读与无障碍入口。");
+            yield return GamepadTap(pad, GamepadButton.South);
+            yield return WaitFrames(2);
+            var reading = _game.Ui.TopModal as ReadingPreferencesScreen;
+            Assert.That(reading, Is.Not.Null, "手柄 A 确认打开阅读与无障碍界面。");
+
+            var scale100 = reading.Root.Q<Button>("text-scale-100");
+            var scale115 = reading.Root.Q<Button>("text-scale-115");
+            var contrast = reading.Root.Q<Toggle>("high-contrast");
+            var title = reading.Root.Q<Label>("reading-title");
+            AssertFocused(scale100, "子界面打开后焦点在第一个控件上。");
+            Assert.That(title.resolvedStyle.fontSize, Is.EqualTo(40f).Within(0.5f), "前提:界面标题按主题 40 像素渲染。");
+            yield return GamepadTap(pad, GamepadButton.DpadRight);
+            AssertFocused(scale115, "十字键右键在同一行按钮间移动焦点。");
+            yield return GamepadTap(pad, GamepadButton.South);
+            yield return WaitFrames(2);
+            Assert.That(_game.SettingsService.Reading.TextScale, Is.EqualTo(1.15f), "手柄确认选择 1.15 倍字号。");
+            Assert.That(title.resolvedStyle.fontSize, Is.GreaterThan(40f), "字号选择实际作用到渲染后的标题。");
+
+            yield return GamepadTap(pad, GamepadButton.DpadDown);
+            AssertFocused(contrast, "向下移到高对比度开关。");
+            yield return GamepadTap(pad, GamepadButton.South);
+            yield return WaitFrames(2);
+            Assert.That(_game.SettingsService.Reading.HighContrast, Is.True, "手柄确认打开高对比度。");
+            Assert.That(title.resolvedStyle.color, Is.EqualTo(Color.white), "高对比度把文字实际覆盖为白色。");
+
+            yield return GamepadTap(pad, GamepadButton.East);
+            yield return WaitFrames(2);
+            Assert.That(reading.IsOpen, Is.False, "手柄 B 关闭当前阅读子界面。");
+            Assert.That(screen.IsOpen, Is.True, "只关闭上层界面，设置页仍在。");
+            AssertFocused(accessibility, "回到设置页后焦点还原在入口按钮上。");
+            var settingsTitle = screen.Root.Q<Label>("settings-title");
+            Assert.That(settingsTitle.resolvedStyle.fontSize, Is.GreaterThan(40f), "返回设置页后字号仍保持放大。");
+            Assert.That(settingsTitle.resolvedStyle.color, Is.EqualTo(Color.white), "返回设置页后高对比度仍生效。");
+
+            yield return GamepadTap(pad, GamepadButton.East);
+            yield return WaitFrames(2);
+            Assert.That(screen.IsOpen, Is.False, "手柄 B 在设置页再次按下会返回。");
+            Assert.That(_game.Ui.IsModalOpen, Is.False);
+            Assert.That(_game.SettingsService.HasUnsavedChanges, Is.False, "关闭时写盘。");
+        }
+
+        /// <summary>显示模式试用期间直接离开设置页：未确认的切换被撤回，已确认模式不变，重新打开仍可继续操作。</summary>
+        [UnityTest]
+        public IEnumerator LeavingSettingsDuringDisplayPreview_CancelsTrial_AndKeepsConfirmedMode()
+        {
+            yield return StartGame();
+            var screen = OpenSettings();
+            yield return WaitFrames(2);
+            Assert.That(_game.Settings.DisplayMode, Is.EqualTo(DisplayMode.Borderless), "前提:已确认模式是无边框。");
+            yield return Click(screen.Root.Q<Button>("display-fullscreen"));
+            Assert.That(_game.SettingsService.PreviewMode, Is.EqualTo(DisplayMode.Fullscreen), "点击后进入全屏试用。");
+            Assert.That(_game.Settings.DisplayMode, Is.EqualTo(DisplayMode.Borderless), "确认前不改已保存模式。");
+
+            yield return Click(screen.Root.Q<Button>("back"));
+            Assert.That(screen.IsOpen, Is.False);
+            Assert.That(_game.SettingsService.PreviewMode, Is.Null, "离开设置页撤回未确认的显示模式。");
+            Assert.That(_game.Settings.DisplayMode, Is.EqualTo(DisplayMode.Borderless), "已确认的无边框模式保持不变。");
+            Assert.That(_game.SettingsService.DisplayFailed, Is.False, "主动撤回不算显示失败。");
+
+            var reopened = OpenSettings();
+            yield return WaitFrames(2);
+            Assert.That(reopened.Root.Q<Button>("display-borderless").ClassListContains(UiTheme.ButtonSelectedClass), Is.True,
+                "重新打开仍选中原来的无边框模式。");
+            Assert.That(reopened.Root.Q<Button>("display-preview-confirm").enabledSelf, Is.False, "没有试用时确认按钮不可用。");
+            yield return Click(reopened.Root.Q<Button>("back"));
+            Assert.That(reopened.IsOpen, Is.False, "界面仍可正常返回。");
+        }
+
+        /// <summary>显示驱动拒绝切换时，界面给出回退提示，不进入待确认状态，已确认模式不变。</summary>
+        [UnityTest]
+        public IEnumerator FailedDisplaySwitch_ShowsFallbackNotice_AndDoesNotEnterPreview()
+        {
+            var display = new FailingDisplayDriver();
+            yield return StartGame(display);
+            var screen = OpenSettings();
+            yield return WaitFrames(3);
+            LogAssert.Expect(LogType.Warning, new Regex("显示模式切换失败"));
+            yield return Click(screen.Root.Q<Button>("display-fullscreen"));
+            yield return WaitFrames(3);
+
+            Assert.That(screen.Root.Q<Label>("display-preview-status").text, Is.EqualTo("切换未生效，已恢复可用窗口。"),
+                "显示切换失败时界面明确提示已回退。");
+            Assert.That(_game.SettingsService.PreviewMode, Is.Null, "失败的试用不留在待确认状态。");
+            Assert.That(_game.Settings.DisplayMode, Is.EqualTo(DisplayMode.Borderless), "已确认的无边框模式保持不变。");
+            Assert.That(screen.Root.Q<Button>("display-preview-confirm").enabledSelf, Is.False);
+            yield return Click(screen.Root.Q<Button>("back"));
+            Assert.That(screen.IsOpen, Is.False, "界面仍可正常返回。");
+        }
+
+        /// <summary>未来版本的旧设置文件只读保留，界面明确警告，改动不会覆盖原件。</summary>
+        [UnityTest]
+        public IEnumerator FutureVersionSettingsFile_ShowsReadOnlyWarning_AndPreservesTheOriginalFile()
+        {
+            Directory.CreateDirectory(_userData);
+            const string original = "{ \"version\": 99, \"masterVolume\": 0.2 }";
+            File.WriteAllText(SettingsFile, original);
+            LogAssert.Expect(LogType.Warning, new Regex("版本不兼容"));
+            yield return StartGame();
+            Assert.That(_game.SettingsService.LoadStatus, Is.EqualTo(SettingsLoadStatus.UnsupportedVersion));
+
+            var screen = OpenSettings();
+            yield return WaitFrames(3);
+            var status = screen.Root.Q<Label>("settings-status");
+            Assert.That(status.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), "只读状态在界面上实际显示出来。");
+            Assert.That(status.text, Is.EqualTo("设置文件不兼容或不可读，本次改动不会覆盖原件。"));
+            yield return Click(screen.Root.Q<Button>("back"));
+            Assert.That(screen.IsOpen, Is.False, "界面仍可正常返回。");
+            Assert.That(File.ReadAllText(SettingsFile), Is.EqualTo(original), "不兼容的旧原件没有被覆盖。");
+        }
+
+        private static void AssertFocused(VisualElement element, string message)
+        {
+            Assert.That(element.resolvedStyle.borderTopWidth, Is.GreaterThan(0f), message + "（焦点边框实际渲染出来）");
+            Assert.That(element.resolvedStyle.borderTopColor, Is.EqualTo(SettingsFocusNavigation.FocusColor), message + "（焦点高亮色实际渲染出来）");
+        }
+
+        private static void AssertNotFocused(VisualElement element, string message)
+        {
+            Assert.That(element.resolvedStyle.borderTopColor, Is.Not.EqualTo(SettingsFocusNavigation.FocusColor), message);
+        }
+
+        private IEnumerator GamepadTap(Gamepad pad, GamepadButton button)
+        {
+            InputSystem.QueueStateEvent(pad, new GamepadState(button));
+            yield return null;
+            InputSystem.QueueStateEvent(pad, new GamepadState());
+            yield return null;
+            yield return WaitFrames(2);
+        }
+
+        private IEnumerator PushStick(Gamepad pad, Vector2 stick)
+        {
+            InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = stick });
+            yield return null;
+            InputSystem.QueueStateEvent(pad, new GamepadState());
+            yield return null;
+            yield return WaitFrames(2);
+        }
+
+        private IEnumerator KeyTap(UnityEngine.InputSystem.Controls.ButtonControl key)
+        {
+            yield return Tap(key);
+            yield return WaitFrames(2);
+        }
+
         private IEnumerator StartGame(IDisplayDriver display = null)
         {
             var host = new GameObject("Bootstrap (settings test)");
@@ -423,6 +691,25 @@ namespace Shards.Tests
             host.SetActive(true);
             yield return null;
             Assert.That(_game.StartupFailed, Is.False, _game.StartupError);
+            AddIndependentSettingsKeys();
+        }
+
+        public void AddIndependentSettingsKeys()
+        {
+            var tablePath = Path.Combine(Application.streamingAssetsPath, "Data", "localization", "zh-Hans.json");
+            var additionsPath = Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName, "2026-12-16-隙光-设置与无障碍", "i18n-zh-Hans-additions.json");
+            var entries = new Dictionary<string, string>();
+            foreach (var p in JObject.Parse(File.ReadAllText(tablePath)).Properties()) entries[p.Name] = (string)p.Value;
+            // 独立键尚未并入共享表时，从任务清单补齐；并入后以共享表为准，测试也不再依赖任务目录。
+            if (File.Exists(additionsPath))
+            {
+                foreach (var p in JObject.Parse(File.ReadAllText(additionsPath)).Properties())
+                {
+                    if (!entries.ContainsKey(p.Name)) entries[p.Name] = (string)p.Value;
+                }
+            }
+            _game.Ui.Text.Localizer.SetLanguage(new LocalizationTable(LocalizationTable.SimplifiedChinese, entries));
+            _game.Ui.Text.Refresh();
         }
 
         private IEnumerator RestartGame(IDisplayDriver display = null)
@@ -468,6 +755,21 @@ namespace Shards.Tests
             var panelSize = _game.Ui.PanelSize;
             var scale = Screen.height / panelSize.y;
             return new Vector2(panelPosition.x * scale, Screen.height - panelPosition.y * scale);
+        }
+
+        private sealed class FailingDisplayDriver : IDisplayDriver, IDisplayModeStatus
+        {
+            public DisplayMode CurrentMode { get; private set; } = DisplayMode.Borderless;
+
+            public void SetDisplayMode(DisplayMode mode, SettingsConfig config)
+            {
+                if (mode == DisplayMode.Fullscreen) throw new InvalidOperationException("driver refused");
+                CurrentMode = mode;
+            }
+
+            public void SetVSync(bool enabled)
+            {
+            }
         }
 
         private sealed class RecordingDisplayDriver : IDisplayDriver
