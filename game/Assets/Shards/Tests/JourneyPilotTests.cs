@@ -18,6 +18,15 @@ namespace Shards.Tests
             Assert.That(JourneyPilotOptions.Parse(new[] { "-shardsGod", "-shardsSeed", "17" }), Is.Null);
         }
 
+        [Test]
+        public void ClockOverrideNeedsAnExplicitPilotAndFlag()
+        {
+            Assert.That(JourneyPilotOptions.Parse(new[] { "-shardsFixedStep" }), Is.Null);
+            const string args = "-shardsPilot defend -shardsSeed 3 -shardsPilotDir evidence";
+            Assert.That(JourneyPilotOptions.Parse(args.Split(' ')).FixedStep, Is.False);
+            Assert.That(JourneyPilotOptions.Parse((args + " -shardsFixedStep").Split(' ')).FixedStep, Is.True);
+        }
+
         [TestCase("defend", false)]
         [TestCase("full", false)]
         [TestCase("high", true)]

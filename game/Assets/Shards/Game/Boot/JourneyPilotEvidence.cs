@@ -33,7 +33,7 @@ namespace Shards.Game.Boot
             _replay = new StreamWriter(Path.Combine(_options.Directory, "replay.txt"), false) { AutoFlush = true };
             Application.logMessageReceived += OnLog;
             Log($"version={Application.version} build={Application.buildGUID} unity={Application.unityVersion} " +
-                $"mode={_options.Mode} seed={_boot.Options.Seed} god={_options.God} timeout={_options.Timeout} " +
+                $"mode={_options.Mode} fixedStep={_options.FixedStep} seed={_boot.Options.Seed} god={_options.God} timeout={_options.Timeout} " +
                 $"resolution={Screen.width}x{Screen.height}");
         }
 

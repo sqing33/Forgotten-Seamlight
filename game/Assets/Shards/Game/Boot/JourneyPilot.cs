@@ -37,6 +37,7 @@ namespace Shards.Game.Boot
         private bool _restarting, _restarted;
         private double _start;
         private bool _previousBackground;
+        private float _previousStep;
 
         public static void Install(GameBootstrap boot)
         {
@@ -72,6 +73,9 @@ namespace Shards.Game.Boot
             _options = options;
             _start = Time.realtimeSinceStartupAsDouble;
             _previousBackground = Application.runInBackground;
+            _previousStep = Time.captureDeltaTime;
+            // 仅在显式回放对照中统一每次输入的游戏时步。真人和压力测量使用真实时钟。
+            if (options.FixedStep) Time.captureDeltaTime = 1f / 60f;
             Application.runInBackground = true;
             StartRecording();
             _keyboard = InputSystem.AddDevice<Keyboard>();
@@ -265,6 +269,7 @@ namespace Shards.Game.Boot
             StopRecording();
             if (_keyboard != null && _keyboard.added) InputSystem.RemoveDevice(_keyboard);
             if (_mouse != null && _mouse.added) InputSystem.RemoveDevice(_mouse);
+            if (_options.FixedStep) Time.captureDeltaTime = _previousStep;
             Application.runInBackground = _previousBackground;
         }
     }

@@ -50,7 +50,10 @@ namespace Shards.Game.Boot
             var stuck = Time.time - _lastHit > 3f;
             var retreat = distance < 3.2f;
             var sideways = Vector3.Cross(Vector3.up, enemy.Position - Player.Position);
-            if (blocked || distance > 12f || (stuck && distance > 6f)) WalkTo(enemy.Position);
+            // 贴掩体持续空射时，沿导航绕回开阔区。原版 full 保留作对照。
+            if (_options.Mode != "full" && Time.time - _lastHit > 5f && (Time.time - _lastHit) % 6f < 3f)
+                WalkTo(Journey.Room.Bounds.center);
+            else if (blocked || distance > 12f || (stuck && distance > 6f)) WalkTo(enemy.Position);
             else if (stuck || !_moved) Move(sideways);
             else if (retreat) Move(Player.Position - enemy.Position);
 

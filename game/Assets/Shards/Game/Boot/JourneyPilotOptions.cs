@@ -12,6 +12,7 @@ namespace Shards.Game.Boot
     public sealed class JourneyPilotOptions
     {
         public string Mode { get; private set; }
+        public bool FixedStep { get; private set; }
         public string Directory { get; private set; }
         public int Timeout { get; private set; }
         public bool God { get; private set; }
@@ -43,7 +44,7 @@ namespace Shards.Game.Boot
             var timeout = LaunchOptions.HasFlag(args, "-shardsTimeout") ? LaunchOptions.GetValue(args, "-shardsTimeout") : "600";
             if (!int.TryParse(timeout, NumberStyles.None, CultureInfo.InvariantCulture, out var seconds) || seconds < 1)
                 throw new ArgumentException("Invalid -shardsTimeout (seconds)");
-            var options = new JourneyPilotOptions { Mode = mode, Directory = Path.GetFullPath(path), God = god, Timeout = seconds };
+            var options = new JourneyPilotOptions { FixedStep = LaunchOptions.HasFlag(args, "-shardsFixedStep"), Mode = mode, Directory = Path.GetFullPath(path), God = god, Timeout = seconds };
             if (LaunchOptions.HasFlag(args, "-shardsDoors"))
             {
                 foreach (var token in (LaunchOptions.GetValue(args, "-shardsDoors") ?? "").Split(','))
