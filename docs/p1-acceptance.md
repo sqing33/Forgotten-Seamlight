@@ -433,3 +433,18 @@
 | [14.3](../openspec/changes/establish-game-baseline/tasks.md#L150) | 构建产物目录可整体复制后独立运行,一局能打到通关或死亡结算 | 独立运行 | 待验：缺整包独立实玩 |
 | [14.4](../openspec/changes/establish-game-baseline/tasks.md#L151) | 所有者的结论逐项记入验收文档,需要调的数值已在数据表中调整并复测 | 所有者签字 | 待验：缺三局记录与签字 |
 | [14.5](../openspec/changes/establish-game-baseline/tasks.md#L152) | 校验通过,验收文档与规格的 P1 范围逐条对应 | 范围核对 | 待验：CLI 未启动，实装逐条核对待补 |
+
+## 2026-12-16 整包整合与隙光样局回填（工作树 feat/auto-20261215-0b5b0eaa）
+
+本节记录把存档恢复（C06）、主线叙事、商店与局内事件、设置与无障碍四个模块接入《遗忘：隙光》两层样局后的验收状态；不替代上表逐场景签字，也不构成所有者试玩、画风或音频验收。
+
+- **自动化证据（本工作树实测）**：核心 dotnet 590/590（`20261215-隙光-现行规格实现/_work/core-all.trx`）；Unity EditMode 665/665（`artifacts/unity/editmode-results.xml`）；Unity PlayMode 带 `-Graphics` 413/413、0 失败 0 跳过（`artifacts/unity/playmode-results.xml`，2026-12-15 19:00–19:05Z，314 秒）。新增 `JourneyCrossingTests` 8 项覆盖主菜单各存档状态分支、保存退出失败重试、洗字摊购买与旁证、奖励重掷及断点持久化、首层首领处保存退出→新会话续玩→通关只结算一次。
+- **存档恢复与兼容**：`ProgressStore` 统一信封（storageVersion 2 + sha256 + payload），`JourneyController` 接入缺档、有效断点、可用备份确认恢复、损坏旧档归档恢复、未知版本拒读、存储暂不可用重试六个分支；保存失败保留原档可重试；旧档与损坏原件归档保留；`settledRuns` 去重，一局只结算一次。
+- **主线叙事**：`Data/narrative/seamlight.zh-Hans.json`（24 条独立键）接入 Start/Resume/Observe/RecordWitness/VisitCamp/ClearFight/Finish/Menu，共用非模态字幕与回看面板；旧开场与旧结局文案停用；断点携带 `StoryState`；样局只发 `SampleReturned`，不发五层大结局；洗字摊真实成交付款后才记录旁证，叙事不发奖。
+- **商店与局内事件**：`RunMarket`、`TradeVisit`、`TradePanel` 已接入；43 条 `trade.*` 键并入共享 `zh-Hans.json`（保留原分组空行格式）；路线 2.2 左门改局内币 12、2.4 右门改洗字摊 Event、2.5 三选一门含无敌人 Market 并新增两张无敌人布局；奖励重掷经 `RunState.ReplaceReward` 替换并随断点保存；币房按房间来源去重入账，交易不重放。
+- **设置与无障碍**：设置、阅读偏好与显示试用的既有提交（`b194a44`、`edd0273`、`6f32be5`）保持；新增 `SettingsEvidenceTests` 留存设置/阅读/显示三张试用截图；6.1 键鼠重绑与手柄全程仍未实现，`plan-full-game/tasks.md` 6.1 保持未勾选。
+- **独立包实跑（已做）**：`tools/unity.ps1 build` 重建 Win64 非 Development 包（产物目录 127.8 MB，构建时间 2026-12-16 03:06，工作树 HEAD `510e5c2`）。`crossing` 无敌调试模式从新档跑完两层至通关：`PASS Victory`，退出码 0，真实用时约 310 秒，进程内产出 137 张实拍；`progress.json` 中 `settledRuns` 只有一条 `cx-891535f7ad1248b8babd3797c93eed99`、`lastOutcome=Victory`、故事到达 `SampleReturned` 且已记营地迎接。证据目录：`20261215-隙光-现行规格实现/evidence-20261216/{full-crossing,user-full}`。
+- **独立包实跑（未完成）**：`crossing-stop` 断点保存→`resume` 新进程续玩实跑进行到首层 3 房后因独立包窗口失去焦点被回放驾驶器暂停，用户指示先停止测试，故该项未取得结果；`evidence-20261216/{resume-stop,resume-continue,user-resume}` 仅保留中途日志，不计通过。第二层死亡重开与首层重进仍无回放驱动模式，未实跑。
+- **未分派的截图证据**：首层 HUD 三图 `20261215-隙光-现行规格实现/_work/hud/`；水墨四房实拍 `_work/ink-views/`；设置/阅读/显示预览 `_work/settings/`；商店三图 `2026-12-16-隙光-商店与局内事件/evidence/`。
+- **未完成与未验证**：独立包续玩/死亡重开实跑（见上）；6.1 键鼠重绑与手柄；两界首领独立美术资产评估（暂沿用现有首领模型，不阻塞整合）；全部真人试玩、所有者画风/音频/时长验收与签字。技术测试不能替代上述人工验收。
+- **提交**：`c384181 feat(crossing): 把存档、叙事与商店模块整合进两层样局`、`510e5c2 test(crossing): 补样局控制器验收与界面试用证据用例`，随后是本回填文档提交；均本地提交、未推送。
