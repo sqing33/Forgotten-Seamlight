@@ -8,6 +8,7 @@ using Shards.Core.Weapons;
 using Shards.Game.Boot;
 using Shards.Game.Interaction;
 using Shards.Game.Weapons;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Shards.Game.UI.Screens
@@ -307,8 +308,9 @@ namespace Shards.Game.UI.Screens
                 return;
             }
 
-            // 地面换回时使用被拾取物的原位置；奖励替换则落在玩家脚下。重复通知不生成第二份。
+            // 地面换回时沿用原位置。多取奖励时第二件向奖励点一侧错开，避免两件共用交互点。
             var point = _interactor.transform.position;
+            bool exchanging = false, occupied = false;
             foreach (var target in _boot.Interactions.Items)
             {
                 if (target is WeaponPickup pickup && pickup != null)
@@ -321,10 +323,21 @@ namespace Shards.Game.UI.Screens
                     if (pickup.Weapon == evt.ReplacedBy)
                     {
                         point = pickup.transform.position;
+                        exchanging = true;
+                    }
+                    else if ((pickup.transform.position - point).sqrMagnitude < 0.64f)
+                    {
+                        occupied = true;
                     }
                 }
             }
 
+            if (!exchanging && occupied)
+            {
+                var towardSpot = (_boot.Journey?.Room?.RewardSpot ?? point) - point;
+                towardSpot.y = 0f;
+                point += towardSpot.sqrMagnitude > 0.25f ? towardSpot.normalized : Vector3.right;
+            }
             WeaponPickup.Drop(_boot.Interactions, evt.Dropped, point, _boot.transform);
         }
 

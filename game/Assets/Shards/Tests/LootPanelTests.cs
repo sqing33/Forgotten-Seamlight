@@ -235,6 +235,52 @@ namespace Shards.Tests
         }
 
         [UnityTest]
+        public IEnumerator ExtraPick_BothDroppedWeaponsCanBeFocusedAndExchangedIndependently()
+        {
+            var run = StartRun(127);
+            using var panels = new LootPanels(Bootstrap, run);
+            run.CompleteRoom();
+            panels.OpenReward();
+            int cloak = run.Reward.Candidates.ToList().FindIndex(c => c.Def.Id == "relic.rime_cloak");
+            Assert.That(cloak, Is.Not.Negative);
+            Click(Ui, "loot-pick-" + cloak);
+            run.EnterDoor(0);
+            run.CompleteRoom();
+            panels.OpenReward();
+            Click(Ui, "loot-skip");
+            run.EnterDoor(2);
+            run.CompleteRoom();
+            Assert.That(run.Reward.Category, Is.EqualTo(RewardCategory.Weapon));
+            Assert.That(run.Reward.Bonus, Is.EqualTo(HardRewardBonus.ExtraPick));
+            var old = run.Build.Weapons.Slots.ToArray();
+            panels.OpenReward();
+            for (int i = 0; i < 2; i++)
+            {
+                Click(Ui, "loot-pick-" + i);
+                Click(Ui, "loot-replace-" + i);
+            }
+            Assert.That(run.Reward.PicksTaken, Is.EqualTo(2));
+            var drops = Bootstrap.Interactions.Items.OfType<WeaponPickup>().ToArray();
+            Assert.That(drops.Length, Is.EqualTo(2));
+            Assert.That((drops[0].InteractionPoint - drops[1].InteractionPoint).magnitude, Is.GreaterThan(0.75f));
+            for (int i = 0; i < 2; i++)
+            {
+                var drop = drops.Single(p => p != null && p.Weapon == old[i]);
+                var point = drop.transform.position;
+                Player.Teleport(point);
+                yield return WaitFrames(2);
+                Assert.That(Player.Interactor.Current, Is.SameAs(drop));
+                drop.Interact(Player.Interactor);
+                Click(Ui, "loot-replace-" + i);
+                Assert.That(run.Build.Weapons.Slots[i], Is.SameAs(old[i]));
+                Assert.That(Bootstrap.Interactions.Items.OfType<WeaponPickup>().Single(p =>
+                    p.Weapon == run.Reward.Candidates[i].Weapon).transform.position, Is.EqualTo(point));
+            }
+            WeaponPickup.ClearRoom();
+            Assert.That(Bootstrap.Interactions.Items.OfType<WeaponPickup>(), Is.Empty);
+        }
+
+        [UnityTest]
         public IEnumerator ExtraPick_KeepsOriginalIndicesUntilLastChoice_UpgradeOnlyOnce()
         {
             var run = StartRun(32);
