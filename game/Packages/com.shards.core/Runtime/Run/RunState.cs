@@ -47,7 +47,7 @@ namespace Shards.Core.Run
     /// <item>玩家走进一扇门:<see cref="EnterDoor"/>,得到要搭建的房间的 <see cref="RoomPlan"/>(模板、类别、敌人编组)。</item>
     /// <item>房间的最后一波敌人被击败:<see cref="CompleteRoom"/>。此时生成清房奖励 <see cref="Reward"/> 和下一次的门 <see cref="Doors"/>。</item>
     /// <item>玩家领奖(<see cref="RewardOffer"/> 上的操作)、选门,回到第 2 步。没有敌人的房间(休整)进门后立即处于"已清空"。</item>
-    /// <item>Boss 房间清空后这一局以通关结束;玩家死亡或放弃时以对应的结局结束。结束后 <see cref="Result"/> 是结算数据。</item>
+    /// <item>末层 Boss 房间清空后这一局以通关结束;玩家死亡或放弃时以对应的结局结束。结束后 <see cref="Result"/> 是结算数据。</item>
     /// </list>
     /// 门在清房的那一刻按当时的战力生成:之后才领取的奖励不会改变已经生成的门。
     /// 每帧调用 <see cref="Tick"/> 累计用时;击败数和玩家死亡从战斗事件总线上得知。
@@ -62,12 +62,16 @@ namespace Shards.Core.Run
         private IReadOnlyList<RoomPlan> _doors = NoDoors;
         private bool _restPointUsed;
 
-        private RunState(ContentDatabase content, RunRandom random, PlayerBuild build)
+        private RunState(ContentDatabase content, RunRandom random, PlayerBuild build, bool isCrossing)
         {
+            IsCrossing = isCrossing;
             Content = content;
             Random = random;
             Build = build;
         }
+
+        /// <summary>是否为田园到水墨的两层样局。</summary>
+        public bool IsCrossing { get; }
 
         /// <summary>内容数据。</summary>
         public ContentDatabase Content { get; }
@@ -121,7 +125,7 @@ namespace Shards.Core.Run
         }
 
         /// <summary>
-        /// 当前房间的清房奖励;当前房间没有奖励(起始、休整、Boss)或还没清空时为 null。
+        /// 当前房间的清房奖励;当前房间没有奖励(起始、休整、末层 Boss)或还没清空时为 null。
         /// 玩家带着没领完的奖励(<see cref="RewardOffer.HasUnclaimed"/>)走向门时,游戏层提醒一次;进门即视为放弃。
         /// </summary>
         public RewardOffer Reward { get; private set; }
@@ -182,6 +186,17 @@ namespace Shards.Core.Run
         /// </param>
         public static RunState Start(ContentDatabase content, RunRandom random, PlayerBuild build)
         {
+            return StartCore(content, random, build, false);
+        }
+
+        /// <summary>用独立样局内容开始田园、水墨两层旅程。构筑须使用同一份内容。</summary>
+        public static RunState StartCrossing(ContentDatabase content, ulong seed, PlayerBuild build)
+        {
+            return StartCore(content, new RunRandom(seed), build, true);
+        }
+
+        private static RunState StartCore(ContentDatabase content, RunRandom random, PlayerBuild build, bool isCrossing)
+        {
             if (content == null)
             {
                 throw new ArgumentNullException(nameof(content));
@@ -212,6 +227,11 @@ namespace Shards.Core.Run
                 throw new ArgumentException("新的一局必须用一份全新的构筑:上一局的武器和构筑不保留。", nameof(build));
             }
 
+            if (isCrossing)
+            {
+                CrossingRoute.Validate(content);
+            }
+
             List<StartingWeaponDef> weapons = content.Run.StartingWeapons;
             for (int i = 0; i < weapons.Count; i++)
             {
@@ -222,9 +242,11 @@ namespace Shards.Core.Run
                 }
             }
 
-            var run = new RunState(content, random, build);
+            var run = new RunState(content, random, build, isCrossing);
             build.Context.Bus.Subscribe<UnitKilledEvent>(run.OnUnitKilled, run);
-            run.Enter(RunPlanner.PlanStart(content, random, 1, 0, run.PowerScore));
+            run.Enter(isCrossing
+                ? CrossingRoute.PlanStart(random, run.PowerScore)
+                : RunPlanner.PlanStart(content, random, 1, 0, run.PowerScore));
             return run;
         }
 
@@ -250,7 +272,7 @@ namespace Shards.Core.Run
                 throw new ArgumentException("新的一局必须用一份全新的构筑:上一局的武器和构筑不保留。", nameof(freshBuild));
             }
 
-            return Start(Content, seed, freshBuild);
+            return IsCrossing ? StartCrossing(Content, seed, freshBuild) : Start(Content, seed, freshBuild);
         }
 
         /// <summary>经过 dt 秒游戏时间:累计这一局的用时。暂停时游戏时间不前进,不要调用。</summary>
@@ -265,7 +287,7 @@ namespace Shards.Core.Run
         }
 
         /// <summary>
-        /// 当前房间的最后一波敌人被击败:生成清房奖励和下一次的门。Boss 房间清空即通关。
+        /// 当前房间的最后一波敌人被击败:生成清房奖励和下一次的门。末层 Boss 房间清空即通关。
         /// 门按此刻的战力生成;这个房间的奖励此时还没领,不计入。
         /// </summary>
         public void CompleteRoom()
@@ -277,9 +299,8 @@ namespace Shards.Core.Run
 
             RoomPlan room = CurrentRoom;
             RoomsCleared++;
-            if (room.Function == RoomFunction.Boss)
+            if (room.Function == RoomFunction.Boss && (!IsCrossing || room.Layer == CrossingRoute.LastLayer))
             {
-                // 第一阶段:击败唯一的 Boss 即通关。
                 End(RunOutcome.Victory);
                 return;
             }
@@ -389,6 +410,11 @@ namespace Shards.Core.Run
 
         private void Enter(RoomPlan room)
         {
+            if (room.Function == RoomFunction.Start)
+            {
+                EliteDoorOffered = false;
+            }
+
             CurrentRoom = room;
             _history.Add(room);
             _doors = NoDoors;
@@ -416,7 +442,9 @@ namespace Shards.Core.Run
                 PendingReward = Reward != null && Reward.IsChoice ? Reward.Category : RewardCategory.None,
                 PendingPicks = Reward != null ? Reward.PicksAllowed : 0,
             };
-            List<RoomPlan> doors = RunPlanner.PlanDoors(Content, Random, Build, context);
+            List<RoomPlan> doors = IsCrossing
+                ? CrossingRoute.PlanDoors(Random, Build, context)
+                : RunPlanner.PlanDoors(Content, Random, Build, context);
             for (int i = 0; i < doors.Count; i++)
             {
                 EliteDoorOffered |= doors[i].Function == RoomFunction.Elite;
