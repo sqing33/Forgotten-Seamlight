@@ -42,10 +42,11 @@ namespace Shards.Game.Settings
 
         private readonly List<Target> _targets = new List<Target>();
         private readonly Dictionary<VisualElement, bool> _originalFocusable = new Dictionary<VisualElement, bool>();
-        private readonly Dictionary<VisualElement, BaseStyle> _baseStyles = new Dictionary<VisualElement, BaseStyle>();
+        private readonly Dictionary<VisualElement, BaseStyle> _originalStyles = new Dictionary<VisualElement, BaseStyle>();
         private Target _active;
         private Vector2Int _lastDirection;
         private float _nextRepeatTime;
+        private bool _highContrast;
 
         public VisualElement FocusedElement => _active != null ? _active.Focused : null;
 
@@ -72,6 +73,8 @@ namespace Shards.Game.Settings
             {
                 if (!IsControl(element)) return;
                 if (!_originalFocusable.ContainsKey(element)) _originalFocusable[element] = element.focusable;
+                // 只记录一次未聚焦前的原始样式；高对比度只改变按钮边框色，失焦时在原始样式上重放。
+                if (!_originalStyles.ContainsKey(element)) _originalStyles[element] = Capture(element);
                 // 交给本组件管理焦点，避免焦点元素同时被引擎的默认提交/方向导航再次触发。
                 element.focusable = false;
             });
@@ -85,9 +88,9 @@ namespace Shards.Game.Settings
             {
                 if (_targets[i].Root != root) continue;
                 var target = _targets[i];
-                SetFocusVisual(target.Focused, false, false);
+                SetFocusVisual(target.Focused, false);
                 _targets.RemoveAt(i);
-                RestoreFocusable(root);
+                RestoreControlState(root);
                 if (_active == target)
                 {
                     _active = null;
@@ -96,28 +99,32 @@ namespace Shards.Game.Settings
             }
         }
 
-        /// <summary>阅读呈现重新覆盖了控件样式后，把当前焦点的可见样式再叠回去。</summary>
-        public void RefreshActiveVisual()
+        /// <summary>阅读呈现重新覆盖了控件样式后，记录对比度并保住当前焦点的可见样式与原始底色。</summary>
+        public void RefreshActiveVisual(bool highContrast)
         {
+            _highContrast = highContrast;
             if (_active == null || _active.Focused == null) return;
-            SetFocusVisual(_active.Focused, true, true);
+            SetFocusVisual(_active.Focused, true);
         }
 
-        public static void RefreshVisuals(UiRoot ui)
+        public static void RefreshVisuals(UiRoot ui, bool highContrast)
         {
             if (ui == null) return;
             var navigation = ui.gameObject.GetComponent<SettingsFocusNavigation>();
-            if (navigation != null) navigation.RefreshActiveVisual();
+            if (navigation != null) navigation.RefreshActiveVisual(highContrast);
         }
 
-        private void RestoreFocusable(VisualElement root)
+        private void RestoreControlState(VisualElement root)
         {
             var stale = new List<VisualElement>();
             root.Query<VisualElement>().ForEach(element =>
             {
-                if (!_originalFocusable.TryGetValue(element, out var original)) return;
-                if (element.panel != null) element.focusable = original;
-                stale.Add(element);
+                if (_originalFocusable.TryGetValue(element, out var original))
+                {
+                    if (element.panel != null) element.focusable = original;
+                    stale.Add(element);
+                }
+                if (_originalStyles.ContainsKey(element)) _originalStyles.Remove(element);
             });
             foreach (var element in stale) _originalFocusable.Remove(element);
         }
@@ -129,7 +136,7 @@ namespace Shards.Game.Settings
             var active = ResolveActive();
             if (active != _active)
             {
-                if (_active != null) SetFocusVisual(_active.Focused, false, false);
+                if (_active != null) SetFocusVisual(_active.Focused, false);
                 _active = active;
                 _lastDirection = Vector2Int.zero;
             }
@@ -139,16 +146,16 @@ namespace Shards.Game.Settings
             var controls = CollectControls(_active.Root);
             if (controls.Count == 0)
             {
-                SetFocusVisual(_active.Focused, false, false);
+                SetFocusVisual(_active.Focused, false);
                 _active.Focused = null;
                 return;
             }
 
             if (_active.Focused == null || !controls.Contains(_active.Focused))
             {
-                SetFocusVisual(_active.Focused, false, false);
+                SetFocusVisual(_active.Focused, false);
                 _active.Focused = controls[0];
-                SetFocusVisual(_active.Focused, true, false);
+                SetFocusVisual(_active.Focused, true);
             }
 
             var direction = ReadDirection(out var submit, out var cancel);
@@ -260,9 +267,9 @@ namespace Shards.Game.Settings
 
             var next = FindCandidate(controls, current, direction);
             if (next == null || next == current) return;
-            SetFocusVisual(current, false, false);
+            SetFocusVisual(current, false);
             target.Focused = next;
-            SetFocusVisual(next, true, false);
+            SetFocusVisual(next, true);
         }
 
         private static VisualElement FindCandidate(List<VisualElement> controls, VisualElement current, Vector2Int direction)
@@ -314,12 +321,11 @@ namespace Shards.Game.Settings
             }
         }
 
-        private void SetFocusVisual(VisualElement element, bool focused, bool recapture)
+        private void SetFocusVisual(VisualElement element, bool focused)
         {
             if (element == null) return;
             if (focused)
             {
-                if (recapture || !_baseStyles.ContainsKey(element)) _baseStyles[element] = Capture(element);
                 element.style.borderTopWidth = FocusBorderWidth;
                 element.style.borderRightWidth = FocusBorderWidth;
                 element.style.borderBottomWidth = FocusBorderWidth;
@@ -332,10 +338,15 @@ namespace Shards.Game.Settings
                 return;
             }
 
-            if (_baseStyles.TryGetValue(element, out var baseStyle))
+            if (!_originalStyles.TryGetValue(element, out var baseStyle)) return;
+            Restore(element, baseStyle);
+            if (_highContrast && element is Button)
             {
-                Restore(element, baseStyle);
-                _baseStyles.Remove(element);
+                // 失焦后重新套上高对比度的白边，不把焦点色误记为原始底色。
+                element.style.borderTopColor = Color.white;
+                element.style.borderRightColor = Color.white;
+                element.style.borderBottomColor = Color.white;
+                element.style.borderLeftColor = Color.white;
             }
         }
 

@@ -109,7 +109,7 @@ namespace Shards.Game.Settings
                 if (!current.Contains(element) || element.panel == null) stale.Add(element);
             }
             foreach (var element in stale) _elements.Remove(element);
-            SettingsFocusNavigation.RefreshVisuals(_ui);
+            SettingsFocusNavigation.RefreshVisuals(_ui, _reading.HighContrast);
         }
 
         private void Update()

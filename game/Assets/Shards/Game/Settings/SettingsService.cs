@@ -1,5 +1,6 @@
 using System;
 using Shards.Game.Boot;
+using Shards.Game.UI;
 using UnityEngine;
 
 namespace Shards.Game.Settings
@@ -28,6 +29,7 @@ namespace Shards.Game.Settings
         private double _settleBy;
         private bool _verifyStartup;
         private bool _verifyRestore;
+        private bool _readingPresentationInstalled;
 
         public const int PreviewSeconds = 15;
         private const double SettleSeconds = 3;
@@ -220,6 +222,17 @@ namespace Shards.Game.Settings
             if (applyDisplayModeAtStartup && !TrySwitch(_appliedMode)) RecoverWindow();
         }
 
+        // 启动时界面通常晚于本服务创建：只在自己所属的启动对象下寻找界面，
+        // 让已保存的阅读偏好无需先打开无障碍页也能在重启后生效。
+        private void EnsureReadingPresentation()
+        {
+            if (_readingPresentationInstalled || transform.parent == null) return;
+            var ui = transform.parent.GetComponentInChildren<UiRoot>(true);
+            if (ui == null) return;
+            ReadingPresentation.Install(ui, Reading);
+            _readingPresentationInstalled = true;
+        }
+
         private void OnReadingChanged()
         {
             _readingDirty = true;
@@ -250,6 +263,7 @@ namespace Shards.Game.Settings
 
         private void Update()
         {
+            EnsureReadingPresentation();
             var now = Time.realtimeSinceStartupAsDouble;
             if (PreviewMode.HasValue)
             {
