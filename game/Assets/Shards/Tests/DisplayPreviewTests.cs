@@ -33,8 +33,8 @@ namespace Shards.Tests
         [SetUp]
         public void Start()
         {
-            _directory = Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName,
-                "2026-12-16-隙光-设置与无障碍", "_work", Guid.NewGuid().ToString("N"));
+            _directory = Path.Combine(Application.temporaryCachePath, "shards-display-preview-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(_directory);
             _window = new Window();
             Create();
         }
@@ -50,6 +50,7 @@ namespace Shards.Tests
         {
             Object.Destroy(_service.gameObject);
             yield return null;
+            if (Directory.Exists(_directory)) Directory.Delete(_directory, true);
         }
 
         [UnityTest]
