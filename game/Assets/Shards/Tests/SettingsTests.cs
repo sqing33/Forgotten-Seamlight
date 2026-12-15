@@ -434,6 +434,12 @@ namespace Shards.Tests
             Assert.That(_game.SettingsService.Reading.HighContrast, Is.True);
             var reopenedSettings = OpenSettings();
             yield return WaitFrames(2);
+            yield return null;
+            var restartedTitle = reopenedSettings.Root.Q<Label>("settings-title");
+            Assert.That(restartedTitle.resolvedStyle.fontSize, Is.EqualTo(baseTitleSize * 1.3f).Within(0.5f),
+                "重启后无需进入无障碍页，设置界面已自动应用放大字号。");
+            Assert.That(restartedTitle.resolvedStyle.color, Is.EqualTo(Color.white),
+                "重启后无需进入无障碍页，设置界面已自动应用高对比度。");
             yield return Click(reopenedSettings.Root.Q<Button>("accessibility"));
             yield return WaitFrames(2);
             var reopened = _game.Ui.TopModal as ReadingPreferencesScreen;
