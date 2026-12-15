@@ -1,0 +1,37 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="TradePanel.uss" />
+    <ui:VisualElement name="trade-scrim" class="shards-screen shards-scrim">
+        <ui:VisualElement name="trade-panel" class="shards-panel trade-panel">
+            <ui:VisualElement class="trade-head">
+                <ui:Label name="trade-title" class="shards-title trade-title" />
+                <ui:VisualElement class="trade-wallet">
+                    <ui:Label name="trade-health" class="shards-text" />
+                    <ui:Label name="trade-balance" class="shards-text" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="trade-columns">
+                <ui:VisualElement name="trade-scene" class="trade-scene">
+                    <ui:VisualElement name="trade-cloth" class="trade-cloth">
+                        <ui:VisualElement class="trade-fabric" />
+                        <ui:VisualElement class="trade-thread" />
+                        <ui:VisualElement class="trade-thread trade-thread-lower" />
+                        <ui:VisualElement name="trade-back" class="trade-back">
+                            <ui:Label name="trade-cloth-mark" class="shards-heading trade-cloth-name" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="trade-rumor" class="shards-text trade-rumor" />
+                </ui:VisualElement>
+                <ui:VisualElement class="trade-body">
+                    <ui:ScrollView name="trade-list" class="trade-list" />
+                    <ui:Label name="trade-message" class="shards-heading trade-message" />
+                </ui:VisualElement>
+                <ui:ScrollView name="trade-incoming" class="trade-incoming" />
+            </ui:VisualElement>
+            <ui:VisualElement class="trade-footer">
+                <ui:Label name="trade-result" class="shards-text trade-result" />
+                <ui:Button name="trade-cancel" class="shards-button" />
+                <ui:Button name="trade-leave" class="shards-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 17:10:17Z" end-time="2026-12-15 17:10:20Z" duration="3.5177396">
+  <test-suite type="TestSuite" id="1409" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="340" result="Passed" start-time="2026-12-15 17:10:17Z" end-time="2026-12-15 17:10:20Z" duration="3.517740" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1410" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="340" result="Passed" start-time="2026-12-15 17:10:17Z" end-time="2026-12-15 17:10:20Z" duration="3.508393" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5604" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1813" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="340" result="Passed" start-time="2026-12-15 17:10:17Z" end-time="2026-12-15 17:10:20Z" duration="3.497759" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1814" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="340" result="Passed" start-time="2026-12-15 17:10:17Z" end-time="2026-12-15 17:10:20Z" duration="3.495545" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1741" name="TradePanelTests" fullname="Shards.Tests.TradePanelTests" classname="Shards.Tests.TradePanelTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 17:10:17Z" end-time="2026-12-15 17:10:20Z" duration="3.473884" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1744" name="InkStall_FullHealthPaidHeal_UnfoldsClue_LocksOnce_AndRestoresSettled" fullname="Shards.Tests.TradePanelTests.InkStall_FullHealthPaidHeal_UnfoldsClue_LocksOnce_AndRestoresSettled" methodname="InkStall_FullHealthPaidHeal_UnfoldsClue_LocksOnce_AndRestoresSettled" classname="Shards.Tests.TradePanelTests" runstate="Runnable" seed="309197765" result="Passed" start-time="2026-12-15 17:10:17Z" end-time="2026-12-15 17:10:19Z" duration="1.699922" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1746" name="InkStall_PaidCopy_AddsReroll_AndLocksSiblingRow" fullname="Shards.Tests.TradePanelTests.InkStall_PaidCopy_AddsReroll_AndLocksSiblingRow" methodname="InkStall_PaidCopy_AddsReroll_AndLocksSiblingRow" classname="Shards.Tests.TradePanelTests" runstate="Runnable" seed="1876142824" result="Passed" start-time="2026-12-15 17:10:19Z" end-time="2026-12-15 17:10:19Z" duration="0.411365" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1745" name="InkStall_Shortfall_FreeRefusal_KeepsRumor_FoldsCloth_AndLocksOnReentry" fullname="Shards.Tests.TradePanelTests.InkStall_Shortfall_FreeRefusal_KeepsRumor_FoldsCloth_AndLocksOnReentry" methodname="InkStall_Shortfall_FreeRefusal_KeepsRumor_FoldsCloth_AndLocksOnReentry" classname="Shards.Tests.TradePanelTests" runstate="Runnable" seed="854183567" result="Passed" start-time="2026-12-15 17:10:19Z" end-time="2026-12-15 17:10:19Z" duration="0.398171" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1742" name="Market_FullHealthPurchase_RepeatAndStaleInput_Shortfall_ExploreLeave" fullname="Shards.Tests.TradePanelTests.Market_FullHealthPurchase_RepeatAndStaleInput_Shortfall_ExploreLeave" methodname="Market_FullHealthPurchase_RepeatAndStaleInput_Shortfall_ExploreLeave" classname="Shards.Tests.TradePanelTests" runstate="Runnable" seed="488944524" result="Passed" start-time="2026-12-15 17:10:19Z" end-time="2026-12-15 17:10:20Z" duration="0.445077" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1743" name="Market_FullReserveAndFullWeapons_CancelEscapeReplace_AndRestoreReentry" fullname="Shards.Tests.TradePanelTests.Market_FullReserveAndFullWeapons_CancelEscapeReplace_AndRestoreReentry" methodname="Market_FullReserveAndFullWeapons_CancelEscapeReplace_AndRestoreReentry" classname="Shards.Tests.TradePanelTests" runstate="Runnable" seed="311792427" result="Passed" start-time="2026-12-15 17:10:20Z" end-time="2026-12-15 17:10:20Z" duration="0.505712" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
