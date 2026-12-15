@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 17:10:01Z" end-time="2026-12-15 17:10:02Z" duration="0.2952459">
+  <test-suite type="TestSuite" id="1000" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="607" result="Passed" start-time="2026-12-15 17:10:01Z" end-time="2026-12-15 17:10:02Z" duration="0.295246" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1604" name="Shards.Core.Tests.dll" fullname="C:/Codes/roguelike-game/.worktrees/feat-auto-20261216-41e6beb9/game/Library/ScriptAssemblies/Shards.Core.Tests.dll" runstate="Runnable" testcasecount="555" result="Passed" start-time="2026-12-15 17:10:01Z" end-time="2026-12-15 17:10:02Z" duration="0.283071" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="46824" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1605" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="555" result="Passed" start-time="2026-12-15 17:10:01Z" end-time="2026-12-15 17:10:02Z" duration="0.278997" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1606" name="Core" fullname="Shards.Core" runstate="Runnable" testcasecount="555" result="Passed" start-time="2026-12-15 17:10:01Z" end-time="2026-12-15 17:10:02Z" duration="0.276370" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1607" name="Tests" fullname="Shards.Core.Tests" runstate="Runnable" testcasecount="555" result="Passed" start-time="2026-12-15 17:10:01Z" end-time="2026-12-15 17:10:02Z" duration="0.270283" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1608" name="Trading" fullname="Shards.Core.Tests.Trading" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-15 17:10:01Z" end-time="2026-12-15 17:10:02Z" duration="0.263555" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1003" name="RunMarketTests" fullname="Shards.Core.Tests.Trading.RunMarketTests" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-15 17:10:01Z" end-time="2026-12-15 17:10:02Z" duration="0.262615" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1009" name="InkStall_PaidCopy_GrantsOneReroll_AndLocksSiblingService" fullname="Shards.Core.Tests.Trading.RunMarketTests.InkStall_PaidCopy_GrantsOneReroll_AndLocksSiblingService" methodname="InkStall_PaidCopy_GrantsOneReroll_AndLocksSiblingService" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="782400934" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.210202" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1008" name="InkStall_PaidHeal_UsesActualCappedAmount_AndLocksOnce" fullname="Shards.Core.Tests.Trading.RunMarketTests.InkStall_PaidHeal_UsesActualCappedAmount_AndLocksOnce" methodname="InkStall_PaidHeal_UsesActualCappedAmount_AndLocksOnce" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="966747870" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.004439" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1014" name="InkStall_RequiresSixEligibleModsAndFutureModChoice" fullname="Shards.Core.Tests.Trading.RunMarketTests.InkStall_RequiresSixEligibleModsAndFutureModChoice" methodname="InkStall_RequiresSixEligibleModsAndFutureModChoice" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="1318178323" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.003007" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="InkStall_ShortOrFullHealth_DoesNotSettle_FreeLeaveDeclinesOnceWithoutClue" fullname="Shards.Core.Tests.Trading.RunMarketTests.InkStall_ShortOrFullHealth_DoesNotSettle_FreeLeaveDeclinesOnceWithoutClue" methodname="InkStall_ShortOrFullHealth_DoesNotSettle_FreeLeaveDeclinesOnceWithoutClue" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="1608751663" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.001468" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1015" name="Ledger_RoundTripsThroughJson_RestoresFacts_EndRunClears_NewRunStartsEmpty" fullname="Shards.Core.Tests.Trading.RunMarketTests.Ledger_RoundTripsThroughJson_RestoresFacts_EndRunClears_NewRunStartsEmpty" methodname="Ledger_RoundTripsThroughJson_RestoresFacts_EndRunClears_NewRunStartsEmpty" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="1361645873" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.014784" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1004" name="Market_AllFiveGoods_TradeOnce_RepeatInputIsSold_AndReentryCannotChargeAgain" fullname="Shards.Core.Tests.Trading.RunMarketTests.Market_AllFiveGoods_TradeOnce_RepeatInputIsSold_AndReentryCannotChargeAgain" methodname="Market_AllFiveGoods_TradeOnce_RepeatInputIsSold_AndReentryCannotChargeAgain" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="1276867075" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.004217" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="Market_FullReserve_ModCancelThenInstall_DoesNotChargeUntilResolved" fullname="Shards.Core.Tests.Trading.RunMarketTests.Market_FullReserve_ModCancelThenInstall_DoesNotChargeUntilResolved" methodname="Market_FullReserve_ModCancelThenInstall_DoesNotChargeUntilResolved" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="233199554" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.005055" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1006" name="Market_FullReserve_ModReplace_ChargesOnceAndSwapsChosenMod" fullname="Shards.Core.Tests.Trading.RunMarketTests.Market_FullReserve_ModReplace_ChargesOnceAndSwapsChosenMod" methodname="Market_FullReserve_ModReplace_ChargesOnceAndSwapsChosenMod" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="1549264996" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.001101" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1007" name="Market_InsufficientFundsAndFullHealth_AreSideEffectFree" fullname="Shards.Core.Tests.Trading.RunMarketTests.Market_InsufficientFundsAndFullHealth_AreSideEffectFree" methodname="Market_InsufficientFundsAndFullHealth_AreSideEffectFree" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="904071176" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.000726" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="Redraw_ConsumesOneReroll_ReplacesWholeGroupFromLegalPool_AndRejectsReplayedOperation" fullname="Shards.Core.Tests.Trading.RunMarketTests.Redraw_ConsumesOneReroll_ReplacesWholeGroupFromLegalPool_AndRejectsReplayedOperation" methodname="Redraw_ConsumesOneReroll_ReplacesWholeGroupFromLegalPool_AndRejectsReplayedOperation" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="2000895141" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.002212" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="Redraw_IllegalOffersStreamsAndPendingAcquisition_DoNotConsumeRerolls" fullname="Shards.Core.Tests.Trading.RunMarketTests.Redraw_IllegalOffersStreamsAndPendingAcquisition_DoNotConsumeRerolls" methodname="Redraw_IllegalOffersStreamsAndPendingAcquisition_DoNotConsumeRerolls" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="1292847417" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.001758" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="Redraw_IsDeterministicForSameStream_AndStaysInsideUnlockedPool" fullname="Shards.Core.Tests.Trading.RunMarketTests.Redraw_IsDeterministicForSameStream_AndStaysInsideUnlockedPool" methodname="Redraw_IsDeterministicForSameStream_AndStaysInsideUnlockedPool" classname="Shards.Core.Tests.Trading.RunMarketTests" runstate="Runnable" seed="1053228313" result="Passed" start-time="2026-12-15 17:10:02Z" end-time="2026-12-15 17:10:02Z" duration="0.002249" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
