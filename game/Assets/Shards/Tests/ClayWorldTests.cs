@@ -184,9 +184,12 @@ namespace Shards.Tests
             var shots = bus.SubscriberCount<ShotFiredEvent>();
             var phases = bus.SubscriberCount<AttackPhaseChangedEvent>();
             // 环境设置的原样记录:离房时天空、主光与环境光都要还原。
+            // 模拟一个开着雾的进程进黏土房:离房时雾开关必须原样还原。
+            RenderSettings.fog = true;
             var oldSky = RenderSettings.skybox;
             var oldSun = RenderSettings.sun;
             var oldAmbient = RenderSettings.ambientSkyColor;
+            var oldFog = RenderSettings.fog;
 
             ClayContent.Apply(Bootstrap);
             var demo = Bootstrap.gameObject.AddComponent<ClayDemo>();
@@ -267,6 +270,7 @@ namespace Shards.Tests
             Assert.That(RenderSettings.skybox, Is.SameAs(oldSky), "离房后天空盒应还原");
             Assert.That(RenderSettings.sun, Is.SameAs(oldSun), "离房后主光应还原");
             Assert.That(RenderSettings.ambientSkyColor, Is.EqualTo(oldAmbient), "离房后环境光应还原");
+            Assert.That(RenderSettings.fog, Is.EqualTo(oldFog), "离房后雾开关应还原");
             Assert.That(bus.SubscriberCount<DamageStageEvent>(), Is.EqualTo(stages),
                 $"形变事件订阅不残留(DamageStage 现 {bus.SubscriberCount<DamageStageEvent>()} / 基线 {stages})");
             Assert.That(bus.SubscriberCount<AfterHitEvent>(), Is.EqualTo(hits),

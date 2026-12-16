@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json.Linq;
 using Shards.Core.Data;
@@ -60,11 +61,23 @@ namespace Shards.Game.Combat
             }
         }
 
-        private static ContentLoadResult _augmented;
+        private static readonly Dictionary<string, ContentLoadResult> _augmented =
+            new Dictionary<string, ContentLoadResult>();
 
-        /// <summary>基础表加黏土增量合并后的完整内容库(经过启动校验)。</summary>
-        public static ContentLoadResult Augmented =>
-            _augmented ??= ContentLoader.Load(new ClaySource(GameContent.DefaultDataDirectory)).ThrowIfInvalid();
+        /// <summary>
+        /// 基础表加黏土增量合并后的完整内容库(经过启动校验)。基础表目录与启动装配同序:
+        /// DataDirectoryOverride ?? Options.DataDirectory ?? 默认目录,带覆盖目录启动时不会按错表校验。
+        /// </summary>
+        public static ContentLoadResult Augmented(string baseDirectory = null)
+        {
+            var directory = baseDirectory ?? GameContent.DefaultDataDirectory;
+            if (!_augmented.TryGetValue(directory, out var result))
+            {
+                result = ContentLoader.Load(new ClaySource(directory)).ThrowIfInvalid();
+                _augmented[directory] = result;
+            }
+            return result;
+        }
 
         /// <summary>
         /// 把黏土条目注入当前生效的内容库与本地化表(幂等:按 id 查过才加)。
@@ -73,7 +86,9 @@ namespace Shards.Game.Combat
         public static void Apply(GameBootstrap boot)
         {
             if (boot == null || boot.Combat == null) return;
-            var database = Augmented.Database;
+            var baseDirectory = boot.DataDirectoryOverride ?? boot.Options.DataDirectory ?? GameContent.DefaultDataDirectory;
+            var augmented = Augmented(baseDirectory);
+            var database = augmented.Database;
             if (!boot.Combat.Content.Worlds.Contains("world.clay"))
             {
                 boot.Combat.Content.Worlds.Add(database.Worlds.Get("world.clay"));
@@ -83,7 +98,7 @@ namespace Shards.Game.Combat
                 boot.Combat.Content.Enemies.Add(database.Enemies.Get("enemy.clay_lump"));
             }
             // 本地化整表换成合并表:基础键与黏土键都在,运行时不会再显示 ⟦键名⟧。
-            boot.Localizer?.SetLanguage(Augmented.Localization);
+            boot.Localizer?.SetLanguage(augmented.Localization);
         }
     }
 }

@@ -65,6 +65,7 @@ namespace Shards.Game.Rooms
         private GameObject _sunObject;
         private Light _oldSun;
         private AmbientMode _oldAmbientMode;
+        private bool _oldFog;
         private Color _oldAmbientSky;
         private Color _oldAmbientEquator;
         private Color _oldAmbientGround;
@@ -143,6 +144,7 @@ namespace Shards.Game.Rooms
             _oldAmbientSky = RenderSettings.ambientSkyColor;
             _oldAmbientEquator = RenderSettings.ambientEquatorColor;
             _oldAmbientGround = RenderSettings.ambientGroundColor;
+            _oldFog = RenderSettings.fog;
             _sunObject = new GameObject("Clay Sun");
             var sun = _sunObject.AddComponent<Light>();
             sun.type = LightType.Directional;
@@ -402,6 +404,7 @@ namespace Shards.Game.Rooms
             RenderSettings.ambientSkyColor = _oldAmbientSky;
             RenderSettings.ambientEquatorColor = _oldAmbientEquator;
             RenderSettings.ambientGroundColor = _oldAmbientGround;
+            RenderSettings.fog = _oldFog;
             foreach (var pair in _originals)
             {
                 if (pair.Key != null) pair.Key.sharedMaterial = pair.Value;
