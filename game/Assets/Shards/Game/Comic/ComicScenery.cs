@@ -20,8 +20,11 @@ namespace Shards.Game.Comic
         private readonly Material _oldSky = RenderSettings.skybox;
         private readonly Material _sky;
         private readonly GameObject _root = new GameObject("Comic Landscape");
+        private readonly Camera _camera;
+        private readonly CameraClearFlags _oldClearFlags;
+        private readonly Color _oldBackground;
 
-        public ComicScenery(Room room, Texture paperNoise)
+        public ComicScenery(Room room, Texture paperNoise, Camera camera = null)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
             _root.transform.SetParent(room.PropRoot, false);
@@ -69,6 +72,16 @@ namespace Shards.Game.Comic
                 _sky.SetColor("_CloudColor", Color.white);
                 _sky.SetColor("_CloudShadeColor", Rgb(168, 208, 226));
                 RenderSettings.skybox = _sky;
+
+                // 主相机默认用墨黑纯色清屏,RenderSettings.skybox 根本不会被读到:
+                // 本房间存活期间改天穹清屏,离房还原(见 Dispose)。
+                if (camera != null)
+                {
+                    _camera = camera;
+                    _oldClearFlags = camera.clearFlags;
+                    _oldBackground = camera.backgroundColor;
+                    camera.clearFlags = CameraClearFlags.Skybox;
+                }
             }
             catch
             {
@@ -85,11 +98,14 @@ namespace Shards.Game.Comic
             var floor = bounds.min.y;
 
             // 场地内圈一圈粗黑分格线:漫画页边距的"线稿感",从任何档位都读得出场地边界。
+            // 分格线与角柱的偏移是房间局部坐标,落位必须加房间中心,否则原点非零时装饰全丢在场外。
+            var cx = bounds.center.x;
+            var cz = bounds.center.z;
             var trim = 0.55f;
-            Strip("Trim South", new Vector3(0f, floor + 0.07f, -size.y * 0.5f + trim * 0.5f), new Vector3(size.x - trim, 0.14f, trim), ink);
-            Strip("Trim North", new Vector3(0f, floor + 0.07f, size.y * 0.5f - trim * 0.5f), new Vector3(size.x - trim, 0.14f, trim), ink);
-            Strip("Trim West", new Vector3(-size.x * 0.5f + trim * 0.5f, floor + 0.07f, 0f), new Vector3(trim, 0.14f, size.y - trim * 2f), ink);
-            Strip("Trim East", new Vector3(size.x * 0.5f - trim * 0.5f, floor + 0.07f, 0f), new Vector3(trim, 0.14f, size.y - trim * 2f), ink);
+            Strip("Trim South", new Vector3(cx, floor + 0.07f, cz - size.y * 0.5f + trim * 0.5f), new Vector3(size.x - trim, 0.14f, trim), ink);
+            Strip("Trim North", new Vector3(cx, floor + 0.07f, cz + size.y * 0.5f - trim * 0.5f), new Vector3(size.x - trim, 0.14f, trim), ink);
+            Strip("Trim West", new Vector3(cx - size.x * 0.5f + trim * 0.5f, floor + 0.07f, cz), new Vector3(trim, 0.14f, size.y - trim * 2f), ink);
+            Strip("Trim East", new Vector3(cx + size.x * 0.5f - trim * 0.5f, floor + 0.07f, cz), new Vector3(trim, 0.14f, size.y - trim * 2f), ink);
 
             // 四角网点柱:黄柱黑帽,立在分格线内角。
             var postX = size.x * 0.5f - 0.8f;
@@ -97,7 +113,7 @@ namespace Shards.Game.Comic
             foreach (var sx in new[] { -1f, 1f })
             foreach (var sz in new[] { -1f, 1f })
             {
-                var at = new Vector3(postX * sx, floor, postZ * sz);
+                var at = new Vector3(cx + postX * sx, floor, cz + postZ * sz);
                 Block("Post", at + Vector3.up * 1.4f, new Vector3(0.55f, 2.8f, 0.55f), platform);
                 Block("Post Cap", at + Vector3.up * 2.95f, new Vector3(0.75f, 0.3f, 0.75f), ink);
             }
@@ -188,6 +204,11 @@ namespace Shards.Game.Comic
 
             _originals.Clear();
             RenderSettings.skybox = _oldSky;
+            if (_camera != null)
+            {
+                _camera.clearFlags = _oldClearFlags;
+                _camera.backgroundColor = _oldBackground;
+            }
             foreach (var owned in _owned)
             {
                 RoomObjects.Destroy(owned);

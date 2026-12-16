@@ -1,10 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Shards.Game.Comic
 {
     /// <summary>
-    /// 拟声字词库与文字网格工厂。词全部是英文拟声字(美漫画面的招牌),
-    /// 配高饱和色;字体用系统黑体系动态字体,拿不到时调用方退回方块字。
+    /// 拟声字词库与笔画字工厂。词全部是英文拟声字(美漫画面的招牌),配高饱和色。
+    /// 字形用内置笔画表画成粗线色块,不依赖系统动态字体——批处理模式下字体图集可能为空,
+    /// TextMesh 会整词糊成色块;笔画字在批处理与真机上都读得出词形。
     /// </summary>
     public static class ComicGlyphs
     {
@@ -21,38 +23,41 @@ namespace Shards.Game.Comic
         };
 
         /// <summary>实字被击飞时的词。</summary>
-        public static readonly string[] FlyWords = { "ZOK!", "SHEW!", "KRAK!", "WHOosh!".ToUpperInvariant() };
+        public static readonly string[] FlyWords = { "ZOK!", "SHEW!", "KRAK!", "WHOOSH!" };
 
-        private static Font _font;
-        private static bool _fontTried;
+        private const float GlyphWidth = 0.45f;
+        private const float GlyphGap = 0.16f;
+        private const float StrokeThickness = 0.16f;
+        private const float StrokeDepth = 0.16f;
 
-        /// <summary>动态系统字体;拿不到时返回 null,调用方用方块字退回。</summary>
-        public static Font Font
+        /// <summary>笔画表:01 单位框内的线段(起点x,起点y,终点x,终点y),大写与感叹号。</summary>
+        private static readonly Dictionary<char, float[][]> Strokes = new Dictionary<char, float[][]>
         {
-            get
-            {
-                if (!_fontTried)
-                {
-                    _fontTried = true;
-                    try
-                    {
-                        _font = Font.CreateDynamicFontFromOSFont(new[] { "Arial Black", "Impact", "Arial" }, 64);
-                    }
-                    catch (System.Exception)
-                    {
-                        _font = null;
-                    }
-                }
-
-                return _font;
-            }
-        }
+            ['A'] = new[] { new[] {0f, 0f, 0.31f, 1f}, new[] {0.31f, 1f, 0.62f, 0f}, new[] {0.14f, 0.42f, 0.48f, 0.42f} },
+            ['B'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0f, 1f, 0.45f, 1f}, new[] {0.45f, 1f, 0.45f, 0.55f}, new[] {0f, 0.55f, 0.45f, 0.55f}, new[] {0.45f, 0.55f, 0.45f, 0f}, new[] {0f, 0f, 0.45f, 0f} },
+            ['C'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0f, 1f, 0.45f, 1f}, new[] {0f, 0f, 0.45f, 0f} },
+            ['D'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0f, 1f, 0.45f, 1f}, new[] {0.45f, 1f, 0.45f, 0f}, new[] {0f, 0f, 0.45f, 0f} },
+            ['E'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0f, 1f, 0.45f, 1f}, new[] {0f, 0.5f, 0.4f, 0.5f}, new[] {0f, 0f, 0.45f, 0f} },
+            ['G'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0f, 1f, 0.45f, 1f}, new[] {0f, 0f, 0.45f, 0f}, new[] {0.45f, 0f, 0.45f, 0.5f}, new[] {0.25f, 0.5f, 0.45f, 0.5f} },
+            ['H'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0.45f, 0f, 0.45f, 1f}, new[] {0f, 0.5f, 0.45f, 0.5f} },
+            ['I'] = new[] { new[] {0.22f, 0f, 0.22f, 1f}, new[] {0.05f, 1f, 0.4f, 1f}, new[] {0.05f, 0f, 0.4f, 0f} },
+            ['K'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0f, 0.45f, 0.45f, 1f}, new[] {0.14f, 0.58f, 0.45f, 0f} },
+            ['M'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0.45f, 0f, 0.45f, 1f}, new[] {0f, 1f, 0.22f, 0.45f}, new[] {0.22f, 0.45f, 0.45f, 1f} },
+            ['N'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0.45f, 0f, 0.45f, 1f}, new[] {0f, 1f, 0.45f, 0f} },
+            ['O'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0.45f, 0f, 0.45f, 1f}, new[] {0f, 1f, 0.45f, 1f}, new[] {0f, 0f, 0.45f, 0f} },
+            ['P'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0f, 1f, 0.45f, 1f}, new[] {0.45f, 1f, 0.45f, 0.5f}, new[] {0f, 0.5f, 0.45f, 0.5f} },
+            ['R'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0f, 1f, 0.45f, 1f}, new[] {0.45f, 1f, 0.45f, 0.5f}, new[] {0f, 0.5f, 0.45f, 0.5f}, new[] {0.2f, 0.5f, 0.45f, 0f} },
+            ['S'] = new[] { new[] {0f, 1f, 0.45f, 1f}, new[] {0f, 1f, 0f, 0.55f}, new[] {0f, 0.5f, 0.45f, 0.5f}, new[] {0.45f, 0.45f, 0.45f, 0f}, new[] {0f, 0f, 0.45f, 0f} },
+            ['T'] = new[] { new[] {0f, 1f, 0.45f, 1f}, new[] {0.22f, 0f, 0.22f, 1f} },
+            ['W'] = new[] { new[] {0f, 1f, 0.12f, 0f}, new[] {0.12f, 0f, 0.22f, 0.5f}, new[] {0.22f, 0.5f, 0.33f, 0f}, new[] {0.33f, 0f, 0.45f, 1f} },
+            ['!'] = new[] { new[] {0.22f, 0.3f, 0.22f, 1f}, new[] {0.22f, 0f, 0.22f, 0.12f} },
+        };
 
         /// <summary>按词与字号估一个宽度(米),用于碰撞盒与排布;宁大勿小。</summary>
-        public static float WidthOf(string word, float characterSize) => word.Length * 0.66f * characterSize;
+        public static float WidthOf(string word, float characterSize) => word.Length * (GlyphWidth + GlyphGap) * characterSize;
 
-        /// <summary>建一个文字网格。material 决定颜色;调用方负责销毁。</summary>
-        public static TextMesh CreateWord(string name, string word, Material material, float characterSize, Transform parent)
+        /// <summary>建一个笔画字词根:子物体是每段笔画的色块,材质决定颜色。</summary>
+        public static GameObject CreateWord(string name, string word, Material material, float characterSize, Transform parent)
         {
             var go = new GameObject(name);
             if (parent != null)
@@ -60,35 +65,37 @@ namespace Shards.Game.Comic
                 go.transform.SetParent(parent, false);
             }
 
-            var font = Font;
-            if (font != null)
+            var step = (GlyphWidth + GlyphGap) * characterSize;
+            var cursor = -word.Length * step * 0.5f;
+            foreach (var ch in word)
             {
-                var text = go.AddComponent<TextMesh>();
-                text.text = word;
-                text.font = font;
-                text.characterSize = characterSize;
-                text.alignment = TextAlignment.Center;
-                text.anchor = TextAnchor.MiddleCenter;
-                text.color = Color.white;
-                var renderer = go.GetComponent<MeshRenderer>();
-                if (renderer == null)
+                if (ch != ' ' && Strokes.TryGetValue(ch, out var segments))
                 {
-                    renderer = go.AddComponent<MeshRenderer>();
+                    foreach (var seg in segments)
+                    {
+                        var x0 = cursor + seg[0] * characterSize;
+                        var y0 = seg[1] * characterSize;
+                        var x1 = cursor + seg[2] * characterSize;
+                        var y1 = seg[3] * characterSize;
+                        var dx = x1 - x0;
+                        var dy = y1 - y0;
+                        var stroke = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                        stroke.transform.SetParent(go.transform, false);
+                        stroke.transform.localPosition = new Vector3((x0 + x1) * 0.5f, (y0 + y1) * 0.5f, 0f);
+                        stroke.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dy, dx) * Mathf.Rad2Deg);
+                        stroke.transform.localScale = new Vector3(
+                            Mathf.Sqrt(dx * dx + dy * dy) + StrokeThickness * characterSize,
+                            StrokeThickness * characterSize,
+                            StrokeDepth * characterSize);
+                        stroke.GetComponent<MeshRenderer>().sharedMaterial = material;
+                        Object.Destroy(stroke.GetComponent<Collider>());
+                    }
                 }
 
-                renderer.sharedMaterial = material;
-                return text;
+                cursor += step;
             }
 
-            // 退回:一块厚板当"字",颜色仍在,辨识度靠形状与配色。
-            var width = WidthOf(word, characterSize);
-            var slab = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            slab.transform.SetParent(go.transform, false);
-            slab.transform.localPosition = Vector3.zero;
-            slab.transform.localScale = new Vector3(width, characterSize * 1.35f, 0.22f);
-            slab.GetComponent<MeshRenderer>().sharedMaterial = material;
-            Object.Destroy(slab.GetComponent<Collider>());
-            return null;
+            return go;
         }
     }
 }

@@ -23,20 +23,36 @@ namespace Shards.Game.Comic
         private Room _room;
         private ComicWorld _world;
         private PlayerCharacter _player;
+        private string[] _args;
         private float _respawnTimer;
         private int _spawnedTotal;
         private string _error;
 
+        /// <summary>供验收与排查观察:入口建好的房间、挂上的规则与玩家。</summary>
+        public Room Room => _room;
+
+        public ComicWorld World => _world;
+
+        public PlayerCharacter Player => _player;
+
         /// <summary>有启动参数时挂上试玩入口;没有就什么都不做。</summary>
-        public static void Install(GameBootstrap boot)
+        public static ComicPlaytest Install(GameBootstrap boot)
         {
-            var args = Environment.GetCommandLineArgs();
+            return Install(boot, Environment.GetCommandLineArgs());
+        }
+
+        /// <summary>显式参数版:入口解析与安装都走这里,没有旗标返回 null。</summary>
+        public static ComicPlaytest Install(GameBootstrap boot, string[] args)
+        {
             if (!LaunchOptions.HasFlag(args, Flag))
             {
-                return;
+                return null;
             }
 
-            boot.gameObject.AddComponent<ComicPlaytest>()._boot = boot;
+            var playtest = boot.gameObject.AddComponent<ComicPlaytest>();
+            playtest._boot = boot;
+            playtest._args = args;
+            return playtest;
         }
 
         private void Start()
@@ -54,7 +70,7 @@ namespace Shards.Game.Comic
 
         private void Setup()
         {
-            var args = Environment.GetCommandLineArgs();
+            var args = _args ?? Environment.GetCommandLineArgs();
             _boot.Ui.CloseAllModals();
             ComicContent.EnsureContent(_boot.Combat.Content);
 

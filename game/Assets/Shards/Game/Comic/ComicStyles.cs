@@ -27,6 +27,21 @@ namespace Shards.Game.Comic
         };
 
         private static Shader _halftone;
+        private static Shader _inkFlat;
+
+        /// <summary>平涂墨色着色器:字/描边/画格板用,双面、不打光;取不到时退回半调。</summary>
+        public static Shader InkFlat
+        {
+            get
+            {
+                if (_inkFlat == null)
+                {
+                    _inkFlat = Resources.Load<Shader>("ComicShaders/InkFlat") ?? Halftone;
+                }
+
+                return _inkFlat;
+            }
+        }
         private static readonly Dictionary<Color, Material> _flatCache = new Dictionary<Color, Material>();
 
         /// <summary>半调着色器;从本世界的 Resources 目录取,找不到就报错(构建一定带得上)。</summary>
@@ -65,10 +80,12 @@ namespace Shards.Game.Comic
         /// <summary>拟声字与描边的平涂材质:不打光、不铺网点,颜色即所见。按颜色缓存共享。</summary>
         public static Material Flat(string name, Color color)
         {
-            var material = new Material(Halftone) { name = name };
+            var material = new Material(InkFlat) { name = name };
             material.SetColor("_BaseColor", color);
             material.SetFloat("_Flat", 1f);
             material.SetFloat("_DotStrength", 0f);
+            // 平涂字与画格板不参与远景洗色:否则远处的画格被洗成同一片灰紫,版式读不出。
+            material.SetFloat("_DistanceWash", 0f);
             material.SetFloat("_PaperGrain", 0f);
             material.SetFloat("_TopLift", 0f);
             return material;

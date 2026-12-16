@@ -71,7 +71,7 @@ namespace Shards.Game.Comic
             _room = room ?? throw new ArgumentNullException(nameof(room));
             _bus = boot.Combat.Bus;
             _shots = boot.Projectiles;
-            _scenery = new ComicScenery(room, boot.Rendering.PaperNoise);
+            _scenery = new ComicScenery(room, boot.Rendering.PaperNoise, boot.MainCamera);
             _bus.Subscribe<AfterHitEvent>(OnAfterHit, this);
             _bus.Subscribe<AttackPhaseChangedEvent>(OnAttackPhase, this);
             _shots.Despawned += OnDespawned;
@@ -188,6 +188,9 @@ namespace Shards.Game.Comic
                 IgnoreFactionRule = true,
             }, point, heading);
         }
+
+        /// <summary>碰撞体是不是本房间的房间几何:飞行实字只被它拦停,穿过敌人身体继续飞。</summary>
+        internal bool IsRoomGeometry(Collider collider) => _room.Owns(collider);
 
         /// <summary>位移过滤:拟声字不改位移,原样放行。</summary>
         public Vector3 Filter(in DisplacementRequest request, Vector3 displacement) => displacement;
@@ -317,7 +320,7 @@ namespace Shards.Game.Comic
             var color = ComicStyles.LetterPalette[_cursor % ComicStyles.LetterPalette.Length];
             _cursor++;
 
-            var letter = ComicLetter.Create(this, word, color, stand, 0.85f, FlatMaterial(color), OutlineMaterial());
+            var letter = ComicLetter.Create(this, word, color, stand, 1.1f, FlatMaterial(color), OutlineMaterial());
             letter.Lifetime = LetterLifetime;
             _letters.Add(letter);
 
@@ -403,8 +406,7 @@ namespace Shards.Game.Comic
         private sealed class Popup
         {
             public GameObject Go;
-            public TextMesh Text;
-            public MeshRenderer Slab;
+            public GameObject Word;
             public bool Active;
             public float Age;
             public Vector3 Velocity;
@@ -424,15 +426,7 @@ namespace Shards.Game.Comic
                 go.transform.SetParent(_room.PropRoot, false);
                 go.SetActive(false);
                 var popup = new Popup { Go = go };
-                var text = ComicGlyphs.CreateWord("Word", "POW!", FlatMaterial(ComicStyles.Yellow), 0.5f, go.transform);
-                if (text != null)
-                {
-                    popup.Text = text;
-                }
-                else
-                {
-                    popup.Slab = go.GetComponentInChildren<MeshRenderer>();
-                }
+                popup.Word = ComicGlyphs.CreateWord("Word", "POW!", FlatMaterial(ComicStyles.Yellow), 0.5f, go.transform);
 
                 _popups.Add(popup);
             }
@@ -472,15 +466,12 @@ namespace Shards.Game.Comic
 
             var word = words[UnityEngine.Random.Range(0, words.Length)];
             var color = ComicStyles.LetterPalette[UnityEngine.Random.Range(0, ComicStyles.LetterPalette.Length)];
-            if (popup.Text != null)
+            if (popup.Word != null)
             {
-                popup.Text.text = word;
-                popup.Text.GetComponent<MeshRenderer>().sharedMaterial = FlatMaterial(color);
+                RoomObjects.Destroy(popup.Word);
             }
-            else if (popup.Slab != null)
-            {
-                popup.Slab.sharedMaterial = FlatMaterial(color);
-            }
+
+            popup.Word = ComicGlyphs.CreateWord("Word", word, FlatMaterial(color), 0.5f, popup.Go.transform);
         }
 
         private void TickPopup(Popup popup, float dt)

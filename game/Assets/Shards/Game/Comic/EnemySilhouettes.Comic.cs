@@ -10,6 +10,23 @@ namespace Shards.Game.Enemies
     /// </summary>
     public static partial class EnemySilhouettes
     {
+        /// <summary>共享 Build 的注册钩子:本世界 id 命中时返回真并给出轮廓。</summary>
+        internal static bool TryBuild(string id, Transform parent, out EnemySilhouette silhouette)
+        {
+            switch (id)
+            {
+                case "enemy.comic_heavypunch":
+                    silhouette = ComicBoxer(parent);
+                    return true;
+                case "enemy.comic_halftone":
+                    silhouette = BuildShooter(parent);
+                    return true;
+                default:
+                    silhouette = default;
+                    return false;
+            }
+        }
+
         /// <summary>重拳怪:拳套比头还大,预警和命中都更好认。</summary>
         internal static EnemySilhouette ComicBoxer(Transform parent)
         {

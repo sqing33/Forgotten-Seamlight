@@ -1,0 +1,1 @@
+try { $fs = [System.IO.File]::Open('C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-fbe9cc90/artifacts/unity/playmode.log', 'Open', 'Write', 'None'); $fs.Close(); 'UNLOCKED' } catch { 'LOCKED: ' + $_.Exception.Message }

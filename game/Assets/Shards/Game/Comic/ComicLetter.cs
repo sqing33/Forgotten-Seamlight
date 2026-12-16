@@ -73,7 +73,7 @@ namespace Shards.Game.Comic
         public float Width { get; private set; }
 
         private readonly ComicWorld _world;
-        private TextMesh _glyph;
+        private GameObject _wordRoot;
         private readonly HashSet<CombatUnit> _struck = new HashSet<CombatUnit>();
         private float _flyAge;
         private float _fade;
@@ -98,29 +98,12 @@ namespace Shards.Game.Comic
             letter.Collider.center = new Vector3(0f, CenterY, 0f);
             letter.Collider.size = new Vector3(letter.Width, BoxHeight, BoxDepth);
 
-            // 黑描边垫在彩字后面、略大一点:粗线半调的"粗线"。
+            // 黑描边垫在彩字后面、略大略厚:粗线半调的"粗线"。
             var outline = ComicGlyphs.CreateWord("Outline", word, outlineMaterial, characterSize * 1.12f, letter.Root.transform);
-            if (outline != null)
-            {
-                outline.transform.localPosition = new Vector3(0f, CenterY - 0.03f, -0.1f);
-            }
+            outline.transform.localPosition = new Vector3(0f, CenterY - 0.03f, -0.1f);
 
-            letter._glyph = ComicGlyphs.CreateWord("Glyph", word, colorMaterial, characterSize, letter.Root.transform);
-            if (letter._glyph != null)
-            {
-                letter._glyph.transform.localPosition = new Vector3(0f, CenterY, 0f);
-            }
-            else
-            {
-                // 字体拿不到时的方块退回:黑描边板垫后、彩字板在前,都抬到字的高度。
-                var slabs = letter.Root.GetComponentsInChildren<MeshRenderer>();
-                for (var i = 0; i < slabs.Length; i++)
-                {
-                    slabs[i].transform.localPosition = i == 0
-                        ? new Vector3(0f, CenterY - 0.03f, -0.12f)
-                        : new Vector3(0f, CenterY, 0f);
-                }
-            }
+            letter._wordRoot = ComicGlyphs.CreateWord("Glyph", word, colorMaterial, characterSize, letter.Root.transform);
+            letter._wordRoot.transform.localPosition = new Vector3(0f, CenterY, 0f);
 
             return letter;
         }
@@ -231,8 +214,9 @@ namespace Shards.Game.Comic
             if (speed > 1e-4f)
             {
                 var step = Velocity * dt;
-                var blocked = Physics.Raycast(center, Velocity.normalized, out _, step.magnitude + 0.35f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-                if (!blocked)
+                // 只有房间几何(墙/掩体/台)才拦停实字;穿过敌人身体继续飞,撞伤靠重叠判定。
+                var blocked = Physics.Raycast(center, Velocity.normalized, out var rayHit, step.magnitude + 0.35f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                if (!blocked || !_world.IsRoomGeometry(rayHit.collider))
                 {
                     Root.transform.position += step;
                 }
@@ -240,10 +224,10 @@ namespace Shards.Game.Comic
                 Velocity = Vector3.MoveTowards(Velocity, Vector3.zero, FlightDrag * dt);
             }
 
-            if (_glyph != null)
+            if (_wordRoot != null)
             {
                 _spin += 640f * dt;
-                _glyph.transform.localRotation = Quaternion.Euler(0f, 0f, _spin);
+                _wordRoot.transform.localRotation = Quaternion.Euler(0f, 0f, _spin);
             }
 
             if (Velocity.sqrMagnitude < 9f || _flyAge >= FlightMaxTime)
@@ -260,6 +244,14 @@ namespace Shards.Game.Comic
             }
 
             var toCamera = camera.transform.position - Root.transform.position;
+            if (camera.orthographic)
+            {
+                // 2D 俯视相机从天上直下看:清零 y 会让字永远水平朝向,顶视只看得到侧边。正对相机立起来。
+                var up = toCamera.sqrMagnitude > 1e-4f ? toCamera.normalized : Vector3.up;
+                Root.transform.rotation = Quaternion.LookRotation(up, Vector3.forward);
+                return;
+            }
+
             toCamera.y = 0f;
             if (toCamera.sqrMagnitude > 1e-4f)
             {

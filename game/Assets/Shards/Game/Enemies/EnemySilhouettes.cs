@@ -60,13 +60,13 @@ namespace Shards.Game.Enemies
                 case "enemy.shooter":
                     return BuildShooter(parent);
 
-                case "enemy.comic_heavypunch":
-                    return ComicBoxer(parent);
-
-                case "enemy.comic_halftone":
-                    return BuildShooter(parent);
-
                 default:
+                    // 世界专属轮廓经各世界 partial 的注册钩子接入(Comic/EnemySilhouettes.Comic.cs),共享 switch 不再持有世界 id。
+                    if (TryBuild(def.Id, parent, out var worldSilhouette))
+                    {
+                        return worldSilhouette;
+                    }
+
                     return BuildGeneric(parent, def);
             }
         }

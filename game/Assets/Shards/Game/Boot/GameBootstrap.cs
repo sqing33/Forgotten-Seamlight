@@ -230,11 +230,6 @@ namespace Shards.Game.Boot
             {
                 PastoralStress.Install(this);
             }
-            else if (LaunchOptions.HasFlag(Environment.GetCommandLineArgs(), "-shardsComic"))
-            {
-                // 美漫世界的独立试玩入口(-shardsComic);正式局接入由整合任务在 JourneyController 里接线。
-                Comic.ComicPlaytest.Install(this);
-            }
             else
             {
                 Journey = new JourneyController(this);

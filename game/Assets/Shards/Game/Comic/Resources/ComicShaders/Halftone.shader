@@ -116,13 +116,16 @@ Shader "Shards/Comic/Halftone"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
                 float3 positionWS = input.positionWS;
-                float3 normalWS = normalize(input.normalWS);
+                // TextMesh 等网格可能不带法线通道:零法线 normalize 出 NaN 会毒化整片颜色。
+                float3 rawNormal = input.normalWS;
+                float3 normalWS = length(rawNormal) > 1e-5 ? normalize(rawNormal) : float3(0.0, 1.0, 0.0);
                 half3 lightDir = normalize(_LightDir.xyz + 1e-4);
 
                 // 两阶色:亮部与暗部之间一步切换,就是印刷网版的硬边。
+                // 平涂(_Flat=1)直接取基色:文字与画格板不参与打光,否则迎光角不足会被整片画成暗部灰紫。
                 half lambert = saturate(dot(normalWS, lightDir));
                 half lit = step(0.42, lambert);
-                half3 col = lerp(_ShadowColor.rgb, _BaseColor.rgb, lit);
+                half3 col = _Flat > 0.5 ? _BaseColor.rgb : lerp(_ShadowColor.rgb, _BaseColor.rgb, lit);
 
                 // 暗部铺网点:半径随暗度增大,硬边圆点就是印刷半调。
                 half shade = 1.0 - lit;

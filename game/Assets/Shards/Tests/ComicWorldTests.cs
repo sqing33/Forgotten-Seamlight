@@ -5,6 +5,7 @@ using Shards.Core.Stats;
 using Shards.Game.Combat;
 using Shards.Game.Comic;
 using Shards.Game.Enemies;
+using Shards.Game.Player;
 using Shards.Game.Rendering.Style;
 using Shards.Game.Rooms;
 using UnityEngine;
@@ -252,6 +253,84 @@ namespace Shards.Tests
                     comic.Tick(0.05f);
                 }
             }
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ComicPlaytestEntry_InstallsFromLaunchArgsAndEntersRoom()
+        {
+            Bootstrap.Enemies.Clear();
+            var playtest = ComicPlaytest.Install(Bootstrap, new[]
+            {
+                "game", "-shardsComic", "-shardsComicView", "td2d", "-shardsComicLayout", "comic.td2d.combat.panels",
+            });
+            Assert.That(playtest, Is.Not.Null, "带 -shardsComic 就该装上试玩入口。");
+            Assert.That(ComicPlaytest.Install(Bootstrap, new[] { "game" }), Is.Null, "没有旗标就不该装。");
+
+            for (var frame = 0; frame < 60 && playtest.Room == null; frame++)
+            {
+                yield return null;
+            }
+
+            Assert.That(playtest.Room, Is.Not.Null, "入口应在 Start 里建房。");
+            Assert.That(playtest.Room.TemplateId, Is.EqualTo("comic.td2d.combat.panels"));
+            Assert.That(playtest.World, Is.Not.Null, "入口应挂上拟声字规则。");
+            Assert.That(playtest.Player, Is.Not.Null, "入口应把玩家放进房间。");
+
+            Object.Destroy(playtest);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator RealComicRoom_DoorsStayOpen_WallsBlock_AndPlayerIsNotEmbedded()
+        {
+            Bootstrap.Enemies.Clear();
+            SpawnPlayer();
+            var layout = ComicContent.GetLayout("comic.ots.combat.newsstand");
+            var room = RoomBuilder.Build(layout, new RoomBuildContext
+            {
+                Config = Bootstrap.Tuning.Rooms,
+                Origin = Vector3.right * 160f,
+                Style = slot => Bootstrap.Rendering.Style.GetMaterial(StyleSlot.Ground),
+            });
+            Player.Teleport(room.PlayerSpawn);
+            yield return null;
+
+            // 出入口通行:围墙是闭合的,裂隙门靠交互过;通行性由导航网格证明——
+            // 每个出口(含入口)的门前站立点都落在导航网格上,且与玩家出生点有完整路径。
+            Assert.That(room.Exits.Count, Is.GreaterThan(0), "战斗房应有出口。");
+            foreach (var door in room.Doors)
+            {
+                Assert.That(room.TryProjectToNavMesh(door.StandPosition, out var onMesh), Is.True, $"门位 {door.Role}#{door.Index} 的站立点不在导航网格上。");
+                Assert.That(Vector3.Distance(onMesh, door.StandPosition), Is.LessThan(0.75f), "站立点投影偏移过大。");
+                Assert.That(room.IsReachable(room.PlayerSpawn, door.StandPosition), Is.True, $"出生点走不到门位 {door.Role}#{door.Index}。");
+            }
+
+            // 碰撞真实:从房心朝四个角水平打射线,第一个碰到的必须是围墙而不是空。
+            var center = room.Bounds.center + Vector3.up * 1f;
+            foreach (var corner in new[]
+            {
+                room.Bounds.min + Vector3.up * 1f,
+                new Vector3(room.Bounds.max.x, room.Bounds.min.y, room.Bounds.min.z) + Vector3.up * 1f,
+                new Vector3(room.Bounds.min.x, room.Bounds.min.y, room.Bounds.max.z) + Vector3.up * 1f,
+                new Vector3(room.Bounds.max.x, room.Bounds.min.y, room.Bounds.max.z) + Vector3.up * 1f,
+            })
+            {
+                var toward = corner - center;
+                toward.y = 0f;
+                Assert.That(Physics.Raycast(center, toward.normalized, out var wallHit, toward.magnitude + 2f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore), Is.True, "朝角上的射线应打到墙。");
+                Assert.That(RoomBuilder.PerimeterWallNames, Does.Contain(wallHit.collider.name), $"挡住的应是围墙,实际是 {wallHit.collider.name}。");
+            }
+
+            // 玩家站得自由:出生点上的重叠盒里只允许有玩家自己的碰撞体。
+            // 盒底抬离脚底 0.2 米:地面顶面与脚底重合,贴地不算"嵌入"。
+            var box = Physics.OverlapBox(Player.transform.position + Vector3.up * 1.0f, new Vector3(0.35f, 0.8f, 0.35f), Quaternion.identity, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            foreach (var hit in box)
+            {
+                Assert.That(hit.GetComponentInParent<PlayerCharacter>(), Is.Not.Null, $"玩家嵌进了几何体:{hit.name}");
+            }
+
+            room.Dispose();
             yield return null;
         }
     }
