@@ -564,7 +564,8 @@ namespace Shards.Game.Flow
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var ruleKey = plan.WorldId + ".rule.name";
+            // 田园保持原有场域规则文案;其余世界取本世界规则名;缺键退旧兜底。
+            var ruleKey = plan.WorldId == "world.pastoral" ? "journey.field.rule" : plan.WorldId + ".rule.name";
             if (!_boot.Localizer.HasKey(ruleKey))
                 ruleKey = _ink == null ? "journey.field.rule" : "crossing.ink";
             var rule = _boot.Localizer.Get(ruleKey);

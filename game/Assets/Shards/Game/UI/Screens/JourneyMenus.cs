@@ -253,9 +253,21 @@ namespace Shards.Game.UI.Screens
 
         // 世界名与规则取自传入的世界编号(当前局房间的世界);未传时退回田园。
         // 键走 worlds 表的 nameKey/ruleNameKey/ruleDescKey,与正式数据表同一组键。
+        // worlds 表查找对缺失 id 回退田园:ContentTable.Get 对缺失 id 抛 KeyNotFoundException。
+        private WorldDef SafeWorld(string worldId)
+        {
+            var worlds = _boot.Combat.Content.Worlds;
+            if (worldId != null && worlds.Contains(worldId))
+            {
+                return worlds.Get(worldId);
+            }
+
+            return worlds.Get("world.pastoral");
+        }
+
         private LocArgs WorldNames(string worldId = null)
         {
-            var world = _boot.Combat.Content.Worlds.Get(worldId ?? "world.pastoral");
+            var world = SafeWorld(worldId);
             return new LocArgs
             {
                 { "world", _boot.Localizer.Get(world.NameKey) },
@@ -265,7 +277,7 @@ namespace Shards.Game.UI.Screens
 
         private void Rules(string worldId = null)
         {
-            var world = _boot.Combat.Content.Worlds.Get(worldId ?? "world.pastoral");
+            var world = SafeWorld(worldId);
             var page = Dialog("journey.pause.rules");
             page.Line(Ui.Text.Format("journey.world", WorldNames(worldId)), "journey-accent");
             page.Line(Ui.Text.Format(world.RuleDescKey));
