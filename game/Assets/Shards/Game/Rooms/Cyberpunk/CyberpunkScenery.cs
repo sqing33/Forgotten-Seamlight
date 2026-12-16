@@ -294,6 +294,8 @@ namespace Shards.Game.Rooms
                 go.transform.SetParent(_root.transform, false);
                 go.transform.SetPositionAndRotation(position + rotation * Vector3.forward * 0.42f + Vector3.up * 0.95f, rotation);
                 go.transform.localScale = new Vector3(0.95f, 1.9f, 0.72f);
+                var bodyCollider = go.GetComponent<Collider>();
+                if (bodyCollider != null) Object.Destroy(bodyCollider);
                 var renderer = go.GetComponent<MeshRenderer>();
                 renderer.sharedMaterial = _MetalDark();
                 renderer.shadowCastingMode = ShadowCastingMode.On;
