@@ -5,7 +5,10 @@ using Shards.Game.Boot;
 using Shards.Game.Enemies;
 using Shards.Game.Input;
 using Shards.Game.Rooms;
+using Shards.Game.Views;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.TestTools;
 
 namespace Shards.Tests
@@ -163,9 +166,12 @@ namespace Shards.Tests
         public IEnumerator EveryPackTemplate_BuildsAndValidates()
         {
             var originX = 400f;
-            foreach (var id in DunhuangLayouts.CombatTemplateIds())
+            foreach (var template in DunhuangLayouts.Source.Templates)
             {
-                var room = BuildDunhuangRoom(id, originX);
+                var room = BuildDunhuangRoom(template.Id, originX);
+                Assert.That(room.PlayerSpawn, Is.Not.Null, template.Id + " 应有玩家出生点");
+                Assert.That(room.EnemySpawns.Count, Is.GreaterThan(0), template.Id + " 应有敌人出现点");
+                Assert.That(room.Exits.Count, Is.GreaterThan(0), template.Id + " 应有出口");
                 room.Dispose();
                 originX += 100f;
                 yield return null;
@@ -190,6 +196,132 @@ namespace Shards.Tests
             harness.Shutdown();
             yield return null;
             Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(0), "收尾应清空敌人");
+        }
+
+        [UnityTest]
+        public IEnumerator PlaytestInput_MoveAttackAndExitSwitchesRoom()
+        {
+            var issues = DunhuangContent.LoadEnemiesInto(Bootstrap.Combat.Content);
+            Assert.That(issues, Is.Empty, RoomTestSupport.Describe(issues));
+            var harness = DunhuangPlaytest.Install(Bootstrap);
+            var frames = 0;
+            while (!harness.Entered && frames++ < 900) yield return null;
+            Assert.That(harness.Entered, Is.True, "试玩入口应能实际进入房间");
+            var player = harness.Player;
+
+            // 真实输入:按住 W 前进,角色应真的移动。
+            var before = player.Position;
+            Press(Keyboard.wKey);
+            for (var i = 0; i < 30; i++) yield return null;
+            Release(Keyboard.wKey);
+            Assert.That(Vector3.Distance(before, player.Position), Is.GreaterThan(0.5f), "W 应在真实输入下推动角色");
+
+            // 真实输入:贴近一只飘带灵按左键,应打出伤害。
+            EnemyActor spirit = null;
+            foreach (var actor in Bootstrap.Enemies.Enemies)
+            {
+                if (actor.Unit != null && actor.Unit.Health > 0f)
+                {
+                    spirit = actor;
+                    break;
+                }
+            }
+
+            Assert.That(spirit, Is.Not.Null, "房里应有活着的飘带灵");
+
+            // 越肩攻击沿相机朝向结算:把玩家站到相机正前方、面同方向,保证挥出去就在飘带灵身上。
+            var forward = Bootstrap.MainCamera.transform.forward;
+            forward.y = 0f;
+            forward.Normalize();
+            player.Teleport(spirit.Position - forward * 1.6f);
+            player.SnapFacing(forward);
+            yield return null;
+            var healthBefore = spirit.Unit.Health;
+            for (var swing = 0; swing < 3 && spirit.Unit.Health >= healthBefore; swing++)
+            {
+                Press(Mouse.leftButton);
+                for (var i = 0; i < 60; i++) yield return null;
+                Release(Mouse.leftButton);
+                for (var i = 0; i < 20; i++) yield return null;
+            }
+
+            Assert.That(spirit.Unit.Health, Is.LessThan(healthBefore), "左键应在真实输入下打出伤害");
+
+            // 清房:剩下飘带灵逐帧结算血量(这一步不算真实输入,披露在交付说明里);
+            // 逐帧死,避免同帧多死把 hit-stop/时间控制器叠卡。
+            foreach (var actor in Bootstrap.Enemies.Enemies)
+            {
+                if (actor.Unit != null && actor.Unit.Health > 0f)
+                {
+                    actor.Unit.SetHealth(0f);
+                }
+
+                yield return null;
+            }
+
+            for (var i = 0; i < 30; i++) yield return null;
+            Time.timeScale = 1f;
+            Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(0), "清房应生效");
+
+            // 真实输入:站到出口内侧朝出口走,应换下一张图。
+            var firstId = harness.TemplateId;
+            var exit = harness.Room.Exits[0].StandPosition;
+            var inward = harness.Room.Bounds.center - exit;
+            inward.y = 0f;
+            inward.Normalize();
+            // 贴出口内侧起步,少走走廊少撞掩体。
+            player.Teleport(exit + inward * 2.5f);
+            player.SnapFacing(-inward);
+
+            // 模拟输入实测映射:W=-Z、D=+Z、A=+X、S=-X(世界轴固定)。按出口方向解算双键组合,
+            // 跨轴符号变化时换键;按键状态事件只活一帧,每 10 帧重发保持按住。只用真实输入。
+            // 走位期间不碰鼠标,越肩 yaw 稳定;先自校准 W/D 的世界方向再脉冲走。
+            var origin = player.Position;
+            Press(Keyboard.wKey);
+            for (var i = 0; i < 30; i++) yield return null;
+            Release(Keyboard.wKey);
+            var calForward = player.Position - origin;
+            calForward.y = 0f;
+            origin = player.Position;
+            Press(Keyboard.dKey);
+            for (var i = 0; i < 30; i++) yield return null;
+            Release(Keyboard.dKey);
+            var calRight = player.Position - origin;
+            calRight.y = 0f;
+            if (calForward.sqrMagnitude < 0.01f) calForward = Vector3.forward;
+            if (calRight.sqrMagnitude < 0.01f) calRight = Vector3.right;
+            calForward.Normalize();
+            calRight.Normalize();
+
+            // 贴出口内侧 1.2m 起步:每 30 帧一次按键脉冲(状态事件只活一帧、速度会persist),
+            // 按校准基解朝站立点的键;脉冲漂移足够覆盖这段距离。
+            var standDir = harness.Room.Bounds.center - exit;
+            standDir.y = 0f;
+            standDir.Normalize();
+            player.Teleport(exit + standDir * 1.2f);
+            ButtonControl held = Keyboard.wKey;
+            frames = 0;
+            while (harness.TemplateId == firstId && frames++ < 600)
+            {
+                var toExit = exit - player.Position;
+                toExit.y = 0f;
+                if (frames % 30 == 1)
+                {
+                    var flat = toExit.sqrMagnitude > 0.01f ? toExit.normalized : standDir;
+                    var dotF = Vector3.Dot(flat, calForward);
+                    var dotR = Vector3.Dot(flat, calRight);
+                    held = Mathf.Abs(dotF) >= Mathf.Abs(dotR)
+                        ? (dotF >= 0f ? Keyboard.wKey : Keyboard.sKey)
+                        : (dotR >= 0f ? Keyboard.dKey : Keyboard.aKey);
+                    Press(held);
+                }
+
+                yield return null;
+            }
+
+            Release(held);
+            Assert.That(harness.TemplateId, Is.Not.EqualTo(firstId), "清房后真实输入走到出口应换图");
+            harness.Shutdown();
         }
     }
 }
