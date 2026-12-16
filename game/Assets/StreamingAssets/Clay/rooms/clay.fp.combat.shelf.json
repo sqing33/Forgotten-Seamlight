@@ -1,0 +1,43 @@
+{
+  "id": "clay.fp.combat.shelf",
+  "description": "晾架巷。三道立架墙把场地分成四条错位纵巷，北端横梁封住中巷头；西侧晒台是唯一高点。巷战节奏与工作台阵完全不同。",
+  "world": "world.clay",
+  "viewMode": "firstPerson",
+  "function": "combat",
+  "arena": { "size": [26, 28], "wallHeight": 5 },
+  "walls": [
+    { "center": [-6, 1], "size": [1.2, 12], "height": 2.8 },
+    { "center": [0, 3], "size": [1.2, 10], "height": 2.8 },
+    { "center": [6, 1], "size": [1.2, 12], "height": 2.8 }
+  ],
+  "cover": [
+    { "center": [-9, -6], "size": [2, 2], "height": 1.5 },
+    { "center": [9, -6], "size": [2, 2], "height": 1.5 },
+    { "center": [0, 11], "size": [4, 1.6], "height": 2 }
+  ],
+  "platforms": [
+    { "center": [-9, 9], "size": [5, 5], "height": 1.5 }
+  ],
+  "ramps": [
+    { "center": [-9, 4.3], "size": [3, 4.4], "rise": 1.5, "yaw": 0 }
+  ],
+  "playerSpawn": { "position": [0, 0, -12], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [-9, 0, -1], "tags": ["ground"] },
+    { "position": [9, 0, 2], "tags": ["ground"] },
+    { "position": [-3, 0, 7], "tags": ["ground"] },
+    { "position": [3, 0, 7], "tags": ["ground"] },
+    { "position": [0, 0, 13], "tags": ["ground"] },
+    { "position": [-9, 1.5, 9], "tags": ["elevated"] },
+    { "position": [9, 0, -8], "tags": ["ground"] },
+    { "position": [-8, 0, -9], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -14] },
+    { "role": "exit", "position": [-7, 14] },
+    { "role": "exit", "position": [7, 14] },
+    { "role": "exit", "position": [13, 0] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, -8]
+}

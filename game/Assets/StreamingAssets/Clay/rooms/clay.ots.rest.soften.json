@@ -1,0 +1,28 @@
+{
+  "id": "clay.ots.rest.soften",
+  "description": "醒泥场。休整房:场心泥胎是恢复点，四周坯垛挡风，东北小晒台可上去看天。",
+  "world": "world.clay",
+  "viewMode": "overTheShoulder",
+  "function": "rest",
+  "arena": { "size": [24, 18], "wallHeight": 4 },
+  "cover": [
+    { "center": [-7, -4], "size": [3, 1.5], "height": 1.6 },
+    { "center": [4, 6], "size": [3, 1.5], "height": 1.6 },
+    { "center": [7, -4], "size": [2, 2], "height": 2 },
+    { "center": [-7, 4], "size": [2, 2], "height": 2 }
+  ],
+  "platforms": [
+    { "center": [8, 5], "size": [4, 4], "height": 1.2 }
+  ],
+  "ramps": [
+    { "center": [8, 1], "size": [3, 4], "rise": 1.2, "yaw": 0 }
+  ],
+  "playerSpawn": { "position": [0, 0, -7], "yaw": 0 },
+  "enemySpawns": [],
+  "doors": [
+    { "role": "entry", "position": [0, -9] },
+    { "role": "exit", "position": [-12, 0] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 0]
+}

@@ -100,6 +100,13 @@ namespace Shards.Game.Rooms
                         scenery.BuildHorizon(NewNode("Horizon", layer));
                     }
                 }
+                else if (_layout.World == "world.clay")
+                {
+                    // 泥团场先长出来,再和其余几何体一起烘导航网格,可通行边界与视觉从一开始一致;
+                    // 材质接管与形变动画由第二段的 ClayScenery 负责。
+                    var clayLayer = NewNode(ClayMoundField.FieldName, _root);
+                    ClayMoundField.Build(_layout, clayLayer, _ownedAssets, doors, _context.Origin);
+                }
 
                 // 刚创建的碰撞体要同步后才能被物理查询和烘焙看到。
                 Physics.SyncTransforms();

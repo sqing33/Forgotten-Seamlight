@@ -1,0 +1,43 @@
+{
+  "id": "clay.ots.combat.kiln",
+  "description": "窑院。四座码好的匣墙围出中央窑口，斜对角留缺口进出；西北、东南角各有一座晒坯台，坡道上去打高打低。北门出。",
+  "world": "world.clay",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": { "size": [30, 28], "wallHeight": 5 },
+  "cover": [
+    { "center": [0, 4.5], "size": [3.4, 1.6], "height": 2.2 },
+    { "center": [0, -4.5], "size": [3.4, 1.6], "height": 2.2 },
+    { "center": [-4.5, 0], "size": [1.6, 3.4], "height": 2.2 },
+    { "center": [4.5, 0], "size": [1.6, 3.4], "height": 2.2 },
+    { "center": [-9, -6], "size": [2, 2], "height": 1.4 },
+    { "center": [9, 6], "size": [2, 2], "height": 1.4 }
+  ],
+  "platforms": [
+    { "center": [-10, 9], "size": [5, 5], "height": 1.4 },
+    { "center": [10, -9], "size": [5, 5], "height": 1.4 }
+  ],
+  "ramps": [
+    { "center": [-10, 4.5], "size": [3, 4], "rise": 1.4, "yaw": 0 },
+    { "center": [10, -4.5], "size": [3, 4], "rise": 1.4, "yaw": 180 }
+  ],
+  "playerSpawn": { "position": [0, 0, -11], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [0, 0, 8], "tags": ["ground"] },
+    { "position": [-7, 0, 4], "tags": ["ground"] },
+    { "position": [8, 0, 4], "tags": ["ground"] },
+    { "position": [-10, 1.4, 9], "tags": ["elevated"] },
+    { "position": [10, 1.4, -9], "tags": ["elevated"] },
+    { "position": [-6, 0, -8], "tags": ["ground"] },
+    { "position": [-11, 0, -2], "tags": ["ground"] },
+    { "position": [11, 0, 2], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -14] },
+    { "role": "exit", "position": [-7, 14] },
+    { "role": "exit", "position": [0, 14] },
+    { "role": "exit", "position": [7, 14] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 0]
+}
