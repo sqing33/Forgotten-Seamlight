@@ -1,0 +1,374 @@
+{
+  "id": "dunhuang.ots.combat.niche-court",
+  "description": "千佛龛院。中央层叠龛塔以东西双坡登一层、南坡上二层；西北佛龛有坡道可登，东北云座与西南、东南低座要靠滑翔越过空地抵达。北门龛框住轴线，飘带提示塔顶到四座的滑翔路线。",
+  "world": "world.dunhuang",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": {
+    "size": [
+      38,
+      32
+    ],
+    "wallHeight": 7
+  },
+  "walls": [
+    {
+      "center": [
+        -8,
+        12.5
+      ],
+      "size": [
+        1.5,
+        4.5
+      ],
+      "height": 3.4
+    },
+    {
+      "center": [
+        8,
+        12.5
+      ],
+      "size": [
+        1.5,
+        4.5
+      ],
+      "height": 3.4
+    },
+    {
+      "center": [
+        0,
+        -13
+      ],
+      "size": [
+        5,
+        1.5
+      ],
+      "height": 3
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        -9,
+        -3
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        9,
+        -3
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        -9,
+        4
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 3
+    },
+    {
+      "center": [
+        9,
+        4
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 3
+    },
+    {
+      "center": [
+        0,
+        -9
+      ],
+      "size": [
+        2.5,
+        2.5
+      ],
+      "height": 1.3
+    },
+    {
+      "center": [
+        -12,
+        -1
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        15,
+        2
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 1.5
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        0,
+        0.5
+      ],
+      "size": [
+        10,
+        10.6
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        0,
+        1
+      ],
+      "size": [
+        6,
+        5
+      ],
+      "base": 1.4,
+      "height": 1.3
+    },
+    {
+      "center": [
+        -13,
+        9
+      ],
+      "size": [
+        5,
+        5
+      ],
+      "height": 2
+    },
+    {
+      "center": [
+        13,
+        9
+      ],
+      "size": [
+        5,
+        5
+      ],
+      "height": 1
+    },
+    {
+      "center": [
+        -13,
+        -8
+      ],
+      "size": [
+        4,
+        4
+      ],
+      "height": 1
+    },
+    {
+      "center": [
+        13,
+        -8
+      ],
+      "size": [
+        4,
+        4
+      ],
+      "height": 1
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        -6.5,
+        0.5
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "rise": 1.4,
+      "yaw": 90
+    },
+    {
+      "center": [
+        6.5,
+        0.5
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "rise": 1.4,
+      "yaw": -90
+    },
+    {
+      "center": [
+        0,
+        -2.85
+      ],
+      "size": [
+        4,
+        2.7
+      ],
+      "base": 1.4,
+      "rise": 1.3,
+      "yaw": 0
+    },
+    {
+      "center": [
+        -13,
+        4.5
+      ],
+      "size": [
+        3,
+        4
+      ],
+      "rise": 2,
+      "yaw": 0
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      -16,
+      0,
+      0
+    ],
+    "yaw": 90
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        0,
+        2.7,
+        1
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -3.5,
+        1.4,
+        -3
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -13,
+        2,
+        9
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        9,
+        0,
+        -10
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -5,
+        0,
+        11
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        5,
+        0,
+        -12
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        13,
+        0,
+        5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -17,
+        0,
+        10
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -19,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        19,
+        6
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        19,
+        -6
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        19,
+        0
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    8,
+    0,
+    8
+  ]
+}

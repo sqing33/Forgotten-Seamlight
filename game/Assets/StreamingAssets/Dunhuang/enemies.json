@@ -1,0 +1,81 @@
+[
+  {
+    "id": "enemy.dunhuang_ribbon",
+    "nameKey": "enemy.dunhuang_ribbon.name",
+    "health": 55,
+    "poise": {
+      "toughness": 18,
+      "staggerDuration": 0.4,
+      "staggerImmunity": 0,
+      "recoveryDelay": 2,
+      "recoveryPerSecond": 18
+    },
+    "movement": {
+      "speed": 3.4,
+      "preferredRange": {
+        "min": 3,
+        "max": 9
+      }
+    },
+    "attacks": [
+      {
+        "id": "lash",
+        "delivery": "area",
+        "aim": "target",
+        "damage": 8,
+        "range": {
+          "min": 0,
+          "max": 12
+        },
+        "gap": 0.9,
+        "timeline": {
+          "windup": 1,
+          "active": 0.12,
+          "recovery": 1.2,
+          "shape": {
+            "kind": "line",
+            "length": 13,
+            "radius": 0.5
+          },
+          "damageScale": 1,
+          "stagger": 6,
+          "knockback": 0,
+          "parryable": false
+        }
+      },
+      {
+        "id": "flutter",
+        "delivery": "melee",
+        "aim": "target",
+        "damage": 6,
+        "range": {
+          "min": 0,
+          "max": 3.5
+        },
+        "gap": 0.7,
+        "timeline": {
+          "windup": 0.7,
+          "active": 0.15,
+          "recovery": 1,
+          "shape": {
+            "kind": "sector",
+            "radius": 3.2,
+            "angle": 110
+          },
+          "damageScale": 1,
+          "stagger": 8,
+          "knockback": 0.6,
+          "parryable": true
+        }
+      }
+    ],
+    "cost": 8,
+    "spawnWeight": 1,
+    "worlds": [
+      "world.dunhuang"
+    ],
+    "viewModes": [
+      "overShoulder"
+    ]
+  }
+]
