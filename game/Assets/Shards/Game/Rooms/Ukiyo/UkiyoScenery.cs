@@ -84,6 +84,9 @@ namespace Shards.Game.Rooms
                 var seal = Wash("Ukiyo Vermilion", Vermilion, Vermilion);
                 BuildBackdrop(room, deep, mid, pale, foam, seal, seed);
 
+                var gateExit = Wash("Ukiyo Gate Indigo", IndigoWall, IndigoDeep);
+                BuildDoors(room, seal, gateExit, pale);
+
                 _sky = new Material(Shards.Game.Rendering.ShardsShaders.WatercolorSky) { name = "Ukiyo Sky" };
                 _owned.Add(_sky);
                 _sky.SetTexture("_PaperNoise", grain);
@@ -287,6 +290,47 @@ namespace Shards.Game.Rooms
         {
             var mesh = BuildMesh(name, vertices, indices);
             AddMeshObject(name, mesh, Vector3.zero, 0f, paint);
+        }
+
+        /// <summary>门表现:RoomBuilder 只为田园世界摆门布景,浮世绘房间只有门位 socket;
+        /// 这里补鸟居式门标——入口朱红、出口靛蓝,地上再压一条门槛,出入口一眼可辨。
+        /// 门标不挂碰撞体:不挡走路,也不挡浪的遮挡射线。</summary>
+        private void BuildDoors(Room room, Material entryPaint, Material exitPaint, Material thresholdPaint)
+        {
+            foreach (var door in room.Doors)
+            {
+                var paint = door.Role == RoomDoorRole.Entry ? entryPaint : exitPaint;
+                var inward = door.Inward;
+                inward.y = 0f;
+                inward.Normalize();
+                var across = new Vector3(-inward.z, 0f, inward.x);
+                var yaw = Mathf.Atan2(inward.x, inward.z);
+                var basePos = door.Position + inward * 0.4f;
+
+                AddBox("Gate Post L", basePos - across * 1.5f + Vector3.up * 1.6f, new Vector3(0.3f, 3.2f, 0.3f), yaw, paint);
+                AddBox("Gate Post R", basePos + across * 1.5f + Vector3.up * 1.6f, new Vector3(0.3f, 3.2f, 0.3f), yaw, paint);
+                AddBox("Gate Lintel", basePos + Vector3.up * 3.35f, new Vector3(3.8f, 0.34f, 0.42f), yaw, paint);
+                AddBox("Gate Beam", basePos + Vector3.up * 2.7f, new Vector3(3.1f, 0.24f, 0.36f), yaw, paint);
+                AddBox("Gate Threshold", door.Position + Vector3.up * 0.03f, new Vector3(3f, 0.06f, 0.7f), yaw, thresholdPaint);
+            }
+        }
+
+        private void AddBox(string name, Vector3 position, Vector3 size, float yaw, Material paint)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.transform.SetParent(_root.transform, false);
+            go.transform.position = position;
+            go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            go.transform.localScale = size;
+            var collider = go.GetComponent<Collider>();
+            if (collider != null)
+            {
+                RoomObjects.Destroy(collider);
+            }
+            var renderer = go.GetComponent<MeshRenderer>();
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.sharedMaterial = paint;
         }
 
         public void Dispose()

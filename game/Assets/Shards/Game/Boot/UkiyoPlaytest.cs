@@ -96,8 +96,10 @@ namespace Shards.Game.Boot
             _boot.Ui.CloseAllModals();
             _boot.Input.SetMode(InputMode.Gameplay);
 
-            // 本世界的数据并进运行中的内容库,敌人才生得出来。
-            UkiyoContent.ApplyTo(_boot.Combat.Content, UkiyoContent.Load(GameContent.DefaultDataDirectory));
+            // 本世界的数据并进运行中的内容库,敌人才生得出来;本地化增量写回运行期文本表。
+            var loaded = UkiyoContent.Load(GameContent.DefaultDataDirectory);
+            UkiyoContent.ApplyTo(_boot.Combat.Content, loaded);
+            UkiyoContent.ApplyLocalization(_boot.Combat.Localization, loaded);
 
             var template = UkiyoLayouts.Resolve(_layoutId);
             _room = template.Build(new RoomBuildContext
@@ -135,10 +137,16 @@ namespace Shards.Game.Boot
 
             var seed = unchecked((ulong)(_boot.Options.Seed ?? 1));
             _wave = new UkiyoWave(_boot, _room, seed);
+            // 试玩座席固定波向"从北岸来":玩家越肩视角里预警帘与浪头都在镜头前方。
+            _wave.SelectHeading(Vector3.back);
 
             EnterView(template);
             Debug.Log($"{LogPrefix} fixture={_layoutId} world={template.World} view={template.ViewMode} " +
                       $"enemies={_boot.Enemies.Enemies.Count} waveSeed={seed} shots={!string.IsNullOrEmpty(_shotDirectory)}");
+            if (_boot.Combat.Localization.TryGet("ukiyo.warning", out var warningText))
+            {
+                Debug.Log($"{LogPrefix} warningText={warningText}");
+            }
             if (!string.IsNullOrEmpty(_shotDirectory))
             {
                 StartCoroutine(Shots());
@@ -192,8 +200,8 @@ namespace Shards.Game.Boot
             for (var i = 0; i < 50; i++) yield return null;
             yield return CaptureShot("calm");
 
-            // 浪从南边(入口一侧)扫向北边高地,预告与扫过都拍得到。
-            _wave.SelectHeading(Vector3.forward);
+            // 浪从北岸扫向玩家这一侧:预警帘与浪头都落在越肩镜头前方。
+            _wave.SelectHeading(Vector3.back);
             _wave.BeginWarning();
             for (var i = 0; i < 55; i++) yield return null;
             yield return CaptureShot("warning");

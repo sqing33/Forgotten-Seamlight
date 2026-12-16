@@ -61,6 +61,23 @@ namespace Shards.Core.Localization
             return _entries.TryGetValue(key, out text);
         }
 
+        /// <summary>补一条文本;键已存在时保留旧值并返回 false。</summary>
+        public bool Add(string key, string text)
+        {
+            if (string.IsNullOrEmpty(key) || text == null)
+            {
+                throw new ArgumentException("文本键和文本都不能为空。");
+            }
+
+            if (_entries.ContainsKey(key))
+            {
+                return false;
+            }
+
+            _entries.Add(key, text);
+            return true;
+        }
+
         /// <summary>某种语言的文本表相对数据根目录的路径。</summary>
         public static string FilePath(string language)
         {

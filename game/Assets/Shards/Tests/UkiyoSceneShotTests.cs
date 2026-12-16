@@ -112,6 +112,21 @@ namespace Shards.Tests
                 yield return SaveShot(Bootstrap.MainCamera, templateId + "-sweep");
             }
 
+            // 离房不残留的实拍:拆掉巨浪与木版布景后再拍一张总览,画面应回到房间裸几何。
+            wave.Dispose();
+            yield return WaitFrames(10);
+            var clean = new GameObject("Ukiyo Clean Overview");
+            var cleanCam = clean.AddComponent<Camera>();
+            var cleanUrType = GraphicsSettings.currentRenderPipeline.GetType().Assembly.GetType(
+                "UnityEngine.Rendering.Universal.UniversalAdditionalCameraData", true);
+            clean.AddComponent(cleanUrType);
+            cleanCam.fieldOfView = 50f;
+            cleanCam.transform.position = room.Bounds.center + new Vector3(0f, 30f, -36f);
+            cleanCam.transform.rotation =
+                Quaternion.LookRotation(room.Bounds.center - cleanCam.transform.position, Vector3.up);
+            yield return RenderProbe.Capture(cleanCam, frame => SavePixels(templateId + "-dispose-overview", frame.Pixels));
+            UnityEngine.Object.Destroy(clean);
+
             yield return null;
         }
 

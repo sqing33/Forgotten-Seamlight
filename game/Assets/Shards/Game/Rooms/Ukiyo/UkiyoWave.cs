@@ -38,8 +38,11 @@ namespace Shards.Game.Rooms
         /// <summary>两次巨浪之间的平静时间(秒)。</summary>
         public const float Period = 9f;
 
-        /// <summary>预告时长(秒);规格要求不少于 2 秒。</summary>
+        /// <summary>预告时长(秒);常规 2.6 秒,长帧压到 2 秒保底,规格要求不少于 2 秒。</summary>
         public const float Lead = 2.6f;
+
+        /// <summary>预警帘高度(米):立起来的帘幕,才不会被高地和掩体整条挡住。</summary>
+        public const float WarningCurtainHeight = 2.6f;
 
         /// <summary>浪头横扫速度(米/秒)。</summary>
         public const float SweepSpeed = 18f;
@@ -492,13 +495,13 @@ namespace Shards.Game.Rooms
 
             var across = SpanAlong(Perpendicular(_direction)) + 5f;
             var center = _floorCenter + _direction * (-SpanAlong(_direction) * 0.5f + 1.3f);
-            center.y = _room.FloorHeight + 0.02f;
+            center.y = _room.FloorHeight;
             for (var i = 0; i < 2; i++)
             {
                 var band = i == 0 ? _warnOrange : _warnRed;
                 band.transform.rotation = yaw;
                 band.transform.position = center;
-                band.transform.localScale = new Vector3(across / 10f, 1f, 2.6f / 10f);
+                band.transform.localScale = new Vector3(across, WarningCurtainHeight, 1f);
             }
         }
 
@@ -657,24 +660,34 @@ namespace Shards.Game.Rooms
 
         private GameObject CreateBand(string name, Color color, float alpha)
         {
-            var band = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            band.name = name;
+            // 立式帘幕:XY 平面单位矩形,宽高交给 localScale,正背面都不剔除。
+            var band = new GameObject(name);
             band.transform.SetParent(_visualRoot.transform, false);
-            var collider = band.GetComponent<Collider>();
-            if (collider != null)
+            var vertices = new Vector3[]
             {
-                RoomObjects.Destroy(collider);
-            }
-
-            // Plane 基元自带 MeshRenderer:直接取用,不重复添加。
-            band.GetComponent<MeshRenderer>().sharedMaterial = CreateMaterial(name + " Material", WithAlpha(color, alpha), 1f);
+                new Vector3(-0.5f, 0f, 0f), new Vector3(0.5f, 0f, 0f),
+                new Vector3(0.5f, 1f, 0f), new Vector3(-0.5f, 1f, 0f),
+            };
+            var mesh = new Mesh { name = name + " Mesh", vertices = vertices, triangles = new[] { 0, 1, 2, 0, 2, 3 } };
+            mesh.RecalculateNormals();
+            _owned.Add(mesh);
+            band.AddComponent<MeshFilter>().sharedMesh = mesh;
+            band.AddComponent<MeshRenderer>().sharedMaterial = CreateMaterial(name + " Material", WithAlpha(color, alpha), 1f);
             return band;
         }
 
+        /// <summary>本世界专属的平透材质:着色器随 Resources 进包,独立包也取得到。
+        /// 共享的 CombatVisualKit 走 Shader.Find("Universal Render Pipeline/Unlit"),独立包里取不到会退错色。</summary>
         private Material CreateMaterial(string name, Color color, float alpha)
         {
-            var material = CombatVisualKit.CreateTransparentMaterial(WithAlpha(color, alpha));
-            material.name = name;
+            var shader = Resources.Load<Shader>("ShardsShaders/UkiyoFlat") ?? Shader.Find("Shards/UkiyoFlat");
+            if (shader == null)
+            {
+                throw new InvalidOperationException("读不到浮世绘平涂着色器 Shards/UkiyoFlat。");
+            }
+
+            var material = new Material(shader) { name = name };
+            material.SetColor("_BaseColor", WithAlpha(color, alpha));
             _owned.Add(material);
             return material;
         }

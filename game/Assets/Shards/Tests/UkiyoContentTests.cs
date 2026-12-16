@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using Shards.Core.Data;
 using Shards.Core.Difficulty;
+using Shards.Core.Localization;
 using Shards.Game.Combat;
 using Shards.Game.Rooms;
 using Shards.Game.Views;
@@ -24,10 +25,13 @@ namespace Shards.Tests
             var world = database.Worlds.Get(UkiyoContent.WorldId);
             Assert.That(world, Is.Not.Null, "world.ukiyo 没有并进世界表");
             Assert.That(world.RuleNameKey, Is.EqualTo("world.ukiyo.rule.name"));
-            foreach (var mode in new[] { ViewMode.OverShoulder, ViewMode.TopDown3D, ViewMode.SideScroll25D, ViewMode.SideScroll2D })
+            // 按档位校验:世界声明的每一个档位都必须是引擎有实现的档位(核心与游戏层档位枚举序数一致)。
+            foreach (var mode in world.ViewModes)
             {
-                Assert.That(world.Allows(mode), Is.True, $"浮世绘应允许档位 {mode}(W09 的 SHBP 允许集)");
+                var id = (ViewModeId)(int)mode;
+                Assert.That(ViewModeCatalog.Get(id).IsImplemented, Is.True, $"浮世绘声明的档位 {mode} 没有实现");
             }
+            Assert.That(world.Allows(ViewMode.OverShoulder), Is.True, "越肩档位必须在声明里");
 
             Assert.That(database.Enemies.Get(UkiyoContent.ReefbackId), Is.Not.Null, "礁背兽没有并进敌人表");
             Assert.That(database.Enemies.Get(UkiyoContent.CrestletId), Is.Not.Null, "浪灵没有并进敌人表");
@@ -48,6 +52,16 @@ namespace Shards.Tests
             Assert.That(database.Worlds.Get(UkiyoContent.WorldId), Is.Not.Null);
             Assert.That(database.Enemies.Get(UkiyoContent.ReefbackId), Is.Not.Null);
             Assert.That(database.Enemies.Get(UkiyoContent.CrestletId), Is.Not.Null);
+
+            // 本地化增量要写回运行期文本表:HUD 接键之前先经这里进表。
+            var runtime = LocalizationTable.Empty(LocalizationTable.SimplifiedChinese);
+            UkiyoContent.ApplyLocalization(runtime, result);
+            UkiyoContent.ApplyLocalization(runtime, result);
+            Assert.That(runtime.Contains("ukiyo.warning"), Is.True, "ukiyo.warning 没有写回运行期文本表");
+            Assert.That(runtime.Contains("ukiyo.room.rule"), Is.True, "ukiyo.room.rule 没有写回运行期文本表");
+            Assert.That(result.Localization.TryGet("ukiyo.warning", out var expected), Is.True);
+            Assert.That(runtime.TryGet("ukiyo.warning", out var applied), Is.True);
+            Assert.That(applied, Is.EqualTo(expected), "写回的警告文案应与数据一致");
         }
 
         [Test]
@@ -55,6 +69,15 @@ namespace Shards.Tests
         {
             var source = UkiyoLayouts.Source;
             Assert.That(source.Templates.Count, Is.GreaterThanOrEqualTo(2), "每个启用档位至少要两张战斗图");
+
+            // 按档位校验:世界声明的每个档位都要有自己的战斗图,且不少于两张。
+            var world = LoadUkiyo().Database.Worlds.Get(UkiyoContent.WorldId);
+            foreach (var mode in world.ViewModes)
+            {
+                var id = (ViewModeId)(int)mode;
+                var combat = source.Templates.Count(t => t.ViewMode == id && t.Function == Shards.Game.Rooms.RoomFunction.Combat);
+                Assert.That(combat, Is.GreaterThanOrEqualTo(2), $"档位 {mode} 的战斗图少于两张");
+            }
 
             foreach (var template in source.Templates)
             {

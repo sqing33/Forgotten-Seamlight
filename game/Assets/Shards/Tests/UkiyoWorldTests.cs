@@ -59,6 +59,7 @@ namespace Shards.Tests
             Assert.That(band, Is.Not.Null);
             Assert.That(body, Is.Not.Null);
             Assert.That(band.gameObject.activeInHierarchy, Is.True, "预告阶段警示带应可见");
+            Assert.That(band.lossyScale.y, Is.GreaterThan(1f), "预警带应是立起来的帘幕,而不是贴地平铺");
             Assert.That(body.lossyScale.y, Is.LessThan(0.5f), "预告开始时浪头应该还矮矮的");
             var toBand = Vector3.Dot(band.position - room.Origin, wave.WaveDirection);
             Assert.That(toBand, Is.LessThan(-5f), "警示带应摆在浪涌来的那一侧场边");
@@ -143,6 +144,7 @@ namespace Shards.Tests
             Debug.Log($"[UkiyoDiag] player={Player.transform.position} hits=" +
                       string.Join(",", rayHits.Take(hitCount).Select(h => $"{h.collider.name}@{h.distance:F1}")));
 
+            var knockStart = Player.transform.position;
             wave.BeginSweep();
             for (var i = 0; i < 400 && wave.Phase == UkiyoWavePhase.Sweeping; i++)
             {
@@ -150,6 +152,13 @@ namespace Shards.Tests
             }
 
             Assert.That(Player.Unit.Health, Is.LessThan(health - 11.9f), "出生在南滩开阔处的玩家应被巨浪打伤");
+
+            // 玩家的击退由 PlayerController 的受迫位移消费(Shove 只推敌人):多走几帧再读 transform。
+            for (var f = 0; f < 30; f++)
+            {
+                yield return null;
+            }
+            Assert.That(Player.transform.position.z, Is.GreaterThan(knockStart.z + 0.4f), "玩家应被巨浪沿波向击退");
             yield return null;
         }
 

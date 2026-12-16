@@ -49,6 +49,26 @@ namespace Shards.Game.Combat
             }
         }
 
+        /// <summary>把本地化增量写回运行期文本表(幂等:已有键不覆盖)。
+        /// HUD 接 ukiyo.warning / ukiyo.room.rule 之前,先经这里进表,避免显示 ⟦键名⟧。</summary>
+        public static void ApplyLocalization(LocalizationTable runtime, ContentLoadResult loaded)
+        {
+            if (runtime == null) throw new ArgumentNullException(nameof(runtime));
+            if (loaded == null) throw new ArgumentNullException(nameof(loaded));
+
+            foreach (var key in loaded.Localization.Keys)
+            {
+                if (!key.Contains("ukiyo", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+                if (loaded.Localization.TryGet(key, out var text))
+                {
+                    runtime.Add(key, text);
+                }
+            }
+        }
+
         private sealed class UkiyoSource : IContentSource
         {
             private readonly DirectoryContentSource _files;
