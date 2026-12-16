@@ -30,7 +30,9 @@ namespace Shards.Game.Rooms
         public const float AirDamageMultiplier = 1.3f;
 
         private readonly GameBootstrap _boot;
-        private bool _ownsEnemyDef;
+        private Camera _camera;
+        private CameraClearFlags _oldClearFlags;
+        private Color _oldBackground;
         private readonly PlayerCharacter _player;
         private readonly CharacterMotorSettings _settings;
         private readonly float _baseGravity;
@@ -54,7 +56,7 @@ namespace Shards.Game.Rooms
         public DunhuangWorld(GameBootstrap boot, Room room, PlayerCharacter player)
         {
             _boot = boot ?? throw new ArgumentNullException(nameof(boot));
-            _ownsEnemyDef = DunhuangContent.EnsureEnemyDef(boot.Combat.Content);
+            DunhuangContent.EnsureEnemyDef(boot.Combat.Content);
             _player = player ?? throw new ArgumentNullException(nameof(player));
             if (room == null) throw new ArgumentNullException(nameof(room));
 
@@ -70,6 +72,16 @@ namespace Shards.Game.Rooms
             _director.Spawned += OnSpawned;
             _director.Defeated += OnDefeated;
             _scenery = new DunhuangScenery(room, boot.Rendering.PaperNoise);
+
+            // 透视相机出厂是 SolidColor 清屏(BlankBackground 清屏色),不切 Skybox 时
+            // RenderSettings.skybox 上的敦煌天空盒不会入画;这里接管清屏标记,离房还原。
+            _camera = boot.MainCamera;
+            if (_camera != null)
+            {
+                _oldClearFlags = _camera.clearFlags;
+                _oldBackground = _camera.backgroundColor;
+                _camera.clearFlags = CameraClearFlags.Skybox;
+            }
         }
 
         /// <summary>每帧推进滑翔判定。只在房间里调用。</summary>
@@ -138,11 +150,12 @@ namespace Shards.Game.Rooms
             _director.Spawned -= OnSpawned;
             _director.Defeated -= OnDefeated;
             _spirits.Clear();
-            if (_ownsEnemyDef)
+            if (_camera != null)
             {
-                _boot.Combat.Content.Enemies.Remove(DunhuangContent.RibbonEnemyId);
-                _ownsEnemyDef = false;
+                _camera.clearFlags = _oldClearFlags;
+                _camera.backgroundColor = _oldBackground;
             }
+
             _scenery?.Dispose();
             if (_gliding)
             {
