@@ -41,8 +41,12 @@ namespace Shards.Game.Enemies
             _model = Instantiate(Resources.Load<GameObject>(path), transform, false);
             _model.name = id;
             transform.localScale = Vector3.one * scale;
+            // SampleAnimation 在 Player 构建中要求模型对象持有启用的 Animator。
+            // FBX 预制体可能没有导入 Animator，运行时补齐且不接管动作控制器。
             var animator = _model.GetComponent<Animator>();
-            if (animator != null) animator.enabled = false;
+            if (animator == null) animator = _model.AddComponent<Animator>();
+            animator.enabled = true;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             _clip = Resources.LoadAll<AnimationClip>(path)[0];
             _pigment = new Material(source) { name = id + " Pigment", color = Color.white,
                 mainTexture = Resources.Load<Texture2D>(path + "_Pigment") };
