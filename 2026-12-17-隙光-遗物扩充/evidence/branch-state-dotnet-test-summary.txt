@@ -1,0 +1,30 @@
+本分支现状（未并入 4 个本地化键）的核心测试结果摘要
+命令：dotnet test tools/core-dotnet --logger "console;verbosity=normal"
+原始日志：2026-12-17-隙光-遗物扩充/_work/after-change-dotnet-test.log（678 KB，未裁剪）
+
+结果：测试总数 602，通过 226，失败 376，退出码 1。
+
+失败原因只有一种：Shards.Core.Data.ContentValidationException : 内容数据校验未通过,共 4 个问题。
+4 个问题全部是 MissingLocalizationKey：
+  relics / relic.last_stand  . nameKey：本地化键 relic.last_stand.name 在 zh-Hans 文本表里不存在
+  relics / relic.last_stand  . descKey：本地化键 relic.last_stand.desc 在 zh-Hans 文本表里不存在
+  relics / relic.frost_shield . nameKey：本地化键 relic.frost_shield.name 在 zh-Hans 文本表里不存在
+  relics / relic.frost_shield . descKey：本地化键 relic.frost_shield.desc 在 zh-Hans 文本表里不存在
+凡是用正式数据表（TestData.RealContent / EncounterTestData.FullSource）的用例都在装载阶段抛出这一个异常，
+所以 376 个失败是同一个原因，不是 376 个不同的问题。
+
+本任务新增的 12 个用例在这个状态下全部通过（它们在内存里补上同样的 4 段文本后再装载）：
+  已通过 正式遗物表共八件_行为名称说明各不相同_开局都能从奖励池里抽到
+  已通过 原有六件遗物的稀有度标签与数值没有变化
+  已通过 两件新遗物都能从三选一里选走_选走后立即生效
+  已通过 持有任意不超过三件遗物时都还剩三件可提质的遗物
+  已通过 背水_生命不高于阈值时直接伤害提高_剑和枪都生效_高于阈值不生效_状态伤害不受影响
+  已通过 霜盾_受到的伤害按比例降低_直接伤害和状态伤害都算
+  已通过 八件遗物全部带上时遗物栏正好满_奖励池没有候选_遗物门不再能标在门上
+  已通过 满栏夹具_选中新遗物要由玩家决定替换_取消不消耗选择次数_换下旧遗物后新遗物生效
+  已通过 满栏夹具_新遗物被换下后它的效果随之撤销
+  已通过 满栏夹具_待决定的遗物替换能存进断点并原样恢复_恢复后确认才生效
+  已通过 扩充前存的断点只带原有遗物_扩充后照常恢复_原有遗物效果不变
+  已通过 断点里带两件新遗物时恢复后效果仍然生效_八件全带也能恢复
+
+把同样的 4 个键并入文本表之后（验证副本，见 evidence/verify-with-keys-dotnet-test.log）：602 项全部通过。
