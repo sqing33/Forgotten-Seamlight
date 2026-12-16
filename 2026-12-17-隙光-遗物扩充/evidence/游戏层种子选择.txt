@@ -1,0 +1,25 @@
+游戏层 LootPanelTests 奖励面板用例的种子选择记录
+探针只存在于验证副本（2026-12-17-隙光-遗物扩充/_work/verify，已被 _work/.gitignore 排除），不在仓库里。
+做法：核心层用正式 8 件遗物表，对种子 1..3000 逐个执行 RunState.Start → EnterDoor(0) → CompleteRoom()，
+筛出"首房奖励是遗物、且候选里含 relic.frost_heart"的种子；游戏层用例需要首房候选里有一件说明同时带
+状态关键词和数值的遗物（关键词高亮与数值高亮都要验证），并且需要一件冰霜标签的候选（激活共鸣的提示）。
+
+种子 3   （原用例用的种子）八件：relic.frost_shield, relic.sewing_kit, relic.tailwind_charm
+        —— 三件说明都只有数值、没有状态关键词，关键词高亮无从验证。
+种子 15  ：relic.frost_shield, relic.frost_heart, relic.sewing_kit   ← 改用的种子
+种子 26  ：relic.tailwind_charm, relic.last_stand, relic.frost_heart
+种子 103 ：relic.frost_shield, relic.frost_heart, relic.tailwind_charm
+种子 104 ：relic.last_stand, relic.frost_heart, relic.sewing_kit
+种子 129 ：relic.frost_heart, relic.tailwind_charm, relic.frost_shield
+种子 193 ：relic.frost_heart, relic.last_stand, relic.sewing_kit
+种子 203 ：relic.frost_shield, relic.sewing_kit, relic.frost_heart
+种子 212 ：relic.ember_charm, relic.frost_shield, relic.frost_heart
+种子 229 ：relic.frost_heart, relic.last_stand, relic.ember_charm
+种子 283 ：relic.frost_heart, relic.frost_shield, relic.tailwind_charm
+种子 293 ：relic.last_stand, relic.sewing_kit, relic.frost_heart
+种子 297 ：relic.tailwind_charm, relic.last_stand, relic.frost_heart
+
+选种子 15 的理由：它是满足条件的最小种子；候选里的霜心说明同时有状态关键词（冰冻）和数值，
+原有断言不用改；同一轮候选里还有新遗物霜盾，可以顺带验证新遗物说明的数值高亮。
+用例里另加了"前提"断言（候选里确实有 relic.frost_heart 与 relic.frost_shield），
+种子或候选再变时会以明确的信息失败，而不是在 First(...) 上抛"序列里没有匹配元素"。

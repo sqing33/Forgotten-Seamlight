@@ -1,0 +1,16 @@
+游戏层两条"按种子断言遗物候选"的用例在 6 件与 8 件遗物表下的首房候选对照
+探针只存在于验证副本（2026-12-17-隙光-遗物扩充/_work/verify，已被 _work/.gitignore 排除），不在仓库里。
+做法：核心层用同样的种子与同样的开局（RunState.Start → EnterDoor(0) → CompleteRoom()）打出首房奖励，
+分别用"去掉两件新遗物的 6 件表"和"正式 8 件表"各跑一次。
+
+seed 3   六件：Relic -> relic.frost_heart/Rare, relic.sewing_kit/Common, relic.tailwind_charm/Common
+seed 3   八件：Relic -> relic.frost_shield/Rare, relic.sewing_kit/Common, relic.tailwind_charm/Common
+seed 127 六件：Relic -> relic.rime_cloak/Epic, relic.ember_charm/Rare, relic.frost_heart/Rare
+seed 127 八件：Relic -> relic.rime_cloak/Epic, relic.ember_charm/Rare, relic.last_stand/Rare
+
+结论：
+- game/Assets/Shards/Tests/LootPanelTests.cs:61（Reward_PausesHighlightsResonanceAndNumbers_CancelPreservesOffer_SkipOnlyOnce，种子 3）
+  断言首房候选里存在键为 relic.frost_heart.desc 的标签；8 件表下首房候选里没有 frost_heart，这一行会失败。
+  同一条用例里 tag.frost.name 与 loot.activates 的断言仍然成立（首房候选里的 frost_shield 带冰霜标签）。
+- game/Assets/Shards/Tests/LootPanelTests.cs:253（ExtraPick_BothDroppedWeaponsCanBeFocusedAndExchangedIndependently，种子 127）
+  断言 relic.rime_cloak 在候选里；史诗档没有变化，rime_cloak 仍在，不受影响。

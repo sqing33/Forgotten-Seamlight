@@ -43,11 +43,17 @@ namespace Shards.Tests
         [UnityTest]
         public IEnumerator Reward_PausesHighlightsResonanceAndNumbers_CancelPreservesOffer_SkipOnlyOnce()
         {
-            var run = StartRun(3);
+            // 遗物扩充到八件之后,种子 3 的首房候选(霜盾 / 针线包 / 顺风符)里已经没有带状态关键词的说明,
+            // 关键词高亮无从验证;种子 15 的首房候选是霜盾 / 霜心 / 针线包:霜心的说明同时有状态关键词和数值。
+            var run = StartRun(15);
             GiveMod("mod.frost_pattern");
             run.CompleteRoom();
             var offer = run.Reward;
             Assert.That(offer.Category, Is.EqualTo(RewardCategory.Relic));
+            // 前提:这一轮候选里确实有霜心和新遗物霜盾。
+            var ids = offer.Candidates.Select(c => c.Def.Id).ToList();
+            CollectionAssert.Contains(ids, "relic.frost_heart");
+            CollectionAssert.Contains(ids, "relic.frost_shield");
             using var panels = new LootPanels(Bootstrap, run);
             var closed = 0;
             panels.RewardClosed += () => closed++;
@@ -58,9 +64,14 @@ namespace Shards.Tests
             Assert.That(Bootstrap.TimeControl.IsPaused, Is.True);
             Assert.That(HasLine(Ui, "loot.activates"), Is.True);
             Assert.That(HasLine(Ui, "tag.frost.name"), Is.True);
-            var text = Ui.TopModal.Root.Query<Label>().ToList().First(l => Ui.Text.GetKey(l) == "relic.frost_heart.desc");
+            var labels = Ui.TopModal.Root.Query<Label>().ToList();
+            var text = labels.First(l => Ui.Text.GetKey(l) == "relic.frost_heart.desc");
             Assert.That(text.text, Does.Contain(Ui.Text.Style.KeywordOpen).And.Contain(Ui.Text.Style.NumberOpen));
             Assert.That(text.resolvedStyle.fontSize, Is.GreaterThanOrEqualTo(UiTheme.MinimumFontSize));
+            // 新遗物霜盾的说明只有数值:数值高亮同样生效。
+            var shield = labels.First(l => Ui.Text.GetKey(l) == "relic.frost_shield.desc");
+            Assert.That(shield.text, Does.Contain(Ui.Text.Style.NumberOpen));
+            Assert.That(shield.resolvedStyle.fontSize, Is.GreaterThanOrEqualTo(UiTheme.MinimumFontSize));
             yield return Tap(Keyboard.escapeKey);
             Assert.That(closed, Is.Zero);
             Assert.That(run.Reward, Is.SameAs(offer));
