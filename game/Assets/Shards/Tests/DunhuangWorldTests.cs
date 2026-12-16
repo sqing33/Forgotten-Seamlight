@@ -131,6 +131,8 @@ namespace Shards.Tests
         {
             var issues = DunhuangContent.LoadEnemiesInto(Bootstrap.Combat.Content);
             Assert.That(issues, Is.Empty, RoomTestSupport.Describe(issues));
+            Assert.That(Bootstrap.Combat.Content.Enemies.Contains(DunhuangContent.RibbonEnemyId), Is.True,
+                "前提:飘带灵定义已在共享库中,出怪与行为断言才有意义");
             SpawnPlayer();
             using var room = BuildDunhuangRoom();
             var oldSky = RenderSettings.skybox;
@@ -151,6 +153,8 @@ namespace Shards.Tests
             Assert.That(RenderSettings.skybox, Is.EqualTo(oldSky), "离房还原天空");
             Assert.That(room.PropRoot.Find("Dunhuang Scenery"), Is.Null, "离房不残留装饰");
             Assert.That(bus.SubscriberCount<DamageStageEvent>(), Is.EqualTo(stages), "离房退订全部事件");
+            Assert.That(Bootstrap.Combat.Content.Enemies.Contains(DunhuangContent.RibbonEnemyId), Is.True,
+                "定义幂等常驻共享库:离房不删除(还原逻辑与 Remove API 已按核验回退)");
 
             // 离房后再放飘带灵,不再挂行为、不再吃加成。
             Bootstrap.Enemies.Clear();
