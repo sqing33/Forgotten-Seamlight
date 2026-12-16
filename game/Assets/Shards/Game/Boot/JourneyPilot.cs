@@ -41,7 +41,7 @@ namespace Shards.Game.Boot
         private bool _previousBackground;
         private InputSettings.BackgroundBehavior _previousBackgroundBehavior;
         private float _previousStep;
-        private bool _unfocused, _godReleased;
+        private bool _unfocused, _godReleased, _focusProbeDone;
         private float _deathRestartAt = -1f;
 
         public static void Install(GameBootstrap boot)
@@ -147,6 +147,12 @@ namespace Shards.Game.Boot
                 if (_clickStage == 2) _pointer = _pointer.WithButton(MouseButton.Left);
                 _clickStage--;
                 return;
+            }
+            if (!_fixture && _options.FocusProbeAt > 0f && !_focusProbeDone && Elapsed >= _options.FocusProbeAt)
+            {
+                _focusProbeDone = true;
+                Log($"focus probe: OnApplicationFocus(false) at={Elapsed:F3}");
+                _boot.SendMessage("OnApplicationFocus", false);
             }
             if (!_fixture)
             {

@@ -51,6 +51,15 @@ namespace Shards.Tests
         }
 
         [Test]
+        public void FocusProbeOptionParsesSecondsAndRejectsInvalidValues()
+        {
+            var options = JourneyPilotOptions.Parse(new[] { "-shardsPilot", "resume", "-shardsSeed", "3", "-shardsPilotDir", "evidence", "-shardsPilotFocusProbe", "12.5" });
+            Assert.That(options.FocusProbeAt, Is.EqualTo(12.5f));
+            Assert.Throws<ArgumentException>(() => JourneyPilotOptions.Parse(new[] { "-shardsPilot", "resume", "-shardsSeed", "3", "-shardsPilotDir", "evidence", "-shardsPilotFocusProbe", "0" }));
+            Assert.Throws<ArgumentException>(() => JourneyPilotOptions.Parse(new[] { "-shardsPilot", "resume", "-shardsSeed", "3", "-shardsPilotDir", "evidence", "-shardsPilotFocusProbe" }));
+        }
+
+        [Test]
         public void BareFlagUsesFullRouteAndExistingScreenshotDirectoryArgument()
         {
             var options = JourneyPilotOptions.Parse(new[] { "-shardsPilot", "-shardsSeed", "-9", "-shardsScreenshotDir", "pilot" });
