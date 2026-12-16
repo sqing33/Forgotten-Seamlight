@@ -191,7 +191,7 @@ namespace Shards.Tests
         [UnityTest]
         public IEnumerator RelicCapacity_ListsEveryExistingRelicBeforeConfirmation()
         {
-            // 正式表只有六件遗物,默认上限八件；仅在创建测试构筑时降低上限。
+            // 正式表已有八件遗物,默认上限八件；仅在创建测试构筑时降低上限。
             var rules = Combat.Content.Build.Relics;
             var limit = rules.CarryLimit;
             RunState run;
