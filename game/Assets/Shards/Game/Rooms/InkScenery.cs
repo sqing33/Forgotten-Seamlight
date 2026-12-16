@@ -67,6 +67,7 @@ namespace Shards.Game.Rooms
                 var stamp = Wash("Cinnabar", Seal, Seal);
                 var mural = new Mural(room.Bounds.extents);
                 DressCrossing(room, mural, path, paper, brush, stamp);
+                DressInkKit(room, RoomKit.Wash(_root.transform, _owned));
                 mural.Ridges(0.65f, 0.02f, 7f);
                 AddMesh("Mist Peaks", mural, path);
                 mural.Ridges(0.39f, 0.04f, 31f);
@@ -100,15 +101,8 @@ namespace Shards.Game.Rooms
         private void DressCrossing(Room room, Mural mural, Material path, Material paper, Material brush, Material stamp)
         {
             // 各取一段平岸，避开坡脚和门口。滩面是纸上的薄染，不向水面投射贴花。
-            Vector3 bank;
-            switch (room.TemplateId)
-            {
-                case "ink.ots.combat.bay": bank = new Vector3(-3f, 0, -8f); break;
-                case "ink.ots.combat.bridge": bank = new Vector3(0, 0, -5f); break;
-                case "ink.fp.combat.gallery": bank = new Vector3(0, 0, -11f); break;
-                case "ink.fp.combat.ferry": bank = new Vector3(0, 0, -6f); break;
-                default: return;
-            }
+            var bank = BankPosition(room.TemplateId);
+            if (bank == Vector3.zero) return;
             mural.Shallows(bank);
             AddMesh("Shallows", mural, path);
 
@@ -132,6 +126,75 @@ namespace Shards.Game.Rooms
             mural.Ripples(bank);
             AddMesh("Dry Brush", mural, paper);
         }
+
+        private static void DressInkKit(Room room, RoomKit kit)
+        {
+            // 保留模板原有遮挡轮廓。把印石做成贴在实心方柱上的浅浮雕，避免旗尾横穿通道。
+            foreach (Transform block in room.Root.Find(RoomBuilder.CoverName))
+            {
+                var size = block.localScale;
+                var center = block.localPosition;
+                if (size.x >= 4)
+                {
+                    var rim = center + Vector3.up * (size.y * 0.5f);
+                    var scale = new Vector3(1.44f, 0.68f, 1.48f);
+                    kit.Place("SL_Inkstone", rim, 0, scale);
+                    kit.Place("SL_InkPool", rim, 0, scale);
+                    foreach (int side in new[] { -1, 1 })
+                        kit.Place("SL_SealMonolith", rim + new Vector3(0.42f * side, -size.y, side * (size.z / 2 + 0.042f)),
+                            side == 1 ? 0 : 180, new Vector3(1, size.y / 3.93f, 0.1f));
+                    continue;
+                }
+                if (size.y < 2f)
+                {
+                    kit.Place("SL_BridgePier", center + Vector3.up * (size.y * 0.5f), 0, new Vector3(1, 0.15f, 0.64f));
+                    continue;
+                }
+                for (int face = 0; face < 4; face++)
+                {
+                    float yaw = face * 90;
+                    var front = Quaternion.Euler(0, yaw, 0);
+                    var offset = new Vector3(0.31f, -size.y / 2, size.x / 2 + 0.042f);
+                    kit.Place("SL_SealMonolith", center + front * offset, yaw, new Vector3(0.72f, size.y / 3.93f, 0.1f));
+                }
+            }
+
+            // 地面仍是一整块。只在原有滩纹上铺浅浮雕，最高点低于贴地预警的 3 cm。
+            var bank = BankPosition(room.TemplateId);
+            if (bank != Vector3.zero)
+            {
+                bank += new Vector3(0, 0.007f, 1.6f);
+                var scale = new Vector3(1.6f, 0.028f, 0.8f);
+                kit.Place("SL_ShoalBed", bank, 0, scale, taperShore: true);
+                kit.Place("SL_ShoalInk", bank, 0, scale, taperShore: true);
+            }
+
+            // 墙外两端的断桥框住远景，不在平坦的战斗路线制造假缺口。
+            float angle = room.PlayerSpawnYaw;
+            var rotation = Quaternion.Euler(0, angle, 0);
+            var half = room.Bounds.extents;
+            float distance = Mathf.Abs((rotation * Vector3.forward).x) > 0.5f ? half.x : half.z;
+            var origin = rotation * new Vector3(0, room.Bounds.size.y + 0.85f, distance + 4.5f);
+            foreach (int side in new[] { -1, 1 })
+            {
+                float yaw = angle + side * 90;
+                var edge = origin + rotation * Vector3.right * (side * 4);
+                kit.Place("SL_BrokenSpan", edge, yaw);
+                kit.Place("SL_Landing", edge, yaw + 180);
+                kit.Place("SL_SealMonolith", edge + rotation * Vector3.right * (side * 2), angle + 180);
+                foreach (int foot in new[] { -1, 1 })
+                    kit.Place("SL_BridgePier", edge + rotation * new Vector3(-side * 1.4f, -2, foot * 1.1f));
+            }
+        }
+
+        private static Vector3 BankPosition(string id) => id switch
+        {
+            "ink.ots.combat.bay" => new Vector3(-3, 0, -8),
+            "ink.ots.combat.bridge" => new Vector3(0, 0, -5),
+            "ink.fp.combat.gallery" => new Vector3(0, 0, -11),
+            "ink.fp.combat.ferry" => new Vector3(0, 0, -6),
+            _ => Vector3.zero,
+        };
 
         private void Replace(Room room, string group, Material material)
         {
