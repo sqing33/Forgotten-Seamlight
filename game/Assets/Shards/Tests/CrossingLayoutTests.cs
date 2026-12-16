@@ -25,7 +25,7 @@ namespace Shards.Tests
         [TestCase("ink.fp.boss.pool", ViewModeId.FirstPerson, RoomFunction.Boss)]
         public void BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(string id, ViewModeId mode, RoomFunction function)
         {
-            Assert.That(Bootstrap.RoomTemplates.Templates.Count, Is.EqualTo(9));
+            Assert.That(Bootstrap.RoomTemplates.Templates.Count, Is.EqualTo(13));
             Assert.That(Bootstrap.RoomTemplates.Find(id), Is.Null);
             using var room = Build(id);
             Assert.That(room.TemplateId, Is.EqualTo(id));

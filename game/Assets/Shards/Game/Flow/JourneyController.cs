@@ -45,6 +45,7 @@ namespace Shards.Game.Flow
         RiftSites _sites;
         PastoralWind _wind;
         InkWorld _ink;
+        PaperCutWorld _paperCut;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -758,6 +759,7 @@ namespace Shards.Game.Flow
                     _sites = new RiftSites(_boot, Room);
                     _boot.Enemies.BindRoom(Room);
                     if (plan.WorldId == "world.ink") _ink = new InkWorld(_boot, Room);
+                    else if (plan.WorldId == "world.papercut") _paperCut = new PaperCutWorld(_boot, Room);
                     else
                     {
                         _wind = new PastoralWind(_boot, Room, plan.Seed);
@@ -846,7 +848,9 @@ namespace Shards.Game.Flow
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var rule = _boot.Localizer.Get(_ink == null ? "journey.field.rule" : "crossing.ink");
+            var rule = _boot.Localizer.Get(plan.WorldId == "world.papercut"
+                ? "journey.field.rule.papercut"
+                : _ink == null ? "journey.field.rule" : "crossing.ink");
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
             _menus.Banner(rule, 3.5f);
@@ -1191,6 +1195,7 @@ namespace Shards.Game.Flow
                 CheckBoundary(dt);
                 _wind?.Tick(dt);
                 _ink?.Tick(dt);
+                _paperCut?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
                 if (Live)
@@ -1230,6 +1235,8 @@ namespace Shards.Game.Flow
             _sites = null;
             _ink?.Dispose();
             _ink = null;
+            _paperCut?.Dispose();
+            _paperCut = null;
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;

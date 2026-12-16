@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Shards.Core.Enemies;
 using Shards.Game.Rendering.Style;
 using UnityEngine;
@@ -41,10 +43,23 @@ namespace Shards.Game.Enemies
         private static readonly Color ShooterMetal = new Color(0.72f, 0.76f, 0.82f);
         private static readonly Color GenericBody = new Color(0.45f, 0.30f, 0.36f);
 
+        private static readonly Dictionary<string, Func<Transform, EnemySilhouette>> _customBuilders =
+            new Dictionary<string, Func<Transform, EnemySilhouette>>(System.StringComparer.Ordinal);
+
+        /// <summary>各画风世界的剪影注册钩子:注册后 Build 优先用它生成该 id 的轮廓。</summary>
+        public static void RegisterCustomBuilder(string enemyId, Func<Transform, EnemySilhouette> builder)
+        {
+            _customBuilders[enemyId] = builder;
+        }
+
         /// <summary>按敌人 id 拼出轮廓;未知的敌人给一个普通的胶囊,尺寸按生命粗略放大。</summary>
         public static EnemySilhouette Build(EnemyDef def, Transform parent, bool elite = false)
         {
             if (elite) Crown(parent);
+            if (_customBuilders.TryGetValue(def.Id, out var customBuilder))
+            {
+                return customBuilder(parent);
+            }
             switch (def.Id)
             {
                 case "enemy.ink_shadow":

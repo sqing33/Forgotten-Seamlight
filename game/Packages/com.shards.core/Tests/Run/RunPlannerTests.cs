@@ -549,16 +549,16 @@ namespace Shards.Core.Tests.Run
         // ---------- room-system:房间类别与模板 ----------
 
         [Test]
-        public void 第一阶段的模板登记_三个房间类别各两个战斗模板_外加Boss起始休整各一个()
+        public void 第一阶段的模板登记_田园三类与剪纸两类各有两个战斗模板_外加Boss起始休整各一个()
         {
             ContentDatabase db = Db();
-            Assert.AreEqual(9, db.RoomTemplates.Count);
+            Assert.AreEqual(13, db.RoomTemplates.Count);
             LayerPlanDef layer = db.Run.FindLayer(1);
-            Assert.AreEqual(3, layer.RoomCategories.Count);
+            Assert.AreEqual(5, layer.RoomCategories.Count);
             var modes = new List<ViewMode>();
             foreach (RoomCategoryDef category in layer.RoomCategories)
             {
-                Assert.AreEqual("world.pastoral", category.World);
+                Assert.That(category.World == "world.pastoral" || category.World == "world.papercut");
                 modes.Add(category.ViewMode);
                 foreach (RoomFunction function in new[] { RoomFunction.Combat, RoomFunction.Elite, RoomFunction.Hard })
                 {
@@ -566,7 +566,11 @@ namespace Shards.Core.Tests.Run
                 }
             }
 
-            CollectionAssert.AreEquivalent(new[] { ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D }, modes);
+            CollectionAssert.AreEquivalent(new[]
+            {
+                ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D,
+                ViewMode.OverShoulder, ViewMode.TopDown2D,
+            }, modes);
 
             var shoulder = new RoomCategory("world.pastoral", ViewMode.OverShoulder);
             Assert.AreEqual(1, RoomTemplates.For(db, shoulder, RoomFunction.Start).Count);
@@ -652,7 +656,7 @@ namespace Shards.Core.Tests.Run
             for (int i = templates.Count - 1; i >= 0; i--)
             {
                 string id = (string)templates[i]["id"];
-                if (id.Contains(".first.") || id.Contains(".top2d.") || id == "room.pastoral.shoulder.b")
+                if (id.Contains(".first.") || id.Contains(".top2d.") || id.StartsWith("room.papercut.") || id == "room.pastoral.shoulder.b")
                 {
                     templates.RemoveAt(i);
                 }
@@ -660,8 +664,10 @@ namespace Shards.Core.Tests.Run
 
             JObject runJson = JObject.Parse(source.ReadText(RunConfig.FileName));
             var categories = (JArray)runJson["layers"][0]["roomCategories"];
-            categories.RemoveAt(2);
-            categories.RemoveAt(1);
+            while (categories.Count > 1)
+            {
+                categories.RemoveAt(categories.Count - 1);
+            }
             ContentLoadResult edited = ContentLoader.Load(source.Set("room_templates.json", templates.ToString()).Set(RunConfig.FileName, runJson.ToString()));
             Assert.IsTrue(edited.Ok, RunFixtures.Describe(edited));
 
@@ -1520,7 +1526,7 @@ namespace Shards.Core.Tests.Run
                 var categories = (JArray)root["layers"][0]["roomCategories"];
                 categories.Add(categories[0].DeepClone());
             });
-            StringAssert.Contains("layers[0].roomCategories[3]", RunFixtures.Describe(duplicate));
+            StringAssert.Contains("layers[0].roomCategories[5]", RunFixtures.Describe(duplicate));
 
             ContentLoadResult unknownWorld = RunFixtures.LoadWithRun(root => root["layers"][0]["roomCategories"][1]["world"] = "world.nowhere");
             Assert.IsFalse(unknownWorld.Ok);

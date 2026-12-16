@@ -23,6 +23,10 @@ namespace Shards.Game.Rooms
             ["room.pastoral.top2d.b"] = "pastoral.td2d.combat.pillars",
             ["room.pastoral.rest"] = "pastoral.ots.rest.well",
             ["room.pastoral.boss"] = "pastoral.ots.boss.threshing-floor",
+            ["room.papercut.shoulder.a"] = "papercut.ots.combat.foldgate",
+            ["room.papercut.shoulder.b"] = "papercut.ots.combat.kitemarsh",
+            ["room.papercut.top2d.a"] = "papercut.td2d.combat.scissors",
+            ["room.papercut.top2d.b"] = "papercut.td2d.combat.kitefield",
         };
 
         readonly Dictionary<string, IRoomTemplate> _templates = new Dictionary<string, IRoomTemplate>();

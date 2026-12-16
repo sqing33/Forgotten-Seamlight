@@ -275,6 +275,8 @@ namespace Shards.Game.UI.Screens
                 page.Line(Ui.Text.Format("journey.rules.tip"), UiTheme.TextDimClass);
             else if (world.Id == "world.ink")
                 page.Line(Ui.Text.Format("crossing.ink"), UiTheme.TextDimClass);
+            else if (world.Id == "world.papercut")
+                page.Line(Ui.Text.Format("journey.field.rule.papercut"), UiTheme.TextDimClass);
         }
 
         private string ModeHint(ViewModeProfile profile, bool first)
