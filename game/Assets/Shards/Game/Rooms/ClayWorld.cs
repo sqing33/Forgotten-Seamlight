@@ -172,6 +172,16 @@ namespace Shards.Game.Rooms
             DeformationChanged?.Invoke(unit, next);
         }
 
+        /// <summary>截图/演示摆位:压一块泥团做形变对照,见 <see cref="ClayScenery.StageSquash"/>。</summary>
+        internal bool StageMoundSquash(Vector3 worldPosition, int level) => _scenery != null && _scenery.StageSquash(worldPosition, level);
+
+        /// <summary>离指定点最近的泥团位置;没有泥团场时返回 false。</summary>
+        internal bool TryNearestMound(Vector3 worldPosition, out Vector3 position)
+        {
+            position = default;
+            return _scenery != null && _scenery.TryNearestMound(worldPosition, out position);
+        }
+
         /// <summary>新入场的敌人染成同一窑的泥色:泥团敌人不穿别界的占位皮。</summary>
         private void OnEnemySpawned(Shards.Game.Enemies.EnemyActor enemy)
         {

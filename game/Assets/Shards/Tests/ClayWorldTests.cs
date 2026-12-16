@@ -7,6 +7,8 @@ using Shards.Core.Events;
 using Shards.Core.Stats;
 using Shards.Game.Boot;
 using Shards.Game.Combat;
+using Shards.Game.Enemies;
+using Shards.Game.Enemies.Warnings;
 using Shards.Game.Input;
 using Shards.Game.Rendering.Style;
 using Shards.Game.Rooms;
@@ -179,7 +181,14 @@ namespace Shards.Tests
             var bus = Combat.Bus;
             var stages = bus.SubscriberCount<DamageStageEvent>();
             var hits = bus.SubscriberCount<AfterHitEvent>();
+            var shots = bus.SubscriberCount<ShotFiredEvent>();
+            var phases = bus.SubscriberCount<AttackPhaseChangedEvent>();
+            // 环境设置的原样记录:离房时天空、主光与环境光都要还原。
+            var oldSky = RenderSettings.skybox;
+            var oldSun = RenderSettings.sun;
+            var oldAmbient = RenderSettings.ambientSkyColor;
 
+            ClayContent.Apply(Bootstrap);
             var demo = Bootstrap.gameObject.AddComponent<ClayDemo>();
             demo.Begin(Bootstrap, ClayDemo.DefaultTemplate);
 
@@ -215,17 +224,57 @@ namespace Shards.Tests
             Assert.That(second, Is.EqualTo(22f).Within(0.001f), "第二击一层形变 +10%");
             Assert.That(demo.World.StacksOf(lump), Is.EqualTo(2));
 
-            // 离房:销毁演示入口,泥团场、敌人与事件订阅都不留(销毁与级联清理要到帧末,多等一帧)。
+            // 预警可辨:泥团朝玩家张开扇形预警,读真实 transform——扇形朝 +Z 张开,朝向必须对着玩家。
+            var lumpActor = CombatWorld.ActorOf(lump);
+            var playerActor = CombatWorld.ActorOf(demo.Player.Unit);
+            var toPlayer = playerActor.Center - lumpActor.Center;
+            toPlayer.y = 0f;
+            var facing = toPlayer.normalized;
+            var warning = Bootstrap.Enemies.Warnings.Show(new EnemyWarningRequest
+            {
+                Shape = EnemyWarningShape.Sector,
+                Position = lumpActor.Center,
+                Direction = facing,
+                Radius = 4.5f,
+                Angle = 70f,
+                Duration = 8f,
+                Parryable = true,
+                Source = lumpActor,
+            });
+            Assert.That(warning, Is.Not.Null, "预警应当能显示");
+            Assert.That(warning.Mark, Is.Not.Null, "前提:预警地面标记已创建");
+            Assert.That(Vector3.Dot(warning.Mark.transform.forward, facing), Is.GreaterThan(0.99f),
+                "扇形预警必须朝玩家张开");
+            var markPlanar = warning.Mark.transform.position;
+            markPlanar.y = 0f;
+            var lumpPlanar = lumpActor.Center;
+            lumpPlanar.y = 0f;
+            Assert.That(Vector3.Distance(markPlanar, lumpPlanar), Is.LessThan(1.5f), "预警应落在出招的泥团脚下");
+
+            // 离房:销毁演示入口,泥团场、敌人、预警、视角、输入、环境与事件订阅都不留。
             Object.Destroy(demo);
             yield return null;
             yield return null;
             yield return null;
             Assert.That(Object.FindObjectsByType<ClayMound>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Length,
                 Is.Zero, "离房后不得残留泥团");
+            Assert.That(Bootstrap.Enemies.AliveCount, Is.Zero, "离房后敌人应清空");
+            Assert.That(Object.FindObjectsByType<EnemyActor>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Length,
+                Is.Zero, "离房后不应残留敌人本体");
+            Assert.That(GameObject.Find("Warning Sector"), Is.Null, "离房后预警应清除");
+            Assert.That(Bootstrap.Input.Mode, Is.EqualTo(InputMode.Ui), "离房后输入模式应还原");
+            Assert.That(Bootstrap.Views.IsActive, Is.False, "离房后视角档位应退出");
+            Assert.That(RenderSettings.skybox, Is.SameAs(oldSky), "离房后天空盒应还原");
+            Assert.That(RenderSettings.sun, Is.SameAs(oldSun), "离房后主光应还原");
+            Assert.That(RenderSettings.ambientSkyColor, Is.EqualTo(oldAmbient), "离房后环境光应还原");
             Assert.That(bus.SubscriberCount<DamageStageEvent>(), Is.EqualTo(stages),
                 $"形变事件订阅不残留(DamageStage 现 {bus.SubscriberCount<DamageStageEvent>()} / 基线 {stages})");
             Assert.That(bus.SubscriberCount<AfterHitEvent>(), Is.EqualTo(hits),
                 $"形变事件订阅不残留(AfterHit 现 {bus.SubscriberCount<AfterHitEvent>()} / 基线 {hits})");
+            Assert.That(bus.SubscriberCount<ShotFiredEvent>(), Is.EqualTo(shots),
+                $"携带武器退订不残留(ShotFired 现 {bus.SubscriberCount<ShotFiredEvent>()} / 基线 {shots})");
+            Assert.That(bus.SubscriberCount<AttackPhaseChangedEvent>(), Is.EqualTo(phases),
+                $"携带武器退订不残留(AttackPhase 现 {bus.SubscriberCount<AttackPhaseChangedEvent>()} / 基线 {phases})");
             yield return null;
         }
     }

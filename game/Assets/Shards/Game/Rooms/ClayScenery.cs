@@ -4,6 +4,7 @@ using Shards.Core.Combat;
 using Shards.Game.Combat;
 using Shards.Game.Rendering;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
 namespace Shards.Game.Rooms
@@ -41,6 +42,18 @@ namespace Shards.Game.Rooms
 
         private static readonly Color LumpClay = Rgb(176, 110, 76);   // 泥团敌人本体:湿泥偏红
 
+        // 黏土世界的环境光:午后斜阳 + 暖土色三向环境光。不应用环境设置时场景只有 ambient,
+        // 整套配色会暗掉一半以上并去饱和(截图与试玩都走这条路),所以 ClayScenery 自己接管。
+        private static readonly Color ClaySun = Rgb(255, 242, 214);
+        private const float ClaySunIntensity = 1.15f;
+        private static readonly Vector3 ClaySunEuler = new Vector3(46f, -38f, 0f);
+        private static readonly Color ClayAmbientSky = Rgb(216, 202, 180);
+        private static readonly Color ClayAmbientEquator = Rgb(196, 172, 142);
+        private static readonly Color ClayAmbientGround = Rgb(152, 124, 96);
+
+        /// <summary>透视镜头画天空盒;这条清屏色只在没有天空盒的镜头(正交)上才看得见。</summary>
+        public static readonly Color Background = Rgb(203, 175, 138);
+
         private readonly ClayWorld _owner;
         private readonly Dictionary<MeshRenderer, Material> _originals = new Dictionary<MeshRenderer, Material>();
         private readonly List<Object> _owned = new List<Object>();
@@ -49,6 +62,12 @@ namespace Shards.Game.Rooms
         private readonly List<CombatUnit> _squashBuffer = new List<CombatUnit>();
         private readonly Material _oldSky;
         private readonly Material _sky;
+        private GameObject _sunObject;
+        private Light _oldSun;
+        private AmbientMode _oldAmbientMode;
+        private Color _oldAmbientSky;
+        private Color _oldAmbientEquator;
+        private Color _oldAmbientGround;
         private Material _groundTemplate;
         private readonly Material _lumpMaterial;
         private readonly GameObject _root;
@@ -117,6 +136,34 @@ namespace Shards.Game.Rooms
             _sky.SetColor("_CloudShadeColor", CloudShade);
             _oldSky = RenderSettings.skybox;
             RenderSettings.skybox = _sky;
+
+            // 环境设置:主光、三向环境光与雾开关;离房时逐项还原。
+            _oldSun = RenderSettings.sun;
+            _oldAmbientMode = RenderSettings.ambientMode;
+            _oldAmbientSky = RenderSettings.ambientSkyColor;
+            _oldAmbientEquator = RenderSettings.ambientEquatorColor;
+            _oldAmbientGround = RenderSettings.ambientGroundColor;
+            _sunObject = new GameObject("Clay Sun");
+            var sun = _sunObject.AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.shadows = LightShadows.Soft;
+            sun.color = ClaySun;
+            sun.intensity = ClaySunIntensity;
+            _sunObject.transform.rotation = Quaternion.Euler(ClaySunEuler);
+            RenderSettings.sun = sun;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = ClayAmbientSky;
+            RenderSettings.ambientEquatorColor = ClayAmbientEquator;
+            RenderSettings.ambientGroundColor = ClayAmbientGround;
+            RenderSettings.fog = false;
+        }
+
+        /// <summary>黏土镜头的清屏方式:透视画天空盒,背景色兜底。</summary>
+        public static void ConfigureCamera(Camera camera)
+        {
+            if (camera == null) return;
+            camera.clearFlags = camera.orthographic ? CameraClearFlags.SolidColor : CameraClearFlags.Skybox;
+            camera.backgroundColor = Background;
         }
 
         private static Color Rgb(byte r, byte g, byte b) => new Color32(r, g, b, 255);
@@ -228,6 +275,54 @@ namespace Shards.Game.Rooms
             best.TargetLevel = Mathf.Min(Limit, stacks);
         }
 
+        /// <summary>
+        /// 截图/演示摆位:把离指定点最近、且没被单位绑定的泥团直接压到目标层数,
+        /// 与旁边未受扰的泥团形成形变前后的同框对照。返回是否摆到。
+        /// </summary>
+        /// <summary>离指定点最近的泥团位置(摆位与预警定位用)。</summary>
+        internal bool TryNearestMound(Vector3 worldPosition, out Vector3 position)
+        {
+            position = default;
+            if (_disposed) return false;
+            ClayMound best = null;
+            var bestDistance = float.MaxValue;
+            foreach (var mound in _mounds)
+            {
+                if (mound == null) continue;
+                var distance = (mound.transform.position - worldPosition).sqrMagnitude;
+                if (distance < bestDistance)
+                {
+                    best = mound;
+                    bestDistance = distance;
+                }
+            }
+            if (best == null) return false;
+            position = best.transform.position;
+            return true;
+        }
+
+        internal bool StageSquash(Vector3 worldPosition, int level)
+        {
+            if (_disposed) return false;
+            ClayMound best = null;
+            var bestDistance = float.MaxValue;
+            foreach (var mound in _mounds)
+            {
+                if (mound == null) continue;
+                var distance = (mound.transform.position - worldPosition).sqrMagnitude;
+                if (distance < bestDistance)
+                {
+                    best = mound;
+                    bestDistance = distance;
+                }
+            }
+            if (best == null) return false;
+            best.TargetLevel = level;
+            best.Level = level;
+            best.ApplyTransform();
+            return true;
+        }
+
         /// <summary>敌人本体染成窑泥色:泥团敌人不穿别界的占位皮。</summary>
         internal void StyleEnemy(Shards.Game.Enemies.EnemyActor enemy)
         {
@@ -294,6 +389,19 @@ namespace Shards.Game.Rooms
             _disposed = true;
             _owner.DeformationChanged -= OnDeformationChanged;
             if (RenderSettings.skybox == _sky) RenderSettings.skybox = _oldSky;
+            if (RenderSettings.sun != null && _sunObject != null && RenderSettings.sun == _sunObject.GetComponent<Light>())
+            {
+                RenderSettings.sun = _oldSun;
+            }
+            if (_sunObject != null)
+            {
+                RoomObjects.Destroy(_sunObject);
+                _sunObject = null;
+            }
+            RenderSettings.ambientMode = _oldAmbientMode;
+            RenderSettings.ambientSkyColor = _oldAmbientSky;
+            RenderSettings.ambientEquatorColor = _oldAmbientEquator;
+            RenderSettings.ambientGroundColor = _oldAmbientGround;
             foreach (var pair in _originals)
             {
                 if (pair.Key != null) pair.Key.sharedMaterial = pair.Value;

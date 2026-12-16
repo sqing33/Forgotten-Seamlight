@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Player;
 using Shards.Game.Rendering.Style;
@@ -58,6 +59,8 @@ namespace Shards.Game.Boot
             try
             {
                 _boot.Ui.CloseAllModals();
+                // 黏土条目与本地化键来自 Clay/data 增量:先生成泥团敌人之前注入内容库。
+                ClayContent.Apply(_boot);
                 var template = ClayLayouts.Resolve(templateId);
                 _room = template.Build(new RoomBuildContext
                 {
@@ -100,6 +103,7 @@ namespace Shards.Game.Boot
                     _player.Controller.enabled = true;
                     _player.Interactor.enabled = true;
                     _boot.Input.SetMode(InputMode.Gameplay);
+                    ClayScenery.ConfigureCamera(_boot.MainCamera);
                     _ready = true;
                     Debug.Log($"[Shards][Clay] 试玩就绪 {templateId}:连续命中同一目标叠形变(+10%/层,上限 {ClayWorld.Limit} 层),停手 2.5 秒回弹;泥团随层数压扁,射界随之打开。");
                 });
@@ -147,6 +151,8 @@ namespace Shards.Game.Boot
                 _room = null;
             }
             _boot.Views.Exit();
+            // 输入模式还原:进房时切到 Gameplay,离房回 UI,和正式流程 Retire 一致。
+            _boot.Input.SetMode(InputMode.Ui);
             if (_player != null)
             {
                 // 携带武器的订阅(瞄准增伤、开火等)挂在共享构筑上:离房按来源退订,和 RunState 收尾同一思路。
