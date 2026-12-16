@@ -14,9 +14,19 @@ foreach ($p in $Paths) {
     $sum += $l; $n++
     if ($l -gt 128) { $bright++ }
   }
+  $topRows = [math]::Max(1, [int]($bmp.Height / 20))
+  $tsum = 0.0; $tn = 0
+  for ($y = 0; $y -lt $topRows; $y++) {
+    for ($x = 0; $x -lt $bmp.Width; $x += 2) {
+      $off = $y * $data.Stride + $x * 4
+      $b = $bytes[$off]; $g = $bytes[$off + 1]; $r = $bytes[$off + 2]
+      $tsum += 0.299 * $r + 0.587 * $g + 0.114 * $b; $tn++
+    }
+  }
   [pscustomobject]@{
     file      = [System.IO.Path]::GetFileName($p)
     mean      = [math]::Round($sum / $n, 1)
+    topMean   = [math]::Round($tsum / $tn, 1)
     brightPct = [math]::Round(100.0 * $bright / $n, 1)
   }
   $bmp.Dispose()
