@@ -39,7 +39,9 @@ namespace Shards.Game.Boot
         private bool _restarting, _restarted;
         private double _start;
         private bool _previousBackground;
+        private InputSettings.BackgroundBehavior _previousBackgroundBehavior;
         private float _previousStep;
+        private bool _unfocused;
 
         public static void Install(GameBootstrap boot)
         {
@@ -79,6 +81,12 @@ namespace Shards.Game.Boot
             // 仅在显式回放对照中统一每次输入的游戏时步。真人和压力测量使用真实时钟。
             if (options.FixedStep) Time.captureDeltaTime = 1f / 60f;
             Application.runInBackground = true;
+            if (!_fixture)
+            {
+                // 仅回放进程：窗口失焦时虚拟键鼠仍继续驱动游戏，供驱动点“继续”走出产品自身的失焦暂停。
+                _previousBackgroundBehavior = InputSystem.settings.backgroundBehavior;
+                InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            }
             StartRecording();
             _keyboard = InputSystem.AddDevice<Keyboard>();
             _mouse = InputSystem.AddDevice<Mouse>();
@@ -124,7 +132,19 @@ namespace Shards.Game.Boot
                 _clickStage--;
                 return;
             }
-            if (!_fixture && !Application.isFocused) return; // 保持失焦暂停；重新聚焦后仍要点继续。
+            if (!_fixture)
+            {
+                // 产品行为不变：失焦仍由游戏自动暂停并停在暂停页；驱动继续运行并点“继续”恢复回放。
+                if (!Application.isFocused)
+                {
+                    if (!_unfocused) { _unfocused = true; Log("focus lost: driver keeps running and resumes from pause"); }
+                }
+                else if (_unfocused)
+                {
+                    _unfocused = false;
+                    Log("focus regained");
+                }
+            }
             if (_boot.Flow.Current == FlowStateId.MainMenu)
             {
                 if (_options.Mode == "exit") Click("main-exit");
@@ -244,6 +264,20 @@ namespace Shards.Game.Boot
             }
             _clickName = name;
             if (name.StartsWith("loot-", StringComparison.Ordinal)) _clickDetail = ChoiceDetail(name);
+            if (!_fixture && !Application.isFocused)
+            {
+                // 窗口失焦时 UI Toolkit 会忽略指针输入；回放驱动改向同一个按钮发送提交事件。
+                // 按钮与处理逻辑仍是产品界面，失焦自动暂停与“聚焦仍暂停”不变。
+                Log($"click {name} unfocused at={center}");
+                Picture(name);
+                using (var submit = NavigationSubmitEvent.GetPooled())
+                {
+                    submit.target = button;
+                    button.SendEvent(submit);
+                }
+                _nextClick = Time.unscaledTime + 0.28f;
+                return true;
+            }
             _pointer.position = _clickPoint = ToScreen(center);
             _clickStage = 2; // 移入、按下、松开分三帧，禁止直接调用按钮委托。
             _nextClick = Time.unscaledTime + 0.28f;
@@ -288,6 +322,7 @@ namespace Shards.Game.Boot
             if (_keyboard != null && _keyboard.added) InputSystem.RemoveDevice(_keyboard);
             if (_mouse != null && _mouse.added) InputSystem.RemoveDevice(_mouse);
             if (_options.FixedStep) Time.captureDeltaTime = _previousStep;
+            if (!_fixture) InputSystem.settings.backgroundBehavior = _previousBackgroundBehavior;
             Application.runInBackground = _previousBackground;
         }
     }
