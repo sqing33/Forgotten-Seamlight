@@ -16,12 +16,14 @@ namespace Shards.Game.Rooms
     internal sealed class PixelScenery : IDisposable
     {
         // 有限调色板:地面压深,让敌我可读性色(敌红橙、己方白蓝)永远能和背景分离。
-        private static readonly Color FloorBase = Rgb(23, 24, 43);
-        private static readonly Color Tile = Rgb(34, 36, 62);
-        private static readonly Color GridLine = Rgb(66, 70, 112);
-        private static readonly Color WallBody = Rgb(47, 50, 84);
-        private static readonly Color WallTrim = Rgb(96, 101, 152);
-        private static readonly Color CoverBody = Rgb(27, 72, 69);
+        // 俯视下场景光照很暗:结构面靠自发光兜底亮度,墙最亮、掩体次之、地面再次之,
+        // 网格线压到墙以下,保证「墙/掩体/地面」三层可辨而装饰线不抢主体。
+        private static readonly Color FloorBase = Rgb(44, 46, 78);
+        private static readonly Color Tile = Rgb(58, 60, 96);
+        private static readonly Color GridLine = Rgb(86, 90, 136);
+        private static readonly Color WallBody = Rgb(96, 102, 156);
+        private static readonly Color WallTrim = Rgb(140, 146, 204);
+        private static readonly Color CoverBody = Rgb(40, 116, 108);
         private static readonly Color AccentCyan = Rgb(53, 224, 214);
         private static readonly Color AccentMagenta = Rgb(224, 71, 158);
         private static readonly Color EntryAmber = Rgb(242, 163, 60);
@@ -61,12 +63,12 @@ namespace Shards.Game.Rooms
                 scenery.gameObject.SetActive(false);
             }
 
-            Replace(room, RoomBuilder.GroundName, Cel("Pixel Floor", FloorBase, Color.black, 0f));
-            Replace(room, RoomBuilder.PerimeterName, Cel("Pixel Perimeter", WallBody, Color.black, 2.4f));
-            Replace(room, RoomBuilder.WallsName, Cel("Pixel Wall", WallBody, Color.black, 2.4f));
-            Replace(room, RoomBuilder.CoverName, Cel("Pixel Cover", CoverBody, Color.black, 2.4f));
-            Replace(room, RoomBuilder.PlatformsName, Cel("Pixel Platform", CoverBody, Color.black, 2.4f));
-            Replace(room, RoomBuilder.RampsName, Cel("Pixel Ramp", CoverBody, Color.black, 2.4f));
+            Replace(room, RoomBuilder.GroundName, Cel("Pixel Floor", FloorBase, Scale(FloorBase, 0.5f), 0f));
+            Replace(room, RoomBuilder.PerimeterName, Cel("Pixel Perimeter", WallBody, Scale(WallBody, 0.65f), 2.4f));
+            Replace(room, RoomBuilder.WallsName, Cel("Pixel Wall", WallBody, Scale(WallBody, 0.65f), 2.4f));
+            Replace(room, RoomBuilder.CoverName, Cel("Pixel Cover", CoverBody, Scale(CoverBody, 0.65f), 2.4f));
+            Replace(room, RoomBuilder.PlatformsName, Cel("Pixel Platform", CoverBody, Scale(CoverBody, 0.65f), 2.4f));
+            Replace(room, RoomBuilder.RampsName, Cel("Pixel Ramp", CoverBody, Scale(CoverBody, 0.65f), 2.4f));
 
             BuildFloor();
             BuildBoundary();
@@ -104,8 +106,8 @@ namespace Shards.Game.Rooms
                 lines.Quad(0f, startZ + j * _grid, spanX, lineWidth, 0.02f);
             }
 
-            AddMesh("Pixel Tiles", tiles, Cel("Pixel Tile", Tile, Color.black, 0f));
-            AddMesh("Pixel Grid Lines", lines, Cel("Pixel Grid Line", GridLine, Scale(GridLine, 0.55f), 0f));
+            AddMesh("Pixel Tiles", tiles, Cel("Pixel Tile", Tile, Scale(Tile, 0.5f), 0f));
+            AddMesh("Pixel Grid Lines", lines, Cel("Pixel Grid Line", GridLine, Scale(GridLine, 0.45f), 0f));
         }
 
         private void BuildBoundary()

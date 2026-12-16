@@ -28,6 +28,7 @@ namespace Shards.Game.Boot
 
         private GameBootstrap _boot;
         private Room _room;
+        private bool _hasSpawns;
         private PixelWorld _world;
         private PixelScenery _scenery;
         private PlayerCharacter _player;
@@ -129,6 +130,7 @@ namespace Shards.Game.Boot
                     _player.Teleport(_room.PlayerSpawn);
                     _player.SnapFacing(Quaternion.Euler(0f, _room.PlayerSpawnYaw, 0f) * Vector3.forward);
                     _boot.Enemies.BindRoom(_room);
+                    _hasSpawns = _room.EnemySpawns.Count > 0;
                     _scenery = new PixelScenery(_room, PixelWorld.GridSize);
                     _world = new PixelWorld(_boot, _player);
                     Debug.Log($"[Shards][PixelPlaytest] 进入 {layoutId} room={_room.TemplateId}");
@@ -146,7 +148,8 @@ namespace Shards.Game.Boot
                 _player.Interactor.enabled = true;
                 _boot.Input.SetMode(InputMode.Gameplay);
                 _controlGranted = true;
-                SpawnWave(1);
+                if (_hasSpawns) SpawnWave(1);
+                else Debug.Log("[Shards][PixelPlaytest] 休息房无出怪点:不进波次、不报通关。");
             });
         }
 
@@ -167,19 +170,21 @@ namespace Shards.Game.Boot
             var shooters = wave == 1 ? 0 : wave == 2 ? 2 : 3;
             var hoppers = wave == 1 ? 4 : wave == 2 ? 5 : 6;
             var index = 0;
+            var spawned = 0;
             for (var i = 0; i < hoppers + shooters; i++)
             {
                 if (index >= spawns.Count) break;
                 var id = i < shooters ? ShooterId : HopperId;
                 _boot.Enemies.Spawn(id, spawns[index++].Position);
+                spawned++;
             }
 
-            Debug.Log($"[Shards][PixelPlaytest] 第 {wave}/{MaxWaves} 波:{hoppers} 只格跳虫 + {shooters} 只射手");
+            Debug.Log($"[Shards][PixelPlaytest] 第 {wave}/{MaxWaves} 波:实出 {spawned} 只(请求格跳虫 {hoppers} + 射手 {shooters},出怪点 {spawns.Count})");
         }
 
         private void Update()
         {
-            if (!_controlGranted || _cleared || _boot == null || _room == null) return;
+            if (!_controlGranted || _cleared || !_hasSpawns || _boot == null || _room == null) return;
             // AliveCount 是导演器的官方口径:已死(IsDead)与已销毁的都不算;
             // WasRemoved 只在离房清理(RemoveWithoutKill)时置位,自然死亡的敌人不会置位。
             var alive = _boot.Enemies.AliveCount;
@@ -219,6 +224,7 @@ namespace Shards.Game.Boot
 
             _controlGranted = false;
             _cleared = false;
+            _hasSpawns = false;
             _wave = 0;
             _buildFailed = false;
         }

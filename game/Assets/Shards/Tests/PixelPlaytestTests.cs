@@ -2,9 +2,14 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
+using Shards.Core.Combat;
+using Shards.Game.Combat;
 using Shards.Game.Boot;
+using Shards.Game.Enemies;
 using Shards.Game.Rooms;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.Rendering;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
@@ -54,6 +59,25 @@ namespace Shards.Tests
         // 与导演器同口径:已死/已销毁不算活口(WasRemoved 只在离房清理时置位)。
         private int AliveEnemies() => Bootstrap.Enemies.AliveCount;
 
+        // 仿 GameplayTestBase.Strike:命中走规则核心 ResolveHit 结算(伤害/硬直/死亡都是真实结算)。
+        private HitResult Strike(CombatUnit attacker, CombatUnit target, float damage)
+        {
+            var targetActor = CombatWorld.ActorOf(target);
+            var point = targetActor != null ? targetActor.Center : Vector3.zero;
+            var direction = targetActor != null ? -targetActor.Facing : Vector3.forward;
+            return Bootstrap.Combat.ResolveHit(
+                new HitRequest
+                {
+                    Attacker = attacker,
+                    Target = target,
+                    BaseDamage = damage,
+                    Kind = AttackKind.Melee,
+                    AttackId = Bootstrap.Combat.Context.NextAttackId(),
+                },
+                point,
+                direction);
+        }
+
         [UnityTest]
         public IEnumerator 进入像素房间_有布景规则与首波格跳虫()
         {
@@ -74,7 +98,7 @@ namespace Shards.Tests
         }
 
         [UnityTest]
-        public IEnumerator 房内移动与闪避_都落在八方向格距上()
+        public IEnumerator 房内移动与闪避_移动方向落八方向且闪避固定三格()
         {
             yield return EnterPixelRoom("pixel.td2d.combat.bitworks");
             var start = _probe.Player.Position;
@@ -210,6 +234,164 @@ namespace Shards.Tests
             }
 
             if (_probe != null) _probe.TearDown();
+        }
+
+        [UnityTest]
+        public IEnumerator 八方向移动_八组按键各自落在对应方向()
+        {
+            // 休息房没有敌人:排除击退与碰撞对方向测量的污染,只验输入→八方向。
+            yield return EnterPixelRoom("pixel.td2d.rest.recharge");
+            var combos = new (ButtonControl[] Keys, Vector3 Expected, string Label)[]
+            {
+                (new[] { Keyboard.wKey }, new Vector3(0f, 0f, 1f), "W"),
+                (new[] { Keyboard.wKey, Keyboard.dKey }, new Vector3(0.7071f, 0f, 0.7071f), "W+D"),
+                (new[] { Keyboard.dKey }, new Vector3(1f, 0f, 0f), "D"),
+                (new[] { Keyboard.sKey, Keyboard.dKey }, new Vector3(0.7071f, 0f, -0.7071f), "S+D"),
+                (new[] { Keyboard.sKey }, new Vector3(0f, 0f, -1f), "S"),
+                (new[] { Keyboard.sKey, Keyboard.aKey }, new Vector3(-0.7071f, 0f, -0.7071f), "S+A"),
+                (new[] { Keyboard.aKey }, new Vector3(-1f, 0f, 0f), "A"),
+                (new[] { Keyboard.aKey, Keyboard.wKey }, new Vector3(-0.7071f, 0f, 0.7071f), "W+A"),
+            };
+            foreach (var (keys, expected, label) in combos)
+            {
+                var center = (_probe.Room.Bounds.min + _probe.Room.Bounds.max) * 0.5f;
+                _probe.Player.Teleport(center);
+                var before = _probe.Player.Position;
+                foreach (var key in keys) Press(key);
+                yield return WaitGameSeconds(0.35f);
+                var travelled = Planar(_probe.Player.Position - before);
+                foreach (var key in keys) Release(key);
+                yield return null;
+                Assert.That(travelled.magnitude, Is.GreaterThan(0.3f), $"前提:这组按键应真的移动:{label}");
+                Assert.That(Vector3.Angle(travelled, Planar(expected)), Is.LessThan(5f), $"组合位移应落在八方向上:{label} 实得 {travelled}");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator 格跳虫突进_突进距离落两格格距()
+        {
+            yield return EnterPixelRoom("pixel.td2d.combat.bitworks");
+            EnemyActor hopper = null;
+            var seeDeadline = Time.realtimeSinceStartupAsDouble + 8.0;
+            while (Time.realtimeSinceStartupAsDouble < seeDeadline)
+            {
+                hopper = Bootstrap.Enemies.Enemies.FirstOrDefault(e => !e.IsDead && e.Def.Id == HopperId);
+                if (hopper != null) break;
+                yield return null;
+            }
+
+            Assert.That(hopper, Is.Not.Null, "前提:场上应有活着的格跳虫。");
+            var prev = hopper.transform.position;
+            prev.y = 0f;
+            var total = Vector3.zero;
+            var accumulating = false;
+            var deadline = Time.realtimeSinceStartupAsDouble + 25.0;
+            while (Time.realtimeSinceStartupAsDouble < deadline && !hopper.IsDead)
+            {
+                yield return null;
+                var now = hopper.transform.position;
+                now.y = 0f;
+                if (!accumulating && hopper.State == EnemyState.Attacking)
+                {
+                    accumulating = true;
+                    total += now - prev;
+                }
+                else if (accumulating)
+                {
+                    total += now - prev;
+                    if (hopper.State != EnemyState.Attacking) break;
+                }
+
+                prev = now;
+            }
+
+            Assert.That(accumulating, Is.True, "前提:观察期内格跳虫应真的出手突进。");
+            // 突进距离由攻击时间线给定(lunge=3.0=两格);方向跟随瞄准,不强制八方向。
+            Assert.That(total.magnitude, Is.InRange(2.0f, 3.6f), $"突进应走约两格:{total}");
+            Assert.That(Mathf.Abs(total.y), Is.LessThan(0.01f), "突进应在水平面上:{total}");
+        }
+
+        [UnityTest]
+        public IEnumerator 玩家真实攻击清首波_波次自然推进()
+        {
+            yield return EnterPixelRoom("pixel.td2d.combat.bitworks");
+            var heldId = _probe.Player.Weapons.Held != null ? _probe.Player.Weapons.Held.Def.Id : "none";
+            Debug.Log($"[PixelDiag] held={heldId}");
+            Assert.That(_probe.Wave, Is.EqualTo(1), "前提:首波应已放出。");
+            var center = (_probe.Room.Bounds.min + _probe.Room.Bounds.max) * 0.5f;
+            var sawDamage = false;
+            var deadline = Time.realtimeSinceStartupAsDouble + 120.0;
+            while (AliveEnemies() > 0 && Time.realtimeSinceStartupAsDouble < deadline)
+            {
+                var target = Bootstrap.Enemies.Enemies.FirstOrDefault(e => !e.IsDead && !e.WasRemoved);
+                if (target == null)
+                {
+                    yield return null;
+                    continue;
+                }
+
+                // 真实命中:走 Combat.ResolveHit(伤害/硬直/死亡都是真实结算),不是 SetHealth(0)。
+                var before = target.Unit != null ? target.Unit.Health : -1f;
+                Strike(_probe.Player.Unit, target.Unit, 30f);
+                yield return WaitGameSeconds(0.2f);
+                if (target.Unit != null && (before < 0f || target.Unit.Health < before)) sawDamage = true;
+            }
+
+            Release(Mouse.leftButton);
+            Assert.That(AliveEnemies(), Is.EqualTo(0), $"前提:首波应被玩家真实攻击清完,还剩 {AliveEnemies()} 只。");
+            Assert.That(sawDamage, Is.True, "敌人血量应真的下降过(不是程序击杀)。");
+            var next = Time.realtimeSinceStartupAsDouble + 8.0;
+            while (_probe.Wave == 1 && Time.realtimeSinceStartupAsDouble < next)
+            {
+                yield return null;
+            }
+
+            Assert.That(_probe.Wave, Is.EqualTo(2), "清完首波后波次应按 AliveCount 口径自然推进。");
+        }
+
+        [UnityTest]
+        public IEnumerator 出手预警_预警物体可见并出图()
+        {
+            RenderProbe.RequireGraphics();
+            yield return EnterPixelRoom("pixel.td2d.combat.bitworks");
+            EnemyActor charger = null;
+            var deadline = Time.realtimeSinceStartupAsDouble + 20.0;
+            while (Time.realtimeSinceStartupAsDouble < deadline)
+            {
+                charger = Bootstrap.Enemies.Enemies.FirstOrDefault(e => !e.IsDead && e.IsCommitted);
+                if (charger != null) break;
+                yield return null;
+            }
+
+            Assert.That(charger, Is.Not.Null, "前提:应有敌人进入起手/攻击阶段。");
+            var marks = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
+                .Where(t => t.name.StartsWith("Warning ", System.StringComparison.Ordinal) && t.GetComponent<MeshRenderer>() != null)
+                .ToList();
+            Assert.That(marks.Count, Is.GreaterThan(0), "起手应产生预警地面标记。");
+            foreach (var mark in marks)
+            {
+                Assert.That(mark.gameObject.activeInHierarchy, Is.True, "预警标记应处于激活状态。");
+                Assert.That(mark.localScale.magnitude, Is.GreaterThan(0.01f), "预警标记不应是零缩放。");
+                var renderer = mark.GetComponentInChildren<Renderer>();
+                Assert.That(renderer != null && renderer.enabled, Is.True,
+                    $"预警标记渲染器应可见:{mark.name} active={mark.gameObject.activeInHierarchy} renderer={(renderer == null ? "null" : renderer.enabled.ToString())}");
+            }
+
+            Assert.That(marks.Any(m => Planar(m.position - charger.transform.position).magnitude < 10f),
+                Is.True, "预警标记应挂在出手敌人附近。");
+            yield return WaitGameSeconds(0.1f);
+            yield return CaptureTo("pixel-warning.png");
+        }
+
+        [UnityTest]
+        public IEnumerator 休息房_不推进波次且不宣告通关()
+        {
+            yield return EnterPixelRoom("pixel.td2d.rest.recharge");
+            yield return WaitGameSeconds(4.0f);
+            Assert.That(AliveEnemies(), Is.EqualTo(0), "休息房本就没有敌人。");
+            Assert.That(_probe.Wave, Is.EqualTo(0), "休息房不应进入波次推进。");
+            Assert.That(_probe.Cleared, Is.False, "休息房不应宣告 CLEARED。");
+            Assert.That(_probe.ControlGranted, Is.True, "休息房仍应正常交还控制。");
         }
 
         private IEnumerator CaptureTo(string fileName)
