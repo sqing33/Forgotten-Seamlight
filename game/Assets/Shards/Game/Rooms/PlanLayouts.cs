@@ -23,6 +23,12 @@ namespace Shards.Game.Rooms
             ["room.pastoral.top2d.b"] = "pastoral.td2d.combat.pillars",
             ["room.pastoral.rest"] = "pastoral.ots.rest.well",
             ["room.pastoral.boss"] = "pastoral.ots.boss.threshing-floor",
+            ["room.dunhuang.start"] = "dunhuang.ots.start.gate-hall",
+            ["room.dunhuang.rest"] = "dunhuang.ots.rest.niche-hermitage",
+            ["room.dunhuang.boss"] = "dunhuang.ots.boss.star-court",
+            ["room.dunhuang.combat.a"] = "dunhuang.ots.combat.niche-court",
+            ["room.dunhuang.combat.b"] = "dunhuang.ots.combat.ribbon-corridor",
+            ["room.dunhuang.combat.c"] = "dunhuang.ots.combat.cloud-terrace",
         };
 
         readonly Dictionary<string, IRoomTemplate> _templates = new Dictionary<string, IRoomTemplate>();

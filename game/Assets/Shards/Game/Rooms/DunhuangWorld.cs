@@ -30,6 +30,7 @@ namespace Shards.Game.Rooms
         public const float AirDamageMultiplier = 1.3f;
 
         private readonly GameBootstrap _boot;
+        private bool _ownsEnemyDef;
         private readonly PlayerCharacter _player;
         private readonly CharacterMotorSettings _settings;
         private readonly float _baseGravity;
@@ -53,6 +54,7 @@ namespace Shards.Game.Rooms
         public DunhuangWorld(GameBootstrap boot, Room room, PlayerCharacter player)
         {
             _boot = boot ?? throw new ArgumentNullException(nameof(boot));
+            _ownsEnemyDef = DunhuangContent.EnsureEnemyDef(boot.Combat.Content);
             _player = player ?? throw new ArgumentNullException(nameof(player));
             if (room == null) throw new ArgumentNullException(nameof(room));
 
@@ -136,6 +138,11 @@ namespace Shards.Game.Rooms
             _director.Spawned -= OnSpawned;
             _director.Defeated -= OnDefeated;
             _spirits.Clear();
+            if (_ownsEnemyDef)
+            {
+                _boot.Combat.Content.Enemies.Remove(DunhuangContent.RibbonEnemyId);
+                _ownsEnemyDef = false;
+            }
             _scenery?.Dispose();
             if (_gliding)
             {

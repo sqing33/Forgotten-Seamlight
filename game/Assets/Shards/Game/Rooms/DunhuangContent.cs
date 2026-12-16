@@ -31,6 +31,29 @@ namespace Shards.Game.Rooms
             return issues;
         }
 
+        /// <summary>确保飘带灵定义在目标库里;返回是否由这次调用加入(离房还原时用)。</summary>
+        public static bool EnsureEnemyDef(ContentDatabase target)
+        {
+            if (target.Enemies.Contains(RibbonEnemyId))
+            {
+                return false;
+            }
+
+            var issues = new List<ContentIssue>();
+            var data = new ContentDatabase();
+            data.Enemies.Load(ContentJson.Parse(File.ReadAllText(PathOf("enemies.json"))), ContentJson.CreateSerializer(), issues);
+            foreach (var def in data.Enemies.Items)
+            {
+                if (def.Id == RibbonEnemyId)
+                {
+                    target.Enemies.Add(def);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>读包里的世界定义(world.dunhuang);整合合并 worlds.json 时用。没有时返回 null。</summary>
         public static JObject ReadWorldDefinition()
         {
