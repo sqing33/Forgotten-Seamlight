@@ -3,6 +3,10 @@
 分支 feat/auto-20261217-4b82b956（基线 45e25bf）。本世界全部标识为 dunhuang / Dunhuang，内容包自包含于
 game/Assets/StreamingAssets/Dunhuang/，不触共享注册入口；共用接线见下文「整合接线文本」。
 
+返工提交（本轮核验六条意见）：f3bbb82 提亮 / 5662d0d 目录接线与离房还原 / fb9ce83 接线文本对齐 /
+e12ce22 测试与截图点 / 本说明随 docs 提交入库。前四轮提交：ae21b6d(data) / 93b38da(rooms) /
+8857aaa(tests) / 0f0b8b2(docs)。
+
 ## 进入方式（可玩性入口）
 
 - 编辑器菜单：Shards → 敦煌壁画 · 独立试玩入口（写 Library/DunhuangPlaytest.marker 后进播放模式）。
@@ -22,44 +26,81 @@ W20 允许集 SHBP 中当前仅 OverTheShoulder 已实现，故只开 overShould
 ## 本轮定向验证（未跑全量回归，按事项约定留给合并后整合）
 
 - tools/unity.ps1 compile：退出码 0。
-- PlayMode 定向（-testFilter Dunhuang -assemblyNames Shards.Tests -Graphics）：10/10 通过，
-  结果存 验证/playmode-results-dunhuang-10of10.xml。用例覆盖：
+- PlayMode 定向（-testFilter Dunhuang -assemblyNames Shards.Tests）：11/11 通过，
+  结果存 验证/playmode-results-dunhuang-11of11.xml。用例覆盖：
   包内 ≥2 张 OTS 战斗图、六张图数据级校验、三图结构签名互异、飘带灵定义与 worlds.json 键、
-  跳跃抬高与滑翔封顶下落、玩家/滑翔飘带灵空中加成与离房还原、离房无场景残留（装饰/天空/事件订阅）、
-  三张战斗图实建 + RoomValidator 空、试玩入口实进房 + 8 出现点全出怪 + 收尾清空。
-- 实拍：tools/unity.ps1 screenshot -Shot dunhuang.<map> -Seed 7，三张 1920×1080，
-  distinctColors 2100+，uniform=False（非纯色），存 实拍/。俯角 35° 取景。
-- 复跑命令：pwsh tools/unity.ps1 playmode -Assembly Shards.Tests -TestFilter Dunhuang -Graphics
-  （注意：本机 artifacts/unity/playmode.log 被外部句柄锁住时，批处理会报 Remove-Item 占用；
-  可改用 -logFile 指向新文件手动起 Unity，参数同上。）
+  跳跃抬高与滑翔封顶下落、玩家/滑翔飘带灵空中加成与离房还原、离房无场景残留（装饰/天空/事件订阅/敌人定义）、
+  六张图实建 + RoomValidator 空 + 出生点/出现点/出口断言、试玩入口实进房 + 8 出现点全出怪 + 收尾清空、
+  真实输入用例（下条）。
+- 真实输入用例 PlaytestInput_MoveAttackAndExitSwitchesRoom：InputSystem 真按键走完整局内循环——
+  按住 W 30 帧位移 > 0.5m；站到相机正前方 1.6m 贴怪、左键至多 3 轮挥击直到飘带灵掉血；
+  清房后贴出口内侧 2.5m，先单键自校准 W/D 的世界方向，再按出口方位脉冲按键直到 TemplateId 变化（换房）。
+  清房那一步用 SetHealth(0) 逐帧结算，不算真实输入，已在此披露。
+- 模拟输入实测怪癖（用例写法依据）：按键状态事件只活一帧（每 10 帧重发保持按住）；双键对角会零移动
+  （故走位用单键脉冲自校准）；逐帧写 Mouse.position 会杀死移动；ViewModeController.Exit 发
+  ModeChanged(null)，用例内不换视角档。
+- 实拍：tools/unity.ps1 screenshot -Shot dunhuang.<map>[.cloudseats] -Seed 7，共 6 张 1920×1080：
+  3 张主视角走真实越肩视角（Views.Enter + 玩家 + DunhuangWorld 接管 + 不覆盖 clearFlags，天空如实入画，
+  等一只飘带灵起手把贴地预警带进画面）；3 张 cloudseats 为最高平台顶向心 7.5m、抬 3.2m 的低角度近景，
+  云座与飘带占主体。亮度实测（Rec601，_work/luma.txt）：主视角 mean 105.3 / 105.5 / 114.2，
+  近景 124.3 / 122.7 / 128.3，>128 亮度像素占比 32%–63%，整图不再灰暗。
+- 复跑命令：pwsh tools/unity.ps1 playmode -Assembly Shards.Tests -TestFilter Dunhuang；
+  截图 pwsh tools/unity.ps1 screenshot -Shot dunhuang.niche-court -Seed 7（其余 id 同理）。
+  注意：本机 artifacts/unity/playmode.log 被外部句柄锁住时，批处理会报 Remove-Item 占用；
+  可改用 -logFile 指向新文件手动起 Unity，参数同上。
 
 ## 整合接线文本（交整合任务落共享文件）
 
-1. JourneyController.cs（约 479 行 world.ink 分支处）：
+本分支已落：Data/worlds.json 加 world.dunhuang；Data/room_templates.json 加六条计划定义
+（room.dunhuang.start / .rest / .boss / .combat.a / .combat.b / .combat.c）；六张布局拷入
+Data/rooms/ 并登记 index.json；PlanLayouts.Bindings() 加六条绑定（启动校验成套通过）；
+JourneyController.GrantControl 规则键改按 plan.WorldId + Localizer.HasKey 兜底；
+JourneyMenus.Pause/Rules/WorldNames 接收世界编号。整合仍需落以下四处：
+
+1. JourneyController.cs（约 479 行 world.ink 分支处）世界实例接线：
    - 字段：private DunhuangWorld _dunhuang;
    - 进入：else if (plan.WorldId == "world.dunhuang") _dunhuang = new DunhuangWorld(_boot, Room, Player);
    - Tick（约 875 行）：_dunhuang?.Tick(dt);
    - ReleaseRoom（约 908 行）：_dunhuang?.Dispose(); _dunhuang = null;
-   - GrantControl 规则横幅（约 567 行）：读 world.dunhuang.rule.name / rule.desc。
-2. Data/worlds.json 追加：
-   {"id":"world.dunhuang","nameKey":"world.dunhuang.name","ruleNameKey":"world.dunhuang.rule.name","ruleDescKey":"world.dunhuang.rule.desc","viewModes":["overShoulder"]}
-3. Data/rooms/index.json 与 Data/room_templates.json：登记 6 个 dunhuang 模板 id
-   （start.gate-hall / rest.niche-hermitage / combat.niche-court / combat.ribbon-corridor / combat.cloud-terrace / boss.star-court，前缀 dunhuang.ots.）。
+2. GameBootstrap.cs（content = GameContent.Load(dataDirectory); 之后）敌人装载：
+   ```csharp
+   var dunhuangIssues = Rooms.DunhuangContent.LoadEnemiesInto(content.Database);
+   if (dunhuangIssues.Count > 0)
+       Debug.LogWarning($"[Shards] 敦煌敌人表有 {dunhuangIssues.Count} 条校验问题,仍按原样装载。");
+   ```
+   不装则 run.json 一旦加入敦煌类别，RunDataRules 的敌人池校验会在开局失败；试玩入口与截图点自装，不受影响。
+3. Data/run.json roomCategories 追加一行：`{ "world": "world.dunhuang", "viewMode": "overShoulder" }`
+   （与第 2 条同进同出，否则计划校验报错）。
 4. Data/enemies.json 追加 enemy.dunhuang_ribbon（health 55、poise 18、speed 3.4、preferredRange 3–9、
    攻击 lash(line 13/0.5, dmg8) + flutter(sector 3.2/110°, dmg6, parryable)、cost 8、spawnWeight 1、
    worlds ["world.dunhuang"]、viewModes ["overShoulder"]）；包内副本在 StreamingAssets/Dunhuang/enemies.json。
-5. Data/run.json roomCategories：为 world.dunhuang × overShoulder 增加 combat 类别绑定（≥2 模板已满足）。
-6. Data/localization/zh-Hans.json 追加键：
+5. Data/localization/zh-Hans.json 追加键（缺键运行时显示 ⟦键名⟧，接线前必须先补）：
    - world.dunhuang.name = 敦煌壁画
    - world.dunhuang.rule.name = 飞天
    - world.dunhuang.rule.desc = 洞窟重力更低：跳得更高，空中按住跳跃可乘飘带滑翔；空中发动的攻击伤害提高 30%。离房还原。
    - enemy.dunhuang_ribbon.name = 飘带灵
-   - room.dunhuang.ots.start.gate-hall.name = 经幡门厅
-   - room.dunhuang.ots.rest.niche-hermitage.name = 龛室禅窟
-   - room.dunhuang.ots.combat.niche-court.name = 千佛龛院
-   - room.dunhuang.ots.combat.ribbon-corridor.name = 飘带廊
-   - room.dunhuang.ots.combat.cloud-terrace.name = 云台三重
-   - room.dunhuang.ots.boss.star-court.name = 星图坛城
+   - room.dunhuang.start.name = 经幡门厅
+   - room.dunhuang.rest.name = 龛室禅窟
+   - room.dunhuang.boss.name = 星图坛城
+   - room.dunhuang.combat.a.name = 千佛龛院
+   - room.dunhuang.combat.b.name = 飘带廊
+   - room.dunhuang.combat.c.name = 云台三重
+
+## 返工披露（本轮核验六条意见的落实与历史）
+
+- 实拍历史失败：第一轮 6 张为俯视布景图，无玩家、无预警、无天空，且整图灰暗（最亮像素仅 126-128/255）；
+  验证 xml 曾停在 10/10 旧基线。本轮全部重做：主视角改真实越肩视角并补云座近景组，色表整表上调 + 自建光，
+  xml 换 11/11，旧 10of10 文件已删除替换。
+- 实建覆盖：EveryPackTemplate_BuildsAndValidates 对包内全部 6 张模板逐张 Build + RoomValidator +
+  出生点/出现点/出口断言（此前只实建 niche-court 一张）。
+- 提亮手段边界：只动 DunhuangScenery 自有矿彩色表、配方参数与自建方向光/天空，未碰共享着色器与共享色表。
+- 离房还原：DunhuangWorld 记录自己是否加入飘带灵定义（_ownsEnemyDef），Dispose 时经 ContentTable.Remove
+  还原共享库；RoomExit_LeavesNoDunhuangState 覆盖装饰/天空/订阅/定义四类残留。
+- 瞬态噪声：playmode12.log 出现过一次 Shards.Core.Tests 的 EndOfStreamException（程序集引用加载瞬态错误，
+  与被滤用例无关；删 Library/ScriptAssemblies/Shards.*.dll 强制重编后消失）。本轮 11/11 结果不受影响。
+- 接线第 3 条选型说明：选「目录拷贝 + 绑定」方案（布局进 Data/rooms + index + room_templates 计划定义 +
+  PlanLayouts.Bindings），因为 PlanLayouts 构造校验要求 catalog 模板与计划条目成套存在，crossing 式独立库
+  （BindCrossing 路线）无法通过主库启动校验；独立库路线仅作为后续多内容包扩展的备选记录在案。
 
 ## 美术与规则实现要点
 
@@ -75,6 +116,6 @@ W20 允许集 SHBP 中当前仅 OverTheShoulder 已实现，故只开 overShould
 ## 遗留
 
 - 只启用 overShoulder 一档（W20 允许集内其余档位视角未实现）；firstPerson / topDown2D 战斗图未做。
-- 共享注册入口与 i18n 未动（按并行约定交整合）；zh-Hans 键缺键时运行时会显示 ⟦键名⟧，接线前必须先补。
+- i18n 键、run.json 类别、bootstrap 敌人装载、控制器世界实例接线按并行约定交整合任务（文本见上）。
 - 未跑全量 EditMode / PlayMode 回归（按事项约定留合并后整合会话一次性执行）。
 - 飘带灵与装饰为程序化几何 + 顶点画，无手模美术资产。
