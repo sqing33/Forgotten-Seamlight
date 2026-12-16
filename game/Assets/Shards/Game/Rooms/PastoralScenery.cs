@@ -39,7 +39,13 @@ namespace Shards.Game.Rooms
             {
                 var blades = Grass(patch.Radius, random);
                 _meshes.Add(blades);
-                Indicator("Wind Grass", patch.Position, blades, StyleSlot.Grass);
+                var grass = Indicator("Wind Grass", patch.Position, blades, StyleSlot.Grass);
+                // 俯视下保留叶片平面轮廓和风向，把最高叶尖留在预警层下方。
+                if (room.ViewMode == Views.ViewModeId.TopDown2D)
+                {
+                    float height = Rendering.Readability.ReadabilityKit.GroundLift * 0.8f;
+                    grass.localScale = new Vector3(1, height / blades.bounds.max.y, 1);
+                }
             }
         }
 
