@@ -142,7 +142,17 @@ namespace Shards.Game.Flow
                     }
                     else if (checkpoint != null)
                     {
-                        resume = Resume;
+                        if (CanResumeCheckpoint(checkpoint))
+                        {
+                            resume = Resume;
+                        }
+                        else
+                        {
+                            // 配置与断点不匹配时保留原进度，留在主菜单说明，不进入空房间。
+                            notice ??= T("journey.save.unavailable");
+                            resume = RetryOpen;
+                            resumeKey = "journey.save.retry";
+                        }
                     }
                     else newRun = true;
                     break;
@@ -152,9 +162,17 @@ namespace Shards.Game.Flow
                     resumeKey = "journey.save.restore";
                     break;
                 case ProgressStatus.Damaged:
-                    notice ??= T(HasRestorableArchive() ? "journey.save.archive" : "journey.save.damaged");
-                    resume = ShowArchives;
-                    resumeKey = "journey.save.restore";
+                    if (HasRestorableArchive())
+                    {
+                        notice ??= T("journey.save.archive");
+                        resume = ShowArchives;
+                        resumeKey = "journey.save.restore";
+                    }
+                    else
+                    {
+                        // 没有可恢复旧档时不给空对话框；原件保留，只显示说明。
+                        notice ??= T("journey.save.damaged");
+                    }
                     break;
                 case ProgressStatus.Incompatible:
                     notice ??= T("journey.save.future");
@@ -174,6 +192,31 @@ namespace Shards.Game.Flow
             foreach (var archive in _save.ListArchives())
                 if (archive.CanRestore) return true;
             return false;
+        }
+
+        /// <summary>恢复前先核对样局内容与断点房间布局均可解析；缺配置时保留原进度，不进入空场景。</summary>
+        bool CanResumeCheckpoint(CrossingCheckpoint checkpoint)
+        {
+            if (checkpoint == null || !_boot.CrossingAvailable) return false;
+            if (checkpoint.History == null || checkpoint.History.Count == 0) return false;
+            try
+            {
+                for (int i = 0; i < checkpoint.History.Count; i++) _boot.Layouts.Resolve(checkpoint.History[i]);
+                if (checkpoint.Doors != null)
+                    for (int i = 0; i < checkpoint.Doors.Count; i++) _boot.Layouts.Resolve(checkpoint.Doors[i]);
+                if (checkpoint.DoorHistory != null)
+                    for (int i = 0; i < checkpoint.DoorHistory.Count; i++)
+                    {
+                        var route = checkpoint.DoorHistory[i];
+                        if (route == null) continue;
+                        for (int j = 0; j < route.Count; j++) _boot.Layouts.Resolve(route[j]);
+                    }
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
         }
 
         void RetryOpen()
@@ -264,11 +307,29 @@ namespace Shards.Game.Flow
 
         void Resume()
         {
-            if (_disposed || !_boot.CrossingAvailable || !_boot.Flow.CanTransition(FlowStateId.RunIntro)) return;
+            if (_disposed) return;
+            if (!_boot.Flow.CanTransition(FlowStateId.RunIntro) || !_boot.CrossingAvailable)
+            {
+                ShowMainMenu(T("journey.save.unavailable"));
+                return;
+            }
             var read = _save.Read;
-            if (read == null || read.Status != ProgressStatus.Ready || _save.LegacyUpgradeFailed) return;
+            if (read == null || read.Status != ProgressStatus.Ready || _save.LegacyUpgradeFailed)
+            {
+                ShowMainMenu(T("journey.save.unavailable"));
+                return;
+            }
             var checkpoint = _save.Document?.Checkpoint;
-            if (checkpoint == null) return;
+            if (checkpoint == null)
+            {
+                ShowMainMenu();
+                return;
+            }
+            if (!CanResumeCheckpoint(checkpoint))
+            {
+                ShowMainMenu(T("journey.save.unavailable"));
+                return;
+            }
             _boot.Flow.TransitionTo(FlowStateId.RunIntro);
             _finished = false;
             try
@@ -300,7 +361,19 @@ namespace Shards.Game.Flow
                 ObserveStory();
                 Enter(_boot.Layouts.Resolve(Run.CurrentRoom));
             }
-            catch (Exception error) { Fail(error); }
+            catch (Exception error)
+            {
+                // 恢复失败时清掉半成品并回到主菜单，保留原进度，不留下空场景。
+                Debug.LogWarning($"[Shards] 恢复断点失败，原进度保持不变: {error.Message}");
+                Retire();
+                Run = null;
+                if (_boot.Flow.CanTransition(FlowStateId.MainMenu))
+                {
+                    _boot.Flow.TransitionTo(FlowStateId.MainMenu);
+                    ShowMainMenu(T("journey.save.unavailable"));
+                }
+                else Fail(error);
+            }
         }
 
         void AttachRun(bool crossing, TradeLedger restored = null)
