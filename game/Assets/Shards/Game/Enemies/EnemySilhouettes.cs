@@ -60,6 +60,12 @@ namespace Shards.Game.Enemies
                 case "enemy.shooter":
                     return BuildShooter(parent);
 
+                case "enemy.comic_heavypunch":
+                    return ComicBoxer(parent);
+
+                case "enemy.comic_halftone":
+                    return BuildShooter(parent);
+
                 default:
                     return BuildGeneric(parent, def);
             }

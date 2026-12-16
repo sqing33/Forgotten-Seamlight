@@ -1,0 +1,200 @@
+using System;
+using System.Collections.Generic;
+using Shards.Game.Rendering;
+using Shards.Game.Rooms;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Shards.Game.Comic
+{
+    /// <summary>
+    /// 美漫世界的场景美术:接管房间几何体的材质(新闻纸地面、墨蓝墙、红掩体、黄台),
+    /// 加上漫画版式专属的装饰——场地内圈的粗黑分格线、四角网点柱、场外的大画格背景板、
+    /// 地面印渍,再把天空换成印刷纸白与平涂青。只接管房间几何,战斗提示、门和角色不参与染色。
+    /// 所有材质与天空归它所有,Dispose 时还原并销毁,离房不留痕迹。
+    /// </summary>
+    internal sealed class ComicScenery : IDisposable
+    {
+        private readonly Dictionary<MeshRenderer, Material> _originals = new Dictionary<MeshRenderer, Material>();
+        private readonly List<Object> _owned = new List<Object>();
+        private readonly Material _oldSky = RenderSettings.skybox;
+        private readonly Material _sky;
+        private readonly GameObject _root = new GameObject("Comic Landscape");
+
+        public ComicScenery(Room room, Texture paperNoise)
+        {
+            if (room == null) throw new ArgumentNullException(nameof(room));
+            _root.transform.SetParent(room.PropRoot, false);
+            _root.transform.position = room.Bounds.min;
+
+            try
+            {
+                // 房间搭建器默认挂田园布景;美漫房间把它藏掉。
+                var scenery = room.Root.Find(RoomBuilder.SceneryName);
+                if (scenery != null && scenery.gameObject.activeSelf)
+                {
+                    scenery.gameObject.SetActive(false);
+                }
+
+                var ground = ComicStyles.CreateScene("Comic Ground", ComicStyles.Paper, Rgb(196, 190, 178), 0.3f, 0.9f, 0.1f);
+                var wall = ComicStyles.CreateScene("Comic Wall", ComicStyles.Blue, Rgb(22, 40, 96), 0.62f, 0.5f, 0.16f);
+                var cover = ComicStyles.CreateScene("Comic Cover", ComicStyles.Red, Rgb(122, 30, 24), 0.55f, 0.45f, 0.2f);
+                var platform = ComicStyles.CreateScene("Comic Platform", ComicStyles.Yellow, Rgb(178, 138, 34), 0.45f, 0.5f, 0.24f);
+                var ink = ComicStyles.CreateScene("Comic Ink", ComicStyles.Ink, Rgb(10, 10, 14), 0f, 0.5f, 0f);
+                _owned.Add(ground);
+                _owned.Add(wall);
+                _owned.Add(cover);
+                _owned.Add(platform);
+                _owned.Add(ink);
+
+                Replace(room, RoomBuilder.GroundName, ground);
+                Replace(room, RoomBuilder.PerimeterName, wall);
+                Replace(room, RoomBuilder.WallsName, wall);
+                Replace(room, RoomBuilder.CoverName, cover);
+                Replace(room, RoomBuilder.PlatformsName, platform);
+                Replace(room, RoomBuilder.RampsName, platform);
+
+                Dress(room, ink, platform, wall, ground);
+
+                _sky = new Material(ShardsShaders.WatercolorSky) { name = "Comic Sky" };
+                _owned.Add(_sky);
+                if (paperNoise != null)
+                {
+                    _sky.SetTexture("_PaperNoise", paperNoise);
+                }
+
+                _sky.SetColor("_ZenithColor", Rgb(96, 178, 214));
+                _sky.SetColor("_HorizonColor", ComicStyles.Paper);
+                _sky.SetColor("_GroundColor", Rgb(150, 196, 214));
+                _sky.SetColor("_CloudColor", Color.white);
+                _sky.SetColor("_CloudShadeColor", Rgb(168, 208, 226));
+                RenderSettings.skybox = _sky;
+            }
+            catch
+            {
+                Dispose();
+                throw;
+            }
+        }
+
+        /// <summary>分格线、角柱、背景画格与地面印渍。</summary>
+        private void Dress(Room room, Material ink, Material platform, Material wall, Material ground)
+        {
+            var bounds = room.Bounds;
+            var size = new Vector2(bounds.extents.x * 2f, bounds.extents.z * 2f);
+            var floor = bounds.min.y;
+
+            // 场地内圈一圈粗黑分格线:漫画页边距的"线稿感",从任何档位都读得出场地边界。
+            var trim = 0.55f;
+            Strip("Trim South", new Vector3(0f, floor + 0.07f, -size.y * 0.5f + trim * 0.5f), new Vector3(size.x - trim, 0.14f, trim), ink);
+            Strip("Trim North", new Vector3(0f, floor + 0.07f, size.y * 0.5f - trim * 0.5f), new Vector3(size.x - trim, 0.14f, trim), ink);
+            Strip("Trim West", new Vector3(-size.x * 0.5f + trim * 0.5f, floor + 0.07f, 0f), new Vector3(trim, 0.14f, size.y - trim * 2f), ink);
+            Strip("Trim East", new Vector3(size.x * 0.5f - trim * 0.5f, floor + 0.07f, 0f), new Vector3(trim, 0.14f, size.y - trim * 2f), ink);
+
+            // 四角网点柱:黄柱黑帽,立在分格线内角。
+            var postX = size.x * 0.5f - 0.8f;
+            var postZ = size.y * 0.5f - 0.8f;
+            foreach (var sx in new[] { -1f, 1f })
+            foreach (var sz in new[] { -1f, 1f })
+            {
+                var at = new Vector3(postX * sx, floor, postZ * sz);
+                Block("Post", at + Vector3.up * 1.4f, new Vector3(0.55f, 2.8f, 0.55f), platform);
+                Block("Post Cap", at + Vector3.up * 2.95f, new Vector3(0.75f, 0.3f, 0.75f), ink);
+            }
+
+            // 场外四块大画格背景板:红黄蓝青轮流,高出围墙,给每个机位一个"印刷世界"的天际线。
+            var panelColors = new[] { ComicStyles.Red, ComicStyles.Yellow, Rgb(240, 120, 190), ComicStyles.Cyan };
+            var sides = new[]
+            {
+                new Vector3(0f, 0f, -1f), new Vector3(0f, 0f, 1f), new Vector3(-1f, 0f, 0f), new Vector3(1f, 0f, 0f),
+            };
+            for (var i = 0; i < sides.Length; i++)
+            {
+                var outward = sides[i];
+                var along = Mathf.Abs(outward.x) > 0.5f ? size.y : size.x;
+                var center = bounds.center + new Vector3(outward.x * (size.x * 0.5f + 4.5f), 0f, outward.z * (size.y * 0.5f + 4.5f));
+                center.y = floor + 4.2f;
+                var yaw = Mathf.Atan2(outward.x, outward.z) * Mathf.Rad2Deg + 180f;
+                var width = Mathf.Min(along * 0.8f, 16f);
+                Panel($"Panel {i}", center, width, 8f, yaw, ComicStyles.Flat($"Comic Panel {i}", panelColors[i]), ink);
+            }
+
+            // 地面印渍:四块半调印斑,像印刷错位留下的网点团。
+            var blotch = ComicStyles.CreateScene("Comic Blotch", ComicStyles.Paper, Rgb(150, 140, 170), 0.85f, 0.32f, 0f);
+            _owned.Add(blotch);
+            blotch.SetFloat("_DistanceWash", 0f);
+            foreach (var sign in new[] { -1f, 1f })
+            {
+                Block($"Blotch {sign}", bounds.center + new Vector3(sign * size.x * 0.28f, floor + 0.02f, -sign * size.y * 0.24f),
+                    new Vector3(5.5f, 0.02f, 4.5f), blotch);
+            }
+        }
+
+        private void Replace(Room room, string nodeName, Material material)
+        {
+            var node = room.Root.Find(nodeName);
+            if (node == null)
+            {
+                return;
+            }
+
+            foreach (var renderer in node.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                if (!_originals.ContainsKey(renderer))
+                {
+                    _originals[renderer] = renderer.sharedMaterial;
+                }
+
+                renderer.sharedMaterial = material;
+            }
+        }
+
+        private GameObject Block(string name, Vector3 position, Vector3 scale, Material material)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.transform.SetParent(_root.transform, false);
+            go.transform.position = position;
+            go.transform.localScale = scale;
+            var renderer = go.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            Object.Destroy(go.GetComponent<Collider>());
+            return go;
+        }
+
+        private GameObject Strip(string name, Vector3 position, Vector3 scale, Material material) => Block(name, position, scale, material);
+
+        private GameObject Panel(string name, Vector3 center, float width, float height, float yaw, Material face, Material frame)
+        {
+            var go = Block(name + " Frame", center, new Vector3(width + 0.5f, height + 0.5f, 0.3f), frame);
+            go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            var faceGo = Block(name, center, new Vector3(width, height, 0.34f), face);
+            faceGo.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            return go;
+        }
+
+        private static Color Rgb(int r, int g, int b) => new Color32((byte)r, (byte)g, (byte)b, 255);
+
+        public void Dispose()
+        {
+            foreach (var pair in _originals)
+            {
+                if (pair.Key != null)
+                {
+                    pair.Key.sharedMaterial = pair.Value;
+                }
+            }
+
+            _originals.Clear();
+            RenderSettings.skybox = _oldSky;
+            foreach (var owned in _owned)
+            {
+                RoomObjects.Destroy(owned);
+            }
+
+            _owned.Clear();
+            RoomObjects.Destroy(_root);
+        }
+    }
+}
