@@ -22,6 +22,7 @@ namespace Shards.Game.UI.Screens
         public const string Path = "UI/Screens/Settings";
 
         private const string PercentKey = "settings.value.percent";
+        private const string RebindTitleKey = "settings.rebind.title";
         private const string MultiplierKey = "settings.value.multiplier";
 
         private readonly GameSettings _settings;
@@ -39,6 +40,9 @@ namespace Shards.Game.UI.Screens
         private Button _previewConfirm;
         private Button _previewCancel;
         private Label _previewStatus;
+        private VisualElement _rebindRow;
+        private Label _rebindLabel;
+        private Button _rebindButton;
         private Label _status;
         private SettingsFocusNavigation _focus;
 
@@ -71,8 +75,17 @@ namespace Shards.Game.UI.Screens
                 BindModeButton("display-windowed", DisplayMode.Windowed),
             };
 
-            Require<Button>("reset-defaults").clicked += _settings.ResetToDefaults;
+            // 恢复默认:九项设置与键位一起回到默认值。
+            Require<Button>("reset-defaults").clicked += () =>
+            {
+                _settings.ResetToDefaults();
+                _service?.KeyBindings?.ResetToDefaults();
+            };
             Require<Button>("accessibility").clicked += OpenAccessibility;
+            _rebindRow = Require<VisualElement>("rebind-row");
+            _rebindLabel = Require<Label>("rebind-label");
+            _rebindButton = Require<Button>("rebind");
+            _rebindButton.clicked += OpenKeyBindings;
             _status = Require<Label>("settings-status");
             _previewConfirm = Require<Button>("display-preview-confirm");
             _previewCancel = Require<Button>("display-preview-cancel");
@@ -119,6 +132,14 @@ namespace Shards.Game.UI.Screens
             _damageNumbers.SetValueWithoutNotify(_settings.DamageNumbersEnabled);
             _invertY.SetValueWithoutNotify(_settings.InvertY);
             _vsync.SetValueWithoutNotify(_settings.VSync);
+            // 键位入口:没有输入实例,或文本表里还没有键位设置的文字(整合前)时整行隐藏,界面上不留占位键名。
+            var rebindAvailable = _service?.KeyBindings != null && Ui.Text.Localizer.HasKey(RebindTitleKey);
+            _rebindRow.style.display = rebindAvailable ? DisplayStyle.Flex : DisplayStyle.None;
+            if (rebindAvailable)
+            {
+                Ui.Text.Set(_rebindLabel, RebindTitleKey);
+                Ui.Text.Set(_rebindButton, RebindTitleKey);
+            }
 
             ShowPercent("master-volume-value", _settings.MasterVolume);
             ShowPercent("music-volume-value", _settings.MusicVolume);
@@ -156,7 +177,7 @@ namespace Shards.Game.UI.Screens
             string key = null;
             if (_service != null)
             {
-                if (_service.Store.IsReadOnly || _service.Reading.IsReadOnly) key = "settings.status.readOnly";
+                if (_service.Store.IsReadOnly || _service.Reading.IsReadOnly || _service.KeyBindings?.IsReadOnly == true) key = "settings.status.readOnly";
                 else if (_service.SaveFailed) key = "settings.status.saveFailed";
             }
 
@@ -182,6 +203,14 @@ namespace Shards.Game.UI.Screens
             if (_service?.Reading != null)
             {
                 Ui.PushModal(new ReadingPreferencesScreen(_service.Reading, _service));
+            }
+        }
+
+        private void OpenKeyBindings()
+        {
+            if (_service?.KeyBindings != null)
+            {
+                Ui.PushModal(new KeyBindingsScreen(_service.KeyBindings, _service));
             }
         }
 

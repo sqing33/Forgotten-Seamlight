@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using NUnit.Framework;
+using Shards.Game.Input;
 using Shards.Game.Save;
 using Shards.Game.Settings;
 using UnityEngine;
@@ -34,7 +35,7 @@ public sealed class TestUserDataFixture
             return;
         }
 
-        foreach (var pattern in new[] { SettingsStore.FileName + "*", CrossingProgress.FileName + "*" })
+        foreach (var pattern in new[] { SettingsStore.FileName + "*", CrossingProgress.FileName + "*", KeyBindings.FileName + "*" })
         {
             foreach (var file in Directory.GetFiles(_directory, pattern))
             {
