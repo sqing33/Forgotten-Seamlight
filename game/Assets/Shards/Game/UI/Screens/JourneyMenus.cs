@@ -97,7 +97,7 @@ namespace Shards.Game.UI.Screens
             _main = null;
         }
 
-        public void Pause(Action openBuild, Action abandon, Action saveExit = null, Action archive = null)
+        public void Pause(Action openBuild, Action abandon, Action saveExit = null, Action archive = null, string worldId = null)
         {
             if (_pause?.IsOpen == true)
             {
@@ -106,10 +106,10 @@ namespace Shards.Game.UI.Screens
 
             var page = Push(new Page("JourneyPause"));
             _pause = page;
-            Ui.Text.Set(page.Root.Q<Label>("pause-world"), "journey.world", WorldNames());
+            Ui.Text.Set(page.Root.Q<Label>("pause-world"), "journey.world", WorldNames(worldId));
             page.Click("pause-resume", page.Close);
             page.Click("pause-build", openBuild);
-            page.Click("pause-rules", Rules);
+            page.Click("pause-rules", () => Rules(worldId));
             page.Click("pause-controls", Controls);
             var storyButton = page.Root.Q<Button>("pause-story");
             if (storyButton != null)
@@ -251,18 +251,24 @@ namespace Shards.Game.UI.Screens
 
         private void Settings() => Push(new SettingsScreen(_boot.Settings, _boot.SettingsService));
 
-        // P1 只有田园世界。标题与说明使用正式数据表中的同一组键。
-        private LocArgs WorldNames() => new LocArgs
+        // 世界名与规则取自传入的世界编号(当前局房间的世界);未传时退回田园。
+        // 键走 worlds 表的 nameKey/ruleNameKey/ruleDescKey,与正式数据表同一组键。
+        private LocArgs WorldNames(string worldId = null)
         {
-            { "world", _boot.Localizer.Get("world.pastoral.name") },
-            { "rule", _boot.Localizer.Get("world.pastoral.rule.name") },
-        };
+            var world = _boot.Combat.Content.Worlds.Get(worldId ?? "world.pastoral");
+            return new LocArgs
+            {
+                { "world", _boot.Localizer.Get(world.NameKey) },
+                { "rule", _boot.Localizer.Get(world.RuleNameKey) },
+            };
+        }
 
-        private void Rules()
+        private void Rules(string worldId = null)
         {
+            var world = _boot.Combat.Content.Worlds.Get(worldId ?? "world.pastoral");
             var page = Dialog("journey.pause.rules");
-            page.Line(Ui.Text.Format("journey.world", WorldNames()), "journey-accent");
-            page.Line(Ui.Text.Format("world.pastoral.rule.desc"));
+            page.Line(Ui.Text.Format("journey.world", WorldNames(worldId)), "journey-accent");
+            page.Line(Ui.Text.Format(world.RuleDescKey));
             page.Line(Ui.Text.Format("journey.rules.tip"), UiTheme.TextDimClass);
         }
 

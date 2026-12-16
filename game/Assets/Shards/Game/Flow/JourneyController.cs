@@ -564,7 +564,10 @@ namespace Shards.Game.Flow
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var rule = _boot.Localizer.Get(_ink == null ? "journey.field.rule" : "crossing.ink");
+            var ruleKey = plan.WorldId + ".rule.name";
+            if (!_boot.Localizer.HasKey(ruleKey))
+                ruleKey = _ink == null ? "journey.field.rule" : "crossing.ink";
+            var rule = _boot.Localizer.Get(ruleKey);
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
             _menus.Banner(rule, 3.5f);
@@ -806,7 +809,8 @@ namespace Shards.Game.Flow
             var run = Run;
             _menus.Pause(_loot.OpenBuild, () => { if (Live && run == Run) run.Abandon(); },
                 Run?.IsCrossing == true ? SaveExit : null,
-                _story != null ? ShowStoryArchive : null);
+                _story != null ? ShowStoryArchive : null,
+                run?.CurrentRoom?.WorldId);
         }
 
         void ShowSaveFailed(string key)
