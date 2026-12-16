@@ -128,7 +128,7 @@ namespace Shards.Game.Player
             var root = new GameObject("Avatar").transform;
             root.SetParent(owner.transform, false);
 
-            var rig = CharacterRigAsset.LoadPlayer();
+            var rig = PlayableCharacters.LoadSelected();
             if (rig != null && rig.Model != null)
             {
                 avatar.BuildFromRig(rig, root);
@@ -172,9 +172,13 @@ namespace Shards.Game.Player
 
             // 脸的前方:头部骨骼(脖子)往上到脸的高度,沿身体正面往前一点。挂在头部骨骼下,跟着动作走。
             // 高度与占位外观的面罩一致(身高的八成多),镜头装置按这个位置判断角色的脸在不在画面里。
+            // 绑定数据给了脸的高度时按它定位(不是 Q 版比例的角色脸比骑士低),否则沿用原来的公式。
             var facing = new GameObject("Facing Marker").transform;
             facing.SetParent(Model.HeadBone, false);
-            facing.position = Model.HeadBone.position + root.forward * (rig.Height * 0.16f) + Vector3.up * (rig.Height * 0.3f);
+            var forward = root.forward * (rig.Height * 0.16f);
+            facing.position = rig.FaceHeight > 0f
+                ? new Vector3(Model.HeadBone.position.x, root.position.y + rig.FaceHeight, Model.HeadBone.position.z) + forward
+                : Model.HeadBone.position + forward + Vector3.up * (rig.Height * 0.3f);
             FacingMarker = facing;
 
             var hand = new GameObject("Hand Anchor").transform;
