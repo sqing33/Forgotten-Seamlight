@@ -155,8 +155,8 @@ namespace Shards.Tests
             yield return WaitListeningEnds(screen);
             Assert.That(screen.PendingConflict, Is.Not.Null, "按到已占用的键时先问玩家。");
             Assert.That(screen.Root.Q<VisualElement>("rebind-conflict").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-            Assert.That(screen.Root.Q<Label>("rebind-conflict-text").text, Does.Contain("闪避").And.Contain("Shift").And.Contain("T"),
-                "冲突提示写明占用的动作、新键与换弹原来的键。");
+            Assert.That(screen.Root.Q<Label>("rebind-conflict-text").text, Does.Contain("左 Shift").And.Contain("闪避").And.Contain("T"),
+                "冲突提示写明刚按下的键(左 Shift)、占用的动作与换弹原来的键。");
             Assert.That(Row(screen, Reload).text, Is.EqualTo("T"), "玩家决定之前按键不变。");
             Assert.That(Row(screen, Dodge).text, Is.EqualTo("Shift"));
 
@@ -233,6 +233,59 @@ namespace Shards.Tests
             yield return null;
             yield return AssertOnly(Keyboard.leftShiftKey, "Dodge");
             yield return AssertNothing(Keyboard.rightShiftKey);
+        }
+
+        /// <summary>
+        /// 滚轮上/下在输入系统里是轴而不是按钮,界面里要能选到:先把上一把/下一把武器从滚轮改走,再把跳跃绑到滚轮上。
+        /// 之后滚轮上真的跳跃、滚轮下什么都不触发,重启后仍然如此。
+        /// </summary>
+        [UnityTest]
+        public IEnumerator RebindJumpToWheelUp_AfterMovingWeaponSwitchOffTheWheel_WheelActuallyJumps_AndSurvivesARestart()
+        {
+            yield return StartGame();
+            var settings = OpenSettings();
+            yield return Click(settings.Root.Q<Button>("rebind"));
+            var screen = RebindScreen();
+            Assert.That(Row(screen, "Gameplay/PreviousWeapon").text, Is.EqualTo("滚轮上"), "前提:上一把武器默认是滚轮上。");
+            Assert.That(Row(screen, "Gameplay/NextWeapon").text, Is.EqualTo("滚轮下"), "前提:下一把武器默认是滚轮下。");
+
+            // 滚轮上/下默认是上一把/下一把武器,先把它们改到键盘上,滚轮空出来。
+            yield return Click(Row(screen, "Gameplay/PreviousWeapon"));
+            yield return Tap(Keyboard.zKey);
+            yield return WaitListeningEnds(screen);
+            yield return Click(Row(screen, "Gameplay/NextWeapon"));
+            yield return Tap(Keyboard.xKey);
+            yield return WaitListeningEnds(screen);
+            Assert.That(Row(screen, "Gameplay/PreviousWeapon").text, Is.EqualTo("Z"));
+            Assert.That(Row(screen, "Gameplay/NextWeapon").text, Is.EqualTo("X"));
+
+            // 跳跃绑到滚轮上。
+            yield return Click(Row(screen, Jump));
+            Assert.That(screen.Listening, Is.Not.Null, "点中一项后进入等待按键。");
+            Set(Mouse.scroll, new Vector2(0f, 120f));
+            yield return null;
+            yield return WaitListeningEnds(screen);
+
+            Assert.That(screen.PendingConflict, Is.Null, "滚轮已经空出来,不算冲突。");
+            Assert.That(Row(screen, Jump).text, Is.EqualTo("滚轮上"), "列表里的跳跃键显示为滚轮上。");
+            Assert.That(_game.Input.GetBindingDisplayName(_game.Input.Jump), Is.EqualTo("滚轮上"));
+            yield return CloseScreens();
+
+            _game.Input.SetMode(InputMode.Gameplay);
+            CountPerformed();
+            yield return null;
+            yield return AssertOnlyScroll(120f, "Jump");
+            yield return AssertNothingScroll(-120f);
+            yield return AssertNothing(Keyboard.spaceKey);
+
+            yield return RestartGame();
+
+            Assert.That(_game.Input.GetBindingDisplayName(_game.Input.Jump), Is.EqualTo("滚轮上"), "重启后跳跃仍然绑在滚轮上。");
+            _game.Input.SetMode(InputMode.Gameplay);
+            CountPerformed();
+            yield return null;
+            yield return AssertOnlyScroll(120f, "Jump");
+            yield return AssertNothingScroll(-120f);
         }
 
         /// <summary>等待按键期间按 Esc:取消这次改键、界面不收起、按键不变;再按一次 Esc 才返回上一级。</summary>
@@ -551,6 +604,33 @@ namespace Shards.Tests
             {
                 var wanted = pair.Key == expected ? pair.Value + 1 : pair.Value;
                 Assert.That(_performed[pair.Key], Is.EqualTo(wanted), $"{key.path} 触发 {pair.Key} 的次数不对(期望只有 {expected})。");
+            }
+        }
+
+        /// <summary>滚一下滚轮:只有 <paramref name="expected"/> 这一个动作被触发一次。</summary>
+        private IEnumerator AssertOnlyScroll(float amount, string expected)
+        {
+            var before = new Dictionary<string, int>(_performed);
+            Set(Mouse.scroll, new Vector2(0f, amount));
+            yield return null;
+            yield return null;
+            foreach (var pair in before)
+            {
+                var wanted = pair.Key == expected ? pair.Value + 1 : pair.Value;
+                Assert.That(_performed[pair.Key], Is.EqualTo(wanted), $"滚轮 {amount} 触发 {pair.Key} 的次数不对(期望只有 {expected})。");
+            }
+        }
+
+        /// <summary>滚一下滚轮:没有任何动作被触发。</summary>
+        private IEnumerator AssertNothingScroll(float amount)
+        {
+            var before = new Dictionary<string, int>(_performed);
+            Set(Mouse.scroll, new Vector2(0f, amount));
+            yield return null;
+            yield return null;
+            foreach (var pair in before)
+            {
+                Assert.That(_performed[pair.Key], Is.EqualTo(pair.Value), $"滚轮 {amount} 不应该触发 {pair.Key}。");
             }
         }
 

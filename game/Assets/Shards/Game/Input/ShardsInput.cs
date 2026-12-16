@@ -204,15 +204,26 @@ namespace Shards.Game.Input
                 throw new ArgumentNullException(nameof(action));
             }
 
-            var name = action.GetBindingDisplayString(bindingIndex);
-            if (Localizer != null
-                && InputKeyNames.TryGetLocalizationKey(action.bindings[bindingIndex].effectivePath, out var key)
-                && Localizer.HasKey(key))
+            return Localize(action.GetBindingDisplayString(bindingIndex), action.bindings[bindingIndex].effectivePath);
+        }
+
+        /// <summary>一条按键路径的显示名(规则与绑定显示名相同);新键还没落到绑定上时用,例如冲突提示里的按键名。</summary>
+        public string GetPathDisplayName(string path)
+        {
+            return Localize(
+                InputControlPath.ToHumanReadableString(path,
+                    InputControlPath.HumanReadableStringOptions.OmitDevice | InputControlPath.HumanReadableStringOptions.UseShortNames),
+                path);
+        }
+
+        private string Localize(string fallback, string path)
+        {
+            if (Localizer != null && InputKeyNames.TryGetLocalizationKey(path, out var key) && Localizer.HasKey(key))
             {
                 return Localizer.Get(key);
             }
 
-            return name;
+            return fallback;
         }
 
         public void Dispose()

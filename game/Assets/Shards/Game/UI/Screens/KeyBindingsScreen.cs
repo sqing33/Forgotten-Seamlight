@@ -4,6 +4,7 @@ using Shards.Core.Localization;
 using Shards.Game.Input;
 using Shards.Game.Settings;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UIElements;
 
 namespace Shards.Game.UI.Screens
@@ -218,7 +219,9 @@ namespace Shards.Game.UI.Screens
             _listening = entry;
             _candidate = null;
             _operation = action.PerformInteractiveRebinding(entry.BindingIndex)
-                .WithExpectedControlType("Button")
+                // 不按控件类型过滤:滚轮上/下在输入系统里是轴而不是按钮,按"按钮"过滤会选不到。
+                .WithExpectedControlType((string)null)
+                .WithExpectedControlType((Type)null)
                 .WithControlsExcluding("<Mouse>/position")
                 .WithControlsExcluding("<Mouse>/delta")
                 .WithControlsExcluding("<Gamepad>")
@@ -230,6 +233,7 @@ namespace Shards.Game.UI.Screens
                 .WithControlsExcluding("<Keyboard>/meta")
                 .WithCancelingThrough("<Keyboard>/escape")
                 .WithMatchingEventsBeingSuppressed()
+                .OnPotentialMatch(AcceptCandidate)
                 .OnApplyBinding((operation, path) => _candidate = path)
                 .OnComplete(_ => FinishListening(true))
                 .OnCancel(_ => FinishListening(false));
@@ -243,6 +247,36 @@ namespace Shards.Game.UI.Screens
             Root.Add(_blocker);
             _noticeKey = ListeningKey;
             UpdateStatus();
+        }
+
+        /// <summary>
+        /// 候选里只接受按键:键盘键、鼠标键、滚轮上/下。其余(滚轮整体、滚轮横滚轴等)移出候选,继续等玩家按键。
+        /// </summary>
+        private static void AcceptCandidate(InputActionRebindingExtensions.RebindingOperation operation)
+        {
+            while (operation.selectedControl != null)
+            {
+                var control = operation.selectedControl;
+                if (IsAcceptable(control))
+                {
+                    operation.Complete();
+                    return;
+                }
+
+                operation.RemoveCandidate(control);
+            }
+        }
+
+        private static bool IsAcceptable(InputControl control)
+        {
+            if (control is ButtonControl)
+            {
+                return true;
+            }
+
+            // 滚轮上/下是滚动轴上的合成轴控件,单独放行;滚轮的左右横滚不放行。
+            return control.device is Mouse && control.parent != null && control.parent.name == "scroll"
+                && (control.name == "up" || control.name == "down");
         }
 
         private void AbortListening()
@@ -304,7 +338,7 @@ namespace Shards.Game.UI.Screens
 
             Ui.Text.Set(_conflictText, "settings.rebind.conflict", new LocArgs
             {
-                { "key", _bindings.DisplayName(conflicts[0]) },
+                { "key", _bindings.DisplayName(path) },
                 { "actions", string.Join("、", names) },
                 { "old", _bindings.DisplayName(entry) },
             });

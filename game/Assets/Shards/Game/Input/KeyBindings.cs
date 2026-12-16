@@ -14,7 +14,8 @@ namespace Shards.Game.Input
     /// </summary>
     /// <remarks>
     /// 存盘只记与默认不同的项;文件缺失、损坏或来自更新的版本时按默认键位启动(损坏的随即被默认覆盖,未来版本的原件保留)。
-    /// 读盘时任何一项都不会让两个动作落在同一个按键上:与别的项冲突的改动不采纳,保持默认。
+    /// 运行时改到已占用的键由界面先问玩家:替换是两项互换,取消什么都不改。
+    /// 读盘时任何一项都不会让两个动作落在同一个按键上:重复的项里没改过的让位,改过的退回默认键。
     /// </remarks>
     public sealed class KeyBindings
     {
@@ -112,6 +113,9 @@ namespace Shards.Game.Input
 
             return _input.GetBindingDisplayName(entry.Action, entry.BindingIndex);
         }
+
+        /// <summary>一条按键路径的显示名(冲突提示里写玩家刚按下的那个键)。</summary>
+        public string DisplayName(string path) => _input.GetPathDisplayName(path);
 
         /// <summary>把 <paramref name="path"/> 改到 <paramref name="entry"/> 上会与哪些项冲突(它们现在就绑在这个按键上)。</summary>
         public IReadOnlyList<Entry> FindConflicts(Entry entry, string path)

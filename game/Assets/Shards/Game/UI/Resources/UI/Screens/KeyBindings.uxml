@@ -1,8 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="KeyBindings.uss" />
     <!-- 键位设置界面(任务 6.1 的键鼠部分)。每一项由代码按可改键的绑定清单生成,文字也全部由代码按本地化键填入;
          这里只放结构,所以标题、说明、状态与冲突提示都没有写 text。 -->
     <ui:VisualElement name="rebind-scrim" class="shards-screen shards-scrim">
-        <ui:VisualElement name="rebind-panel" class="shards-panel" style="width: 1000px;">
+        <ui:VisualElement name="rebind-panel" class="shards-panel rebind-panel" style="width: 1000px;">
             <ui:Label name="rebind-title" class="shards-title" />
             <ui:Label name="rebind-hint" class="shards-text shards-text--small shards-text--dim" />
             <ui:VisualElement class="shards-divider" />
