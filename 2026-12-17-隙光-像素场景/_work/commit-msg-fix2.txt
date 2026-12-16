@@ -1,0 +1,11 @@
+fix(pixel): 收口核验缺陷——构建脚本保 .meta、测量脚本复现证据、突进逐帧八方向断言、实拍改写 _work
+
+- build-pixel-data.js:不再 rm 整目录,覆盖复制 json 保留已有 .meta;过期共享表同步清理但跳过 rooms/pixel.*
+- measure-luma.ps1:采样点/标签与 evidence/luma-bitworks.txt 一一对应,可直接复现亮度证据
+- 突进用例:补逐帧位移吸附八方向断言(容差 10°,含碰撞分离泄漏),注释与实现一致
+- CaptureTo 改写 _work/render/,交付实拍/ 回归为提交快照,跑测试不再弄脏受控文件
+- 文档:§5 重写三种 EnemySilhouettes 接入机制与去重建议;§6 更正为 29 共享 json+3 像素房间;
+  §7 披露第 2、3 波仍 SetHealth(0)、XML 无命令行/退出码(以 run-log.txt 为准)、实拍写 _work/render
+- evidence:luma-bitworks.txt 补 exit-mat 并更正「入口最亮」表述;run-log.txt 记录命令与退出码
+
+模型:qwen4-35b-a3b ｜ 工具:MiniMax Code

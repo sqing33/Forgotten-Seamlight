@@ -4,8 +4,31 @@ const path = require("path");
 const root = process.argv[2];
 const src = path.join(root, "game/Assets/StreamingAssets/Data");
 const dst = path.join(root, "game/Assets/StreamingAssets/PixelData");
-fs.rmSync(dst, { recursive: true, force: true });
+// 不清目录:只覆盖复制 json,保留已有 .meta,避免 Unity 重建时重新生成 GUID;
+// 共享 Data 已删除的表在副本里同步清掉(连 .meta),防止静默过期。
+fs.mkdirSync(dst, { recursive: true });
 fs.cpSync(src, dst, { recursive: true, filter: (p) => !p.endsWith(".meta") });
+
+function walkJson(dir, rel = "") {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const sub = rel ? rel + "/" + entry.name : entry.name;
+    if (entry.isDirectory()) out.push(...walkJson(path.join(dir, entry.name), sub));
+    else if (entry.name.endsWith(".json")) out.push(sub);
+  }
+
+  return out;
+}
+
+const srcJson = new Set(walkJson(src));
+for (const rel of walkJson(dst)) {
+  // 像素自有布局不在共享源里,不能当过期表清掉。
+  if (rel.startsWith("rooms/pixel.") || rel.startsWith("rooms\\pixel.")) continue;
+  if (!srcJson.has(rel)) {
+    fs.rmSync(path.join(dst, rel), { force: true });
+    fs.rmSync(path.join(dst, rel + ".meta"), { force: true });
+  }
+}
 
 function appendBeforeClose(file, char, entries) {
   const full = path.join(dst, file);

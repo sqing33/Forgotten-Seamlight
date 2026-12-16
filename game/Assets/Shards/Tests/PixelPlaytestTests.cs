@@ -291,14 +291,21 @@ namespace Shards.Tests
                 yield return null;
                 var now = hopper.transform.position;
                 now.y = 0f;
+                var step = Planar(now - prev);
+                if (accumulating && step.sqrMagnitude > 1e-6f)
+                {
+                    // 突进位移过位移滤镜逐帧吸附八方向;再叠一个碰撞分离的小修正(实测泄漏 ≤~8°),容差给到 10°。
+                    Assert.That(Vector3.Angle(step, PixelWorld.Snap8(step)), Is.LessThan(10f), $"突进逐帧位移应落八方向:{step}");
+                }
+
                 if (!accumulating && hopper.State == EnemyState.Attacking)
                 {
                     accumulating = true;
-                    total += now - prev;
+                    total += step;
                 }
                 else if (accumulating)
                 {
-                    total += now - prev;
+                    total += step;
                     if (hopper.State != EnemyState.Attacking) break;
                 }
 
@@ -306,7 +313,7 @@ namespace Shards.Tests
             }
 
             Assert.That(accumulating, Is.True, "前提:观察期内格跳虫应真的出手突进。");
-            // 突进距离由攻击时间线给定(lunge=3.0=两格);方向跟随瞄准,不强制八方向。
+            // 突进距离由攻击时间线给定(lunge=3.0=两格);方向跟随瞄准但逐帧被位移滤镜吸附到八方向。
             Assert.That(total.magnitude, Is.InRange(2.0f, 3.6f), $"突进应走约两格:{total}");
             Assert.That(Mathf.Abs(total.y), Is.LessThan(0.01f), "突进应在水平面上:{total}");
         }
@@ -416,8 +423,9 @@ namespace Shards.Tests
                 image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
                 image.Apply();
                 RenderTexture.active = previous;
+                // 写进 _work/render(过程产物):交付实拍/ 是随提交留存的快照副本,跑测试不再弄脏受控文件。
                 var folder = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..",
-                    "2026-12-17-隙光-像素场景", "交付实拍"));
+                    "2026-12-17-隙光-像素场景", "_work", "render"));
                 Directory.CreateDirectory(folder);
                 File.WriteAllBytes(Path.Combine(folder, fileName), image.EncodeToPNG());
                 Object.Destroy(image);
