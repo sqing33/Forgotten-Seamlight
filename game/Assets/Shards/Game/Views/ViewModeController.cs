@@ -221,6 +221,14 @@ namespace Shards.Game.Views
                 _config.Aim));
         }
 
-        private bool SubjectAlive() => _context?.Subject != null && _context.Subject.Root != null;
+        private bool SubjectAlive()
+        {
+            var subject = _context?.Subject;
+            if (subject == null) return false;
+            // 退出销毁时角色可能先于本组件被销毁；接口的 != null 不触发 Unity 的销毁判空，
+            // 直接读 Root(transform) 会抛空引用。先按 UnityEngine.Object 判活。
+            if (subject is UnityEngine.Object unity && unity == null) return false;
+            return subject.Root != null;
+        }
     }
 }

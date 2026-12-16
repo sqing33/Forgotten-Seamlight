@@ -7,8 +7,10 @@ using Shards.Core.Run;
 
 namespace Shards.Game.Boot
 {
-    /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|again|high|low|exit|crossing|crossing-stop|resume] -shardsSeed 42 -shardsPilotDir PATH
-    /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0]。门按战斗房编号,从首战清房后开始,下标从 0 起。</summary>
+    /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|again|high|low|exit|crossing|crossing-stop|resume|crossing-death|first-reenter] -shardsSeed 42 -shardsPilotDir PATH
+    /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0] [-shardsPilotFocusProbe 秒]。门按战斗房编号,从首战清房后开始,下标从 0 起。
+    /// 回放专用焦点探测：到时调用产品自身的 OnApplicationFocus(false) 触发失焦暂停，用于截取暂停页并验证驱动点继续。
+    /// crossing-death 在首层保留无敌、进入第二层后解除无敌并阵亡,验证死亡结算与再来一局回到首层;first-reenter 从主菜单新开样局重进首层并清房领奖。</summary>
     public sealed class JourneyPilotOptions
     {
         public string Mode { get; private set; }
@@ -16,7 +18,9 @@ namespace Shards.Game.Boot
         public string Directory { get; private set; }
         public int Timeout { get; private set; }
         public bool God { get; private set; }
-        public bool IsCrossingMode => Mode == "crossing" || Mode == "crossing-stop" || Mode == "resume";
+        public float FocusProbeAt { get; private set; } = -1f;
+        public bool IsCrossingMode => Mode == "crossing" || Mode == "crossing-stop" || Mode == "resume"
+            || Mode == "crossing-death" || Mode == "first-reenter";
         private readonly List<int> _doors = new List<int>();
 
         public static JourneyPilotOptions Parse(IReadOnlyList<string> args)
@@ -28,10 +32,10 @@ namespace Shards.Game.Boot
             var god = LaunchOptions.HasFlag(args, "-shardsGod");
             switch (mode)
             {
-                case "again": case "defend": case "exit": case "two": case "death": case "abandon":
+                case "again": case "defend": case "exit": case "two": case "death": case "abandon": case "first-reenter":
                     if (god) throw new ArgumentException("-shardsGod conflicts with " + mode);
                     break;
-                case "full": case "high": case "low": case "crossing": case "crossing-stop": case "resume": break;
+                case "full": case "high": case "low": case "crossing": case "crossing-stop": case "resume": case "crossing-death": break;
 #if UNITY_EDITOR
                 case "leave": break;
 #endif
@@ -45,7 +49,14 @@ namespace Shards.Game.Boot
             var timeout = LaunchOptions.HasFlag(args, "-shardsTimeout") ? LaunchOptions.GetValue(args, "-shardsTimeout") : "600";
             if (!int.TryParse(timeout, NumberStyles.None, CultureInfo.InvariantCulture, out var seconds) || seconds < 1)
                 throw new ArgumentException("Invalid -shardsTimeout (seconds)");
-            var options = new JourneyPilotOptions { FixedStep = LaunchOptions.HasFlag(args, "-shardsFixedStep"), Mode = mode, Directory = Path.GetFullPath(path), God = god, Timeout = seconds };
+            float focusProbe = -1f;
+            if (LaunchOptions.HasFlag(args, "-shardsPilotFocusProbe"))
+            {
+                var probeText = LaunchOptions.GetValue(args, "-shardsPilotFocusProbe");
+                if (!float.TryParse(probeText, NumberStyles.Float, CultureInfo.InvariantCulture, out focusProbe) || focusProbe <= 0f)
+                    throw new ArgumentException("Invalid -shardsPilotFocusProbe (seconds)");
+            }
+            var options = new JourneyPilotOptions { FixedStep = LaunchOptions.HasFlag(args, "-shardsFixedStep"), Mode = mode, Directory = Path.GetFullPath(path), God = god, Timeout = seconds, FocusProbeAt = focusProbe };
             if (LaunchOptions.HasFlag(args, "-shardsDoors"))
             {
                 foreach (var token in (LaunchOptions.GetValue(args, "-shardsDoors") ?? "").Split(','))

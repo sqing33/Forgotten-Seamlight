@@ -39,7 +39,10 @@ namespace Shards.Game.Boot
         private bool _restarting, _restarted;
         private double _start;
         private bool _previousBackground;
+        private InputSettings.BackgroundBehavior _previousBackgroundBehavior;
         private float _previousStep;
+        private bool _unfocused, _godReleased, _focusProbeDone;
+        private float _deathRestartAt = -1f;
 
         public static void Install(GameBootstrap boot)
         {
@@ -79,6 +82,12 @@ namespace Shards.Game.Boot
             // 仅在显式回放对照中统一每次输入的游戏时步。真人和压力测量使用真实时钟。
             if (options.FixedStep) Time.captureDeltaTime = 1f / 60f;
             Application.runInBackground = true;
+            if (!_fixture)
+            {
+                // 仅回放进程：窗口失焦时虚拟键鼠仍继续驱动游戏，供驱动点“继续”走出产品自身的失焦暂停。
+                _previousBackgroundBehavior = InputSystem.settings.backgroundBehavior;
+                InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            }
             StartRecording();
             _keyboard = InputSystem.AddDevice<Keyboard>();
             _mouse = InputSystem.AddDevice<Mouse>();
@@ -119,12 +128,45 @@ namespace Shards.Game.Boot
         {
             if (_clickStage > 0)
             {
+                if (_clickStage == 3)
+                {
+                    _clickStage = 0;
+                    var button = _clickButton;
+                    _clickButton = null;
+                    if (button != null && button.panel != null)
+                    {
+                        using (var submit = NavigationSubmitEvent.GetPooled())
+                        {
+                            submit.target = button;
+                            button.SendEvent(submit);
+                        }
+                    }
+                    return;
+                }
                 _pointer.position = _clickPoint;
                 if (_clickStage == 2) _pointer = _pointer.WithButton(MouseButton.Left);
                 _clickStage--;
                 return;
             }
-            if (!_fixture && !Application.isFocused) return; // 保持失焦暂停；重新聚焦后仍要点继续。
+            if (!_fixture && _options.FocusProbeAt > 0f && !_focusProbeDone && Elapsed >= _options.FocusProbeAt)
+            {
+                _focusProbeDone = true;
+                Log($"focus probe: OnApplicationFocus(false) at={Elapsed:F3}");
+                _boot.SendMessage("OnApplicationFocus", false);
+            }
+            if (!_fixture)
+            {
+                // 产品行为不变：失焦仍由游戏自动暂停并停在暂停页；驱动继续运行并点“继续”恢复回放。
+                if (!Application.isFocused)
+                {
+                    if (!_unfocused) { _unfocused = true; Log("focus lost: driver keeps running and resumes from pause"); }
+                }
+                else if (_unfocused)
+                {
+                    _unfocused = false;
+                    Log("focus regained");
+                }
+            }
             if (_boot.Flow.Current == FlowStateId.MainMenu)
             {
                 if (_options.Mode == "exit") Click("main-exit");
@@ -138,16 +180,36 @@ namespace Shards.Game.Boot
                 if (_returning || Ready("results-menu") == null) return;
                 var expected = _options.Mode switch
                 {
-                    "death" => RunOutcome.Death,
+                    "death" or "crossing-death" => RunOutcome.Death,
                     "two" or "abandon" or "again" => RunOutcome.Abandoned,
                     _ => RunOutcome.Victory,
                 };
                 if (_run?.Result?.Outcome != expected || (_options.Mode == "two" && !_twoComplete)
-                    || (_options.Mode == "death" && !_hurt) || ((_options.Mode == "abandon" || _options.Mode == "again") && !_cancelled))
+                    || ((_options.Mode == "death" || _options.Mode == "crossing-death") && !_hurt)
+                    || ((_options.Mode == "abandon" || _options.Mode == "again") && !_cancelled))
                     throw new InvalidOperationException($"Unexpected result: {_run?.Outcome}, expected {expected}");
                 if ((_options.Mode == "crossing" || _options.Mode == "resume")
                     && (!_run.IsCrossing || _run.History.Count != 18 || _run.CurrentRoom.Layer != 2))
                     throw new InvalidOperationException($"Crossing result incomplete: rooms={_run.History.Count} layer={_run.CurrentRoom.Layer}");
+                if (_options.Mode == "crossing-death"
+                    && (!_run.IsCrossing || _run.CurrentRoom.Layer != 2 || _run.History.Count < 10))
+                    throw new InvalidOperationException($"Crossing death incomplete: crossing={_run.IsCrossing} rooms={_run.History.Count} layer={_run.CurrentRoom.Layer}");
+                if (!_resultsShot)
+                {
+                    _resultsShot = true;
+                    Picture("results");
+                    return;
+                }
+                if (_options.Mode == "crossing-death" && !_restarted)
+                {
+                    if (!_restarting && Click("results-again"))
+                    {
+                        Log($"results-again after death seed={_run.Seed} room={_run.CurrentRoom.RoomIndex} layer={_run.CurrentRoom.Layer} {Loadout()}");
+                        _restarting = true;
+                        DetachRun();
+                    }
+                    return;
+                }
                 if (_options.Mode == "again" && !_restarted)
                 {
                     if (!_restarting && Click("results-again"))
@@ -161,6 +223,17 @@ namespace Shards.Game.Boot
                 return;
             }
             if (_run == null || _run.IsEnded) return;
+            if (_options.Mode == "crossing-death" && _restarted)
+            {
+                if (_deathRestartAt < 0f && Journey.InControl && _run.CurrentRoom.Layer == 1 && _run.CurrentRoom.RoomIndex == 0)
+                {
+                    _deathRestartAt = Time.unscaledTime;
+                    Log($"restart entered layer={_run.CurrentRoom.Layer} room={_run.CurrentRoom.RoomIndex} seed={_run.Seed} {Loadout()}");
+                }
+                if (_deathRestartAt >= 0f && Time.unscaledTime - _deathRestartAt >= 0.6f)
+                    Complete(true, $"crossing-death restarted seed={_run.Seed} layer={_run.CurrentRoom.Layer} room={_run.CurrentRoom.RoomIndex} {Loadout()}");
+                return;
+            }
             if (_options.Mode == "leave" && Step == 2 && Journey.InControl)
             {
                 Complete(_cancelled, "unclaimed: cancel then confirm");
@@ -188,6 +261,12 @@ namespace Shards.Game.Boot
                 else if (_run.Reward?.HasUnclaimed == true) Loot();
                 return;
             }
+            if (_options.Mode == "first-reenter" && _run.CurrentRoom.RoomIndex == 1
+                && _run.Phase == RunPhase.RoomCleared && _run.Reward != null && _run.Reward.PicksTaken >= 1)
+            {
+                Complete(true, $"first-reenter layer={_run.CurrentRoom.Layer} room={_run.CurrentRoom.RoomIndex} seed={_run.Seed} {Loadout()}");
+                return;
+            }
             if (_boot.Input.Mode != InputMode.Gameplay || !Player || !Player.Controller.enabled
                 || Journey.Room == null || _boot.Transitions.IsRunning) return;
             if (abandon || (_options.Mode == "two" && Step == 1 && !_pausedOnce && _boot.Enemies.AliveCount > 0))
@@ -204,7 +283,8 @@ namespace Shards.Game.Boot
         }
 
         private string MainButton() => _options.Mode == "resume" ? "main-continue"
-            : (_options.Mode == "crossing" || _options.Mode == "crossing-stop" ? "main-crossing" : "main-start");
+            : (_options.Mode == "crossing" || _options.Mode == "crossing-stop"
+                || _options.Mode == "crossing-death" || _options.Mode == "first-reenter" ? "main-crossing" : "main-start");
 
         private void Loot()
         {
@@ -227,6 +307,8 @@ namespace Shards.Game.Boot
         }
 
         private Vector2 _clickPoint;
+        private Button _clickButton;
+        private bool _resultsShot;
         private bool Click(string name)
         {
             if (Time.unscaledTime < _nextClick) return false;
@@ -244,6 +326,17 @@ namespace Shards.Game.Boot
             }
             _clickName = name;
             if (name.StartsWith("loot-", StringComparison.Ordinal)) _clickDetail = ChoiceDetail(name);
+            if (!_fixture && !Application.isFocused)
+            {
+                // 窗口失焦时 UI Toolkit 会忽略指针输入；回放驱动先留一帧截图，再向同一按钮发送提交事件。
+                // 按钮与处理逻辑仍是产品界面，失焦自动暂停与“聚焦仍暂停”不变。
+                Log($"click {name} unfocused at={center}");
+                Picture(name);
+                _clickButton = button;
+                _clickStage = 3; // 下一帧提交，保证本帧末拍到的仍是点击前的界面（如暂停页）。
+                _nextClick = Time.unscaledTime + 0.28f;
+                return true;
+            }
             _pointer.position = _clickPoint = ToScreen(center);
             _clickStage = 2; // 移入、按下、松开分三帧，禁止直接调用按钮委托。
             _nextClick = Time.unscaledTime + 0.28f;
@@ -288,6 +381,7 @@ namespace Shards.Game.Boot
             if (_keyboard != null && _keyboard.added) InputSystem.RemoveDevice(_keyboard);
             if (_mouse != null && _mouse.added) InputSystem.RemoveDevice(_mouse);
             if (_options.FixedStep) Time.captureDeltaTime = _previousStep;
+            if (!_fixture) InputSystem.settings.backgroundBehavior = _previousBackgroundBehavior;
             Application.runInBackground = _previousBackground;
         }
     }

@@ -31,8 +31,9 @@ namespace Shards.Game.Boot
             }
             var distance = Flat(enemy.Position - Player.Position).magnitude;
             var two = _options.Mode == "two" && Step == 2;
+            var awaitingDeath = _options.Mode == "death" || (_options.Mode == "crossing-death" && _run.CurrentRoom.Layer >= 2);
             LookAt(enemy.Center);
-            if (_options.Mode == "death" || (two && !_hurt))
+            if (awaitingDeath || (two && !_hurt))
             {
                 // 先接近到敌人自己的攻击范围,站定等待真实攻击命中。远程敌人有最小射程。
                 if (blocked || distance > 6f) WalkTo(enemy.Position);
