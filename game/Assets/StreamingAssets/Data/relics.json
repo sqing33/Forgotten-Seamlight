@@ -52,5 +52,23 @@
     "tags": ["tag.frost"],
     "behavior": "relic.rime_cloak",
     "values": { "radius": 4, "freezeStacks": 2 }
+  },
+  {
+    "id": "relic.last_stand",
+    "nameKey": "relic.last_stand.name",
+    "descKey": "relic.last_stand.desc",
+    "rarity": "rare",
+    "tags": ["tag.fire"],
+    "behavior": "relic.last_stand",
+    "values": { "healthThreshold": 0.4, "damageBonus": 0.3 }
+  },
+  {
+    "id": "relic.frost_shield",
+    "nameKey": "relic.frost_shield.name",
+    "descKey": "relic.frost_shield.desc",
+    "rarity": "rare",
+    "tags": ["tag.frost"],
+    "behavior": "relic.frost_shield",
+    "values": { "damageReduction": 0.15 }
   }
 ]

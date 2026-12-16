@@ -621,6 +621,62 @@ namespace Shards.Core.Build
         }
     }
 
+    /// <summary>
+    /// 背水:生命不高于生命上限的一定比例时,造成的直接伤害提高;高于这个比例时不生效。
+    /// 数值:healthThreshold(生命占生命上限的比例)、damageBonus。
+    /// </summary>
+    public sealed class LastStandRelicBehavior : RelicBehavior
+    {
+        public const string BehaviorId = "relic.last_stand";
+
+        public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            ItemValues.RequireFraction(def, issues, "healthThreshold");
+            ItemValues.RequirePositive(def, issues, "damageBonus");
+        }
+
+        public override void Activate(RelicContext context)
+        {
+            CombatUnit player = context.Player;
+            float threshold = context.Value("healthThreshold");
+            float bonus = context.Value("damageBonus");
+            context.Effects.Subscribe<DamageStageEvent>(evt =>
+            {
+                HitRequest hit = evt.Context.Hit;
+                if (evt.Stage != DamageStage.Attacker || !ReferenceEquals(hit.Attacker, player)
+                    || hit.Kind == AttackKind.Status || hit.Kind == AttackKind.Environment)
+                {
+                    return;
+                }
+
+                // 按命中那一刻的生命结算:阈值随生命上限变化,不随获得遗物的时刻变化。
+                if (player.Health <= player.MaxHealth * threshold)
+                {
+                    evt.Context.Amount *= 1f + bonus;
+                }
+            });
+        }
+    }
+
+    /// <summary>
+    /// 霜盾:角色受到的伤害按比例降低(对所有来源的伤害生效,包括状态的持续伤害)。
+    /// 数值:damageReduction。
+    /// </summary>
+    public sealed class FrostShieldRelicBehavior : RelicBehavior
+    {
+        public const string BehaviorId = "relic.frost_shield";
+
+        public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            ItemValues.RequireFraction(def, issues, "damageReduction");
+        }
+
+        public override void Activate(RelicContext context)
+        {
+            context.Effects.AddModifier(context.Player.Stats, StatIds.DamageTaken, ModifierKind.Multiply, 1f - context.Value("damageReduction"));
+        }
+    }
+
     /// <summary>共鸣行为类的基类。</summary>
     public abstract class ResonanceBehavior : IResonanceBehavior
     {
@@ -781,6 +837,8 @@ namespace Shards.Core.Build
             registry.Register<IRelicBehavior>(SewingKitRelicBehavior.BehaviorId, () => new SewingKitRelicBehavior());
             registry.Register<IRelicBehavior>(RiposteBadgeRelicBehavior.BehaviorId, () => new RiposteBadgeRelicBehavior());
             registry.Register<IRelicBehavior>(RimeCloakRelicBehavior.BehaviorId, () => new RimeCloakRelicBehavior());
+            registry.Register<IRelicBehavior>(LastStandRelicBehavior.BehaviorId, () => new LastStandRelicBehavior());
+            registry.Register<IRelicBehavior>(FrostShieldRelicBehavior.BehaviorId, () => new FrostShieldRelicBehavior());
 
             registry.Register<IResonanceBehavior>(FireResonanceBehavior.BehaviorId, () => new FireResonanceBehavior());
             registry.Register<IResonanceBehavior>(FrostResonanceBehavior.BehaviorId, () => new FrostResonanceBehavior());
