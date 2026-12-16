@@ -196,6 +196,7 @@ namespace Shards.Tests
                                     RenderProbe.MaxChannelDifference(color, shown.At(x,y)) > 55) red++;
                             }
                             Assert.That(red, Is.GreaterThan(900), id);
+                            if (ink == null) CheckGrassRing(room, frame, center);
                         });
                         warnings.ClearAll();
                     }
@@ -207,6 +208,31 @@ namespace Shards.Tests
                 AudioListener.volume = volume;
                 QualitySettings.renderPipeline = previous;
             }
+        }
+
+        private static void CheckGrassRing(Room room, RenderProbe.Frame frame, Vector3 center)
+        {
+            Assert.That(frame.Camera.orthographic, Is.True);
+            var grass = room.PropRoot.GetComponentsInChildren<MeshRenderer>()
+                .Single(r => r.name == "Wind Grass" && r.bounds.Contains(center + Vector3.up * 0.018f));
+            Assert.That(grass.bounds.size.x, Is.GreaterThan(2.3f), "前提：整圈位于草丛覆盖范围内");
+            int visible = 0;
+            for (int angle = 0; angle < 360; angle += 5)
+            {
+                var direction = Quaternion.Euler(0, angle, 0) * Vector3.forward;
+                // 低档管线按像素加宽外描边，在红色带内沿径向取样，每个方向只计一次。
+                for (int cm = 102; cm <= 108; cm++)
+                {
+                    var pixel = frame.PixelOf(center + direction * (cm * 0.01f));
+                    var c = frame.At(pixel.x, pixel.y);
+                    if (c.r <= 160 || c.g >= 100 || c.b >= 100) continue;
+                    visible++;
+                    break;
+                }
+            }
+            Debug.Log($"[RoomKit] grass ring={visible}/72");
+            Assert.That(visible, Is.AtLeast(70), "草叶不能切断贴地危险圈");
+            Assert.That(grass.bounds.max.y, Is.LessThan(room.FloorHeight + ReadabilityKit.GroundLift));
         }
 
         private static void Save(string name, RenderProbe.Frame frame)
