@@ -77,12 +77,22 @@ namespace Shards.Editor.Characters
     /// </summary>
     public sealed class CharacterPackSpec
     {
+        /// <summary>这套资源的标识:与运行时可选角色表 <see cref="PlayableCharacters"/> 里的 id 一致。</summary>
+        public string Id;
+
         public string DisplayName;
 
         /// <summary>资源所在的目录(以 Assets/ 开头)。目录下的模型与贴图都按这份说明导入。</summary>
         public string Folder;
 
         public string CharacterModelPath;
+
+        /// <summary>
+        /// 动画来自哪个模型文件;留空表示用 <see cref="CharacterModelPath"/> 自己的动画。
+        /// 指向另一个模型时:角色模型只导入骨架、不导入动画,生成器把这里的剪辑复制一份并按她的骨骼长度改写
+        /// (见 <see cref="CharacterRigGenerator"/>)。
+        /// </summary>
+        public string ClipSourcePath;
 
         public string BodyPalettePath;
 
@@ -97,6 +107,9 @@ namespace Shards.Editor.Characters
 
         /// <summary>跑动剪辑按原速播放时对应的移动速度(米/秒)。</summary>
         public float RunCycleSpeed = 5f;
+
+        /// <summary>脸离脚底的高度(米);0 表示按身高推算(见 <see cref="Shards.Game.Player.PlayerAvatar"/>)。</summary>
+        public float FaceHeight;
 
         /// <summary>抹平水平位移时处理的骨骼(带着整个身体移动的那几根)。</summary>
         public List<string> InPlaceBones = new List<string>();
@@ -115,6 +128,9 @@ namespace Shards.Editor.Characters
 
         public List<HeldPropImportSpec> Props = new List<HeldPropImportSpec>();
 
+        /// <summary>生成的绑定数据在 Resources 下的路径(见 <see cref="CharacterRigGenerator.RigAssetPath"/>)。</summary>
+        public string RigResourcePath;
+
         /// <summary>
         /// 要导入的剪辑(按剪辑名去重,顺序同动作表):模型文件里的动画远多于用到的,只有这些会被导入。
         /// 多个动作可以共用一段剪辑。
@@ -130,6 +146,10 @@ namespace Shards.Editor.Characters
         public bool Owns(string assetPath) => assetPath.Replace('\\', '/').StartsWith(Folder + "/", System.StringComparison.Ordinal);
 
         public bool IsCharacterModel(string assetPath) => assetPath.Replace('\\', '/') == CharacterModelPath;
+
+        /// <summary>动画是否来自另一个模型文件。</summary>
+        public bool HasExternalClipSource => !string.IsNullOrEmpty(ClipSourcePath)
+            && ClipSourcePath.Replace('\\', '/') != CharacterModelPath.Replace('\\', '/');
     }
 
     /// <summary>登记在案的角色资源。</summary>
@@ -140,8 +160,15 @@ namespace Shards.Editor.Characters
 
         public static IEnumerable<CharacterPackSpec> All
         {
-            get { yield return KayKitAdventurers.Spec; }
+            get
+            {
+                yield return KayKitAdventurers.Spec;
+                yield return CloakWoman.Spec;
+            }
         }
+
+        /// <summary>按标识找一套资源;没有登记过这个标识时返回空。</summary>
+        public static CharacterPackSpec Find(string id) => All.FirstOrDefault(pack => pack.Id == id);
 
         public static CharacterPackSpec FindOwner(string assetPath) => All.FirstOrDefault(pack => pack.Owns(assetPath));
     }

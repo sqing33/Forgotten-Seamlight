@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-16 19:17:18Z" end-time="2026-12-16 19:17:24Z" duration="5.8665923">
+  <test-suite type="TestSuite" id="1504" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="420" result="Passed" start-time="2026-12-16 19:17:18Z" end-time="2026-12-16 19:17:24Z" duration="5.866592" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1505" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="420" result="Passed" start-time="2026-12-16 19:17:18Z" end-time="2026-12-16 19:17:24Z" duration="5.858905" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="46460" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2003" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="420" result="Passed" start-time="2026-12-16 19:17:18Z" end-time="2026-12-16 19:17:24Z" duration="5.845618" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2004" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="420" result="Passed" start-time="2026-12-16 19:17:18Z" end-time="2026-12-16 19:17:24Z" duration="5.843707" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1761" name="PlayableCharacterTests" fullname="Shards.Tests.PlayableCharacterTests" classname="Shards.Tests.PlayableCharacterTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-16 19:17:18Z" end-time="2026-12-16 19:17:24Z" duration="5.839424" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1762" name="CloakWoman_MovesAndStrikes_InRealGameplay" fullname="Shards.Tests.PlayableCharacterTests.CloakWoman_MovesAndStrikes_InRealGameplay" methodname="CloakWoman_MovesAndStrikes_InRealGameplay" classname="Shards.Tests.PlayableCharacterTests" runstate="Runnable" seed="1234856038" result="Passed" start-time="2026-12-16 19:17:18Z" end-time="2026-12-16 19:17:21Z" duration="2.460864" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 截图:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-bdb0c0fd\2026-12-17-隙光-披风女子\evidence\cloak-woman-running.png
+[Shards][Test] cloak-woman:0.6 秒移动 3.91 米;位移与镜头前方夹角 0.0 度,朝向标记与位移夹角 2.9 度,脚尖与位移夹角 0.0 度。
+[Shards][Test] cloak-woman:站立时身体最低点 -0.006 米,最高点 1.610 米(绑定数据记的身高 1.680 米)。
+[Shards][Test] 截图:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-bdb0c0fd\2026-12-17-隙光-披风女子\evidence\cloak-woman-standing.png
+[Shards][Test] cloak-woman:躯干处的像素与去掉角色时的差值 134。
+[Shards][Test] cloak-woman:近战命中 1 次,假人失去 20.0 点生命,右手挂点最远离开待机位置 0.21 米。
+[Shards][Test] 截图:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-bdb0c0fd\2026-12-17-隙光-披风女子\evidence\cloak-woman-attack.png
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1767" name="CommandLine_ReadsTheCharacterArgument" fullname="Shards.Tests.PlayableCharacterTests.CommandLine_ReadsTheCharacterArgument" methodname="CommandLine_ReadsTheCharacterArgument" classname="Shards.Tests.PlayableCharacterTests" runstate="Runnable" seed="1979993996" result="Passed" start-time="2026-12-16 19:17:21Z" end-time="2026-12-16 19:17:21Z" duration="0.426665" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1763" name="Knight_MovesAndStrikes_InRealGameplay" fullname="Shards.Tests.PlayableCharacterTests.Knight_MovesAndStrikes_InRealGameplay" methodname="Knight_MovesAndStrikes_InRealGameplay" classname="Shards.Tests.PlayableCharacterTests" runstate="Runnable" seed="1800508650" result="Passed" start-time="2026-12-16 19:17:21Z" end-time="2026-12-16 19:17:22Z" duration="0.830730" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 截图:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-bdb0c0fd\2026-12-17-隙光-披风女子\evidence\knight-running.png
+[Shards][Test] knight:0.6 秒移动 3.91 米;位移与镜头前方夹角 0.0 度,朝向标记与位移夹角 0.8 度,脚尖与位移夹角 0.0 度。
+[Shards][Test] knight:站立时身体最低点 0.000 米,最高点 1.677 米(绑定数据记的身高 1.700 米)。
+[Shards][Test] 截图:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-bdb0c0fd\2026-12-17-隙光-披风女子\evidence\knight-standing.png
+[Shards][Test] knight:躯干处的像素与去掉角色时的差值 70。
+[Shards][Test] knight:近战命中 1 次,假人失去 20.0 点生命,右手挂点最远离开待机位置 0.24 米。
+[Shards][Test] 截图:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-bdb0c0fd\2026-12-17-隙光-披风女子\evidence\knight-attack.png
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1768" name="SelectingAnUnknownCharacter_KeepsTheDefaultWithAWarning" fullname="Shards.Tests.PlayableCharacterTests.SelectingAnUnknownCharacter_KeepsTheDefaultWithAWarning" methodname="SelectingAnUnknownCharacter_KeepsTheDefaultWithAWarning" classname="Shards.Tests.PlayableCharacterTests" runstate="Runnable" seed="370111811" result="Passed" start-time="2026-12-16 19:17:22Z" end-time="2026-12-16 19:17:22Z" duration="0.431776" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 没有名为 nobody 的可选角色,用默认角色 knight。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1766" name="SelectingCloakWoman_LoadsHerRig_OrFallsBackToKnightWithAWarning" fullname="Shards.Tests.PlayableCharacterTests.SelectingCloakWoman_LoadsHerRig_OrFallsBackToKnightWithAWarning" methodname="SelectingCloakWoman_LoadsHerRig_OrFallsBackToKnightWithAWarning" classname="Shards.Tests.PlayableCharacterTests" runstate="Runnable" seed="419185389" result="Passed" start-time="2026-12-16 19:17:22Z" end-time="2026-12-16 19:17:23Z" duration="0.537287" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1765" name="Showcase_PosesTheCloakWoman_AndSpins" fullname="Shards.Tests.PlayableCharacterTests.Showcase_PosesTheCloakWoman_AndSpins" methodname="Showcase_PosesTheCloakWoman_AndSpins" classname="Shards.Tests.PlayableCharacterTests" runstate="Runnable" seed="186033550" result="Passed" start-time="2026-12-16 19:17:23Z" end-time="2026-12-16 19:17:23Z" duration="0.563469" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 展示台 cloak-woman:一秒转了 90.0 度,待机动作播到 1.00 秒。
+[Shards][Test] 截图:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-bdb0c0fd\2026-12-17-隙光-披风女子\evidence\cloak-woman-showcase.png
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1764" name="Showcase_PosesTheKnight_AndSpins" fullname="Shards.Tests.PlayableCharacterTests.Showcase_PosesTheKnight_AndSpins" methodname="Showcase_PosesTheKnight_AndSpins" classname="Shards.Tests.PlayableCharacterTests" runstate="Runnable" seed="1505877207" result="Passed" start-time="2026-12-16 19:17:23Z" end-time="2026-12-16 19:17:24Z" duration="0.574696" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 展示台 knight:一秒转了 90.0 度,待机动作播到 1.00 秒。
+[Shards][Test] 截图:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-bdb0c0fd\2026-12-17-隙光-披风女子\evidence\knight-showcase.png
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

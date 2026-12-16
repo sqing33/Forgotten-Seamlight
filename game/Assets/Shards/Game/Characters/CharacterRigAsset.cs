@@ -68,6 +68,9 @@ namespace Shards.Game.Characters
         /// <summary>玩家角色的绑定数据在 Resources 下的路径。</summary>
         public const string PlayerResourcePath = "Characters/PlayerRig";
 
+        /// <summary>披风女子的绑定数据在 Resources 下的路径。</summary>
+        public const string CloakWomanResourcePath = "Characters/CloakWomanRig";
+
         /// <summary>这套资源的名字(只用于日志)。</summary>
         public string DisplayName;
 
@@ -81,6 +84,11 @@ namespace Shards.Game.Characters
 
         /// <summary>跑动剪辑按原速播放时对应的移动速度(米/秒);实际播放速度按角色的移动速度成比例调整。</summary>
         public float RunCycleSpeed = 5f;
+
+        /// <summary>
+        /// 脸离脚底的高度(米)。0 表示不指定,沿用按身高推算的公式(见 <see cref="Shards.Game.Player.PlayerAvatar"/>)。
+        /// </summary>
+        public float FaceHeight;
 
         /// <summary>角色模型的身高(米),用于校验。</summary>
         public float Height;
@@ -136,7 +144,10 @@ namespace Shards.Game.Characters
             return null;
         }
 
+        /// <summary>按资源路径读出绑定数据;没有生成过时返回空。</summary>
+        public static CharacterRigAsset Load(string resourcePath) => Resources.Load<CharacterRigAsset>(resourcePath);
+
         /// <summary>读出玩家角色的绑定数据;没有生成过时返回空。</summary>
-        public static CharacterRigAsset LoadPlayer() => Resources.Load<CharacterRigAsset>(PlayerResourcePath);
+        public static CharacterRigAsset LoadPlayer() => Load(PlayerResourcePath);
     }
 }
