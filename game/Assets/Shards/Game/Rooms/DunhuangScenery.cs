@@ -18,40 +18,45 @@ namespace Shards.Game.Rooms
         // ---- 矿物颜料色表 ----
         private static Color Rgb(byte r, byte g, byte b) => new Color32(r, g, b, 255);
 
-        private static readonly Color Plaster = Rgb(240, 232, 210);
+        private static readonly Color Plaster = Rgb(247, 241, 224);
         private static readonly Color ShadowIndigo = Rgb(120, 128, 178);
-        private static readonly Color GroundPigment = Rgb(198, 164, 118);
-        private static readonly Color GroundWash = Rgb(166, 132, 92);
-        private static readonly Color GroundWear = Rgb(146, 112, 78);
-        private static readonly Color WallPigment = Rgb(214, 196, 160);
-        private static readonly Color WallWash = Rgb(184, 166, 128);
-        private static readonly Color WallTop = Rgb(230, 216, 184);
-        private static readonly Color BrickUnder = Rgb(150, 112, 84);
-        private static readonly Color StelePigment = Rgb(88, 116, 150);
-        private static readonly Color SteleWash = Rgb(64, 92, 126);
-        private static readonly Color TerracePigment = Rgb(116, 148, 94);
-        private static readonly Color TerraceWash = Rgb(92, 124, 74);
-        private static readonly Color TerraceTop = Rgb(150, 178, 116);
-        private static readonly Color PathPigment = Rgb(206, 188, 152);
-        private static readonly Color PathWash = Rgb(178, 158, 122);
-        private static readonly Color RibbonAzurite = Rgb(66, 104, 156);
-        private static readonly Color RibbonCinnabar = Rgb(176, 72, 54);
-        private static readonly Color RibbonMalachite = Rgb(100, 140, 86);
-        private static readonly Color RibbonGold = Rgb(212, 166, 84);
-        private static readonly Color CloudWhite = Rgb(238, 230, 208);
-        private static readonly Color BandAzurite = Rgb(56, 94, 140);
-        private static readonly Color BandMalachite = Rgb(94, 132, 78);
-        private static readonly Color BandCinnabar = Rgb(168, 64, 48);
-        private static readonly Color BandOchre = Rgb(204, 156, 72);
-        private static readonly Color BandWhite = Rgb(236, 228, 206);
-        private static readonly Color HaloGold = Rgb(222, 176, 92);
-        private static readonly Color NicheRed = Rgb(158, 58, 44);
+
+        // 核验实测旧色表偏暗(场景最亮像素仅 126-128/255):整表上调,阴影色由靛蓝改暖灰,
+        // 只动敦煌自己的色表与配方,不碰共享着色器。
+        private static readonly Color ShadowWarm = Rgb(206, 197, 176);
+        private static readonly Color GroundPigment = Rgb(214, 182, 134);
+        private static readonly Color GroundWash = Rgb(188, 154, 110);
+        private static readonly Color GroundWear = Rgb(170, 134, 98);
+        private static readonly Color WallPigment = Rgb(235, 221, 188);
+        private static readonly Color WallWash = Rgb(208, 190, 150);
+        private static readonly Color WallTop = Rgb(247, 239, 216);
+        private static readonly Color BrickUnder = Rgb(174, 134, 102);
+        private static readonly Color StelePigment = Rgb(110, 140, 174);
+        private static readonly Color SteleWash = Rgb(86, 114, 150);
+        private static readonly Color TerracePigment = Rgb(140, 172, 112);
+        private static readonly Color TerraceWash = Rgb(114, 146, 90);
+        private static readonly Color TerraceTop = Rgb(192, 216, 154);
+        private static readonly Color PathPigment = Rgb(227, 211, 176);
+        private static readonly Color PathWash = Rgb(200, 180, 144);
+        private static readonly Color RibbonAzurite = Rgb(86, 124, 174);
+        private static readonly Color RibbonCinnabar = Rgb(198, 88, 66);
+        private static readonly Color RibbonMalachite = Rgb(120, 158, 104);
+        private static readonly Color RibbonGold = Rgb(230, 186, 102);
+        private static readonly Color CloudWhite = Rgb(249, 245, 233);
+        private static readonly Color BandAzurite = Rgb(74, 112, 158);
+        private static readonly Color BandMalachite = Rgb(112, 150, 96);
+        private static readonly Color BandCinnabar = Rgb(188, 78, 60);
+        private static readonly Color BandOchre = Rgb(222, 174, 88);
+        private static readonly Color BandWhite = Rgb(247, 241, 223);
+        private static readonly Color HaloGold = Rgb(240, 196, 110);
+        private static readonly Color NicheRed = Rgb(180, 72, 56);
 
         private readonly Dictionary<MeshRenderer, Material> _originals = new Dictionary<MeshRenderer, Material>();
         private readonly List<Object> _owned = new List<Object>();
         private readonly Dictionary<string, Material> _decoCache = new Dictionary<string, Material>();
         private readonly Material _oldSky = RenderSettings.skybox;
         private readonly Material _sky;
+        private Light _light;
         private GameObject _root = new GameObject("Dunhuang Scenery");
         private readonly Transform _pastoral;
         private readonly Mural _mural = new Mural();
@@ -103,6 +108,15 @@ namespace Shards.Game.Rooms
                 _sky.SetColor("_CloudShadeColor", Rgb(208, 198, 178));
                 _sky.SetFloat("_CloudCoverage", 0.3f);
                 RenderSettings.skybox = _sky;
+
+                // 敦煌自己的补光:暖向光提亮矿物色,随布景一起销毁,不留场景状态。
+                _light = new GameObject("Dunhuang Light").AddComponent<Light>();
+                _light.transform.SetParent(_root.transform, false);
+                _light.type = LightType.Directional;
+                _light.color = new Color(1f, 0.96f, 0.88f);
+                _light.intensity = 0.55f;
+                _light.shadows = LightShadows.Soft;
+                _light.transform.rotation = Quaternion.Euler(52f, -35f, 0f);
             }
             catch
             {
@@ -123,9 +137,9 @@ namespace Shards.Game.Rooms
                 ColorVariation = 0.8f,
                 WashScale = 5f,
                 WashStrength = 0.16f,
-                ShadowTint = ShadowIndigo,
+                ShadowTint = ShadowWarm,
                 PaperColor = Plaster,
-                PaperShow = 0.05f,
+                PaperShow = 0.22f,
                 PaperGrain = grain,
                 DistanceWash = 0f,
             };
@@ -152,13 +166,13 @@ namespace Shards.Game.Rooms
             var recipe = new WatercolorRecipe
             {
                 BaseColor = color,
-                WashColor = Color.Lerp(color, Rgb(30, 26, 22), 0.25f),
-                ColorVariation = 0.4f,
+                WashColor = Color.Lerp(color, Rgb(122, 112, 96), 0.18f),
+                ColorVariation = 0.25f,
                 WashScale = 3f,
-                WashStrength = 0.1f,
-                ShadowTint = ShadowIndigo,
+                WashStrength = 0.06f,
+                ShadowTint = ShadowWarm,
                 PaperColor = Plaster,
-                PaperShow = 0.03f,
+                PaperShow = 0.16f,
                 PaperGrain = grain,
                 DistanceWash = 0f,
             };
@@ -692,6 +706,11 @@ namespace Shards.Game.Rooms
             }
             _originals.Clear();
             if (_pastoral != null) _pastoral.gameObject.SetActive(true);
+            if (_light != null)
+            {
+                RoomObjects.Destroy(_light.gameObject);
+                _light = null;
+            }
             _root.SetActive(false);
             RoomObjects.Destroy(_root);
             foreach (var asset in _owned) RoomObjects.Destroy(asset);
