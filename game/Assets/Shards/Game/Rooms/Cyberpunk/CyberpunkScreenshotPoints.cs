@@ -6,6 +6,7 @@ using Shards.Core.Randomness;
 using Shards.Game.Player;
 using Shards.Game.Rendering.Style;
 using Shards.Game.Rooms;
+using Shards.Game.Views;
 using UnityEngine;
 
 namespace Shards.Game.Screenshots
@@ -19,17 +20,31 @@ namespace Shards.Game.Screenshots
     {
         public static void RegisterAll()
         {
+            // 门控:只有命令行显式请求赛博朋克会话(试玩参数或 cyberpunk.* 截图点)时才登记,
+            // 避免普通 Play 会话无条件挂上 8 个点;Build 是懒的,登记本身也不创建场景。
+            if (!ShouldRegister()) return;
             foreach (var id in CyberpunkContent.ReadTemplateIds())
             {
                 ScreenshotPoints.Register(new CyberpunkRoomShot(id));
                 ScreenshotPoints.Register(new CyberpunkStreetShot(id));
             }
         }
+
+        private static bool ShouldRegister()
+        {
+            var args = Environment.GetCommandLineArgs();
+            for (var i = 0; i < args.Length; i++)
+            {
+                if (args[i] == "-shardsCyberpunk") return true;
+                if (args[i] == "-shardsScreenshot" && i + 1 < args.Length && args[i + 1].StartsWith("cyberpunk.", StringComparison.Ordinal)) return true;
+            }
+            return false;
+        }
     }
 
     internal static class CyberpunkShotScene
     {
-        public static Room Build(ScreenshotContext context, string templateId)
+        public static Room Build(ScreenshotContext context, string templateId, out PlayerCharacter player, out CyberpunkWorld world)
         {
             var boot = context.Bootstrap;
             var config = boot.Tuning.Rooms;
@@ -54,7 +69,7 @@ namespace Shards.Game.Screenshots
                 throw new InvalidOperationException($"房间 {templateId} 没有通过校验:\n  " + string.Join("\n  ", ToStrings(roomIssues)));
             }
 
-            PlayerFactory.Create(new PlayerDependencies
+            player = PlayerFactory.Create(new PlayerDependencies
             {
                 Config = boot.Tuning.Player,
                 Combat = boot.Combat,
@@ -64,7 +79,7 @@ namespace Shards.Game.Screenshots
             }, room.PlayerSpawn, room.PlayerSpawnYaw);
             boot.Enemies.BindRoom(room);
             CyberpunkContent.EnsureWasp(boot.Combat.Content);
-            var world = new CyberpunkWorld(boot, room, (template as LayoutRoomTemplate)?.Layout, unchecked((ulong)context.Seed));
+            world = new CyberpunkWorld(boot, room, (template as LayoutRoomTemplate)?.Layout, unchecked((ulong)context.Seed));
             var rng = new Rng(unchecked((ulong)context.Seed + 17));
             var spots = new List<RoomSpawnPoint>();
             foreach (var spawn in room.EnemySpawns)
@@ -80,6 +95,17 @@ namespace Shards.Game.Screenshots
             }
 
             return room;
+        }
+
+        /// <summary>拉闸上线分区(闸门开启、炮塔上线),再骇入一座炮塔翻转归属,让机关状态在实拍里可读。</summary>
+        internal static void ApplyDemoState(CyberpunkWorld world)
+        {
+            if (world.Breakers.Count > 0) world.Breakers[0].Toggle();
+            if (world.Turrets.Count > 0) world.Turrets[0].Hack();
+            if (world.Breakers.Count > 0 && world.Turrets.Count > 0)
+            {
+                Debug.Log("[Shards][Cyber] 演示状态 供电=" + world.Breakers[0].Powered + " 炮塔0归属=" + world.Turrets[0].Allegiance + " 在线=" + world.Turrets[0].Online);
+            }
         }
 
         private static List<string> ToStrings(List<ContentIssue> issues)
@@ -117,7 +143,8 @@ namespace Shards.Game.Screenshots
 
         public IEnumerator Setup(ScreenshotContext context)
         {
-            var room = CyberpunkShotScene.Build(context, _templateId);
+            var room = CyberpunkShotScene.Build(context, _templateId, out _, out var world);
+            CyberpunkShotScene.ApplyDemoState(world);
             var camera = context.Camera;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.02f, 0.02f, 0.05f);
@@ -160,19 +187,24 @@ namespace Shards.Game.Screenshots
 
         public IEnumerator Setup(ScreenshotContext context)
         {
-            var room = CyberpunkShotScene.Build(context, _templateId);
-            var camera = context.Camera;
-            camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color(0.02f, 0.02f, 0.05f);
-            camera.orthographic = false;
-            camera.fieldOfView = 58f;
-            camera.nearClipPlane = 0.2f;
-            camera.farClipPlane = 400f;
-            var stand = room.Entry.StandPosition + Vector3.up * 1.7f;
+            var room = CyberpunkShotScene.Build(context, _templateId, out var player, out var world);
+            CyberpunkShotScene.ApplyDemoState(world);
+            // 走真实视角 rig:fp 模板用第一人称、ots 模板用过肩,玩家落在入口 stand 朝房间中心。
+            var stand = room.Entry.StandPosition;
+            player.Teleport(stand);
             var look = room.Bounds.center - stand;
-            look.y = -0.35f;
-            camera.transform.SetPositionAndRotation(stand, Quaternion.LookRotation(look.normalized, Vector3.up));
-            yield return CyberpunkRoomShot.Settle(0.6f);
+            look.y = -0.1f;
+            player.SnapFacing(look.normalized);
+            var mode = _templateId.Contains(".fp.", StringComparison.Ordinal)
+                ? ViewModeId.FirstPerson
+                : ViewModeId.OverTheShoulder;
+            context.Bootstrap.Views.Enter(mode, new ViewModeContext
+            {
+                Subject = player,
+                RoomBounds = room.Bounds,
+                FloorHeight = room.FloorHeight,
+            });
+            yield return CyberpunkRoomShot.Settle(0.8f);
         }
     }
 }

@@ -260,6 +260,8 @@ namespace Shards.Game.Rooms
             Allegiance = Allegiance == CyberTurretAllegiance.Enemy
                 ? CyberTurretAllegiance.Player
                 : CyberTurretAllegiance.Enemy;
+            // 翻转后立即刷新环色与枪口姿态,骇入/过载的效果在画面里可读。
+            UpdateVisual();
         }
 
         internal void SetInitialAllegiance(CyberTurretAllegiance allegiance)
