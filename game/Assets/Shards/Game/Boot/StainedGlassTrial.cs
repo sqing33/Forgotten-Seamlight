@@ -35,6 +35,27 @@ namespace Shards.Game.Boot
         private PlayerCharacter _player;
         private string _shots;
         private int _frames;
+        private int _rotatedMirror = -1;
+
+        /// <summary>挑当前有光路经过的棱镜(光束端点落在镜面上),保证转镜截图能看到改向。</summary>
+        private int PickLitMirror()
+        {
+            foreach (var segment in _world.Segments)
+            {
+                foreach (var endpoint in new[] { segment.From, segment.To })
+                {
+                    for (var i = 0; i < _world.MirrorCount; i++)
+                    {
+                        if (Vector2.Distance(endpoint, _world.MirrorPosition(i)) <= 0.9f)
+                        {
+                            return i;
+                        }
+                    }
+                }
+            }
+
+            return 0;
+        }
         private bool _rotated;
         private string _error;
 
@@ -180,13 +201,15 @@ namespace Shards.Game.Boot
             }
             else if (_frames == ShotTwoFrame)
             {
-                _world.RotateMirror(0, 45f);
+                var mirror = PickLitMirror();
+                _rotatedMirror = mirror;
+                _world.RotateMirror(mirror, 45f);
                 _rotated = true;
                 ScreenCapture.CaptureScreenshot(Path.Combine(_shots, "02-mirror-turned.png"));
             }
             else if (_frames >= QuitFrame)
             {
-                Debug.Log($"[Shards][Glass] 截图完成 rotated={_rotated} dir={_shots}");
+                Debug.Log($"[Shards][Glass] 截图完成 rotated={_rotated} mirror={_rotatedMirror} dir={_shots}");
                 AppExit.Quit(0);
             }
         }

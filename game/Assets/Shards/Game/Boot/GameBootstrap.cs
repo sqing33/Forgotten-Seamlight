@@ -141,6 +141,9 @@ namespace Shards.Game.Boot
         internal bool CrossingAvailable => _crossing != null;
         internal ContentDatabase CrossingContent => _crossing?.Database;
 
+        /// <summary>主内容库;专属内容注入(如彩色玻璃)与只读查询都走这里。</summary>
+        internal ContentDatabase ContentDatabase => _content?.Database;
+
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();

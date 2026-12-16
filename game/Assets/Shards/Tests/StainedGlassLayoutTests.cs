@@ -168,5 +168,32 @@ namespace Shards.Tests
 
             return builder.ToString();
         }
+
+        [Test]
+        public void FixtureDirections_KeepHorizontalComponents()
+        {
+            // 走真实 JSON 解析路径:对角方向必须保住 Z 分量(落到 Vector2.y),纯 ±Z 不能被隐式转换清零。
+            var triforium = StainedGlassLayouts.FixtureOf("glass.ots.combat.triforium");
+            Assert.That(triforium.Emitters, Has.Count.EqualTo(4));
+            foreach (var emitter in triforium.Emitters)
+            {
+                Assert.That(Mathf.Abs(emitter.Direction.x), Is.GreaterThan(0.5f), "对角光路保留 X 分量");
+                Assert.That(Mathf.Abs(emitter.Direction.y), Is.GreaterThan(0.5f), "Z 分量被隐式转换丢掉就会退化成纯 ±X");
+            }
+
+            var lantern = StainedGlassLayouts.FixtureOf("glass.fp.combat.lantern");
+            Assert.That(lantern.Emitters, Has.Count.EqualTo(4));
+            var pureZ = 0;
+            foreach (var emitter in lantern.Emitters)
+            {
+                Assert.That(emitter.Direction.sqrMagnitude, Is.GreaterThan(0.9f), "方向被清零的窗会被静默跳过");
+                if (Mathf.Abs(emitter.Direction.y) > 0.9f)
+                {
+                    pureZ++;
+                }
+            }
+
+            Assert.That(pureZ, Is.EqualTo(2), "lantern 有两扇纯 ±Z 的窗");
+        }
     }
 }

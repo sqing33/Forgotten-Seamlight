@@ -68,6 +68,7 @@ namespace Shards.Game.Rooms
             _room = room ?? throw new ArgumentNullException(nameof(room));
             _fixture = fixture ?? throw new ArgumentNullException(nameof(fixture));
             _rng = new Rng(seed);
+            StainedGlassContent.EnsureInstalled(boot);
 
             for (var i = 0; i < _fixture.Mirrors.Count; i++)
             {
@@ -112,6 +113,9 @@ namespace Shards.Game.Rooms
         }
 
         public float MirrorYaw(int index) => index >= 0 && index < _fixture.Mirrors.Count ? _fixture.Mirrors[index].YawDegrees : float.NaN;
+
+        /// <summary>第 index 面棱镜的世界坐标(XZ);越界返回零点。</summary>
+        public Vector2 MirrorPosition(int index) => index >= 0 && index < _fixture.Mirrors.Count ? _fixture.Mirrors[index].Position : Vector2.zero;
 
         /// <summary>世界坐标的中心点(胸口)是否站在光里。</summary>
         public bool IsIlluminated(Vector3 center)

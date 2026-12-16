@@ -15,7 +15,7 @@ namespace Shards.Game.Rooms
     /// 以及把房间几何体换成暗色石面。所有物体、网格与材质都归它所有,Dispose 时销毁并还原被替换的材质。
     /// 挂在 room.PropRoot 下,坐标直接用布局/夹具的房间局部坐标。
     /// </summary>
-    internal sealed class StainedGlassScenery : IDisposable
+    public sealed class StainedGlassScenery : IDisposable
     {
         public const string MirrorPromptKey = "world.stainedglass.mirror.prompt";
 

@@ -83,6 +83,13 @@ namespace Shards.Game.Rooms
             Fixtures[layoutId] = fixture ?? throw new ArgumentNullException(nameof(fixture));
         }
 
+        /// <summary>测试用:丢掉注入的夹具,重新从文件读回真夹具,避免串测。</summary>
+        public static StainedGlassFixture ReloadFixture(string layoutId)
+        {
+            Fixtures.Remove(layoutId);
+            return FixtureOf(layoutId);
+        }
+
         private static IRoomTemplateSource LoadSource(IContentSource source)
         {
             var issues = new List<ContentIssue>();
@@ -220,7 +227,10 @@ namespace Shards.Game.Rooms
             var position = ReadTriple(token, "position", layoutId);
             var direction = ReadTriple(token, "direction", layoutId);
             direction.y = 0f;
-            if (direction.sqrMagnitude < 1e-6f)
+            // 夹具方向按世界 XZ 写([x, 0, z]);Vector3→Vector2 隐式转换只保留 (x, y),
+            // 必须显式取 x 与 z,否则纯 ±Z 与对角方向会被清零或退化成纯 ±X。
+            var flat = new Vector2(direction.x, direction.z);
+            if (flat.sqrMagnitude < 1e-6f)
             {
                 throw new InvalidDataException($"彩色玻璃夹具 {layoutId} 的窗 {position} 方向是零向量。");
             }
@@ -229,7 +239,7 @@ namespace Shards.Game.Rooms
             return new StainedGlassEmitterDef
             {
                 From = new Vector2(position.x, position.z),
-                Direction = direction.normalized,
+                Direction = flat.normalized,
                 Color = ColorOf(colorName),
                 Rose = token["rose"] != null && (bool)token["rose"],
             };
