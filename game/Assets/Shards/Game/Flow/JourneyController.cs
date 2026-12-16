@@ -42,6 +42,7 @@ namespace Shards.Game.Flow
         RiftSites _sites;
         PastoralWind _wind;
         InkWorld _ink;
+        StainedGlassWorld _glass;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -477,6 +478,7 @@ namespace Shards.Game.Flow
                     _sites = new RiftSites(_boot, Room);
                     _boot.Enemies.BindRoom(Room);
                     if (plan.WorldId == "world.ink") _ink = new InkWorld(_boot, Room);
+                    else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
                     else
                     {
                         _wind = new PastoralWind(_boot, Room, plan.Seed);
@@ -564,7 +566,7 @@ namespace Shards.Game.Flow
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var rule = _boot.Localizer.Get(_ink == null ? "journey.field.rule" : "crossing.ink");
+            var rule = _boot.Localizer.Get(_glass != null ? "crossing.glass" : _ink == null ? "journey.field.rule" : "crossing.ink");
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
             _menus.Banner(rule, 3.5f);
@@ -874,6 +876,7 @@ namespace Shards.Game.Flow
                 CheckBoundary(dt);
                 _wind?.Tick(dt);
                 _ink?.Tick(dt);
+                _glass?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
                 if (Live) _hud.Refresh(Run, _wind?.Direction ?? Vector3.zero, _wind?.Forecast ?? Vector3.zero, _wind?.WarningSeconds ?? 0f, InkStacks);
@@ -907,6 +910,8 @@ namespace Shards.Game.Flow
             _sites = null;
             _ink?.Dispose();
             _ink = null;
+            _glass?.Dispose();
+            _glass = null;
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;

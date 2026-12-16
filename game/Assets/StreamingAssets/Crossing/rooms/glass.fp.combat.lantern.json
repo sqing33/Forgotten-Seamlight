@@ -1,0 +1,50 @@
+{
+  "id": "glass.fp.combat.lantern",
+  "description": "灯楼十字回廊。四条臂端的窗各投一条光路进入交叉部,被交叉口的棱镜折向四角塔楼;中央圣水台四面坡道可达,臂端屏风挡住直视线,角塔是重掩体。",
+  "world": "world.stainedglass",
+  "viewMode": "firstPerson",
+  "function": "combat",
+  "arena": { "size": [28, 28], "wallHeight": 6 },
+  "walls": [
+    { "center": [-9.5, -9.5], "size": [8.6, 8.6], "height": 4.5 },
+    { "center": [9.5, -9.5], "size": [8.6, 8.6], "height": 4.5 },
+    { "center": [-9.5, 9.5], "size": [8.6, 8.6], "height": 4.5 },
+    { "center": [9.5, 9.5], "size": [8.6, 8.6], "height": 4.5 }
+  ],
+  "cover": [
+    { "center": [-2.5, -10.5], "size": [5, 1.5], "height": 2.4 },
+    { "center": [0, 10.5], "size": [6, 1.5], "height": 2.4 },
+    { "center": [-10.5, 0], "size": [1.5, 6], "height": 2.4 },
+    { "center": [10.5, 0], "size": [1.5, 6], "height": 2.4 }
+  ],
+  "platforms": [
+    { "center": [0, 0], "size": [6, 6], "height": 1 }
+  ],
+  "ramps": [
+    { "center": [0, -4.5], "size": [3, 3], "rise": 1, "yaw": 0 },
+    { "center": [0, 4.5], "size": [3, 3], "rise": 1, "yaw": 180 },
+    { "center": [-4.5, 0], "size": [3, 3], "rise": 1, "yaw": 90 },
+    { "center": [4.5, 0], "size": [3, 3], "rise": 1, "yaw": 270 }
+  ],
+  "playerSpawn": { "position": [1.5, 0, -13.2], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [0, 1, 0], "tags": ["elevated"] },
+    { "position": [3, 0, -7], "tags": ["ground"] },
+    { "position": [-3, 0, -7], "tags": ["ground"] },
+    { "position": [0, 0, 7], "tags": ["ground"] },
+    { "position": [3, 0, 9], "tags": ["ground"] },
+    { "position": [-3, 0, 9], "tags": ["ground"] },
+    { "position": [-7, 0, 0], "tags": ["ground"] },
+    { "position": [7, 0, 0], "tags": ["ground"] },
+    { "position": [9, 0, 3.5], "tags": ["ground"] },
+    { "position": [-9, 0, -3.5], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -14] },
+    { "role": "exit", "position": [0, 14] },
+    { "role": "exit", "position": [-14, 0] },
+    { "role": "exit", "position": [14, 0] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 1, 0]
+}

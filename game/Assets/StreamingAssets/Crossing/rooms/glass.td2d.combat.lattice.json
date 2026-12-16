@@ -1,0 +1,49 @@
+{
+  "id": "glass.td2d.combat.lattice",
+  "description": "北耳堂花格窗。窗格柱阵把大厅分成格间,南北与东西的窗沿格缝投光,棱镜能把光 sweeping 沿格行扫过;中央是较大的 font 座,两道纵墙分割中轴。",
+  "world": "world.stainedglass",
+  "viewMode": "topDown2D",
+  "function": "combat",
+  "arena": { "size": [36, 24], "wallHeight": 4 },
+  "walls": [
+    { "center": [-9, 0], "size": [1.5, 10], "height": 3 },
+    { "center": [9, 0], "size": [1.5, 10], "height": 3 }
+  ],
+  "cover": [
+    { "center": [-12, -5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [-12, 0], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [-12, 5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [-6, -5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [-6, 0], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [-6, 5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [0, -5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [0, 5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [6, -5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [6, 0], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [6, 5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [12, -5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [12, 0], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [12, 5], "size": [1.8, 1.8], "height": 2.5 },
+    { "center": [0, 0], "size": [3, 3], "height": 2.5 }
+  ],
+  "playerSpawn": { "position": [0, 0, -10.5], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [3, 0, 2.5], "tags": ["ground"] },
+    { "position": [6.5, 0, 2.5], "tags": ["ground"] },
+    { "position": [-6.5, 0, -2.5], "tags": ["ground"] },
+    { "position": [3, 0, -2.5], "tags": ["ground"] },
+    { "position": [15, 0, 8], "tags": ["ground"] },
+    { "position": [-15, 0, 8], "tags": ["ground"] },
+    { "position": [15, 0, -8], "tags": ["ground"] },
+    { "position": [-15, 0, -8], "tags": ["ground"] },
+    { "position": [9, 0, -10], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -12] },
+    { "role": "exit", "position": [-18, 6] },
+    { "role": "exit", "position": [18, 6] },
+    { "role": "exit", "position": [0, 12] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 7.5]
+}
