@@ -19,8 +19,8 @@ namespace Shards.Core.Tests.Build
 {
     /// <summary>
     /// 遗物扩充(6 件 → 8 件):两件新遗物的数据与实际效果、奖励池里的可得性、满栏处理,以及旧进度的恢复兼容。
-    /// 全部建立在仓库里的正式数据表上。正式文本表并入新遗物的 4 个键之前,由 <see cref="Load"/> 在内存里补上同样的文本;
-    /// 并入之后这里只是把同名键覆盖成同样的文本,两种情况下这些用例的结果相同。
+    /// 全部建立在仓库里的正式数据表上;两件新遗物的 4 个本地化键必须已经在正式文本表里,
+    /// 缺键时 <see cref="Load"/> 的装载会直接失败(不在内存里补键)。
     /// </summary>
     public class RelicExpansionTests
     {
@@ -28,26 +28,10 @@ namespace Shards.Core.Tests.Build
         private const string FrostShield = "relic.frost_shield";
         private const float Frame = BuildFixtures.Frame;
 
-        /// <summary>两件新遗物的名称与说明:与交接给整合任务的 4 个键逐字一致。</summary>
-        private static readonly Dictionary<string, string> PendingTexts = new Dictionary<string, string>
-        {
-            { "relic.last_stand.name", "背水" },
-            { "relic.last_stand.desc", "生命不高于生命上限的 <num>{healthThreshold:0%}</num> 时,造成的直接伤害提高 <num>{damageBonus:0%}</num>。状态的持续伤害不受影响。" },
-            { "relic.frost_shield.name", "霜盾" },
-            { "relic.frost_shield.desc", "受到的伤害降低 <num>{damageReduction:0%}</num>。" },
-        };
-
-        /// <summary>仓库里的正式数据;文本表补上 <see cref="PendingTexts"/> 之后加载。</summary>
+        /// <summary>仓库里的正式数据,原样加载:不在内存里补本地化键,正式文本表缺键时装载直接失败。</summary>
         private static ContentLoadResult Load(Action<InMemoryContentSource> edit = null)
         {
             InMemoryContentSource source = EncounterTestData.FullSource();
-            JObject texts = JObject.Parse(source.ReadText("localization/zh-Hans.json"));
-            foreach (KeyValuePair<string, string> pair in PendingTexts)
-            {
-                texts[pair.Key] = pair.Value;
-            }
-
-            source.Set("localization/zh-Hans.json", texts.ToString());
             if (edit != null)
             {
                 edit(source);
@@ -533,6 +517,31 @@ namespace Shards.Core.Tests.Build
             Assert.AreEqual(1f - mail.GetValue("damageReduction"), h.Player.Stats.Get(StatIds.DamageTaken), 1e-6f);
         }
 
+        [Test]
+        public void 样局内容_按游戏层的合并规则并入水墨世界与敌人后装载通过()
+        {
+            // 游戏层启动时(GameContent.CrossingSource)把 crossing/ 下的世界与敌人并入正式表再装载;
+            // 这里在规则核心里按同样的规则装载,确认样局内容不会因为缺本地化键而终止。
+            InMemoryContentSource source = EncounterTestData.FullSource();
+            foreach (string file in new[] { "worlds.json", "enemies.json" })
+            {
+                JArray merged = (JArray)ContentJson.Parse(source.ReadText(file));
+                foreach (JToken item in (JArray)ContentJson.Parse(TestData.RealSource().ReadText("crossing/" + file)))
+                {
+                    merged.Add(item);
+                }
+
+                source.Set(file, merged.ToString(Formatting.None));
+            }
+
+            ContentLoadResult loaded = ContentLoader.Load(source);
+
+            Assert.IsTrue(loaded.Ok, EncounterTestData.Describe(loaded));
+            Assert.AreEqual(8, loaded.Database.Relics.Count);
+            Assert.IsTrue(loaded.Database.Worlds.Contains("world.ink"));
+            Assert.DoesNotThrow(() => RunState.ValidateCrossing(loaded.Database));
+        }
+
         // ---------- 存档恢复 ----------
 
         [Test]
@@ -588,8 +597,10 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 扩充前存的断点只带原有遗物_扩充后照常恢复_原有遗物效果不变()
+        public void 只带原有遗物的断点_在扩充后的表下照常恢复_原有遗物效果不变()
         {
+            // 这份断点是用扩充后的 8 件内容库生成的,只是没有拿新遗物:验证的是"断点里只有原有遗物 id 时,
+            // 能在扩充后的表下恢复",不是真实扩充前写出的存档字节(那需要一份旧版本写出的存档文件,本用例没有覆盖)。
             ContentDatabase content = CrossingContent(Loaded());
             RunState run = RunState.StartCrossing(content, 20261215UL, RunFixtures.EmptyBuild(content).Build);
             foreach (string id in new[] { "relic.ember_charm", "relic.frost_heart", "relic.sewing_kit" })
@@ -599,9 +610,9 @@ namespace Shards.Core.Tests.Build
 
             AdvanceTo(run, 1);
             run.Build.Player.SetHealth(61f);
-            string json = JsonConvert.SerializeObject(CrossingCheckpoint.Capture(run, "crossing-old-progress"));
+            string json = JsonConvert.SerializeObject(CrossingCheckpoint.Capture(run, "crossing-original-relics"));
 
-            // 断点里只有原有遗物的 id:两件新遗物是后来才加进表的。
+            // 断点里只有原有遗物的 id。
             CollectionAssert.AreEqual(new[] { "relic.ember_charm", "relic.frost_heart", "relic.sewing_kit" },
                 JObject.Parse(json)["Build"]["Relics"].Select(t => (string)t).ToArray());
 
