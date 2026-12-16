@@ -92,7 +92,7 @@
 以下只记录本轮整合实际落地与验证的范围，未勾选的任务仍以原验证原文为准：
 
 - 2.3 两层计划和随机流：核心 `CrossingRoute` 已有两层 18 房路线、三门与无敌人布局编排，`CrossingRouteTests` 与 `CrossingCheckpointTests` 在核心 dotnet 590 项中通过；未单独验证“故意无解目录”整项验收。
-- 2.6 第二层首领与首层奖励：水墨首领房沿用现有首领模型，未制作两界首领独立美术资产；首层奖励只发一次由 `CrossingCheckpointTests` 与 `JourneyCrossingTests` 的结算去重覆盖。
+- 2.6 第二层首领与首层奖励（2026-12-17 更新）。田园稻草人（`RiftHarvester`）和水墨墨潮（`Inktide`）已通过 `EnemyFactory` 接入独立模型、贴图与两阶段动作。图形 PlayMode（`-Graphics`）接入前后对照 22/22 → 29/29，均无跳过。独立包内两界首领自然生成、色觉模式及真人手操尚未验证，`plan-fragment-crossing` 4.2 保持未勾选。`CrossingCheckpointTests` 与 `JourneyCrossingTests` 的结算去重用例覆盖首层奖励只发一次。
 - 2.7 局号、房初快照和基础恢复：`ProgressStore`（storageVersion 2 信封）与 `CrossingCheckpoint` 接入控制器，`JourneyCrossingTests` 覆盖缺档、有效断点、备份确认恢复、旧档归档恢复、未知版本拒读、存储不可用重试与保存失败重试；未覆盖全部“错误配置不给空场”反例。
 - 3.2 局内币、商店库存与事件：`RunMarket`、`TradeVisit`、`TradePanel` 接入，43 条 `trade.*` 键并入共享 `zh-Hans.json`；`JourneyCrossingTests` 覆盖币房来源去重入账、洗字摊买重掷与布条摊开、离摊后断点持久化；五种商品与余额不足、满栏取消等由 `RunMarketTests` 与 `TradePanelTests` 覆盖。
 - 3.6 扩展保存退出：控制器级测试覆盖战斗中保存退出失败重试、首层首领处保存退出后新会话续玩至通关并只结算一次；复活后、重掷、替换、购买、领奖和过层处逐一重启未在独立包实跑。
