@@ -129,8 +129,8 @@ namespace Shards.Tests
 
         private IEnumerator OpenCampFromMainMenu()
         {
-            yield return WaitUntil(() => Hud.Q<Button>("camp-entry") != null, 240, "主菜单应显示营地入口。");
-            yield return Click(Hud.Q<Button>("camp-entry"));
+            yield return WaitUntil(() => Hud.Q<Button>("main-camp") != null, 240, "主菜单应显示营地入口。");
+            yield return Click(Hud.Q<Button>("main-camp"));
             yield return WaitUntil(() => _game.Journey.IsCampOpen && _game.Ui.TopModal is CampScreen, 240, "点击入口后应打开营地。");
         }
 

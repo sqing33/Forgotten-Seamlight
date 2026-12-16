@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Shards.Core.Localization;
+using Shards.Game.Characters;
 using Shards.Game.UI;
 using UnityEngine.UIElements;
 
@@ -105,7 +106,7 @@ namespace Shards.Game.Camp
             _notice.style.display = string.IsNullOrEmpty(view.Notice) ? DisplayStyle.None : DisplayStyle.Flex;
 
             _prepare.Clear();
-            Row("camp.prepare.character", "camp.character.knight");
+            Row("camp.prepare.character", PlayableCharacters.Selected.NameKey);
             Row("camp.prepare.skill", "camp.value.none");
             Row("camp.prepare.passive", "camp.value.none");
             Row("camp.prepare.capacity", "camp.capacity.value", CapacityArgs());

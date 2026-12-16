@@ -8,6 +8,7 @@ using Shards.Core.Trading;
 using Shards.Game.Audio;
 using Shards.Game.Boot;
 using Shards.Game.Camp;
+using Shards.Game.Characters;
 using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Player;
@@ -51,7 +52,6 @@ namespace Shards.Game.Flow
         bool _loading, _finished, _disposed, _started, _formalStarted, _pendingSettlement;
         CampText _campText;
         CampScreen _camp;
-        CampEntryScreen _campEntry;
         CampScene _campScene;
         CampLoadout _loadout;
         PracticeSession _practice;
@@ -209,8 +209,8 @@ namespace Shards.Game.Flow
                     break;
             }
             _menus.ShowMain(() => Start(false), newRun && _boot.CrossingAvailable ? () => Start(true) : null,
-                resume, notice, resumeKey, newRun, _story != null ? (Action)ShowStoryArchive : null);
-            ShowCampEntry(CanUseCamp());
+                resume, notice, resumeKey, newRun, _story != null ? (Action)ShowStoryArchive : null,
+                CanUseCamp() ? () => EnterCamp() : null);
         }
 
         // ---- 营地:两局之间的入口、练习与出发 ----
@@ -222,7 +222,6 @@ namespace Shards.Game.Flow
         public void EnterCamp(string notice = null)
         {
             if (_disposed || Run != null || _inPractice || _boot.Flow.Current != FlowStateId.MainMenu) return;
-            HideCampEntry();
             // 主菜单页在输入离开界面模式时自行收起;营地是它的替代页。
             _boot.Input.SetMode(InputMode.Gameplay);
             _boot.Input.SetMode(InputMode.Ui);
@@ -331,25 +330,6 @@ namespace Shards.Game.Flow
             if (!_campOpen || Run != null) return;
             CloseCamp();
             Resume();
-        }
-
-        void ShowCampEntry(bool available)
-        {
-            HideCampEntry();
-            if (!available || _disposed) return;
-            _campText ??= new CampText(_boot);
-            _campEntry ??= new CampEntryScreen { Entered = () => EnterCamp() };
-            _campEntry.SetText(_campText);
-            _boot.Ui.Show(_campEntry, UiLayer.Hud);
-        }
-
-        void HideCampEntry() => _campEntry?.Close();
-
-        /// <summary>主菜单页收起时,和它并排的营地入口也跟着收起。</summary>
-        void SyncCampEntry()
-        {
-            if (_campEntry == null || !_campEntry.IsOpen) return;
-            if (_boot.Ui.GetLayer(UiLayer.Hud).Q<UnityEngine.UIElements.Button>("main-start") == null) HideCampEntry();
         }
 
         /// <summary>
@@ -1104,7 +1084,6 @@ namespace Shards.Game.Flow
 
         internal void ReadInput()
         {
-            SyncCampEntry();
             if (!Live || _boot.Ui.IsModalOpen || Time.frameCount == _lastModalFrame) return;
             if (_inPractice)
             {
@@ -1334,8 +1313,43 @@ namespace Shards.Game.Flow
             Debug.Log($"[Shards] Result {Run.Outcome} seed={Run.Seed} rooms={Run.RoomsReached} kills={Run.Kills} elapsed={Run.ElapsedSeconds:0.0}");
             Retire();
             _boot.Flow.TransitionTo(FlowStateId.Results);
-            _menus.ShowResult(result, () => Start(Run.IsCrossing), Menu, Run.IsCrossing);
+            _menus.ShowResult(result, () => Start(Run.IsCrossing), Menu, Run.IsCrossing,
+                Run.IsCrossing && CanUseCamp() ? ToCamp : null);
             ResultShown?.Invoke(result);
+            PresentStoryCues();
+        }
+
+        void RetrySettlement()
+        {
+            if (!_pendingSettlement || Run == null) return;
+            try
+            {
+                var settled = _save.SaveSettled(_runId, Run.Outcome, _story?.ExportState());
+                _pendingSettlement = settled != ProgressWrite.Saved;
+            }
+            catch (Exception error)
+            {
+                _pendingSettlement = true;
+                Debug.LogWarning($"[Shards] 结算重试失败: {error.Message}");
+            }
+        }
+
+        void GreetCamp()
+        {
+            if (_story == null || !_story.IsRunEnded) return;
+            try { _story.VisitCamp(); }
+            catch (Exception error) { Debug.LogWarning($"[Shards] 营地迎接失败: {error.Message}"); }
+            PersistStory();
+        }
+
+        void ToCamp()
+        {
+            if (_boot.Flow.Current != FlowStateId.Results) return;
+            RetrySettlement();
+            GreetCamp();
+            Run = null;
+            _boot.Flow.TransitionTo(FlowStateId.MainMenu);
+            EnterCamp();
             PresentStoryCues();
         }
 
@@ -1348,21 +1362,8 @@ namespace Shards.Game.Flow
             }
 
             if (_boot.Flow.Current != FlowStateId.Results) return;
-            if (_story != null && _story.IsRunEnded)
-            {
-                try { _story.VisitCamp(); }
-                catch (Exception error) { Debug.LogWarning($"[Shards] 营地迎接失败: {error.Message}"); }
-                PersistStory();
-            }
-            if (_pendingSettlement && Run != null)
-            {
-                try
-                {
-                    var settled = _save.SaveSettled(_runId, Run.Outcome, _story?.ExportState());
-                    _pendingSettlement = settled != ProgressWrite.Saved;
-                }
-                catch (Exception error) { Debug.LogWarning($"[Shards] 结算重试失败: {error.Message}"); }
-            }
+            RetrySettlement();
+            GreetCamp();
             Run = null;
             _boot.Flow.TransitionTo(FlowStateId.MainMenu);
             ShowMainMenu();
@@ -1397,7 +1398,6 @@ namespace Shards.Game.Flow
             _practice?.Dispose();
             _practice = null;
             _camp?.Close();
-            _campEntry?.Close();
             _campScene?.Dispose();
             _menuAudio?.Dispose();
             _menus.Dispose();

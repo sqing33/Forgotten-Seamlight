@@ -30,7 +30,7 @@ namespace Shards.Game.UI.Screens
         }
 
         public void ShowMain(Action start, Action crossing = null, Action resume = null, string notice = null,
-            string resumeKey = null, bool newRunEnabled = true, Action archive = null)
+            string resumeKey = null, bool newRunEnabled = true, Action archive = null, Action camp = null)
         {
             ClearPages();
             if (_boot.Input.Mode != InputMode.Ui)
@@ -77,6 +77,12 @@ namespace Shards.Game.UI.Screens
             {
                 if (archive == null) storyButton.style.display = DisplayStyle.None;
                 else _main.Click("main-story", archive);
+            }
+            var campButton = _main.Root.Q<Button>("main-camp");
+            if (campButton != null)
+            {
+                if (camp == null) campButton.style.display = DisplayStyle.None;
+                else _main.Click("main-camp", camp, close: true);
             }
             _main.Click("main-settings", Settings);
             _main.Click("main-exit", () => AppExit.Quit(0));
@@ -326,13 +332,17 @@ namespace Shards.Game.UI.Screens
             }));
         }
 
-        public void ShowResult(RunResult result, Action restart, Action menu, bool crossing = false)
+        public void ShowResult(RunResult result, Action restart, Action menu, bool crossing = false, Action camp = null)
         {
             ClearPages();
             var page = Push(new Page("JourneyResults", cancelable: false));
             JourneyResults.Populate(page.Root, Ui.Text, result, crossing);
             page.Click("results-again", restart, close: true);
             page.Click("results-menu", menu, close: true);
+            var campButton = page.Root.Q<Button>("results-camp");
+            if (campButton == null) return;
+            if (camp == null) campButton.style.display = DisplayStyle.None;
+            else page.Click("results-camp", camp, close: true);
         }
 
         public void Fatal(string message, Action menu)
