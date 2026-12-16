@@ -50,8 +50,13 @@ namespace Shards.Game.Comic
             ['S'] = new[] { new[] {0f, 1f, 0.45f, 1f}, new[] {0f, 1f, 0f, 0.55f}, new[] {0f, 0.5f, 0.45f, 0.5f}, new[] {0.45f, 0.45f, 0.45f, 0f}, new[] {0f, 0f, 0.45f, 0f} },
             ['T'] = new[] { new[] {0f, 1f, 0.45f, 1f}, new[] {0.22f, 0f, 0.22f, 1f} },
             ['W'] = new[] { new[] {0f, 1f, 0.12f, 0f}, new[] {0.12f, 0f, 0.22f, 0.5f}, new[] {0.22f, 0.5f, 0.33f, 0f}, new[] {0.33f, 0f, 0.45f, 1f} },
+            ['F'] = new[] { new[] {0f, 0f, 0f, 1f}, new[] {0f, 1f, 0.45f, 1f}, new[] {0f, 0.5f, 0.4f, 0.5f} },
+            ['Z'] = new[] { new[] {0f, 1f, 0.45f, 1f}, new[] {0.45f, 1f, 0f, 0f}, new[] {0f, 0f, 0.45f, 0f} },
             ['!'] = new[] { new[] {0.22f, 0.3f, 0.22f, 1f}, new[] {0.22f, 0f, 0.22f, 0.12f} },
         };
+
+        /// <summary>该字符有没有笔画:词库完整性用例靠它断言整词不丢字。</summary>
+        public static bool HasStroke(char ch) => ch == ' ' || Strokes.ContainsKey(ch);
 
         /// <summary>按词与字号估一个宽度(米),用于碰撞盒与排布;宁大勿小。</summary>
         public static float WidthOf(string word, float characterSize) => word.Length * (GlyphWidth + GlyphGap) * characterSize;
@@ -88,7 +93,8 @@ namespace Shards.Game.Comic
                             StrokeThickness * characterSize,
                             StrokeDepth * characterSize);
                         stroke.GetComponent<MeshRenderer>().sharedMaterial = material;
-                        Object.Destroy(stroke.GetComponent<Collider>());
+                        // 笔画块只要渲染不要碰撞:延迟销毁会让同帧的字心落在自家色块里,飞行拦停误判。
+                        Object.DestroyImmediate(stroke.GetComponent<Collider>());
                     }
                 }
 

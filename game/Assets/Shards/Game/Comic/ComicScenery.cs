@@ -66,11 +66,11 @@ namespace Shards.Game.Comic
                     _sky.SetTexture("_PaperNoise", paperNoise);
                 }
 
-                _sky.SetColor("_ZenithColor", Rgb(96, 178, 214));
-                _sky.SetColor("_HorizonColor", ComicStyles.Paper);
+                _sky.SetColor("_ZenithColor", ComicStyles.Paper);
+                _sky.SetColor("_HorizonColor", Rgb(236, 238, 232));
                 _sky.SetColor("_GroundColor", Rgb(150, 196, 214));
-                _sky.SetColor("_CloudColor", Color.white);
-                _sky.SetColor("_CloudShadeColor", Rgb(168, 208, 226));
+                _sky.SetColor("_CloudColor", Rgb(252, 250, 244));
+                _sky.SetColor("_CloudShadeColor", Rgb(214, 208, 194));
                 RenderSettings.skybox = _sky;
 
                 // 主相机默认用墨黑纯色清屏,RenderSettings.skybox 根本不会被读到:
@@ -108,14 +108,14 @@ namespace Shards.Game.Comic
             Strip("Trim East", new Vector3(cx + size.x * 0.5f - trim * 0.5f, floor + 0.07f, cz), new Vector3(trim, 0.14f, size.y - trim * 2f), ink);
 
             // 四角网点柱:黄柱黑帽,立在分格线内角。
-            var postX = size.x * 0.5f - 0.8f;
-            var postZ = size.y * 0.5f - 0.8f;
+            var postX = size.x * 0.5f - 1.1f;
+            var postZ = size.y * 0.5f - 1.1f;
             foreach (var sx in new[] { -1f, 1f })
             foreach (var sz in new[] { -1f, 1f })
             {
                 var at = new Vector3(cx + postX * sx, floor, cz + postZ * sz);
-                Block("Post", at + Vector3.up * 1.4f, new Vector3(0.55f, 2.8f, 0.55f), platform);
-                Block("Post Cap", at + Vector3.up * 2.95f, new Vector3(0.75f, 0.3f, 0.75f), ink);
+                Block("Post", at + Vector3.up * 1.7f, new Vector3(0.85f, 3.4f, 0.85f), platform);
+                Block("Post Cap", at + Vector3.up * 3.55f, new Vector3(1.1f, 0.35f, 1.1f), ink);
             }
 
             // 场外四块大画格背景板:红黄蓝青轮流,高出围墙,给每个机位一个"印刷世界"的天际线。

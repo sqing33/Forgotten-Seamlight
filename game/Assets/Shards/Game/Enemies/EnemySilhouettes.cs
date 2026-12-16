@@ -1,3 +1,4 @@
+using System;
 using Shards.Core.Enemies;
 using Shards.Game.Rendering.Style;
 using UnityEngine;
@@ -33,6 +34,9 @@ namespace Shards.Game.Enemies
     /// </summary>
     public static partial class EnemySilhouettes
     {
+        /// <summary>世界专属轮廓的注册钩子:各世界 partial 在自己的静态构造里赋值,避免跨世界同名 partial 方法冲突。</summary>
+        internal static Func<string, Transform, EnemySilhouette?> WorldSilhouetteHook;
+
         private static readonly Color ChaserBody = new Color(0.62f, 0.18f, 0.20f);
         private static readonly Color ChaserDark = new Color(0.38f, 0.10f, 0.12f);
         private static readonly Color ChaserHorn = new Color(0.86f, 0.80f, 0.68f);
@@ -61,10 +65,11 @@ namespace Shards.Game.Enemies
                     return BuildShooter(parent);
 
                 default:
-                    // 世界专属轮廓经各世界 partial 的注册钩子接入(Comic/EnemySilhouettes.Comic.cs),共享 switch 不再持有世界 id。
-                    if (TryBuild(def.Id, parent, out var worldSilhouette))
+                    // 世界专属轮廓经注册钩子接入(各世界 partial 静态构造赋值),共享 switch 不持有世界 id。
+                    var hooked = WorldSilhouetteHook != null ? WorldSilhouetteHook(def.Id, parent) : null;
+                    if (hooked != null)
                     {
-                        return worldSilhouette;
+                        return hooked.Value;
                     }
 
                     return BuildGeneric(parent, def);

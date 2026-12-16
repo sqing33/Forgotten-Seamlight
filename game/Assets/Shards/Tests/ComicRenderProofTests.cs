@@ -118,17 +118,15 @@ namespace Shards.Tests
                 yield return null;
             }
 
-            if (comic.LetterCount > 0)
-            {
-                // 画面验收:实字的专属色像素必须真的落在画面上,否则等于没渲出来。
-                var glyphRenders = comic.Letters[0].Root.transform.Find("Glyph")?.GetComponentsInChildren<MeshRenderer>();
-                var letterColor = glyphRenders != null && glyphRenders.Length > 0
-                    ? glyphRenders[0].sharedMaterial.GetColor("_BaseColor")
-                    : Color.magenta;
-                Assert.That(CountLetterPixels(letterColor), Is.GreaterThan(0), "拟声字的专属色像素应出现在画面上。");
-            }
+            // 画面验收前提与断言都无条件:没造出字就直接失败,像素断言打在落盘的那张图上。
+            Assert.That(comic.LetterCount, Is.EqualTo(1), "暴击应造出一个实字,画面验收才有对象。");
+            var glyphRenders = comic.Letters[0].Root.transform.Find("Glyph")?.GetComponentsInChildren<MeshRenderer>();
+            var letterColor = glyphRenders != null && glyphRenders.Length > 0
+                ? glyphRenders[0].sharedMaterial.GetColor("_BaseColor")
+                : Color.magenta;
 
             Capture(fileName);
+            AssertSavedShotShowsLetter(Path.Combine(RenderDirectory, fileName), comic.Letters[0].Center, letterColor);
 
             comic.Dispose();
             room.Dispose();
@@ -136,34 +134,33 @@ namespace Shards.Tests
         }
 
 
-        private int CountLetterPixels(Color target)
+        /// <summary>直接对落盘的实拍 PNG 做区域限定断言:字专属色像素必须落在字的屏幕投影区域里。</summary>
+        private void AssertSavedShotShowsLetter(string path, Vector3 worldCenter, Color letterColor)
         {
-            const int width = 320;
-            const int height = 180;
-            var camera = Bootstrap.MainCamera;
-            var renderTexture = new RenderTexture(width, height, 24, RenderTextureFormat.Default);
-            var previousTarget = camera.targetTexture;
-            var previousActive = RenderTexture.active;
-            camera.targetTexture = renderTexture;
-            camera.Render();
-            RenderTexture.active = renderTexture;
-            var readable = new Texture2D(width, height, TextureFormat.RGB24, false);
-            readable.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-            readable.Apply();
-            RenderTexture.active = previousActive;
-            camera.targetTexture = previousTarget;
+            Assert.That(File.Exists(path), Is.True, "落盘实拍应存在。");
+            var tex = new Texture2D(2, 2);
+            Assert.That(tex.LoadImage(File.ReadAllBytes(path)), Is.True, "落盘实拍应是可读的 PNG。");
+            var viewport = Bootstrap.MainCamera.WorldToViewportPoint(worldCenter);
+            Assert.That(viewport.z, Is.GreaterThan(0f), "前提:实字应在相机前方。");
+            var cx = Mathf.Clamp((int)(viewport.x * tex.width), 0, tex.width - 1);
+            var cy = Mathf.Clamp((int)(viewport.y * tex.height), 0, tex.height - 1);
             var count = 0;
-            foreach (var pixel in readable.GetPixels())
+            for (var y = Mathf.Max(0, cy - 140); y <= Mathf.Min(tex.height - 1, cy + 140); y++)
             {
-                if (Mathf.Abs(pixel.r - target.r) < 0.12f && Mathf.Abs(pixel.g - target.g) < 0.12f && Mathf.Abs(pixel.b - target.b) < 0.12f)
+                for (var x = Mathf.Max(0, cx - 140); x <= Mathf.Min(tex.width - 1, cx + 140); x++)
                 {
-                    count++;
+                    var pixel = tex.GetPixel(x, y);
+                    if (Mathf.Abs(pixel.r - letterColor.r) < 0.12f
+                        && Mathf.Abs(pixel.g - letterColor.g) < 0.12f
+                        && Mathf.Abs(pixel.b - letterColor.b) < 0.12f)
+                    {
+                        count++;
+                    }
                 }
             }
 
-            Object.DestroyImmediate(renderTexture);
-            Object.DestroyImmediate(readable);
-            return count;
+            Assert.That(count, Is.GreaterThan(0), "落盘实拍里字的屏幕区域应有字专属色像素,证明拟声字在画面上。");
+            Object.DestroyImmediate(tex);
         }
 
         private void Capture(string fileName)

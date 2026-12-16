@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using Shards.Core.Combat;
 using Shards.Core.Stats;
@@ -150,6 +151,10 @@ namespace Shards.Tests
                     {
                         comic.Tick(1f / 30f);
                         damaged = victim.Unit.Health < victimHealth;
+                    }
+
+                    if (!damaged)
+                    {
                     }
 
                     Assert.That(damaged, Is.True, "飞过的实字应沿途撞伤目标(环境伤害)。");
@@ -332,6 +337,81 @@ namespace Shards.Tests
 
             room.Dispose();
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TopDownLetterFacesSky_KeepsChestHighBox_AndBlocksAndKnocks()
+        {
+            Bootstrap.Enemies.Clear();
+            SpawnPlayer();
+            var layout = ComicContent.GetLayout(EmptyLayout);
+            layout.Walls.Clear();
+            layout.Cover.Clear();
+            layout.Platforms.Clear();
+            layout.Ramps.Clear();
+            var room = RoomBuilder.Build(layout, new RoomBuildContext
+            {
+                Config = Bootstrap.Tuning.Rooms,
+                Origin = Vector3.right * 180f,
+                Style = slot => Bootstrap.Rendering.Style.GetMaterial(StyleSlot.Ground),
+            });
+            Player.Teleport(room.PlayerSpawn);
+            Bootstrap.Views.Enter(room.ViewMode, room.CreateViewContext(Player));
+            var comic = new ComicWorld(Bootstrap, room);
+            var enemy = SpawnEnemy(room, room.Origin + new Vector3(0f, 0f, 0f));
+            Player.Unit.Stats.SetBase(StatIds.CritChance, 1f);
+            Strike(Player.Unit, enemy.Unit, 20f);
+            Assert.That(comic.LetterCount, Is.EqualTo(1), "暴击应砸出一个实字。");
+            var letter = comic.Letters[0];
+
+            // 推进几帧:视图档位收敛成正交相机,字朝向跟上。
+            for (var frame = 0; frame < 20; frame++)
+            {
+                comic.Tick(Time.deltaTime);
+                yield return null;
+            }
+
+            Assert.That(Bootstrap.MainCamera.orthographic, Is.True, "前提:俯视档应是正交相机。");
+            var glyphRoot = letter.Root.transform.Find("Glyph");
+            Assert.That(Mathf.Abs(Vector3.Dot(glyphRoot.forward, Vector3.up)), Is.GreaterThan(0.99), "正交档字面应平躺(法线朝天或朝地,色块双面可见)。");
+            Assert.That(Vector3.Dot(glyphRoot.right, Bootstrap.MainCamera.transform.right), Is.GreaterThan(0.9), "词序应与屏幕左到右一致,不镜像。");
+            Assert.That(letter.Collider.bounds.size.y, Is.GreaterThan(1.0f), "碰撞盒应保持胸口高度的竖直盒,不被朝向压扁。");
+            Assert.That(letter.Collider.bounds.center, Is.EqualTo(letter.Center).Within(0.1f), "碰撞盒中心应与 Center 重合,正交档不得偏移或压扁。");
+
+            // 挡弹:胸口高度水平射线,第一个碰到的必须是实字。
+            var toward = room.Bounds.center - letter.Center;
+            toward.y = 0f;
+            toward = toward.normalized;
+            var from = letter.Center - toward * 3f;
+            Assert.That(Physics.Raycast(from, toward, out var hit, 6f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore), Is.True);
+            Assert.That(hit.collider, Is.SameAs(letter.Collider), "正交档胸口高度的弹道应先打在实字上。");
+
+            // 击飞:判定作用在 Center 上,字真的飞出去。
+            var start = letter.Root.transform.position;
+            Assert.That(comic.KnockAt(letter.Center, toward, Player.Unit), Is.True);
+            for (var i = 0; i < 30; i++)
+            {
+                comic.Tick(1f / 30f);
+            }
+
+            Assert.That(letter.Root.transform.position.xzDistanceTo(start), Is.GreaterThan(2f), "击飞的实字应真的飞出去。");
+
+            comic.Dispose();
+            room.Dispose();
+            Bootstrap.Enemies.Clear();
+            yield return null;
+        }
+
+        [Test]
+        public void EveryWordLetterHasStrokes()
+        {
+            foreach (var word in ComicGlyphs.HitWords.Concat(ComicGlyphs.ForgeWords).Concat(ComicGlyphs.FlyWords))
+            {
+                foreach (var ch in word)
+                {
+                    Assert.That(ComicGlyphs.HasStroke(ch), Is.True, $"词 {word} 的字符 {ch} 缺笔画,会丢字。");
+                }
+            }
         }
     }
 

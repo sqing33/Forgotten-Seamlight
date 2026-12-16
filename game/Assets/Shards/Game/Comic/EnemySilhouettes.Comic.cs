@@ -10,20 +10,23 @@ namespace Shards.Game.Enemies
     /// </summary>
     public static partial class EnemySilhouettes
     {
-        /// <summary>共享 Build 的注册钩子:本世界 id 命中时返回真并给出轮廓。</summary>
-        internal static bool TryBuild(string id, Transform parent, out EnemySilhouette silhouette)
+        static EnemySilhouettes()
+        {
+            // 委托注册:别的世界再加自己的 partial 方法不会与这里撞签名。
+            WorldSilhouetteHook = ComicSilhouette;
+        }
+
+        /// <summary>本世界专属轮廓:重拳怪走拳手,网点射手复用共享射手。</summary>
+        private static EnemySilhouette? ComicSilhouette(string id, Transform parent)
         {
             switch (id)
             {
                 case "enemy.comic_heavypunch":
-                    silhouette = ComicBoxer(parent);
-                    return true;
+                    return ComicBoxer(parent);
                 case "enemy.comic_halftone":
-                    silhouette = BuildShooter(parent);
-                    return true;
+                    return BuildShooter(parent);
                 default:
-                    silhouette = default;
-                    return false;
+                    return null;
             }
         }
 

@@ -74,6 +74,7 @@ namespace Shards.Game.Comic
 
         private readonly ComicWorld _world;
         private GameObject _wordRoot;
+        private GameObject _outlineRoot;
         private readonly HashSet<CombatUnit> _struck = new HashSet<CombatUnit>();
         private float _flyAge;
         private float _fade;
@@ -98,9 +99,10 @@ namespace Shards.Game.Comic
             letter.Collider.center = new Vector3(0f, CenterY, 0f);
             letter.Collider.size = new Vector3(letter.Width, BoxHeight, BoxDepth);
 
-            // 黑描边垫在彩字后面、略大略厚:粗线半调的"粗线"。
-            var outline = ComicGlyphs.CreateWord("Outline", word, outlineMaterial, characterSize * 1.12f, letter.Root.transform);
-            outline.transform.localPosition = new Vector3(0f, CenterY - 0.03f, -0.1f);
+            // 黑描边垫在彩字后面、略大略厚:粗线半调的"粗线"。朝向只作用于这两个字根,
+            // Root 与碰撞盒保持竖直,挡弹/击飞判定不受档位朝向影响。
+            letter._outlineRoot = ComicGlyphs.CreateWord("Outline", word, outlineMaterial, characterSize * 1.12f, letter.Root.transform);
+            letter._outlineRoot.transform.localPosition = new Vector3(0f, CenterY - 0.03f, -0.1f);
 
             letter._wordRoot = ComicGlyphs.CreateWord("Glyph", word, colorMaterial, characterSize, letter.Root.transform);
             letter._wordRoot.transform.localPosition = new Vector3(0f, CenterY, 0f);
@@ -243,19 +245,28 @@ namespace Shards.Game.Comic
                 return;
             }
 
-            var toCamera = camera.transform.position - Root.transform.position;
+            Quaternion rot;
             if (camera.orthographic)
             {
-                // 2D 俯视相机从天上直下看:清零 y 会让字永远水平朝向,顶视只看得到侧边。正对相机立起来。
-                var up = toCamera.sqrMagnitude > 1e-4f ? toCamera.normalized : Vector3.up;
-                Root.transform.rotation = Quaternion.LookRotation(up, Vector3.forward);
-                return;
+                // 正交俯视:字根直接抄相机朝向——字面平躺正对天顶,词序与屏幕左到右一致,不镜像,
+                // 也不会像 LookRotation(up, forward) 那样把本地 (0,1.15,0) 的子物体平移出房间。
+                rot = camera.transform.rotation;
+            }
+            else
+            {
+                var toCamera = camera.transform.position - Root.transform.position;
+                toCamera.y = 0f;
+                rot = toCamera.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(toCamera) : Quaternion.identity;
             }
 
-            toCamera.y = 0f;
-            if (toCamera.sqrMagnitude > 1e-4f)
+            _wordRoot.transform.rotation = rot;
+            if (_outlineRoot != null)
             {
-                Root.transform.rotation = Quaternion.LookRotation(toCamera);
+                _outlineRoot.transform.rotation = rot;
+                // 描边永远垫在观者背面:正交档相机在天上,背面是世界向下=本地 +Z;透视档背面=本地 -Z。
+                _outlineRoot.transform.localPosition = camera.orthographic
+                    ? new Vector3(0f, CenterY - 0.03f, 0.1f)
+                    : new Vector3(0f, CenterY - 0.03f, -0.1f);
             }
         }
 
