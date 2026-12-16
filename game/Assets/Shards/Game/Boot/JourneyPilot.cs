@@ -128,6 +128,21 @@ namespace Shards.Game.Boot
         {
             if (_clickStage > 0)
             {
+                if (_clickStage == 3)
+                {
+                    _clickStage = 0;
+                    var button = _clickButton;
+                    _clickButton = null;
+                    if (button != null && button.panel != null)
+                    {
+                        using (var submit = NavigationSubmitEvent.GetPooled())
+                        {
+                            submit.target = button;
+                            button.SendEvent(submit);
+                        }
+                    }
+                    return;
+                }
                 _pointer.position = _clickPoint;
                 if (_clickStage == 2) _pointer = _pointer.WithButton(MouseButton.Left);
                 _clickStage--;
@@ -173,6 +188,12 @@ namespace Shards.Game.Boot
                 if (_options.Mode == "crossing-death"
                     && (!_run.IsCrossing || _run.CurrentRoom.Layer != 2 || _run.History.Count < 10))
                     throw new InvalidOperationException($"Crossing death incomplete: crossing={_run.IsCrossing} rooms={_run.History.Count} layer={_run.CurrentRoom.Layer}");
+                if (!_resultsShot)
+                {
+                    _resultsShot = true;
+                    Picture("results");
+                    return;
+                }
                 if (_options.Mode == "crossing-death" && !_restarted)
                 {
                     if (!_restarting && Click("results-again"))
@@ -280,6 +301,8 @@ namespace Shards.Game.Boot
         }
 
         private Vector2 _clickPoint;
+        private Button _clickButton;
+        private bool _resultsShot;
         private bool Click(string name)
         {
             if (Time.unscaledTime < _nextClick) return false;
@@ -299,15 +322,12 @@ namespace Shards.Game.Boot
             if (name.StartsWith("loot-", StringComparison.Ordinal)) _clickDetail = ChoiceDetail(name);
             if (!_fixture && !Application.isFocused)
             {
-                // 窗口失焦时 UI Toolkit 会忽略指针输入；回放驱动改向同一个按钮发送提交事件。
+                // 窗口失焦时 UI Toolkit 会忽略指针输入；回放驱动先留一帧截图，再向同一按钮发送提交事件。
                 // 按钮与处理逻辑仍是产品界面，失焦自动暂停与“聚焦仍暂停”不变。
                 Log($"click {name} unfocused at={center}");
                 Picture(name);
-                using (var submit = NavigationSubmitEvent.GetPooled())
-                {
-                    submit.target = button;
-                    button.SendEvent(submit);
-                }
+                _clickButton = button;
+                _clickStage = 3; // 下一帧提交，保证本帧末拍到的仍是点击前的界面（如暂停页）。
                 _nextClick = Time.unscaledTime + 0.28f;
                 return true;
             }
