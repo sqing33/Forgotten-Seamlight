@@ -106,19 +106,6 @@ namespace Shards.Core.Data
             return def;
         }
 
-        /// <summary>按 id 移除一条定义(连同 id 索引);移除成功返回 true。</summary>
-        public bool Remove(string id)
-        {
-            if (id == null || !_byId.TryGetValue(id, out var def))
-            {
-                return false;
-            }
-
-            _byId.Remove(id);
-            _items.Remove(def);
-            return true;
-        }
-
         /// <summary>加入一条定义。id 重复时两条都留在列表里(由校验报错),按 id 查找得到先出现的那条。</summary>
         public void Add(T def)
         {
