@@ -1,0 +1,54 @@
+[
+  {
+    "id": "enemy.ukiyo.reefback",
+    "nameKey": "enemy.ukiyo.reefback.name",
+    "health": 95,
+    "poise": { "toughness": 26, "staggerDuration": 0.45, "staggerImmunity": 0, "recoveryDelay": 2, "recoveryPerSecond": 18 },
+    "movement": { "speed": 3.0, "preferredRange": { "min": 0, "max": 3.5 } },
+    "attacks": [
+      {
+        "id": "broadside", "delivery": "area", "aim": "target", "damage": 9,
+        "range": { "min": 0, "max": 9 }, "gap": 1.4,
+        "timeline": {
+          "windup": 1.15, "active": 0.12, "recovery": 1.3,
+          "shape": { "kind": "line", "length": 10, "radius": 0.6 },
+          "damageScale": 1, "stagger": 8, "knockback": 1.2, "parryable": false
+        }
+      },
+      {
+        "id": "foamshot", "delivery": "projectile", "aim": "target", "damage": 6,
+        "range": { "min": 4, "max": 12 }, "gap": 2.0,
+        "timeline": {
+          "windup": 0.7, "active": 0, "recovery": 0.5,
+          "shape": { "kind": "line", "length": 12, "radius": 0.2 },
+          "damageScale": 1, "stagger": 5, "knockback": 0, "parryable": true
+        },
+        "projectile": { "speed": 13, "lifetime": 2.5, "count": 1, "spread": 0, "radius": 0.18, "windFactor": 1 }
+      }
+    ],
+    "cost": 12, "spawnWeight": 1,
+    "worlds": ["world.ukiyo"],
+    "viewModes": ["overShoulder", "topDown3D", "sideScroll25D", "sideScroll2D"]
+  },
+  {
+    "id": "enemy.ukiyo.crestlet",
+    "nameKey": "enemy.ukiyo.crestlet.name",
+    "health": 34,
+    "poise": { "toughness": 10, "staggerDuration": 0.3, "staggerImmunity": 0, "recoveryDelay": 1.5, "recoveryPerSecond": 14 },
+    "movement": { "speed": 4.2, "preferredRange": { "min": 0, "max": 1.5 } },
+    "attacks": [
+      {
+        "id": "slash", "delivery": "melee", "aim": "target", "damage": 6,
+        "range": { "min": 0, "max": 2.5 }, "gap": 1.0,
+        "timeline": {
+          "windup": 0.7, "active": 0.12, "recovery": 0.9,
+          "shape": { "kind": "sector", "radius": 2.2, "angle": 100 },
+          "damageScale": 1, "stagger": 5, "knockback": 0.6, "parryable": true
+        }
+      }
+    ],
+    "cost": 6, "spawnWeight": 2,
+    "worlds": ["world.ukiyo"],
+    "viewModes": ["overShoulder", "topDown3D", "sideScroll25D", "sideScroll2D"]
+  }
+]
