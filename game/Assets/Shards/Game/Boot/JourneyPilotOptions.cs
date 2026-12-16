@@ -7,8 +7,9 @@ using Shards.Core.Run;
 
 namespace Shards.Game.Boot
 {
-    /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|again|high|low|exit|crossing|crossing-stop|resume] -shardsSeed 42 -shardsPilotDir PATH
-    /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0]。门按战斗房编号,从首战清房后开始,下标从 0 起。</summary>
+    /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|again|high|low|exit|crossing|crossing-stop|resume|crossing-death|first-reenter] -shardsSeed 42 -shardsPilotDir PATH
+    /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0]。门按战斗房编号,从首战清房后开始,下标从 0 起。
+    /// crossing-death 在首层保留无敌、进入第二层后解除无敌并阵亡,验证死亡结算与再来一局回到首层;first-reenter 从主菜单新开样局重进首层并清房领奖。</summary>
     public sealed class JourneyPilotOptions
     {
         public string Mode { get; private set; }
@@ -16,7 +17,8 @@ namespace Shards.Game.Boot
         public string Directory { get; private set; }
         public int Timeout { get; private set; }
         public bool God { get; private set; }
-        public bool IsCrossingMode => Mode == "crossing" || Mode == "crossing-stop" || Mode == "resume";
+        public bool IsCrossingMode => Mode == "crossing" || Mode == "crossing-stop" || Mode == "resume"
+            || Mode == "crossing-death" || Mode == "first-reenter";
         private readonly List<int> _doors = new List<int>();
 
         public static JourneyPilotOptions Parse(IReadOnlyList<string> args)
@@ -28,10 +30,10 @@ namespace Shards.Game.Boot
             var god = LaunchOptions.HasFlag(args, "-shardsGod");
             switch (mode)
             {
-                case "again": case "defend": case "exit": case "two": case "death": case "abandon":
+                case "again": case "defend": case "exit": case "two": case "death": case "abandon": case "first-reenter":
                     if (god) throw new ArgumentException("-shardsGod conflicts with " + mode);
                     break;
-                case "full": case "high": case "low": case "crossing": case "crossing-stop": case "resume": break;
+                case "full": case "high": case "low": case "crossing": case "crossing-stop": case "resume": case "crossing-death": break;
 #if UNITY_EDITOR
                 case "leave": break;
 #endif

@@ -49,6 +49,16 @@ namespace Shards.Game.Boot
             $"click={_clickName} wave={Journey.Waves?.WaveIndex} alive={_boot.Enemies.AliveCount} " +
             $"pos={Player?.Position} hp={Player?.Health} shots={_shots} enemy={_target?.Def.Id}";
 
+        private void AssertFreshLoadout(string label)
+        {
+            var build = _run.Build;
+            if (build.Mods.GetAll().Count() > 0 || build.Relics.Items.Count > 0 || build.Boons.Items.Count > 0 || build.Skills.GetEquipped().Count() > 0)
+                throw new InvalidOperationException($"{label} inherited a previous build: mods={build.Mods.GetAll().Count()} " +
+                    $"relics={build.Relics.Items.Count} boons={build.Boons.Items.Count} skills={build.Skills.GetEquipped().Count()}");
+            if (_run.Reward != null && _run.Reward.PicksTaken > 0)
+                throw new InvalidOperationException($"{label} inherited reward picks: {_run.Reward.PicksTaken}");
+        }
+
         private string Loadout()
         {
             var build = _run.Build;
@@ -110,7 +120,24 @@ namespace Shards.Game.Boot
                     Log($"resume room={_run.CurrentRoom.RoomIndex} phase={_run.Phase} picks={_run.Reward?.PicksTaken ?? -1} " +
                         $"taken={string.Join(",", _run.Reward?.Candidates.Select((c, i) => c.IsTaken ? i : -1).Where(i => i >= 0) ?? Array.Empty<int>())} {Loadout()}");
                 }
-                if (_options.God) _run.Build.Player.Invincibility.Add(GodSource);
+                if (_options.Mode == "first-reenter")
+                {
+                    if (!_run.IsCrossing || _run.CurrentRoom.Layer != 1 || _run.CurrentRoom.RoomIndex != 0)
+                        throw new InvalidOperationException($"First reentry did not start at layer 1: crossing={_run.IsCrossing} layer={_run.CurrentRoom.Layer} room={_run.CurrentRoom.RoomIndex}");
+                    AssertFreshLoadout("first-reenter");
+                    Log($"first-reenter new run seed={_run.Seed} room={_run.CurrentRoom.RoomIndex} layer={_run.CurrentRoom.Layer} {Loadout()}");
+                }
+                if (_options.Mode == "crossing-death")
+                {
+                    if (!_run.IsCrossing || _run.CurrentRoom.Layer != 1 || _run.CurrentRoom.RoomIndex != 0)
+                        throw new InvalidOperationException($"Crossing death run did not start at layer 1: crossing={_run.IsCrossing} layer={_run.CurrentRoom.Layer} room={_run.CurrentRoom.RoomIndex}");
+                    if (_restarted)
+                    {
+                        AssertFreshLoadout("crossing-death restart");
+                        Log($"crossing-death new run seed={_run.Seed} room={_run.CurrentRoom.RoomIndex} layer={_run.CurrentRoom.Layer} {Loadout()}");
+                    }
+                }
+                if (_options.God && !(_options.Mode == "crossing-death" && _restarted)) _run.Build.Player.Invincibility.Add(GodSource);
                 _boot.Enemies.Spawned += Spawned;
                 var bus = _run.Build.Context.Bus;
                 bus.Subscribe<AfterHitEvent>(Hit, this);
@@ -121,6 +148,12 @@ namespace Shards.Game.Boot
                 bus.Subscribe<ActiveSkillUsedEvent>(e => Log("active " + e.Skill.Def.Id), this);
             }
             if (_run == null || _run.IsEnded || Journey.Room == null || _boot.Transitions.IsRunning || !Player.Controller.enabled) return;
+            if (_options.Mode == "crossing-death" && _options.God && !_godReleased && _run.CurrentRoom.Layer >= 2)
+            {
+                _godReleased = true;
+                _run.Build.Player.Invincibility.Remove(GodSource);
+                Log($"god released layer={_run.CurrentRoom.Layer} room={_run.CurrentRoom.RoomIndex} hp={_run.Build.Player.Health}");
+            }
             if (_room != Step)
             {
                 _room = Step;

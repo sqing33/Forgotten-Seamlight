@@ -41,7 +41,8 @@ namespace Shards.Game.Boot
         private bool _previousBackground;
         private InputSettings.BackgroundBehavior _previousBackgroundBehavior;
         private float _previousStep;
-        private bool _unfocused;
+        private bool _unfocused, _godReleased;
+        private float _deathRestartAt = -1f;
 
         public static void Install(GameBootstrap boot)
         {
@@ -158,16 +159,30 @@ namespace Shards.Game.Boot
                 if (_returning || Ready("results-menu") == null) return;
                 var expected = _options.Mode switch
                 {
-                    "death" => RunOutcome.Death,
+                    "death" or "crossing-death" => RunOutcome.Death,
                     "two" or "abandon" or "again" => RunOutcome.Abandoned,
                     _ => RunOutcome.Victory,
                 };
                 if (_run?.Result?.Outcome != expected || (_options.Mode == "two" && !_twoComplete)
-                    || (_options.Mode == "death" && !_hurt) || ((_options.Mode == "abandon" || _options.Mode == "again") && !_cancelled))
+                    || ((_options.Mode == "death" || _options.Mode == "crossing-death") && !_hurt)
+                    || ((_options.Mode == "abandon" || _options.Mode == "again") && !_cancelled))
                     throw new InvalidOperationException($"Unexpected result: {_run?.Outcome}, expected {expected}");
                 if ((_options.Mode == "crossing" || _options.Mode == "resume")
                     && (!_run.IsCrossing || _run.History.Count != 18 || _run.CurrentRoom.Layer != 2))
                     throw new InvalidOperationException($"Crossing result incomplete: rooms={_run.History.Count} layer={_run.CurrentRoom.Layer}");
+                if (_options.Mode == "crossing-death"
+                    && (!_run.IsCrossing || _run.CurrentRoom.Layer != 2 || _run.History.Count < 10))
+                    throw new InvalidOperationException($"Crossing death incomplete: crossing={_run.IsCrossing} rooms={_run.History.Count} layer={_run.CurrentRoom.Layer}");
+                if (_options.Mode == "crossing-death" && !_restarted)
+                {
+                    if (!_restarting && Click("results-again"))
+                    {
+                        Log($"results-again after death seed={_run.Seed} room={_run.CurrentRoom.RoomIndex} layer={_run.CurrentRoom.Layer} {Loadout()}");
+                        _restarting = true;
+                        DetachRun();
+                    }
+                    return;
+                }
                 if (_options.Mode == "again" && !_restarted)
                 {
                     if (!_restarting && Click("results-again"))
@@ -181,6 +196,17 @@ namespace Shards.Game.Boot
                 return;
             }
             if (_run == null || _run.IsEnded) return;
+            if (_options.Mode == "crossing-death" && _restarted)
+            {
+                if (_deathRestartAt < 0f && Journey.InControl && _run.CurrentRoom.Layer == 1 && _run.CurrentRoom.RoomIndex == 0)
+                {
+                    _deathRestartAt = Time.unscaledTime;
+                    Log($"restart entered layer={_run.CurrentRoom.Layer} room={_run.CurrentRoom.RoomIndex} seed={_run.Seed} {Loadout()}");
+                }
+                if (_deathRestartAt >= 0f && Time.unscaledTime - _deathRestartAt >= 0.6f)
+                    Complete(true, $"crossing-death restarted seed={_run.Seed} layer={_run.CurrentRoom.Layer} room={_run.CurrentRoom.RoomIndex} {Loadout()}");
+                return;
+            }
             if (_options.Mode == "leave" && Step == 2 && Journey.InControl)
             {
                 Complete(_cancelled, "unclaimed: cancel then confirm");
@@ -208,6 +234,12 @@ namespace Shards.Game.Boot
                 else if (_run.Reward?.HasUnclaimed == true) Loot();
                 return;
             }
+            if (_options.Mode == "first-reenter" && _run.CurrentRoom.RoomIndex == 1
+                && _run.Phase == RunPhase.RoomCleared && _run.Reward != null && _run.Reward.PicksTaken >= 1)
+            {
+                Complete(true, $"first-reenter layer={_run.CurrentRoom.Layer} room={_run.CurrentRoom.RoomIndex} seed={_run.Seed} {Loadout()}");
+                return;
+            }
             if (_boot.Input.Mode != InputMode.Gameplay || !Player || !Player.Controller.enabled
                 || Journey.Room == null || _boot.Transitions.IsRunning) return;
             if (abandon || (_options.Mode == "two" && Step == 1 && !_pausedOnce && _boot.Enemies.AliveCount > 0))
@@ -224,7 +256,8 @@ namespace Shards.Game.Boot
         }
 
         private string MainButton() => _options.Mode == "resume" ? "main-continue"
-            : (_options.Mode == "crossing" || _options.Mode == "crossing-stop" ? "main-crossing" : "main-start");
+            : (_options.Mode == "crossing" || _options.Mode == "crossing-stop"
+                || _options.Mode == "crossing-death" || _options.Mode == "first-reenter" ? "main-crossing" : "main-start");
 
         private void Loot()
         {
