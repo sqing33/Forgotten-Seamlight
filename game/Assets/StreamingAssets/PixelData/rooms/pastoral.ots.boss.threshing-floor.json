@@ -1,0 +1,58 @@
+{
+  "id": "pastoral.ots.boss.threshing-floor",
+  "description": "打谷场:给裂隙稻草人用的大场地。中间是一大片空地,四根粗石柱可以躲直线阵风和种子弹幕;东西两侧各有一条带坡道的矮田埂。",
+  "world": "world.pastoral",
+  "viewMode": "overTheShoulder",
+  "function": "boss",
+  "arena": { "size": [48, 44], "wallHeight": 8 },
+  "walls": [],
+  "cover": [
+    { "center": [-9, -3], "size": [2, 2], "height": 4 },
+    { "center": [9, -3], "size": [2, 2], "height": 4 },
+    { "center": [-9, 13], "size": [2, 2], "height": 4 },
+    { "center": [9, 13], "size": [2, 2], "height": 4 },
+    { "center": [-6, -13], "size": [4, 1], "height": 1.2 },
+    { "center": [6, -13], "size": [4, 1], "height": 1.2 }
+  ],
+  "platforms": [
+    { "center": [-21, 4], "size": [6, 20], "height": 1 },
+    { "center": [21, 4], "size": [6, 20], "height": 1 }
+  ],
+  "ramps": [
+    { "center": [-21, -8.5], "size": [4, 5], "rise": 1, "yaw": 0 },
+    { "center": [21, -8.5], "size": [4, 5], "rise": 1, "yaw": 0 }
+  ],
+  "playerSpawn": { "position": [0, 0, -18.5], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [0, 0, 6], "tags": ["ground", "boss"] },
+    { "position": [-12, 0, 17], "tags": ["ground"] },
+    { "position": [12, 0, 17], "tags": ["ground"] },
+    { "position": [-14, 0, 3], "tags": ["ground"] },
+    { "position": [14, 0, 3], "tags": ["ground"] },
+    { "position": [0, 0, 17.5], "tags": ["ground"] },
+    { "position": [-21, 1, 10], "tags": ["elevated"] },
+    { "position": [21, 1, 10], "tags": ["elevated"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -22] },
+    { "role": "exit", "position": [0, 22] }
+  ],
+  "props": {
+    "windFlags": [
+      [-22.5, 0, -20.5],
+      [22.5, 0, -20.5],
+      [-22.5, 1, 12],
+      [22.5, 1, 12],
+      [-12, 0, -18],
+      [12, 0, -18]
+    ],
+    "grassPatches": [
+      { "position": [-12, 0, -10], "radius": 3 },
+      { "position": [12, 0, -10], "radius": 3 },
+      { "position": [-13, 0, 19], "radius": 2.5 },
+      { "position": [13, 0, 19], "radius": 2.5 },
+      { "position": [0, 0, -3], "radius": 2.5 }
+    ]
+  },
+  "rewardSpot": [0, 0, -10]
+}

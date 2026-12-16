@@ -51,6 +51,8 @@ namespace Shards.Game.Enemies
                     return Body(parent, PrimitiveType.Capsule, Vector3.up * 0.9f, new Vector3(0.84f, 0.9f, 0.84f));
                 case "enemy.boss.ink_tide":
                     return Body(parent, PrimitiveType.Capsule, Vector3.up * 1.55f, new Vector3(1.65f, 1.55f, 1.65f), StyleSlot.BossBody);
+                case "enemy.pixel_gridhopper":
+                    return GridHopper(parent);
                 case "enemy.charger": return Charger(parent);
                 case "enemy.fluff": return Fluff(parent);
                 case "enemy.boss.scarecrow": return Scarecrow(parent);

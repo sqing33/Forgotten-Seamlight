@@ -1,0 +1,77 @@
+[
+  {
+    "id": "enemy.ink_shadow",
+    "nameKey": "enemy.ink_shadow.name",
+    "health": 70,
+    "poise": { "toughness": 24, "staggerDuration": 0.45, "staggerImmunity": 0, "recoveryDelay": 2, "recoveryPerSecond": 20 },
+    "movement": { "speed": 3.2, "preferredRange": { "min": 0, "max": 3 } },
+    "attacks": [
+      {
+        "id": "stroke", "delivery": "area", "aim": "target", "damage": 7,
+        "range": { "min": 0, "max": 10 }, "gap": 0.8,
+        "timeline": {
+          "windup": 1.1, "active": 0.12, "recovery": 1.2,
+          "shape": { "kind": "line", "length": 12, "radius": 0.55 },
+          "damageScale": 1, "stagger": 6, "knockback": 0, "parryable": false
+        }
+      },
+      {
+        "id": "retrace", "delivery": "area", "aim": "target", "damage": 7,
+        "weight": 0, "gap": 0.8,
+        "timeline": {
+          "windup": 0.85, "active": 0.12, "recovery": 1.5,
+          "shape": { "kind": "line", "length": 12, "radius": 0.55 },
+          "damageScale": 1, "stagger": 6, "knockback": 0, "parryable": false
+        }
+      }
+    ],
+    "cost": 10, "spawnWeight": 1,
+    "worlds": ["world.ink"],
+    "viewModes": ["overShoulder", "firstPerson"]
+  },
+  {
+    "id": "enemy.boss.ink_tide",
+    "nameKey": "enemy.boss.ink_tide.name",
+    "health": 1600,
+    "poise": { "toughness": 130, "staggerDuration": 0.6, "staggerImmunity": 4, "recoveryDelay": 3, "recoveryPerSecond": 30 },
+    "movement": { "speed": 2.8 },
+    "attacks": [
+      {
+        "id": "stroke", "delivery": "area", "aim": "target", "damage": 16,
+        "range": { "min": 0, "max": 17 }, "gap": 0.4,
+        "timeline": {
+          "windup": 0.9, "active": 0.12, "recovery": 1.2,
+          "shape": { "kind": "line", "length": 19, "radius": 0.75 },
+          "damageScale": 1, "stagger": 15, "knockback": 0.5, "parryable": false
+        }
+      },
+      {
+        "id": "sweep", "delivery": "melee", "aim": "target", "damage": 12,
+        "range": { "min": 0, "max": 3.5 }, "gap": 0.4,
+        "timeline": {
+          "windup": 0.75, "active": 0.18, "recovery": 1.2,
+          "shape": { "kind": "sector", "radius": 3.8, "angle": 125 },
+          "damageScale": 1, "stagger": 20, "knockback": 1, "parryable": true
+        }
+      },
+      {
+        "id": "retrace", "delivery": "area", "aim": "target", "damage": 14,
+        "gap": 0.4,
+        "timeline": {
+          "windup": 0.7, "active": 0.12, "recovery": 1.5,
+          "shape": { "kind": "line", "length": 19, "radius": 0.75 },
+          "damageScale": 1, "stagger": 15, "knockback": 0.5, "parryable": false
+        }
+      }
+    ],
+    "worlds": ["world.ink"],
+    "viewModes": ["firstPerson"],
+    "boss": {
+      "transitionDuration": 1.5,
+      "phases": [
+        { "healthThreshold": 1, "attacks": ["stroke", "sweep"] },
+        { "healthThreshold": 0.5, "attacks": ["retrace", "sweep", "stroke"] }
+      ]
+    }
+  }
+]
