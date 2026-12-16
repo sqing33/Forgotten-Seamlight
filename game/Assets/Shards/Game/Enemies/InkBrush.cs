@@ -17,7 +17,6 @@ namespace Shards.Game.Enemies
             private readonly Renderer _body;
             private readonly Transform _brush;
             private readonly GameObject _opening;
-            private readonly GameObject _fan;
             private readonly Transform[] _prints;
             private readonly Vector3[] _tracks;
             private readonly ReadabilityKit _kit;
@@ -27,14 +26,21 @@ namespace Shards.Game.Enemies
             internal InkBrush(EnemyActor enemy, Renderer body)
             {
                 var root = enemy.transform;
-                var scale = enemy.IsBoss ? 1.75f : 1f;
-                _body = body;
-                _body.enabled = enemy.IsBoss;
                 _kit = root.GetComponentInParent<RenderingServices>().Readability;
+                if (enemy.IsBoss)
+                {
+                    // 墨潮的笔和月弧由模型驱动。保留停笔反击提示和原生双边线。
+                    _opening = Stroke(root, "Open seal", new Vector3(0f, 1.42f, 1.02f),
+                        new Vector3(0.54f, 0.54f, 0.06f), Paper).gameObject;
+                    _opening.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                    _opening.SetActive(false);
+                    return;
+                }
+                _body = body;
+                _body.enabled = false;
                 Tint(body, Ink);
                 var robe = new GameObject("Ink robe").transform;
                 robe.SetParent(root, false);
-                robe.localScale = Vector3.one * scale;
                 for (var side = -1; side <= 1; side += 2)
                 {
                     var hem = Stroke(robe, "Hem", new Vector3(side * 0.34f, 0.8f, 0f), new Vector3(0.18f, 1.45f, 0.42f), Ink);
@@ -53,45 +59,26 @@ namespace Shards.Game.Enemies
                 _opening = Stroke(robe, "Open seal", new Vector3(0f, 0.86f, 0.5f), new Vector3(0.44f, 0.44f, 0.05f), Paper).gameObject;
                 _opening.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
                 _opening.SetActive(false);
-                if (enemy.IsBoss)
+                _prints = new Transform[4];
+                _tracks = new Vector3[_prints.Length];
+                _last = enemy.Position;
+                for (var i = 0; i < _prints.Length; i++)
                 {
-                    _fan = new GameObject("Second tide");
-                    _fan.transform.SetParent(robe, false);
-                    for (var i = -2; i <= 2; i++)
-                    {
-                        var tilt = Quaternion.Euler(0f, 0f, i * 32f);
-                        Stroke(_fan.transform, "Crest", new Vector3(0f, 0.78f, -0.3f) + tilt * Vector3.up * 0.82f,
-                            new Vector3(0.29f, 1.1f, 0.09f), i % 2 == 0 ? Ink : Seal).localRotation = tilt;
-                    }
-                    _fan.SetActive(false);
-                }
-                else
-                {
-                    _prints = new Transform[4];
-                    _tracks = new Vector3[_prints.Length];
-                    _last = enemy.Position;
-                    for (var i = 0; i < _prints.Length; i++)
-                    {
-                        _prints[i] = Stroke(root, "Wet footprint", Vector3.zero, new Vector3(0.19f, 0.018f, 0.34f), Ink);
-                        _prints[i].gameObject.SetActive(false);
-                    }
+                    _prints[i] = Stroke(root, "Wet footprint", Vector3.zero, new Vector3(0.19f, 0.018f, 0.34f), Ink);
+                    _prints[i].gameObject.SetActive(false);
                 }
             }
 
-            internal void Reveal() => _body.enabled = true;
+            internal void Reveal() { if (_body != null) _body.enabled = true; }
             internal void RestoreInk() => Tint(_body, Ink);
 
             internal void Pose(EnemyActor enemy)
             {
                 var open = enemy.State == EnemyState.Recovery;
                 _opening.SetActive(open);
+                if (_brush == null) return;
                 var angle = enemy.State == EnemyState.Windup ? -20f : enemy.State == EnemyState.Attacking ? 112f : open ? 168f : 40f;
                 _brush.localRotation = Quaternion.Euler(angle, 0f, 0f);
-                if (_fan != null)
-                {
-                    _fan.SetActive(enemy.PhaseIndex > 0);
-                    return;
-                }
 
                 // 足印随敌人回收，但已落下的印迹不随根节点移动。
                 if ((enemy.Position - _last).sqrMagnitude >= 0.36f)

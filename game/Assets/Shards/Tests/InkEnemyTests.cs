@@ -131,6 +131,9 @@ namespace Shards.Tests
             var boss = Enemies.Spawn(Tide, Vector3.forward * 12f);
             Tick(1.01f);
             var first = CheckLine(boss, 0.9f);
+            var crest = boss.GetComponentsInChildren<MeshRenderer>().Single(r => r.name == "Moon_Crest");
+            var folded = crest.transform.localScale.magnitude;
+            Assert.That(folded, Is.LessThan(0.5f), "前提：月弧一阶段收起");
             Strike(Player.Unit, boss.Unit, boss.Unit.MaxHealth * 0.5f);
             Assert.That(first.IsFinished, Is.True);
             Assert.That(first.Mark.gameObject.activeSelf, Is.False);
@@ -141,7 +144,8 @@ namespace Shards.Tests
             Tick(boss.Def.Boss.TransitionDuration);
             Assert.That(Player.Unit.Invincibility.Has(InvincibilitySources.PhaseChange), Is.False);
             Assert.That(boss.Unit.Invincibility.Has(InvincibilitySources.PhaseChange), Is.False);
-            Assert.That(boss.transform.Find("Ink robe/Second tide").gameObject.activeSelf, Is.True);
+            Assert.That(crest.enabled && crest.gameObject.activeInHierarchy, Is.True);
+            Assert.That(crest.transform.localScale.magnitude, Is.GreaterThan(folded * 4f));
             Tick(0.02f);
             yield return CheckRetrace(boss, 0.9f, 0.7f, false);
         }
@@ -189,7 +193,7 @@ namespace Shards.Tests
 
         private void CheckOpening(EnemyActor enemy, float duration)
         {
-            var open = enemy.transform.Find("Ink robe/Open seal");
+            var open = enemy.transform.Find(enemy.IsBoss ? "Open seal" : "Ink robe/Open seal");
             Assert.That(enemy.State, Is.EqualTo(EnemyState.Recovery));
             Assert.That(open.gameObject.activeInHierarchy, Is.True);
             Assert.That(Warnings.Active, Is.Empty);
