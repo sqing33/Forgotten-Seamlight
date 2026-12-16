@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="16" result="Passed" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.2324995">
+  <test-suite type="TestSuite" id="1000" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="665" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.232500" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1645" name="Shards.Core.Tests.dll" fullname="C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game/Library/ScriptAssemblies/Shards.Core.Tests.dll" runstate="Runnable" testcasecount="590" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.226968" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="36504" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1646" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="590" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.226722" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1647" name="Core" fullname="Shards.Core" runstate="Runnable" testcasecount="590" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.226544" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1648" name="Tests" fullname="Shards.Core.Tests" runstate="Runnable" testcasecount="590" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.226457" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1659" name="Build" fullname="Shards.Core.Tests.Build" runstate="Runnable" testcasecount="178" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.220640" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1463" name="BoonAndSkillBehaviorTests" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.218758" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1471" name="专属动作强化_格挡时正面伤害的减免提高" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.专属动作强化_格挡时正面伤害的减免提高" methodname="专属动作强化_格挡时正面伤害的减免提高" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="644326438" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.175676" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1472" name="专属动作强化_瞄准状态下命中弱点的伤害再提高" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.专属动作强化_瞄准状态下命中弱点的伤害再提高" methodname="专属动作强化_瞄准状态下命中弱点的伤害再提高" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="275810816" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.004280" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1475" name="主动技能冷却_缩短主动技能的冷却_不影响武器技能" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.主动技能冷却_缩短主动技能的冷却_不影响武器技能" methodname="主动技能冷却_缩短主动技能的冷却_不影响武器技能" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="116955347" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.001463" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1479" name="主动技能的伤害与手持哪把武器无关_也不受模组和普攻加成影响" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.主动技能的伤害与手持哪把武器无关_也不受模组和普攻加成影响" methodname="主动技能的伤害与手持哪把武器无关_也不受模组和普攻加成影响" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="124856851" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.001906" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1468" name="冰霜附魔_剑和枪命中时都有几率附加冰冻层" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.冰霜附魔_剑和枪命中时都有几率附加冰冻层" methodname="冰霜附魔_剑和枪命中时都有几率附加冰冻层" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="621774911" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.003852" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1466" name="剑气对携带的每一把近战武器生效_升级后伤害更高_枪不会发出剑气" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.剑气对携带的每一把近战武器生效_升级后伤害更高_枪不会发出剑气" methodname="剑气对携带的每一把近战武器生效_升级后伤害更高_枪不会发出剑气" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1340147294" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.004478" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1465" name="剑气的请求不含视角档位信息_在哪个档位下飞出由游戏层按瞄准方向和活动空间约束决定" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.剑气的请求不含视角档位信息_在哪个档位下飞出由游戏层按瞄准方向和活动空间约束决定" methodname="剑气的请求不含视角档位信息_在哪个档位下飞出由游戏层按瞄准方向和活动空间约束决定" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="2134797845" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.000373" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1464" name="场景_剑气_打出剑的终结段时一道斩击沿瞄准方向飞出并伤害路径上的敌人" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.场景_剑气_打出剑的终结段时一道斩击沿瞄准方向飞出并伤害路径上的敌人" methodname="场景_剑气_打出剑的终结段时一道斩击沿瞄准方向飞出并伤害路径上的敌人" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="539743779" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.000736" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1470" name="普攻伤害_剑和枪的普攻都提高_武器技能和主动技能不提高" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.普攻伤害_剑和枪的普攻都提高_武器技能和主动技能不提高" methodname="普攻伤害_剑和枪的普攻都提高_武器技能和主动技能不提高" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="184082034" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.000804" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1473" name="武器技能冷却_对携带的所有武器生效" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.武器技能冷却_对携带的所有武器生效" methodname="武器技能冷却_对携带的所有武器生效" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1421661965" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.000210" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1467" name="火焰附魔_剑和枪命中时都有几率施加燃烧_几率随等级提高" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.火焰附魔_剑和枪命中时都有几率施加燃烧_几率随等级提高" methodname="火焰附魔_剑和枪命中时都有几率施加燃烧_几率随等级提高" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1643461978" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.009997" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1476" name="生命上限_提高上限并立即恢复这次新增的生命" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.生命上限_提高上限并立即恢复这次新增的生命" methodname="生命上限_提高上限并立即恢复这次新增的生命" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1661244858" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.000994" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1474" name="闪避后摇缩短_缩短闪避的后摇_前摇与无敌位移不变" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.闪避后摇缩短_缩短闪避的后摇_前摇与无敌位移不变" methodname="闪避后摇缩短_缩短闪避的后摇_前摇与无敌位移不变" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="366329061" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.000758" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1469" name="附魔只对武器攻击生效_主动技能不附带" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.附魔只对武器攻击生效_主动技能不附带" methodname="附魔只对武器攻击生效_主动技能不附带" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1979748453" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.000557" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1477" name="震荡_以自身为中心造成伤害_硬直并击退" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.震荡_以自身为中心造成伤害_硬直并击退" methodname="震荡_以自身为中心造成伤害_硬直并击退" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="123799628" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.000838" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1478" name="飞刃_沿瞄准方向掷出会返回的刃_以请求事件的形式交给游戏层" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.飞刃_沿瞄准方向掷出会返回的刃_以请求事件的形式交给游戏层" methodname="飞刃_沿瞄准方向掷出会返回的刃_以请求事件的形式交给游戏层" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1478378786" result="Passed" start-time="2026-12-16 20:29:04Z" end-time="2026-12-16 20:29:04Z" duration="0.000453" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

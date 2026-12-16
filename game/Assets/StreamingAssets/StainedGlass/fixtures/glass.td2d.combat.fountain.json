@@ -1,0 +1,16 @@
+{
+  "layout": "glass.td2d.combat.fountain",
+  "beamHeight": 1.3,
+  "emitters": [
+    { "position": [5, 1.3, 13.6], "direction": [0, 0, -1], "color": "ruby" },
+    { "position": [13.6, 1.3, -5], "direction": [-1, 0, 0], "color": "azure" },
+    { "position": [-5, 1.3, -13.6], "direction": [0, 0, 1], "color": "emerald" },
+    { "position": [-13.6, 1.3, 5], "direction": [1, 0, 0], "color": "amber" }
+  ],
+  "mirrors": [
+    { "position": [5, 11.5], "yaw": 135 },
+    { "position": [11.5, -5], "yaw": 45 },
+    { "position": [-5, -11.5], "yaw": 45 },
+    { "position": [-11.5, 5], "yaw": 135 }
+  ]
+}
