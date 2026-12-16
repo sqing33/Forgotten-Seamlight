@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Camp.uss" />
+    <ui:VisualElement class="shards-screen camp-practice-screen">
+        <ui:VisualElement class="shards-panel camp-practice">
+            <ui:Label name="practice-title" class="shards-heading camp-section" />
+            <ui:Label name="practice-intro" class="shards-text shards-text--dim camp-line" />
+            <ui:VisualElement name="practice-steps" class="camp-steps" />
+            <ui:Label name="practice-hint" class="shards-text shards-text--dim camp-line" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

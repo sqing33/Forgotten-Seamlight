@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Camp.uss" />
+    <ui:VisualElement class="shards-screen camp-screen">
+        <ui:VisualElement class="shards-panel camp-panel">
+            <ui:Label name="camp-title" class="shards-title camp-title" />
+            <ui:Label name="camp-subtitle" class="shards-text shards-text--dim camp-line" />
+            <ui:Label name="camp-notice" class="shards-text shards-text--warning camp-line" />
+            <ui:Label name="camp-section-prepare" class="shards-heading camp-section" />
+            <ui:VisualElement name="camp-prepare" class="camp-rows" />
+            <ui:Label name="camp-section-loadout" class="shards-heading camp-section" />
+            <ui:VisualElement name="camp-loadout" class="camp-loadout" />
+            <ui:Label name="camp-loadout-status" class="shards-text camp-line" />
+            <ui:Label name="camp-section-last" class="shards-heading camp-section" />
+            <ui:Label name="camp-last" class="shards-text camp-line" />
+            <ui:Label name="camp-last-retry" class="shards-text shards-text--dim camp-line" />
+            <ui:VisualElement class="shards-divider" />
+            <ui:VisualElement class="camp-buttons">
+                <ui:Button name="camp-back" class="shards-button" />
+                <ui:Button name="camp-settings" class="shards-button" />
+                <ui:Button name="camp-continue" class="shards-button" />
+                <ui:Button name="camp-practice" class="shards-button" />
+                <ui:Button name="camp-depart" class="shards-button shards-button--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
