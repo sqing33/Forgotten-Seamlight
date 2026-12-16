@@ -1006,6 +1006,8 @@ namespace Shards.Game.Flow
             _market = null;
             _menus.HideStory();
             _shownCueId = null;
+            // 清场关页也会触发 ModalsChanged，先解除局内音效订阅，避免退出时向已停用的音源播放点击音。
+            _audio?.Dispose();
             _boot.Ui.CloseAllModals();
             _boot.Input.SetMode(InputMode.Ui);
             if (_loot != null)
@@ -1019,7 +1021,6 @@ namespace Shards.Game.Flow
             Run?.Build.LeaveRoom();
             _hud?.Dispose();
             _hud = null;
-            _audio?.Dispose();
             _audio = null;
             if (!_disposed) _menuAudio ??= JourneyAudio.BindMenus(_boot);
             _boot.Views.Exit();

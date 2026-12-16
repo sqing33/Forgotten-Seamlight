@@ -323,6 +323,32 @@ namespace Shards.Tests
             Assert.That(_game.Ui.IsModalOpen, Is.False);
         }
 
+        [UnityTest]
+        public IEnumerator DisposeWithOpenPause_DetachesMenuSoundsBeforeClosingModals()
+        {
+            yield return StartSession(_userData);
+            yield return Click(_game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-crossing"));
+            yield return WaitUntil(() => _game.Journey.InControl, 6000, "未取得控制权。");
+            var sources = _game.Audio.GetComponentsInChildren<AudioSource>()
+                .Where(source => source.name.StartsWith("Sfx ")).ToArray();
+            void ResetSounds()
+            {
+                _game.Audio.StopAllSfx();
+                foreach (var source in sources) source.clip = null;
+            }
+
+            ResetSounds();
+            _game.SendMessage("OnApplicationFocus", false);
+            Assert.That(_game.Ui.IsModalOpen, Is.True);
+            Assert.That(sources.Count(source => source.clip?.name == "click_004"), Is.EqualTo(1));
+            // 跨帧排除同帧点击去重。保持音源可用，确保即使没有引擎告警也能检出多余播放。
+            yield return null;
+            ResetSounds();
+            _game.Journey.Dispose();
+            Assert.That(_game.Ui.IsModalOpen, Is.False);
+            Assert.That(sources.Any(source => source.clip != null), Is.False, "销毁时关页不应请求点击音。");
+        }
+
         [UnityTest, Timeout(600000)]
         public IEnumerator SaveExitFailure_Unavailable_ShowsRetryAndKeepsRun_RetrySucceeds()
         {
