@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Shards.Game.Enemies
 {
-    /// <summary>一个敌人在场景里的轮廓:用基础几何体拼出来的身体与随身部件(design.md D11)。</summary>
+    /// <summary>一个敌人在场景里的轮廓:判定身体与可见部件(design.md D11)。</summary>
     public readonly struct EnemySilhouette
     {
         public EnemySilhouette(Collider bodyCollider, Renderer bodyRenderer, Color bodyColor, Vector3 center)
@@ -50,10 +50,10 @@ namespace Shards.Game.Enemies
                 case "enemy.ink_shadow":
                     return Body(parent, PrimitiveType.Capsule, Vector3.up * 0.9f, new Vector3(0.84f, 0.9f, 0.84f));
                 case "enemy.boss.ink_tide":
-                    return Body(parent, PrimitiveType.Capsule, Vector3.up * 1.55f, new Vector3(1.65f, 1.55f, 1.65f), StyleSlot.BossBody);
+                    return BossVisual.Build(parent, "Inktide", 1.55f, 0.825f, 0.62f);
                 case "enemy.charger": return Charger(parent);
                 case "enemy.fluff": return Fluff(parent);
-                case "enemy.boss.scarecrow": return Scarecrow(parent);
+                case "enemy.boss.scarecrow": return BossVisual.Build(parent, "RiftHarvester", 1.6f, 0.71f, 0.74f);
                 case "enemy.chaser":
                     return BuildChaser(parent);
 

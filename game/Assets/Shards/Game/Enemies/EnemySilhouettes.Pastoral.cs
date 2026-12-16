@@ -60,26 +60,6 @@ namespace Shards.Game.Enemies
             return body;
         }
 
-        private static EnemySilhouette Scarecrow(Transform root)
-        {
-            var body = Body(root, PrimitiveType.Capsule, Vector3.up * 1.6f, new Vector3(1.42f, 1.6f, 1.42f), StyleSlot.BossBody);
-            Styled(root, PrimitiveType.Cube, "Yoke", Vector3.up * 2.18f, new Vector3(4.2f, 0.34f, 0.38f), StyleSlot.BossBody);
-            Styled(root, PrimitiveType.Sphere, "Sack", Vector3.up * 2.85f, Vector3.one * 1.38f, StyleSlot.EnemyBody);
-            Styled(root, PrimitiveType.Cylinder, "Straw brim", Vector3.up * 3.34f,
-                new Vector3(2.45f, 0.08f, 2.45f), StyleSlot.EnemyAccent);
-            Styled(root, PrimitiveType.Cylinder, "Straw cap", Vector3.up * 3.56f,
-                new Vector3(1.25f, 0.23f, 1.25f), StyleSlot.BossBody);
-            for (var side = -1; side <= 1; side += 2)
-            {
-                Styled(root, PrimitiveType.Cube, "Eye", new Vector3(side * 0.27f, 2.9f, 0.62f),
-                    new Vector3(0.28f, 0.12f, 0.14f), StyleSlot.EnemyAccent).transform.localRotation = Quaternion.Euler(0f, 0f, side * 25f);
-                for (var i = -1; i <= 1; i++)
-                    Styled(root, PrimitiveType.Cube, "Straw", new Vector3(side * 2.05f, 2.17f, i * 0.16f),
-                        new Vector3(0.72f, 0.15f, 0.14f), StyleSlot.EnemyAccent).transform.localRotation = Quaternion.Euler(0f, -side * i * 22f, side * i * 18f);
-            }
-            return body;
-        }
-
         private static void Crown(Transform root)
         {
             for (var i = 0; i < 4; i++)
