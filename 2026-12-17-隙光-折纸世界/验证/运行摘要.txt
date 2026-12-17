@@ -1,0 +1,45 @@
+《遗忘：隙光》折纸世界定向验证运行摘要（2026-12-18：合入核心层比例化 main d52df5f 后对齐重跑）
+
+分支与合并：
+  分支 feat/auto-20261217-0d6e75ef；合入前 HEAD 548ad2a；main d52df5f（核心层源码 c0166d3、合入文档 70e946f/d52df5f）
+  合并提交：d44a863 merge(main): 并入核心层比例化 d52df5f（冲突：RoomScaleConfig.cs、RoomScalePrototypeTests.cs，均取 main 版）
+  最后一次源码改动（核心层适配）：
+    game/Assets/Shards/Game/Rooms/OrigamiScenery.cs       2026-12-17 23:54:06 (+0800)
+    game/Assets/Shards/Game/Rooms/OrigamiWorld.cs         2026-12-17 23:54:27 (+0800)
+    game/Assets/Shards/Tests/RoomScaleCoverageTests.cs    2026-12-17 23:55:10 (+0800)
+    game/Assets/Shards/Tests/RoomScalePrototypeTests.cs   2026-12-17 23:55:10 (+0800)
+    game/Assets/Shards/Tests/OrigamiWorldTests.cs         2026-12-17 23:57:14 (+0800)
+
+1) 编译
+命令：pwsh -NoProfile -File tools/unity.ps1 compile
+结果：通过（artifacts/unity/compile.log，mtime 2026-12-17 23:59:00，晚于全部源码改动）
+
+2) 定向 PlayMode（Shards.Tests，-Graphics）
+命令：pwsh -NoProfile -File tools/unity.ps1 playmode -TestFilter "Origami|RoomTemplateCatalogTests|CrossingLayoutTests|PlanLayoutTests|RoomScalePrototypeTests" -Assembly Shards.Tests -Graphics -TimeoutSeconds 1500
+结果：43/43 通过（折纸 6 项 + 既有回归 37 项），失败 0、跳过 0
+运行时间：2026-12-18 00:04:33 ~ 00:05:33 (+0800)，结果文件 playmode-results.xml（本目录）mtime 00:05:33
+
+3) 核心库 EditMode 回归
+命令：pwsh -NoProfile -File tools/unity.ps1 editmode -TestFilter "RoomTemplateCatalogTests|CrossingLayoutTests|PlanLayoutTests|RoomScalePrototypeTests|RunPlannerTests" -TimeoutSeconds 900
+结果：51/51 通过（Shards.Core.Tests.dll，含 RunPlannerTests 全套），失败 0
+运行时间：2026-12-18 00:06:05 ~ 00:06:23 (+0800)，结果文件 editmode-results.xml（本目录）mtime 00:06:23
+
+4) 折纸实跑日志摘录（取自 artifacts/unity/playmode.log 同一次运行）
+[Shards][RoomScale][Layout] origami.ots.combat.crane-forest world=world.origami arena=40x30->200x150 cover=13->58 spawns=14->22 clusters=10
+[Shards][RoomScale][Layout] origami.ots.combat.folded-valley world=world.origami arena=36x36->180x180 cover=9->63 spawns=16->24 clusters=14
+[Shards][RoomScale][Layout] origami.ots.combat.bridge-court world=world.origami arena=44x28->220x140 cover=9->57 spawns=16->24 clusters=12
+[Shards][Origami] template=origami.ots.combat.crane-forest scale=5 bounds=(200.00, 6.00, 150.00) spawns=22 objects=80 total_ms=18.5
+[Shards][Origami] template=origami.ots.combat.folded-valley scale=5 bounds=(180.00, 7.00, 180.00) spawns=24 objects=85 total_ms=16.3
+[Shards][Origami] template=origami.ots.combat.bridge-court scale=5 bounds=(220.00, 6.00, 140.00) spawns=24 objects=79 total_ms=14.5
+[Shards][Origami] near-cover template=origami.ots.combat.crane-forest covers=58 within40=5 nearest=31.4m clusters=10 spawns=22
+[Shards][Origami] near-cover template=origami.ots.combat.folded-valley covers=63 within40=9 nearest=27.1m clusters=14 spawns=24
+[Shards][Origami] near-cover template=origami.ots.combat.bridge-court covers=57 within40=4 nearest=25.1m clusters=12 spawns=24
+[Shards][Origami] scenery template=origami.ots.combat.crane-forest trees=70 cranes=75 peaks=0 rocks=0 court_lanterns=0 clusters=10 cluster_deco=10 nearest_deco=2.3m
+[Shards][Origami] scenery template=origami.ots.combat.folded-valley trees=0 cranes=0 peaks=35 rocks=78 court_lanterns=0 clusters=14 cluster_deco=14 nearest_deco=5.6m
+[Shards][Origami] scenery template=origami.ots.combat.bridge-court trees=0 cranes=0 peaks=0 rocks=0 court_lanterns=74 clusters=12 cluster_deco=12 nearest_deco=13.3m
+[Shards][Origami] Enter origami.ots.combat.crane-forest layout=origami.ots.combat.crane-forest scale=5
+[Shards][Origami] Switch origami.ots.combat.crane-forest -> origami.ots.combat.folded-valley
+[Shards][Origami] Enter origami.ots.combat.folded-valley layout=origami.ots.combat.folded-valley scale=5
+
+5) 实拍与布局总览（合入核心层后重拍）
+2026-12-18 00:06 ~ 00:11 生成，共 15 张（放大前 6 张、放大后 9 张），15 张均 code=0；纸桥庭院中段一次运行因并发实例内存不足（Unity code=3）未落盘，单独重拍成功；批处理日志见 _work/shots-batch.log
