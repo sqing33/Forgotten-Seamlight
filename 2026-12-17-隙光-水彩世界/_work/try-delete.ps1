@@ -1,0 +1,1 @@
+try { [System.IO.File]::Delete("C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-b2b039a0\artifacts\unity\playmode.log"); Write-Output "DELETED" } catch { Write-Output ("STILL_LOCKED: " + $_.Exception.InnerException.Message) }

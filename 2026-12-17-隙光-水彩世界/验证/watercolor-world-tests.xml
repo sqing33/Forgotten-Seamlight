@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 11:19:51Z" end-time="2026-12-17 11:19:56Z" duration="5.4335773">
+  <test-suite type="TestSuite" id="1726" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="606" result="Passed" start-time="2026-12-17 11:19:51Z" end-time="2026-12-17 11:19:56Z" duration="5.433577" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1727" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="606" result="Passed" start-time="2026-12-17 11:19:51Z" end-time="2026-12-17 11:19:56Z" duration="5.421894" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="35576" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2447" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="606" result="Passed" start-time="2026-12-17 11:19:51Z" end-time="2026-12-17 11:19:56Z" duration="5.408274" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2448" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="606" result="Passed" start-time="2026-12-17 11:19:51Z" end-time="2026-12-17 11:19:56Z" duration="5.404921" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2400" name="WatercolorWorldTests" fullname="Shards.Tests.WatercolorWorldTests" classname="Shards.Tests.WatercolorWorldTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 11:19:51Z" end-time="2026-12-17 11:19:56Z" duration="5.396460" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2405" name="Playtest_BuildsEntersClearsAndSwitchesAllThreeTemplates" fullname="Shards.Tests.WatercolorWorldTests.Playtest_BuildsEntersClearsAndSwitchesAllThreeTemplates" methodname="Playtest_BuildsEntersClearsAndSwitchesAllThreeTemplates" classname="Shards.Tests.WatercolorWorldTests" runstate="Runnable" seed="1198972537" result="Passed" start-time="2026-12-17 11:19:51Z" end-time="2026-12-17 11:19:53Z" duration="2.219199" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Watercolor] scenery watercolor.ots.combat.rainpark scale=5 unit=2.24 area=30000 blooms=136 themeCount=433 total=569
+[Shards][Watercolor] Enter watercolor.ots.combat.rainpark scale=5 bounds=(200.00, 6.00, 150.00) enemies=10 decorations=569
+[Shards][Watercolor] 试玩入口就绪: watercolor.ots.combat.rainpark。WASD 移动,鼠标左键攻击;清房后走出口换下一张水彩图。
+[Shards][Watercolor] scenery watercolor.ots.combat.lotuswalk scale=5 unit=2.24 area=35200 blooms=160 themeCount=468 total=628
+[Shards][Watercolor] Enter watercolor.ots.combat.lotuswalk scale=5 bounds=(220.00, 6.00, 160.00) enemies=10 decorations=628
+[Shards][Watercolor] scenery watercolor.ots.combat.teahill scale=5 unit=2.24 area=32300 blooms=147 themeCount=515 total=662
+[Shards][Watercolor] Enter watercolor.ots.combat.teahill scale=5 bounds=(190.00, 7.00, 170.00) enemies=10 decorations=662
+[Shards][Watercolor] scenery watercolor.ots.combat.rainpark scale=5 unit=2.24 area=30000 blooms=136 themeCount=433 total=569
+[Shards][Watercolor] Enter watercolor.ots.combat.rainpark scale=5 bounds=(200.00, 6.00, 150.00) enemies=10 decorations=569
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2401" name="Registration_WorldAndTemplates_AllKeysPresent" fullname="Shards.Tests.WatercolorWorldTests.Registration_WorldAndTemplates_AllKeysPresent" methodname="Registration_WorldAndTemplates_AllKeysPresent" classname="Shards.Tests.WatercolorWorldTests" runstate="Runnable" seed="2047836811" result="Passed" start-time="2026-12-17 11:19:53Z" end-time="2026-12-17 11:19:53Z" duration="0.526574" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2404" name="RuleBanner_AndPausePage_ShowWatercolorWording_NoMissingKeys" fullname="Shards.Tests.WatercolorWorldTests.RuleBanner_AndPausePage_ShowWatercolorWording_NoMissingKeys" methodname="RuleBanner_AndPausePage_ShowWatercolorWording_NoMissingKeys" classname="Shards.Tests.WatercolorWorldTests" runstate="Runnable" seed="1203832351" result="Passed" start-time="2026-12-17 11:19:53Z" end-time="2026-12-17 11:19:55Z" duration="1.382570" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=524086312 input=manual god=False
+[Shards] Run seed=524086312
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=30180DF7298FF474 layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.cyberpunk×OverShoulder room.cyberpunk.ots.b reward=Mod power=100 seed=6E9727431B2B1498 [Combat budget=56 cost=56 hp×1 dmg×1 | enemy.chaser, enemy.shooter, enemy.overload_wasp | enemy.overload_wasp, enemy.charger]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=313.4
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2403" name="Scenery_GeneratedByAreaAndPerimeter_GroundStaysWorldSpaceTiled" fullname="Shards.Tests.WatercolorWorldTests.Scenery_GeneratedByAreaAndPerimeter_GroundStaysWorldSpaceTiled" methodname="Scenery_GeneratedByAreaAndPerimeter_GroundStaysWorldSpaceTiled" classname="Shards.Tests.WatercolorWorldTests" runstate="Runnable" seed="1913998037" result="Passed" start-time="2026-12-17 11:19:55Z" end-time="2026-12-17 11:19:55Z" duration="0.654558" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Watercolor] scenery watercolor.ots.combat.rainpark scale=1 unit=1.00 area=1200 blooms=5 themeCount=22 total=27
+[Shards][Watercolor] scenery watercolor.ots.combat.rainpark scale=5 unit=2.24 area=30000 blooms=136 themeCount=433 total=569
+[Shards][Watercolor] decor watercolor.ots.combat.rainpark plain=27 scaled=569 nearest=2.9m within40=71 batches=8
+[Shards][Watercolor] scenery watercolor.ots.combat.lotuswalk scale=1 unit=1.00 area=1408 blooms=6 themeCount=28 total=34
+[Shards][Watercolor] scenery watercolor.ots.combat.lotuswalk scale=5 unit=2.24 area=35200 blooms=160 themeCount=468 total=628
+[Shards][Watercolor] decor watercolor.ots.combat.lotuswalk plain=34 scaled=628 nearest=1.7m within40=75 batches=7
+[Shards][Watercolor] scenery watercolor.ots.combat.teahill scale=1 unit=1.00 area=1292 blooms=6 themeCount=23 total=29
+[Shards][Watercolor] scenery watercolor.ots.combat.teahill scale=5 unit=2.24 area=32300 blooms=147 themeCount=515 total=662
+[Shards][Watercolor] decor watercolor.ots.combat.teahill plain=29 scaled=662 nearest=2.0m within40=72 batches=7
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2402" name="Templates_ScaledFiveTimes_PassDataAndNavigationValidation" fullname="Shards.Tests.WatercolorWorldTests.Templates_ScaledFiveTimes_PassDataAndNavigationValidation" methodname="Templates_ScaledFiveTimes_PassDataAndNavigationValidation" classname="Shards.Tests.WatercolorWorldTests" runstate="Runnable" seed="1710428586" result="Passed" start-time="2026-12-17 11:19:55Z" end-time="2026-12-17 11:19:56Z" duration="0.601733" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Watercolor] build watercolor.ots.combat.rainpark scale=5 bounds=(200.00, 6.00, 150.00) geoMs=1.9 navMs=14.4 totalMs=16.2 covers=28 platforms=1 ramps=1 walls=2 spawns=10 exits=3
+[Shards][Watercolor] near watercolor.ots.combat.rainpark nearestCover=15.7m coversWithin40=6 coverCount=28
+[Shards][Watercolor] build watercolor.ots.combat.lotuswalk scale=5 bounds=(220.00, 6.00, 160.00) geoMs=1.1 navMs=13.5 totalMs=14.6 covers=22 platforms=4 ramps=4 walls=0 spawns=10 exits=3
+[Shards][Watercolor] near watercolor.ots.combat.lotuswalk nearestCover=15.3m coversWithin40=3 coverCount=22
+[Shards][Watercolor] build watercolor.ots.combat.teahill scale=5 bounds=(190.00, 7.00, 170.00) geoMs=1.2 navMs=14.0 totalMs=15.2 covers=24 platforms=3 ramps=3 walls=0 spawns=10 exits=3
+[Shards][Watercolor] near watercolor.ots.combat.teahill nearestCover=21.3m coversWithin40=4 coverCount=24
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
