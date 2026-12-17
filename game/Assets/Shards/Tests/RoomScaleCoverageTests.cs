@@ -154,10 +154,30 @@ namespace Shards.Tests
         [UnityTest, Timeout(600000)]
         public IEnumerator AllCombatTemplates_BuildEnterClearAndLeave()
         {
-            var allTemplates = AllTemplates();
-            var templates = allTemplates.Where(t => t.Layout.Function == RoomFunction.Combat)
+            var templates = AllTemplates().Where(t => t.Layout.Function == RoomFunction.Combat)
                 .OrderBy(t => t.Id, StringComparer.Ordinal).ToList();
-            var expectedCombatTemplates = allTemplates.Count(t => t.Layout.Function == RoomFunction.Combat);
+            // 期望值来自独立数据源，不与 AllTemplates() 同源：
+            // 共享池按 room_templates.json 里带 combat 功能的登记数，再加上专属池中未出现在共享 PlanLayouts 绑定里的战斗布局（按 id 去重）。
+            var expectedCombatTemplates = Bootstrap.Combat.Content.RoomTemplates.Items
+                .Count(p => p.Functions.Contains(RoomFunc.Combat));
+            var sharedLayoutIds = new HashSet<string>(PlanLayouts.Bindings().Values);
+            var exclusiveCombatIds = new HashSet<string>(StringComparer.Ordinal);
+            var crossing = LayoutRoomTemplateSource.LoadOrThrow(
+                new DirectoryContentSource(Path.Combine(Application.streamingAssetsPath, "Crossing")), Bootstrap.Tuning.Rooms);
+            foreach (var source in new IRoomTemplateSource[] { crossing, ClayLayouts.Source, DunhuangLayouts.Source, StainedGlassLayouts.Source })
+            {
+                foreach (var candidate in source.Templates)
+                {
+                    if (!sharedLayoutIds.Contains(candidate.Id)
+                        && candidate is LayoutRoomTemplate exclusiveLayout
+                        && exclusiveLayout.Layout.Function == RoomFunction.Combat)
+                    {
+                        exclusiveCombatIds.Add(candidate.Id);
+                    }
+                }
+            }
+
+            expectedCombatTemplates += exclusiveCombatIds.Count;
             Debug.Log($"[Shards][RoomScale][Lifecycle] combat_templates={templates.Count}");
             Assert.That(templates.Count, Is.EqualTo(expectedCombatTemplates), "应覆盖全部战斗房模板（共享池 + 各世界专属池，按 id 去重）。");
             var content = Bootstrap.Combat.Content;
