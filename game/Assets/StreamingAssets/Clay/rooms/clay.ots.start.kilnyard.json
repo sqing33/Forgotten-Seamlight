@@ -1,0 +1,27 @@
+{
+  "id": "clay.ots.start.kilnyard",
+  "description": "晾坯院。起始房:几座待烧的坯垛与一座小晒台，从西墙进，向东门出。",
+  "world": "world.clay",
+  "viewMode": "overTheShoulder",
+  "function": "start",
+  "arena": { "size": [24, 18], "wallHeight": 4 },
+  "cover": [
+    { "center": [-5, -4], "size": [2.4, 1.6], "height": 2 },
+    { "center": [5, 4], "size": [2.4, 1.6], "height": 2 },
+    { "center": [-5, 4], "size": [1.6, 2.4], "height": 1.6 }
+  ],
+  "platforms": [
+    { "center": [7, -3], "size": [4, 4], "height": 1 }
+  ],
+  "ramps": [
+    { "center": [7, -6.5], "size": [3, 3], "rise": 1, "yaw": 0 }
+  ],
+  "playerSpawn": { "position": [-9, 0, 0], "yaw": 90 },
+  "enemySpawns": [],
+  "doors": [
+    { "role": "entry", "position": [-12, 0] },
+    { "role": "exit", "position": [12, 0] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 0]
+}
