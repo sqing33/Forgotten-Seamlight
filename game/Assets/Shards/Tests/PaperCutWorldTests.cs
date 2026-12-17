@@ -73,6 +73,37 @@ namespace Shards.Tests
         }
 
         [UnityTest]
+        public IEnumerator ScaledFoldgate_PlanSceneryAndScatterFollowRoomScale()
+        {
+            var template = Bootstrap.RoomTemplates.Find("papercut.ots.combat.foldgate");
+            Assert.That(template, Is.Not.Null);
+            var layout = ((LayoutRoomTemplate)template).Layout;
+            Assert.That(layout.ScaleFactor, Is.EqualTo(5f));
+            var plan = PaperCutLayouts.For("papercut.ots.combat.foldgate", 5f);
+            Assert.That(plan.Passages[0].Position, Is.EqualTo(new Vector2(-8f * 5f, -4f * 5f)));
+            Assert.That(plan.Passages[0].Width, Is.EqualTo(2.6f * 5f).Within(0.001f));
+            using var fold = template.Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms });
+            var world = new PaperCutWorld(Bootstrap, fold);
+            try
+            {
+                Assert.That(world.LayerOf(fold.Origin + new Vector3(0f, 0f, -10f * 5f)), Is.EqualTo(0));
+                Assert.That(world.LayerOf(fold.Origin + new Vector3(0f, 0f, 0f)), Is.EqualTo(1));
+                Assert.That(world.LayerOf(fold.Origin + new Vector3(0f, 0f, 10f * 5f)), Is.EqualTo(2));
+                Assert.That(world.LayerOf(fold.Origin + new Vector3(0f, 0f, -3.9f * 5f)), Is.EqualTo(1), "缩放后的折线 z=-20 以南仍是中层");
+                Assert.That(world.LayerOf(fold.Origin + new Vector3(0f, 0f, 5.1f * 5f)), Is.EqualTo(2));
+                Assert.That(world.SheetCount, Is.EqualTo(3));
+                Assert.That(world.ScatterCount, Is.EqualTo(RoomScaleDensity.AreaCount(6, 5f)),
+                    "地面纸屑按面积密度生成：基准 6 片 ×5² = 150 片。");
+            }
+            finally
+            {
+                world.Dispose();
+            }
+
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator CrossLayerMelee_Misses_RangedPierces_SameLayerMelee_Hits()
         {
             using var room = BuildRoom("papercut.ots.combat.foldgate", 200f);
@@ -213,8 +244,9 @@ namespace Shards.Tests
                 Assert.That(fixture.Room.TemplateId, Is.EqualTo("papercut.td2d.combat.scissors"));
                 Assert.That(Bootstrap.Views.IsActive, Is.True);
                 Assert.That(Bootstrap.Views.Current.Id, Is.EqualTo(ViewModeId.TopDown2D));
-                Assert.That(fixture.SpawnedEnemies, Is.EqualTo(8), "剪刀裁模板有 8 个出现点");
-                Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(8));
+                Assert.That(fixture.Room.EnemySpawns.Count, Is.GreaterThanOrEqualTo(8), "剪刀裁模板至少有 8 个出现点（放大后另含中场落点簇）");
+                Assert.That(fixture.SpawnedEnemies, Is.EqualTo(System.Math.Min(12, fixture.Room.EnemySpawns.Count)), "试玩入口在每个出现点生成纸梭，最多 12 只");
+                Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(fixture.SpawnedEnemies));
                 Assert.That(fixture.Player.Controller.enabled, Is.True, "试玩入口要交出操作权");
                 Assert.That(fixture.Player.Interactor.enabled, Is.True);
 

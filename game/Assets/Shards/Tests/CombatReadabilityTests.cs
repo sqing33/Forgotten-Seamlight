@@ -34,6 +34,9 @@ namespace Shards.Tests
         private IEnumerator Enter(string template, Vector3 position, float yaw)
         {
             _room = Bootstrap.RoomTemplates.Find(template).Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms });
+            // 模板坐标按未放大场地书写；房间长宽 ×5 后玩家站位也按同一比例换算。
+            var factor = _room.ScaleFactor > 0f ? _room.ScaleFactor : 1f;
+            position = new Vector3(position.x * factor, position.y, position.z * factor);
             SpawnPlayer(Views, position, yaw);
             Views.Enter(_room.ViewMode, _room.CreateViewContext(Player));
             if (_room.ViewMode != ViewModeId.TopDown2D)

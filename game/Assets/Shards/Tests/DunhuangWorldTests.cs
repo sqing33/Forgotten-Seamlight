@@ -456,7 +456,8 @@ namespace Shards.Tests
             Assert.That(harness.Entered, Is.True, "试玩入口应能实际进入房间");
             Assert.That(harness.TemplateId, Is.EqualTo(FirstMap));
             Assert.That(harness.Room, Is.Not.Null);
-            Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(8), "八出现点应全部放出飘带灵");
+            Assert.That(harness.Room.EnemySpawns.Count, Is.GreaterThanOrEqualTo(8), "至少有原八个出现点（放大后另含中场落点簇）");
+            Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(harness.Room.EnemySpawns.Count), "全部出现点应放出飘带灵");
             Assert.That(harness.Player.Weapons.Held, Is.Not.Null, "初始武器应已发放");
             Assert.That(Bootstrap.Input.Mode, Is.EqualTo(InputMode.Gameplay));
 
