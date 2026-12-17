@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Shards.Core.Data;
 using Shards.Core.Enemies;
@@ -10,8 +9,8 @@ using UnityEngine;
 namespace Shards.Game.Rooms
 {
     /// <summary>
-    /// 赛博朋克世界的专属数据入口。布局、机关布置与原生敌人都在
-    /// <c>StreamingAssets/Cyberpunk</c> 下,不进共享清单;整合时再把它们并入主数据表。
+    /// 赛博朋克世界的数据入口:布局模板已并入共享 Data/rooms,这里只读取共享目录并筛出 world.cyberpunk;
+    /// 机关布置 devices.json 仍留在包内专属根 StreamingAssets/Cyberpunk,是唯一数据来源。
     /// </summary>
     public static class CyberpunkContent
     {
@@ -21,27 +20,25 @@ namespace Shards.Game.Rooms
         /// <summary>原生敌人:过载蜂。</summary>
         public const string WaspId = "enemy.overload_wasp";
 
-        public static string RootDirectory => Path.Combine(Application.streamingAssetsPath, "Cyberpunk");
+        /// <summary>正式共享数据目录名。</summary>
+        public const string DataFolderName = "Data";
 
-        public static string RoomsDirectory => Path.Combine(RootDirectory, "rooms");
+        public static string RootDirectory => Path.Combine(Application.streamingAssetsPath, "Cyberpunk");
 
         public static string DevicesFile => Path.Combine(RootDirectory, "devices.json");
 
-        public static string EnemiesFile => Path.Combine(RootDirectory, "enemies.json");
+        public static string DefaultDataDirectory => Path.Combine(Application.streamingAssetsPath, DataFolderName);
 
-        /// <summary>只读模板清单(不需要调节数值),供截图场景点登记用。</summary>
+        /// <summary>从共享模板清单筛出赛博模板 id(供截图场景点登记用)。</summary>
         public static IReadOnlyList<string> ReadTemplateIds()
         {
             var ids = new List<string>();
+            var issues = new List<ContentIssue>();
             try
             {
-                var path = Path.Combine(RoomsDirectory, "index.json");
-                if (!File.Exists(path)) return ids;
-                var document = JObject.Parse(File.ReadAllText(path));
-                if (!(document["templates"] is JArray list)) return ids;
-                foreach (var item in list)
+                foreach (var id in LayoutRoomTemplateSource.ReadIndex(new DirectoryContentSource(DefaultDataDirectory), issues))
                 {
-                    if (item.Type == JTokenType.String) ids.Add((string)item);
+                    if (id.StartsWith("cyberpunk.", StringComparison.Ordinal)) ids.Add(id);
                 }
             }
             catch (Exception error)
@@ -52,51 +49,11 @@ namespace Shards.Game.Rooms
             return ids;
         }
 
-        /// <summary>读出全部赛博朋克布局并逐张校验。不跑跨模板的目录规则(起始/休整/Boss 由主清单提供)。</summary>
+        /// <summary>从共享 Data/rooms 读出赛博朋克布局并筛出 world.cyberpunk。</summary>
         public static IRoomTemplateSource LoadTemplates(RoomBuildConfig config, List<ContentIssue> issues)
         {
-            var source = new DirectoryContentSource(RootDirectory);
-            var templates = new List<IRoomTemplate>();
-            var byId = new Dictionary<string, LayoutRoomTemplate>(StringComparer.Ordinal);
-            foreach (var id in LayoutRoomTemplateSource.ReadIndex(source, issues))
-            {
-                var file = "rooms/" + id + ".json";
-                if (!source.Exists(file))
-                {
-                    issues.Add(new ContentIssue(ContentIssueCode.MissingFile, "Cyberpunk/" + file, id, null,
-                        $"模板清单里有 \"{id}\",但找不到它的文件。"));
-                    continue;
-                }
-
-                var before = issues.Count;
-                var layout = RoomLayoutReader.Read(id, source.ReadText(file), issues);
-                if (layout == null) continue;
-                RoomLayoutValidator.Validate(layout, config, issues);
-                if (issues.Count == before)
-                {
-                    var template = new LayoutRoomTemplate(layout);
-                    templates.Add(template);
-                    byId[id] = template;
-                }
-            }
-
-            return new CyberpunkTemplateSource(templates, byId);
-        }
-
-        private sealed class CyberpunkTemplateSource : IRoomTemplateSource
-        {
-            private readonly IReadOnlyList<IRoomTemplate> _templates;
-            private readonly Dictionary<string, LayoutRoomTemplate> _byId;
-
-            public CyberpunkTemplateSource(List<IRoomTemplate> templates, Dictionary<string, LayoutRoomTemplate> byId)
-            {
-                _templates = templates;
-                _byId = byId;
-            }
-
-            public IReadOnlyList<IRoomTemplate> Templates => _templates;
-
-            public IRoomTemplate Find(string id) => id != null && _byId.TryGetValue(id, out var template) ? template : null;
+            var source = LayoutRoomTemplateSource.Load(new DirectoryContentSource(DefaultDataDirectory), config, issues);
+            return RoomTemplateSources.FilterWorld(source, WorldId);
         }
 
         /// <summary>一个机关的布置数据(devices.json)。</summary>
@@ -160,22 +117,22 @@ namespace Shards.Game.Rooms
             }
         }
 
-        /// <summary>从专属表读出过载蜂的定义。</summary>
+        /// <summary>从共享敌人表读出过载蜂的定义。</summary>
         public static EnemyDef LoadWaspDef()
         {
-            var text = File.ReadAllText(EnemiesFile);
-            var root = JArray.Parse(text);
-            var token = root.Count > 0 ? root[0] : throw new InvalidDataException("Cyberpunk/enemies.json 里没有定义。");
-            var def = token.ToObject<EnemyDef>(ContentJson.CreateSerializer());
-            if (def == null || def.Id != WaspId)
+            var file = Path.Combine(DefaultDataDirectory, "enemies.json");
+            var root = JArray.Parse(File.ReadAllText(file));
+            foreach (var token in root)
             {
-                throw new InvalidDataException($"Cyberpunk/enemies.json 的第一条不是 {WaspId}。");
+                if ((string)token["id"] != WaspId) continue;
+                var def = token.ToObject<EnemyDef>(ContentJson.CreateSerializer());
+                if (def != null) return def;
             }
 
-            return def;
+            throw new InvalidDataException($"共享 enemies.json 里没有 {WaspId} 的定义。");
         }
 
-        /// <summary>把过载蜂注入内容库(没有时);沙盒、截图场景点和测试都用它,免改共享 enemies.json。</summary>
+        /// <summary>把过载蜂注入内容库(没有时);沙盒、截图场景点和测试都用它。</summary>
         public static bool EnsureWasp(ContentDatabase database)
         {
             if (database == null) throw new ArgumentNullException(nameof(database));
