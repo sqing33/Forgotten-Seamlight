@@ -20,6 +20,9 @@ namespace Shards.Game.Rooms
         /// <summary>原生敌人:过载蜂。</summary>
         public const string WaspId = "enemy.overload_wasp";
 
+        /// <summary>×1 原尺寸房间的雨幕滴数;放大后由 RoomScaleDensity.AreaCount 按面积换算。</summary>
+        public const int RainDropsAtBase = 90;
+
         /// <summary>正式共享数据目录名。</summary>
         public const string DataFolderName = "Data";
 
@@ -105,13 +108,17 @@ namespace Shards.Game.Rooms
             var use = factor > 0f && !Mathf.Approximately(factor, 1f) ? factor : 1f;
             foreach (var spec in specs)
             {
+                // 闸门面板只放大横跨通道的宽度,厚/薄方向保持角色尺度;否则 ×5 后 0.8 米厚的闸门会变成 4 米厚。
+                var thin = Mathf.Min(spec.Size.x, spec.Size.y);
+                var wide = Mathf.Max(spec.Size.x, spec.Size.y) * use;
+                var size = spec.Size.x >= spec.Size.y ? new Vector2(wide, thin) : new Vector2(thin, wide);
                 scaled.Add(new CyberDeviceSpec
                 {
                     Kind = spec.Kind,
                     Zone = spec.Zone,
                     Position = new Vector3(spec.Position.x * use, spec.Position.y, spec.Position.z * use),
                     Yaw = spec.Yaw,
-                    Size = spec.Size * use,
+                    Size = size,
                     Height = spec.Height,
                     Faction = spec.Faction,
                 });

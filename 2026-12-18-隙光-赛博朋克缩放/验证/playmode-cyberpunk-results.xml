@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Passed" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:25:23Z" duration="67.6521443">
+  <test-suite type="TestSuite" id="1870" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="725" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:25:23Z" duration="67.652144" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1871" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="725" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:25:23Z" duration="67.646610" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="41896" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2735" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="725" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:25:23Z" duration="67.637523" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2736" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="725" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:25:23Z" duration="67.636176" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2019" name="CyberpunkJourneyTests" fullname="Shards.Tests.CyberpunkJourneyTests" classname="Shards.Tests.CyberpunkJourneyTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:24:58Z" duration="41.948407" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2021" name="RealJourney_DataVault_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.CyberpunkJourneyTests.RealJourney_DataVault_EntersClearsAndSwitchesRoom" methodname="RealJourney_DataVault_EntersClearsAndSwitchesRoom" classname="Shards.Tests.CyberpunkJourneyTests" runstate="Runnable" seed="2013906911" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:24:28Z" duration="12.367752" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=11 input=full god=True
+[Shards] Run seed=11
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=138CBD7A26FBEEB4 layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.cyberpunk×OverShoulder room.cyberpunk.ots.b reward=Relic power=100 seed=340FBF572AD14DB4 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.charger, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=895.3
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=1.0585 pause=0.0000 travel=1.0358 wall=2.0943
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.cyberpunk×OverShoulder room.cyberpunk.ots.b reward=Relic power=100 seed=340FBF572AD14DB4 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.charger, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp] layout=cyberpunk.ots.combat.data-vault
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=169.6
+[Shards] Encounter room.cyberpunk.ots.b -> cyberpunk.ots.combat.data-vault seed=340FBF572AD14DB4 wave=1/4 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(-7.76, 0.00, -36.90) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.83, 0.00, -37.45) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-5.07, 0.00, -42.27) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.03, 0.00, -42.70) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(5.05, 0.00, -53.02) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-6.39, 0.00, -52.66)
+[Shards] Encounter room.cyberpunk.ots.b -> cyberpunk.ots.combat.data-vault seed=340FBF572AD14DB4 wave=2/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(9.83, 0.00, -37.45) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-5.07, 0.00, -42.27) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.03, 0.00, -42.70) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(5.05, 0.00, -53.02) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-6.39, 0.00, -52.66) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-24.89, 0.00, -62.49)
+[Shards] Encounter room.cyberpunk.ots.b -> cyberpunk.ots.combat.data-vault seed=340FBF572AD14DB4 wave=3/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-5.07, 0.00, -42.27) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.03, 0.00, -42.70) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(5.05, 0.00, -53.02) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-6.39, 0.00, -52.66) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-24.89, 0.00, -62.49) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(25.31, 0.00, -64.06)
+[Shards] Encounter room.cyberpunk.ots.b -> cyberpunk.ots.combat.data-vault seed=340FBF572AD14DB4 wave=4/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.03, 0.00, -42.70) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(5.05, 0.00, -53.02) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-6.39, 0.00, -52.66) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-24.89, 0.00, -62.49) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(25.31, 0.00, -64.06) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-35.00, 0.00, -32.50)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.rime_cloak:Epic,relic.sewing_kit:Common,relic.frost_heart:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.origami×OverShoulder room.origami.combat.a reward=Mod power=100 seed=47A7C1491AE2473E [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.blueprint×OverShoulder room.blueprint.combat.a reward=Boon power=100 seed=37473E7CABBE6DFA [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Timing room=1 layout=room.cyberpunk.ots.b fight=4.3901 choice=0.0296 transition=0.1643 pause=0.0000 travel=2.4911 wall=7.0751
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.origami×OverShoulder room.origami.combat.a reward=Mod power=100 seed=47A7C1491AE2473E [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=origami.ots.combat.crane-forest
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=496.2
+[Shards][Cyber][RealRun] seed=11 plan=room.cyberpunk.ots.b room=cyberpunk.ots.combat.data-vault scale=5 bounds=170x170 clear_game_seconds=48.45 transition_game_seconds=28.63 next=origami.ots.combat.crane-forest
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="2023" name="RealJourney_Megastore_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.CyberpunkJourneyTests.RealJourney_Megastore_EntersClearsAndSwitchesRoom" methodname="RealJourney_Megastore_EntersClearsAndSwitchesRoom" classname="Shards.Tests.CyberpunkJourneyTests" runstate="Runnable" seed="1655977950" result="Passed" start-time="2026-12-17 19:24:28Z" end-time="2026-12-17 19:24:38Z" duration="10.277807" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=125 input=full god=True
+[Shards] Run seed=125
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=A4F1154E213CF6B4 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.cyberpunk×FirstPerson room.cyberpunk.fp.b reward=Mod power=100 seed=533A47401D123C5A [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=290.3
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.4108 pause=0.0000 travel=0.6110 wall=1.0219
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.cyberpunk×FirstPerson room.cyberpunk.fp.b reward=Mod power=100 seed=533A47401D123C5A [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp] layout=cyberpunk.fp.combat.megastore
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=FirstPerson hp=100 door_ms=162.6
+[Shards] Encounter room.cyberpunk.fp.b -> cyberpunk.fp.combat.megastore seed=533A47401D123C5A wave=1/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-42.97, 0.00, -3.32) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-37.92, 0.00, -8.87) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-37.07, 0.00, 9.22) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.62, 0.00, 4.17) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.45, 0.00, -9.83) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.47, 0.00, -4.16)
+[Shards] Encounter room.cyberpunk.fp.b -> cyberpunk.fp.combat.megastore seed=533A47401D123C5A wave=2/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.97, 0.00, -3.32) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-37.92, 0.00, -8.87) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-37.07, 0.00, 9.22) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.62, 0.00, 4.17) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.45, 0.00, -9.83) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.47, 0.00, -4.16)
+[Shards] Encounter room.cyberpunk.fp.b -> cyberpunk.fp.combat.megastore seed=533A47401D123C5A wave=3/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-37.92, 0.00, -8.87) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-37.07, 0.00, 9.22) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.62, 0.00, 4.17) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.45, 0.00, -9.83) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.47, 0.00, -4.16) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-46.21, 0.00, 13.27)
+[Shards] Encounter room.cyberpunk.fp.b -> cyberpunk.fp.combat.megastore seed=533A47401D123C5A wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-37.07, 0.00, 9.22) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.62, 0.00, 4.17) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.45, 0.00, -9.83) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.47, 0.00, -4.16) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-46.21, 0.00, 13.27) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.17, 0.00, 5.26)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.lightweight:Common,mod.ember_core:Rare,mod.pierce:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.impasto×OverShoulder room.impasto.combat.b reward=Boon power=100 seed=D73AC2B23F2BF6C6 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.clay×OverShoulder room.clay.ots.b reward=Weapon power=100 seed=EA6882B7A6A28ACD [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.clay_lump, enemy.clay_lump, enemy.chaser | enemy.clay_lump, enemy.chaser, enemy.clay_lump, enemy.clay_lump, enemy.clay_lump, enemy.chaser | enemy.chaser, enemy.clay_lump, enemy.clay_lump, enemy.clay_lump, enemy.chaser, enemy.clay_lump | enemy.shooter, enemy.chaser, enemy.shooter, enemy.chaser, enemy.chaser, enemy.clay_lump]
+[Shards] Timing room=1 layout=room.cyberpunk.fp.b fight=4.9582 choice=0.0215 transition=0.1501 pause=0.0000 travel=2.0238 wall=7.1537
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.impasto×OverShoulder room.impasto.combat.b reward=Boon power=100 seed=D73AC2B23F2BF6C6 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=impasto.ots.combat.harbor-quay
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=98.9
+[Shards][Cyber][RealRun] seed=125 plan=room.cyberpunk.fp.b room=cyberpunk.fp.combat.megastore scale=5 bounds=180x140 clear_game_seconds=48.28 transition_game_seconds=26.57 next=impasto.ots.combat.harbor-quay
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="2020" name="RealJourney_NeonMarket_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.CyberpunkJourneyTests.RealJourney_NeonMarket_EntersClearsAndSwitchesRoom" methodname="RealJourney_NeonMarket_EntersClearsAndSwitchesRoom" classname="Shards.Tests.CyberpunkJourneyTests" runstate="Runnable" seed="1323271879" result="Passed" start-time="2026-12-17 19:24:38Z" end-time="2026-12-17 19:24:48Z" duration="9.688204" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=34 input=full god=True
+[Shards] Run seed=34
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=317E1EB6FF55113D layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.cyberpunk×OverShoulder room.cyberpunk.ots.a reward=Weapon power=100 seed=2ED2C53E11AA300E [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.charger, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=238.4
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.3585 pause=0.0000 travel=1.0593 wall=1.4178
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.cyberpunk×OverShoulder room.cyberpunk.ots.a reward=Weapon power=100 seed=2ED2C53E11AA300E [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.charger, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp] layout=cyberpunk.ots.combat.neon-market
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=314.8
+[Shards] Encounter room.cyberpunk.ots.a -> cyberpunk.ots.combat.neon-market seed=2ED2C53E11AA300E wave=1/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(0.00, 0.00, -30.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.83, 0.00, -29.95) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.88, 0.00, -24.57) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -37.63) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(3.56, 0.00, -38.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.45, 0.00, -47.11)
+[Shards] Encounter room.cyberpunk.ots.a -> cyberpunk.ots.combat.neon-market seed=2ED2C53E11AA300E wave=2/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.83, 0.00, -29.95) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.88, 0.00, -24.57) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -37.63) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(3.56, 0.00, -38.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.45, 0.00, -47.11) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(13.35, 0.00, -42.34)
+[Shards] Encounter room.cyberpunk.ots.a -> cyberpunk.ots.combat.neon-market seed=2ED2C53E11AA300E wave=3/4 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(9.88, 0.00, -24.57) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -37.63) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(3.56, 0.00, -38.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.45, 0.00, -47.11) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(13.35, 0.00, -42.34) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(18.67, 0.00, -33.76)
+[Shards] Encounter room.cyberpunk.ots.a -> cyberpunk.ots.combat.neon-market seed=2ED2C53E11AA300E wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -37.63) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(3.56, 0.00, -38.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.45, 0.00, -47.11) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(13.35, 0.00, -42.34) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(18.67, 0.00, -33.76) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-18.98, 0.00, -32.58)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Weapon picks=1 candidates=weapon.rapier:Common,weapon.rifle:Rare,weapon.hand_cannon:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.embroidery×OverShoulder room.embroidery.combat.a reward=Mod power=100 seed=2A064B99613A1249 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.watercolor×OverShoulder room.watercolor.combat.a reward=Boon power=100 seed=5DF149078403820B [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 2: #2/2 L1 Combat world.comic×OverShoulder room.comic.ots.a reward=Relic power=100 seed=B64F376AD3223ADF [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.shooter, enemy.comic_heavypunch, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone | enemy.charger, enemy.shooter, enemy.charger, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_halftone, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.chaser, enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone]
+[Shards] Timing room=1 layout=room.cyberpunk.ots.a fight=4.6519 choice=0.2792 transition=0.1638 pause=0.0000 travel=1.7011 wall=6.7960
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.embroidery×OverShoulder room.embroidery.combat.a reward=Mod power=100 seed=2A064B99613A1249 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=embroidery.ots.combat.embroidery-court
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=204.7
+[Shards][Cyber][RealRun] seed=34 plan=room.cyberpunk.ots.a room=cyberpunk.ots.combat.neon-market scale=5 bounds=190x150 clear_game_seconds=48.95 transition_game_seconds=23.55 next=embroidery.ots.combat.embroidery-court
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="2022" name="RealJourney_RainAlley_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.CyberpunkJourneyTests.RealJourney_RainAlley_EntersClearsAndSwitchesRoom" methodname="RealJourney_RainAlley_EntersClearsAndSwitchesRoom" classname="Shards.Tests.CyberpunkJourneyTests" runstate="Runnable" seed="1163765453" result="Passed" start-time="2026-12-17 19:24:48Z" end-time="2026-12-17 19:24:58Z" duration="9.603223" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=47 input=full god=True
+[Shards] Run seed=47
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=8ACE4391A85C3A97 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.cyberpunk×FirstPerson room.cyberpunk.fp.a reward=Mod power=100 seed=B7A40ECB2536DD58 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.overload_wasp, enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=119.7
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2425 pause=0.0000 travel=0.7360 wall=0.9784
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.cyberpunk×FirstPerson room.cyberpunk.fp.a reward=Mod power=100 seed=B7A40ECB2536DD58 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.overload_wasp, enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.overload_wasp, enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp] layout=cyberpunk.fp.combat.rain-alley
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=FirstPerson hp=100 door_ms=401.1
+[Shards] Encounter room.cyberpunk.fp.a -> cyberpunk.fp.combat.rain-alley seed=B7A40ECB2536DD58 wave=1/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(22.50, 0.00, -60.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-27.50, 0.00, -60.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(11.57, 0.00, -51.69) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-12.32, 0.00, -50.94) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-7.72, 0.00, -54.59) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.75, 0.00, -67.25)
+[Shards] Encounter room.cyberpunk.fp.a -> cyberpunk.fp.combat.rain-alley seed=B7A40ECB2536DD58 wave=2/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(22.50, 0.00, -60.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-27.50, 0.00, -60.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(32.00, 2.00, -52.50) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(11.57, 0.00, -51.69) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-12.32, 0.00, -50.94) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-7.72, 0.00, -54.59)
+[Shards] Encounter room.cyberpunk.fp.a -> cyberpunk.fp.combat.rain-alley seed=B7A40ECB2536DD58 wave=3/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-27.50, 0.00, -60.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(32.00, 2.00, -52.50) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(11.57, 0.00, -51.69) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-12.32, 0.00, -50.94) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-7.72, 0.00, -54.59) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.75, 0.00, -67.25)
+[Shards] Encounter room.cyberpunk.fp.a -> cyberpunk.fp.combat.rain-alley seed=B7A40ECB2536DD58 wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(32.00, 2.00, -52.50) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(11.57, 0.00, -51.69) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-12.32, 0.00, -50.94) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-7.72, 0.00, -54.59) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.75, 0.00, -67.25) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(6.01, 0.00, -67.59)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.pierce:Common,mod.frost_pattern:Rare,mod.overload:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.porcelain×OverShoulder room.porcelain.ots.b reward=Mod power=100 seed=FDD32DFEEED92C7D [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.ukiyo×OverShoulder room.ukiyo.shoulder.c reward=Heal power=100 seed=B0630209EE19F4FD [Combat budget=245.0824 cost=242 hp×1.012737 dmg×1.006369 | enemy.charger, enemy.charger, enemy.ukiyo.crestlet, enemy.chaser, enemy.chaser | enemy.ukiyo.reefback, enemy.ukiyo.crestlet, enemy.ukiyo.reefback, enemy.charger, enemy.ukiyo.crestlet | enemy.ukiyo.crestlet, enemy.ukiyo.crestlet, enemy.chaser, enemy.ukiyo.crestlet, enemy.ukiyo.crestlet | enemy.ukiyo.crestlet, enemy.charger, enemy.ukiyo.reefback, enemy.shooter, enemy.ukiyo.reefback | enemy.ukiyo.crestlet, enemy.ukiyo.crestlet, enemy.ukiyo.crestlet, enemy.charger, enemy.ukiyo.crestlet]
+[Shards] Door 2: #2/2 L1 Combat world.sketch×OverShoulder room.sketch.combat.b reward=Weapon power=100 seed=6017CBE62338D484 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Timing room=1 layout=room.cyberpunk.fp.a fight=5.1583 choice=0.0152 transition=0.1520 pause=0.0000 travel=1.9880 wall=7.3136
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.porcelain×OverShoulder room.porcelain.ots.b reward=Mod power=100 seed=FDD32DFEEED92C7D [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=porcelain.ots.combat.drying-yard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=150.7
+[Shards][Cyber][RealRun] seed=47 plan=room.cyberpunk.fp.a room=cyberpunk.fp.combat.rain-alley scale=5 bounds=130x200 clear_game_seconds=48.70 transition_game_seconds=30.45 next=porcelain.ots.combat.drying-yard
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2010" name="CyberpunkLayoutTests" fullname="Shards.Tests.CyberpunkLayoutTests" classname="Shards.Tests.CyberpunkLayoutTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-17 19:24:58Z" end-time="2026-12-17 19:25:03Z" duration="4.854963" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2012" name="DeviceSpecsStayInsideArenaAndOffSolidGeometry" fullname="Shards.Tests.CyberpunkLayoutTests.DeviceSpecsStayInsideArenaAndOffSolidGeometry" methodname="DeviceSpecsStayInsideArenaAndOffSolidGeometry" classname="Shards.Tests.CyberpunkLayoutTests" runstate="Runnable" seed="1082717593" result="Passed" start-time="2026-12-17 19:24:58Z" end-time="2026-12-17 19:25:00Z" duration="1.809196" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2011" name="EveryCyberLayoutPassesDataAndNavigationValidation" fullname="Shards.Tests.CyberpunkLayoutTests.EveryCyberLayoutPassesDataAndNavigationValidation" methodname="EveryCyberLayoutPassesDataAndNavigationValidation" classname="Shards.Tests.CyberpunkLayoutTests" runstate="Runnable" seed="786830172" result="Passed" start-time="2026-12-17 19:25:00Z" end-time="2026-12-17 19:25:01Z" duration="1.876639" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2013" name="WaspDefParsesAndInjectsIntoDatabase" fullname="Shards.Tests.CyberpunkLayoutTests.WaspDefParsesAndInjectsIntoDatabase" methodname="WaspDefParsesAndInjectsIntoDatabase" classname="Shards.Tests.CyberpunkLayoutTests" runstate="Runnable" seed="1260044679" result="Passed" start-time="2026-12-17 19:25:01Z" end-time="2026-12-17 19:25:03Z" duration="1.167332" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2014" name="CyberpunkScaleTests" fullname="Shards.Tests.CyberpunkScaleTests" classname="Shards.Tests.CyberpunkScaleTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 19:25:03Z" end-time="2026-12-17 19:25:11Z" duration="8.035718" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2017" name="AllCyberTemplates_BuildEnterClearAndLeaveInSequence" fullname="Shards.Tests.CyberpunkScaleTests.AllCyberTemplates_BuildEnterClearAndLeaveInSequence" methodname="AllCyberTemplates_BuildEnterClearAndLeaveInSequence" classname="Shards.Tests.CyberpunkScaleTests" runstate="Runnable" seed="500883496" result="Passed" start-time="2026-12-17 19:25:03Z" end-time="2026-12-17 19:25:05Z" duration="2.279194" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Encounter cyberpunk.fp.combat.megastore -> cyberpunk.fp.combat.megastore seed=000000006FBC4C49 wave=1/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-42.97, 0.00, -3.32) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-37.92, 0.00, -8.87) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-37.07, 0.00, 9.22) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.62, 0.00, 4.17) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.45, 0.00, -9.83) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.47, 0.00, -4.16)
+[Shards] Encounter cyberpunk.fp.combat.megastore -> cyberpunk.fp.combat.megastore seed=000000006FBC4C49 wave=2/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-37.92, 0.00, -8.87) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-37.07, 0.00, 9.22) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.62, 0.00, 4.17) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.45, 0.00, -9.83) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.47, 0.00, -4.16) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-46.21, 0.00, 13.27)
+[Shards] Encounter cyberpunk.fp.combat.megastore -> cyberpunk.fp.combat.megastore seed=000000006FBC4C49 wave=3/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-37.07, 0.00, 9.22) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.62, 0.00, 4.17) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.45, 0.00, -9.83) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.47, 0.00, -4.16) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-46.21, 0.00, 13.27) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.17, 0.00, 5.26)
+[Shards] Encounter cyberpunk.fp.combat.megastore -> cyberpunk.fp.combat.megastore seed=000000006FBC4C49 wave=4/4 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(-42.62, 0.00, 4.17) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-42.45, 0.00, -9.83) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.47, 0.00, -4.16) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-46.21, 0.00, 13.27) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-51.17, 0.00, 5.26) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(50.00, 0.00, 40.00)
+[Shards][Cyber][Lifecycle] template=cyberpunk.fp.combat.megastore view=FirstPerson bounds=180x140 devices=8 enemies=24 waves=4 spawned=24 killed=24 clear_ms=34 complete=True
+[Shards] Encounter cyberpunk.fp.combat.rain-alley -> cyberpunk.fp.combat.rain-alley seed=00000000093AA3B8 wave=1/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(22.50, 0.00, -60.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-27.50, 0.00, -60.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(11.57, 0.00, -51.69) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-12.32, 0.00, -50.94) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-7.72, 0.00, -54.59) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.75, 0.00, -67.25)
+[Shards] Encounter cyberpunk.fp.combat.rain-alley -> cyberpunk.fp.combat.rain-alley seed=00000000093AA3B8 wave=2/4 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(-27.50, 0.00, -60.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(11.57, 0.00, -51.69) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-12.32, 0.00, -50.94) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-7.72, 0.00, -54.59) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.75, 0.00, -67.25) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(6.01, 0.00, -67.59)
+[Shards] Encounter cyberpunk.fp.combat.rain-alley -> cyberpunk.fp.combat.rain-alley seed=00000000093AA3B8 wave=3/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(11.57, 0.00, -51.69) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-12.32, 0.00, -50.94) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-7.72, 0.00, -54.59) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.75, 0.00, -67.25) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(6.01, 0.00, -67.59) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-23.14, 0.00, -62.86)
+[Shards] Encounter cyberpunk.fp.combat.rain-alley -> cyberpunk.fp.combat.rain-alley seed=00000000093AA3B8 wave=4/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-12.32, 0.00, -50.94) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-7.72, 0.00, -54.59) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.75, 0.00, -67.25) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(6.01, 0.00, -67.59) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-23.14, 0.00, -62.86) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(15.16, 0.00, -73.26)
+[Shards][Cyber][Lifecycle] template=cyberpunk.fp.combat.rain-alley view=FirstPerson bounds=130x200 devices=8 enemies=24 waves=4 spawned=24 killed=24 clear_ms=31 complete=True
+[Shards] Encounter cyberpunk.ots.combat.data-vault -> cyberpunk.ots.combat.data-vault seed=FFFFFFFF860315AD wave=1/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-7.76, 0.00, -36.90) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.83, 0.00, -37.45) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-5.07, 0.00, -42.27) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.03, 0.00, -42.70) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(5.05, 0.00, -53.02) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-6.39, 0.00, -52.66)
+[Shards] Encounter cyberpunk.ots.combat.data-vault -> cyberpunk.ots.combat.data-vault seed=FFFFFFFF860315AD wave=2/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.83, 0.00, -37.45) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-5.07, 0.00, -42.27) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.03, 0.00, -42.70) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(5.05, 0.00, -53.02) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-6.39, 0.00, -52.66) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-24.89, 0.00, -62.49)
+[Shards] Encounter cyberpunk.ots.combat.data-vault -> cyberpunk.ots.combat.data-vault seed=FFFFFFFF860315AD wave=3/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-5.07, 0.00, -42.27) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.03, 0.00, -42.70) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(5.05, 0.00, -53.02) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-6.39, 0.00, -52.66) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-24.89, 0.00, -62.49) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(25.31, 0.00, -64.06)
+[Shards] Encounter cyberpunk.ots.combat.data-vault -> cyberpunk.ots.combat.data-vault seed=FFFFFFFF860315AD wave=4/4 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(4.03, 0.00, -42.70) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(5.05, 0.00, -53.02) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-6.39, 0.00, -52.66) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-24.89, 0.00, -62.49) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(25.31, 0.00, -64.06) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-35.00, 0.00, -32.50)
+[Shards][Cyber][Lifecycle] template=cyberpunk.ots.combat.data-vault view=OverTheShoulder bounds=170x170 devices=8 enemies=24 waves=4 spawned=24 killed=24 clear_ms=34 complete=True
+[Shards] Encounter cyberpunk.ots.combat.neon-market -> cyberpunk.ots.combat.neon-market seed=FFFFFFFFAB476D7F wave=1/4 | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(0.00, 0.00, -30.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.83, 0.00, -29.95) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.88, 0.00, -24.57) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -37.63) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(3.56, 0.00, -38.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.45, 0.00, -47.11)
+[Shards] Encounter cyberpunk.ots.combat.neon-market -> cyberpunk.ots.combat.neon-market seed=FFFFFFFFAB476D7F wave=2/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(9.83, 0.00, -29.95) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(9.88, 0.00, -24.57) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -37.63) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(3.56, 0.00, -38.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.45, 0.00, -47.11) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(13.35, 0.00, -42.34)
+[Shards] Encounter cyberpunk.ots.combat.neon-market -> cyberpunk.ots.combat.neon-market seed=FFFFFFFFAB476D7F wave=3/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(9.88, 0.00, -24.57) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -37.63) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(3.56, 0.00, -38.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.45, 0.00, -47.11) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(13.35, 0.00, -42.34) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(18.67, 0.00, -33.76)
+[Shards] Encounter cyberpunk.ots.combat.neon-market -> cyberpunk.ots.combat.neon-market seed=FFFFFFFFAB476D7F wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -37.63) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(3.56, 0.00, -38.00) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(4.45, 0.00, -47.11) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(13.35, 0.00, -42.34) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(18.67, 0.00, -33.76) | enemy.overload_wasp pack=-1 elite=False affixes=[] hp=44 hpScale=1 dmgScale=1 at=(-18.98, 0.00, -32.58)
+[Shards][Cyber][Lifecycle] template=cyberpunk.ots.combat.neon-market view=OverTheShoulder bounds=190x150 devices=8 enemies=24 waves=4 spawned=24 killed=24 clear_ms=33 complete=True
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2015" name="AllCyberTemplates_ScaledLayoutsValidateAndPassNavigation" fullname="Shards.Tests.CyberpunkScaleTests.AllCyberTemplates_ScaledLayoutsValidateAndPassNavigation" methodname="AllCyberTemplates_ScaledLayoutsValidateAndPassNavigation" classname="Shards.Tests.CyberpunkScaleTests" runstate="Runnable" seed="145539465" result="Passed" start-time="2026-12-17 19:25:05Z" end-time="2026-12-17 19:25:07Z" duration="1.840502" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Cyber][Scale] template=cyberpunk.fp.combat.megastore view=FirstPerson bounds=180x140 raw_cover=8 cover=37 raw_spawns=12 spawns=20 clusters=8 nav_issues=0 build_ms=13.2
+[Shards][Cyber][Scale] template=cyberpunk.fp.combat.rain-alley view=FirstPerson bounds=130x200 raw_cover=6 cover=53 raw_spawns=11 spawns=19 clusters=13 nav_issues=0 build_ms=12.9
+[Shards][Cyber][Scale] template=cyberpunk.ots.combat.data-vault view=OverTheShoulder bounds=170x170 raw_cover=5 cover=58 raw_spawns=10 spawns=18 clusters=12 nav_issues=0 build_ms=12.2
+[Shards][Cyber][Scale] template=cyberpunk.ots.combat.neon-market view=OverTheShoulder bounds=190x150 raw_cover=6 cover=58 raw_spawns=10 spawns=18 clusters=15 nav_issues=0 build_ms=12.0
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2016" name="CyberScenery_FollowsAreaAndPerimeter_AndGroundGrainStaysWorldSpace" fullname="Shards.Tests.CyberpunkScaleTests.CyberScenery_FollowsAreaAndPerimeter_AndGroundGrainStaysWorldSpace" methodname="CyberScenery_FollowsAreaAndPerimeter_AndGroundGrainStaysWorldSpace" classname="Shards.Tests.CyberpunkScaleTests" runstate="Runnable" seed="697979671" result="Passed" start-time="2026-12-17 19:25:07Z" end-time="2026-12-17 19:25:09Z" duration="2.078450" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Cyber][Scenery] template=cyberpunk.fp.combat.megastore bounds=180x140 holo=50 puddles=125 vending=15 blades=40 strips=0 joints=46 rain=2250 central=61/230 nearest_decor_m=8.0 wash_m=9.0
+[Shards][Cyber][Scenery] template=cyberpunk.fp.combat.rain-alley bounds=130x200 holo=75 puddles=200 vending=15 blades=40 strips=70 joints=34 rain=2250 central=90/330 nearest_decor_m=3.4 wash_m=9.0
+[Shards][Cyber][Scenery] template=cyberpunk.ots.combat.data-vault bounds=170x170 holo=75 puddles=175 vending=15 blades=40 strips=100 joints=44 rain=2250 central=83/305 nearest_decor_m=7.2 wash_m=9.0
+[Shards][Cyber][Scenery] template=cyberpunk.ots.combat.neon-market bounds=190x150 holo=75 puddles=150 vending=15 blades=40 strips=50 joints=50 rain=2250 central=95/280 nearest_decor_m=13.3 wash_m=9.0
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2018" name="DeviceSpecs_ScaleSpanOnly_AndStayInsideScaledArena" fullname="Shards.Tests.CyberpunkScaleTests.DeviceSpecs_ScaleSpanOnly_AndStayInsideScaledArena" methodname="DeviceSpecs_ScaleSpanOnly_AndStayInsideScaledArena" classname="Shards.Tests.CyberpunkScaleTests" runstate="Runnable" seed="261111234" result="Passed" start-time="2026-12-17 19:25:09Z" end-time="2026-12-17 19:25:11Z" duration="1.834678" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Cyber][Devices] template=cyberpunk.ots.combat.neon-market specs=8 shutters=2 arena=190x150
+[Shards][Cyber][Devices] template=cyberpunk.ots.combat.data-vault specs=8 shutters=2 arena=170x170
+[Shards][Cyber][Devices] template=cyberpunk.fp.combat.rain-alley specs=8 shutters=2 arena=130x200
+[Shards][Cyber][Devices] template=cyberpunk.fp.combat.megastore specs=8 shutters=2 arena=180x140
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2024" name="CyberpunkWorldTests" fullname="Shards.Tests.CyberpunkWorldTests" classname="Shards.Tests.CyberpunkWorldTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-17 19:25:11Z" end-time="2026-12-17 19:25:23Z" duration="12.787780" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2025" name="BreakerTogglesZoneShuttersAndTurretPower" fullname="Shards.Tests.CyberpunkWorldTests.BreakerTogglesZoneShuttersAndTurretPower" methodname="BreakerTogglesZoneShuttersAndTurretPower" classname="Shards.Tests.CyberpunkWorldTests" runstate="Runnable" seed="604596484" result="Passed" start-time="2026-12-17 19:25:11Z" end-time="2026-12-17 19:25:13Z" duration="1.921165" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2030" name="DisposeLeavesNoResidueAndRebuildIsFresh" fullname="Shards.Tests.CyberpunkWorldTests.DisposeLeavesNoResidueAndRebuildIsFresh" methodname="DisposeLeavesNoResidueAndRebuildIsFresh" classname="Shards.Tests.CyberpunkWorldTests" runstate="Runnable" seed="1405508838" result="Passed" start-time="2026-12-17 19:25:13Z" end-time="2026-12-17 19:25:15Z" duration="2.791278" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2026" name="HackFlipsAllegianceWithCooldown" fullname="Shards.Tests.CyberpunkWorldTests.HackFlipsAllegianceWithCooldown" methodname="HackFlipsAllegianceWithCooldown" classname="Shards.Tests.CyberpunkWorldTests" runstate="Runnable" seed="1550646112" result="Passed" start-time="2026-12-17 19:25:15Z" end-time="2026-12-17 19:25:17Z" duration="1.995198" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2027" name="OverloadFlipsThenBurnsOutAndRespectsRadius" fullname="Shards.Tests.CyberpunkWorldTests.OverloadFlipsThenBurnsOutAndRespectsRadius" methodname="OverloadFlipsThenBurnsOutAndRespectsRadius" classname="Shards.Tests.CyberpunkWorldTests" runstate="Runnable" seed="335154996" result="Passed" start-time="2026-12-17 19:25:17Z" end-time="2026-12-17 19:25:19Z" duration="1.955018" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2028" name="TurretShootsHostileEnemiesOnly" fullname="Shards.Tests.CyberpunkWorldTests.TurretShootsHostileEnemiesOnly" methodname="TurretShootsHostileEnemiesOnly" classname="Shards.Tests.CyberpunkWorldTests" runstate="Runnable" seed="1358357780" result="Passed" start-time="2026-12-17 19:25:19Z" end-time="2026-12-17 19:25:21Z" duration="2.152467" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2029" name="WaspGetsPulseComponentAndRewritesTurrets" fullname="Shards.Tests.CyberpunkWorldTests.WaspGetsPulseComponentAndRewritesTurrets" methodname="WaspGetsPulseComponentAndRewritesTurrets" classname="Shards.Tests.CyberpunkWorldTests" runstate="Runnable" seed="1185354727" result="Passed" start-time="2026-12-17 19:25:21Z" end-time="2026-12-17 19:25:23Z" duration="1.970392" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

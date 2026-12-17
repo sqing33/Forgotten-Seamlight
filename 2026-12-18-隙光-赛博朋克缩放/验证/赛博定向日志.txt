@@ -1,0 +1,20 @@
+[Shards][Cyber][Devices] template=cyberpunk.fp.combat.megastore specs=8 shutters=2 arena=180x140
+[Shards][Cyber][Devices] template=cyberpunk.fp.combat.rain-alley specs=8 shutters=2 arena=130x200
+[Shards][Cyber][Devices] template=cyberpunk.ots.combat.data-vault specs=8 shutters=2 arena=170x170
+[Shards][Cyber][Devices] template=cyberpunk.ots.combat.neon-market specs=8 shutters=2 arena=190x150
+[Shards][Cyber][Lifecycle] template=cyberpunk.fp.combat.megastore view=FirstPerson bounds=180x140 devices=8 enemies=24 waves=4 spawned=24 killed=24 clear_ms=34 complete=True
+[Shards][Cyber][Lifecycle] template=cyberpunk.fp.combat.rain-alley view=FirstPerson bounds=130x200 devices=8 enemies=24 waves=4 spawned=24 killed=24 clear_ms=31 complete=True
+[Shards][Cyber][Lifecycle] template=cyberpunk.ots.combat.data-vault view=OverTheShoulder bounds=170x170 devices=8 enemies=24 waves=4 spawned=24 killed=24 clear_ms=34 complete=True
+[Shards][Cyber][Lifecycle] template=cyberpunk.ots.combat.neon-market view=OverTheShoulder bounds=190x150 devices=8 enemies=24 waves=4 spawned=24 killed=24 clear_ms=33 complete=True
+[Shards][Cyber][RealRun] seed=11 plan=room.cyberpunk.ots.b room=cyberpunk.ots.combat.data-vault scale=5 bounds=170x170 clear_game_seconds=48.45 transition_game_seconds=28.63 next=origami.ots.combat.crane-forest
+[Shards][Cyber][RealRun] seed=125 plan=room.cyberpunk.fp.b room=cyberpunk.fp.combat.megastore scale=5 bounds=180x140 clear_game_seconds=48.28 transition_game_seconds=26.57 next=impasto.ots.combat.harbor-quay
+[Shards][Cyber][RealRun] seed=34 plan=room.cyberpunk.ots.a room=cyberpunk.ots.combat.neon-market scale=5 bounds=190x150 clear_game_seconds=48.95 transition_game_seconds=23.55 next=embroidery.ots.combat.embroidery-court
+[Shards][Cyber][RealRun] seed=47 plan=room.cyberpunk.fp.a room=cyberpunk.fp.combat.rain-alley scale=5 bounds=130x200 clear_game_seconds=48.70 transition_game_seconds=30.45 next=porcelain.ots.combat.drying-yard
+[Shards][Cyber][Scale] template=cyberpunk.fp.combat.megastore view=FirstPerson bounds=180x140 raw_cover=8 cover=37 raw_spawns=12 spawns=20 clusters=8 nav_issues=0 build_ms=13.2
+[Shards][Cyber][Scale] template=cyberpunk.fp.combat.rain-alley view=FirstPerson bounds=130x200 raw_cover=6 cover=53 raw_spawns=11 spawns=19 clusters=13 nav_issues=0 build_ms=12.9
+[Shards][Cyber][Scale] template=cyberpunk.ots.combat.data-vault view=OverTheShoulder bounds=170x170 raw_cover=5 cover=58 raw_spawns=10 spawns=18 clusters=12 nav_issues=0 build_ms=12.2
+[Shards][Cyber][Scale] template=cyberpunk.ots.combat.neon-market view=OverTheShoulder bounds=190x150 raw_cover=6 cover=58 raw_spawns=10 spawns=18 clusters=15 nav_issues=0 build_ms=12.0
+[Shards][Cyber][Scenery] template=cyberpunk.fp.combat.megastore bounds=180x140 holo=50 puddles=125 vending=15 blades=40 strips=0 joints=46 rain=2250 central=61/230 nearest_decor_m=8.0 wash_m=9.0
+[Shards][Cyber][Scenery] template=cyberpunk.fp.combat.rain-alley bounds=130x200 holo=75 puddles=200 vending=15 blades=40 strips=70 joints=34 rain=2250 central=90/330 nearest_decor_m=3.4 wash_m=9.0
+[Shards][Cyber][Scenery] template=cyberpunk.ots.combat.data-vault bounds=170x170 holo=75 puddles=175 vending=15 blades=40 strips=100 joints=44 rain=2250 central=83/305 nearest_decor_m=7.2 wash_m=9.0
+[Shards][Cyber][Scenery] template=cyberpunk.ots.combat.neon-market bounds=190x150 holo=75 puddles=150 vending=15 blades=40 strips=50 joints=50 rain=2250 central=95/280 nearest_decor_m=13.3 wash_m=9.0
