@@ -13,6 +13,7 @@ using Shards.Core.Run;
 using Shards.Game.Boot;
 using Shards.Game.Flow;
 using Shards.Game.Player;
+using Shards.Game.Rendering.Style;
 using Shards.Game.Rooms;
 using Shards.Game.UI.Screens;
 using UnityEngine;
@@ -24,7 +25,8 @@ namespace Shards.Tests
 {
     /// <summary>
     /// 皮影戏世界(world.shadowplay)的定向验证:世界登记与中文键、规则横幅与暂停/规则页文案、
-    /// 三个战斗房模板在 ×5 比例因子下的尺寸/校验/建房/导航、借光规则与离房还原、以及真实旅程进房清房换房。
+    /// 三个战斗房模板在核心层统一 ×5 比例下的尺寸/校验/建房/导航与核心补掩体/中场簇/落点、
+    /// 布景按 RoomScaleDensity 无上限换算并复用 MidfieldClusters、借光规则与离房还原,以及真实旅程进房清房换房。
     /// </summary>
     public sealed class ShadowPlayWorldTests : GameplayTestBase
     {
@@ -102,11 +104,34 @@ namespace Shards.Tests
                 var template = Bootstrap.RoomTemplates.Find(item.Layout) as LayoutRoomTemplate;
                 Assert.That(template, Is.Not.Null, item.Layout + " 应是布局模板");
                 var scaled = template.Layout;
-                Assert.That(scaled.ScaleFactor, Is.EqualTo(5f), item.Layout + " 应按 ×5 放大(白名单)");
+                // 核心层已取消 RoomScaleConfig 白名单:全部模板统一按同一比例放大(皮影戏 3 个模板自然包含在内)。
+                Assert.That(Bootstrap.Tuning.Rooms.Scale.FactorFor("pastoral.ots.start.meadow"), Is.EqualTo(5f), "核心层应已取消白名单,非皮影戏模板同样放大");
+                Assert.That(scaled.ScaleFactor, Is.EqualTo(5f), item.Layout + " 应按 ×5 放大(核心层统一比例)");
                 Assert.That(scaled.Arena.Size, Is.EqualTo(item.Base * 5f), item.Layout + " 放大后应是基础尺寸的 5 倍");
                 Assert.That(scaled.Arena.WallHeight, Is.EqualTo(item.WallHeight), item.Layout + " 只放长宽,墙高不变");
-                Assert.That(scaled.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), item.Layout + " 出现点数量不变");
                 Assert.That(scaled.Doors.Count, Is.EqualTo(raw.Doors.Count), item.Layout + " 门位数量不变");
+                for (var i = 0; i < raw.Doors.Count; i++)
+                {
+                    Assert.That(scaled.Doors[i].Position, Is.EqualTo(raw.Doors[i].Position * 5f), item.Layout + $" 门位 {i} 应水平 ×5");
+                }
+
+                // 出现点:核心层保持模板原落点(水平 ×5)并至多补 8 个中场落点(战斗房 >= 原值且 <= 原值+8)。
+                Assert.That(scaled.EnemySpawns.Count, Is.GreaterThanOrEqualTo(raw.EnemySpawns.Count), item.Layout + " 出现点不应减少");
+                Assert.That(scaled.EnemySpawns.Count, Is.LessThanOrEqualTo(raw.EnemySpawns.Count + 8), item.Layout + " 核心层至多补 8 个中场落点");
+                for (var i = 0; i < raw.EnemySpawns.Count; i++)
+                {
+                    var p = raw.EnemySpawns[i].Position;
+                    Assert.That(scaled.EnemySpawns[i].Position, Is.EqualTo(new Vector3(p.x * 5f, p.y, p.z * 5f)), item.Layout + $" 原出现点 {i} 应水平 ×5");
+                }
+
+                // 核心层按面积补中场掩体簇(只对战斗房生效)。
+                Assert.That(scaled.Cover.Count, Is.GreaterThan(raw.Cover.Count), item.Layout + " 战斗房应按面积补中场掩体");
+                Assert.That(scaled.MidfieldClusters.Count, Is.GreaterThanOrEqualTo(3), item.Layout + " 放大后应按面积生成若干中场簇");
+                foreach (var cluster in scaled.MidfieldClusters)
+                {
+                    var c = cluster;
+                    Assert.That(scaled.Cover.Any(box => Vector2.Distance(box.Center, c) < 7f), Is.True, item.Layout + $" 中场簇 {c} 周围应有掩体");
+                }
 
                 // 放大后的布局校验不再被边长/坡度/间距拒绝。
                 var issues = new List<ContentIssue>();
@@ -132,6 +157,69 @@ namespace Shards.Tests
                 {
                     room.Dispose();
                 }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Scenery_CountsScaleByPerimeterDensity_AndMidfieldClustersAreDressed()
+        {
+            SpawnPlayer();
+
+            // 灯影长廊:基础尺寸与 ×5 房间各跑一遍皮影戏布景,比较外墙灯笼/剪影候选数与中场簇装饰。
+            var corridor = "shadowplay.ots.combat.lantern-corridor";
+            var rawCorridor = RoomTestSupport.LoadLayout(corridor);
+            using (var baseRoom = RoomBuilder.Build(rawCorridor, new RoomBuildContext
+                   {
+                       Config = Bootstrap.Tuning.Rooms,
+                       Origin = Vector3.right * 600f,
+                       Style = slot => Bootstrap.Rendering.Style.GetMaterial(StyleSlot.Ground),
+                   }))
+            using (var baseWorld = new ShadowPlayWorld(Bootstrap, baseRoom, Player, 1UL))
+            {
+                Assert.That(baseWorld.ClusterDecorationCount, Is.Zero, "基础尺寸房间没有核心层中场簇,不摆簇装饰");
+                var expectedLanterns = RoomScaleDensity.PerimeterCount(baseWorld.LanternCandidateCount, 5f);
+                var expectedSilhouettes = RoomScaleDensity.PerimeterCount(baseWorld.SilhouetteCandidateCount, 5f);
+                var template = Bootstrap.RoomTemplates.Find(corridor) as LayoutRoomTemplate;
+                Assert.That(template, Is.Not.Null);
+                using var scaledRoom = template.Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms, Origin = Vector3.right * 900f });
+                using var scaledWorld = new ShadowPlayWorld(Bootstrap, scaledRoom, Player, 1UL);
+                Assert.That(scaledWorld.LanternCandidateCount, Is.EqualTo(expectedLanterns), "外墙灯笼候选数应按 RoomScaleDensity 周长换算(×5 为基准的 5 倍)");
+                Assert.That(scaledWorld.SilhouetteCandidateCount, Is.EqualTo(expectedSilhouettes), "外墙剪影候选数应按 RoomScaleDensity 周长换算");
+                Assert.That(scaledWorld.Lanterns.Count, Is.GreaterThanOrEqualTo(expectedLanterns - 12), "实际灯笼只应因门前避让少量减少,不得被截断");
+                Assert.That(scaledWorld.Lanterns.Count, Is.GreaterThan(baseWorld.Lanterns.Count * 3), "放大后灯笼数量应显著高于基础房间");
+                var clusters = template.Layout.MidfieldClusters;
+                Assert.That(clusters.Count, Is.GreaterThanOrEqualTo(3));
+                Assert.That(scaledWorld.ClusterCount, Is.GreaterThanOrEqualTo(clusters.Count), "核心层生成的每个中场簇都应摆上皮影戏装饰");
+                Assert.That(scaledWorld.ClusterDecorationCount, Is.GreaterThanOrEqualTo(clusters.Count * 2), "每个中场簇至少两只装饰(立牌+戏箱)");
+                Debug.Log($"[Shards][ShadowPlay][Density] template={corridor} base_lanterns={baseWorld.Lanterns.Count} scaled_lanterns={scaledWorld.Lanterns.Count} " +
+                          $"candidates={baseWorld.LanternCandidateCount}->{scaledWorld.LanternCandidateCount} silhouettes={baseWorld.SilhouetteCount}->{scaledWorld.SilhouetteCount} " +
+                          $"cluster_decor={scaledWorld.ClusterDecorationCount} clusters={scaledWorld.ClusterCount}/{clusters.Count}");
+                yield return null;
+            }
+
+            // 戏台前后台:平台脚灯按周长换算(×5 恰为基准脚灯数的 5 倍),剪影同样随周长放大。
+            var stage = "shadowplay.ots.combat.stage-backstage";
+            var rawStage = RoomTestSupport.LoadLayout(stage);
+            using (var baseStage = RoomBuilder.Build(rawStage, new RoomBuildContext
+                   {
+                       Config = Bootstrap.Tuning.Rooms,
+                       Origin = Vector3.right * 1200f,
+                       Style = slot => Bootstrap.Rendering.Style.GetMaterial(StyleSlot.Ground),
+                   }))
+            using (var baseStageWorld = new ShadowPlayWorld(Bootstrap, baseStage, Player, 1UL))
+            {
+                var expectedFootlights = RoomScaleDensity.PerimeterCount(baseStageWorld.FootlightCount, 5f);
+                var stageTemplate = Bootstrap.RoomTemplates.Find(stage) as LayoutRoomTemplate;
+                Assert.That(stageTemplate, Is.Not.Null);
+                using var scaledStage = stageTemplate.Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms, Origin = Vector3.right * 1500f });
+                using var scaledStageWorld = new ShadowPlayWorld(Bootstrap, scaledStage, Player, 1UL);
+                Assert.That(scaledStageWorld.FootlightCount, Is.EqualTo(expectedFootlights), "平台脚灯数量应按 RoomScaleDensity 周长换算");
+                Assert.That(scaledStageWorld.SilhouetteCandidateCount, Is.EqualTo(RoomScaleDensity.PerimeterCount(baseStageWorld.SilhouetteCandidateCount, 5f)));
+                Assert.That(scaledStageWorld.ClusterDecorationCount, Is.GreaterThanOrEqualTo(stageTemplate.Layout.MidfieldClusters.Count * 2));
+                Debug.Log($"[Shards][ShadowPlay][Density] template={stage} base_footlights={baseStageWorld.FootlightCount} scaled_footlights={scaledStageWorld.FootlightCount} " +
+                          $"silhouettes={baseStageWorld.SilhouetteCount}->{scaledStageWorld.SilhouetteCount} cluster_decor={scaledStageWorld.ClusterDecorationCount} " +
+                          $"clusters={scaledStageWorld.ClusterCount}/{stageTemplate.Layout.MidfieldClusters.Count}");
+                yield return null;
             }
         }
 

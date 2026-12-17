@@ -146,7 +146,8 @@ namespace Shards.Game.Enemies
             {
                 var toPlayer = _player.position - position;
                 toPlayer.y = 0f;
-                if (toPlayer.magnitude >= SurgeMinDistance && PathClear(position + Vector3.up * 1.1f, _player.position + Vector3.up * 0.9f))
+                // 用贴近地面/掩体厚度的视线判断能否滑翔突进：低掩体也要挡住落点，避免冲到掩体顶上落进没有导航网格的区域。
+                if (toPlayer.magnitude >= SurgeMinDistance && PathClear(position + Vector3.up * 0.35f, _player.position + Vector3.up * 0.35f))
                 {
                     _surgeRemaining = SurgeSeconds;
                     _surgeDirection = toPlayer.normalized;
@@ -155,8 +156,19 @@ namespace Shards.Game.Enemies
             }
             if (_surgeRemaining > 0f)
             {
-                _surgeRemaining -= dt;
-                position += _surgeDirection * (SurgeSpeed * dt);
+                // 滑翔突进的落点也必须落在导航网格上：不让飘带灵掠到低掩体顶上，落地后变成与主区域不连通的孤立点。
+                var next = position + _surgeDirection * (SurgeSpeed * dt);
+                var probe = new Vector3(next.x, _groundY + 0.1f, next.z);
+                if (UnityEngine.AI.NavMesh.SamplePosition(probe, out var hit, 0.5f, UnityEngine.AI.NavMesh.AllAreas)
+                    && new Vector2(hit.position.x - next.x, hit.position.z - next.z).magnitude <= 0.35f)
+                {
+                    position = next;
+                    _surgeRemaining -= dt;
+                }
+                else
+                {
+                    _surgeRemaining = 0f;
+                }
             }
             transform.position = position;
 

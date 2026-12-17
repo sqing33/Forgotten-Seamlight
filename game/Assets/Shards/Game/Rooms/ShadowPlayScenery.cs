@@ -11,8 +11,10 @@ namespace Shards.Game.Rooms
     /// <summary>
     /// 皮影戏世界的场景美术:暖色幕布背光、镂空剪影、灯笼与光晕。
     /// 围墙(幕布)染成亮暖纸色,地面、掩体与道具(前景)压暗,灯笼与剪影沿场地周长按间距均分,
-    /// 灯排、幕帘、戏箱等额外装饰从房间几何(墙、平台、掩体)与模板特征推导,不写固定数量或固定坐标;
-    /// 因此放大到 ×5 后装饰密度不变。灯笼位置同时供 <see cref="ShadowPlayWorld"/> 的"借光"规则判定。
+    /// 灯排、幕帘、戏箱等额外装饰从房间几何(墙、平台、掩体)与模板特征推导,数量统一按
+    /// <see cref="RoomScaleDensity"/> 由基准房间尺寸换算(不设会截断放大后密度的硬上限),
+    /// 并复用核心层按面积生成的中场簇 <see cref="RoomLayout.MidfieldClusters"/> 摆放戏箱与皮影立牌。
+    /// 灯笼位置同时供 <see cref="ShadowPlayWorld"/> 的"借光"规则判定。
     /// </summary>
     internal sealed class ShadowPlayScenery : IDisposable
     {
@@ -56,6 +58,7 @@ namespace Shards.Game.Rooms
         private readonly float _halfZ;
         private readonly float _height;
         private readonly float _scale;
+        private readonly RoomLayout _layout;
         private GameObject _root;
         private Light _light;
         private int _realLights;
@@ -63,6 +66,27 @@ namespace Shards.Game.Rooms
 
         /// <summary>场地里所有灯笼的世界坐标(灯芯中心)。</summary>
         public IReadOnlyList<Vector3> LanternPositions => _lanternPositions;
+
+        /// <summary>按周长换算出的外墙灯笼候选数(避让门前)。</summary>
+        public int LanternCandidates { get; private set; }
+
+        /// <summary>按周长换算出的外墙剪影候选数(避让门前)。</summary>
+        public int SilhouetteCandidates { get; private set; }
+
+        /// <summary>实际落地的外墙剪影板数量。</summary>
+        public int SilhouetteCount { get; private set; }
+
+        /// <summary>实际落地的平台脚灯数量。</summary>
+        public int FootlightCount { get; private set; }
+
+        /// <summary>实际落地的戏箱数量(掩体顶箱 + 外墙落地箱 + 中场簇戏箱)。</summary>
+        public int CrateCount { get; private set; }
+
+        /// <summary>实际落地的中场簇装饰件数(戏箱与皮影立牌)。</summary>
+        public int ClusterDecorationCount { get; private set; }
+
+        /// <summary>摆上装饰的中场簇数量。</summary>
+        public int ClusterCount { get; private set; }
 
         private struct Side
         {
@@ -79,10 +103,11 @@ namespace Shards.Game.Rooms
             public float Length => To - From;
         }
 
-        public ShadowPlayScenery(Room room, Texture grain)
+        public ShadowPlayScenery(Room room, Texture grain, RoomLayout layout = null)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
             _grain = grain;
+            _layout = layout;
             _origin = room.Bounds.center - Vector3.up * room.Bounds.extents.y;
             _halfX = room.Bounds.extents.x;
             _halfZ = room.Bounds.extents.z;
@@ -121,6 +146,7 @@ namespace Shards.Game.Rooms
                 BuildLight();
                 DressWalls(room);
                 DressInterior(room);
+                DressMidfieldClusters(room);
             }
             catch
             {
@@ -245,8 +271,11 @@ namespace Shards.Game.Rooms
                 var length = side.Length;
                 if (length < 4f) continue;
 
-                // 灯笼:每 ~11 米一盏,离墙按放大比例内缩,避免大灯笼穿墙。
-                var lanterns = Mathf.Max(1, Mathf.RoundToInt(length / 11f));
+                // 灯笼:基准房间每 ~11 米一盏,按 RoomScaleDensity 由基准边长换算到放大后(不设上限);离墙按放大比例内缩,避免大灯笼穿墙。
+                var baseSpan = (side.AlongX ? _halfX : _halfZ) * 2f / _scale;
+                var baseLanterns = Mathf.Max(1, Mathf.RoundToInt(baseSpan / 11f));
+                var lanterns = Mathf.Max(1, RoomScaleDensity.PerimeterCount(baseLanterns, _scale));
+                LanternCandidates += lanterns;
                 for (var i = 0; i < lanterns; i++)
                 {
                     var t = Mathf.Lerp(side.From, side.To, (i + 0.5f) / lanterns);
@@ -257,14 +286,17 @@ namespace Shards.Game.Rooms
                         new Vector3(halo, 0.012f, halo), Glow("Halo", HaloGlow, 0.30f));
                 }
 
-                // 镂空剪影:每 ~16 米一块,贴在亮幕布前 0.35 米处。
-                var silhouettes = Mathf.Max(1, Mathf.RoundToInt(length / 16f));
+                // 镂空剪影:基准房间每 ~16 米一块,按 RoomScaleDensity 换算数量,贴在亮幕布前 0.35 米处。
+                var baseSilhouettes = Mathf.Max(1, Mathf.RoundToInt(baseSpan / 16f));
+                var silhouettes = Mathf.Max(1, RoomScaleDensity.PerimeterCount(baseSilhouettes, _scale));
+                SilhouetteCandidates += silhouettes;
                 for (var i = 0; i < silhouettes; i++)
                 {
                     var t = Mathf.Lerp(side.From, side.To, (i + 0.5f) / silhouettes);
                     var point = side.Point(t, -0.65f);
                     if (NearDoor(room, point, 2.2f * _scale)) continue;
                     AddSilhouette(point, side.AlongX, i);
+                    SilhouetteCount++;
                 }
             }
         }
@@ -333,8 +365,9 @@ namespace Shards.Game.Rooms
 
         private void DressLanternCorridor(Room room)
         {
-            // 灯影长廊:沿长轴在南北两排灯列上均匀挂灯,上方加横梁;数量由场地长度决定。
-            var count = Mathf.Max(2, Mathf.RoundToInt(_halfX * 2f / 8f));
+            // 灯影长廊:沿长轴在南北两排灯列上均匀挂灯,上方加横梁;灯列数量按 RoomScaleDensity 由基准长度换算(不设上限)。
+            var baseRowCount = Mathf.Max(2, Mathf.RoundToInt(_halfX * 2f / (_scale * 8f)));
+            var count = Mathf.Max(2, RoomScaleDensity.PerimeterCount(baseRowCount, _scale));
             var rowZ = _halfZ * 0.74f;
             var rowHalo = 2.8f * Mathf.Sqrt(_scale);
             for (var r = 0; r < 2; r++)
@@ -378,7 +411,8 @@ namespace Shards.Game.Rooms
                     var alongX = size.x >= size.z;
                     var length = alongX ? size.x : size.z;
                     if (length < 1.2f) continue;
-                    var count = Mathf.Max(2, Mathf.RoundToInt(length / 2.6f));
+                    var baseCount = Mathf.Max(2, Mathf.RoundToInt(length / _scale / 2.6f));
+                    var count = Mathf.Max(2, RoomScaleDensity.PerimeterCount(baseCount, _scale));
                     for (var i = 0; i < count; i++)
                     {
                         var t = Mathf.Lerp(-length * 0.5f, length * 0.5f, (i + 0.5f) / count);
@@ -405,7 +439,9 @@ namespace Shards.Game.Rooms
                     var size = renderer.bounds.size;
                     var top = center.y + size.y * 0.5f;
                     var perimeter = 2f * (size.x + size.z);
-                    var count = Mathf.Max(4, Mathf.RoundToInt(perimeter / 5f));
+                    var baseCount = Mathf.Max(4, Mathf.RoundToInt(perimeter / _scale / 5f));
+                    var count = Mathf.Max(4, RoomScaleDensity.PerimeterCount(baseCount, _scale));
+                    FootlightCount += count;
                     var inset = 0.45f * Mathf.Min(_scale, 4f);
                     var ax = Mathf.Max(0.2f, size.x * 0.5f - inset);
                     var az = Mathf.Max(0.2f, size.z * 0.5f - inset);
@@ -434,10 +470,13 @@ namespace Shards.Game.Rooms
                     if (renderer == null) continue;
                     var center = renderer.bounds.center - _origin;
                     var size = renderer.bounds.size;
+                    // 只在本模板原有的大掩体(放大 ×5 后的戏箱/货架)顶上堆箱;核心层按面积补的小掩体不堆大箱。
+                    if (Mathf.Max(size.x, size.z) < 4f) continue;
                     var top = center.y + size.y * 0.5f;
                     var alongX = size.x >= size.z;
                     var longSide = alongX ? size.x : size.z;
                     var count = Mathf.Max(1, Mathf.RoundToInt(longSide / (1.8f * _scale)));
+                    CrateCount += count;
                     for (var i = 0; i < count; i++)
                     {
                         var k = index * 7 + i * 3;
@@ -460,12 +499,14 @@ namespace Shards.Game.Rooms
             {
                 var length = side.Length;
                 if (length < 4f) continue;
-                var crates = Mathf.Max(1, Mathf.RoundToInt(length / (14f * Mathf.Sqrt(_scale))));
+                var baseCrates = Mathf.Max(1, Mathf.RoundToInt(length / _scale / 14f));
+                var crates = Mathf.Max(1, RoomScaleDensity.PerimeterCount(baseCrates, _scale));
                 for (var i = 0; i < crates; i++)
                 {
                     var t = Mathf.Lerp(side.From, side.To, (i + 0.5f) / crates);
                     var point = side.Point(t, 0.55f * _scale);
                     if (NearDoor(room, point, 3.2f * _scale)) continue;
+                    CrateCount++;
                     var k = i * 5 + side.AlongX.GetHashCode() + (int)Mathf.Round(side.Fixed * 3f);
                     var crate = 0.8f + Frac(Mathf.Sin(k * 78.233f) * 12543.123f) * 0.45f;
                     var crateXZ = crate * _scale;
@@ -474,6 +515,102 @@ namespace Shards.Game.Rooms
                         Quaternion.Euler(0f, (k % 23) - 11f, 0f), new Vector3(crateXZ, crateY, crateXZ), Flat("Crate", new Color(0.24f, 0.15f, 0.1f)));
                 }
             }
+        }
+
+        // ---- 中场簇装饰:复用核心层 RoomLayout.MidfieldClusters ----
+
+        /// <summary>
+        /// 复用核心层按面积生成的中场簇中心(每簇已围 2–3 块角色尺度小掩体):在簇旁空地摆一只皮影立牌与两只戏箱,
+        /// 让放大后的中场除了小掩体也有本世界的布景;位置避开既有几何、浮空平台与已摆的装饰。
+        /// </summary>
+        private void DressMidfieldClusters(Room room)
+        {
+            if (_layout == null || _layout.MidfieldClusters == null || _layout.MidfieldClusters.Count == 0) return;
+            var offsets = new[]
+            {
+                new Vector2(2.7f, 2.7f), new Vector2(-2.7f, 2.7f),
+                new Vector2(2.7f, -2.7f), new Vector2(-2.7f, -2.7f),
+            };
+            var used = new List<Vector2>();
+            var crateMaterial = Flat("ClusterCrate", new Color(0.26f, 0.17f, 0.11f));
+            var dark = Flat("Silhouette", SilhouetteDark);
+            var index = 0;
+            foreach (var cluster in _layout.MidfieldClusters)
+            {
+                var placed = 0;
+                foreach (var offset in offsets)
+                {
+                    if (placed >= 3) break;
+                    var point = cluster + offset;
+                    if (!ClusterSpotFree(point, 1.0f, used)) continue;
+                    used.Add(point);
+                    if (placed == 0)
+                    {
+                        AddClusterCutout(point, index, dark);
+                    }
+                    else
+                    {
+                        var k = index * 11 + placed * 7;
+                        var size = 0.95f + Frac(Mathf.Sin(k * 17.13f) * 2743.7f) * 0.35f;
+                        Primitive(PrimitiveType.Cube, "Cluster Crate", new Vector3(point.x, size * 0.5f, point.y),
+                            Quaternion.Euler(0f, (k % 19) - 9f, 0f), new Vector3(size, size, size), crateMaterial);
+                        CrateCount++;
+                    }
+
+                    placed++;
+                    ClusterDecorationCount++;
+                }
+
+                if (placed > 0) ClusterCount++;
+                index++;
+            }
+        }
+
+        private void AddClusterCutout(Vector2 point, int variant, Material dark)
+        {
+            var yaw = (variant * 53) % 180 - 90f;
+            var rotation = Quaternion.Euler(0f, yaw, 0f);
+            var width = 0.8f + (variant % 3) * 0.12f;
+            var height = 1.5f;
+            var center = new Vector3(point.x, 0.18f + height * 0.5f, point.y);
+            Primitive(PrimitiveType.Cube, "Cluster Cutout", center, rotation,
+                new Vector3(width, height, 0.06f), dark);
+            var head = 0.42f;
+            var headOffset = rotation * new Vector3(width * 0.32f, height * 0.5f - head * 0.35f, 0f);
+            Primitive(PrimitiveType.Sphere, "Cluster Cutout Head", center + headOffset, rotation,
+                new Vector3(head, head, 0.07f), dark);
+            Primitive(PrimitiveType.Cube, "Cluster Cutout Rod", center + rotation * new Vector3(-width * 0.25f, -(height * 0.5f + 0.16f), 0f), rotation,
+                new Vector3(0.06f, 0.6f, 0.06f), dark);
+        }
+
+        private bool ClusterSpotFree(Vector2 point, float clearance, List<Vector2> used)
+        {
+            if (Mathf.Abs(point.x) > _halfX - 2f || Mathf.Abs(point.y) > _halfZ - 2f) return false;
+            foreach (var other in used)
+            {
+                if (Vector2.Distance(other, point) < 1.8f) return false;
+            }
+
+            if (_layout == null) return true;
+            if (RoomGeometry.SupportHeight(_layout, point, 0f) > 0.02f) return false;
+            foreach (var box in _layout.Cover)
+            {
+                if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < clearance) return false;
+            }
+            foreach (var box in _layout.Walls)
+            {
+                if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < clearance) return false;
+            }
+            foreach (var box in _layout.Platforms)
+            {
+                if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < clearance) return false;
+            }
+            foreach (var ramp in _layout.Ramps)
+            {
+                if (RoomGeometry.DistanceToFootprint(ramp.Center, ramp.Size, ramp.Yaw, point) < clearance) return false;
+            }
+
+            return true;
         }
 
         // ---- 工具 ----

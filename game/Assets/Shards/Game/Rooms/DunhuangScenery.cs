@@ -458,7 +458,9 @@ namespace Shards.Game.Rooms
         {
             var half = room.Bounds.extents;
             var rings = new[] { BandCinnabar, BandWhite, BandAzurite, HaloGold };
-            for (var m = 0; m < 2; m++)
+            // 地面莲座环按面积生成：放大后按房间比例的平方补足数量，房间中部不显空。
+            var ringCount = Mathf.Max(2, RoomScaleDensity.AreaCount(2, room.ScaleFactor));
+            for (var m = 0; m < ringCount; m++)
             {
                 var seed = _seed + m * 57;
                 var x = (Frac(Mathf.Sin(seed * 12.9898f) * 43758.5453f) * 2f - 1f) * (half.x - 8f);

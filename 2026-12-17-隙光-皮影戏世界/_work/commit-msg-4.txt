@@ -1,0 +1,9 @@
+chore(rooms): 合入 main d52df5f 并按核心层比例化口径对齐皮影戏世界
+
+- 冲突解决：RoomScaleConfig 取 main 版（核心层已取消白名单，删除本分支 3 个 shadowplay 条目与 Templates 列表）；RoomScalePrototypeTests 取 main 版（全模板 ×5 + 面积掩体/中场簇 + 坡度补偿），并按本分支新增模板把共享池计数 41 改为 44。
+- 既有测试适配：CrossingLayoutTests / PlanLayoutTests 模板计数 41→44；RoomScaleCoverageTests 战斗房模板计数 42→45；RoomTemplateCatalogTests 保留皮影戏 3 个 id 并按 ExpectedIds.Length 计数。
+- 布景口径：ShadowPlayScenery 布景数量改用无上限的 RoomScaleDensity.PerimeterCount，复用 RoomLayout.MidfieldClusters 摆皮影立牌与戏箱，核心层补的小掩体不堆箱；ShadowPlayWorld 传入同比例模板布局并暴露计数供断言。
+- ShadowPlayWorldTests 断言按核心层口径重写（出现点 [原值, 原值+8]、原点与门位水平 ×5、按面积补掩体与中场簇），新增布景密度与中场簇装饰用例。
+- 定向验证 53/53 通过（皮影戏 14 + 受影响共享 39），补拍 12 张实拍并更新交付说明与验证归档。
+
+模型：deepseek-v4.1-flash ｜ 工具：MiniMax Code

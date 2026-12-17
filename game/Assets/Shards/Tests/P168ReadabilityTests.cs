@@ -57,7 +57,8 @@ namespace Shards.Tests
                 }),
             });
             Assert.That(room.ViewMode, Is.EqualTo(mode));
-            SpawnPlayer(Views, new Vector3(-3f, 0f, -10f), Yaw);
+            var factor = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            SpawnPlayer(Views, new Vector3(-3f * factor, 0f, -10f * factor), Yaw);
             Views.Enter(mode, room.CreateViewContext(Player));
             Views.SetLook(Yaw, 17f);
             style.ApplyEnvironment(Camera);
@@ -138,7 +139,7 @@ namespace Shards.Tests
                 // 院落最左列须避开南坡，越肩最左列须让开玩家模型。
                 var side = (mode == ViewModeId.FirstPerson ? -1.35f : 0.5f) + col * 1.3f;
                 var cross = mode == ViewModeId.TopDown2D
-                    ? new Vector3(-2.2f + col * 1.45f, 1f, -9f + row * 1.5f)
+                    ? Player.Position + new Vector3(0.8f + col * 1.45f, 1f, 1f + row * 1.5f)
                     : Player.Position + Quaternion.Euler(0, Yaw, 0) * new Vector3(side, 0.65f + row * 0.6f, 4.8f);
                 for (var sign = 1; sign >= -1; sign -= 2)
                 {

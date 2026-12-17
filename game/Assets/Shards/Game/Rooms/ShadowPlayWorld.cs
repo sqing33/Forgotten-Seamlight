@@ -31,7 +31,18 @@ namespace Shards.Game.Rooms
             _boot = boot ?? throw new ArgumentNullException(nameof(boot));
             if (room == null) throw new ArgumentNullException(nameof(room));
             _player = player ?? throw new ArgumentNullException(nameof(player));
-            _scenery = new ShadowPlayScenery(room, boot.Rendering.PaperNoise);
+            // 复用核心层按面积生成的中场簇(仅当模板布局与房间是同一放大比例;基础尺寸实拍等场景不传)。
+            RoomLayout layout = null;
+            if (boot.RoomTemplates != null && boot.RoomTemplates.Find(room.TemplateId) is LayoutRoomTemplate template)
+            {
+                var candidate = template.Layout;
+                if (candidate != null && Mathf.Approximately(candidate.ScaleFactor, room.ScaleFactor))
+                {
+                    layout = candidate;
+                }
+            }
+
+            _scenery = new ShadowPlayScenery(room, boot.Rendering.PaperNoise, layout);
             _bus = boot.Combat.Bus;
             _bus.Subscribe<DamageStageEvent>(OnDamage, this);
 
@@ -50,6 +61,27 @@ namespace Shards.Game.Rooms
 
         /// <summary>场地里的灯笼(世界坐标)。</summary>
         public IReadOnlyList<Vector3> Lanterns => _scenery.LanternPositions;
+
+        /// <summary>按周长换算出的外墙灯笼候选数(避让门前)。</summary>
+        public int LanternCandidateCount => _scenery.LanternCandidates;
+
+        /// <summary>按周长换算出的外墙剪影候选数(避让门前)。</summary>
+        public int SilhouetteCandidateCount => _scenery.SilhouetteCandidates;
+
+        /// <summary>实际落地的外墙剪影板数量。</summary>
+        public int SilhouetteCount => _scenery.SilhouetteCount;
+
+        /// <summary>实际落地的平台脚灯数量。</summary>
+        public int FootlightCount => _scenery.FootlightCount;
+
+        /// <summary>实际落地的戏箱数量。</summary>
+        public int CrateCount => _scenery.CrateCount;
+
+        /// <summary>实际落地的中场簇装饰件数。</summary>
+        public int ClusterDecorationCount => _scenery.ClusterDecorationCount;
+
+        /// <summary>摆上装饰的中场簇数量。</summary>
+        public int ClusterCount => _scenery.ClusterCount;
 
         /// <summary>某个点是否在任意灯笼的光晕内(只比水平距离)。</summary>
         public bool IsLit(Vector3 position)
