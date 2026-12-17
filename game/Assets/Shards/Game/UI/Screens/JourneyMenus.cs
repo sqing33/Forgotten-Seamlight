@@ -299,6 +299,8 @@ namespace Shards.Game.UI.Screens
                 page.Line(Ui.Text.Format("ukiyo.room.rule"), UiTheme.TextDimClass);
             else if (world.Id == "world.clay")
                 page.Line(Ui.Text.Format("crossing.clay"), UiTheme.TextDimClass);
+            else if (world.Id == "world.woodcut")
+                page.Line(Ui.Text.Format("woodcut.room.rule"), UiTheme.TextDimClass);
         }
 
         private string ModeHint(ViewModeProfile profile, bool first)

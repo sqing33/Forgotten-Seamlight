@@ -1,0 +1,828 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="55" result="Passed" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 16:16:08Z" end-time="2026-12-17 16:17:37Z" duration="88.2061999">
+  <test-suite type="TestSuite" id="1737" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="617" result="Passed" start-time="2026-12-17 16:16:08Z" end-time="2026-12-17 16:17:37Z" duration="88.206200" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1738" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="617" result="Passed" start-time="2026-12-17 16:16:08Z" end-time="2026-12-17 16:17:37Z" duration="88.198943" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="44804" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2469" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="617" result="Passed" start-time="2026-12-17 16:16:08Z" end-time="2026-12-17 16:17:37Z" duration="88.182460" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2470" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="617" result="Passed" start-time="2026-12-17 16:16:08Z" end-time="2026-12-17 16:17:37Z" duration="88.180734" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1826" name="CrossingLayoutTests" fullname="Shards.Tests.CrossingLayoutTests" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-17 16:16:08Z" end-time="2026-12-17 16:16:27Z" duration="18.814939" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1841" name="Bay_WestCoverBlocksSightButLeavesAnOuterRetreat" fullname="Shards.Tests.CrossingLayoutTests.Bay_WestCoverBlocksSightButLeavesAnOuterRetreat" methodname="Bay_WestCoverBlocksSightButLeavesAnOuterRetreat" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1998468481" result="Passed" start-time="2026-12-17 16:16:08Z" end-time="2026-12-17 16:16:10Z" duration="1.850044" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1842" name="Bridge_CentralBreakForcesADetourAndRecoversNearby" fullname="Shards.Tests.CrossingLayoutTests.Bridge_CentralBreakForcesADetourAndRecoversNearby" methodname="Bridge_CentralBreakForcesADetourAndRecoversNearby" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="772391512" result="Passed" start-time="2026-12-17 16:16:10Z" end-time="2026-12-17 16:16:11Z" duration="1.197732" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1840" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-17 16:16:11Z" end-time="2026-12-17 16:16:24Z" duration="12.112351" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1827" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;pastoral.td2d.start.yard&quot;,TopDown2D,Start)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;pastoral.td2d.start.yard&quot;,TopDown2D,Start)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1695647349" result="Passed" start-time="2026-12-17 16:16:11Z" end-time="2026-12-17 16:16:12Z" duration="1.005549" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1828" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;pastoral.td2d.rest.well&quot;,TopDown2D,Rest)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;pastoral.td2d.rest.well&quot;,TopDown2D,Rest)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="645835322" result="Passed" start-time="2026-12-17 16:16:12Z" end-time="2026-12-17 16:16:13Z" duration="0.919422" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1829" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.ots.combat.bay&quot;,OverTheShoulder,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.ots.combat.bay&quot;,OverTheShoulder,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="972403180" result="Passed" start-time="2026-12-17 16:16:13Z" end-time="2026-12-17 16:16:14Z" duration="0.901121" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1830" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.ots.combat.bridge&quot;,OverTheShoulder,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.ots.combat.bridge&quot;,OverTheShoulder,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="166410687" result="Passed" start-time="2026-12-17 16:16:14Z" end-time="2026-12-17 16:16:15Z" duration="0.890719" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1831" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.combat.gallery&quot;,FirstPerson,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.combat.gallery&quot;,FirstPerson,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="61664176" result="Passed" start-time="2026-12-17 16:16:15Z" end-time="2026-12-17 16:16:16Z" duration="0.869310" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1832" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.combat.ferry&quot;,FirstPerson,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.combat.ferry&quot;,FirstPerson,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1929136326" result="Passed" start-time="2026-12-17 16:16:16Z" end-time="2026-12-17 16:16:17Z" duration="0.890291" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1833" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.boss.pool&quot;,FirstPerson,Boss)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.boss.pool&quot;,FirstPerson,Boss)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1827397332" result="Passed" start-time="2026-12-17 16:16:17Z" end-time="2026-12-17 16:16:18Z" duration="0.911559" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1834" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.ots.combat.rose-nave&quot;,OverTheShoulder,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.ots.combat.rose-nave&quot;,OverTheShoulder,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="661054611" result="Passed" start-time="2026-12-17 16:16:18Z" end-time="2026-12-17 16:16:19Z" duration="0.921005" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1835" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.ots.combat.triforium&quot;,OverTheShoulder,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.ots.combat.triforium&quot;,OverTheShoulder,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="534904386" result="Passed" start-time="2026-12-17 16:16:19Z" end-time="2026-12-17 16:16:20Z" duration="0.898153" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1836" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.fp.combat.choir&quot;,FirstPerson,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.fp.combat.choir&quot;,FirstPerson,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1518245528" result="Passed" start-time="2026-12-17 16:16:20Z" end-time="2026-12-17 16:16:21Z" duration="1.041871" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1837" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.fp.combat.lantern&quot;,FirstPerson,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.fp.combat.lantern&quot;,FirstPerson,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1692273553" result="Passed" start-time="2026-12-17 16:16:21Z" end-time="2026-12-17 16:16:22Z" duration="0.951860" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1838" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.td2d.combat.lattice&quot;,TopDown2D,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.td2d.combat.lattice&quot;,TopDown2D,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="269696442" result="Passed" start-time="2026-12-17 16:16:22Z" end-time="2026-12-17 16:16:23Z" duration="0.942874" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1839" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.td2d.combat.fountain&quot;,TopDown2D,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.td2d.combat.fountain&quot;,TopDown2D,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="696522659" result="Passed" start-time="2026-12-17 16:16:23Z" end-time="2026-12-17 16:16:24Z" duration="0.945214" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1847" name="FirstPerson_SeesOpeningTargetAndCanSidestep" fullname="Shards.Tests.CrossingLayoutTests.FirstPerson_SeesOpeningTargetAndCanSidestep" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 16:16:24Z" end-time="2026-12-17 16:16:27Z" duration="3.644169" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1843" name="FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.combat.gallery&quot;)" fullname="Shards.Tests.CrossingLayoutTests.FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.combat.gallery&quot;)" methodname="FirstPerson_SeesOpeningTargetAndCanSidestep" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1198153082" result="Passed" start-time="2026-12-17 16:16:24Z" end-time="2026-12-17 16:16:24Z" duration="0.967438" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1844" name="FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.combat.ferry&quot;)" fullname="Shards.Tests.CrossingLayoutTests.FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.combat.ferry&quot;)" methodname="FirstPerson_SeesOpeningTargetAndCanSidestep" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="792993390" result="Passed" start-time="2026-12-17 16:16:24Z" end-time="2026-12-17 16:16:25Z" duration="0.901305" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1845" name="FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.boss.pool&quot;)" fullname="Shards.Tests.CrossingLayoutTests.FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.boss.pool&quot;)" methodname="FirstPerson_SeesOpeningTargetAndCanSidestep" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1037442281" result="Passed" start-time="2026-12-17 16:16:25Z" end-time="2026-12-17 16:16:26Z" duration="0.852636" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1846" name="FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;glass.fp.combat.lantern&quot;)" fullname="Shards.Tests.CrossingLayoutTests.FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;glass.fp.combat.lantern&quot;)" methodname="FirstPerson_SeesOpeningTargetAndCanSidestep" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="2055310353" result="Passed" start-time="2026-12-17 16:16:26Z" end-time="2026-12-17 16:16:27Z" duration="0.920919" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="2133" name="PlanLayoutTests" fullname="Shards.Tests.PlanLayoutTests" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 16:16:27Z" end-time="2026-12-17 16:16:34Z" duration="6.698332" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2137" name="AllRegisteredPlansHaveLayouts" fullname="Shards.Tests.PlanLayoutTests.AllRegisteredPlansHaveLayouts" methodname="AllRegisteredPlansHaveLayouts" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="518509401" result="Passed" start-time="2026-12-17 16:16:27Z" end-time="2026-12-17 16:16:30Z" duration="2.634065" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2135" name="BindCrossing_RegistersGlassRooms_FromPackageRoot" fullname="Shards.Tests.PlanLayoutTests.BindCrossing_RegistersGlassRooms_FromPackageRoot" methodname="BindCrossing_RegistersGlassRooms_FromPackageRoot" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="1752611955" result="Passed" start-time="2026-12-17 16:16:30Z" end-time="2026-12-17 16:16:31Z" duration="0.848358" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2136" name="CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone" fullname="Shards.Tests.PlanLayoutTests.CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone" methodname="CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="522951923" result="Passed" start-time="2026-12-17 16:16:31Z" end-time="2026-12-17 16:16:32Z" duration="0.973050" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2138" name="MissingDuplicateWrongModeOrWrongFunctionRejectsStartup" fullname="Shards.Tests.PlanLayoutTests.MissingDuplicateWrongModeOrWrongFunctionRejectsStartup" methodname="MissingDuplicateWrongModeOrWrongFunctionRejectsStartup" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="1625446238" result="Passed" start-time="2026-12-17 16:16:32Z" end-time="2026-12-17 16:16:32Z" duration="0.874352" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2134" name="MissingGlassEntries_KeepsBaselineCrossingComposition" fullname="Shards.Tests.PlanLayoutTests.MissingGlassEntries_KeepsBaselineCrossingComposition" methodname="MissingGlassEntries_KeepsBaselineCrossingComposition" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="1323333036" result="Passed" start-time="2026-12-17 16:16:32Z" end-time="2026-12-17 16:16:34Z" duration="1.364435" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2214" name="RoomBuilderTests" fullname="Shards.Tests.RoomBuilderTests" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-17 16:16:34Z" end-time="2026-12-17 16:16:44Z" duration="9.847025" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2218" name="BuildThenDispose_Repeatedly_LeavesNoObjectsMaterialsMeshesOrNavMeshDataBehind" fullname="Shards.Tests.RoomBuilderTests.BuildThenDispose_Repeatedly_LeavesNoObjectsMaterialsMeshesOrNavMeshDataBehind" methodname="BuildThenDispose_Repeatedly_LeavesNoObjectsMaterialsMeshesOrNavMeshDataBehind" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="825151688" result="Passed" start-time="2026-12-17 16:16:34Z" end-time="2026-12-17 16:16:35Z" duration="1.251068" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2219" name="Dispose_Twice_IsHarmless_AndQueriesAfterDisposeAreRejected" fullname="Shards.Tests.RoomBuilderTests.Dispose_Twice_IsHarmless_AndQueriesAfterDisposeAreRejected" methodname="Dispose_Twice_IsHarmless_AndQueriesAfterDisposeAreRejected" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1322027033" result="Passed" start-time="2026-12-17 16:16:35Z" end-time="2026-12-17 16:16:36Z" duration="0.860087" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2220" name="FallenOrEmbeddedCharacter_NearestValidPosition_IsLegalGroundNearby" fullname="Shards.Tests.RoomBuilderTests.FallenOrEmbeddedCharacter_NearestValidPosition_IsLegalGroundNearby" methodname="FallenOrEmbeddedCharacter_NearestValidPosition_IsLegalGroundNearby" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="2073734905" result="Passed" start-time="2026-12-17 16:16:36Z" end-time="2026-12-17 16:16:37Z" duration="0.896468" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2224" name="PlayerSpawnedAtTheRoomSpawn_StandsOnTheFloor_AndCanWalkUpTheRampOntoThePlatform" fullname="Shards.Tests.RoomBuilderTests.PlayerSpawnedAtTheRoomSpawn_StandsOnTheFloor_AndCanWalkUpTheRampOntoThePlatform" methodname="PlayerSpawnedAtTheRoomSpawn_StandsOnTheFloor_AndCanWalkUpTheRampOntoThePlatform" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="618793788" result="Passed" start-time="2026-12-17 16:16:37Z" end-time="2026-12-17 16:16:38Z" duration="1.139507" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2217" name="Room_EverythingLivesUnderOneRoot_AndStyleSlotsComeFromTheSeam" fullname="Shards.Tests.RoomBuilderTests.Room_EverythingLivesUnderOneRoot_AndStyleSlotsComeFromTheSeam" methodname="Room_EverythingLivesUnderOneRoot_AndStyleSlotsComeFromTheSeam" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="658305731" result="Passed" start-time="2026-12-17 16:16:38Z" end-time="2026-12-17 16:16:39Z" duration="0.840414" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 房间 pastoral.ots.combat.orchard:风格档案没有材质槽 "platform",用平涂占位材质代替。
+[Shards] 房间 pastoral.ots.combat.orchard:风格档案没有材质槽 "prop",用平涂占位材质代替。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2216" name="Room_ExposesBoundsFloorFallPlaneSpawnsDoorsPropsAndReward_AtTheRequestedOrigin" fullname="Shards.Tests.RoomBuilderTests.Room_ExposesBoundsFloorFallPlaneSpawnsDoorsPropsAndReward_AtTheRequestedOrigin" methodname="Room_ExposesBoundsFloorFallPlaneSpawnsDoorsPropsAndReward_AtTheRequestedOrigin" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="57216" result="Passed" start-time="2026-12-17 16:16:39Z" end-time="2026-12-17 16:16:40Z" duration="0.849152" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2215" name="SampleTemplate_BuildsAndPassesValidation_WithBuildPlusBakeFarBelowTheThreeSecondRoomChangeLimit" fullname="Shards.Tests.RoomBuilderTests.SampleTemplate_BuildsAndPassesValidation_WithBuildPlusBakeFarBelowTheThreeSecondRoomChangeLimit" methodname="SampleTemplate_BuildsAndPassesValidation_WithBuildPlusBakeFarBelowTheThreeSecondRoomChangeLimit" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1573594000" result="Passed" start-time="2026-12-17 16:16:40Z" end-time="2026-12-17 16:16:41Z" duration="1.232690" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][RoomBuild] template=pastoral.ots.combat.orchard objects=71 cold_total_ms=66.7 cold_geometry_ms=46.0 cold_navmesh_ms=20.6 warm_avg_total_ms=54.2 warm_max_total_ms=59.5 warm_avg_geometry_ms=41.3 warm_avg_navmesh_ms=12.8 limit_ms=3000
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2223" name="Validation_DoorBlockedByAWall_IsReportedAsUnreachable" fullname="Shards.Tests.RoomBuilderTests.Validation_DoorBlockedByAWall_IsReportedAsUnreachable" methodname="Validation_DoorBlockedByAWall_IsReportedAsUnreachable" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="2063086343" result="Passed" start-time="2026-12-17 16:16:41Z" end-time="2026-12-17 16:16:42Z" duration="0.958668" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2222" name="Validation_EnemySpawnOnAPlatformWithNoRamp_IsReportedAsUnreachable" fullname="Shards.Tests.RoomBuilderTests.Validation_EnemySpawnOnAPlatformWithNoRamp_IsReportedAsUnreachable" methodname="Validation_EnemySpawnOnAPlatformWithNoRamp_IsReportedAsUnreachable" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="5146467" result="Passed" start-time="2026-12-17 16:16:42Z" end-time="2026-12-17 16:16:43Z" duration="0.925514" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2221" name="Validation_EnemySpawnSealedOffFromThePlayer_IsReportedAsUnreachable" fullname="Shards.Tests.RoomBuilderTests.Validation_EnemySpawnSealedOffFromThePlayer_IsReportedAsUnreachable" methodname="Validation_EnemySpawnSealedOffFromThePlayer_IsReportedAsUnreachable" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1244105130" result="Passed" start-time="2026-12-17 16:16:43Z" end-time="2026-12-17 16:16:44Z" duration="0.890087" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2259" name="RoomScalePrototypeTests" fullname="Shards.Tests.RoomScalePrototypeTests" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-17 16:16:44Z" end-time="2026-12-17 16:17:07Z" duration="23.050499" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2262" name="InkCoverRules_KeepCharacterScaleSplit_OnScaledCovers" fullname="Shards.Tests.RoomScalePrototypeTests.InkCoverRules_KeepCharacterScaleSplit_OnScaledCovers" methodname="InkCoverRules_KeepCharacterScaleSplit_OnScaledCovers" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="1292849281" result="Passed" start-time="2026-12-17 16:16:44Z" end-time="2026-12-17 16:16:45Z" duration="0.905569" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2261" name="ScaleDensityHelpers_DoNotCapAreaCounts_AndScaleTextureTiling" fullname="Shards.Tests.RoomScalePrototypeTests.ScaleDensityHelpers_DoNotCapAreaCounts_AndScaleTextureTiling" methodname="ScaleDensityHelpers_DoNotCapAreaCounts_AndScaleTextureTiling" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="598121600" result="Passed" start-time="2026-12-17 16:16:45Z" end-time="2026-12-17 16:16:45Z" duration="0.861401" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2265" name="ScaledOrchard_BuildsAndPassesNavigationValidation_WithScaledGeometry" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledOrchard_BuildsAndPassesNavigationValidation_WithScaledGeometry" methodname="ScaledOrchard_BuildsAndPassesNavigationValidation_WithScaledGeometry" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="1615197382" result="Passed" start-time="2026-12-17 16:16:45Z" end-time="2026-12-17 16:16:46Z" duration="1.019002" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][RoomScale] template=pastoral.ots.combat.orchard scale=5 bounds=(180.00, 6.00, 140.00) objects=71 total_ms=90.4 geometry_ms=63.1 navmesh_ms=27.2 covers=54 spawns=17
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2266" name="ScaledRoom_AppliesSameFactorToViewClipAimConstants_AndUnscaledKeepsBase" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledRoom_AppliesSameFactorToViewClipAimConstants_AndUnscaledKeepsBase" methodname="ScaledRoom_AppliesSameFactorToViewClipAimConstants_AndUnscaledKeepsBase" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="2145564998" result="Passed" start-time="2026-12-17 16:16:46Z" end-time="2026-12-17 16:16:48Z" duration="1.078291" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2267" name="ScaledRoom_RealJourney_FirstCombatEntersClearsAndTransitions" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledRoom_RealJourney_FirstCombatEntersClearsAndTransitions" methodname="ScaledRoom_RealJourney_FirstCombatEntersClearsAndTransitions" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="613310590" result="Passed" start-time="2026-12-17 16:16:48Z" end-time="2026-12-17 16:17:02Z" duration="14.316596" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=4 input=full god=True
+[Shards] Run seed=4
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=926A856960C74730 layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.papercut×TopDown2D room.papercut.top2d.b reward=Relic power=100 seed=3B5532C650BA71B3 [Combat budget=224 cost=240 hp×0.933333 dmg×0.966667 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=247.9
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.4493 pause=0.0000 travel=1.3144 wall=1.7637
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.papercut×TopDown2D room.papercut.top2d.b reward=Relic power=100 seed=3B5532C650BA71B3 [Combat budget=224 cost=240 hp×0.933333 dmg×0.966667 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=papercut.td2d.combat.kitefield
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=126.3
+[Shards][RoomScale][RealRun] enter world=world.papercut template=papercut.td2d.combat.kitefield bounds=210x140 build_ms=17.3 enemies=24 waves=4
+[Shards] Encounter room.papercut.top2d.b -> papercut.td2d.combat.kitefield seed=3B5532C650BA71B3 wave=1/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-80.00, 0.00, -10.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-53.72, 0.00, -26.66) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-49.27, 0.00, -34.96) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-46.90, 0.00, -42.24) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-58.19, 0.00, -44.88) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-70.17, 0.00, -17.45)
+[Shards] Encounter room.papercut.top2d.b -> papercut.td2d.combat.kitefield seed=3B5532C650BA71B3 wave=2/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-49.27, 0.00, -34.96) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-46.90, 0.00, -42.24) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-58.19, 0.00, -44.88) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-73.53, 0.00, -28.56) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-47.45, 0.00, -59.83) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-58.56, 0.00, -56.47)
+[Shards] Encounter room.papercut.top2d.b -> papercut.td2d.combat.kitefield seed=3B5532C650BA71B3 wave=3/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-58.19, 0.00, -44.88) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-73.53, 0.00, -28.56) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-47.45, 0.00, -59.83) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-58.56, 0.00, -56.47) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-80.00, 0.00, -10.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(0.00, 0.00, -30.00)
+[Shards] Encounter room.papercut.top2d.b -> papercut.td2d.combat.kitefield seed=3B5532C650BA71B3 wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-46.90, 0.00, -42.24) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-58.19, 0.00, -44.88) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-73.53, 0.00, -28.56) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-47.45, 0.00, -59.83) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-58.56, 0.00, -56.47) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-80.00, 0.00, -10.00)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.sewing_kit:Common,relic.frost_heart:Rare,relic.tailwind_charm:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=100 seed=95D7C0AD89CF0601 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.shooter, enemy.charger, enemy.chaser, enemy.chaser, enemy.charger | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser, enemy.chaser | enemy.shooter, enemy.shooter, enemy.charger, enemy.shooter, enemy.chaser | enemy.charger, enemy.shooter, enemy.charger, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.cyberpunk×FirstPerson room.cyberpunk.fp.b reward=Heal power=100 seed=43393642ED97DAAD [Combat budget=245.0824 cost=245 hp×1.000336 dmg×1.000168 | enemy.overload_wasp, enemy.shooter, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.charger, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.chaser, enemy.charger, enemy.chaser, enemy.overload_wasp, enemy.overload_wasp | enemy.overload_wasp, enemy.chaser, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp]
+[Shards] Door 2: #2/2 L1 Combat world.comic×OverShoulder room.comic.ots.a reward=Mod power=100 seed=4FF65E5376AADB8F [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.shooter, enemy.chaser, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_halftone, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.charger, enemy.shooter, enemy.shooter, enemy.charger, enemy.chaser, enemy.comic_halftone]
+[Shards][RoomScale][RealRun] cleared world=world.papercut template=papercut.td2d.combat.kitefield clear_seconds=56.38 roomsCleared=1
+[Shards] Timing room=1 layout=room.papercut.top2d.b fight=4.5137 choice=0.0261 transition=0.1216 pause=0.0000 travel=1.8336 wall=6.4951
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=100 seed=95D7C0AD89CF0601 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.shooter, enemy.charger, enemy.chaser, enemy.chaser, enemy.charger | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser, enemy.chaser | enemy.shooter, enemy.shooter, enemy.charger, enemy.shooter, enemy.chaser | enemy.charger, enemy.shooter, enemy.charger, enemy.chaser, enemy.chaser] layout=pastoral.ots.combat.terrace
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=142.5
+[Shards][RoomScale][RealRun] transition_seconds=38.28 rooms=2 to=room.pastoral.shoulder.a world=world.pastoral
+[Shards][RoomScale][RealRun] enter world=world.pastoral template=pastoral.ots.combat.terrace bounds=200x130 build_ms=81.6 enemies=26 waves=5
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=95D7C0AD89CF0601 wave=1/5 | enemy.fluff pack=0 elite=False affixes=[] hp=12.05323 hpScale=1.0044359 dmgScale=1.002218 at=(-7.72, 0.00, -19.59) | enemy.fluff pack=0 elite=False affixes=[] hp=12.05323 hpScale=1.0044359 dmgScale=1.002218 at=(-6.42, 0.00, -19.59) | enemy.fluff pack=0 elite=False affixes=[] hp=12.05323 hpScale=1.0044359 dmgScale=1.002218 at=(-9.02, 0.00, -19.59) | enemy.fluff pack=0 elite=False affixes=[] hp=12.05323 hpScale=1.0044359 dmgScale=1.002218 at=(-7.72, 0.00, -18.29) | enemy.fluff pack=0 elite=False affixes=[] hp=12.05323 hpScale=1.0044359 dmgScale=1.002218 at=(-7.72, 0.00, -20.89) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.2661552 hpScale=1.0044359 dmgScale=1.002218 at=(8.56, 0.00, -20.54)
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=95D7C0AD89CF0601 wave=2/5 | enemy.shooter pack=-1 elite=False affixes=[] hp=40.1774368 hpScale=1.0044359 dmgScale=1.002218 at=(8.56, 0.00, -20.54) | enemy.charger pack=-1 elite=False affixes=[] hp=90.39923 hpScale=1.0044359 dmgScale=1.002218 at=(-8.56, 0.00, -26.71) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.2661552 hpScale=1.0044359 dmgScale=1.002218 at=(8.23, 0.00, -27.50) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.2661552 hpScale=1.0044359 dmgScale=1.002218 at=(3.08, 0.00, -32.19) | enemy.charger pack=-1 elite=False affixes=[] hp=90.39923 hpScale=1.0044359 dmgScale=1.002218 at=(-3.87, 0.00, -31.86)
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=95D7C0AD89CF0601 wave=3/5 | enemy.fluff pack=1 elite=False affixes=[] hp=12.05323 hpScale=1.0044359 dmgScale=1.002218 at=(-8.56, 0.00, -26.71) | enemy.fluff pack=1 elite=False affixes=[] hp=12.05323 hpScale=1.0044359 dmgScale=1.002218 at=(-7.26, 0.00, -26.71) | enemy.fluff pack=1 elite=False affixes=[] hp=12.05323 hpScale=1.0044359 dmgScale=1.002218 at=(-9.86, 0.00, -26.71) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.2661552 hpScale=1.0044359 dmgScale=1.002218 at=(8.23, 0.00, -27.50) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.2661552 hpScale=1.0044359 dmgScale=1.002218 at=(3.08, 0.00, -32.19)
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=95D7C0AD89CF0601 wave=4/5 | enemy.shooter pack=-1 elite=False affixes=[] hp=40.1774368 hpScale=1.0044359 dmgScale=1.002218 at=(8.23, 0.00, -27.50) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.1774368 hpScale=1.0044359 dmgScale=1.002218 at=(3.08, 0.00, -32.19) | enemy.charger pack=-1 elite=False affixes=[] hp=90.39923 hpScale=1.0044359 dmgScale=1.002218 at=(-3.87, 0.00, -31.86) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.1774368 hpScale=1.0044359 dmgScale=1.002218 at=(16.18, 0.00, -28.51) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.2661552 hpScale=1.0044359 dmgScale=1.002218 at=(16.45, 0.00, -19.77)
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=95D7C0AD89CF0601 wave=5/5 | enemy.charger pack=-1 elite=False affixes=[] hp=90.39923 hpScale=1.0044359 dmgScale=1.002218 at=(3.08, 0.00, -32.19) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.1774368 hpScale=1.0044359 dmgScale=1.002218 at=(-3.87, 0.00, -31.86) | enemy.charger pack=-1 elite=False affixes=[] hp=90.39923 hpScale=1.0044359 dmgScale=1.002218 at=(16.18, 0.00, -28.51) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.2661552 hpScale=1.0044359 dmgScale=1.002218 at=(16.45, 0.00, -19.77) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.2661552 hpScale=1.0044359 dmgScale=1.002218 at=(-90.00, 0.00, -45.00)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.special_mastery:Common,boon.skill_cooldown:Common,boon.active_cooldown:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #3/0 L1 Combat world.pixel×TopDown2D room.pixel.top2d.b reward=Mod power=115 seed=1B9B26B3117E1BCF [Combat budget=265.2 cost=262 hp×1.012214 dmg×1.006107 | enemy.pixel_gridhopper, enemy.chaser, enemy.chaser, enemy.shooter, enemy.charger | enemy.shooter, enemy.pixel_gridhopper, enemy.shooter, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.shooter, enemy.charger, enemy.chaser, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.chaser, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.shooter, enemy.shooter | enemy.shooter, enemy.shooter, enemy.chaser, enemy.pixel_gridhopper, enemy.shooter]
+[Shards] Door 1: #3/1 L1 Combat world.comic×OverShoulder room.comic.ots.b reward=Skill power=115 seed=12519593AD850A28 [Combat budget=265.2 cost=264 hp×1.004545 dmg×1.002273 | enemy.comic_halftone, enemy.comic_heavypunch, enemy.comic_halftone, enemy.chaser, enemy.shooter, enemy.comic_halftone | enemy.charger, enemy.shooter, enemy.comic_halftone, enemy.chaser, enemy.shooter, enemy.comic_halftone | enemy.shooter, enemy.comic_heavypunch, enemy.comic_heavypunch, enemy.charger, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.charger, enemy.charger, enemy.chaser, enemy.shooter, enemy.comic_halftone]
+[Shards][RoomScale][RealRun] cleared world=world.pastoral template=pastoral.ots.combat.terrace clear_seconds=56.90 roomsCleared=2
+[Shards] Timing room=2 layout=room.pastoral.shoulder.a fight=3.6056 choice=0.0166 transition=0.1395 pause=0.0000 travel=1.0089 wall=4.7706
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #3/0 L1 Combat world.pixel×TopDown2D room.pixel.top2d.b reward=Mod power=115 seed=1B9B26B3117E1BCF [Combat budget=265.2 cost=262 hp×1.012214 dmg×1.006107 | enemy.pixel_gridhopper, enemy.chaser, enemy.chaser, enemy.shooter, enemy.charger | enemy.shooter, enemy.pixel_gridhopper, enemy.shooter, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.shooter, enemy.charger, enemy.chaser, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.chaser, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.shooter, enemy.shooter | enemy.shooter, enemy.shooter, enemy.chaser, enemy.pixel_gridhopper, enemy.shooter] layout=pixel.td2d.combat.spires
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=3 mode=TopDown2D hp=100 door_ms=68.0
+[Shards][RoomScale][RealRun] transition_seconds=22.57 rooms=3 to=room.pixel.top2d.b world=world.pixel
+[Shards][RoomScale][RealRun] enter world=world.pixel template=pixel.td2d.combat.spires bounds=120x120 build_ms=10.7 enemies=25 waves=5
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="2260" name="ScaledRooms_LayoutGeometryAndValidation_ApplyFactorToEveryTemplate" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledRooms_LayoutGeometryAndValidation_ApplyFactorToEveryTemplate" methodname="ScaledRooms_LayoutGeometryAndValidation_ApplyFactorToEveryTemplate" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="1328206620" result="Passed" start-time="2026-12-17 16:17:02Z" end-time="2026-12-17 16:17:03Z" duration="0.932268" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][RoomScale][Layout] pastoral.ots.start.meadow world=world.pastoral arena=22x20->110x100 cover=3->3 spawns=0->0 clusters=0
+[Shards][RoomScale][Layout] pastoral.ots.combat.orchard world=world.pastoral arena=36x28->180x140 cover=8->54 spawns=9->17 clusters=12
+[Shards][RoomScale][Layout] pastoral.ots.combat.terrace world=world.pastoral arena=40x26->200x130 cover=7->54 spawns=9->17 clusters=13
+[Shards][RoomScale][Layout] pastoral.fp.combat.lanes world=world.pastoral arena=30x34->150x170 cover=6->50 spawns=9->17 clusters=13
+[Shards][RoomScale][Layout] pastoral.fp.combat.courtyard world=world.pastoral arena=32x32->160x160 cover=10->57 spawns=10->18 clusters=12
+[Shards][RoomScale][Layout] pastoral.td2d.combat.hedges world=world.pastoral arena=30x18->150x90 cover=3->15 spawns=10->18 clusters=4
+[Shards][RoomScale][Layout] pastoral.td2d.combat.pillars world=world.pastoral arena=40x26->200x130 cover=9->41 spawns=10->18 clusters=11
+[Shards][RoomScale][Layout] pastoral.ots.rest.well world=world.pastoral arena=24x20->120x100 cover=4->4 spawns=0->0 clusters=0
+[Shards][RoomScale][Layout] pastoral.ots.boss.threshing-floor world=world.pastoral arena=48x44->240x220 cover=6->6 spawns=8->8 clusters=0
+[Shards][RoomScale][Layout] papercut.ots.combat.foldgate world=world.papercut arena=36x30->180x150 cover=9->49 spawns=13->21 clusters=14
+[Shards][RoomScale][Layout] papercut.ots.combat.kitemarsh world=world.papercut arena=38x32->190x160 cover=11->66 spawns=9->17 clusters=16
+[Shards][RoomScale][Layout] papercut.td2d.combat.scissors world=world.papercut arena=32x20->160x100 cover=8->29 spawns=8->16 clusters=6
+[Shards][RoomScale][Layout] papercut.td2d.combat.kitefield world=world.papercut arena=42x28->210x140 cover=11->64 spawns=10->18 clusters=15
+[Shards][RoomScale][Layout] pixel.td2d.combat.bitworks world=world.pixel arena=30x18->150x90 cover=6->14 spawns=9->17 clusters=4
+[Shards][RoomScale][Layout] pixel.td2d.combat.spires world=world.pixel arena=24x24->120x120 cover=4->21 spawns=9->17 clusters=7
+[Shards][RoomScale][Layout] pixel.td2d.rest.recharge world=world.pixel arena=18x14->90x70 cover=4->4 spawns=0->0 clusters=0
+[Shards][RoomScale][Layout] cyberpunk.ots.combat.neon-market world=world.cyberpunk arena=38x30->190x150 cover=6->58 spawns=10->18 clusters=15
+[Shards][RoomScale][Layout] cyberpunk.ots.combat.data-vault world=world.cyberpunk arena=34x34->170x170 cover=5->58 spawns=10->18 clusters=12
+[Shards][RoomScale][Layout] cyberpunk.fp.combat.rain-alley world=world.cyberpunk arena=26x40->130x200 cover=6->53 spawns=11->19 clusters=13
+[Shards][RoomScale][Layout] cyberpunk.fp.combat.megastore world=world.cyberpunk arena=36x28->180x140 cover=8->37 spawns=12->20 clusters=8
+[Shards][RoomScale][Layout] ukiyo.ots.combat.reefshore world=world.ukiyo arena=36x30->180x150 cover=6->50 spawns=9->17 clusters=13
+[Shards][RoomScale][Layout] ukiyo.ots.combat.tideterminate world=world.ukiyo arena=40x32->200x160 cover=7->57 spawns=10->18 clusters=12
+[Shards][RoomScale][Layout] ukiyo.ots.combat.harbor world=world.ukiyo arena=34x34->170x170 cover=5->55 spawns=9->17 clusters=11
+[Shards][RoomScale][Layout] ukiyo.ots.rest.teahouse world=world.ukiyo arena=22x20->110x100 cover=3->3 spawns=0->0 clusters=0
+[Shards][RoomScale][Layout] comic.ots.combat.newsstand world=world.comic arena=30x28->150x140 cover=5->28 spawns=9->17 clusters=10
+[Shards][RoomScale][Layout] comic.ots.combat.rooftop world=world.comic arena=32x30->160x150 cover=5->49 spawns=9->17 clusters=13
+[Shards][RoomScale][Layout] comic.fp.combat.grandstreet world=world.comic arena=30x34->150x170 cover=8->54 spawns=9->17 clusters=12
+[Shards][RoomScale][Layout] comic.fp.combat.printworks world=world.comic arena=30x30->150x150 cover=7->48 spawns=9->17 clusters=12
+[Shards][RoomScale][Layout] comic.td2d.combat.panels world=world.comic arena=30x18->150x90 cover=6->13 spawns=9->17 clusters=2
+[Shards][RoomScale][Layout] comic.td2d.combat.halftone world=world.comic arena=32x20->160x100 cover=6->27 spawns=9->17 clusters=8
+[Shards][RoomScale][Layout] comic.ots.rest.darkroom world=world.comic arena=20x18->100x90 cover=4->4 spawns=0->0 clusters=0
+[Shards][RoomScale][Layout] clay.ots.combat.kiln world=world.clay arena=30x28->150x140 cover=6->44 spawns=8->16 clusters=11
+[Shards][RoomScale][Layout] clay.ots.combat.press world=world.clay arena=30x28->150x140 cover=5->38 spawns=8->16 clusters=10
+[Shards][RoomScale][Layout] clay.fp.combat.workshop world=world.clay arena=26x26->130x130 cover=6->31 spawns=8->16 clusters=9
+[Shards][RoomScale][Layout] clay.fp.combat.shelf world=world.clay arena=26x28->130x140 cover=3->28 spawns=8->16 clusters=9
+[Shards][RoomScale][Layout] clay.ots.rest.soften world=world.clay arena=24x18->120x90 cover=4->4 spawns=0->0 clusters=0
+[Shards][RoomScale][Layout] dunhuang.ots.start.gate-hall world=world.dunhuang arena=30x24->150x120 cover=3->3 spawns=0->0 clusters=0
+[Shards][RoomScale][Layout] dunhuang.ots.rest.niche-hermitage world=world.dunhuang arena=28x24->140x120 cover=3->3 spawns=0->0 clusters=0
+[Shards][RoomScale][Layout] dunhuang.ots.combat.niche-court world=world.dunhuang arena=38x32->190x160 cover=7->56 spawns=8->16 clusters=10
+[Shards][RoomScale][Layout] dunhuang.ots.combat.ribbon-corridor world=world.dunhuang arena=42x26->210x130 cover=6->42 spawns=8->16 clusters=12
+[Shards][RoomScale][Layout] dunhuang.ots.combat.cloud-terrace world=world.dunhuang arena=36x30->180x150 cover=5->40 spawns=8->16 clusters=9
+[Shards][RoomScale][Layout] woodcut.ots.combat.barn world=world.woodcut arena=36x36->180x180 cover=13->58 spawns=14->22 clusters=10
+[Shards][RoomScale][Layout] woodcut.ots.combat.clearing world=world.woodcut arena=44x36->220x180 cover=12->71 spawns=13->21 clusters=17
+[Shards][RoomScale][Layout] woodcut.ots.combat.creek world=world.woodcut arena=48x32->240x160 cover=12->82 spawns=15->23 clusters=20
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2263" name="ScaledRooms_OtherPools_BuildAndPassNavigationValidation" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledRooms_OtherPools_BuildAndPassNavigationValidation" methodname="ScaledRooms_OtherPools_BuildAndPassNavigationValidation" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="692685111" result="Passed" start-time="2026-12-17 16:17:03Z" end-time="2026-12-17 16:17:05Z" duration="1.971564" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2264" name="ScaledRooms_SharedPool_BuildAndPassNavigationValidation_ForEveryTemplate" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledRooms_SharedPool_BuildAndPassNavigationValidation_ForEveryTemplate" methodname="ScaledRooms_SharedPool_BuildAndPassNavigationValidation_ForEveryTemplate" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="405987789" result="Passed" start-time="2026-12-17 16:17:05Z" end-time="2026-12-17 16:17:07Z" duration="1.963084" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][RoomScale][Nav] template=pastoral.ots.start.meadow world=world.pastoral bounds=110x100 issues=0 total_ms=28.2
+[Shards][RoomScale][Nav] template=pastoral.ots.combat.orchard world=world.pastoral bounds=180x140 issues=0 total_ms=39.2
+[Shards][RoomScale][Nav] template=pastoral.ots.combat.terrace world=world.pastoral bounds=200x130 issues=0 total_ms=65.5
+[Shards][RoomScale][Nav] template=pastoral.fp.combat.lanes world=world.pastoral bounds=150x170 issues=0 total_ms=41.9
+[Shards][RoomScale][Nav] template=pastoral.fp.combat.courtyard world=world.pastoral bounds=160x160 issues=0 total_ms=56.0
+[Shards][RoomScale][Nav] template=pastoral.td2d.combat.hedges world=world.pastoral bounds=150x90 issues=0 total_ms=40.0
+[Shards][RoomScale][Nav] template=pastoral.td2d.combat.pillars world=world.pastoral bounds=200x130 issues=0 total_ms=59.7
+[Shards][RoomScale][Nav] template=pastoral.ots.rest.well world=world.pastoral bounds=120x100 issues=0 total_ms=24.5
+[Shards][RoomScale][Nav] template=pastoral.ots.boss.threshing-floor world=world.pastoral bounds=240x220 issues=0 total_ms=91.1
+[Shards][RoomScale][Nav] template=papercut.ots.combat.foldgate world=world.papercut bounds=180x150 issues=0 total_ms=12.0
+[Shards][RoomScale][Nav] template=papercut.ots.combat.kitemarsh world=world.papercut bounds=190x160 issues=0 total_ms=13.9
+[Shards][RoomScale][Nav] template=papercut.td2d.combat.scissors world=world.papercut bounds=160x100 issues=0 total_ms=10.5
+[Shards][RoomScale][Nav] template=papercut.td2d.combat.kitefield world=world.papercut bounds=210x140 issues=0 total_ms=13.1
+[Shards][RoomScale][Nav] template=pixel.td2d.combat.bitworks world=world.pixel bounds=150x90 issues=0 total_ms=8.7
+[Shards][RoomScale][Nav] template=pixel.td2d.combat.spires world=world.pixel bounds=120x120 issues=0 total_ms=8.3
+[Shards][RoomScale][Nav] template=pixel.td2d.rest.recharge world=world.pixel bounds=90x70 issues=0 total_ms=6.0
+[Shards][RoomScale][Nav] template=cyberpunk.ots.combat.neon-market world=world.cyberpunk bounds=190x150 issues=0 total_ms=12.4
+[Shards][RoomScale][Nav] template=cyberpunk.ots.combat.data-vault world=world.cyberpunk bounds=170x170 issues=0 total_ms=13.5
+[Shards][RoomScale][Nav] template=cyberpunk.fp.combat.rain-alley world=world.cyberpunk bounds=130x200 issues=0 total_ms=11.8
+[Shards][RoomScale][Nav] template=cyberpunk.fp.combat.megastore world=world.cyberpunk bounds=180x140 issues=0 total_ms=12.2
+[Shards][RoomScale][Nav] template=ukiyo.ots.combat.reefshore world=world.ukiyo bounds=180x150 issues=0 total_ms=11.8
+[Shards][RoomScale][Nav] template=ukiyo.ots.combat.tideterminate world=world.ukiyo bounds=200x160 issues=0 total_ms=14.8
+[Shards][RoomScale][Nav] template=ukiyo.ots.combat.harbor world=world.ukiyo bounds=170x170 issues=0 total_ms=16.4
+[Shards][RoomScale][Nav] template=ukiyo.ots.rest.teahouse world=world.ukiyo bounds=110x100 issues=0 total_ms=10.3
+[Shards][RoomScale][Nav] template=comic.ots.combat.newsstand world=world.comic bounds=150x140 issues=0 total_ms=9.9
+[Shards][RoomScale][Nav] template=comic.ots.combat.rooftop world=world.comic bounds=160x150 issues=0 total_ms=12.2
+[Shards][RoomScale][Nav] template=comic.fp.combat.grandstreet world=world.comic bounds=150x170 issues=0 total_ms=12.4
+[Shards][RoomScale][Nav] template=comic.fp.combat.printworks world=world.comic bounds=150x150 issues=0 total_ms=11.1
+[Shards][RoomScale][Nav] template=comic.td2d.combat.panels world=world.comic bounds=150x90 issues=0 total_ms=7.2
+[Shards][RoomScale][Nav] template=comic.td2d.combat.halftone world=world.comic bounds=160x100 issues=0 total_ms=9.9
+[Shards][RoomScale][Nav] template=comic.ots.rest.darkroom world=world.comic bounds=100x90 issues=0 total_ms=8.2
+[Shards][RoomScale][Nav] template=clay.ots.combat.kiln world=world.clay bounds=150x140 issues=0 total_ms=47.6
+[Shards][RoomScale][Nav] template=clay.ots.combat.press world=world.clay bounds=150x140 issues=0 total_ms=40.5
+[Shards][RoomScale][Nav] template=clay.fp.combat.workshop world=world.clay bounds=130x130 issues=0 total_ms=39.7
+[Shards][RoomScale][Nav] template=clay.fp.combat.shelf world=world.clay bounds=130x140 issues=0 total_ms=36.8
+[Shards][RoomScale][Nav] template=clay.ots.rest.soften world=world.clay bounds=120x90 issues=0 total_ms=28.6
+[Shards][RoomScale][Nav] template=dunhuang.ots.start.gate-hall world=world.dunhuang bounds=150x120 issues=0 total_ms=8.6
+[Shards][RoomScale][Nav] template=dunhuang.ots.rest.niche-hermitage world=world.dunhuang bounds=140x120 issues=0 total_ms=10.8
+[Shards][RoomScale][Nav] template=dunhuang.ots.combat.niche-court world=world.dunhuang bounds=190x160 issues=0 total_ms=14.6
+[Shards][RoomScale][Nav] template=dunhuang.ots.combat.ribbon-corridor world=world.dunhuang bounds=210x130 issues=0 total_ms=13.7
+[Shards][RoomScale][Nav] template=dunhuang.ots.combat.cloud-terrace world=world.dunhuang bounds=180x150 issues=0 total_ms=14.2
+[Shards][RoomScale][Nav] template=woodcut.ots.combat.barn world=world.woodcut bounds=180x180 issues=0 total_ms=12.9
+[Shards][RoomScale][Nav] template=woodcut.ots.combat.clearing world=world.woodcut bounds=220x180 issues=0 total_ms=16.6
+[Shards][RoomScale][Nav] template=woodcut.ots.combat.creek world=world.woodcut bounds=240x160 issues=0 total_ms=22.0
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2270" name="RoomTemplateCatalogTests" fullname="Shards.Tests.RoomTemplateCatalogTests" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 16:17:07Z" end-time="2026-12-17 16:17:16Z" duration="9.003310" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2274" name="EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit" fullname="Shards.Tests.RoomTemplateCatalogTests.EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit" methodname="EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="437976194" result="Passed" start-time="2026-12-17 16:17:07Z" end-time="2026-12-17 16:17:11Z" duration="4.095169" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2273" name="EveryTemplate_BuildsAndPassesNavigationValidation" fullname="Shards.Tests.RoomTemplateCatalogTests.EveryTemplate_BuildsAndPassesNavigationValidation" methodname="EveryTemplate_BuildsAndPassesNavigationValidation" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="1203241240" result="Passed" start-time="2026-12-17 16:17:11Z" end-time="2026-12-17 16:17:13Z" duration="1.866451" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2272" name="EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec" fullname="Shards.Tests.RoomTemplateCatalogTests.EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec" methodname="EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="1339768669" result="Passed" start-time="2026-12-17 16:17:13Z" end-time="2026-12-17 16:17:14Z" duration="1.379518" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2275" name="SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts" fullname="Shards.Tests.RoomTemplateCatalogTests.SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts" methodname="SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="1918302987" result="Passed" start-time="2026-12-17 16:17:14Z" end-time="2026-12-17 16:17:15Z" duration="0.836221" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2271" name="TemplateIndex_ListsExactlyTheRegisteredTemplates" fullname="Shards.Tests.RoomTemplateCatalogTests.TemplateIndex_ListsExactlyTheRegisteredTemplates" methodname="TemplateIndex_ListsExactlyTheRegisteredTemplates" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="887568655" result="Passed" start-time="2026-12-17 16:17:15Z" end-time="2026-12-17 16:17:16Z" duration="0.823255" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2452" name="WoodcutWorldTests" fullname="Shards.Tests.WoodcutWorldTests" classname="Shards.Tests.WoodcutWorldTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-17 16:17:16Z" end-time="2026-12-17 16:17:37Z" duration="20.746281" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2460" name="Journey_BarnRoom_EntersClearsAndSwitchesToNextRoom" fullname="Shards.Tests.WoodcutWorldTests.Journey_BarnRoom_EntersClearsAndSwitchesToNextRoom" methodname="Journey_BarnRoom_EntersClearsAndSwitchesToNextRoom" classname="Shards.Tests.WoodcutWorldTests" runstate="Runnable" seed="1195734462" result="Passed" start-time="2026-12-17 16:17:16Z" end-time="2026-12-17 16:17:23Z" duration="7.250943" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="420000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=18 input=full god=True
+[Shards] Run seed=18
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=6A3152F3C0CC59E8 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.woodcut×OverShoulder room.woodcut.combat.c reward=Boon power=100 seed=897B2DA265A7D263 [Combat budget=224 cost=240 hp×0.933333 dmg×0.966667 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=105.8
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2329 pause=0.0000 travel=0.6096 wall=0.8425
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.woodcut×OverShoulder room.woodcut.combat.c reward=Boon power=100 seed=897B2DA265A7D263 [Combat budget=224 cost=240 hp×0.933333 dmg×0.966667 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=woodcut.ots.combat.barn
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=80.0
+[Shards] Encounter room.woodcut.combat.c -> woodcut.ots.combat.barn seed=897B2DA265A7D263 wave=1/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-35.00, 0.00, -70.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-7.76, 0.00, -44.40) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(4.27, 0.00, -46.73) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(7.51, 0.00, -52.61) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(5.34, 0.00, -57.66)
+[Shards] Encounter room.woodcut.combat.c -> woodcut.ots.combat.barn seed=897B2DA265A7D263 wave=2/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(4.27, 0.00, -46.73) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(7.51, 0.00, -52.61) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(5.34, 0.00, -57.66) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-17.06, 0.00, -50.89) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(24.78, 0.00, -54.23)
+[Shards] Encounter room.woodcut.combat.c -> woodcut.ots.combat.barn seed=897B2DA265A7D263 wave=3/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(5.34, 0.00, -57.66) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(24.78, 0.00, -54.23) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(25.31, 0.00, -71.56) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-45.00, 0.00, -25.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(42.50, 0.00, -12.50)
+[Shards] Encounter room.woodcut.combat.c -> woodcut.ots.combat.barn seed=897B2DA265A7D263 wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(5.34, 0.00, -57.66) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-17.06, 0.00, -50.89) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(24.78, 0.00, -54.23) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(25.31, 0.00, -71.56) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-45.00, 0.00, -25.00)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.active_cooldown:Common,boon.sword_wave:Epic,boon.normal_damage:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.papercut×TopDown2D room.papercut.top2d.a reward=Weapon power=100 seed=8F820757CA6A02A5 [Combat budget=245.0824 cost=245 hp×1.000336 dmg×1.000168 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.paper_shuttle, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Elite world.clay×OverShoulder room.clay.ots.a reward=Boon power=100 seed=E96739A8F2B734B8 [Elite budget=245.0824 cost=260 hp×0.942624 dmg×0.971312 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser[elite affix.explosive], enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 2: #2/2 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Relic power=100 seed=2070BF93C575692C [Combat budget=245.0824 cost=238 hp×1.029758 dmg×1.014879 | enemy.charger, enemy.chaser, enemy.chaser, enemy.charger, enemy.chaser, enemy.charger | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.shooter, enemy.charger, enemy.shooter, enemy.charger, enemy.chaser, enemy.shooter | enemy.charger, enemy.charger, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.charger]
+[Shards] Timing room=1 layout=room.woodcut.combat.c fight=3.4310 choice=0.0173 transition=0.0752 pause=0.0000 travel=1.9548 wall=5.4782
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.papercut×TopDown2D room.papercut.top2d.a reward=Weapon power=100 seed=8F820757CA6A02A5 [Combat budget=245.0824 cost=245 hp×1.000336 dmg×1.000168 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.paper_shuttle, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=papercut.td2d.combat.scissors
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=TopDown2D hp=100 door_ms=73.2
+[Shards][Woodcut] journey template=woodcut.ots.combat.barn seed=18 scale=5 clear_game_seconds=57.53 next=papercut.td2d.combat.scissors next_scale=5
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="2459" name="Journey_ClearingRoom_EntersClearsAndSwitchesToNextRoom" fullname="Shards.Tests.WoodcutWorldTests.Journey_ClearingRoom_EntersClearsAndSwitchesToNextRoom" methodname="Journey_ClearingRoom_EntersClearsAndSwitchesToNextRoom" classname="Shards.Tests.WoodcutWorldTests" runstate="Runnable" seed="4634523" result="Passed" start-time="2026-12-17 16:17:23Z" end-time="2026-12-17 16:17:31Z" duration="7.576405" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="420000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=17 input=full god=True
+[Shards] Run seed=17
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=35FCDFF4009F346E layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.woodcut×OverShoulder room.woodcut.combat.a reward=Boon power=100 seed=F96ADDEA82CAFFD9 [Combat budget=224 cost=240 hp×0.933333 dmg×0.966667 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=77.5
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.2073 pause=0.0000 travel=0.9211 wall=1.1284
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.woodcut×OverShoulder room.woodcut.combat.a reward=Boon power=100 seed=F96ADDEA82CAFFD9 [Combat budget=224 cost=240 hp×0.933333 dmg×0.966667 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=woodcut.ots.combat.clearing
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=84.5
+[Shards] Encounter room.woodcut.combat.a -> woodcut.ots.combat.clearing seed=F96ADDEA82CAFFD9 wave=1/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(0.00, 0.00, -45.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-7.76, 0.00, -44.40) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(11.40, 0.00, -40.24) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(4.27, 0.00, -46.73) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(9.83, 0.00, -44.95) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93)
+[Shards] Encounter room.woodcut.combat.a -> woodcut.ots.combat.clearing seed=F96ADDEA82CAFFD9 wave=2/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-7.76, 0.00, -44.40) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(11.40, 0.00, -40.24) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(4.27, 0.00, -46.73) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(9.83, 0.00, -44.95) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-17.80, 0.00, -58.55)
+[Shards] Encounter room.woodcut.combat.a -> woodcut.ots.combat.clearing seed=F96ADDEA82CAFFD9 wave=3/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(9.83, 0.00, -44.95) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-50.00, 0.00, 0.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(50.00, 0.00, 0.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-60.00, 0.00, 50.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(60.00, 0.00, 50.00)
+[Shards] Encounter room.woodcut.combat.a -> woodcut.ots.combat.clearing seed=F96ADDEA82CAFFD9 wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(4.27, 0.00, -46.73) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(9.83, 0.00, -44.95) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-17.06, 0.00, -50.89) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-23.27, 0.00, -52.72) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-17.80, 0.00, -58.55)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.frost_enchant:Rare,boon.fire_enchant:Rare,boon.dodge_recovery:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=100 seed=704D57F2C518044C [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.charger, enemy.charger, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.charger | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.charger, enemy.shooter | enemy.shooter, enemy.chaser, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.comic×OverShoulder room.comic.ots.b reward=Mod power=100 seed=7D88F460812F47CD [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.comic_halftone, enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.chaser, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_heavypunch, enemy.chaser, enemy.shooter, enemy.charger, enemy.comic_halftone, enemy.comic_halftone | enemy.charger, enemy.charger, enemy.chaser, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone]
+[Shards] Door 2: #2/2 L1 Combat world.ukiyo×OverShoulder room.ukiyo.shoulder.a reward=Skill power=100 seed=B7429B50B88E838B [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.ukiyo.crestlet, enemy.charger, enemy.shooter, enemy.chaser, enemy.shooter | enemy.ukiyo.crestlet, enemy.ukiyo.reefback, enemy.chaser, enemy.shooter, enemy.chaser | enemy.ukiyo.reefback, enemy.ukiyo.crestlet, enemy.ukiyo.reefback, enemy.shooter, enemy.ukiyo.crestlet | enemy.ukiyo.crestlet, enemy.charger, enemy.ukiyo.crestlet, enemy.chaser, enemy.ukiyo.crestlet | enemy.shooter, enemy.shooter, enemy.ukiyo.crestlet, enemy.ukiyo.crestlet, enemy.chaser]
+[Shards] Timing room=1 layout=room.woodcut.combat.a fight=3.8952 choice=0.0199 transition=0.0795 pause=0.0000 travel=1.4886 wall=5.4831
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=100 seed=704D57F2C518044C [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.charger, enemy.charger, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.charger | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.charger, enemy.shooter | enemy.shooter, enemy.chaser, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser] layout=pastoral.td2d.combat.pillars
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=TopDown2D hp=100 door_ms=112.4
+[Shards][Woodcut] journey template=woodcut.ots.combat.clearing seed=17 scale=5 clear_game_seconds=66.72 next=pastoral.td2d.combat.pillars next_scale=5
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="2458" name="RuleBanner_AndPauseRulesPage_ShowWoodcutText_WithoutChangingExistingTiers" fullname="Shards.Tests.WoodcutWorldTests.RuleBanner_AndPauseRulesPage_ShowWoodcutText_WithoutChangingExistingTiers" methodname="RuleBanner_AndPauseRulesPage_ShowWoodcutText_WithoutChangingExistingTiers" classname="Shards.Tests.WoodcutWorldTests" runstate="Runnable" seed="279781564" result="Passed" start-time="2026-12-17 16:17:31Z" end-time="2026-12-17 16:17:32Z" duration="1.117190" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=39130088 input=manual god=False
+[Shards] Run seed=39130088
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=CE4C7269EC69EEDD layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.papercut×TopDown2D room.papercut.top2d.b reward=Relic power=100 seed=C3A6B6D77B7AFD18 [Combat budget=224 cost=240 hp×0.933333 dmg×0.966667 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=92.4
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2457" name="Scenery_GeneratedByAreaAndPerimeter_KeepsDensityUnderScaleFive" fullname="Shards.Tests.WoodcutWorldTests.Scenery_GeneratedByAreaAndPerimeter_KeepsDensityUnderScaleFive" methodname="Scenery_GeneratedByAreaAndPerimeter_KeepsDensityUnderScaleFive" classname="Shards.Tests.WoodcutWorldTests" runstate="Runnable" seed="1157467674" result="Passed" start-time="2026-12-17 16:17:32Z" end-time="2026-12-17 16:17:33Z" duration="0.998431" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2456" name="Style_ProfileCoversEverySlot_UsesPaperInkAndVermilion_AndShaderIsAvailable" fullname="Shards.Tests.WoodcutWorldTests.Style_ProfileCoversEverySlot_UsesPaperInkAndVermilion_AndShaderIsAvailable" methodname="Style_ProfileCoversEverySlot_UsesPaperInkAndVermilion_AndShaderIsAvailable" classname="Shards.Tests.WoodcutWorldTests" runstate="Runnable" seed="1933079639" result="Passed" start-time="2026-12-17 16:17:33Z" end-time="2026-12-17 16:17:34Z" duration="0.851906" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2455" name="Templates_BuildEnterOverShoulderView_PassNavigationValidation_AndUseWoodcutMaterials" fullname="Shards.Tests.WoodcutWorldTests.Templates_BuildEnterOverShoulderView_PassNavigationValidation_AndUseWoodcutMaterials" methodname="Templates_BuildEnterOverShoulderView_PassNavigationValidation_AndUseWoodcutMaterials" classname="Shards.Tests.WoodcutWorldTests" runstate="Runnable" seed="1894291561" result="Passed" start-time="2026-12-17 16:17:34Z" end-time="2026-12-17 16:17:34Z" duration="0.933760" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="240000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Woodcut] built=woodcut.ots.combat.clearing scale=5 bounds=(220.00, 6.00, 180.00) theme=Clearing decor=3481 seals=22
+[Shards][Woodcut] built=woodcut.ots.combat.creek scale=5 bounds=(240.00, 6.00, 160.00) theme=Creek decor=3542 seals=24
+[Shards][Woodcut] built=woodcut.ots.combat.barn scale=5 bounds=(180.00, 6.00, 180.00) theme=Barn decor=2715 seals=23
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2454" name="Templates_ThreeCombatRooms_ScaledByFactorFive_PassLayoutValidation_AndDifferClearly" fullname="Shards.Tests.WoodcutWorldTests.Templates_ThreeCombatRooms_ScaledByFactorFive_PassLayoutValidation_AndDifferClearly" methodname="Templates_ThreeCombatRooms_ScaledByFactorFive_PassLayoutValidation_AndDifferClearly" classname="Shards.Tests.WoodcutWorldTests" runstate="Runnable" seed="1224699687" result="Passed" start-time="2026-12-17 16:17:34Z" end-time="2026-12-17 16:17:35Z" duration="0.855579" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2453" name="World_RegisteredInWorlds_WithCompleteChineseKeys_AndEveryTemplateScaled" fullname="Shards.Tests.WoodcutWorldTests.World_RegisteredInWorlds_WithCompleteChineseKeys_AndEveryTemplateScaled" methodname="World_RegisteredInWorlds_WithCompleteChineseKeys_AndEveryTemplateScaled" classname="Shards.Tests.WoodcutWorldTests" runstate="Runnable" seed="349450920" result="Passed" start-time="2026-12-17 16:17:35Z" end-time="2026-12-17 16:17:37Z" duration="1.158910" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
