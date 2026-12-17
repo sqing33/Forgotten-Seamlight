@@ -633,7 +633,7 @@ namespace Shards.Tests
             Assert.That(papercutPlan, Is.Not.Null, "常规局应能生成剪纸房计划。");
             Assert.That(journey.WorldRuleBanner(papercutPlan), Is.EqualTo(loc.Get("journey.field.rule.papercut")));
 
-            var unknown = RulePlan("world.dunhuang", 1);
+            var unknown = RulePlan("world.not_registered", 1);
             Assert.That(journey.WorldRuleBanner(unknown), Is.EqualTo(loc.Get("journey.field.rule")),
                 "缺键的未知世界应回退旧文案,不显示键名。");
             Assert.That(journey.WorldRuleBanner(unknown), Does.Not.Contain("⟦"));
