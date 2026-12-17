@@ -127,12 +127,22 @@ namespace Shards.Tests
             Projectile shot = null;
             ProjectileEndReason? shotEnd = null;
             var shotClearedInFlight = false;
+            Projectile playerShot = null;
+            ProjectileEndReason? playerShotEnd = null;
+            var playerShotClearedInFlight = false;
             Bootstrap.Projectiles.Despawned += (projectile, reason) =>
             {
-                if (projectile != shot) return;
-                shotEnd = reason;
-                // 回收的对象可能马上被同帧玩家子弹复用，这里记录回收瞬间的状态而不是事后看池对象。
-                shotClearedInFlight = !projectile.IsFlying;
+                // 回收的对象可能马上被同帧玩家子弹复用，这里只记第一次回收瞬间的状态而不是事后看池对象。
+                if (projectile == shot && !shotEnd.HasValue)
+                {
+                    shotEnd = reason;
+                    shotClearedInFlight = !projectile.IsFlying;
+                }
+                if (projectile == playerShot && !playerShotEnd.HasValue)
+                {
+                    playerShotEnd = reason;
+                    playerShotClearedInFlight = !projectile.IsFlying;
+                }
             };
             int clears = 0, heals = 0, rewards = 0;
             UnitHealedEvent recovery = null;
@@ -157,6 +167,12 @@ namespace Shards.Tests
                     Position = player.Position, Shape = EnemyWarningShape.Circle, Radius = 2f, Duration = 2f,
                 });
                 Assert.That(shot.IsFlying && shot.Faction == Faction.Enemy, Is.True);
+                // 同时留一发玩家在场子弹：清房必须把玩家与敌方的在场投射物一并回收（原场景）。
+                playerShot = Bootstrap.Projectiles.Launch(
+                    new ProjectileState(player.Unit, Bootstrap.Combat.Context.NextAttackId()) { BaseDamage = 1f },
+                    new ProjectileSpec { Speed = 1f, Range = 3f, Radius = 0.05f, Motion = ProjectileMotion.Straight },
+                    player.Center - toward * 2f, -toward);
+                Assert.That(playerShot != null && playerShot.IsFlying && playerShot.Faction == Faction.Player, Is.True);
                 Assert.That(Bootstrap.Enemies.Warnings.Active, Does.Contain(warning));
                 Assert.That(pickup.IsAvailable, Is.True);
                 Assert.That(pickup.Weapon, Is.SameAs(blade));
@@ -167,6 +183,8 @@ namespace Shards.Tests
             Assert.That(offer, Is.Not.Null);
             Assert.That(shotEnd, Is.EqualTo(ProjectileEndReason.Cleared));
             Assert.That(shotClearedInFlight, Is.True);
+            Assert.That(playerShotEnd, Is.EqualTo(ProjectileEndReason.Cleared), "清房应回收玩家的在场子弹。");
+            Assert.That(playerShotClearedInFlight, Is.True, "回收瞬间玩家子弹应停止飞行。");
             Assert.That(warning.IsFinished, Is.True);
             // 清房收回敌方残留投射物；玩家同一帧射出的子弹按设计可以继续飞。
             Assert.That(Bootstrap.Projectiles.Active.Where(p => p.Faction != Faction.Player), Is.Empty);
