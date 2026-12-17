@@ -207,10 +207,14 @@ namespace Shards.Tests
                 Assert.That(scaled.ScaleFactor, Is.EqualTo(5f));
 
                 int rawCount;
+                int rawSpools;
+                int rawInterior;
                 Vector2 rawTiling;
                 using (var world = new EmbroideryWorld(Bootstrap, raw, Player))
                 {
                     rawCount = world.DecorationCount;
+                    rawSpools = world.SpoolCount;
+                    rawInterior = world.InteriorPieceCount;
                     rawTiling = world.GroundTiling;
                     Assert.That(raw.PropRoot.Find("Embroidery Dressing"), Is.Not.Null);
                     var ground = raw.Root.Find(RoomBuilder.GroundName).GetComponent<MeshRenderer>().sharedMaterial;
@@ -219,10 +223,14 @@ namespace Shards.Tests
                 }
 
                 int scaledCount;
+                int scaledSpools;
+                int scaledInterior;
                 Vector2 scaledTiling;
                 using (var world = new EmbroideryWorld(Bootstrap, scaled, Player))
                 {
                     scaledCount = world.DecorationCount;
+                    scaledSpools = world.SpoolCount;
+                    scaledInterior = world.InteriorPieceCount;
                     scaledTiling = world.GroundTiling;
                     var ground = scaled.Root.Find(RoomBuilder.GroundName).GetComponent<MeshRenderer>().sharedMaterial;
                     Assert.That(ground.mainTextureScale, Is.EqualTo(scaledTiling));
@@ -230,11 +238,26 @@ namespace Shards.Tests
                     Assert.That(world.WallBandCount, Is.GreaterThan(0));
                 }
 
+                var rawArea = raw.Bounds.size.x * raw.Bounds.size.z;
+                var scaledArea = scaled.Bounds.size.x * scaled.Bounds.size.z;
+                Debug.Log($"[Shards][Embroidery] 布景密度: 放大前 面积 {rawArea:F0} 线轴 {rawSpools} 中场布景 {rawInterior} 装饰总件 {rawCount}; " +
+                    $"放大后 面积 {scaledArea:F0} 线轴 {scaledSpools} 中场布景 {scaledInterior} 装饰总件 {scaledCount}");
                 Assert.That(rawTiling, Is.EqualTo(new Vector2(10f, 8f)), "40×32 基础场地按每 4 米一张织纹平铺");
                 Assert.That(scaledTiling, Is.EqualTo(rawTiling * 5f), "放大 5 倍后平铺次数同倍增长,线格密度不变");
                 Assert.That(scaledCount, Is.GreaterThan(rawCount * 2),
                     $"装饰数量应按面积/周长增长:放大前 {rawCount} 件,放大后 {scaledCount} 件");
                 Assert.That(scaledCount, Is.GreaterThan(200), "放大后房间不应空旷");
+                // 数量按面积恒定密度生成、不设会截断 ×5 需求的低上限:线轴每 600 m² 一件,中场布景每 1000 m² 一件。
+                var expectedSpools = Mathf.Max(2, Mathf.RoundToInt(scaledArea / 600f));
+                var expectedInterior = Mathf.Max(2, Mathf.RoundToInt(scaledArea / 1000f));
+                Assert.That(scaledSpools, Is.GreaterThanOrEqualTo(expectedSpools - 1),
+                    $"×5 线轴应按面积铺开且不被上限截断(期望约 {expectedSpools} 件,实际 {scaledSpools} 件)");
+                Assert.That(scaledSpools, Is.GreaterThan(rawSpools * 10),
+                    $"×5 线轴密度不应低于基础房:放大前 {rawSpools} 件,放大后 {scaledSpools} 件");
+                Assert.That(scaledInterior, Is.GreaterThanOrEqualTo(expectedInterior - Mathf.Max(2, expectedInterior / 3)),
+                    $"×5 中场布景应按面积铺开(期望约 {expectedInterior} 件,实际 {scaledInterior} 件)");
+                Assert.That(scaledInterior, Is.GreaterThan(rawInterior * 4),
+                    $"×5 中场布景应明显多于基础房:放大前 {rawInterior} 件,放大后 {scaledInterior} 件");
             }
             finally
             {
@@ -242,6 +265,73 @@ namespace Shards.Tests
                 scaled.Dispose();
             }
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ScaledRooms_PlayerHasCoverAndSceneryWithinFortyMeters()
+        {
+            SpawnPlayer();
+            var originX = 200f;
+            foreach (var id in Templates)
+            {
+                var room = BuildScaled(id, originX);
+                try
+                {
+                    var spawn = room.PlayerSpawn - room.Origin;
+                    var nearestCover = NearestCoverDistance(room, spawn);
+                    using (var world = new EmbroideryWorld(Bootstrap, room, Player))
+                    {
+                        Assert.That(world.InteriorPieceCount, Is.GreaterThanOrEqualTo(15),
+                            $"{id}: ×5 后中场布景应覆盖全场(实际 {world.InteriorPieceCount} 件)");
+                        var nearestDecor = float.MaxValue;
+                        var within40 = 0;
+                        var within60 = 0;
+                        foreach (var pos in world.InteriorPositions)
+                        {
+                            var dx = pos.x - spawn.x;
+                            var dz = pos.z - spawn.z;
+                            var d = Mathf.Sqrt(dx * dx + dz * dz);
+                            if (d < nearestDecor) nearestDecor = d;
+                            if (d <= 40f) within40++;
+                            if (d <= 60f) within60++;
+                        }
+                        Debug.Log($"[Shards][Embroidery] {id}: ×5 出生点最近掩体 {nearestCover:F1} 米, 最近中场布景 {nearestDecor:F1} 米, " +
+                            $"40 米内布景 {within40} 件, 60 米内布景 {within60} 件, 中场布景共 {world.InteriorPieceCount} 件, 线轴 {world.SpoolCount} 件");
+                        Assert.That(nearestCover, Is.LessThanOrEqualTo(40f),
+                            $"{id}: ×5 后玩家 30–40 米内应有掩体(最近 {nearestCover:F1} 米)");
+                        Assert.That(nearestDecor, Is.LessThanOrEqualTo(40f),
+                            $"{id}: ×5 后玩家 30–40 米内应有布景(最近 {nearestDecor:F1} 米)");
+                        Assert.That(within40, Is.GreaterThanOrEqualTo(1),
+                            $"{id}: ×5 后玩家 40 米内应有多件布景(实际 {within40} 件)");
+                        Assert.That(within60, Is.GreaterThanOrEqualTo(3),
+                            $"{id}: ×5 后玩家 60 米内应有足够的布景(实际 {within60} 件)");
+                    }
+                }
+                finally
+                {
+                    room.Dispose();
+                }
+                originX += 400f;
+                yield return null;
+            }
+        }
+
+        private static float NearestCoverDistance(Room room, Vector3 local)
+        {
+            var node = room.Root.Find(RoomBuilder.CoverName);
+            if (node == null) return float.MaxValue;
+            var best = float.MaxValue;
+            foreach (Transform block in node)
+            {
+                if (block.GetComponent<MeshRenderer>() == null) continue;
+                var c = block.localPosition;
+                var s = block.localScale;
+                var dx = Mathf.Max(Mathf.Abs(local.x - c.x) - s.x * 0.5f, 0f);
+                var dz = Mathf.Max(Mathf.Abs(local.z - c.z) - s.z * 0.5f, 0f);
+                var d = Mathf.Sqrt(dx * dx + dz * dz);
+                if (d < best) best = d;
+            }
+            return best;
         }
 
         [UnityTest]

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Shards.Core.Combat;
 using Shards.Core.Events;
 using Shards.Game.Boot;
@@ -53,6 +54,15 @@ namespace Shards.Game.Rooms
 
         /// <summary>地面织纹的平铺次数(横向, 进深)。</summary>
         public Vector2 GroundTiling => _scenery != null ? _scenery.GroundTiling : Vector2.zero;
+
+        /// <summary>中场布景件数(按面积铺开)。</summary>
+        public int InteriorPieceCount => _scenery != null ? _scenery.InteriorPieceCount : 0;
+
+        /// <summary>地面散布线轴数量(按面积铺开)。</summary>
+        public int SpoolCount => _scenery != null ? _scenery.SpoolCount : 0;
+
+        /// <summary>中场布景在房间局部坐标里的落点。</summary>
+        public IReadOnlyList<Vector3> InteriorPositions => _scenery != null ? _scenery.InteriorPositions : Array.Empty<Vector3>();
 
         public EmbroideryWorld(GameBootstrap boot, Room room, PlayerCharacter player)
         {

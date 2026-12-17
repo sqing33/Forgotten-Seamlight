@@ -61,6 +61,7 @@ namespace Shards.Game.Rooms
         private readonly Dictionary<string, Material> _decoCache = new Dictionary<string, Material>();
         private readonly List<Object> _owned = new List<Object>();
         private readonly List<GameObject> _decoObjects = new List<GameObject>();
+        private readonly List<Vector3> _interiorLocal = new List<Vector3>();
         private readonly Material _oldSky = RenderSettings.skybox;
         private Material _sky;
         private readonly Texture2D _weave;
@@ -87,6 +88,15 @@ namespace Shards.Game.Rooms
 
         /// <summary>墙边长条装饰(绣架/线轴架/晾架)的数量。</summary>
         public int WallBandCount { get; private set; }
+
+        /// <summary>中场布景件数(按面积铺开,不截断)。</summary>
+        public int InteriorPieceCount { get; private set; }
+
+        /// <summary>地面散布线轴的数量(按面积铺开,不截断)。</summary>
+        public int SpoolCount { get; private set; }
+
+        /// <summary>中场布景在房间局部坐标里的落点(原点为房间中心),供测试核对近景覆盖。</summary>
+        public IReadOnlyList<Vector3> InteriorPositions => _interiorLocal;
 
         /// <summary>地面织纹的平铺次数(横向, 进深)。</summary>
         public Vector2 GroundTiling { get; private set; }
@@ -287,6 +297,7 @@ namespace Shards.Game.Rooms
             DressCoverCaps(room);
             DressLoomBodies(room);
             DressPlatformTops(room);
+            ScatterInteriorDressing(room, size);
             ScatterThreadSpools(room, size);
         }
 
@@ -295,7 +306,8 @@ namespace Shards.Game.Rooms
             var halfX = size.x * 0.5f;
             var halfZ = size.z * 0.5f;
             const float inset = 1.6f;
-            const float spacing = 22f;
+            // 间距按世界米数恒定：基础房每边 2 件；×5 后每边按 15 米间距铺开(线密度不因放大而下降)。
+            const float spacing = 15f;
             var sides = new[]
             {
                 new { Start = new Vector3(0f, 0f, -halfZ + inset), Along = Vector3.right, Length = size.x, Yaw = 0f },
@@ -442,18 +454,69 @@ namespace Shards.Game.Rooms
             }
         }
 
+        /// <summary>
+        /// 中场布景：按场地面积把绣架/线轴塔/晾架铺满整间房(含中场与出生点附近)。
+        /// 用分层抖动网格落点，数量 = max(2, 面积/1000)，不设会截断 ×5 需求的上限。
+        /// </summary>
+        private void ScatterInteriorDressing(Room room, Vector3 size)
+        {
+            var area = size.x * size.z;
+            var desired = Mathf.Max(2, Mathf.RoundToInt(area / 1000f));
+            var aspect = size.x / Mathf.Max(1f, size.z);
+            var cols = Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(desired * aspect)));
+            var rows = Mathf.Max(1, Mathf.CeilToInt((float)desired / cols));
+            var cellX = size.x / cols;
+            var cellZ = size.z / rows;
+            for (var r = 0; r < rows; r++)
+            {
+                for (var c = 0; c < cols; c++)
+                {
+                    var pos = Vector3.zero;
+                    var ok = false;
+                    for (var attempt = 0; attempt < 6 && !ok; attempt++)
+                    {
+                        var jitterX = ((float)_random.NextDouble() - 0.5f) * cellX * 0.5f;
+                        var jitterZ = ((float)_random.NextDouble() - 0.5f) * cellZ * 0.5f;
+                        pos = new Vector3(
+                            -size.x * 0.5f + (c + 0.5f) * cellX + jitterX,
+                            0f,
+                            -size.z * 0.5f + (r + 0.5f) * cellZ + jitterZ);
+                        ok = ClearForDressing(room, pos, 4f, 5f, 4f) && !NearInterior(pos, 6f);
+                    }
+                    if (!ok) continue;
+                    var yaw = (float)_random.NextDouble() * 360f;
+                    var group = Group("Interior Dressing", _root.transform, pos, yaw);
+                    if (_kind.Contains("loom-workshop")) BuildSpoolTower(group, InteriorPieceCount);
+                    else if (_kind.Contains("drying-yard")) BuildDryingRack(group, InteriorPieceCount);
+                    else BuildEmbroideryFrame(group, InteriorPieceCount);
+                    _interiorLocal.Add(pos);
+                    InteriorPieceCount++;
+                }
+            }
+        }
+
+        private bool NearInterior(Vector3 local, float distance)
+        {
+            for (var i = 0; i < _interiorLocal.Count; i++)
+            {
+                if (Planar(_interiorLocal[i], local) < distance) return true;
+            }
+            return false;
+        }
+
         private void ScatterThreadSpools(Room room, Vector3 size)
         {
             var area = size.x * size.z;
-            var count = Mathf.Clamp(Mathf.RoundToInt(area / 3800f), 2, 20);
+            // 密度恒定：每 600 平方米一件；×5 时庭院/晾晒场 53 件、织机工坊 59 件，不设低上限截断。
+            var count = Mathf.Max(2, Mathf.RoundToInt(area / 600f));
             var placed = 0;
             var attempts = 0;
-            while (placed < count && attempts++ < count * 30)
+            while (placed < count && attempts++ < count * 40)
             {
                 var x = ((float)_random.NextDouble() - 0.5f) * Mathf.Max(1f, size.x - 12f);
                 var z = ((float)_random.NextDouble() - 0.5f) * Mathf.Max(1f, size.z - 12f);
                 var pos = new Vector3(x, 0f, z);
-                if (!ClearForSpool(room, pos)) continue;
+                if (!ClearForDressing(room, pos, 3f, 6f, 3f)) continue;
                 var group = Group("Thread Spool", _root.transform, pos, _random.Next(0, 360));
                 var wood = Deco("Wood", WoodDark);
                 Part(group, "Spool Core", PrimitiveType.Cylinder, new Vector3(0f, 0.6f, 0f), new Vector3(0.95f, 0.58f, 0.95f), SilkMaterial(placed, false));
@@ -461,20 +524,21 @@ namespace Shards.Game.Rooms
                 Part(group, "Spool Cap Base", PrimitiveType.Cylinder, new Vector3(0f, 0.03f, 0f), new Vector3(1.1f, 0.05f, 1.1f), wood);
                 placed++;
             }
+            SpoolCount = placed;
         }
 
-        private static bool ClearForSpool(Room room, Vector3 local)
+        private static bool ClearForDressing(Room room, Vector3 local, float bodyMargin, float spawnDistance, float enemyMargin)
         {
             if (NearDoor(room, local, 8f)) return false;
-            if (Planar(room.PlayerSpawn - room.Origin, local) < 6f) return false;
+            if (Planar(room.PlayerSpawn - room.Origin, local) < spawnDistance) return false;
             foreach (var spawn in room.EnemySpawns)
             {
-                if (Planar(spawn.Position - room.Origin, local) < 3f) return false;
+                if (Planar(spawn.Position - room.Origin, local) < enemyMargin) return false;
             }
-            if (NearGroup(room, RoomBuilder.CoverName, local, 3f)) return false;
-            if (NearGroup(room, RoomBuilder.PlatformsName, local, 3f)) return false;
-            if (NearGroup(room, RoomBuilder.RampsName, local, 3f)) return false;
-            if (NearGroup(room, RoomBuilder.WallsName, local, 3f)) return false;
+            if (NearGroup(room, RoomBuilder.CoverName, local, bodyMargin)) return false;
+            if (NearGroup(room, RoomBuilder.PlatformsName, local, bodyMargin)) return false;
+            if (NearGroup(room, RoomBuilder.RampsName, local, bodyMargin)) return false;
+            if (NearGroup(room, RoomBuilder.WallsName, local, bodyMargin)) return false;
             return true;
         }
 
