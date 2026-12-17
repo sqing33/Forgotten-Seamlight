@@ -54,7 +54,17 @@ namespace Shards.Game.Flow
         ComicWorld _comic;
         ClayWorld _clay;
         DunhuangWorld _dunhuang;
+        WoodcutWorld _woodcut;
+        WatercolorWorld _watercolor;
+        SketchWorld _sketch;
+        ImpastoWorld _impasto;
+        EmbroideryWorld _embroidery;
+        ShadowPlayWorld _shadowplay;
+        PorcelainWorld _porcelain;
+        ChalkboardWorld _chalkboard;
+        OrigamiWorld _origami;
         StainedGlassWorld _glass;
+        BlueprintWorld _blueprint;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -756,6 +766,12 @@ namespace Shards.Game.Flow
                     ReleaseRoom();
                     if (plan.WorldId == "world.cyberpunk")
                         _boot.Rendering.Style.SetProfile(CyberpunkStyles.Profile);
+                    else if (plan.WorldId == "world.watercolor")
+                        _boot.Rendering.Style.SetProfile(WatercolorStyles.Profile);
+                    else if (plan.WorldId == "world.blueprint")
+                        _boot.Rendering.Style.SetProfile(BlueprintStyles.Profile);
+                    else if (plan.WorldId == "world.woodcut")
+                        _boot.Rendering.Style.SetProfile(WoodcutStyles.Profile);
                     Room = template.Build(new RoomBuildContext
                     {
                         Config = _boot.Tuning.Rooms, Parent = _boot.transform, Style = ResolveStyle,
@@ -800,7 +816,39 @@ namespace Shards.Game.Flow
                     {
                         _dunhuang = new DunhuangWorld(_boot, Room, Player);
                     }
+                    else if (plan.WorldId == "world.woodcut")
+                    {
+                        _woodcut = new WoodcutWorld(_boot, Room, (template as LayoutRoomTemplate)?.Layout);
+                    }
+                    else if (plan.WorldId == "world.watercolor") _watercolor = new WatercolorWorld(_boot, Room, (template as LayoutRoomTemplate)?.Layout, plan.Seed);
+                    else if (plan.WorldId == "world.impasto")
+                    {
+                        _impasto = new ImpastoWorld(_boot, Room);
+                    }
+                    else if (plan.WorldId == "world.porcelain")
+                    {
+                        // 青花瓷世界没有额外战斗规则，只有釉面布景；走独立分支，不落到田园风场的兜底。
+                        _porcelain = new PorcelainWorld(_boot, Room);
+                    }
+                    else if (plan.WorldId == "world.chalkboard")
+                    {
+                        _chalkboard = new ChalkboardWorld(_boot, Room, Player);
+                    }
+                    else if (plan.WorldId == "world.origami")
+                    {
+                        _origami = new OrigamiWorld(_boot, Room, Player);
+                    }
                     else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
+                    else if (plan.WorldId == "world.sketch")
+                    {
+                        _sketch = new SketchWorld(_boot, Room, Player, (template as LayoutRoomTemplate)?.Layout);
+                    }
+                    else if (plan.WorldId == "world.embroidery") _embroidery = new EmbroideryWorld(_boot, Room, Player);
+                    else if (plan.WorldId == "world.shadowplay") _shadowplay = new ShadowPlayWorld(_boot, Room, Player, plan.Seed);
+                    else if (plan.WorldId == "world.blueprint")
+                    {
+                        _blueprint = new BlueprintWorld(_boot, Room, (template as LayoutRoomTemplate)?.Layout, plan.Seed);
+                    }
                     else
                     {
                         _wind = new PastoralWind(_boot, Room, plan.Seed);
@@ -1268,7 +1316,11 @@ namespace Shards.Game.Flow
                 _comic?.Tick(dt);
                 _clay?.Tick(dt);
                 _dunhuang?.Tick(dt);
+                _watercolor?.Tick(dt);
+                _impasto?.Tick(dt);
                 _glass?.Tick(dt);
+                _sketch?.Tick(dt);
+                _embroidery?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
                 if (Live)
@@ -1332,8 +1384,40 @@ namespace Shards.Game.Flow
             _clay = null;
             _dunhuang?.Dispose();
             _dunhuang = null;
+            if (_woodcut != null)
+            {
+                _woodcut.Dispose();
+                _woodcut = null;
+                _boot.Rendering.Style.SetProfile(WorldStyles.CreatePastoral());
+            }
+            if (_watercolor != null)
+            {
+                _watercolor.Dispose();
+                _watercolor = null;
+                _boot.Rendering.Style.SetProfile(WorldStyles.CreatePastoral());
+            }
+            _impasto?.Dispose();
+            _impasto = null;
+            _porcelain?.Dispose();
+            _porcelain = null;
+            _chalkboard?.Dispose();
+            _chalkboard = null;
+            _origami?.Dispose();
+            _origami = null;
             _glass?.Dispose();
             _glass = null;
+            _sketch?.Dispose();
+            _sketch = null;
+            _embroidery?.Dispose();
+            _embroidery = null;
+            _shadowplay?.Dispose();
+            _shadowplay = null;
+            if (_blueprint != null)
+            {
+                _blueprint.Dispose();
+                _blueprint = null;
+                _boot.Rendering.Style.SetProfile(WorldStyles.CreatePastoral());
+            }
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;

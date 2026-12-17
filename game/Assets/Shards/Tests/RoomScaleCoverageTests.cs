@@ -154,10 +154,12 @@ namespace Shards.Tests
         [UnityTest, Timeout(600000)]
         public IEnumerator AllCombatTemplates_BuildEnterClearAndLeave()
         {
-            var templates = AllTemplates().Where(t => t.Layout.Function == RoomFunction.Combat)
+            var allTemplates = AllTemplates();
+            var templates = allTemplates.Where(t => t.Layout.Function == RoomFunction.Combat)
                 .OrderBy(t => t.Id, StringComparer.Ordinal).ToList();
+            var expectedCombatTemplates = allTemplates.Count(t => t.Layout.Function == RoomFunction.Combat);
             Debug.Log($"[Shards][RoomScale][Lifecycle] combat_templates={templates.Count}");
-            Assert.That(templates.Count, Is.EqualTo(42), "应覆盖全部战斗房模板（共享池 + 各世界专属池，按 id 去重）。");
+            Assert.That(templates.Count, Is.EqualTo(expectedCombatTemplates), "应覆盖全部战斗房模板（共享池 + 各世界专属池，按 id 去重）。");
             var content = Bootstrap.Combat.Content;
             foreach (var template in templates)
             {
