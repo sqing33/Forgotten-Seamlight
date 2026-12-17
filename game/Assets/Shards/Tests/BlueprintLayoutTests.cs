@@ -95,8 +95,10 @@ namespace Shards.Tests
             "doors" + string.Join(",", layout.Doors.Select(d => d.Position.ToString())));
 
         [Test]
-        public void EveryLayout_ValidatesBeforeAndAfterScaling_WithExpectedSizes()
+        public void EveryLayout_ScaledLayoutValidates_WithExpectedSizes()
         {
+            // 只校验 ×5 放大后的布局;未放大的基础布局仅作为坐标/数量 ×5 的对照,不单独过校验
+            // (与模板池加载顺序一致:Apply 之后才 Validate)。
             var scale = new RoomScaleConfig();
             Assert.That(scale.Factor, Is.EqualTo(ScaleFactor), "核心比例因子应为 5(面积 ×25)");
             foreach (var id in BlueprintContent.TemplateIds)
@@ -107,7 +109,6 @@ namespace Shards.Tests
 
             foreach (var id in BlueprintContent.TemplateIds)
             {
-                // 原始布局只是未放大的基础尺寸定义;校验与搭建都发生在比例因子应用之后(与模板池加载顺序一致)。
                 var raw = RoomTestSupport.LoadLayout(id);
                 var scaled = RoomTestSupport.LoadLayout(id);
                 var config = new RoomBuildConfig();
@@ -173,6 +174,16 @@ namespace Shards.Tests
             Assert.That((string)zh["room.blueprint.combat.a.name"], Is.EqualTo("蓝图车间"));
             Assert.That((string)zh["room.blueprint.combat.b.name"], Is.EqualTo("装配线平台"));
             Assert.That((string)zh["room.blueprint.combat.c.name"], Is.EqualTo("货架巷道"));
+
+            // 既有三档世界(田园/水墨/剪纸)的规则文案必须与 main 的硬编码原文一字不差。
+            Assert.That((string)zh["journey.field.rule"], Is.EqualTo("田园  ·  顺风加速，逆风减速。留意风向变化。"),
+                "田园规则横幅文案不应被改动");
+            Assert.That((string)zh["crossing.ink"], Is.EqualTo("水墨　·　命中叠墨，双方伤害一同提高。停手可退墨。"),
+                "水墨规则横幅文案不应被改动");
+            Assert.That((string)zh["journey.field.rule.papercut"], Is.EqualTo("剪纸 · 分层:异层挥砍落空,远程穿层可中;找折线上的纸门近身。"),
+                "剪纸规则横幅文案不应被改动");
+            Assert.That((string)zh["journey.rules.tip"], Is.EqualTo("敌我都受风场影响。留意变向预告，绕到上风处，让对方逆风追击。"),
+                "田园专属规则页提示不应被改动");
         }
     }
 }

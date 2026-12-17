@@ -2,20 +2,20 @@
 
 - 工作树：`C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-6182ed2c`（分支 `feat/auto-20261217-6182ed2c`）
 - 基线 `04d31f6`（已含面积 ×25 原型与敦煌/彩窗接线，本分支在工作树内 fast-forward 接入，未动 main）
-- 本分支本地提交：`1933b7f`（世界实现与三张布局）、`e2d974c`（共享接线与试玩入口）、本交付提交（定向测试与交付物）。**未推送，未改 main，未动其他分支/工作树。**
+- 本分支本地提交：`1933b7f`（世界实现与三张布局）、`e2d974c`（共享接线与试玩入口）、`97f4363`（定向测试与交付物）、其后本地修订提交（README 如实补注、断言修正与复跑结果）。**未推送，未改 main，未动其他分支/工作树。**
 - 交付目录（绝对路径）：`C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-6182ed2c\2026-12-17-隙光-蓝图制图世界\`
 
 ## 结论
 
-- 世界 `world.blueprint` 已按正式发行标准接入：worlds / room_templates / rooms index / PlanLayouts 绑定 / run.json 首层类别 / zh-Hans 六个键齐全；规则横幅解析 `world.blueprint.rule.name`（放样），暂停页显示 `蓝图制图 / 放样` 与规则说明，规则页显示同一世界名与规则说明（不追加仅田园用的 `journey.rules.tip`），没有缺键回退。
+- 世界 `world.blueprint` 已按正式发行标准接入：worlds / room_templates / rooms index / PlanLayouts 绑定 / run.json 首层类别 / zh-Hans 六个键齐全；规则横幅解析 `world.blueprint.rule.name`（放样），暂停页显示 `蓝图制图 / 放样` 与规则说明，规则页显示同一世界名与规则说明（不追加仅田园用的 `journey.rules.tip`），没有缺键回退。口径说明：暂停页与规则页用例是通过反射把 `RunState.CurrentRoom` 临时替换为伪造的蓝图 `RoomPlan` 后打开菜单读取 UI 文案，用于验证世界解析与缺键兜底，不是真实旅程走进蓝图房。
 - 三个战斗房模板（仅战斗房，无 start/boss，不改共享敌人池）：
   - `blueprint.ots.combat.machine-shop`（计划 id `room.blueprint.combat.a`，蓝图车间）：基础 44×34 → ×5 **220×170**，墙高 6.5。
   - `blueprint.ots.combat.assembly-line`（`room.blueprint.combat.b`，装配线平台）：基础 46×30 → ×5 **230×150**，墙高 6.0。
   - `blueprint.ots.combat.rack-aisle`（`room.blueprint.combat.c`，货架巷道）：基础 42×36 → ×5 **210×180**，墙高 7.0。
   - 三张在 ×5 下构建 + `RoomValidator.Validate` 均返回空问题；出生点自身在导航网格上，出生点到全部出口（各 1 入 3 出）与全部出现点均 `IsReachable`。
-- 试玩入口 `BlueprintPlaytest` 实跑通过「进入 → 清房 → 到出口 → 换下一张 → 收尾」：车间→装配线平台→货架巷道→车间，换房后出现点重新放满敌人、网格地面与布景随房重建，收尾后敌人清空、画风档案还原。
+- 试玩入口 `BlueprintPlaytest` 在用例中走通「进入 → 清房 → 到出口 → 换下一张 → 收尾」：车间→装配线平台→货架巷道→车间，换房后出现点重新放满敌人、网格地面与布景随房重建，收尾后敌人清空、画风档案还原。口径说明：清房由测试脚本对每个敌人调用 `Combat.ResolveHit`（伤害 3×最大生命）直接击杀，不是玩家打完整波；到出口由 `Player.Teleport` 把玩家放到出口站立点，触发试玩入口自身的换房判定；进入、生成敌人、换房与收尾均为 `BlueprintPlaytest` 真实逻辑。
 - 布景/装饰按周长与面积生成且**无数量上限**：×5 后布景块数 784 / 642 / 876（>240；相对基础尺寸的 4.17–5.41 倍），中场布景组数 48 / 19 / 60；×5 出生点最近可碰撞掩体 10.3 / 15.0 / 15.5 m，40 m 内掩体 4 / 3 / 2 个，最近中场布景 13.5 / 26.5 / 11.9 m。
-- 本场景定向用例 **12/12 通过**（结果文件 `验证/playmode-results-blueprint-12of12.xml`，XML start `2026-12-17 11:48:56Z` / end `2026-12-17 11:49:06Z`，即本地 19:48:56–19:49:06，晚于最后一次源码改动 19:48:08）。
+- 本场景定向用例 **12/12 通过**（结果文件 `验证/playmode-results-blueprint-12of12.xml`，XML start `2026-12-17 12:41:20Z` / end `2026-12-17 12:41:31Z`，即本地 20:41:20–20:41:31，晚于本轮最后一次源码改动 20:39:13）。
 - 未跑完整游戏测试/全量回归（按约定留给合并后）；未做真人试玩、不代签、不做手柄。
 
 ## 进入方式（可玩性入口）
@@ -61,7 +61,7 @@
 4. `Data/rooms/index.json` 追加三个布局 id；`Data/rooms/` 新增三份布局 JSON 与手写 `.json.meta`（DefaultImporter + 32 位 hex guid）。
 5. `Data/run.json` `layers[0].roomCategories` 追加 `{"world":"world.blueprint","viewMode":"overShoulder"}`。
 6. `Game/Rooms/PlanLayouts.cs` 绑定：`room.blueprint.combat.a→blueprint.ots.combat.machine-shop`、`.b→blueprint.ots.combat.assembly-line`、`.c→blueprint.ots.combat.rack-aisle`。
-7. `Game/Flow/JourneyController.cs`：建房前 `plan.WorldId == "world.blueprint"` 时 `SetProfile(BlueprintStyles.Profile)`；建房后 `_blueprint = new BlueprintWorld(_boot, Room, layout, plan.Seed)`；`ReleaseRoom` 里 Dispose 并还原田园档案。横幅与暂停/规则页沿用 main 的通用逻辑（`WorldRuleBanner` 的 `WorldId + ".rule.name"` + HasKey 兜底；`JourneyMenus` 的 `WorldNames(WorldDef)/Rules(WorldDef)` 形态不变），未改田园/水墨/剪纸三档文案。
+7. `Game/Flow/JourneyController.cs`：建房前 `plan.WorldId == "world.blueprint"` 时 `SetProfile(BlueprintStyles.Profile)`；建房后 `_blueprint = new BlueprintWorld(_boot, Room, layout, plan.Seed)`；`ReleaseRoom` 里 Dispose 并还原田园档案。横幅与暂停/规则页沿用 main 的通用逻辑（`WorldRuleBanner` 的 `WorldId + ".rule.name"` + HasKey 兜底；`JourneyMenus` 的 `WorldNames(WorldDef)/Rules(WorldDef)` 形态不变，未改田园/水墨/剪纸三档文案（`BlueprintLayoutTests` 已用硬编码原文断言 `journey.field.rule`、`crossing.ink`、`journey.field.rule.papercut`、`journey.rules.tip` 四个键与 main 一字不差）。
 8. `Game/Rooms/RoomScaleConfig.cs` 白名单追加三个模板 id（注释标明仅本分支验证）。
 9. 既有测试适配：`RoomTemplateCatalogTests` ExpectedIds +3；`CrossingLayoutTests` / `PlanLayoutTests` 模板数 41→44；`RunPlannerTests` 模板数 41→44、类别数 15→16、modes 加 OverShoulder；`RoomScalePrototypeTests` 缩放判断改为按 `FactorFor(id) > 1` 通用判断，并把「种子 4 首门果园」改为「种子 35 首门果园」（新增房间类别改变了种子 4 的抽取序列；实测 35/44/56/73/125/153 均可，选用 35）。
 
@@ -69,23 +69,23 @@
 
 未跑完整游戏测试/全量回归（按约定留给合并后）。以下均为本工作树实跑：
 
-1. 编译：`pwsh -NoProfile -File tools/unity.ps1 compile` 退出码 0，最后一次在最终源码改动（19:48:08 修正 `BlueprintPlaytest` 注释）之后；日志副本 `验证/compile-blueprint.log`。
+1. 编译：`pwsh -NoProfile -File tools/unity.ps1 compile` 退出码 0，最后一次在本轮源码改动（20:39:13 修正 `BlueprintWorldTests` 断言）之后；日志副本 `验证/compile-blueprint.log`。
 2. **蓝图定向 PlayMode（带图形，含实拍）**：`pwsh -NoProfile -File tools/unity.ps1 playmode -Graphics -TestFilter Blueprint -Assembly Shards.Tests -TimeoutSeconds 1800`
-   - **12 用例：12 Passed / 0 Failed / 0 Skipped**；结果文件 `验证/playmode-results-blueprint-12of12.xml`（文件时间 2026-12-17 19:49，XML `start=2026-12-17 11:48:56Z`、`end=2026-12-17 11:49:06Z`，本地 19:48:56–19:49:06，晚于最后源码改动 19:48:08）。
-   - 12 条用例：`BlueprintLayoutTests` 3 条（模板/仅战斗房/布局互异/登记、基础与放大后校验与尺寸、世界/类别/本地化键）；`BlueprintSceneShotTests` 3 条（三张模板放大前后总览+室内透视+越肩实拍）；`BlueprintWorldTests` 6 条（三模板 ×5 构建与导航/掩体与中场布景近距、规则横幅与本地化、编组规划与清空、暂停页与规则页、试玩入口进入/清房/换房/收尾、布景密度增长与无上限）。
-   - 实测日志（`artifacts/unity/playmode.log` 的 `[Shards][Blueprint]` 行，最终 19:48 轮）：
-     - `scaled template=blueprint.ots.combat.machine-shop bounds=220x170 wall=6.5 scale=5 build_ms=19.4 decor=784 interior=48 nearest_interior=13.5 nearest_cover=10.3 covers_within_40m=4 spawns=21 exits=3`
-     - `scaled template=blueprint.ots.combat.assembly-line bounds=230x150 wall=6.0 scale=5 build_ms=15.4 decor=642 interior=19 nearest_interior=26.5 nearest_cover=15.0 covers_within_40m=3 spawns=24 exits=3`
-     - `scaled template=blueprint.ots.combat.rack-aisle bounds=210x180 wall=7.0 scale=5 build_ms=15.9 decor=876 interior=60 nearest_interior=11.9 nearest_cover=15.5 covers_within_40m=2 spawns=19 exits=3`
-     - `density template=...machine-shop raw_decor=145 scaled_decor=784 ratio=5.41 raw_interior=0 scaled_interior=48 raw_perimeter=88.0 scaled_perimeter=440.0`；assembly `154→642 ratio=4.17 interior 0→19`；rack `208→876 ratio=4.21 interior 0→60`。
+   - **12 用例：12 Passed / 0 Failed / 0 Skipped**；结果文件 `验证/playmode-results-blueprint-12of12.xml`（XML `start=2026-12-17 12:41:20Z`、`end=2026-12-17 12:41:31Z`，本地 20:41:20–20:41:31，晚于本轮最后源码改动 20:39:13）。
+   - 12 条用例：`BlueprintLayoutTests` 3 条（模板/仅战斗房/布局互异/登记；`EveryLayout_ScaledLayoutValidates_WithExpectedSizes` 只校验 ×5 布局并用未放大布局作坐标/数量对照；世界/类别/本地化键与三档既有文案硬编码比对）；`BlueprintSceneShotTests` 3 条（三张模板放大前后总览+室内透视+越肩实拍）；`BlueprintWorldTests` 6 条（三模板 ×5 构建与导航/掩体与中场布景近距、规则横幅与本地化、编组规划与清空、暂停页与规则页（反射替换伪造蓝图计划）、试玩入口进入/清房/换房/收尾（`ResolveHit` 击杀与 `Teleport` 到出口）、`SceneryDensity_ScaledDecorGrows_AndInteriorFillsAreaGrid` 布景密度与面积网格断言）。
+   - 实测日志（`artifacts/unity/playmode.log` 的 `[Shards][Blueprint]` 行，最终 20:41 轮）：
+     - `scaled template=blueprint.ots.combat.machine-shop bounds=220x170 wall=6.5 scale=5 build_ms=21.2 decor=784 interior=48 nearest_interior=13.5 nearest_cover=10.3 covers_within_40m=4 spawns=21 exits=3`
+     - `scaled template=blueprint.ots.combat.assembly-line bounds=230x150 wall=6.0 scale=5 build_ms=15.6 decor=642 interior=19 nearest_interior=26.5 nearest_cover=15.0 covers_within_40m=3 spawns=24 exits=3`
+     - `scaled template=blueprint.ots.combat.rack-aisle bounds=210x180 wall=7.0 scale=5 build_ms=16.5 decor=876 interior=60 nearest_interior=11.9 nearest_cover=15.5 covers_within_40m=2 spawns=19 exits=3`
+     - `density template=...machine-shop raw_decor=145 scaled_decor=784 ratio=5.41 raw_interior=0 scaled_interior=48 raw_cells=4 scaled_cells=108 raw_perimeter=88.0 scaled_perimeter=440.0`；assembly `154→642 ratio=4.17 interior 0→19 raw_cells=4 scaled_cells=77`；rack `208→876 ratio=4.21 interior 0→60 raw_cells=4 scaled_cells=120`。
      - `encounter seed=1 template=room.blueprint.combat.a waves=2 enemies=5 spawns=21`（见遗留问题：共享难度上限未改，未宣称每房 24–32 只）。
-     - 试玩入口换房：`Enter blueprint.ots.combat.machine-shop ... spawns=21 decor=784` → `assembly-line ... spawns=24 decor=642` → `rack-aisle ... spawns=19 decor=877`（入口 seed=1 与测试 seed=7 的 Rng 差 1 块托盘）→ 回到 `machine-shop ... spawns=21 decor=784`。
+     - 试玩入口换房：`Enter blueprint.ots.combat.machine-shop ... spawns=21 decor=784` → `assembly-line ... spawns=24 decor=642` → `rack-aisle ... spawns=19 decor=877`（入口 seed 为 `_roomIndex+1`（BlueprintPlaytest.cs:167）即首张 1、后续 2/3/1，与测试 seed=7 的 Rng 差 1 块托盘）→ 回到 `machine-shop ... spawns=21 decor=784`。
 3. **既有受影响定向 PlayMode**：`-TestFilter "RoomTemplateCatalogTests|PlanLayoutTests|CrossingLayoutTests|RoomScalePrototypeTests" -Assembly Shards.Tests -Graphics`
-   - **33 用例：33 Passed / 0 Failed / 0 Skipped**；结果文件 `验证/playmode-results-related-33of33.xml`（XML `start=2026-12-17 11:51:52Z`、`end=2026-12-17 11:52:18Z`，文件 19:52）。含 `ScaledOrchard_RealJourney_FirstRoomEntersClearsAndTransitions`（改用种子 35 后通过）。
+   - **33 用例：33 Passed / 0 Failed / 0 Skipped**；结果文件 `验证/playmode-results-related-33of33.xml`（XML `start=2026-12-17 12:40:05Z`、`end=2026-12-17 12:40:31Z`）。含 `ScaledOrchard_RealJourney_FirstRoomEntersClearsAndTransitions`（改用种子 35 后通过）。
 4. **核心规划器 EditMode**：`pwsh -NoProfile -File tools/unity.ps1 editmode -TestFilter RunPlannerTests -Assembly Shards.Core.Tests`
-   - **51 用例：51 Passed / 0 Failed**；结果文件 `验证/editmode-results-runplanner-51of51.xml`（XML `start=2026-12-17 11:51:19Z`、`end=2026-12-17 11:51:33Z`）。
+   - **51 用例：51 Passed / 0 Failed**；结果文件 `验证/editmode-results-runplanner-51of51.xml`（XML `start=2026-12-17 12:40:41Z`、`end=2026-12-17 12:40:54Z`）。
 5. **编辑器渲染资产 EditMode**：`editmode -TestFilter RenderingAssetsTests -Assembly Shards.Editor.Tests`
-   - **23 用例：23 Passed / 0 Failed**；结果文件 `验证/editmode-results-renderingassets-23of23.xml`（XML `start=2026-12-17 11:51:41Z`、`end=2026-12-17 11:51:43Z`）。
+   - **23 用例：23 Passed / 0 Failed**；结果文件 `验证/editmode-results-renderingassets-23of23.xml`（XML `start=2026-12-17 12:41:02Z`、`end=2026-12-17 12:41:04Z`）。
 6. 关于基础尺寸校验的说明：布局 JSON 是未放大的基础尺寸定义；`RoomLayoutValidator` 在模板池加载时于 `RoomLayoutScale.Apply` **之后**执行，所以三张模板实际校验的都是 ×5 布局且全部通过。原始基础尺寸本身不单独过校验：例如车间基础出现点 `enemySpawns[19]` 距基础出生点 4.92 m（<6 m 规则），放大后该距离为 24.6 m。测试也按同一顺序只校验放大后布局，不 pretend 基础尺寸单独通过。
 
 ## 收尾自查（对应油画厚涂反馈）
@@ -95,8 +95,8 @@
    - 装配线平台：最近掩体 15.0 m、40 m 内 3 个；最近中场布景 26.5 m（19 组）；另有出生点正前 7.5 m 的南侧平台（高 1.2 m，平台上站着敌人）。`...assembly-line-after-gameplay.png` 中近处平台与平台上敌人清晰，左侧 15 m 有掩体，前方 39 m 有新增掩体（部分被平台遮挡）。
    - 货架巷道：最近掩体 15.5 m、40 m 内 2 个；最近中场布景 11.9 m（60 组）。`...rack-aisle-after-gameplay.png` 中正前约 15.5 m 为新掩体，中场可见独立货架/托盘布景，敌人位于 15–40 m 的掩体与货架间。
    - 另外三张 `-after-scene.png` 为室内透视场景实拍，可看到平台、货架、独立货架/料车等布景与墙面刻度/描线；三张 `-before-overview.png`/`-after-overview.png` 为 ×1 与 ×5 的正交俯视布局总览。
-2. **装饰数量上限**：`BlueprintScenery` 的 `DecorCount` 与 `InteriorCount` 均为累加，没有 240 或其他数量上限；三张 ×5 实测布景块数 784 / 642 / 876，全部大于 240（相对基础尺寸 145/154/208 为 5.41/4.17/4.21 倍），中场布景组 48 / 19 / 60。测试已加断言 `scaled_decor > 240`、`scaled_interior >= 15`、`scaled_decor > raw_decor * 2`。基础尺寸下中场组数为 0（42–46 m 的场地扣掉 8 m 边缘后网格单元很少且被掩体/平台/预留区占满），故只用放大后组数与长度比验证增长，不宣称基础尺寸有中场组。
-3. **文档数字与证据一致**：本说明所有用例数、时间、尺寸、掩体/布景距离、数量、耗时均来自 `验证/` 下结果 XML 与对应 `[Shards][Blueprint]` 日志行；构建耗时按最终 19:48 轮实测记录为 19.4 / 15.4 / 15.9 ms（同一构建在不同机器负载下会有几毫秒波动，前几轮曾测到 12.5–17.7 ms）。没有把「每房 24–32 只、4–5 波」写成已达成。
+2. **装饰数量上限**：`BlueprintScenery` 的 `DecorCount` 与 `InteriorCount` 均为累加，没有 240 或其他数量上限；三张 ×5 实测布景块数 784 / 642 / 876，全部大于 240（相对基础尺寸 145/154/208 为 5.41/4.17/4.21 倍），中场布景组 48 / 19 / 60。测试实际断言：`scaled_decor > 240`、`scaled_decor > raw_decor * 2`、面积网格容量 `scaled_cells >= raw_cells * 15`（独立按「边缘 8 m + 网格间距 18/20/17 m」重算：未放大 4 格 → 放大后 108/77/120 格）、`scaled_interior >= ceil(scaled_cells * 0.2)`（实测 48/19/60 ≥ 22/16/24 组）、`scaled_interior <= scaled_cells`。基础尺寸下中场组数为 0（42–46 m 的场地扣掉 8 m 边缘后网格单元很少且被掩体/平台/预留区占满），故不宣称基础尺寸有中场组；中场布景按面积铺开由面积网格容量与放大后组数断言佐证。
+3. **文档数字与证据一致**：本说明所有用例数、时间、尺寸、掩体/布景距离、数量、耗时均来自 `验证/` 下结果 XML 与对应 `[Shards][Blueprint]` 日志行；构建耗时按最终 20:41 轮实测记录为 21.2 / 15.6 / 16.5 ms（同一构建受机器负载影响有几毫秒波动，本轮复跑前几轮为 13.6–19.4 ms）。没有把「每房 24–32 只、4–5 波」写成已达成。
 
 ## 实拍与布局总览（12 张，1920×1080，全部由 PlayMode 实拍测试输出）
 
@@ -132,7 +132,7 @@ pwsh -NoProfile -File tools/unity.ps1 editmode -TestFilter RunPlannerTests -Asse
 pwsh -NoProfile -File tools/unity.ps1 editmode -TestFilter RenderingAssetsTests -Assembly Shards.Editor.Tests
 ```
 
-实拍输出默认落 `artifacts/screenshots/Blueprint/放大前|放大后/`（`SHARDS_BLUEPRINT_DIR` 环境变量可改根目录）；本交付目录中的 `实拍/` 是最终 19:48 轮从该输出目录复制归档的版本。
+实拍输出默认落 `artifacts/screenshots/Blueprint/放大前|放大后/`（`SHARDS_BLUEPRINT_DIR` 环境变量可改根目录）；本交付目录中的 `实拍/` 是最终 20:41 轮从该输出目录复制归档的版本。
 
 ## 遗留问题
 

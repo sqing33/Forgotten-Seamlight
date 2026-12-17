@@ -200,8 +200,27 @@ namespace Shards.Tests
             }
         }
 
+        private static readonly Dictionary<string, float> InteriorGridSpacing = new Dictionary<string, float>
+        {
+            [BlueprintContent.MachineShopTemplateId] = 18f,
+            [BlueprintContent.AssemblyLineTemplateId] = 20f,
+            [BlueprintContent.RackAisleTemplateId] = 17f,
+        };
+
+        // 与 BlueprintScenery.PlaceInteriorClusters 的「边缘 8 米 + 固定间距网格」面积口径一致:
+        // 网格单元数只由场地尺寸决定,随面积增长,用独立重算来验证布景确实按面积铺开。
+        private static int InteriorGridCells(Vector2 arenaSize, float spacing)
+        {
+            const float edge = 8f;
+            var spanX = Mathf.Max(1f, arenaSize.x - edge * 2f);
+            var spanZ = Mathf.Max(1f, arenaSize.y - edge * 2f);
+            var nx = Mathf.Max(1, Mathf.FloorToInt(spanX / spacing));
+            var nz = Mathf.Max(1, Mathf.FloorToInt(spanZ / spacing));
+            return (nx + 1) * (nz + 1);
+        }
+
         [UnityTest]
-        public IEnumerator SceneryDensity_GrowsWithScaledPerimeterAndArea()
+        public IEnumerator SceneryDensity_ScaledDecorGrows_AndInteriorFillsAreaGrid()
         {
             ApplyBlueprintProfile();
             for (var index = 0; index < BlueprintContent.TemplateIds.Length; index++)
@@ -238,18 +257,24 @@ namespace Shards.Tests
                 var scaledHalfX = scaledWorld.Scenery.HalfX;
                 try
                 {
+                    var spacing = InteriorGridSpacing[id];
+                    var rawCells = InteriorGridCells(rawLayout.Arena.Size, spacing);
+                    var scaledCells = InteriorGridCells(template.Layout.Arena.Size, spacing);
                     Assert.That(rawCount, Is.GreaterThan(0), id + " 未放大房间也应有蓝图布景");
                     Assert.That(scaledHalfX, Is.EqualTo(rawHalfX * 5f).Within(0.01f));
                     Assert.That(scaledCount, Is.GreaterThan(rawCount * 2),
                         id + ": 放大后周长与面积增大,装饰数量应显著增长(未放大 " + rawCount + ",放大后 " + scaledCount + ")");
-                    Assert.That(scaledInterior, Is.GreaterThan(0), id + " 放大后应有按面积铺开的中场布景");
-                    Assert.That(scaledInterior, Is.GreaterThan(rawInterior * 5),
-                        id + ": 中场布景数量应按面积增长且不封顶(未放大 " + rawInterior + ",放大后 " + scaledInterior + ")");
-                    Assert.That(scaledInterior, Is.GreaterThanOrEqualTo(15), id + " 放大后的中场布景组数不应被小上限截断");
+                    Assert.That(scaledCells, Is.GreaterThanOrEqualTo(rawCells * 15),
+                        id + ": 按面积铺开的网格容量应随 ×5 放大增长(未放大 " + rawCells + " 格,放大后 " + scaledCells + " 格)");
+                    Assert.That(scaledInterior, Is.GreaterThanOrEqualTo(Mathf.CeilToInt(scaledCells * 0.2f)),
+                        id + ": 放大后中场布景应覆盖面积网格至少两成(网格 " + scaledCells + " 格,实际 " + scaledInterior + " 组)");
+                    Assert.That(scaledInterior, Is.LessThanOrEqualTo(scaledCells),
+                        id + ": 中场布景组数不可能超过网格容量(网格 " + scaledCells + " 格,实际 " + scaledInterior + " 组)");
                     Assert.That(scaledCount, Is.GreaterThan(240),
                         id + ": 放大后布景块数应超过 240(验证不存在把面积产物砍到 240 的上限;实测 " + scaledCount + ")");
                     Debug.Log($"[Shards][Blueprint] density template={id} raw_decor={rawCount} scaled_decor={scaledCount} " +
                               $"ratio={scaledCount / (float)rawCount:0.00} raw_interior={rawInterior} scaled_interior={scaledInterior} " +
+                              $"raw_cells={rawCells} scaled_cells={scaledCells} " +
                               $"raw_perimeter={rawHalfX * 4f:0.0} scaled_perimeter={scaledHalfX * 4f:0.0}");
                 }
                 finally
