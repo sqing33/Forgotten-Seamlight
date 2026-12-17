@@ -211,6 +211,40 @@ namespace Shards.Tests
             }
         }
 
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ScaledRooms_SharedPool_BuildAndPassNavigationValidation_ForEveryTemplate()
+        {
+            // 共享池全部模板在 ×5 下逐个真实搭建并跑导航校验：不只验证数据字段，也不只抽样果园。
+            var templates = Bootstrap.RoomTemplates.Templates.ToList();
+            Assert.That(templates.Count, Is.EqualTo(41), "共享池应有 41 个模板，逐个纳入导航断言。");
+            var checkedTemplates = 0;
+            foreach (var template in templates)
+            {
+                var layout = ((LayoutRoomTemplate)template).Layout;
+                Assert.That(layout.ScaleFactor, Is.EqualTo(Factor), template.Id + " 应先应用 ×5 缩放。");
+                var room = template.Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms });
+                try
+                {
+                    Assert.That(room.ScaleFactor, Is.EqualTo(Factor), template.Id);
+                    var navIssues = RoomValidator.Validate(room, Bootstrap.Tuning.Rooms);
+                    Assert.That(navIssues, Is.Empty,
+                        template.Id + " 放大后导航校验:\n" + RoomTestSupport.Describe(navIssues));
+                    checkedTemplates++;
+                    Debug.Log($"[Shards][RoomScale][Nav] template={template.Id} world={layout.World} " +
+                              $"bounds={room.Bounds.size.x:0}x{room.Bounds.size.z:0} issues=0 " +
+                              $"total_ms={room.Stats.TotalMilliseconds:0.0}");
+                }
+                finally
+                {
+                    room.Dispose();
+                }
+
+                yield return null;
+            }
+
+            Assert.That(checkedTemplates, Is.EqualTo(41), "共享池 41 个模板都应完成构建与导航校验。");
+        }
+
         [UnityTest]
         public IEnumerator ScaledOrchard_BuildsAndPassesNavigationValidation_WithScaledGeometry()
         {
