@@ -814,7 +814,7 @@ namespace Shards.Game.Flow
                     }
                     else if (plan.WorldId == "world.dunhuang")
                     {
-                        _dunhuang = new DunhuangWorld(_boot, Room, Player);
+                        _dunhuang = new DunhuangWorld(_boot, Room, Player, (template as LayoutRoomTemplate)?.Layout);
                     }
                     else if (plan.WorldId == "world.woodcut")
                     {

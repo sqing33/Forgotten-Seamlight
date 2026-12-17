@@ -406,8 +406,9 @@ namespace Shards.Tests
                 }
 
                 Assert.That(room.Exits.Count, Is.GreaterThan(0), template.Id + " 应有出口");
+                // 下一张图按本张放大后的实际宽度错开，不写死 ×1 时代的 100m 间距。
+                originX += room.Bounds.size.x + 20f;
                 room.Dispose();
-                originX += 100f;
                 yield return null;
             }
         }
@@ -437,10 +438,10 @@ namespace Shards.Tests
                 }
                 finally
                 {
+                    originX += room.Bounds.size.x + 20f;
                     room.Dispose();
                 }
 
-                originX += 100f;
                 yield return null;
             }
         }

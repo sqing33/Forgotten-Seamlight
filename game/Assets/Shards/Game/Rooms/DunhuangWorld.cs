@@ -50,10 +50,31 @@ namespace Shards.Game.Rooms
         /// <summary>当前是否在滑翔。</summary>
         public bool Gliding => _gliding;
 
+        /// <summary>按面积生成的地面莲座环数量（离房后为 0）。</summary>
+        public int GroundRingCount => _scenery != null ? _scenery.GroundRingCount : 0;
+
+        /// <summary>按墙面宽度生成的壁龛数量。</summary>
+        public int WallNicheCount => _scenery != null ? _scenery.WallNicheCount : 0;
+
+        /// <summary>墙面彩带条板数量。</summary>
+        public int WallRegisterPanelCount => _scenery != null ? _scenery.WallRegisterPanelCount : 0;
+
+        /// <summary>墙面佛光数量。</summary>
+        public int WallHaloCount => _scenery != null ? _scenery.WallHaloCount : 0;
+
+        /// <summary>复用的中场掩体簇数量（仅战斗房有）。</summary>
+        public int MidfieldClustersUsed => _scenery != null ? _scenery.MidfieldClustersUsed : 0;
+
+        /// <summary>中场簇旁补的布景件数。</summary>
+        public int MidfieldDecorCount => _scenery != null ? _scenery.MidfieldDecorCount : 0;
+
+        /// <summary>壁画装饰三角形总数，用来核对布景密度随面积增长。</summary>
+        public int DecorTriangleCount => _scenery != null ? _scenery.DecorTriangleCount : 0;
+
         /// <summary>滑翔状态变化(起落点提示、HUD 或飘带反馈用)。</summary>
         public event Action<bool> GlideChanged;
 
-        public DunhuangWorld(GameBootstrap boot, Room room, PlayerCharacter player)
+        public DunhuangWorld(GameBootstrap boot, Room room, PlayerCharacter player, RoomLayout layout = null)
         {
             _boot = boot ?? throw new ArgumentNullException(nameof(boot));
             DunhuangContent.EnsureEnemyDef(boot.Combat.Content);
@@ -71,7 +92,7 @@ namespace Shards.Game.Rooms
             _director = boot.Enemies;
             _director.Spawned += OnSpawned;
             _director.Defeated += OnDefeated;
-            _scenery = new DunhuangScenery(room, boot.Rendering.PaperNoise);
+            _scenery = new DunhuangScenery(room, boot.Rendering.PaperNoise, layout);
 
             // 透视相机出厂是 SolidColor 清屏(BlankBackground 清屏色),不切 Skybox 时
             // RenderSettings.skybox 上的敦煌天空盒不会入画;这里接管清屏标记,离房还原。

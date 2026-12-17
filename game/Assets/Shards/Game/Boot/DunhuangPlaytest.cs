@@ -23,6 +23,12 @@ namespace Shards.Game.Boot
         public const string RoomArgument = "-shardsDunhuangRoom";
         public const string MarkerRelativePath = "Library/DunhuangPlaytest.marker";
 
+        /// <summary>门标记立柱离门位中线的横向距离（角色尺度，不随房间放大）。</summary>
+        public const float DoorPostLateral = 1.7f;
+
+        /// <summary>门标记横梁离地高度（角色尺度，不随房间放大）。</summary>
+        public const float DoorBeamHeight = 3.55f;
+
         private static DunhuangPlaytest _running;
 
         private GameBootstrap _boot;
@@ -155,7 +161,7 @@ namespace Shards.Game.Boot
             _player.Teleport(_room.PlayerSpawn);
             _player.SnapFacing(Quaternion.Euler(0f, _room.PlayerSpawnYaw, 0f) * Vector3.forward);
             _boot.Enemies.BindRoom(_room);
-            _world = new DunhuangWorld(_boot, _room, _player);
+            _world = new DunhuangWorld(_boot, _room, _player, template.Layout);
 
             var agentTypeId = _boot.Tuning.Rooms.Navigation.AgentTypeId;
             foreach (var spawn in _room.EnemySpawns)
@@ -266,16 +272,16 @@ namespace Shards.Game.Boot
                     var post = GameObject.CreatePrimitive(PrimitiveType.Cube);
                     post.name = "Dunhuang Door Post";
                     Destroy(post.GetComponent<Collider>());
-                    post.transform.SetPositionAndRotation(door.Position + side * (s * 1.7f) + Vector3.up * 1.7f, rotation);
-                    post.transform.localScale = new Vector3(0.35f, 3.4f, 0.35f);
+                    post.transform.SetPositionAndRotation(door.Position + side * (s * DoorPostLateral) + Vector3.up * DoorPostLateral, rotation);
+                    post.transform.localScale = new Vector3(0.35f, DoorPostLateral * 2f, 0.35f);
                     post.GetComponent<Renderer>().sharedMaterial = isEntry ? entryPost : exitPost;
                     markers.Add(post);
                 }
                 var beam = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 beam.name = "Dunhuang Door Beam";
                 Destroy(beam.GetComponent<Collider>());
-                beam.transform.SetPositionAndRotation(door.Position + Vector3.up * 3.55f, rotation);
-                beam.transform.localScale = new Vector3(4.1f, 0.4f, 0.4f);
+                beam.transform.SetPositionAndRotation(door.Position + Vector3.up * DoorBeamHeight, rotation);
+                beam.transform.localScale = new Vector3(DoorPostLateral * 2f + 0.7f, 0.4f, 0.4f);
                 beam.GetComponent<Renderer>().sharedMaterial = isEntry ? entryBeam : exitBeam;
                 markers.Add(beam);
             }
