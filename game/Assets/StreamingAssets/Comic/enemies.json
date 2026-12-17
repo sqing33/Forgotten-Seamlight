@@ -1,0 +1,148 @@
+[
+  {
+    "id": "enemy.comic_heavypunch",
+    "nameKey": "enemy.comic_heavypunch.name",
+    "health": 130,
+    "poise": {
+      "toughness": 30,
+      "staggerDuration": 0.5,
+      "staggerImmunity": 0,
+      "recoveryDelay": 2,
+      "recoveryPerSecond": 18
+    },
+    "movement": {
+      "speed": 2.6,
+      "preferredRange": {
+        "min": 0,
+        "max": 2.6
+      }
+    },
+    "attacks": [
+      {
+        "id": "heavy_punch",
+        "delivery": "melee",
+        "aim": "target",
+        "damage": 15,
+        "range": {
+          "min": 0,
+          "max": 3.4
+        },
+        "gap": 1.5,
+        "timeline": {
+          "windup": 1.05,
+          "active": 0.15,
+          "recovery": 1.3,
+          "shape": {
+            "kind": "sector",
+            "radius": 3.6,
+            "angle": 100
+          },
+          "damageScale": 1,
+          "stagger": 20,
+          "knockback": 0.9,
+          "parryable": true
+        }
+      },
+      {
+        "id": "quick_jab",
+        "delivery": "melee",
+        "aim": "target",
+        "damage": 8,
+        "weight": 0.6,
+        "range": {
+          "min": 0,
+          "max": 2.4
+        },
+        "gap": 0.7,
+        "timeline": {
+          "windup": 0.5,
+          "active": 0.12,
+          "recovery": 0.8,
+          "shape": {
+            "kind": "sector",
+            "radius": 2.6,
+            "angle": 80
+          },
+          "damageScale": 1,
+          "stagger": 8,
+          "knockback": 0.2,
+          "parryable": true
+        }
+      }
+    ],
+    "cost": 12,
+    "spawnWeight": 1,
+    "worlds": [
+      "world.comic"
+    ],
+    "viewModes": [
+      "overShoulder",
+      "firstPerson",
+      "topDown2D"
+    ]
+  },
+  {
+    "id": "enemy.comic_halftone",
+    "nameKey": "enemy.comic_halftone.name",
+    "health": 60,
+    "poise": {
+      "toughness": 18,
+      "staggerDuration": 0.4,
+      "staggerImmunity": 0,
+      "recoveryDelay": 2,
+      "recoveryPerSecond": 22
+    },
+    "movement": {
+      "speed": 2.8,
+      "preferredRange": {
+        "min": 6,
+        "max": 12
+      }
+    },
+    "attacks": [
+      {
+        "id": "dot_shot",
+        "delivery": "projectile",
+        "aim": "target",
+        "damage": 7,
+        "range": {
+          "min": 2,
+          "max": 16
+        },
+        "gap": 1.6,
+        "timeline": {
+          "windup": 0.9,
+          "active": 0.1,
+          "recovery": 1.1,
+          "shape": {
+            "kind": "line",
+            "length": 2,
+            "radius": 0.4
+          },
+          "damageScale": 1,
+          "stagger": 6,
+          "knockback": 0,
+          "parryable": true
+        },
+        "projectile": {
+          "speed": 14,
+          "lifetime": 1.4,
+          "count": 1,
+          "spread": 0,
+          "radius": 0.12,
+          "windFactor": 1
+        }
+      }
+    ],
+    "cost": 8,
+    "spawnWeight": 1,
+    "worlds": [
+      "world.comic"
+    ],
+    "viewModes": [
+      "overShoulder",
+      "firstPerson",
+      "topDown2D"
+    ]
+  }
+]

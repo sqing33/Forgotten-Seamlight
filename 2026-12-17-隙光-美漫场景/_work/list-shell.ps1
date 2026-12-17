@@ -1,0 +1,1 @@
+Get-CimInstance Win32_Process | Where-Object { $_.Name -like '*pwsh*' -or $_.Name -like '*powershell*' } | ForEach-Object { "{0} :: {1}" -f $_.ProcessId, $_.CommandLine }

@@ -1,0 +1,286 @@
+{
+  "id": "comic.td2d.combat.panels",
+  "description": "分格页。四面墙把场地切成漫画分格,格与格之间只留缺口;西进东打,南北各一门。所有障碍都高过弹道,挡得住子弹。",
+  "world": "world.comic",
+  "viewMode": "topDown2D",
+  "function": "combat",
+  "arena": {
+    "size": [
+      30,
+      18
+    ],
+    "wallHeight": 4
+  },
+  "walls": [
+    {
+      "center": [
+        -7,
+        4.5
+      ],
+      "size": [
+        1,
+        5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -7,
+        -4.5
+      ],
+      "size": [
+        1,
+        5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        7,
+        4.5
+      ],
+      "size": [
+        1,
+        5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        7,
+        -4.5
+      ],
+      "size": [
+        1,
+        5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        0,
+        6.5
+      ],
+      "size": [
+        1,
+        5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        0,
+        -6.5
+      ],
+      "size": [
+        1,
+        5
+      ],
+      "height": 2.5
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        -11,
+        5
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -11,
+        -5
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        11,
+        5
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        11,
+        -5
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -3.5,
+        2
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        3.5,
+        -2
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      -13,
+      0,
+      0
+    ],
+    "yaw": 90
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        13,
+        0,
+        6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        13,
+        0,
+        -6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        4,
+        0,
+        6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        4,
+        0,
+        -6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -4,
+        0,
+        6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -4,
+        0,
+        -6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        10,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -10,
+        0,
+        7.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -15,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        15,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        5,
+        9
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        5,
+        -9
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    -9,
+    0,
+    -2
+  ]
+}
