@@ -28,7 +28,8 @@ namespace Shards.Tests
 
         [UnityTest]
         public IEnumerator Shoulder_FlagAndWindArrow_WithSkillCooldowns() =>
-            Capture("pastoral.ots.combat.orchard", ViewMode.OverShoulder, "shoulder-wind");
+            // 果园按面积 ×25 原型放大后风旗离玩家过远，HUD 证据改用未缩放的田园越肩战斗房取样。
+            Capture("pastoral.ots.combat.terrace", ViewMode.OverShoulder, "shoulder-wind");
 
         [UnityTest]
         public IEnumerator FirstPerson_TurningWind_ReloadAndFourDamageStyles() =>
