@@ -1,12 +1,20 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using Shards.Core.Combat;
 using Shards.Game.Combat;
+using Shards.Game.Enemies;
+using Shards.Game.Enemies.Warnings;
+using Shards.Game.Input;
 using Shards.Game.Rendering.Style;
 using Shards.Game.Rooms;
+using Shards.Game.Views;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
 
 namespace Shards.Tests
 {
@@ -224,6 +232,165 @@ namespace Shards.Tests
             Assert.That(fired, Is.EqualTo(0), "Dispose 后转镜不再响应");
             Assert.That(world.Segments, Is.Empty, "离房后光段清空");
             yield break;
+        }
+    }
+
+    /// <summary>
+    /// 彩色玻璃第一人称房的真实渲染可辨性:灯楼房里玩家(第一人称手持)与棱镜哨兵的贴地预警
+    /// 必须真的画进画面,且关掉对应渲染器后同一帧画面确有去色可辨的像素差;需要图形设备(-Graphics)。
+    /// </summary>
+    public sealed class StainedGlassReadabilityTests : GameplayTestBase
+    {
+        private Camera Camera => Bootstrap.MainCamera;
+
+        // 只用待测房间的地形和导航,不叠加 TestArena。
+        protected override IEnumerator OnSceneReady() { yield break; }
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator FirstPersonLantern_PlayerAndWarning_AreVisibleInFrame()
+        {
+            RenderProbe.RequireGraphics();
+            var quality = QualitySettings.GetQualityLevel();
+            var volume = AudioListener.volume;
+            try
+            {
+                QualitySettings.SetQualityLevel(0);
+                AudioListener.volume = 0f;
+                yield return null;
+                var style = Bootstrap.Rendering.Style;
+                style.SetProfile(StainedGlassStyle.CreateStainedGlass());
+                style.ApplyEnvironment(Camera);
+                Camera.aspect = RenderProbe.Width / (float)RenderProbe.Height;
+                Bootstrap.Input.SetMode(InputMode.Gameplay);
+                using var room = StainedGlassLayouts.Resolve("glass.fp.combat.lantern").Build(new RoomBuildContext
+                {
+                    Config = Bootstrap.Tuning.Rooms,
+                    Style = slot => style.GetMaterial(slot switch
+                    {
+                        RoomStyleSlots.Ground => StyleSlot.Ground,
+                        RoomStyleSlots.Wall => StyleSlot.Wall,
+                        RoomStyleSlots.Cover => StyleSlot.Wood,
+                        RoomStyleSlots.Platform => StyleSlot.Platform,
+                        _ => StyleSlot.Prop,
+                    }),
+                });
+                Assert.That(room.ViewMode, Is.EqualTo(ViewModeId.FirstPerson));
+                var player = SpawnPlayer(Views, room.PlayerSpawn, room.PlayerSpawnYaw);
+                player.Weapons.Give("weapon.rifle");
+                Bootstrap.Enemies.BindRoom(room);
+                using var world = new StainedGlassWorld(Bootstrap, room, 7UL);
+                Views.Enter(room.ViewMode, room.CreateViewContext(player));
+                yield return WaitUntilGrounded();
+                yield return WaitFrames(CameraSettleFrames);
+
+                var spawn = room.EnemySpawns
+                    .OrderBy(s => Vector3.Distance(s.Position, room.PlayerSpawn))
+                    .First();
+                var forward = Quaternion.Euler(0f, room.PlayerSpawnYaw, 0f) * Vector3.forward;
+                Assert.That(Vector3.Dot(forward, (spawn.Position - room.PlayerSpawn).normalized), Is.GreaterThan(0.5f),
+                    "最近的刷怪点应落在第一人称视线前方。");
+                var sentinel = Bootstrap.Enemies.Spawn(StainedGlassWorld.SentinelId, spawn.Position);
+                Assert.That(sentinel, Is.Not.Null);
+                EnemyWarning warning = null;
+                for (var i = 0; i < 1200; i++)
+                {
+                    var current = sentinel.CurrentWarning;
+                    if (current != null && !current.IsFinished && current.Progress >= 0.15f && sentinel.State == EnemyState.Windup)
+                    {
+                        warning = current;
+                        break;
+                    }
+                    yield return null;
+                }
+                Assert.That(warning, Is.Not.Null, "棱镜哨兵应在本房起手并显示贴地预警。");
+                Assert.That(sentinel.State, Is.EqualTo(EnemyState.Windup));
+                Assert.That(warning.Mark, Is.Not.Null);
+
+                // 预警网格与玩家手臂/武器都必须在相机视锥内,不能拿画外物体充数。
+                var planes = GeometryUtility.CalculateFrustumPlanes(Camera);
+                var warningRenderers = warning.Mark.GetComponentsInChildren<Renderer>()
+                    .Where(r => r.enabled && r.gameObject.activeInHierarchy).ToArray();
+                Assert.That(warningRenderers, Is.Not.Empty);
+                Assert.That(warningRenderers.Any(r => GeometryUtility.TestPlanesAABB(planes, r.bounds)), Is.True,
+                    "预警网格应在相机视锥内。");
+                var playerRenderers = player.Avatar.WeaponRenderers
+                    .Where(r => r != null && r.enabled && r.gameObject.activeInHierarchy).ToArray();
+                Assert.That(playerRenderers, Is.Not.Empty, "第一人称应有可见的玩家手臂/武器渲染器。");
+                Assert.That(playerRenderers.Any(r => GeometryUtility.TestPlanesAABB(planes, r.bounds)), Is.True,
+                    "玩家手臂/武器应在相机视锥内。");
+
+                yield return RenderProbe.Capture(Camera, _ => { }); // 预热预警材质,之后同一帧做显隐对照。
+                Assert.That(sentinel.CurrentWarning, Is.SameAs(warning));
+                Assert.That(warning.Mark.Progress, Is.InRange(0.15f, 0.99f));
+                CaptureAndCheck("glass-fp-lantern", sentinel, warning, playerRenderers);
+            }
+            finally
+            {
+                Bootstrap.Enemies.Clear();
+                Views.Exit();
+                AudioListener.volume = volume;
+                QualitySettings.SetQualityLevel(quality);
+            }
+        }
+
+        private void CaptureAndCheck(string name, EnemyActor sentinel, EnemyWarning warning, Renderer[] playerRenderers)
+        {
+            var warningRenderers = warning.Mark.GetComponentsInChildren<Renderer>()
+                .Where(r => r.enabled && r.gameObject.activeInHierarchy && !r.forceRenderingOff).ToArray();
+            var directory = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts", "screenshots"));
+            Directory.CreateDirectory(directory);
+            var previous = RenderTexture.active;
+            var target = RenderTexture.GetTemporary(new RenderTextureDescriptor(RenderProbe.Width, RenderProbe.Height,
+                RenderTextureFormat.ARGB32, 24) { sRGB = true });
+            var request = new RenderPipeline.StandardRequest { destination = target };
+            var image = new Texture2D(RenderProbe.Width, RenderProbe.Height, TextureFormat.RGB24, false);
+            Color32[] Read()
+            {
+                Assert.That(RenderPipeline.SupportsRenderRequest(Camera, request), Is.True);
+                RenderPipeline.SubmitRenderRequest(Camera, request);
+                RenderTexture.active = target;
+                image.ReadPixels(new Rect(0, 0, RenderProbe.Width, RenderProbe.Height), 0, 0, false);
+                RenderTexture.active = previous;
+                return image.GetPixels32();
+            }
+
+            try
+            {
+                var full = Read();
+                File.WriteAllBytes(Path.Combine(directory, name + ".png"), image.EncodeToPNG());
+                int Check(string label, IEnumerable<Renderer> group, int minimum)
+                {
+                    var visible = group.Where(r => r != null && r.enabled && r.gameObject.activeInHierarchy && !r.forceRenderingOff).ToArray();
+                    Assert.That(visible, Is.Not.Empty, label);
+                    Color32[] without;
+                    try
+                    {
+                        foreach (var renderer in visible) renderer.forceRenderingOff = true;
+                        without = Read();
+                    }
+                    finally
+                    {
+                        foreach (var renderer in visible) renderer.forceRenderingOff = false;
+                    }
+
+                    var count = 0;
+                    for (var i = 0; i < full.Length; i++)
+                        if (Mathf.Abs(((Color)full[i]).grayscale - ((Color)without[i]).grayscale) >= 0.1f) count++;
+                    Debug.Log($"[Shards][Glass] {name} {label} visible={count}");
+                    Assert.That(count, Is.AtLeast(minimum), $"{name} {label} 去色后可辨像素不足");
+                    return count;
+                }
+
+                Assert.That(sentinel.State, Is.EqualTo(EnemyState.Windup));
+                Check("玩家手臂/武器", playerRenderers, 800);
+                Check("贴地预警", warningRenderers, 400);
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                Object.Destroy(image);
+                RenderTexture.ReleaseTemporary(target);
+            }
         }
     }
 }

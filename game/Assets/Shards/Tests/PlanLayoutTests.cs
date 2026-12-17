@@ -77,6 +77,16 @@ namespace Shards.Tests
             yield break;
         }
 
+        /// <summary>共享 Crossing/rooms 不再携带玻璃布局;BindCrossing 的玻璃六房从包内专属根读取并登记。</summary>
+        [Test]
+        public void BindCrossing_RegistersGlassRooms_FromPackageRoot()
+        {
+            Assert.That(StainedGlassLayouts.Source.Templates, Has.Count.EqualTo(6));
+            var rooms = Bootstrap.Layouts.CrossingRooms;
+            foreach (var id in StainedGlassLayoutTests.AllIds)
+                Assert.That(rooms.ContainsKey(id), Is.True, "玻璃房应从包内专属根登记: " + id);
+        }
+
         [UnityTest]
         public IEnumerator CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone()
         {

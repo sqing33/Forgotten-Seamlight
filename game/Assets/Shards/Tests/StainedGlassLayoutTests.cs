@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Shards.Game.Rooms;
 using Shards.Game.Views;
@@ -43,6 +45,19 @@ namespace Shards.Tests
                 Assert.That(template.Layout.EnemySpawns, Has.Count.GreaterThanOrEqualTo(8), id + " 刷怪点数量");
                 Assert.That(template.Layout.PlayerSpawn, Is.Not.Null, id);
             }
+        }
+
+        /// <summary>玻璃六图只保留包内专属根一份:共享 Crossing/rooms 与它的清单都不携带玻璃条目。</summary>
+        [Test]
+        public void SharedCrossingRoot_DoesNotCarryGlassLayouts()
+        {
+            var shared = Path.Combine(Application.streamingAssetsPath, "Crossing", "rooms");
+            var index = JObject.Parse(File.ReadAllText(Path.Combine(shared, "index.json")));
+            var ids = ((JArray)index["templates"]).Select(token => (string)token).ToArray();
+            Assert.That(ids.Any(id => id.StartsWith("glass.")), Is.False, "共享 Crossing/rooms 清单不得登记玻璃布局。");
+            Assert.That(Directory.GetFiles(shared, "glass.*.json"), Is.Empty, "共享 Crossing/rooms 不得携带玻璃布局副本。");
+            var own = Path.Combine(Application.streamingAssetsPath, "StainedGlass", "rooms");
+            Assert.That(Directory.GetFiles(own, "glass.*.json"), Has.Length.EqualTo(6), "玻璃六图只保留包内专属根这一份。");
         }
 
         [TestCase(ViewModeId.OverTheShoulder, "glass.ots.combat.rose-nave", "glass.ots.combat.triforium")]

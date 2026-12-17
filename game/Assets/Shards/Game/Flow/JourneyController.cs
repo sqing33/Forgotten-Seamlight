@@ -847,39 +847,34 @@ namespace Shards.Game.Flow
             if (Live) _menus.Hint(entry.Profile.Id, entry.FirstTimeThisRun);
         }
 
-        /// <summary>规则横幅文案:田园/水墨/剪纸三档按 main 专门取值一字不变;新增世界按 WorldId 取规则键、
-        /// 缺键回退旧文案;玻璃追加句只放在新增世界分支内。</summary>
-        public string ResolveRuleText(string worldId, int step)
+        /// <summary>
+        /// 进房规则横幅的唯一解析:田园/水墨/剪纸三档按 main 专门取值一字不变;其余新增世界按 WorldId 取
+        /// ".rule.name"、缺键回退旧文案;水墨 Step 3/6 追加直线提示,玻璃世界追加 crossing.glass。
+        /// GrantControl 直接调用本方法;整合时 main 的 WorldRuleBanner 需补上这里的玻璃追加句。
+        /// </summary>
+        public string WorldRuleBanner(RoomPlan plan)
         {
-            var rule = _boot.Localizer.Get(worldId == "world.papercut"
-                ? "journey.field.rule.papercut"
-                : worldId == "world.ink" ? "crossing.ink" : "journey.field.rule");
-            if (worldId == "world.ink" && (step == 3 || step == 6))
-                rule += "\n" + _boot.Localizer.Get(step == 3 ? "crossing.line" : "crossing.retrace");
-            if (worldId != "world.pastoral" && worldId != "world.ink" && worldId != "world.papercut")
+            var worldId = plan != null ? plan.WorldId : null;
+            string rule;
+            if (worldId == "world.papercut") rule = T("journey.field.rule.papercut");
+            else if (worldId == "world.ink") rule = T("crossing.ink");
+            else if (worldId == "world.pastoral") rule = T("journey.field.rule");
+            else
             {
-                var ruleKey = worldId + ".rule.name";
-                if (_boot.Localizer.HasKey(ruleKey)) rule = _boot.Localizer.Get(ruleKey);
-                if (worldId == "world.stainedglass") rule += "\n" + _boot.Localizer.Get("crossing.glass");
+                var key = worldId + ".rule.name";
+                if (!string.IsNullOrEmpty(worldId) && _boot.Localizer.HasKey(key)) rule = T(key);
+                else rule = T(_ink == null ? "journey.field.rule" : "crossing.ink");
             }
+            if (worldId == "world.ink" && plan != null && (plan.Step == 3 || plan.Step == 6))
+                rule += "\n" + T(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
+            if (worldId == "world.stainedglass") rule += "\n" + T("crossing.glass");
             return rule;
         }
 
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var rule = _boot.Localizer.Get(plan.WorldId == "world.papercut"
-                ? "journey.field.rule.papercut"
-                : _ink == null ? "journey.field.rule" : "crossing.ink");
-            if (_ink != null && (plan.Step == 3 || plan.Step == 6))
-                rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
-            // 新增世界分支:按 WorldId 取规则键、缺键回退旧文案;玻璃追加句只在此处。
-            if (plan.WorldId != "world.pastoral" && plan.WorldId != "world.ink" && plan.WorldId != "world.papercut")
-            {
-                var ruleKey = plan.WorldId + ".rule.name";
-                if (_boot.Localizer.HasKey(ruleKey)) rule = _boot.Localizer.Get(ruleKey);
-                if (plan.WorldId == "world.stainedglass") rule += "\n" + _boot.Localizer.Get("crossing.glass");
-            }
+            var rule = WorldRuleBanner(plan);
             _menus.Banner(rule, 3.5f);
             RuleShown?.Invoke(plan);
             _boot.Flow.TransitionTo(FlowStateId.RoomSealEntrance);

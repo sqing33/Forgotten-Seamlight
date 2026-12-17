@@ -507,24 +507,128 @@ namespace Shards.Game.Rooms
                 Box("Font Light Ring", _root.transform, new Vector3(0.6f, 0.24f, 0.6f), rim, Quaternion.identity, GlowMaterial(cool));
             }
             }
-            // 唱诗席:玫瑰窗大洗光 + 东西两窗洗光 + 中殿地面光斑,抬第一人称基准亮度。
+            // 唱诗席:玫瑰大窗 + 侧墙高窗 + 地面大面积光斑 + 左右/后墙洗光,让暮色里的彩窗、地面与墙面都可辨。
             if (_room.TemplateId == "glass.fp.combat.choir")
             {
-                var floor = new Color(0.62f, 0.76f, 0.95f);
-                var violet = new Color(0.85f, 0.5f, 1f);
-                var ruby = new Color(1f, 0.45f, 0.4f);
-                var azure = new Color(0.45f, 0.7f, 1f);
-                Box("Rose Wash", _root.transform, new Vector3(8f, 4f, 0.2f), new Vector3(0f, 2.1f, 10.2f), Quaternion.identity, GlowMaterial(violet));
-                Box("Wash Ruby", _root.transform, new Vector3(0.2f, 3f, 6f), new Vector3(-12.9f, 1.9f, -2f), Quaternion.identity, GlowMaterial(ruby));
-                Box("Wash Azure", _root.transform, new Vector3(0.2f, 3f, 6f), new Vector3(12.9f, 1.9f, 9f), Quaternion.identity, GlowMaterial(azure));
-                foreach (var patch in new[]
-                         {
-                             new Vector3(0f, 0.03f, 6f), new Vector3(0f, 0.03f, -2f), new Vector3(0f, 0.03f, 0f),
-                             new Vector3(-6f, 0.03f, 4f), new Vector3(6f, 0.03f, 4f),
-                         })
+                BuildChoirLight();
+            }
+        }
+
+        private void BuildChoirLight()
+        {
+            var floor = new Color(0.55f, 0.68f, 0.88f);
+            var aisle = new Color(0.72f, 0.6f, 0.44f);
+            var wallRuby = new Color(0.4f, 0.16f, 0.2f);
+            var wallAzure = new Color(0.16f, 0.28f, 0.48f);
+            var wallViolet = new Color(0.3f, 0.2f, 0.46f);
+
+            // 地面光斑:中殿三段 + 两侧廊,铺满第一人称视野里的地面。
+            Box("Nave Glow", _root.transform, new Vector3(6f, 0.04f, 12f), new Vector3(0f, 0.03f, -1f), Quaternion.identity, GlowMaterial(floor));
+            Box("Nave Glow W", _root.transform, new Vector3(6f, 0.04f, 12f), new Vector3(-8f, 0.03f, -1f), Quaternion.identity, GlowMaterial(floor));
+            Box("Nave Glow E", _root.transform, new Vector3(6f, 0.04f, 12f), new Vector3(8f, 0.03f, -1f), Quaternion.identity, GlowMaterial(floor));
+            Box("Choir Fore Glow", _root.transform, new Vector3(11f, 0.04f, 4f), new Vector3(0f, 0.03f, -10.2f), Quaternion.identity, GlowMaterial(floor));
+            Box("Choir Aisle W", _root.transform, new Vector3(2.4f, 0.04f, 18f), new Vector3(-11.2f, 0.03f, 0f), Quaternion.identity, GlowMaterial(aisle));
+            Box("Choir Aisle E", _root.transform, new Vector3(2.4f, 0.04f, 18f), new Vector3(11.2f, 0.03f, 0f), Quaternion.identity, GlowMaterial(floor));
+
+            // 墙面洗光:左右墙红/蓝、祭坛内墙紫、后墙高处补一盏,压掉大片近黑墙面与天空。
+            Box("Wash West", _root.transform, new Vector3(0.12f, 13.5f, 24f), new Vector3(-12.92f, 6.75f, 0f), Quaternion.identity, GlowMaterial(wallRuby));
+            Box("Wash East", _root.transform, new Vector3(0.12f, 13.5f, 24f), new Vector3(12.92f, 6.75f, 0f), Quaternion.identity, GlowMaterial(wallAzure));
+            Box("Wash Chancel", _root.transform, new Vector3(12f, 5f, 0.12f), new Vector3(0f, 2.5f, 10.2f), Quaternion.identity, GlowMaterial(wallViolet));
+            Box("Wash North", _root.transform, new Vector3(24f, 13.5f, 0.12f), new Vector3(0f, 6.75f, 12.9f), Quaternion.identity, GlowMaterial(wallViolet));
+            // 出生点前两块掩体的迎脸补一点暖灰洗光,避免画面下缘整块近黑。
+            var coverWash = new Color(0.26f, 0.22f, 0.33f);
+            Box("Cover Wash W", _root.transform, new Vector3(2.3f, 1.05f, 0.05f), new Vector3(-2.5f, 0.6f, -10.28f), Quaternion.identity, GlowMaterial(coverWash));
+            Box("Cover Wash E", _root.transform, new Vector3(2.3f, 1.05f, 0.05f), new Vector3(2.5f, 0.6f, -10.28f), Quaternion.identity, GlowMaterial(coverWash));
+
+            // 彩窗:后墙玫瑰大窗 + 两侧高窗,分格自发光,确保画面里能辨认出彩色玻璃。
+            BuildChoirRose(new Vector3(0f, 3.15f, 10.12f), 1.25f);
+            BuildChoirLancet(new Vector3(-3.9f, 2.9f, 10.12f), 180f, new[] { "ruby", "amber" });
+            BuildChoirLancet(new Vector3(3.9f, 2.9f, 10.12f), 180f, new[] { "azure", "violet" });
+            BuildChoirLancet(new Vector3(-12.86f, 3.1f, -5.5f), 90f, new[] { "ruby", "violet" });
+            BuildChoirLancet(new Vector3(-12.86f, 3.1f, 3.5f), 90f, new[] { "amber", "emerald" });
+            BuildChoirLancet(new Vector3(12.86f, 3.1f, -5f), -90f, new[] { "azure", "emerald" });
+            BuildChoirLancet(new Vector3(12.86f, 3.1f, 3f), -90f, new[] { "azure", "gold" });
+        }
+
+        /// <summary>唱诗席后墙的大玫瑰窗:外框铅条 + 十二瓣多色玻璃 + 金色心。</summary>
+        private void BuildChoirRose(Vector3 position, float radius)
+        {
+            var root = new GameObject("Choir Rose Window");
+            root.transform.SetParent(_root.transform, false);
+            root.transform.localPosition = position;
+            root.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            _owned.Add(root);
+
+            var frame = radius * 2f + 0.24f;
+            Box("Frame Top", root.transform, new Vector3(frame, 0.14f, 0.12f), new Vector3(0f, radius + 0.05f, 0.04f), Quaternion.identity, _lead);
+            Box("Frame Bottom", root.transform, new Vector3(frame, 0.14f, 0.12f), new Vector3(0f, -(radius + 0.05f), 0.04f), Quaternion.identity, _lead);
+            Box("Frame Left", root.transform, new Vector3(0.14f, frame, 0.12f), new Vector3(-(radius + 0.05f), 0f, 0.04f), Quaternion.identity, _lead);
+            Box("Frame Right", root.transform, new Vector3(0.14f, frame, 0.12f), new Vector3(radius + 0.05f, 0f, 0.04f), Quaternion.identity, _lead);
+
+            var colors = new[] { "violet", "ruby", "amber", "azure", "emerald" };
+            const int petals = 12;
+            for (var i = 0; i < petals; i++)
+            {
+                var angle = 360f / petals * i;
+                var radians = angle * Mathf.Deg2Rad;
+                var x = Mathf.Sin(radians) * radius * 0.62f;
+                var y = Mathf.Cos(radians) * radius * 0.62f;
+                var color = StainedGlassLayouts.ColorOf(colors[i % colors.Length]);
+                Box($"Petal {i}", root.transform, new Vector3(radius * 0.44f, radius * 0.54f, 0.06f),
+                    new Vector3(x, y, 0.06f), Quaternion.Euler(0f, 0f, -angle), PaneMaterial(Tint(color, 0.88f), 0.84f));
+                Box($"Rim {i}", root.transform, new Vector3(radius * 0.22f, radius * 0.16f, 0.1f),
+                    new Vector3(Mathf.Sin(radians) * radius * 0.94f, Mathf.Cos(radians) * radius * 0.94f, 0.07f),
+                    Quaternion.Euler(0f, 0f, -angle), _lead);
+            }
+
+            Box("Rose Heart", root.transform, new Vector3(radius * 0.48f, radius * 0.48f, 0.08f),
+                new Vector3(0f, 0f, 0.08f), Quaternion.Euler(0f, 0f, 45f), PaneMaterial(StainedGlassLayouts.ColorOf("gold"), 0.92f));
+        }
+
+        /// <summary>唱诗席侧墙高窗:铅条框 + 两种颜色交替分格的自发光彩绘玻璃。</summary>
+        private void BuildChoirLancet(Vector3 position, float yaw, string[] palette)
+        {
+            const float width = 1.6f;
+            const float height = 2.7f;
+            const int cols = 2;
+            const int rows = 3;
+            var root = new GameObject("Choir Lancet Window");
+            root.transform.SetParent(_root.transform, false);
+            root.transform.localPosition = position;
+            root.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+            _owned.Add(root);
+
+            Box("Post L", root.transform, new Vector3(0.14f, height + 0.3f, 0.14f), new Vector3(-(width / 2f + 0.07f), 0f, 0.04f), Quaternion.identity, _lead);
+            Box("Post R", root.transform, new Vector3(0.14f, height + 0.3f, 0.14f), new Vector3(width / 2f + 0.07f, 0f, 0.04f), Quaternion.identity, _lead);
+            Box("Lintel", root.transform, new Vector3(width + 0.4f, 0.16f, 0.16f), new Vector3(0f, height / 2f + 0.08f, 0.04f), Quaternion.identity, _lead);
+            Box("Sill", root.transform, new Vector3(width + 0.4f, 0.18f, 0.2f), new Vector3(0f, -(height / 2f + 0.09f), 0.04f), Quaternion.identity, _lead);
+
+            var innerWidth = width - 0.06f;
+            var innerHeight = height - 0.06f;
+            var cellWidth = innerWidth / cols;
+            var cellHeight = innerHeight / rows;
+            for (var row = 0; row < rows; row++)
+            {
+                for (var col = 0; col < cols; col++)
                 {
-                    Box("Nave Glow", _root.transform, new Vector3(4f, 0.04f, 4f), patch, Quaternion.identity, GlowMaterial(floor));
+                    var x = -innerWidth / 2f + cellWidth * (col + 0.5f);
+                    var y = -innerHeight / 2f + cellHeight * (row + 0.5f);
+                    var color = StainedGlassLayouts.ColorOf(palette[(row + col) % palette.Length]);
+                    Box($"Pane {row}-{col}", root.transform, new Vector3(cellWidth - 0.08f, cellHeight - 0.08f, 0.05f),
+                        new Vector3(x, y, 0.06f), Quaternion.identity, PaneMaterial(Tint(color, 0.9f), 0.8f));
                 }
+            }
+
+            for (var strip = 1; strip < cols; strip++)
+            {
+                Box($"Mullion {strip}", root.transform, new Vector3(0.06f, innerHeight, 0.1f),
+                    new Vector3(-innerWidth / 2f + cellWidth * strip, 0f, 0.07f), Quaternion.identity, _lead);
+            }
+
+            for (var strip = 1; strip < rows; strip++)
+            {
+                Box($"Transom {strip}", root.transform, new Vector3(innerWidth, 0.06f, 0.1f),
+                    new Vector3(0f, -innerHeight / 2f + cellHeight * strip, 0.07f), Quaternion.identity, _lead);
             }
         }
 

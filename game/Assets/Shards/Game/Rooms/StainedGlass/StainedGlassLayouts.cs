@@ -19,7 +19,8 @@ namespace Shards.Game.Rooms
 
     /// <summary>
     /// 本世界专属的模板与夹具来源:布局放 StreamingAssets/StainedGlass/rooms,夹具放 fixtures。
-    /// 不注册进共享的田园模板池,也不改共享清单;整合时把 rooms/*.json 拷进 Crossing/rooms 即可被样局目录读到。
+    /// 不注册进共享的田园模板池,也不改共享清单;玻璃六图只保留这一份,共享 Crossing/rooms 不携带副本,
+    /// BindCrossing 与样局测试经本类的 Source 读取。
     /// </summary>
     public static class StainedGlassLayouts
     {
