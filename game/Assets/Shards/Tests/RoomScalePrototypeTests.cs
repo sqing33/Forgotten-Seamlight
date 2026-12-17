@@ -53,9 +53,12 @@ namespace Shards.Tests
             {
                 var layout = ((LayoutRoomTemplate)item).Layout;
                 var raw = RoomTestSupport.LoadLayout(item.Id);
-                if (item.Id == Orchard)
+                // 白名单模板(果园与水彩三张战斗房)按配置比例放大，其余保持 1:1。
+                var expected = Bootstrap.Tuning.Rooms.Scale.FactorFor(item.Id);
+                if (expected > 1f)
                 {
-                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor));
+                    Assert.That(layout.ScaleFactor, Is.EqualTo(expected), item.Id + " 在白名单里应按配置比例放大。");
+                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * expected));
                     Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count));
                     Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count));
                     continue;

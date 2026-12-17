@@ -61,6 +61,9 @@ namespace Shards.Tests
             "ukiyo.ots.combat.reefshore",
             "ukiyo.ots.combat.tideterminate",
             "ukiyo.ots.rest.teahouse",
+            "watercolor.ots.combat.lotuswalk",
+            "watercolor.ots.combat.rainpark",
+            "watercolor.ots.combat.teahill",
         };
 
         private RoomBuildConfig Config => Bootstrap.Tuning.Rooms;

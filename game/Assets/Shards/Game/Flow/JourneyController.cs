@@ -54,6 +54,7 @@ namespace Shards.Game.Flow
         ComicWorld _comic;
         ClayWorld _clay;
         DunhuangWorld _dunhuang;
+        WatercolorWorld _watercolor;
         StainedGlassWorld _glass;
         RunMarket _market;
         TradeVisit _visit;
@@ -756,6 +757,8 @@ namespace Shards.Game.Flow
                     ReleaseRoom();
                     if (plan.WorldId == "world.cyberpunk")
                         _boot.Rendering.Style.SetProfile(CyberpunkStyles.Profile);
+                    else if (plan.WorldId == "world.watercolor")
+                        _boot.Rendering.Style.SetProfile(WatercolorStyles.Profile);
                     Room = template.Build(new RoomBuildContext
                     {
                         Config = _boot.Tuning.Rooms, Parent = _boot.transform, Style = ResolveStyle,
@@ -800,6 +803,7 @@ namespace Shards.Game.Flow
                     {
                         _dunhuang = new DunhuangWorld(_boot, Room, Player);
                     }
+                    else if (plan.WorldId == "world.watercolor") _watercolor = new WatercolorWorld(_boot, Room, plan.Seed);
                     else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
                     else
                     {
@@ -1268,6 +1272,7 @@ namespace Shards.Game.Flow
                 _comic?.Tick(dt);
                 _clay?.Tick(dt);
                 _dunhuang?.Tick(dt);
+                _watercolor?.Tick(dt);
                 _glass?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
@@ -1332,6 +1337,12 @@ namespace Shards.Game.Flow
             _clay = null;
             _dunhuang?.Dispose();
             _dunhuang = null;
+            if (_watercolor != null)
+            {
+                _watercolor.Dispose();
+                _watercolor = null;
+                _boot.Rendering.Style.SetProfile(WorldStyles.CreatePastoral());
+            }
             _glass?.Dispose();
             _glass = null;
             if (_wind != null)
