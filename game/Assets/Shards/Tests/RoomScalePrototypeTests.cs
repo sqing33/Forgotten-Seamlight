@@ -53,9 +53,10 @@ namespace Shards.Tests
             {
                 var layout = ((LayoutRoomTemplate)item).Layout;
                 var raw = RoomTestSupport.LoadLayout(item.Id);
-                if (item.Id == Orchard)
+                if (Bootstrap.Tuning.Rooms.Scale.FactorFor(item.Id) > 1f)
                 {
-                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor));
+                    Assert.That(layout.ScaleFactor, Is.EqualTo(Bootstrap.Tuning.Rooms.Scale.Factor), item.Id + " 应在比例白名单里按因子放大。");
+                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Bootstrap.Tuning.Rooms.Scale.Factor), item.Id + " 应铺满比例因子。");
                     Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count));
                     Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count));
                     continue;
