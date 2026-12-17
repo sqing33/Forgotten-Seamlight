@@ -1,14 +1,17 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 43304)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 8060)
-VBCSCompiler prewarm took 7.37 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 48124)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 38020)
+VBCSCompiler prewarm took 4.03 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T19:01:32.9101434Z"
 Built from '6000.7/respin/6000.7.0f1-b7846be941b4' branch; Version is '6000.7.0f1 (ea2b73bb28cf) revision 15346547'; Using compiler version '195136248'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-sqing doesn't exist
 OS: 'Windows 11  (10.0.28000) Professional' Language: 'zh' Physical Memory: 15635 MB
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-17T19:01:32Z
+Date: 2026-12-17T19:05:48Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 9500)
+Starting IPC server.
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-sqing, press Ctrl-C to exit.
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe
@@ -66,31 +69,35 @@ C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-c40493e5/game
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
 Logging is directed to a specific file, skipping project log.
-Player connection [21092]  Target information:
+Player connection [19024]  Target information:
 
-Player connection [21092]  * "[IP] 192.168.1.101 [Port] 55504 [Flags] 2 [Guid] 1204616146 [EditorId] 1204616146 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [19024]  * "[IP] 192.168.1.101 [Port] 55504 [Flags] 2 [Guid] 2824139860 [EditorId] 2824139860 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [21092]  * "[IP] 172.30.144.1 [Port] 55504 [Flags] 2 [Guid] 1204616146 [EditorId] 1204616146 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [19024]  * "[IP] 172.30.144.1 [Port] 55504 [Flags] 2 [Guid] 2824139860 [EditorId] 2824139860 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [21092]  * "[IP] 169.254.83.107 [Port] 55504 [Flags] 2 [Guid] 1204616146 [EditorId] 1204616146 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [19024]  * "[IP] 169.254.83.107 [Port] 55504 [Flags] 2 [Guid] 2824139860 [EditorId] 2824139860 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [21092]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 1204616146 [EditorId] 1204616146 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [19024]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 2824139860 [EditorId] 2824139860 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [21092] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [21092] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [19024] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [19024] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 40880, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T19:05:49.0636851Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 9500, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
+[Package Manager] Connected to IPC stream "Upm-6736" after 0.2 seconds.
+[Licensing::Module] Licensing is not yet initialized.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.19.0+4cc3dda
-  Session Id:              7c595cade71c465ebb50f7199682d099
-  Correlation Id:          a90398f432ae66e61d512d851e5050b1
-  External correlation Id: 2322744002539288334
+  Session Id:              bb0fea0b82a44f8f99e21b8d3c228695
+  Correlation Id:          85677419fb28ab9207a7eeb35e94639a
+  External correlation Id: 5256533770526278426
   Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T19:01:32.9471619Z"
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.10s, validation: 0.20s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T19:05:49.3011772Z"
+[Licensing::Module] Connected to LicensingClient (PId: 9500, launch time: 0.00, total connection time: 0.34s)
 [Licensing::Module] Error: Access token is unavailable; failed to update
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Module] License group:
@@ -99,8 +106,8 @@ Input System module state changed to: Initialized.
   Type: Assigned
   Expiration: Unlimited
 [Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
-[Licensing::Module] Licensing Background thread has ended after 0.04s
-[Package Manager] Connected to IPC stream "Upm-18708" after 0.2 seconds.
+[Licensing::Module] Licensing Background thread has ended after 0.34s
+[Licensing::Module] Licensing is initialized (took 0.07s).
 [Licensing::Client] Successfully resolved entitlement details
 Library Redirect Path: Library/
 Initialising UDS system complete:
@@ -137,7 +144,7 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Managed
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56708
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56736
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
@@ -145,7 +152,7 @@ Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001387 seconds.
+Registered in 0.001564 seconds.
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 [MODES] Loading mode Default (0) for mode-current-id-Shards
@@ -154,25 +161,25 @@ Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.590 seconds
-Domain Reload Profiling: 1133ms
-	BeginReloadAssembly (114ms)
-		CreateAndSetChildDomain (14ms)
-	RebuildCommonClasses (4ms)
-	RebuildNativeTypeToScriptingClass (10ms)
-	initialDomainReloadingComplete (58ms)
-	LoadAllAssembliesAndSetupDomain (358ms)
-		LoadAssemblies (98ms)
-		TypeCache.Refresh (187ms)
-			TypeCache.ScanAssembly (174ms)
+- Finished resetting the current domain, in  0.593 seconds
+Domain Reload Profiling: 1116ms
+	BeginReloadAssembly (112ms)
+		CreateAndSetChildDomain (11ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (49ms)
+	LoadAllAssembliesAndSetupDomain (349ms)
+		LoadAssemblies (99ms)
+		TypeCache.Refresh (167ms)
+			TypeCache.ScanAssembly (155ms)
 		AnalyzeDomain (1ms)
-	FinalizeReload (590ms)
+	FinalizeReload (594ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (168ms)
-			ProcessInitializeOnLoadAttributes (45ms)
-			ProcessInitializeOnLoadMethodAttributes (120ms)
-	Serialization: 35ms
-		Read: 35ms, 3650380 bytes
+			BeforeProcessingInitializeOnLoad (178ms)
+			ProcessInitializeOnLoadAttributes (43ms)
+			ProcessInitializeOnLoadMethodAttributes (105ms)
+	Serialization: 34ms
+		Read: 34ms, 3650380 bytes
 		Write: 0ms, 0 bytes
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
@@ -250,156 +257,13 @@ Application.AssetDatabase Initial Refresh Start
 [Subsystems] No new subsystems found in resolved package list.
 [Package Manager] Done registering packages in 0.01 seconds
 Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
-[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
 Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-c40493e5/game
 DisplayProgressbar: Compiling Scripts
-ExitCode: 0 Duration: 3s186ms
-[479/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-[823/827    2s] Csc Library/Bee/artifacts/1900b0aE.dag/Shards.Tests.dll (+2 others)
-Assets\Shards\Tests\PixelWorldTests.cs(16,32): warning CS0108: 'PixelWorldTests.Planar(Vector3)' hides inherited member 'GameplayTestBase.Planar(Vector3)'. Use the new keyword if hiding was intended.
-
-Assets\Shards\Tests\ClayWorldTests.cs(169,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-
-Assets\Shards\Tests\ClayWorldTests.cs(169,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-
-Assets\Shards\Tests\ClayWorldTests.cs(206,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-
-Assets\Shards\Tests\ClayWorldTests.cs(206,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-
-Assets\Shards\Tests\ClayWorldTests.cs(262,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-
-Assets\Shards\Tests\ClayWorldTests.cs(262,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-
-Assets\Shards\Tests\ClayWorldTests.cs(265,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-
-Assets\Shards\Tests\ClayWorldTests.cs(265,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-
-Assets\Shards\Tests\PixelPlaytestTests.cs(51,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-
-Assets\Shards\Tests\PixelPlaytestTests.cs(51,39): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-
-Assets\Shards\Tests\PaperCutWorldTests.cs(184,27): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Tests\PixelPlaytestTests.cs(395,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-
-Assets\Shards\Tests\PixelPlaytestTests.cs(395,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-
-Assets\Shards\Tests\JourneyCrossingTests.cs(692,106): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-
-Assets\Shards\Tests\JourneyCrossingTests.cs(692,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-
-Assets\Shards\Tests\TestUserDataFixture.cs(16,21): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _directory.
-
-Assets\Shards\Tests\TestUserDataFixture.cs(18,27): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\StainedGlassLayoutTests.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: AllIds.
-
-Assets\Shards\Tests\StainedGlassLayoutTests.cs(21,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\BlueprintLayoutTests.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: RawSizes, WallHeights.
-
-Assets\Shards\Tests\BlueprintLayoutTests.cs(15,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\BlueprintLayoutTests.cs(22,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\UiInputPump.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _update, _always.
-
-Assets\Shards\Tests\UiInputPump.cs(28,35): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\UiInputPump.cs(29,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\ShadowPlayJourneyTests.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
-
-Assets\Shards\Tests\ShadowPlayJourneyTests.cs(28,78): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\PorcelainLayoutTests.cs(16,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseSizes.
-
-Assets\Shards\Tests\PorcelainLayoutTests.cs(25,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\BlueprintWorldTests.cs(28,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: ScaledSizes, WallHeights, Themes.
-
-Assets\Shards\Tests\BlueprintWorldTests.cs(30,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\BlueprintWorldTests.cs(37,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\BlueprintWorldTests.cs(44,80): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\SaveRecoveryTests.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
-
-Assets\Shards\Tests\SaveRecoveryTests.cs(39,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\ChalkboardLayoutTests.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Maps.
-
-Assets\Shards\Tests\ChalkboardLayoutTests.cs(17,120): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\JourneyCrossingTests.cs(32,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _storyTable, GlassLocalization.
-
-Assets\Shards\Tests\JourneyCrossingTests.cs(41,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\JourneyCrossingTests.cs(47,60): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\ShadowPlayWorldTests.cs(31,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
-
-Assets\Shards\Tests\ShadowPlayWorldTests.cs(35,96): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\UiInputPump.cs(63,28): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
-[824/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Tests.dll (+pdb)
-Processing assembly Library/Bee/artifacts/1900b0aE.dag/Shards.Tests.dll, with 155 defines and 303 references
-
-processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
-
-1 processor(s) skipped this assembly
-
-running Unity.Jobs.CodeGen.JobsILPostProcessor
-[825/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Tests.pdb
-[826/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Tests.dll
-*** Tundra build success (3.15 seconds), 5 items updated, 827 evaluated
-Assets\Shards\Tests\PixelWorldTests.cs(16,32): warning CS0108: 'PixelWorldTests.Planar(Vector3)' hides inherited member 'GameplayTestBase.Planar(Vector3)'. Use the new keyword if hiding was intended.
-Assets\Shards\Tests\ClayWorldTests.cs(169,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-Assets\Shards\Tests\ClayWorldTests.cs(169,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-Assets\Shards\Tests\ClayWorldTests.cs(206,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-Assets\Shards\Tests\ClayWorldTests.cs(206,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-Assets\Shards\Tests\ClayWorldTests.cs(262,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-Assets\Shards\Tests\ClayWorldTests.cs(262,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-Assets\Shards\Tests\ClayWorldTests.cs(265,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-Assets\Shards\Tests\ClayWorldTests.cs(265,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-Assets\Shards\Tests\PixelPlaytestTests.cs(51,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-Assets\Shards\Tests\PixelPlaytestTests.cs(51,39): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-Assets\Shards\Tests\PaperCutWorldTests.cs(184,27): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Tests\PixelPlaytestTests.cs(395,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-Assets\Shards\Tests\PixelPlaytestTests.cs(395,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-Assets\Shards\Tests\JourneyCrossingTests.cs(692,106): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
-Assets\Shards\Tests\JourneyCrossingTests.cs(692,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
-Assets\Shards\Tests\TestUserDataFixture.cs(16,21): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _directory.
-Assets\Shards\Tests\TestUserDataFixture.cs(18,27): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\StainedGlassLayoutTests.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: AllIds.
-Assets\Shards\Tests\StainedGlassLayoutTests.cs(21,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\BlueprintLayoutTests.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: RawSizes, WallHeights.
-Assets\Shards\Tests\BlueprintLayoutTests.cs(15,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\BlueprintLayoutTests.cs(22,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\UiInputPump.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _update, _always.
-Assets\Shards\Tests\UiInputPump.cs(28,35): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\UiInputPump.cs(29,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\ShadowPlayJourneyTests.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
-Assets\Shards\Tests\ShadowPlayJourneyTests.cs(28,78): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\PorcelainLayoutTests.cs(16,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseSizes.
-Assets\Shards\Tests\PorcelainLayoutTests.cs(25,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\BlueprintWorldTests.cs(28,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: ScaledSizes, WallHeights, Themes.
-Assets\Shards\Tests\BlueprintWorldTests.cs(30,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\BlueprintWorldTests.cs(37,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\BlueprintWorldTests.cs(44,80): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\SaveRecoveryTests.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
-Assets\Shards\Tests\SaveRecoveryTests.cs(39,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\ChalkboardLayoutTests.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Maps.
-Assets\Shards\Tests\ChalkboardLayoutTests.cs(17,120): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\JourneyCrossingTests.cs(32,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _storyTable, GlassLocalization.
-Assets\Shards\Tests\JourneyCrossingTests.cs(41,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\JourneyCrossingTests.cs(47,60): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\ShadowPlayWorldTests.cs(31,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
-Assets\Shards\Tests\ShadowPlayWorldTests.cs(35,96): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\UiInputPump.cs(63,28): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
-AssetDatabase: script compilation time: 3.539510s
+ExitCode: 0 Duration: 0s209ms
+[646/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.19 seconds), 1 items updated, 827 evaluated
+AssetDatabase: script compilation time: 0.559091s
 Begin MonoManager ReloadAssembly
 Symbol file LoadedFromMemory is not a mono symbol file
 Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
@@ -439,129 +303,100 @@ Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  1.627 seconds
-Domain Reload Profiling: 2778ms
-	BeginReloadAssembly (285ms)
+- Finished resetting the current domain, in  0.891 seconds
+Domain Reload Profiling: 1875ms
+	BeginReloadAssembly (323ms)
 		DisableScriptedObjects (13ms)
-		CreateAndSetChildDomain (140ms)
-	RebuildCommonClasses (6ms)
-	RebuildNativeTypeToScriptingClass (8ms)
-	initialDomainReloadingComplete (50ms)
-	LoadAllAssembliesAndSetupDomain (800ms)
-		LoadAssemblies (517ms)
-		TypeCache.Refresh (93ms)
-			TypeCache.ScanAssembly (81ms)
-		AnalyzeDomain (38ms)
-			BuildScriptInfoCaches (35ms)
-	FinalizeReload (1628ms)
+		CreateAndSetChildDomain (163ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (64ms)
+	LoadAllAssembliesAndSetupDomain (580ms)
+		LoadAssemblies (272ms)
+		TypeCache.Refresh (158ms)
+			TypeCache.ScanAssembly (146ms)
+		AnalyzeDomain (40ms)
+			BuildScriptInfoCaches (37ms)
+	FinalizeReload (892ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (97ms)
-			ProcessInitializeOnLoadAttributes (339ms)
-			ProcessInitializeOnLoadMethodAttributes (75ms)
-			AfterProcessingInitializeOnLoad (63ms)
+			BeforeProcessingInitializeOnLoad (78ms)
+			ProcessInitializeOnLoadAttributes (172ms)
+			ProcessInitializeOnLoadMethodAttributes (57ms)
+			AfterProcessingInitializeOnLoad (5ms)
 		AwakeInstancesAfterBackupRestoration (16ms)
-	Serialization: 713ms
-		Read: 684ms, 9647935 bytes
-		Write: 29ms, 161791 bytes
+	Serialization: 215ms
+		Read: 183ms, 9647935 bytes
+		Write: 31ms, 161791 bytes
 Starting new worker id: 0 with log in C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-c40493e5/game/Logs/AssetImportWorkerHW0.log
 
-Asset Pipeline Refresh (id=698f75f1044c0f8409233855dd303e92): Total: 8.351 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=98bb6512266333343a568ab01db20846): Total: 3.060 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=3467 ms
-		Asset DB Callback time: managed=126 ms, native=30 ms
-		Scripting: domain reloads=1, domain reload time=1185 ms, compile time=3541 ms, other=0 ms
-		Serialization: total=723.256 ms / 9758.5 KB (read=686.137 ms / 9567.2 KB, write=37.119 ms / 191.3 KB)
+		Asset DB Process Time: managed=0 ms, native=1427 ms
+		Asset DB Callback time: managed=42 ms, native=8 ms
+		Scripting: domain reloads=1, domain reload time=1020 ms, compile time=561 ms, other=0 ms
+		Serialization: total=224.976 ms / 9758.5 KB (read=186.081 ms / 9567.2 KB, write=38.895 ms / 191.3 KB)
 		Project Asset Count: scripts=1097, non-scripts=2200
-		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 22.705ms
-	ApplyChangesToAssetFolders: 0.700ms
-	Scan: 676.880ms
-	Collect global state as custom dependencies: 33.063ms
-	OnSourceAssetsModified: 0.507ms
-	CategorizeScriptCompilationAssets: 37.378ms
-	ProcessAssetsWithTransientArtifactChanges: 53.468ms
-	CategorizeAssets: 112.919ms
-	CompileScripts: 3541.334ms
-	ImportOutOfDateAssets: 1653.102ms (1631.040ms without children)
-		UnloadImportedAssets: 1.687ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.406ms
-		ImportSchedulerStart: 19.929ms
-	PostProcessAllAssets: 127.750ms
-		VCAutoAddAssetPostprocess 0.744ms
-		XRBuildSystem.XRAssetImported 0.133ms
-		PostProcessCallbackCreateDeferredMaterials 0.052ms
-		MonoPostProcessAllAssets: 126.165ms
-			AssetPostprocessor.OnPostprocessAllAssets 58.411ms
-			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 13.710ms
-			SyncVS.PostprocessSyncProject 13.153ms
-			StyleCatalogPostProcessor.OnPostprocessAllAssets 13.066ms
-			BuilderAssetPostprocessor.OnPostprocessAllAssets 5.567ms
-			AssetChangedListener.OnPostprocessAllAssets 1.390ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 1.291ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.269ms
-			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.217ms
-			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.020ms
-			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.523ms
-			MaterialPostprocessor.OnPostprocessAllAssets 0.481ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.453ms
-			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.410ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.325ms
-			TextAssetPostProcessor.OnPostprocessAllAssets 0.324ms
-			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.321ms
-			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.308ms
-			PostProcessor.OnPostprocessAllAssets 0.286ms
-			CinemachineSettings.OnPostprocessAllAssets 0.269ms
-			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.249ms
-			AudioMixerPostprocessor.OnPostprocessAllAssets 0.249ms
-			AssetEvents.OnPostprocessAllAssets 0.237ms
-			Postprocessor.OnPostprocessAllAssets 0.230ms
-			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.200ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.197ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.189ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.185ms
-			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.177ms
-			DomainReloadProcessor.OnPostprocessAllAssets 0.169ms
-			ConfigAssetsTracker.OnPostprocessAllAssets 0.149ms
-			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.131ms
-			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.107ms
-			SpeedTreePostProcessor.OnPostprocessAllAssets 0.104ms
-			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.094ms
-			SamplePostprocessor.OnPostprocessAllAssets 0.090ms
-			ThemePostprocessor.OnPostprocessAllAssets 0.088ms
-			AudioContainerPostProcessor.OnPostprocessAllAssets 0.086ms
-	PostAssetChangesProfiler: 7.798ms
-	UnloadStreamsBegin: 0.934ms
-	PersistCurrentRevisions: 0.071ms
-	GenerateScriptTypeHashes: 1.696ms
-	GenerateScriptTypeSerializationHashes: 2.998ms
-	Untracked: 2078.315ms
+	InvokePackagesCallback: 9.880ms
+	ApplyChangesToAssetFolders: 0.591ms
+	Scan: 223.735ms
+	Collect global state as custom dependencies: 14.687ms
+	CategorizeScriptCompilationAssets: 20.628ms
+	ProcessAssetsWithTransientArtifactChanges: 45.977ms
+	CategorizeAssets: 41.472ms
+	CompileScripts: 560.727ms
+	ImportOutOfDateAssets: 900.856ms (894.651ms without children)
+		UnloadImportedAssets: 0.890ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.453ms
+		ImportSchedulerStart: 4.820ms
+	PostProcessAllAssets: 42.500ms
+		MonoPostProcessAllAssets: 42.417ms
+			SyncVS.PostprocessSyncProject 16.886ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 12.679ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.270ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.127ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.469ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.377ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.370ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.314ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.226ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.210ms
+			CinemachineSettings.OnPostprocessAllAssets 0.202ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.169ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.153ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.127ms
+	UnloadStreamsBegin: 1.044ms
+	PersistCurrentRevisions: 0.085ms
+	GenerateScriptTypeHashes: 1.349ms
+	GenerateScriptTypeSerializationHashes: 2.782ms
+	Untracked: 1194.358ms
 
 Application.AssetDatabase Initial Refresh End
-Launched and connected shader compiler UnityShaderCompiler.exe after 0.06 seconds
-Scanning for USB devices : 2.619ms
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 2.783ms
 Initializing Unity extensions:
 Unloading 75 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4724 unused Assets / (10.9 MB). Loaded Objects now: 5738.
-Memory consumption went from 389.9 MB to 379.0 MB.
-Total: 12.419200 ms (FindLiveObjects: 1.109600 ms CreateObjectMapping: 0.335200 ms MarkObjects: 6.434900 ms  DeleteObjects: 4.038300 ms)
+Unloading 4724 unused Assets / (11.0 MB). Loaded Objects now: 5738.
+Memory consumption went from 365.3 MB to 354.3 MB.
+Total: 12.248000 ms (FindLiveObjects: 0.793900 ms CreateObjectMapping: 0.355100 ms MarkObjects: 6.362500 ms  DeleteObjects: 4.526400 ms)
 
-Serialization during EditorStartup: 798.19 ms / 23338.3 KB (read 761.07 ms / 23147.0 KB, write 37.12 ms / 191.3 KB)
-	DomainReload: 749.14 ms / 13144.6 KB (read 719.54 ms / 12986.6 KB, write 29.60 ms / 158.0 KB)
-[Project] Loading completed in 12.783 seconds
-	Project init time: 				11.881 seconds
+Serialization during EditorStartup: 277.48 ms / 23338.3 KB (read 238.59 ms / 23147.0 KB, write 38.90 ms / 191.3 KB)
+	DomainReload: 250.44 ms / 13144.6 KB (read 218.54 ms / 12986.6 KB, write 31.89 ms / 158.0 KB)
+[Project] Loading completed in 6.013 seconds
+	Project init time: 				5.758 seconds
 		Template init time: 		0.000 seconds
-		Package Manager init time: 		0.202 seconds
-		Asset Database init time: 		0.970 seconds
+		Package Manager init time: 		0.227 seconds
+		Asset Database init time: 		0.390 seconds
 		Global illumination init time: 	0.003 seconds
-		Assemblies load time: 			1.168 seconds
-		Unity extensions init time: 	0.024 seconds
-		Asset Database refresh time: 	8.351 seconds
-	Scene opening time: 			0.103 seconds
-##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797534104999,"processId":18708,"projectLoad":12.782790499999999,"projectInit":11.8807263,"templateInit":0.0,"packageManagerInit":0.2023877,"assetDatabaseInit":0.9696116,"globalIlluminationInit":0.0025139,"assembliesLoad":1.1678042,"unityExtensionsInit":0.0244938,"assetDatabaseRefresh":8.3509361,"sceneOpening":0.1027929}
-##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797534104999,"processId":18708,"editorVersion":"6000.7.0f1 (ea2b73bb28cf)","branch":"6000.7/respin/6000.7.0f1-b7846be941b4","buildType":"Release","platform":"Windows"}
+		Assemblies load time: 			1.153 seconds
+		Unity extensions init time: 	0.009 seconds
+		Asset Database refresh time: 	3.060 seconds
+	Scene opening time: 			0.087 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797534354962,"processId":6736,"projectLoad":6.0133632,"projectInit":5.7576157,"templateInit":0.0,"packageManagerInit":0.2274692,"assetDatabaseInit":0.3899244,"globalIlluminationInit":0.0026642,"assembliesLoad":1.1529588,"unityExtensionsInit":0.0093126,"assetDatabaseRefresh":3.0602003,"sceneOpening":0.0871308}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797534354962,"processId":6736,"editorVersion":"6000.7.0f1 (ea2b73bb28cf)","branch":"6000.7/respin/6000.7.0f1-b7846be941b4","buildType":"Release","platform":"Windows"}
 [Licensing::Client] Successfully resolved entitlement details
 Running tests for ExecutionSettings with details:
 targetPlatform = 
@@ -590,16 +425,16 @@ UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 (Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
 
 [UnityConnectServicesConfig] config is NOT valid, switching to default
-Created GICache directory at C:/Users/13952/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.010s, timestamps: [12.786 - 12.796]
+Created GICache directory at C:/Users/13952/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.012s, timestamps: [6.016 - 6.028]
 [Licensing::Client] Successfully resolved entitlement details
 Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
 Unloading 0 unused Assets / (Unknown). Loaded Objects now: 5893.
-Memory consumption went from 388.0 MB to 388.0 MB.
-Total: 7.593500 ms (FindLiveObjects: 0.322400 ms CreateObjectMapping: 0.100500 ms MarkObjects: 6.984200 ms  DeleteObjects: 0.011700 ms)
+Memory consumption went from 384.9 MB to 384.9 MB.
+Total: 5.866400 ms (FindLiveObjects: 0.227700 ms CreateObjectMapping: 0.069500 ms MarkObjects: 5.420400 ms  DeleteObjects: 0.009900 ms)
 
-Importing 'GUID: 27beaa8af691ac544bcf08c89ad74464 - Path: Assets/InitTestScenee96f0bf8-3673-42a5-96a1-dbff5b6f990e.unity' with importer (DefaultImporter)
-Imported 'GUID: 27beaa8af691ac544bcf08c89ad74464' -> (Import Result ID: 'f8474ff70c8840005b8d8fd4cdcde175') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=8c045960ee9d25141aa4bbaff53b9e8e DependenciesID=058937159170490bf22deb386e60f21a StaticDependenciesID=41625b48ec1437feb92dabe0be0df98c 
-Asset Pipeline Refresh (id=49889e1af824a624083e23c38c25d5f9): Total: 0.064 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: fc5c87f12151941438fe3522f0d288cb - Path: Assets/InitTestScene29a137d1-6b6a-4d6d-b4c1-17d2528a8a87.unity' with importer (DefaultImporter)
+Imported 'GUID: fc5c87f12151941438fe3522f0d288cb' -> (Import Result ID: '01d2fea0aad5186f562773dbb33f80c2') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=2c6f0b628c0ecc0ca023ec4ca3887e77 DependenciesID=39e1fdce794c5bbf7848523fa4664838 StaticDependenciesID=c6d0666561a3857742489d7216617fae 
+Asset Pipeline Refresh (id=79d0e431c065ce74a82c392612fe8027): Total: 0.132 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -618,12 +453,12 @@ UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 Entering Playmode with Reload Domain disabled.
 If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
 Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            1.195 ms
-	Integration:            336.641 ms
+	Deserialize:            1.091 ms
+	Integration:            58.179 ms
 	Integration of assets:  0.002 ms
-	Thread Wait Time:       0.015 ms
-	Total Operation Time:   337.852 ms
-Serialization during EnterPlayMode: 2.21 ms / 25.1 KB (read 2.08 ms / 23.9 KB, write 0.14 ms / 1.2 KB)
+	Thread Wait Time:       0.014 ms
+	Total Operation Time:   59.286 ms
+Serialization during EnterPlayMode: 1.90 ms / 25.1 KB (read 1.76 ms / 23.9 KB, write 0.14 ms / 1.2 KB)
 Worker ready: AssetImportWorkerHW0 0
 [Shards][Ukiyo][Scale] ukiyo.ots.combat.reefshore function=Combat arena=36x30->180x150 covers=6->50 clusters=13 spawns=9->17 ramps=2
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -810,7 +645,7 @@ UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr
 (Filename: Assets/Shards/Tests/UkiyoContentTests.cs Line: 180)
 
 Unloading 42 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.149400 ms
+UnloadTime: 0.143800 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -826,14 +661,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            2.173 ms
-	Integration:            1599.576 ms
+	Deserialize:            2.541 ms
+	Integration:            1600.030 ms
 	Integration of assets:  0.002 ms
-	Thread Wait Time:       7.327 ms
-	Total Operation Time:   1609.078 ms
+	Thread Wait Time:       5.806 ms
+	Total Operation Time:   1608.379 ms
 Unloading 190 unused Assets / (0.6 MB). Loaded Objects now: 6162.
 Memory consumption went from 0.50 GB to 0.50 GB.
-Total: 33.922100 ms (FindLiveObjects: 0.436900 ms CreateObjectMapping: 0.082600 ms MarkObjects: 7.709100 ms  DeleteObjects: 25.501800 ms)
+Total: 10.314600 ms (FindLiveObjects: 0.418200 ms CreateObjectMapping: 0.086900 ms MarkObjects: 8.602600 ms  DeleteObjects: 1.013500 ms)
 
 [Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-harbor-ots-1x.png
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -957,7 +792,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.123700 ms
+UnloadTime: 0.135500 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -973,14 +808,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.310 ms
-	Integration:            1192.803 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       1.738 ms
-	Total Operation Time:   1194.853 ms
-Unloading 26 unused Assets / (231.7 KB). Loaded Objects now: 6546.
+	Deserialize:            7.544 ms
+	Integration:            2026.760 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       1.923 ms
+	Total Operation Time:   2036.229 ms
+Unloading 26 unused Assets / (232.2 KB). Loaded Objects now: 6546.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 19.204600 ms (FindLiveObjects: 0.583900 ms CreateObjectMapping: 0.146800 ms MarkObjects: 17.940700 ms  DeleteObjects: 0.312600 ms)
+Total: 21.526800 ms (FindLiveObjects: 0.501500 ms CreateObjectMapping: 0.207500 ms MarkObjects: 20.376700 ms  DeleteObjects: 0.261600 ms)
 
 [Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-reefshore-ots-1x.png
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1152,7 +987,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.172600 ms
+UnloadTime: 0.136300 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1168,14 +1003,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.524 ms
-	Integration:            1179.254 ms
+	Deserialize:            0.478 ms
+	Integration:            1307.871 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       1.555 ms
-	Total Operation Time:   1181.334 ms
-Unloading 30 unused Assets / (189.6 KB). Loaded Objects now: 6546.
+	Thread Wait Time:       0.855 ms
+	Total Operation Time:   1309.205 ms
+Unloading 30 unused Assets / (189.9 KB). Loaded Objects now: 6546.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 22.147300 ms (FindLiveObjects: 0.446900 ms CreateObjectMapping: 0.198600 ms MarkObjects: 21.104500 ms  DeleteObjects: 0.201000 ms)
+Total: 20.554500 ms (FindLiveObjects: 0.460800 ms CreateObjectMapping: 0.099500 ms MarkObjects: 19.499000 ms  DeleteObjects: 0.267400 ms)
 
 [Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-teahouse-ots-1x.png
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1299,7 +1134,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.148000 ms
+UnloadTime: 0.139500 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1315,14 +1150,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.399 ms
-	Integration:            1139.277 ms
+	Deserialize:            0.467 ms
+	Integration:            1214.528 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       1.274 ms
-	Total Operation Time:   1140.952 ms
-Unloading 30 unused Assets / (195.1 KB). Loaded Objects now: 6546.
+	Thread Wait Time:       0.872 ms
+	Total Operation Time:   1215.868 ms
+Unloading 30 unused Assets / (188.5 KB). Loaded Objects now: 6546.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 15.039700 ms (FindLiveObjects: 0.307700 ms CreateObjectMapping: 0.068700 ms MarkObjects: 14.355400 ms  DeleteObjects: 0.131300 ms)
+Total: 17.748000 ms (FindLiveObjects: 0.418400 ms CreateObjectMapping: 0.080100 ms MarkObjects: 16.899200 ms  DeleteObjects: 0.173800 ms)
 
 [Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-tideterminate-ots-1x.png
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1446,7 +1281,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.094200 ms
+UnloadTime: 0.144900 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1462,14 +1297,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.299 ms
-	Integration:            1124.188 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.376 ms
-	Total Operation Time:   1124.864 ms
-Unloading 30 unused Assets / (197.4 KB). Loaded Objects now: 6546.
+	Deserialize:            0.401 ms
+	Integration:            1225.319 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       11.212 ms
+	Total Operation Time:   1236.933 ms
+Unloading 30 unused Assets / (188.8 KB). Loaded Objects now: 6546.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 15.313900 ms (FindLiveObjects: 0.319900 ms CreateObjectMapping: 0.069800 ms MarkObjects: 14.647100 ms  DeleteObjects: 0.128200 ms)
+Total: 30.605100 ms (FindLiveObjects: 0.925200 ms CreateObjectMapping: 0.176700 ms MarkObjects: 28.996000 ms  DeleteObjects: 0.220300 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1485,7 +1320,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.091400 ms
+UnloadTime: 0.089000 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1501,14 +1336,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.328 ms
-	Integration:            1163.167 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.740 ms
-	Total Operation Time:   1164.236 ms
-Unloading 230 unused Assets / (272.8 KB). Loaded Objects now: 6346.
+	Deserialize:            0.742 ms
+	Integration:            1415.279 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.609 ms
+	Total Operation Time:   1416.631 ms
+Unloading 230 unused Assets / (270.1 KB). Loaded Objects now: 6346.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 17.225500 ms (FindLiveObjects: 0.359000 ms CreateObjectMapping: 0.088700 ms MarkObjects: 16.300800 ms  DeleteObjects: 0.308600 ms)
+Total: 27.719200 ms (FindLiveObjects: 0.616400 ms CreateObjectMapping: 0.168600 ms MarkObjects: 26.279000 ms  DeleteObjects: 0.399800 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1524,7 +1359,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.097600 ms
+UnloadTime: 0.311200 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1540,14 +1375,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.312 ms
-	Integration:            1171.708 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       1.498 ms
-	Total Operation Time:   1173.519 ms
-Unloading 30 unused Assets / (189.9 KB). Loaded Objects now: 6346.
+	Deserialize:            1.029 ms
+	Integration:            1522.286 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       5.535 ms
+	Total Operation Time:   1528.853 ms
+Unloading 30 unused Assets / (187.1 KB). Loaded Objects now: 6346.
 Memory consumption went from 0.54 GB to 0.54 GB.
-Total: 16.911600 ms (FindLiveObjects: 0.345100 ms CreateObjectMapping: 0.081900 ms MarkObjects: 16.164000 ms  DeleteObjects: 0.140100 ms)
+Total: 15.944300 ms (FindLiveObjects: 0.394600 ms CreateObjectMapping: 0.077600 ms MarkObjects: 15.159600 ms  DeleteObjects: 0.165900 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1563,7 +1398,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 10 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.107000 ms
+UnloadTime: 0.260700 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1579,14 +1414,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.310 ms
-	Integration:            1162.474 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       1.101 ms
-	Total Operation Time:   1163.887 ms
-Unloading 31 unused Assets / (219.6 KB). Loaded Objects now: 6546.
+	Deserialize:            0.561 ms
+	Integration:            1369.739 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       1.183 ms
+	Total Operation Time:   1371.484 ms
+Unloading 31 unused Assets / (205.0 KB). Loaded Objects now: 6546.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 15.350900 ms (FindLiveObjects: 0.341500 ms CreateObjectMapping: 0.074000 ms MarkObjects: 14.583400 ms  DeleteObjects: 0.193800 ms)
+Total: 24.516700 ms (FindLiveObjects: 1.170900 ms CreateObjectMapping: 0.326400 ms MarkObjects: 22.526500 ms  DeleteObjects: 0.266200 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1602,7 +1437,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.092700 ms
+UnloadTime: 0.152700 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1618,14 +1453,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.282 ms
-	Integration:            1200.144 ms
+	Deserialize:            0.556 ms
+	Integration:            1580.022 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.794 ms
-	Total Operation Time:   1201.221 ms
-Unloading 30 unused Assets / (183.6 KB). Loaded Objects now: 6546.
+	Thread Wait Time:       1.097 ms
+	Total Operation Time:   1581.677 ms
+Unloading 30 unused Assets / (184.6 KB). Loaded Objects now: 6546.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 20.815700 ms (FindLiveObjects: 0.474500 ms CreateObjectMapping: 0.244600 ms MarkObjects: 19.718000 ms  DeleteObjects: 0.179100 ms)
+Total: 23.237700 ms (FindLiveObjects: 0.624100 ms CreateObjectMapping: 0.173500 ms MarkObjects: 21.968500 ms  DeleteObjects: 0.217800 ms)
 
 [UkiyoDiag] player=(180.00, 0.00, -60.00) hits=South@15.0
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1667,7 +1502,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.092400 ms
+UnloadTime: 0.146300 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1683,14 +1518,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.308 ms
-	Integration:            1205.407 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       1.031 ms
-	Total Operation Time:   1206.746 ms
-Unloading 30 unused Assets / (179.0 KB). Loaded Objects now: 6547.
+	Deserialize:            0.430 ms
+	Integration:            1304.210 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       2.163 ms
+	Total Operation Time:   1306.805 ms
+Unloading 30 unused Assets / (190.9 KB). Loaded Objects now: 6547.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 18.137700 ms (FindLiveObjects: 0.391600 ms CreateObjectMapping: 0.096600 ms MarkObjects: 17.315300 ms  DeleteObjects: 0.155200 ms)
+Total: 23.104000 ms (FindLiveObjects: 0.389400 ms CreateObjectMapping: 0.240500 ms MarkObjects: 22.078300 ms  DeleteObjects: 0.173600 ms)
 
 [Shards][Ukiyo][Scenery] ukiyo.ots.combat.harbor scale=5 foam=14->70 pools=4->111 ripples=12->304 reeds=12->60 clusters=11 midfield=22 total=567 density=0.0138->0.0144 ground=Shards/Watercolor washScale=9
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1810,7 +1645,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.088500 ms
+UnloadTime: 0.107900 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1826,14 +1661,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 395)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.317 ms
-	Integration:            1210.020 ms
+	Deserialize:            0.407 ms
+	Integration:            1465.695 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       1.558 ms
-	Total Operation Time:   1211.896 ms
-Unloading 30 unused Assets / (189.7 KB). Loaded Objects now: 6547.
+	Thread Wait Time:       0.949 ms
+	Total Operation Time:   1467.052 ms
+Unloading 30 unused Assets / (189.5 KB). Loaded Objects now: 6547.
 Memory consumption went from 0.55 GB to 0.55 GB.
-Total: 17.370400 ms (FindLiveObjects: 0.349400 ms CreateObjectMapping: 0.076600 ms MarkObjects: 16.637400 ms  DeleteObjects: 0.142900 ms)
+Total: 18.983300 ms (FindLiveObjects: 0.467300 ms CreateObjectMapping: 0.088000 ms MarkObjects: 18.028400 ms  DeleteObjects: 0.194500 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1852,16 +1687,17 @@ Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
 Saving results to: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\unity\playmode-results.xml
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
 Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            0.739 ms
-	Integration:            14.453 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.013 ms
-	Total Operation Time:   15.205 ms
+	Deserialize:            1.323 ms
+	Integration:            29.633 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.018 ms
+	Total Operation Time:   30.976 ms
 Unloading 2 unused Assets / (5.8 KB). Loaded Objects now: 6244.
 Memory consumption went from 0.54 GB to 0.54 GB.
-Total: 19.677000 ms (FindLiveObjects: 0.516300 ms CreateObjectMapping: 0.093800 ms MarkObjects: 18.290600 ms  DeleteObjects: 0.612200 ms)
+Total: 52.269700 ms (FindLiveObjects: 0.693800 ms CreateObjectMapping: 0.296100 ms MarkObjects: 49.045100 ms  DeleteObjects: 1.776100 ms)
 
-Serialization during ExitPlayMode: 0.54 ms / 1.2 KB (read 0.54 ms / 1.2 KB, write 0.00 ms / 0.0 KB)
+Serialization during ExitPlayMode: 1.29 ms / 1.2 KB (read 1.29 ms / 1.2 KB, write 0.00 ms / 0.0 KB)
+TrimDiskCacheJob: Current cache size 0mb
 Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1880,9 +1716,9 @@ UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
 Unloading 0 unused Assets / (Unknown). Loaded Objects now: 6249.
 Memory consumption went from 0.54 GB to 0.54 GB.
-Total: 14.084900 ms (FindLiveObjects: 0.219000 ms CreateObjectMapping: 0.065100 ms MarkObjects: 13.636700 ms  DeleteObjects: 0.011600 ms)
+Total: 23.149700 ms (FindLiveObjects: 0.338500 ms CreateObjectMapping: 0.131000 ms MarkObjects: 22.380500 ms  DeleteObjects: 0.036200 ms)
 
-Asset Pipeline Refresh (id=9e8d3b5a662886f4f8967f6a00ca1fc1): Total: 0.040 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=7f494574f94c43a499eb56e4b7cd986c): Total: 0.299 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 DisplayProgressbar: Undo
 Test run completed. Exiting with code 0 (Ok). Run completed.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1897,11 +1733,11 @@ UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 
 (Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
 
-MonoPathRemapper: Attempts to remap: 20001; Successful remaps: 468
+MonoPathRemapper: Attempts to remap: 21316; Successful remaps: 468
 Serialized file version minimum: 0, current 26
 Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
-Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: '67b3268b86c9a23586cd9b1c6b333343') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=7ecf74e7ab12366893a691f380c0935e DependenciesID=3b30ef81d7014298667ea1317b2dcb50 StaticDependenciesID=69be15c963d0839bfa16f0c62cd860cd 
-Asset Pipeline Refresh (id=9def7d8450363be4da7ad914abd5d8d5): Total: 0.025 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: '67b3268b86c9a23586cd9b1c6b333343') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=7ecf74e7ab12366893a691f380c0935e DependenciesID=3b30ef81d7014298667ea1317b2dcb50 StaticDependenciesID=69be15c963d0839bfa16f0c62cd860cd 
+Asset Pipeline Refresh (id=74d9a21da9c4fe04c9af38c685d76093): Total: 0.020 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 [Physics::Module] Cleanup current backend.
 [Physics::Module] Id: 0xf2b8ea05
 Input System module state changed to: ShutdownInProgress.
@@ -1916,17 +1752,17 @@ Shut down UDS service system complete
 AcceleratorClientConnectionCallback - disconnected - :0
 Cleanup mono
 CodeReloadManager destroyed
-abort_threads: Failed aborting id: 0000000000009B58, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000006370, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 000000000000AA00, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000007B7C, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 0000000000009B58, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000006370, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 000000000000AA00, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000007B7C, mono_thread_manage will ignore it
 
-debugger-agent: Unable to listen on 5080
+debugger-agent: Unable to listen on 5064
 VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
 Checking for leaked weakptr:
   Found no leaked weakptrs.
 [Package Manager] Server process was shutdown
-##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797534134401,"processId":18708,"allocatedMemory":18126717,"memoryLabels":[{"Default":223520},{"Permanent":15524},{"NewDelete":72063},{"Thread":4205560},{"Manager":1423933},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":101452},{"Material":132},{"GfxDevice":59752},{"Animation":984},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":467080},{"Input":47064},{"JobScheduler":264},{"TextLib":67894},{"Mono":48},{"MonoCode":192},{"ScriptingNativeRuntime":1326600},{"BaseObject":321584},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":16616},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":752726},{"StaticString":3808},{"Utility":2675990},{"Curl":2676},{"PoolAlloc":2584},{"AI":80},{"TypeTree":475203},{"ScriptManager":12384},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8280},{"CloudService":288},{"WebRequest":584},{"VR":53746},{"SceneManager":640},{"Video":208},{"LazyScriptCache":32},{"Tilemap":16},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":72},{"CoreStats":15784},{"Identifiers":7776},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":115995},{"VersionControl":8},{"Undo":939},{"AssetDatabase":5421377},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":43008},{"Upm":1912},{"UpmDiagnostics":8},{"AssetPackage":120},{"AssetCompliance":160},{"DrivenProperties":72},{"HubClient":784},{"LocalIPC":211},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3077},{"Windowing":456},{"Licensing":840},{"AssetReference":32},{"IPCStream":32}]}
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797534395815,"processId":6736,"allocatedMemory":18080759,"memoryLabels":[{"Default":223600},{"Permanent":15524},{"NewDelete":72063},{"Thread":4205560},{"Manager":1423965},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":101452},{"Material":132},{"GfxDevice":59752},{"Animation":984},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":467080},{"Input":47064},{"JobScheduler":264},{"TextLib":67894},{"Mono":48},{"MonoCode":192},{"ScriptingNativeRuntime":1326600},{"BaseObject":321584},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":16616},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":705897},{"StaticString":3808},{"Utility":2675990},{"Curl":2676},{"PoolAlloc":2584},{"AI":80},{"TypeTree":475203},{"ScriptManager":12384},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8280},{"CloudService":288},{"WebRequest":584},{"VR":53746},{"SceneManager":640},{"Video":208},{"LazyScriptCache":32},{"Tilemap":16},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":72},{"CoreStats":15784},{"Identifiers":7776},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":116186},{"VersionControl":8},{"Undo":939},{"AssetDatabase":5421377},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":43008},{"Upm":1912},{"UpmDiagnostics":8},{"AssetPackage":120},{"AssetCompliance":160},{"DrivenProperties":72},{"HubClient":784},{"LocalIPC":211},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3077},{"Windowing":456},{"Licensing":1408},{"AssetReference":32},{"IPCStream":32}]}
