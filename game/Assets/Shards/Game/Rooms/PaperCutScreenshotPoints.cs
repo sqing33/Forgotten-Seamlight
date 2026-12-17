@@ -16,21 +16,56 @@ namespace Shards.Game.Rooms
     /// </summary>
     public static class PaperCutScreenshotPoints
     {
+        // 展示落点按模板的基础尺寸(×1)登记，搭房时按 room.ScaleFactor 等比换算，
+        // 放大 ×5 后纸梭仍落在各自纸层的同一相对位置上。
+        private static readonly Vector3[] FoldgateShowcase =
+        {
+            new Vector3(5f, 0f, -12.5f), new Vector3(8f, 0f, 2f), new Vector3(8f, 0f, 11f),
+        };
+
+        private static readonly Vector3[] KitemarshShowcase =
+        {
+            new Vector3(-11f, 0f, 2f), new Vector3(8f, 0f, 6f), new Vector3(-12f, 0f, -8f),
+        };
+
+        private static readonly Vector3[] ScissorsShowcase =
+        {
+            new Vector3(-10.5f, 0f, 0f), new Vector3(-3f, 0f, 2f), new Vector3(9f, 0f, -5f),
+        };
+
+        private static readonly Vector3[] KitefieldShowcase =
+        {
+            new Vector3(-13f, 0f, -8f), new Vector3(-8f, 0f, 4f), new Vector3(6f, 0f, 4f),
+        };
+
+        /// <summary>某模板的基础尺度展示落点(相对房间原点的水平偏移，高度为 0)；未知模板返回空数组。</summary>
+        public static Vector3[] ShowcaseFor(string templateId)
+        {
+            switch (templateId)
+            {
+                case "papercut.ots.combat.foldgate": return FoldgateShowcase;
+                case "papercut.ots.combat.kitemarsh": return KitemarshShowcase;
+                case "papercut.td2d.combat.scissors": return ScissorsShowcase;
+                case "papercut.td2d.combat.kitefield": return KitefieldShowcase;
+                default: return Array.Empty<Vector3>();
+            }
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
         {
             ScreenshotPoints.Register(new PaperCutRoomPoint("papercut-ots-foldgate", "papercut.ots.combat.foldgate",
                 "三层折纸屏(越肩):南黄、中绿、北紫三张纸,折线纸门与中层纸台,纸梭分布在三张纸上。",
-                new[] { new Vector3(5f, 0f, -12.5f), new Vector3(8f, 0f, 2f), new Vector3(8f, 0f, 11f) }));
+                FoldgateShowcase));
             ScreenshotPoints.Register(new PaperCutRoomPoint("papercut-ots-kitemarsh", "papercut.ots.combat.kitemarsh",
                 "纸鸢泽(越肩):底层大厅、东北与西南两块岛纸,纸门与坡道纸台。",
-                new[] { new Vector3(-11f, 0f, 2f), new Vector3(8f, 0f, 6f), new Vector3(-12f, 0f, -8f) }));
+                KitemarshShowcase));
             ScreenshotPoints.Register(new PaperCutRoomPoint("papercut-td2d-scissors", "papercut.td2d.combat.scissors",
                 "三道剪刀裁(2D 俯视):西中东三条竖纸,错开的纸门与纸窗棂掩体。",
-                new[] { new Vector3(-10.5f, 0f, 0f), new Vector3(-3f, 0f, 2f), new Vector3(9f, 0f, -5f) }));
+                ScissorsShowcase));
             ScreenshotPoints.Register(new PaperCutRoomPoint("papercut-td2d-kitefield", "papercut.td2d.combat.kitefield",
                 "纸鸢畑(2D 俯视):南场大纸,北场被走廊分成西北、东北两张纸。",
-                new[] { new Vector3(-13f, 0f, -8f), new Vector3(-8f, 0f, 4f), new Vector3(6f, 0f, 4f) }));
+                KitefieldShowcase));
         }
 
         private sealed class PaperCutRoomPoint : IScreenshotPoint
@@ -88,9 +123,10 @@ namespace Shards.Game.Rooms
                 player.Weapons.Give("weapon.rifle");
                 boot.Views.Enter(room.ViewMode, room.CreateViewContext(player));
 
+                var roomScale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
                 foreach (var spot in _showcase)
                 {
-                    boot.Enemies.Spawn("enemy.paper_shuttle", room.Origin + spot);
+                    boot.Enemies.Spawn("enemy.paper_shuttle", room.Origin + new Vector3(spot.x * roomScale, spot.y, spot.z * roomScale));
                 }
 
                 // 先让镜头装置落位。

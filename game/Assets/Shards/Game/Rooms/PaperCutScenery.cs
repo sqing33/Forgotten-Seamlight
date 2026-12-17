@@ -29,6 +29,13 @@ namespace Shards.Game.Rooms
         private static readonly Color ShadowInk = new Color32(30, 34, 58, 255);
         private static readonly Color ScrapPaper = new Color32(250, 246, 236, 255);
 
+        // 纸纹走水彩着色器的世界空间三向投影，_WashScale 单位是"米/周期"，不随房间 ×5 放大；
+        // 地面、墙、纸面共用同一米制尺度，放大后纸纹不会被拉粗。
+        internal const float PaperWashScale = 3.5f;
+
+        // 地面剪纸碎屑按面积密度铺：每 80 平方米一片（×5 的 180×150 场地约 338 片），不设硬上限。
+        internal const float ScatterDensityPerSquareMetre = 1f / 80f;
+
         private static readonly Color[] RingColors =
         {
             new Color32(56, 66, 104, 255),
@@ -48,8 +55,11 @@ namespace Shards.Game.Rooms
         private readonly Material _oldSky = RenderSettings.skybox;
         private int _sheetCount;
         private int _scatterCount;
+        private int _skylineCount;
+        private int _gateCount;
+        private int _dressedClusterCount;
 
-        public PaperCutScenery(Room room, Texture grain)
+        public PaperCutScenery(Room room, Texture grain, IReadOnlyList<Vector2> midfieldClusters = null)
         {
             _room = room ?? throw new ArgumentNullException(nameof(room));
             _grain = grain;
@@ -90,9 +100,10 @@ namespace Shards.Game.Rooms
                 var plan = PaperCutLayouts.For(room.TemplateId, roomScale);
                 BuildSheets(plan);
                 BuildFoldRidges();
-                BuildGates(plan, roomScale);
+                BuildGates(plan);
                 BuildSkyline(plan, roomScale);
-                BuildPaperScatter(plan, roomScale);
+                BuildPaperScatter(plan);
+                DressMidfieldClusters(plan, midfieldClusters);
 
                 _sky = new Material(ShardsShaders.WatercolorSky) { name = "Paper Cut Sky" };
                 _owned.Add(_sky);
@@ -117,6 +128,15 @@ namespace Shards.Game.Rooms
         /// <summary>按面积铺出的地面剪纸碎屑数量(测试用)。</summary>
         public int ScatterCount => _scatterCount;
 
+        /// <summary>围墙外三圈剪纸天际线块数(按周长换算，测试用)。</summary>
+        public int SkylineCount => _skylineCount;
+
+        /// <summary>折线上立起的纸门架数量(测试用)。</summary>
+        public int GateCount => _gateCount;
+
+        /// <summary>中场掩体簇旁摆上团花与纸灯柱的簇数(测试用)。</summary>
+        public int DressedClusterCount => _dressedClusterCount;
+
         public Transform Root => _root.transform;
 
         public Material TagMaterial(int layer)
@@ -140,7 +160,7 @@ namespace Shards.Game.Rooms
                 PaperColor = new Color32(246, 240, 224, 255),
                 PaperGrain = grain,
                 PaperShow = 0.1f,
-                WashScale = 3.5f,
+                WashScale = PaperWashScale,
                 WashStrength = washStrength,
                 ShadowTint = new Color(0.72f, 0.74f, 0.86f),
                 EdgeDarken = 0.22f,
@@ -247,7 +267,7 @@ namespace Shards.Game.Rooms
         }
 
         // 纸门:通道两侧的立柱、双横梁与悬挂的菱形剪纸,标记可换层的镂空口子。
-        private void BuildGates(PaperCutLayerPlan plan, float roomScale)
+        private void BuildGates(PaperCutLayerPlan plan)
         {
             if (plan.Passages.Count == 0)
             {
@@ -256,7 +276,6 @@ namespace Shards.Game.Rooms
 
             var gateInk = Paper("Gate Ink", GateInk, Color.Lerp(GateInk, ShadowInk, 0.35f), 0.08f, 0f);
             var gateGold = Paper("Gate Gold", GateGold, Color.Lerp(GateGold, FoldInk, 0.2f), 0.05f, 0f);
-            var scale = roomScale > 0f ? roomScale : 1f;
 
             foreach (var passage in plan.Passages)
             {
@@ -265,13 +284,15 @@ namespace Shards.Game.Rooms
                 gate.transform.localPosition = new Vector3(passage.Position.x, 0f, passage.Position.y);
                 gate.transform.localRotation = Quaternion.Euler(0f, passage.Yaw, 0f);
 
-                // 通道宽已按房间比例换算，门架立柱与横梁同样按角色尺度 ×scale，保持与纸门缺口同高同宽。
-                var half = passage.Width * 0.5f + 0.18f * scale;
-                Cut(gate.transform, "Post L", new Vector3(-half, 1.3f * scale, 0f), new Vector3(0.22f, 2.6f, 0.22f) * scale, Quaternion.identity, gateInk);
-                Cut(gate.transform, "Post R", new Vector3(half, 1.3f * scale, 0f), new Vector3(0.22f, 2.6f, 0.22f) * scale, Quaternion.identity, gateInk);
-                Cut(gate.transform, "Lintel", new Vector3(0f, 2.72f * scale, 0f), new Vector3(passage.Width + 0.9f * scale, 0.26f * scale, 0.4f * scale), Quaternion.identity, gateInk);
-                Cut(gate.transform, "Lintel Low", new Vector3(0f, 2.36f * scale, 0f), new Vector3(passage.Width + 0.4f * scale, 0.16f * scale, 0.3f * scale), Quaternion.identity, gateInk);
-                Cut(gate.transform, "Charm", new Vector3(0f, 1.95f * scale, 0f), new Vector3(0.34f, 0.34f, 0.08f) * scale, Quaternion.Euler(0f, 0f, 45f), gateGold);
+                // 通道位置与宽度已随房间比例换算；折线墙高度不随缩放变化（始终是角色尺度的 2.4 米），
+                // 所以门架只横向跨满缺口，立柱/横梁/菱形剪纸保持基础高度，避免 ×5 下立起 13 米高的巨门。
+                var half = passage.Width * 0.5f + 0.18f;
+                Cut(gate.transform, "Post L", new Vector3(-half, 1.3f, 0f), new Vector3(0.22f, 2.6f, 0.22f), Quaternion.identity, gateInk);
+                Cut(gate.transform, "Post R", new Vector3(half, 1.3f, 0f), new Vector3(0.22f, 2.6f, 0.22f), Quaternion.identity, gateInk);
+                Cut(gate.transform, "Lintel", new Vector3(0f, 2.72f, 0f), new Vector3(passage.Width + 0.9f, 0.26f, 0.4f), Quaternion.identity, gateInk);
+                Cut(gate.transform, "Lintel Low", new Vector3(0f, 2.36f, 0f), new Vector3(passage.Width + 0.4f, 0.16f, 0.3f), Quaternion.identity, gateInk);
+                Cut(gate.transform, "Charm", new Vector3(0f, 1.95f, 0f), new Vector3(0.34f, 0.34f, 0.08f), Quaternion.Euler(0f, 0f, 45f), gateGold);
+                _gateCount++;
             }
         }
 
@@ -319,6 +340,7 @@ namespace Shards.Game.Rooms
                             ? new Vector3(along, 0f, sign * (halfZ + outward))
                             : new Vector3(sign * (halfX + outward), 0f, along);
                         var roll = rng.NextInt(100);
+                        _skylineCount++;
                         if (ring == 2)
                         {
                             Ridge(position, yaw, roll, face, hole, rng);
@@ -344,18 +366,17 @@ namespace Shards.Game.Rooms
             }
         }
 
-        // 地面剪纸碎屑:按面积密度铺在场内（基准 6 片 ×scale²，不设上限），让放大后的场地不显空。
-        private void BuildPaperScatter(PaperCutLayerPlan plan, float roomScale)
+        // 地面剪纸碎屑:按场地面积密度铺满场内（每 80 平方米一片，不设上限），放大后与放大前每平方米密度一致。
+        private void BuildPaperScatter(PaperCutLayerPlan plan)
         {
-            var scale = roomScale > 0f ? roomScale : 1f;
-            var count = RoomScaleDensity.AreaCount(6, scale);
+            var halfX = _room.Bounds.extents.x;
+            var halfZ = _room.Bounds.extents.z;
+            var count = RoomScaleDensity.FromArea(ScatterDensityPerSquareMetre, new Vector2(halfX * 2f, halfZ * 2f));
             if (count <= 0)
             {
                 return;
             }
 
-            var halfX = _room.Bounds.extents.x;
-            var halfZ = _room.Bounds.extents.z;
             var rng = new Rng(unchecked(PaperCutLayouts.SeedOf(_room.TemplateId + ":scatter")));
             var vertices = new List<Vector3>();
             var normals = new List<Vector3>();
@@ -407,6 +428,45 @@ namespace Shards.Game.Rooms
             renderer.sharedMaterial = material;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = true;
+        }
+
+        // 中场纸饰:×5 战斗房由核心层按面积生成若干中场掩体簇(MidfieldClusters)，
+        // 每簇中心铺一枚地面团花、旁侧立一根纸灯柱（角色尺度、无碰撞），把放大后的中场填起来。
+        private void DressMidfieldClusters(PaperCutLayerPlan plan, IReadOnlyList<Vector2> clusters)
+        {
+            if (clusters == null || clusters.Count == 0)
+            {
+                return;
+            }
+
+            var rng = new Rng(unchecked(PaperCutLayouts.SeedOf(_room.TemplateId + ":midfield")));
+            var rosetteInk = Paper("Rosette Ink", FoldInk, Color.Lerp(FoldInk, ShadowInk, 0.25f), 0.08f, 0f);
+            var rosetteGold = Paper("Rosette Gold", GateGold, Color.Lerp(GateGold, FoldInk, 0.2f), 0.05f, 0f);
+            var lanternInk = Paper("Lantern Ink", GateInk, Color.Lerp(GateInk, ShadowInk, 0.35f), 0.08f, 0f);
+            var lanternPaper = Paper("Lantern Paper", StagePaper, Color.Lerp(StagePaper, FoldInk, 0.2f), 0.05f, 0f);
+            var maxLayer = PaperCutLayouts.LayerColors.Length - 1;
+
+            foreach (var cluster in clusters)
+            {
+                var layer = Mathf.Clamp(plan.LayerAtLocal(cluster), 0, maxLayer);
+                var baseY = 0.03f + layer * 0.008f;
+                var rosette = Element("Paper Rosette", new Vector3(cluster.x, 0f, cluster.y), rng.NextFloat(0f, 90f));
+                Cut(rosette.transform, "Petal A", new Vector3(0f, baseY + 0.008f, 0f), new Vector3(1.05f, 0.016f, 1.05f), Quaternion.identity, rosetteInk);
+                Cut(rosette.transform, "Petal B", new Vector3(0f, baseY + 0.014f, 0f), new Vector3(0.72f, 0.016f, 0.72f), Quaternion.Euler(0f, 45f, 0f), rosetteGold);
+                Cut(rosette.transform, "Petal C", new Vector3(0f, baseY + 0.020f, 0f), new Vector3(0.4f, 0.016f, 0.4f), Quaternion.identity, rosetteInk);
+
+                var angle = rng.NextFloat(0f, Mathf.PI * 2f);
+                var spot = cluster + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 2.4f;
+                var spotLayer = Mathf.Clamp(plan.LayerAtLocal(spot), 0, maxLayer);
+                var spotY = 0.03f + spotLayer * 0.008f;
+                var lantern = Element("Paper Lantern", new Vector3(spot.x, 0f, spot.y), rng.NextFloat(0f, 360f));
+                Cut(lantern.transform, "Post", new Vector3(0f, spotY + 1.15f, 0f), new Vector3(0.14f, 2.3f, 0.14f), Quaternion.identity, lanternInk);
+                Cut(lantern.transform, "Arm", new Vector3(0.26f, spotY + 2.24f, 0f), new Vector3(0.52f, 0.08f, 0.08f), Quaternion.identity, lanternInk);
+                Cut(lantern.transform, "Lantern", new Vector3(0.46f, spotY + 1.95f, 0f), new Vector3(0.46f, 0.58f, 0.46f), Quaternion.identity, lanternPaper);
+                Cut(lantern.transform, "Cap", new Vector3(0.46f, spotY + 2.27f, 0f), new Vector3(0.56f, 0.07f, 0.56f), Quaternion.identity, lanternInk);
+                Cut(lantern.transform, "Tassel", new Vector3(0.46f, spotY + 1.54f, 0f), new Vector3(0.07f, 0.24f, 0.07f), Quaternion.identity, rosetteGold);
+                _dressedClusterCount++;
+            }
         }
 
         private GameObject Element(string name, Vector3 position, float yaw)

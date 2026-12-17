@@ -142,6 +142,47 @@ namespace Shards.Tests
         }
 
         [Test]
+        public void PapercutTemplates_ScaledX5_PassValidationAndFollowCoreScale()
+        {
+            var config = new RoomBuildConfig();
+            var factor = config.Scale.Factor;
+            Assert.That(factor, Is.GreaterThan(1f), "核心层默认应放大房间（面积 ×25）。");
+            // 模板来源读取后立刻校验缩放后的布局；能加载成功且逐项复核通过，说明 ×5 布局没有被校验拒绝。
+            var source = LayoutRoomTemplateSource.LoadOrThrow(
+                new DirectoryContentSource(GameContent.DefaultDataDirectory), config);
+            foreach (var id in PapercutTemplates)
+            {
+                var raw = RoomTestSupport.LoadLayout(id);
+                var template = source.Find(id) as LayoutRoomTemplate;
+                Assert.That(template, Is.Not.Null, id + " 应出现在缩放后的模板池里。");
+                var layout = template.Layout;
+                Assert.That(layout.ScaleFactor, Is.EqualTo(factor), id + " 应按核心层统一比例放大。");
+                Assert.That(layout.Function, Is.EqualTo(Shards.Game.Rooms.RoomFunction.Combat), id + " 剪纸模板目前均为战斗房。");
+                Assert.That(layout.Arena.Size.x, Is.EqualTo(raw.Arena.Size.x * factor).Within(0.01f), id);
+                Assert.That(layout.Arena.Size.y, Is.EqualTo(raw.Arena.Size.y * factor).Within(0.01f), id);
+                Assert.That(layout.Arena.WallHeight, Is.EqualTo(raw.Arena.WallHeight), id + " 墙高不随放大变化。");
+                Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count), id);
+                for (var i = 0; i < raw.Doors.Count; i++)
+                {
+                    Assert.That(layout.Doors[i].Position, Is.EqualTo(raw.Doors[i].Position * factor), id + $" doors[{i}]");
+                }
+
+                for (var i = 0; i < raw.EnemySpawns.Count; i++)
+                {
+                    var expected = raw.EnemySpawns[i].Position;
+                    Assert.That(layout.EnemySpawns[i].Position,
+                        Is.EqualTo(new UnityEngine.Vector3(expected.x * factor, expected.y, expected.z * factor)), id + $" enemySpawns[{i}]");
+                }
+
+                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count), id + " 战斗房按面积补掩体，数量不减少。");
+                Assert.That(layout.MidfieldClusters, Is.Not.Empty, id + " 战斗房应生成中场掩体簇。");
+                Assert.That(layout.EnemySpawns.Count, Is.InRange(raw.EnemySpawns.Count, raw.EnemySpawns.Count + 8), id + " 战斗房出现点最多 +8。");
+                var issues = RoomTestSupport.ValidateLayout(layout, config);
+                Assert.That(issues, Is.Empty, id + " 缩放后的布局校验不应拒绝:\n" + RoomTestSupport.Describe(issues));
+            }
+        }
+
+        [Test]
         public void LayerPlans_CoverEveryPapercutTemplate()
         {
             foreach (var id in PapercutTemplates)
