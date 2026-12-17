@@ -270,7 +270,7 @@ namespace Shards.Tests
         IEnumerator Replay(string mode)
         {
             Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", mode, "-shardsPilotDir", "unused",
-                mode == "defend" ? "-windowed" : "-shardsGod" });
+                "-shardsFixedStep", "-shardsDoors", "0,0", mode == "defend" ? "-windowed" : "-shardsGod" });
             var pilot = Bootstrap.GetComponent<JourneyPilot>();
             int count = 0, clears = 0, reminders = 0, bossDodges = 0;
             if (mode == "defend")
