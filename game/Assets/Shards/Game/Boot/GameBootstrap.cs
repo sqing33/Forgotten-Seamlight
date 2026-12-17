@@ -190,6 +190,8 @@ namespace Shards.Game.Boot
 
             TimeControl = new TimeController();
             _content = content;
+            // 彩色玻璃世界定义先于任何 plan 生成注入主内容库，避免"先进房才注入"的循环依赖。
+            Rooms.StainedGlassContent.EnsureInstalled(this);
             Combat = CreateCombat(content);
             AttackDebug = Combat.gameObject.AddComponent<AttackDebugOverlay>();
             AttackDebug.Initialize(Combat, Tuning.AttackDebug);

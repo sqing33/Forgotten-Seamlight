@@ -121,6 +121,7 @@ namespace Shards.Game.Rooms
                 BuildWindows();
                 BuildDoors();
                 BuildMirrors();
+                BuildLanternTowers();
             }
             catch
             {
@@ -458,6 +459,52 @@ namespace Shards.Game.Rooms
             }
 
             _beamMeshes.Clear();
+        }
+
+        /// <summary>灯楼布局在臂端加自发光灯柱与中央光环、臂端地面光斑，抬第一人称档的基准亮度。</summary>
+        private void BuildLanternTowers()
+        {
+            if (_room.TemplateId != "glass.fp.combat.lantern") return;
+            var warm = new Color(1f, 0.62f, 0.25f);
+            var cool = new Color(0.42f, 0.58f, 0.85f);
+            var floor = new Color(0.62f, 0.76f, 0.95f);
+            var washA = new Color(0.95f, 0.6f, 0.3f);
+            var washB = new Color(0.5f, 0.7f, 1f);
+            foreach (var screen in new[]
+                     {
+                         new Vector3(-2.5f, 0f, -10.5f), new Vector3(0f, 0f, 10.5f),
+                         new Vector3(-10.5f, 0f, 0f), new Vector3(10.5f, 0f, 0f),
+                     })
+            {
+                Vector3 along = Math.Abs(screen.x) > 0.1f ? new Vector3(0f, 0f, 1f) : new Vector3(1f, 0f, 0f);
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Vector3 pos = screen + along * (1.6f * side);
+                    Box("Lantern Post", _root.transform, new Vector3(0.16f, 2.6f, 0.16f), pos + new Vector3(0f, 1.3f, 0f), Quaternion.identity, _lead);
+                    Box("Lantern Flame", _root.transform, new Vector3(0.8f, 0.9f, 0.8f), pos + new Vector3(0f, 2.4f, 0f), Quaternion.identity, GlowMaterial(warm));
+                }
+                Box("Arm Glow", _root.transform, new Vector3(4f, 0.04f, 4f), screen * 0.82f + new Vector3(0f, 0.03f, 0f), Quaternion.identity, GlowMaterial(floor));
+            }
+            // 臂端窗洗光:四条臂各一面大自发光窗面,抬第一人称视野里的亮部占比。
+            Box("Window Wash N", _root.transform, new Vector3(6f, 3f, 0.15f), new Vector3(0f, 1.9f, 13.4f), Quaternion.identity, GlowMaterial(washB));
+            Box("Window Wash S", _root.transform, new Vector3(6f, 3f, 0.15f), new Vector3(0f, 1.9f, -13.4f), Quaternion.identity, GlowMaterial(washA));
+            Box("Window Wash E", _root.transform, new Vector3(0.15f, 3f, 6f), new Vector3(13.4f, 1.9f, 0f), Quaternion.identity, GlowMaterial(washA));
+            Box("Window Wash W", _root.transform, new Vector3(0.15f, 3f, 6f), new Vector3(-13.4f, 1.9f, 0f), Quaternion.identity, GlowMaterial(washB));
+            foreach (var diag in new[] { new Vector3(5f, 0.03f, 5f), new Vector3(-5f, 0.03f, 5f), new Vector3(5f, 0.03f, -5f), new Vector3(-5f, 0.03f, -5f) })
+            {
+                Box("Diag Glow", _root.transform, new Vector3(3f, 0.04f, 3f), diag, Quaternion.identity, GlowMaterial(floor));
+            }
+            // 南臂前景光斑:出生点视线范围内的地面提亮。
+            Box("Fore Glow S", _root.transform, new Vector3(7f, 0.04f, 5f), new Vector3(0f, 0.03f, -11.4f), Quaternion.identity, GlowMaterial(floor));
+            Box("Fore Glow M", _root.transform, new Vector3(6f, 0.04f, 4f), new Vector3(0f, 0.03f, -4.6f), Quaternion.identity, GlowMaterial(floor));
+            foreach (var rim in new[]
+                     {
+                         new Vector3(3.1f, 1.12f, 0f), new Vector3(-3.1f, 1.12f, 0f),
+                         new Vector3(0f, 1.12f, 3.1f), new Vector3(0f, 1.12f, -3.1f),
+                     })
+            {
+                Box("Font Light Ring", _root.transform, new Vector3(0.6f, 0.24f, 0.6f), rim, Quaternion.identity, GlowMaterial(cool));
+            }
         }
 
         private void AddMeshObject(string name, Mesh mesh, Material material)

@@ -86,15 +86,25 @@ namespace Shards.Core.Tests.Run
                     Assert.AreEqual(expectedFunction, room.Function == RoomFunction.Elite ? RoomFunction.Combat : room.Function);
                     bool inkRoom = index == 10 || index == 12 || index == 13 || index == 15 || index == 17 ||
                         (index == 14 && room.Function != RoomFunction.Shop);
-                    Assert.AreEqual(inkRoom ? "world.ink" : "world.pastoral", room.WorldId);
-                    if (room.WorldId == "world.ink")
+                    if (room.WorldId == "world.stainedglass")
                     {
-                        Assert.AreEqual(index == 10 || index == 13 || index == 14 ? ViewMode.OverShoulder : ViewMode.FirstPerson, room.ViewMode);
+                        // 玻璃房只出现在已登记的 Alternate 换门位(第二层 step 1-6),视角随模板档位。
+                        Assert.IsTrue(index >= 10 && index <= 15, $"玻璃房出现在未登记换门位 {index}");
+                        Assert.AreEqual(index == 11 || index == 13 ? ViewMode.TopDown2D :
+                            index == 10 || index == 14 ? ViewMode.OverShoulder : ViewMode.FirstPerson, room.ViewMode);
                     }
                     else
                     {
-                        Assert.AreEqual(index == 13, room.ViewMode == ViewMode.FirstPerson);
-                        Assert.Contains(room.ViewMode, new[] { ViewMode.TopDown2D, ViewMode.OverShoulder, ViewMode.FirstPerson });
+                        Assert.AreEqual(inkRoom ? "world.ink" : "world.pastoral", room.WorldId);
+                        if (room.WorldId == "world.ink")
+                        {
+                            Assert.AreEqual(index == 10 || index == 13 || index == 14 ? ViewMode.OverShoulder : ViewMode.FirstPerson, room.ViewMode);
+                        }
+                        else
+                        {
+                            Assert.AreEqual(index == 13, room.ViewMode == ViewMode.FirstPerson);
+                            Assert.Contains(room.ViewMode, new[] { ViewMode.TopDown2D, ViewMode.OverShoulder, ViewMode.FirstPerson });
+                        }
                     }
                     if (index == 14 && room.Function == RoomFunction.Shop)
                     {

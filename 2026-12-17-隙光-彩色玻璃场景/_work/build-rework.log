@@ -1,0 +1,1377 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 1904)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 36416)
+VBCSCompiler prewarm took 5.57 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.7/respin/6000.7.0f1-b7846be941b4' branch; Version is '6000.7.0f1 (ea2b73bb28cf) revision 15346547'; Using compiler version '195136248'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T00:06:21.4757465Z"
+OS: 'Windows 11  (10.0.28000) Professional' Language: 'zh' Physical Memory: 15635 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-17T00:06:21Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 41872, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              a578e8798c474e12b1751d6510cdaaba
+  Correlation Id:          ab29cc86163d2559267c7f2a54440812
+  External correlation Id: 1235008921965244538
+  Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T00:06:21.5186028Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 9072503325914-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.05s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe
+-batchmode
+-nographics
+-projectPath
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game
+-logFile
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\artifacts\unity\build.log
+-quit
+-buildTarget
+win64
+-executeMethod
+Shards.Editor.Build.BuildScript.BuildWindows64
+-shardsBuildOutput
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Build\Win64\Shards.exe
+Successfully changed project path to: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game
+C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-entities-archetype-allocator-budget=16777216"
+    "memorysetup-entities-query-allocator-budget=16777216"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [34100]  Target information:
+
+Player connection [34100]  * "[IP] 192.168.1.101 [Port] 55504 [Flags] 2 [Guid] 2214766555 [EditorId] 2214766555 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [34100]  * "[IP] 172.30.144.1 [Port] 55504 [Flags] 2 [Guid] 2214766555 [EditorId] 2214766555 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [34100]  * "[IP] 100.84.61.86 [Port] 55504 [Flags] 2 [Guid] 2214766555 [EditorId] 2214766555 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [34100]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 2214766555 [EditorId] 2214766555 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [34100]  * "[IP] 192.168.1.6 [Port] 55504 [Flags] 2 [Guid] 2214766555 [EditorId] 2214766555 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [34100] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [34100] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-47168" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 30d8f2fce1a43b030dfe742ccc0e9e64
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/gameUnity Data Store running and initialised
+Targeting platform: win64
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.7.0f1 (ea2b73bb28cf)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56168
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.001197 seconds.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Shards
+Package Manager log level set to [2]
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.535 seconds
+Domain Reload Profiling: 967ms
+	BeginReloadAssembly (103ms)
+		CreateAndSetChildDomain (19ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (44ms)
+	LoadAllAssembliesAndSetupDomain (273ms)
+		LoadAssemblies (83ms)
+		TypeCache.Refresh (158ms)
+			TypeCache.ScanAssembly (147ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (536ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (117ms)
+			ProcessInitializeOnLoadAttributes (78ms)
+			ProcessInitializeOnLoadMethodAttributes (93ms)
+	Serialization: 29ms
+		Read: 29ms, 3650380 bytes
+		Write: 0ms, 0 bytes
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 65 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.17 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.ai.navigation@bb03111bde40)
+    com.unity.ide.rider@3.0.40 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.ide.rider@e4950c6d131b)
+    com.unity.ide.visualstudio@2.0.29 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.ide.visualstudio@42af3a235209)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.splines@2.9.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.splines@c3dd4719f1ee)
+    com.unity.searcher@4.9.5 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.settings-manager@2.1.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.settings-manager@a15de55d281e)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.cinemachine@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.cinemachine@3b2489f34009)
+    com.unity.inputsystem@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.inputsystem@c9ac0c56aede)
+    com.unity.render-pipelines.universal@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.render-pipelines.universal@713cdbd875f7)
+    com.unity.test-framework@1.9.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.test-framework@952f6b43970a)
+    com.unity.ugui@2.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.ugui@3dbfbfebfadf)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.localizationruntime@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.localizationruntime)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.smartstrings@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.smartstrings)
+    com.unity.modules.spritemask@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.spritemask)
+    com.unity.modules.terrain@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.1 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.ext.nunit@f6178be85c6e)
+    com.unity.render-pipelines.core@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.render-pipelines.core@a40cd0677441)
+    com.unity.shadergraph@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.shadergraph@96fdeecf71e5)
+    com.unity.render-pipelines.universal-config@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.render-pipelines.universal-config@767fc04a69c2)
+    com.unity.graph-authoring@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.collections@6d25d07c5a2e)
+    com.unity.profiling.core@1.0.3 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.profiling.core@9f367c25a5d3)
+    com.unity.mathematics@1.4.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.test-framework.performance@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\PackageCache\com.unity.test-framework.performance@df7918ed21f5)
+  Embedded packages:
+    com.shards.core@file:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Packages\com.shards.core (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Packages\com.shards.core)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 1s376ms
+[642/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[811/827    1s] Csc Library/Bee/artifacts/1900b0aE.dag/Shards.Game.dll (+2 others)
+Assets\Shards\Game\Boot\StainedGlassTrial.cs(71,24): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\Shards\Game\Input\InputNames.cs(51,29): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
+
+Assets\Shards\Game\Input\InputNames.cs(18,29): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
+
+Assets\Shards\Game\Enemies\EnemyFactory.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _nextId.
+
+Assets\Shards\Game\Input\InputNames.cs(62,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Enemies\EnemyFactory.cs(13,28): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Input\InputNames.cs(43,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Rooms\CrossingLayouts.cs(9,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _templates.
+
+Assets\Shards\Game\Rooms\CrossingLayouts.cs(11,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Movement\IMovementSpace.cs(26,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Instance.
+
+Assets\Shards\Game\Movement\IMovementSpace.cs(28,50): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Progress\ProgressFormat.cs(34,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
+
+Assets\Shards\Game\Progress\ProgressFormat.cs(37,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Enemies\EnemyWatchdog.cs(8,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Colliders.
+
+Assets\Shards\Game\Enemies\EnemyWatchdog.cs(10,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Screenshots\ScreenshotPoints.cs(45,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Points.
+
+Assets\Shards\Game\Screenshots\ScreenshotPoints.cs(47,70): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Boot\StainedGlassTrial.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _installed.
+
+Assets\Shards\Game\Boot\StainedGlassTrial.cs(30,29): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(34,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Presets, AreaPresets.
+
+Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(36,76): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(56,76): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Rooms\RoomLayout.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
+
+Assets\Shards\Game\Rooms\RoomLayout.cs(41,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Rooms\RoomBuilder.cs(15,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: PerimeterWallNames.
+
+Assets\Shards\Game\Rooms\RoomBuilder.cs(30,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Rooms\RoomStyle.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
+
+Assets\Shards\Game\Rooms\RoomStyle.cs(28,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassContent.cs(15,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _injected.
+
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassContent.cs(19,40): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _source, _fixtureSource, Fixtures.
+
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(35,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(36,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(37,73): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Views\ViewModeProfile.cs(140,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Profiles.
+
+Assets\Shards\Game\Views\ViewModeProfile.cs(142,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Game\Weapons\WeaponPickup.cs(22,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Spawned.
+
+Assets\Shards\Game\Weapons\WeaponPickup.cs(30,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+[815/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Shards.Editor.dll, with 153 defines and 315 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[816/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Editor.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Shards.Editor.Tests.dll, with 153 defines and 311 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[817/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Shards.Tests.dll, with 155 defines and 303 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[818/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Game.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Shards.Game.dll, with 155 defines and 308 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[825/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Game.pdb
+[826/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Game.dll
+*** Tundra build success (1.35 seconds), 8 items updated, 827 evaluated
+Assets\Shards\Game\Boot\StainedGlassTrial.cs(71,24): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\Shards\Game\Input\InputNames.cs(51,29): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
+Assets\Shards\Game\Input\InputNames.cs(18,29): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
+Assets\Shards\Game\Enemies\EnemyFactory.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _nextId.
+Assets\Shards\Game\Input\InputNames.cs(62,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Enemies\EnemyFactory.cs(13,28): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Input\InputNames.cs(43,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Rooms\CrossingLayouts.cs(9,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _templates.
+Assets\Shards\Game\Rooms\CrossingLayouts.cs(11,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Movement\IMovementSpace.cs(26,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Instance.
+Assets\Shards\Game\Movement\IMovementSpace.cs(28,50): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Progress\ProgressFormat.cs(34,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
+Assets\Shards\Game\Progress\ProgressFormat.cs(37,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Enemies\EnemyWatchdog.cs(8,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Colliders.
+Assets\Shards\Game\Enemies\EnemyWatchdog.cs(10,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Screenshots\ScreenshotPoints.cs(45,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Points.
+Assets\Shards\Game\Screenshots\ScreenshotPoints.cs(47,70): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Boot\StainedGlassTrial.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _installed.
+Assets\Shards\Game\Boot\StainedGlassTrial.cs(30,29): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(34,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Presets, AreaPresets.
+Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(36,76): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(56,76): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Rooms\RoomLayout.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
+Assets\Shards\Game\Rooms\RoomLayout.cs(41,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Rooms\RoomBuilder.cs(15,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: PerimeterWallNames.
+Assets\Shards\Game\Rooms\RoomBuilder.cs(30,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Rooms\RoomStyle.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
+Assets\Shards\Game\Rooms\RoomStyle.cs(28,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassContent.cs(15,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _injected.
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassContent.cs(19,40): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _source, _fixtureSource, Fixtures.
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(35,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(36,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(37,73): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Views\ViewModeProfile.cs(140,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Profiles.
+Assets\Shards\Game\Views\ViewModeProfile.cs(142,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Game\Weapons\WeaponPickup.cs(22,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Spawned.
+Assets\Shards\Game\Weapons\WeaponPickup.cs(30,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+AssetDatabase: script compilation time: 1.720776s
+Begin MonoManager ReloadAssembly
+Total cache size 267804484
+Total cache size after purge 267804484, took 00:00:00.1361844
+Symbol file LoadedFromMemory is not a mono symbol file
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Out-of-process importers: 'AudioImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ComputeShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'FBXImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'Mesh3DSImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'NativeFormatImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'PrefabImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'RayTracingShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextScriptImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextureImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TrueTypeFontImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VideoClipImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VisualEffectImporter' will import out-of-process when Parallel Import is enabled
+ADB: OOP importers: queue -1003 composition: TextureImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1001 composition: ComputeShaderImporter, RayTracingShaderImporter, ShaderImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1000 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 2 composition: TrueTypeFontImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 100 composition: FBXImporter, Mesh3DSImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 150 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 198 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 199 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 200 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1050 composition: TextScriptImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1100 composition: AudioImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1500 composition: PrefabImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1700 composition: VideoClipImporter (only the named importers above run OOP; the rest stay in-process)
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.681 seconds
+Domain Reload Profiling: 1343ms
+	BeginReloadAssembly (197ms)
+		DisableScriptedObjects (11ms)
+		CreateAndSetChildDomain (57ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (50ms)
+	LoadAllAssembliesAndSetupDomain (400ms)
+		LoadAssemblies (184ms)
+		TypeCache.Refresh (75ms)
+			TypeCache.ScanAssembly (66ms)
+		AnalyzeDomain (32ms)
+			BuildScriptInfoCaches (30ms)
+	FinalizeReload (682ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (73ms)
+			ProcessInitializeOnLoadAttributes (148ms)
+			ProcessInitializeOnLoadMethodAttributes (49ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (15ms)
+	Serialization: 125ms
+		Read: 96ms, 9792499 bytes
+		Write: 29ms, 161463 bytes
+Starting new worker id: 0 with log in C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=3c1e037ef925a5245a6dc1e9492382e4): Total: 3.431 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=909 ms
+		Asset DB Callback time: managed=90 ms, native=14 ms
+		Scripting: domain reloads=1, domain reload time=694 ms, compile time=1722 ms, other=0 ms
+		Serialization: total=134.708 ms / 9898.6 KB (read=98.759 ms / 9708.3 KB, write=35.949 ms / 190.3 KB)
+		Project Asset Count: scripts=1060, non-scripts=2017
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 13.360ms
+	ApplyChangesToAssetFolders: 0.550ms
+	Scan: 57.017ms
+	Collect global state as custom dependencies: 13.779ms
+	OnSourceAssetsModified: 0.408ms
+	CategorizeScriptCompilationAssets: 12.118ms
+	ProcessAssetsWithTransientArtifactChanges: 35.348ms
+	CategorizeAssets: 32.316ms
+	CompileScripts: 1722.428ms
+	ImportOutOfDateAssets: 690.072ms (684.569ms without children)
+		UnloadImportedAssets: 0.953ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.462ms
+		ImportSchedulerStart: 4.061ms
+	PostProcessAllAssets: 90.708ms
+		VCAutoAddAssetPostprocess 0.612ms
+		XRBuildSystem.XRAssetImported 0.073ms
+		MonoPostProcessAllAssets: 89.687ms
+			AssetPostprocessor.OnPostprocessAllAssets 37.325ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 13.993ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 9.121ms
+			SyncVS.PostprocessSyncProject 6.211ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 4.610ms
+			AssetChangedListener.OnPostprocessAllAssets 1.290ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.109ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.100ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.993ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.862ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.553ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.455ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.440ms
+			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.423ms
+			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.382ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.326ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.286ms
+			PostProcessor.OnPostprocessAllAssets 0.222ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.217ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.210ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.201ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.188ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.180ms
+			AssetEvents.OnPostprocessAllAssets 0.172ms
+			Postprocessor.OnPostprocessAllAssets 0.169ms
+			CinemachineSettings.OnPostprocessAllAssets 0.159ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.159ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.150ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.125ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.125ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.122ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.114ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.099ms
+			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.087ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.085ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.080ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.077ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.066ms
+	PostAssetChangesProfiler: 1.137ms
+	UnloadStreamsBegin: 0.906ms
+	PersistCurrentRevisions: 0.070ms
+	GenerateScriptTypeHashes: 1.131ms
+	GenerateScriptTypeSerializationHashes: 2.190ms
+	Untracked: 757.162ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 2.401ms
+Initializing Unity extensions:
+Unloading 69 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4558 unused Assets / (5.9 MB). Loaded Objects now: 5569.
+Memory consumption went from 376.5 MB to 370.6 MB.
+Total: 7.243600 ms (FindLiveObjects: 0.397800 ms CreateObjectMapping: 0.153800 ms MarkObjects: 4.868400 ms  DeleteObjects: 1.687200 ms)
+
+Serialization during EditorStartup: 181.16 ms / 23145.8 KB (read 145.21 ms / 22955.5 KB, write 35.95 ms / 190.3 KB)
+	DomainReload: 155.16 ms / 13285.5 KB (read 125.95 ms / 13127.8 KB, write 29.21 ms / 157.7 KB)
+Importing 'GUID: 4b83569d67af61e458304325a23e5dfd - Path: Assets/Settings/PC_RPAsset.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 4b83569d67af61e458304325a23e5dfd' -> (Import Result ID: '98c7c0084c812dcf35fcc134a93fea7e') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=51f9d91c61a34e67033bb901358733cd DependenciesID=5bbe1d30cb68b1abdce61d4231327335 StaticDependenciesID=034573960c9bd4f8031b78eaec2ccdfa 
+Asset Pipeline Refresh (id=5ba430d37d1644048bed7eb6487d6b54): Total: 0.038 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+1 URP assets included in build
+- PC_RPAsset - Assets/Settings/PC_RPAsset.asset
+	 - PC_Renderer - Assets/Settings/PC_Renderer.asset - UnityEngine.Rendering.Universal.UniversalRendererData
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Rendering.Universal.URPPreprocessBuild:LogIncludedAssets (System.Collections.Generic.List`1<UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset>) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Editor/BuildProcessors/URPPreprocessBuild.cs:71)
+UnityEditor.Rendering.Universal.URPPreprocessBuild:OnPreprocessBuild (UnityEditor.Build.Reporting.BuildReport) (at ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Editor/BuildProcessors/URPPreprocessBuild.cs:30)
+UnityEditor.Build.BuildPipelineInterfaces/<>c__DisplayClass18_0:<OnBuildPreProcess>b__1 (UnityEditor.Build.IPreprocessBuildWithReport)
+UnityEditor.Build.BuildPipelineInterfaces:InvokeCallbackInterfacesPair<UnityEditor.Build.IPreprocessBuild, UnityEditor.Build.IPreprocessBuildWithReport> (System.Collections.Generic.List`1<UnityEditor.Build.IPreprocessBuild>,System.Action`1<UnityEditor.Build.IPreprocessBuild>,System.Collections.Generic.List`1<UnityEditor.Build.IPreprocessBuildWithReport>,System.Action`1<UnityEditor.Build.IPreprocessBuildWithReport>,bool,bool&)
+UnityEditor.Build.BuildPipelineInterfaces:InvokeCallbackInterfacesPair<UnityEditor.Build.IPreprocessBuild, UnityEditor.Build.IPreprocessBuildWithReport> (System.Collections.Generic.List`1<UnityEditor.Build.IPreprocessBuild>,System.Action`1<UnityEditor.Build.IPreprocessBuild>,System.Collections.Generic.List`1<UnityEditor.Build.IPreprocessBuildWithReport>,System.Action`1<UnityEditor.Build.IPreprocessBuildWithReport>,bool)
+UnityEditor.Build.BuildPipelineInterfaces:OnBuildPreProcess (UnityEditor.Build.Reporting.BuildReport)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],string[],bool)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+Shards.Editor.Build.BuildScript:BuildWindows64 (string,bool) (at Assets/Shards/Editor/Build/BuildScript.cs:61)
+Shards.Editor.Build.BuildScript:BuildWindows64 () (at Assets/Shards/Editor/Build/BuildScript.cs:27)
+
+(Filename: ./Library/PackageCache/com.unity.render-pipelines.universal@713cdbd875f7/Editor/BuildProcessors/URPPreprocessBuild.cs Line: 71)
+
+Importing 'GUID: 4b83569d67af61e458304325a23e5dfd - Path: Assets/Settings/PC_RPAsset.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 4b83569d67af61e458304325a23e5dfd' -> (Import Result ID: '98c7c0084c812dcf35fcc134a93fea7e') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=51f9d91c61a34e67033bb901358733cd DependenciesID=5bbe1d30cb68b1abdce61d4231327335 StaticDependenciesID=034573960c9bd4f8031b78eaec2ccdfa 
+Asset Pipeline Refresh (id=d1c08ea3b12d1b141b0bc81469d5d4b9): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 00000000000000006100000000000000 - Path: ProjectSettings/GraphicsSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000006100000000000000' -> (Import Result ID: '5fcd47c7d5e658ad83b4df3a06a83992') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=5d7cf85b925bc143a7d68fe61a4c63a6 DependenciesID=0fed65362dcbb9f8c3b961cab98334f1 StaticDependenciesID=24d877c969c6e86a1843d97d6f6fec18 
+Importing 'GUID: 00000000000000000200000000000000 - Path: ProjectSettings/MultiplayerManager.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000000200000000000000' -> (Import Result ID: 'ca7348027c74d1764efaa4a1aa7fac68') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=6ffa5c384ffdd197e9bacd07d8e8a61a DependenciesID=08055235730fb5950430eb296ba19712 StaticDependenciesID=2a0cd8c90455587b946a0d1f8ad5bbab 
+Importing 'GUID: 18dc0cd2c080841dea60987a38ce93fa - Path: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 18dc0cd2c080841dea60987a38ce93fa' -> (Import Result ID: 'e71ab880a3709aefd149196092f60985') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=ba1ae658fa44856dc2434a4e7c9507c2 DependenciesID=62769ed2b5acba1a5d6142554e77f240 StaticDependenciesID=737d100eea7a9a9d1d3da42cdee9fe1c 
+Asset Pipeline Refresh (id=b0e95b48bc8258e47b5504886a301305): Total: 0.029 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aESkipCompile.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game
+ExitCode: 0 Duration: 0s545ms
+[3/4        0s] BuildPlayerDataGenerator Library/BuildPlayerData/Editor/TypeDb-All.json
+*** Tundra build success (0.53 seconds), 1 items updated, 4 evaluated
+Asset Pipeline Refresh (id=350d7c1c25293e645846a230a143d846): Total: 0.006 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[ScriptCompilation] Requested script compilation because: Recompiling scripts for player build.
+BuildPlayer: start building target 19
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aP.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game
+Total cache size 267804484
+Total cache size after purge 267804484, took 00:00:00.1427219
+Worker ready: AssetImportWorkerHW0 0
+ExitCode: 0 Duration: 1s551ms
+[314/405    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[343/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.dll
+[344/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Mathematics.dll
+[345/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.dll
+[346/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Shards.Core.dll
+[347/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/UnityEngine.UI.dll
+[348/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InputSystem.dll
+[349/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Splines.dll
+[350/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.dll
+[351/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.dll
+[352/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.dll
+[353/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Runtime.dll
+[354/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.dll
+[355/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.dll
+[356/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.TextMeshPro.dll
+[357/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.PathTracing.Runtime.dll
+[358/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.AI.Navigation.dll
+[359/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.SurfaceCache.Runtime.dll
+[360/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InputSystem.ForUI.dll
+[361/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.dll
+[362/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Shared.dll
+[363/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.004.dll
+[364/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.dll
+[365/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll
+[366/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.UnifiedRayTracing.Runtime.dll
+[367/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.dll
+[368/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Profiling.Core.dll
+[369/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+[370/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Cinemachine.dll
+[371/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.pdb
+[372/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.004.pdb
+[373/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InputSystem.ForUI.pdb
+[374/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Shared.pdb
+[375/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.PathTracing.Runtime.pdb
+[376/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.SurfaceCache.Runtime.pdb
+[377/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.AI.Navigation.pdb
+[378/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.pdb
+[379/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Runtime.pdb
+[380/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.pdb
+[381/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.pdb
+[382/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.pdb
+[383/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.pdb
+[384/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.pdb
+[385/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Splines.pdb
+[386/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InputSystem.pdb
+[387/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.TextMeshPro.pdb
+[388/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Shards.Core.pdb
+[389/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.pdb
+[390/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/UnityEngine.UI.pdb
+[391/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.pdb
+[392/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.pdb
+[393/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Mathematics.pdb
+[394/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Cinemachine.pdb
+[395/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Profiling.Core.pdb
+[396/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.pdb
+[397/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.UnifiedRayTracing.Runtime.pdb
+[398/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.pdb
+[399/405    1s] Csc Library/Bee/artifacts/1900b0aP.dag/Shards.Game.dll (+2 others)
+Assets\Shards\Game\Boot\StainedGlassTrial.cs(71,24): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+[400/405    0s] ILPostProcess Library/Bee/artifacts/1900b0aP.dag/post-processed/Shards.Game.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aP.dag/Shards.Game.dll, with 141 defines and 233 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[401/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Shards.Game.pdb
+[402/405    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Shards.Game.dll
+[404/405    0s] BuildPlayerDataGenerator Library/BuildPlayerData/Player/RuntimeInitializeOnLoads.json (+1 other)
+*** Tundra build success (1.53 seconds), 62 items updated, 405 evaluated
+Assets\Shards\Game\Boot\StainedGlassTrial.cs(71,24): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Total cache size 267804484
+Total cache size after purge 267804484, took 00:00:00.1265712
+Not rebuilding Data files -- no changes
+
+
+Mono dependencies included in the build
+Dependency assembly - System.Core.dll
+Dependency assembly - System.ServiceModel.Activation.dll
+Dependency assembly - Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll
+Dependency assembly - System.Web.Extensions.Design.dll
+Dependency assembly - System.Security.Cryptography.Primitives.dll
+Dependency assembly - System.DirectoryServices.Protocols.dll
+Dependency assembly - System.Reactive.Experimental.dll
+Dependency assembly - System.IO.Hashing.dll
+Dependency assembly - System.Net.NetworkInformation.dll
+Dependency assembly - System.ComponentModel.TypeConverter.dll
+Dependency assembly - System.Reflection.Context.dll
+Dependency assembly - System.Net.Cache.dll
+Dependency assembly - System.Xml.Serialization.dll
+Dependency assembly - Unity.InternalAPIEngineBridge.004.dll
+Dependency assembly - System.Resources.ResourceManager.dll
+Dependency assembly - Unity.RenderPipelines.Core.ShaderLibrary.dll
+Dependency assembly - System.Xml.XPath.XDocument.dll
+Dependency assembly - System.Security.Principal.dll
+Dependency assembly - System.Web.Http.WebHost.dll
+Dependency assembly - System.Console.dll
+Dependency assembly - System.Data.dll
+Dependency assembly - System.Globalization.Extensions.dll
+Dependency assembly - Unity.RenderPipeline.Universal.ShaderLibrary.dll
+Dependency assembly - System.ServiceProcess.dll
+Dependency assembly - Unity.RenderPipelines.GPUDriven.Runtime.dll
+Dependency assembly - System.Security.Cryptography.RSA.dll
+Dependency assembly - System.Diagnostics.Contracts.dll
+Dependency assembly - System.ServiceModel.Internals.dll
+Dependency assembly - System.ServiceModel.Routing.dll
+Dependency assembly - System.IO.Compression.FileSystem.dll
+Dependency assembly - System.Linq.Queryable.dll
+Dependency assembly - System.Text.RegularExpressions.dll
+Dependency assembly - System.Text.Encodings.Web.dll
+Dependency assembly - System.IO.FileSystem.Watcher.dll
+Dependency assembly - mscorlib.dll
+Dependency assembly - Microsoft.Bcl.AsyncInterfaces.dll
+Dependency assembly - System.Net.NameResolution.dll
+Dependency assembly - Mono.Cairo.dll
+Dependency assembly - System.ObjectModel.dll
+Dependency assembly - System.Security.Cryptography.ProtectedData.dll
+Dependency assembly - Mono.XBuild.Tasks.dll
+Dependency assembly - System.Reflection.Emit.ILGeneration.dll
+Dependency assembly - System.Web.Services.dll
+Dependency assembly - System.ServiceModel.NetTcp.dll
+Dependency assembly - System.Security.Cryptography.Csp.dll
+Dependency assembly - System.Runtime.InteropServices.RuntimeInformation.dll
+Dependency assembly - Mono.Tasklets.dll
+Dependency assembly - Mono.Security.Win32.dll
+Dependency assembly - SMDiagnostics.dll
+Dependency assembly - System.Net.Http.WebRequest.dll
+Dependency assembly - netstandard.dll
+Dependency assembly - System.Text.Encoding.Extensions.dll
+Dependency assembly - System.Data.Services.dll
+Dependency assembly - System.DirectoryServices.dll
+Dependency assembly - I18N.CJK.dll
+Dependency assembly - System.Diagnostics.Tracing.dll
+Dependency assembly - Microsoft.Win32.Registry.dll
+Dependency assembly - Mono.Data.Sqlite.dll
+Dependency assembly - System.Data.SqlClient.dll
+Dependency assembly - Microsoft.Build.Framework.dll
+Dependency assembly - System.Web.dll
+Dependency assembly - RabbitMQ.Client.dll
+Dependency assembly - System.Net.Primitives.dll
+Dependency assembly - System.Web.Extensions.dll
+Dependency assembly - System.Runtime.DurableInstancing.dll
+Dependency assembly - System.Web.Http.dll
+Dependency assembly - Shards.Game.dll
+Dependency assembly - Unity.Splines.dll
+Dependency assembly - System.Data.Entity.dll
+Dependency assembly - System.Reactive.Core.dll
+Dependency assembly - System.Threading.Tasks.dll
+Dependency assembly - I18N.dll
+Dependency assembly - System.Data.OracleClient.dll
+Dependency assembly - System.Runtime.InteropServices.WindowsRuntime.dll
+Dependency assembly - System.Web.Razor.dll
+Dependency assembly - System.Diagnostics.TextWriterTraceListener.dll
+Dependency assembly - System.Runtime.Numerics.dll
+Dependency assembly - System.Web.Mobile.dll
+Dependency assembly - System.ServiceModel.Web.dll
+Dependency assembly - I18N.Rare.dll
+Dependency assembly - System.Threading.ThreadPool.dll
+Dependency assembly - Microsoft.Build.Engine.dll
+Dependency assembly - Mono.Security.dll
+Dependency assembly - System.Runtime.InteropServices.dll
+Dependency assembly - System.Windows.Forms.DataVisualization.dll
+Dependency assembly - System.Reactive.Observable.Aliases.dll
+Dependency assembly - System.Collections.Concurrent.dll
+Dependency assembly - System.Messaging.dll
+Dependency assembly - System.Web.Mvc.dll
+Dependency assembly - Mono.Data.Tds.dll
+Dependency assembly - System.Resources.Reader.dll
+Dependency assembly - System.Security.Cryptography.Encryption.Aes.dll
+Dependency assembly - System.Xml.XmlDocument.dll
+Dependency assembly - Mono.Messaging.RabbitMQ.dll
+Dependency assembly - CustomMarshalers.dll
+Dependency assembly - System.Windows.Forms.dll
+Dependency assembly - System.Diagnostics.FileVersionInfo.dll
+Dependency assembly - Mono.Options.dll
+Dependency assembly - System.Net.WebSockets.Client.dll
+Dependency assembly - cscompmgd.dll
+Dependency assembly - System.Reactive.Providers.dll
+Dependency assembly - System.Net.Security.dll
+Dependency assembly - System.Net.WebSockets.dll
+Dependency assembly - Mono.CSharp.dll
+Dependency assembly - Microsoft.Win32.Primitives.dll
+Dependency assembly - System.Security.Cryptography.Encryption.ECDsa.dll
+Dependency assembly - System.Runtime.Serialization.Formatters.Soap.dll
+Dependency assembly - System.Threading.Tasks.Dataflow.dll
+Dependency assembly - System.Web.ApplicationServices.dll
+Dependency assembly - Accessibility.dll
+Dependency assembly - System.IO.Compression.ZipFile.dll
+Dependency assembly - System.Security.SecureString.dll
+Dependency assembly - System.Web.DynamicData.dll
+Dependency assembly - System.Resources.Writer.dll
+Dependency assembly - Microsoft.Build.Utilities.v4.0.dll
+Dependency assembly - System.ServiceModel.Http.dll
+Dependency assembly - System.Globalization.Calendars.dll
+Dependency assembly - System.Numerics.Vectors.dll
+Dependency assembly - System.Threading.Thread.dll
+Dependency assembly - System.Security.AccessControl.dll
+Dependency assembly - System.Xml.ReaderWriter.dll
+Dependency assembly - Unity.RenderPipelines.Core.Runtime.Shared.dll
+Dependency assembly - System.Security.Cryptography.Algorithms.dll
+Dependency assembly - System.IO.IsolatedStorage.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Runtime.dll
+Dependency assembly - System.Json.Microsoft.dll
+Dependency assembly - System.Data.Linq.dll
+Dependency assembly - System.Net.HttpListener.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Shaders.dll
+Dependency assembly - System.Xml.XDocument.dll
+Dependency assembly - System.Reactive.Runtime.Remoting.dll
+Dependency assembly - System.IO.dll
+Dependency assembly - Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+Dependency assembly - ICSharpCode.SharpZipLib.dll
+Dependency assembly - System.ComponentModel.Annotations.dll
+Dependency assembly - Microsoft.VisualC.dll
+Dependency assembly - System.Xml.dll
+Dependency assembly - System.IdentityModel.Selectors.dll
+Dependency assembly - System.Xml.XPath.dll
+Dependency assembly - System.Workflow.Runtime.dll
+Dependency assembly - Unity.UnifiedRayTracing.Runtime.dll
+Dependency assembly - System.Linq.Parallel.dll
+Dependency assembly - System.Threading.Tasks.Extensions.dll
+Dependency assembly - System.Runtime.Caching.dll
+Dependency assembly - Shards.Core.dll
+Dependency assembly - System.IO.FileSystem.dll
+Dependency assembly - System.Drawing.Primitives.dll
+Dependency assembly - System.Runtime.CompilerServices.Unsafe.dll
+Dependency assembly - Mono.Management.dll
+Dependency assembly - System.Reactive.Interfaces.dll
+Dependency assembly - System.Reactive.Windows.Threading.dll
+Dependency assembly - System.Net.AuthenticationManager.dll
+Dependency assembly - System.Net.ServicePoint.dll
+Dependency assembly - System.Security.dll
+Dependency assembly - Mono.CompilerServices.SymbolWriter.dll
+Dependency assembly - System.Reflection.Metadata.dll
+Dependency assembly - System.Reactive.PlatformServices.dll
+Dependency assembly - System.Runtime.Loader.dll
+Dependency assembly - System.IO.Pipelines.dll
+Dependency assembly - I18N.MidEast.dll
+Dependency assembly - System.Xml.Xsl.Primitives.dll
+Dependency assembly - System.Data.Services.Client.dll
+Dependency assembly - System.ComponentModel.Composition.dll
+Dependency assembly - System.Collections.Immutable.dll
+Dependency assembly - System.Runtime.Remoting.dll
+Dependency assembly - System.Security.Principal.Windows.dll
+Dependency assembly - Unity.Profiling.Core.dll
+Dependency assembly - System.Transactions.dll
+Dependency assembly - System.Threading.Tasks.Parallel.dll
+Dependency assembly - System.Diagnostics.DiagnosticSource.dll
+Dependency assembly - System.Numerics.dll
+Dependency assembly - System.Threading.Timer.dll
+Dependency assembly - System.Globalization.dll
+Dependency assembly - Unity.PathTracing.Runtime.dll
+Dependency assembly - Unity.SurfaceCache.Runtime.dll
+Dependency assembly - WebMatrix.Data.dll
+Dependency assembly - System.Collections.Specialized.dll
+Dependency assembly - System.Web.WebPages.Razor.dll
+Dependency assembly - System.ComponentModel.EventBasedAsync.dll
+Dependency assembly - System.Web.Http.SelfHost.dll
+Dependency assembly - System.IdentityModel.dll
+Dependency assembly - System.Reflection.TypeExtensions.dll
+Dependency assembly - System.Workflow.Activities.dll
+Dependency assembly - System.Diagnostics.Tools.dll
+Dependency assembly - System.Runtime.Serialization.Json.dll
+Dependency assembly - System.Threading.AccessControl.dll
+Dependency assembly - System.AppContext.dll
+Dependency assembly - System.Security.Cryptography.OpenSsl.dll
+Dependency assembly - System.ServiceModel.Security.dll
+Dependency assembly - Microsoft.Extensions.DependencyInjection.Abstractions.dll
+Dependency assembly - Mono.Http.dll
+Dependency assembly - System.Data.Common.dll
+Dependency assembly - System.Net.dll
+Dependency assembly - System.Web.Routing.dll
+Dependency assembly - System.Diagnostics.TraceSource.dll
+Dependency assembly - System.IO.Compression.dll
+Dependency assembly - System.Net.Ping.dll
+Dependency assembly - System.Net.Utilities.dll
+Dependency assembly - SystemWebTestShim.dll
+Dependency assembly - System.Runtime.CompilerServices.VisualC.dll
+Dependency assembly - System.Xml.Linq.dll
+Dependency assembly - System.Security.Claims.dll
+Dependency assembly - System.Security.Cryptography.RandomNumberGenerator.dll
+Dependency assembly - UnityEngine.UI.dll
+Dependency assembly - Mono.Posix.dll
+Dependency assembly - System.IO.MemoryMappedFiles.dll
+Dependency assembly - System.Threading.Overlapped.dll
+Dependency assembly - Mono.Parallel.dll
+Dependency assembly - Microsoft.Web.Infrastructure.dll
+Dependency assembly - Unity.Collections.dll
+Dependency assembly - System.Configuration.dll
+Dependency assembly - System.Runtime.Serialization.dll
+Dependency assembly - I18N.Other.dll
+Dependency assembly - System.Text.Json.dll
+Dependency assembly - Microsoft.Win32.Registry.AccessControl.dll
+Dependency assembly - System.Net.Requests.dll
+Dependency assembly - Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.dll
+Dependency assembly - System.Configuration.Install.dll
+Dependency assembly - System.ServiceModel.dll
+Dependency assembly - System.Reflection.Extensions.dll
+Dependency assembly - System.Security.Cryptography.Hashing.Algorithms.dll
+Dependency assembly - Microsoft.Build.dll
+Dependency assembly - System.Resources.ReaderWriter.dll
+Dependency assembly - IBM.Data.DB2.dll
+Dependency assembly - System.Linq.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Config.Runtime.dll
+Dependency assembly - System.Json.dll
+Dependency assembly - System.Reflection.DispatchProxy.dll
+Dependency assembly - System.Xml.XPath.XmlDocument.dll
+Dependency assembly - System.Collections.NonGeneric.dll
+Dependency assembly - Mono.Messaging.dll
+Dependency assembly - System.ServiceModel.Primitives.dll
+Dependency assembly - Unity.TextMeshPro.dll
+Dependency assembly - System.Design.dll
+Dependency assembly - System.Net.Sockets.dll
+Dependency assembly - WindowsBase.dll
+Dependency assembly - System.Runtime.Serialization.Formatters.dll
+Dependency assembly - System.ServiceModel.Discovery.dll
+Dependency assembly - System.Diagnostics.Debug.dll
+Dependency assembly - System.Security.Cryptography.Encryption.dll
+Dependency assembly - System.Security.Cryptography.Encryption.ECDiffieHellman.dll
+Dependency assembly - System.Drawing.Design.dll
+Dependency assembly - System.Net.Http.Formatting.dll
+Dependency assembly - Unity.InputSystem.ForUI.dll
+Dependency assembly - System.Windows.dll
+Dependency assembly - System.Collections.dll
+Dependency assembly - System.Threading.dll
+Dependency assembly - Unity.Cinemachine.dll
+Dependency assembly - System.Dynamic.Runtime.dll
+Dependency assembly - System.Text.Encoding.dll
+Dependency assembly - Unity.AI.Navigation.dll
+Dependency assembly - Commons.Xml.Relaxng.dll
+Dependency assembly - System.Workflow.ComponentModel.dll
+Dependency assembly - System.Reflection.dll
+Dependency assembly - I18N.West.dll
+Dependency assembly - System.dll
+Dependency assembly - System.Runtime.Serialization.Primitives.dll
+Dependency assembly - System.ValueTuple.dll
+Dependency assembly - Mono.Btls.Interface.dll
+Dependency assembly - Unity.Burst.dll
+Dependency assembly - System.ComponentModel.DataAnnotations.dll
+Dependency assembly - System.Dynamic.dll
+Dependency assembly - System.Buffers.dll
+Dependency assembly - System.Linq.Expressions.dll
+Dependency assembly - System.Configuration.ConfigurationManager.dll
+Dependency assembly - Unity.RenderPipelines.Universal.2D.Runtime.dll
+Dependency assembly - System.EnterpriseServices.dll
+Dependency assembly - System.Diagnostics.StackTrace.dll
+Dependency assembly - System.Net.WebHeaderCollection.dll
+Dependency assembly - System.Reflection.Primitives.dll
+Dependency assembly - System.Reflection.Emit.Lightweight.dll
+Dependency assembly - System.ComponentModel.Primitives.dll
+Dependency assembly - Mono.WebBrowser.dll
+Dependency assembly - System.Web.WebPages.dll
+Dependency assembly - Microsoft.Extensions.Logging.Abstractions.dll
+Dependency assembly - Mono.Simd.dll
+Dependency assembly - System.Xaml.dll
+Dependency assembly - Unity.Collections.LowLevel.ILSupport.dll
+Dependency assembly - System.Runtime.Extensions.dll
+Dependency assembly - System.ComponentModel.dll
+Dependency assembly - System.Net.Mail.dll
+Dependency assembly - System.Diagnostics.Process.dll
+Dependency assembly - Microsoft.Build.Tasks.v4.0.dll
+Dependency assembly - System.Reactive.Windows.Forms.dll
+Dependency assembly - System.Data.DataSetExtensions.dll
+Dependency assembly - monodoc.dll
+Dependency assembly - System.IO.FileSystem.AccessControl.dll
+Dependency assembly - System.Runtime.Handles.dll
+Dependency assembly - Unity.RenderPipelines.Core.Runtime.dll
+Dependency assembly - Unity.Mathematics.dll
+Dependency assembly - System.Memory.dll
+Dependency assembly - Novell.Directory.Ldap.dll
+Dependency assembly - System.IO.FileSystem.Primitives.dll
+Dependency assembly - System.Web.WebPages.Deployment.dll
+Dependency assembly - System.Web.Abstractions.dll
+Dependency assembly - Mono.Profiler.Log.dll
+Dependency assembly - System.Security.Cryptography.DeriveBytes.dll
+Dependency assembly - System.Drawing.dll
+Dependency assembly - System.Net.Http.dll
+Dependency assembly - System.Security.Cryptography.Pkcs.dll
+Dependency assembly - System.Security.Cryptography.Hashing.dll
+Dependency assembly - System.Net.Http.Rtc.dll
+Dependency assembly - System.Deployment.dll
+Dependency assembly - System.Reflection.Emit.dll
+Dependency assembly - Mono.C5.dll
+Dependency assembly - Newtonsoft.Json.dll
+Dependency assembly - System.ServiceModel.Duplex.dll
+Dependency assembly - System.Text.Encoding.CodePages.dll
+Dependency assembly - System.Security.Cryptography.Encoding.dll
+Dependency assembly - System.ServiceProcess.ServiceController.dll
+Dependency assembly - Microsoft.CSharp.dll
+Dependency assembly - System.Runtime.Serialization.Xml.dll
+Dependency assembly - System.Security.Cryptography.Cng.dll
+Dependency assembly - System.IO.FileSystem.DriveInfo.dll
+Dependency assembly - System.Web.RegularExpressions.dll
+Dependency assembly - PEAPI.dll
+Dependency assembly - System.Runtime.dll
+Dependency assembly - System.Management.dll
+Dependency assembly - System.IO.UnmanagedMemoryStream.dll
+Dependency assembly - System.Xml.XmlSerializer.dll
+Dependency assembly - System.IO.Pipes.dll
+Dependency assembly - Unity.InputSystem.dll
+Dependency assembly - System.Security.Cryptography.X509Certificates.dll
+Dependency assembly - System.Reactive.Debugger.dll
+Dependency assembly - System.Diagnostics.TraceEvent.dll
+Dependency assembly - System.Reactive.Linq.dll
+
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --dagfile="Library/Bee/Player26f98959.dag" --profile="Library/Bee/backend1.traceevents" Player
+WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game
+[152/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx
+[153/563    0s] CopyFiles Build/Win64/Shards_Data/app.info
+[154/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.0/machine.config
+[155/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/2.0/settings.map
+[156/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser
+[157/563    0s] CopyFiles Build/Win64/dstorage.dll
+[158/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx
+[159/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/config
+[160/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/2.0/machine.config
+[161/563    0s] CopyFiles Build/Win64/D3D12/D3D12Core.dll
+[162/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/mconfig/config.xml
+[163/563    0s] CopyFiles Build/Win64/msvcp140_atomic_wait.dll
+[164/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/browscap.ini
+[165/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll
+[166/563    0s] CopyFiles Build/Win64/msvcp140.dll
+[167/563    0s] CopyFiles Build/Win64/concrt140.dll
+[168/563    0s] CopyFiles Build/Win64/msvcp140_1.dll
+[169/563    0s] CopyFiles Build/Win64/UnityCrashHandler64.exe
+[170/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.0/web.config
+[171/563    0s] CopyFiles Build/Win64/vcruntime140_1.dll
+[172/563    0s] CopyFiles Build/Win64/vcruntime140.dll
+[173/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.5/web.config
+[174/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.5/machine.config
+[175/563    0s] CopyFiles Build/Win64/msvcp140_2.dll
+[176/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser
+[177/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx
+[178/563    0s] CopyFiles Build/Win64/Shards.exe
+[179/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.5/settings.map
+[180/563    0s] CopyFiles Build/Win64/msvcp140_codecvt_ids.dll
+[181/563    0s] CopyFiles Build/Win64/vcruntime140_threads.dll
+[182/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll
+[183/563    0s] CopyFiles Build/Win64/dstoragecore.dll
+[184/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/worlds.json
+[185/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser
+[186/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/2.0/web.config
+[187/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/weapons.json
+[188/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/rooms/index.json
+[189/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/data/worlds.json
+[190/563    0s] CopyFiles Build/Win64/Shards_Data/Resources/unity default resources
+[191/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/rooms/glass.ots.combat.rose-nave.json
+[192/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/fixtures/glass.td2d.combat.lattice.json
+[193/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/data/enemies.json
+[194/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/tags.json
+[195/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/rooms/glass.td2d.combat.lattice.json
+[196/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/fixtures/glass.td2d.combat.fountain.json
+[197/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/fixtures/glass.fp.combat.choir.json
+[198/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/statuses.json
+[199/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/fixtures/glass.ots.combat.triforium.json
+[200/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/rooms/glass.ots.combat.triforium.json
+[201/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/fixtures/glass.ots.combat.rose-nave.json
+[202/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/rooms/glass.td2d.combat.fountain.json
+[203/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/skills.json
+[204/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/rooms/glass.fp.combat.lantern.json
+[205/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/fixtures/glass.fp.combat.lantern.json
+[206/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/StainedGlass/rooms/glass.fp.combat.choir.json
+[207/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/run.json
+[208/563    0s] CopyFiles Build/Win64/UnityPlayer.dll
+[209/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/room_templates.json
+[210/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/pastoral.ots.combat.terrace.json
+[211/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/mods.json
+[212/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/relics.json
+[213/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/enemies.json
+[214/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/pastoral.td2d.combat.pillars.json
+[215/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/narrative/seamlight.zh-Hans.json
+[216/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/pastoral.fp.combat.courtyard.json
+[217/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/localization/zh-Hans.json
+[218/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/pastoral.fp.combat.lanes.json
+[219/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/difficulty.json
+[220/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/build.json
+[221/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/combat.json
+[222/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/index.json
+[223/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/boons.json
+[224/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/pastoral.td2d.start.yard.json
+[225/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/affixes.json
+[226/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/crossing/worlds.json
+[227/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/crossing/enemies.json
+[228/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/pastoral.td2d.shop.market.json
+[229/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/pastoral.ots.rest.well.json
+[230/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/pastoral.td2d.combat.hedges.json
+[231/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/ink.ots.combat.bridge.json
+[232/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/pastoral.ots.start.meadow.json
+[233/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/pastoral.td2d.rest.well.json
+[234/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/pastoral.ots.combat.orchard.json
+[235/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/ink.ots.event.inkstall.json
+[236/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Data/rooms/pastoral.ots.boss.threshing-floor.json
+[237/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/ink.ots.combat.bay.json
+[238/563    0s] CopyFiles Build/Win64/MonoBleedingEdge/etc/mono/4.0/settings.map
+[239/563    0s] CopyFiles Build/Win64/Shards_Data/sharedassets0.assets.resS
+[240/563    0s] CopyFiles Build/Win64/Shards_Data/sharedassets0.assets
+[241/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/ink.fp.combat.gallery.json
+[242/563    0s] CopyFiles Build/Win64/Shards_Data/ScriptingAssemblies.json
+[243/563    0s] CopyFiles Build/Win64/Shards_Data/Resources/unity_builtin_extra
+[244/563    0s] CopyFiles Build/DisplayProgressbar: Incremental Player Build
+Win64/Shards_Data/RuntimeInitializeOnLoads.json
+[245/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/ink.fp.combat.ferry.json
+[246/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/index.json
+[247/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/ink.fp.boss.pool.json
+[248/563    0s] CopyFiles Build/Win64/Shards_Data/resources.resource
+[249/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/glass.td2d.combat.lattice.json
+[250/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/glass.td2d.combat.fountain.json
+[251/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/glass.ots.combat.triforium.json
+[252/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/glass.ots.combat.rose-nave.json
+[253/563    0s] CopyFiles Build/Win64/Shards_Data/level0
+[254/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/glass.fp.combat.lantern.json
+[255/563    0s] CopyFiles Build/Win64/Shards_Data/globalgamemanagers
+[256/563    0s] CopyFiles Build/Win64/Shards_Data/StreamingAssets/Crossing/rooms/glass.fp.combat.choir.json
+[257/563    0s] CopyFiles Build/Win64/Shards_Data/globalgamemanagers.assets
+[258/563    0s] CopyFiles Build/Win64/Shards_Data/globalgamemanagers.assets.resS
+[259/563    0s] CopyFiles Build/Win64/Shards_Data/resources.assets.resS
+[260/563    0s] CopyFiles Build/Win64/Shards_Data/resources.assets
+[261/563    0s] AddBootConfigGUID Library/Bee/artifacts/WinPlayerBuildProgram/boot.config
+[262/563    0s] CopyFiles Build/Win64/Shards_Data/boot.config
+[263/563    0s] UnityLinker C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game/Library/Bee/artifacts/unitylinker_wd7c.traceevents
+C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\il2cpp\build\deploy\UnityLinker.exe @Library\Bee\artifacts\rsp\3529774093406710386.rsp
+[317/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.TLSModule.dll
+[319/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.TetgenModule.dll
+[320/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.AMDModule.dll
+[321/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.IO.Compression.dll
+[322/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.dll
+[330/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.NVIDIAModule.dll
+[331/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.VFXModule.dll
+[341/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.IO.Compression.FileSystem.dll
+[347/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll
+[352/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.VirtualTexturingModule.dll
+[355/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.WindowsWindowingModule.dll
+[356/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.TerrainPhysicsModule.dll
+[357/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityAnalyticsModule.dll
+[358/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.CrashReportingModule.dll
+[359/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ParticleSystemModule.dll
+[360/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.IMGUIModule.dll
+[361/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipelines.Universal.2D.Runtime.dll
+[362/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.VideoModule.dll
+[363/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipelines.Core.Runtime.dll
+[364/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.InputModule.dll
+[365/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.VectorGraphicsModule.dll
+[366/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.AudioModule.dll
+[367/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ClothModule.dll
+[368/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.InputSystem.ForUI.dll
+[369/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UmbraModule.dll
+[372/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.BurstModule.dll
+[375/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll
+[376/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll
+[380/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.Profiling.Core.dll
+[381/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.GIModule.dll
+[382/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.XRModule.dll
+[383/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.AIModule.dll
+[384/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UIModule.dll
+[385/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Configuration.dll
+[386/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.InputLegacyModule.dll
+[387/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Data.DataSetExtensions.dll
+[394/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.ServiceModel.Internals.dll
+[395/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.AssetBundleModule.dll
+[396/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ContentLoadModule.dll
+[404/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.IdentifiersModule.dll
+[405/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.MultiplayerModule.dll
+[407/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.MarshallingModule.dll
+[408/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.MathematicsModule.dll
+[410/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.SpriteShapeModule.dll
+[411/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.SmartStringsModule.dll
+[412/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ClusterInputModule.dll
+[413/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityConsentModule.dll
+[414/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityConnectModule.dll
+[415/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.LocalizationModule.dll
+[416/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll
+[417/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.TilemapModule.dll
+[418/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.EnterpriseServices.dll
+[419/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.PhysicsModule.dll
+[420/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.TerrainModule.dll
+[421/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.PathTracing.Runtime.dll
+[422/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipelines.Universal.Shaders.dll
+[423/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipelines.GPUDriven.Runtime.dll
+[424/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UI.dll
+[425/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipelines.Universal.Runtime.dll
+[426/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Buffers.dll
+[427/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Drawing.dll
+[428/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/netstandard.dll
+[429/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.dll
+[430/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Shards.Core.dll
+[431/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Core.dll
+[432/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.Burst.dll
+[433/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/mscorlib.dll
+[434/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Shards.Game.dll
+[435/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Mono.Security.dll
+[436/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Memory.dll
+[437/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.Splines.dll
+[438/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Data.dll
+[439/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.Cinemachine.dll
+[442/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.TextMeshPro.dll
+[443/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.InputSystem.dll
+[444/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.Mathematics.dll
+[445/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.Collections.dll
+[447/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Xml.Linq.dll
+[448/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Newtonsoft.Json.dll
+[449/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Numerics.dll
+[450/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Net.Http.dll
+[451/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.Scripting.dll
+[452/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Security.dll
+[460/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.UnifiedRayTracing.Runtime.dll
+[462/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.HierarchyCoreModule.dll
+[465/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ScreenCaptureModule.dll
+[466/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.JSONSerializeModule.dll
+[471/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.AccessibilityModule.dll
+[472/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Xml.dll
+[473/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.dll
+[474/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.TextRenderingModule.dll
+[476/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ManagedKernelModule.dll
+[478/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipelines.Core.ShaderLibrary.dll
+[479/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.PhysicsCore2DModule.dll
+[480/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll
+[481/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.PerformanceReportingModule.dll
+[482/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Runtime.CompilerServices.Unsafe.dll
+[483/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll
+[484/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ClusterRendererModule.dll
+[485/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityWebRequestModule.dll
+[486/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.InternalAPIEngineBridge.004.dll
+[487/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.ComponentModel.Composition.dll
+[488/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ImageConversionModule.dll
+[490/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.AI.Navigation.dll
+[491/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Transactions.dll
+[492/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.PhysicsBackendPhysXModule.dll
+[493/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.LocalizationRuntimeModule.dll
+[494/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.AdaptivePerformanceModule.dll
+[495/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll
+[496/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.GridModule.dll
+[499/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.WindModule.dll
+[500/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.U2DRuntimeModule.dll
+[501/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll
+[502/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.CoreModule.dll
+[503/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.GameCenterModule.dll
+[505/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.InputForUIModule.dll
+[507/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.SpriteMaskModule.dll
+[513/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UIElementsModule.dll
+[515/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.PropertiesModule.dll
+[516/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.AndroidJNIModule.dll
+[521/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.SubsystemsModule.dll
+[523/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.RenderAs2DModule.dll
+[531/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Collections.Immutable.dll
+[532/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Runtime.Serialization.dll
+[533/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.DirectorModule.dll
+[534/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.DSPGraphModule.dll
+[535/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.VehiclesModule.dll
+[538/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UICommonModule.dll
+[539/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.InsightsModule.dll
+[540/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.SurfaceCache.Runtime.dll
+[541/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/System.Reflection.Metadata.dll
+[542/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.TimelineFoundationModule.dll
+[543/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.Collections.LowLevel.ILSupport.dll
+[544/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll
+[545/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll
+[546/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipeline.Universal.ShaderLibrary.dll
+[547/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll
+[548/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipelines.Core.Runtime.Shared.dll
+[549/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipelines.Universal.Config.Runtime.dll
+[550/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+[551/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.StreamingModule.dll
+[552/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.HotReloadModule.dll
+[553/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.Physics2DModule.dll
+[554/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.AnimationModule.dll
+[555/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.UnityCurlModule.dll
+[556/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.ScriptingModule.dll
+[557/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.WindowingModule.dll
+[558/563    0s] CopyFiles Build/Win64/Shards_Data/Managed/UnityEngine.HierarchyModule.dll
+[559/563    0s] ExtractUsedFeatures Library/Bee/artifacts/WinPlayerBuildProgram/Features/Shards.Game-FeaturesChecked.txt
+[560/563    2s] GenerateNativePluginsForAssemblies Library/Bee/artifacts/WinPlayerBuildProgram/AsyncPluginsFromLinker
+[561/563    0s] CopyFiles Build/Win64/Shards_BackUpThisFolder_ButDontShipItWithYourGame/x86_64/lib_burst_generated.txt
+[562/563    0s] CopyFiles Build/Win64/Shards_Data/Plugins/x86_64/lib_burst_generated.dll
+*** Tundra requires additional run (2.58 seconds), 264 items updated, 563 evaluated
+*** Additional run caused by: timestamp change of Library/Bee/artifacts/WinPlayerBuildProgram/Features/Shards.Game-FeaturesChecked.txt
+C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data\Tools\Burst\Client\bcl\bcl.dll exited after 2105 ms.
+stdout:
+Starting 1 library requests
+Completed library C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-2579b747\game\Library\BurstCache\Windows-Intel\8a0ae9096dbbd0833fb8a6b65dda097f.dll with result FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch
+Total end-to-end time      :      2007ms
+Peak physical memory usage :   350.609MB
+Peak virtual memory usage  : 2,084.140GB
+Peak paged memory usage    :   371.617MB
+Done
+stderr:
+
+ExitCode: 4 Duration: 2s598ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\PlaybackEngines\WindowsStandaloneSupport\WinPlayerBuildProgram.exe" "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/Bee;C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Tools/BuildPipeline" "Library/Bee/Player26f98959.dag.json" "Library/Bee/Player26f98959-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game
+ExitCode: 0 Duration: 0s222ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --dagfile="Library/Bee/Player26f98959.dag" --dagfilejson="Library\Bee\Player26f98959.dag.json" --profile="Library/Bee/backend2.traceevents" Player
+WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game
+Finished compiling graph: 564 nodes, 1422 flattened edges (1422 ToBuild, 0 ToUse), maximum node priority 306
+*** Tundra build success (0.05 seconds), 0 items updated, 563 evaluated
+ExitCode: 0 Duration: 0s71ms
+
+-------------------------------------------------------------------------------
+Build Report
+Information on used Assets is not available, since player data was not rebuilt.
+Do a clean build to view the Asset build report information.
+-------------------------------------------------------------------------------
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 40 unused Assets / (1.1 MB). Loaded Objects now: 5590.
+Memory consumption went from 390.7 MB to 389.5 MB.
+Total: 5.628800 ms (FindLiveObjects: 0.311600 ms CreateObjectMapping: 0.071500 ms MarkObjects: 4.738000 ms  DeleteObjects: 0.363900 ms)
+
+DisplayProgressNotification: Build Successful
+Build Finished, Result: Success.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.406 ms
+	Integration:            8.174 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.009 ms
+	Total Operation Time:   8.590 ms
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 5589.
+Memory consumption went from 386.7 MB to 386.7 MB.
+Total: 4.783500 ms (FindLiveObjects: 0.265100 ms CreateObjectMapping: 0.070800 ms MarkObjects: 4.309600 ms  DeleteObjects: 0.007900 ms)
+
+Total cache size 267804484
+Total cache size after purge 267804484, took 00:00:00.1510323
+##utp:{"success":true,"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797465992837,"processId":47168,"steps":[{"description":"Call PrepareForBuild callbacks","duration":2},{"description":"Call internal build started callbacks","duration":0},{"description":"Preprocess Player","duration":178},{"description":"Save scenes before build","duration":0},{"description":"Prepare For Build","duration":5},{"description":"ProducePlayerScriptAssemblies","duration":2290},{"description":"Verify Build setup","duration":132},{"description":"Prepare assets for target platform","duration":1},{"description":"Prepare splash screen","duration":0},{"description":"Run script only build","duration":15},{"description":"Build scripts DLLs","duration":18},{"description":"Postprocess built player","duration":3172},{"description":"Call Post-Process callbacks","duration":78}],"duration":5891}
+Serialization during BuildPlayer: 38.45 ms / 4018.3 KB (read 5.26 ms / 3643.2 KB, write 33.19 ms / 375.1 KB)
+Importing 'GUID: 18dc0cd2c080841dea60987a38ce93fa - Path: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 18dc0cd2c080841dea60987a38ce93fa' -> (Import Result ID: '1c2347151d7959686c33132ad32cfd33') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=ba1ae658fa44856dc2434a4e7c9507c2 DependenciesID=e74c51f8b908acce9914b7dd43db82d7 StaticDependenciesID=68f80c68bd4b7d31e26fa2d596a44528 
+Asset Pipeline Refresh (id=254dc53fe91d6094abe325ab8e4d3095): Total: 0.023 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Shards][Build] result=Succeeded output=C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-2579b747/game/Build/Win64/Shards.exe bytes=134106291 errors=0 warnings=1 seconds=6
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Editor.Build.BuildScript:BuildWindows64 () (at Assets/Shards/Editor/Build/BuildScript.cs:29)
+
+(Filename: Assets/Shards/Editor/Build/BuildScript.cs Line: 29)
+
+Batchmode quit successfully invoked - shutting down!
+Curl error 23: Failure writing output to destination, passed 13 returned 0
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-sqing-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-sqing channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 000000000000C33C, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000008F08, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000C33C, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000008F08, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3616
+Exiting batchmode successfully now!
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

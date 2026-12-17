@@ -113,6 +113,12 @@ namespace Shards.Game.Rooms
             Check("ink.fp.combat.gallery", "world.ink", ViewMode.FirstPerson, RoomFunction.Combat);
             Check("ink.fp.combat.ferry", "world.ink", ViewMode.FirstPerson, RoomFunction.Combat);
             Check("ink.fp.boss.pool", "world.ink", ViewMode.FirstPerson, RoomFunction.Boss);
+            Check("glass.ots.combat.rose-nave", "world.stainedglass", ViewMode.OverShoulder, RoomFunction.Combat);
+            Check("glass.ots.combat.triforium", "world.stainedglass", ViewMode.OverShoulder, RoomFunction.Combat);
+            Check("glass.fp.combat.choir", "world.stainedglass", ViewMode.FirstPerson, RoomFunction.Combat);
+            Check("glass.fp.combat.lantern", "world.stainedglass", ViewMode.FirstPerson, RoomFunction.Combat);
+            Check("glass.td2d.combat.lattice", "world.stainedglass", ViewMode.TopDown2D, RoomFunction.Combat);
+            Check("glass.td2d.combat.fountain", "world.stainedglass", ViewMode.TopDown2D, RoomFunction.Combat);
             _crossing = checkedRooms;
         }
 

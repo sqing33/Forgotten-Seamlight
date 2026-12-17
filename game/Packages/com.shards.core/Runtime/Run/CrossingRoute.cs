@@ -13,6 +13,7 @@ namespace Shards.Core.Run
     {
         internal const int LastLayer = 2;
         internal const string Ink = "world.ink";
+        internal const string Glass = "world.stainedglass";
         private const string Pastoral = "world.pastoral";
         private const string Start = "room.pastoral.start";
         private const string Hill = "room.pastoral.shoulder.a";
@@ -31,6 +32,12 @@ namespace Shards.Core.Run
         private const string Pool = "ink.fp.boss.pool";
         private const string Market = "pastoral.td2d.shop.market";
         private const string Stall = "ink.ots.event.inkstall";
+        private const string RoseNave = "glass.ots.combat.rose-nave";
+        private const string Triforium = "glass.ots.combat.triforium";
+        private const string Choir = "glass.fp.combat.choir";
+        private const string Lantern = "glass.fp.combat.lantern";
+        private const string Lattice = "glass.td2d.combat.lattice";
+        private const string Fountain = "glass.td2d.combat.fountain";
 
         // 在发开局武器之前检查核心目录。新增的七张实图由游戏层的样局目录单独解析。
         internal static void Validate(ContentDatabase content)
@@ -90,6 +97,9 @@ namespace Shards.Core.Run
                     Cloth or Well or Market => new RoomCategory(Pastoral, ViewMode.TopDown2D),
                     Bay or Bridge or Stall => new RoomCategory(Ink, ViewMode.OverShoulder),
                     Gallery or Ferry or Pool => new RoomCategory(Ink, ViewMode.FirstPerson),
+                    RoseNave or Triforium => new RoomCategory(Glass, ViewMode.OverShoulder),
+                    Choir or Lantern => new RoomCategory(Glass, ViewMode.FirstPerson),
+                    Lattice or Fountain => new RoomCategory(Glass, ViewMode.TopDown2D),
                     _ => content.RoomTemplates.Get(id).Category,
                 };
                 var bonus = HardRewardBonus.None;
@@ -159,27 +169,27 @@ namespace Shards.Core.Run
                 case (1, 7): Add(Rest, RewardCategory.None, RoomFunction.Rest); break;
                 case (1, 8): Add(Boss, RewardCategory.Boon, RoomFunction.Boss); break;
                 case (2, 0): Add(Cloth, RewardCategory.None, RoomFunction.Start); break;
-                case (2, 1): Add(Bay, RewardCategory.Mod); break;
+                case (2, 1): Add(Alternate(Bay, RoseNave), RewardCategory.Mod); break;
                 case (2, 2):
                     Add(Hay, RewardCategory.None);
-                    Add(Yard, RewardCategory.Heal);
+                    Add(Alternate(Yard, Lattice), RewardCategory.Heal);
                     break;
                 case (2, 3):
-                    Add(Gallery, RewardCategory.Relic);
+                    Add(Alternate(Gallery, Choir), RewardCategory.Relic);
                     Add(Ferry, RewardCategory.Boon);
                     break;
                 case (2, 4):
                     Add(Bridge, RewardCategory.Mod);
                     if (context.InkStallAllowed) Add(Stall, RewardCategory.None, RoomFunction.Event);
-                    else Add(Lane, RewardCategory.Heal);
+                    else Add(Alternate(Lane, Fountain), RewardCategory.Heal);
                     break;
                 case (2, 5):
-                    Add(Bay, RewardCategory.Boon);
+                    Add(Alternate(Bay, Triforium), RewardCategory.Boon);
                     Add(Bay, RewardCategory.Relic, RoomFunction.Elite);
                     Add(Market, RewardCategory.None, RoomFunction.Shop);
                     break;
                 case (2, 6):
-                    Add(Ferry, RewardCategory.Heal);
+                    Add(Alternate(Ferry, Lantern), RewardCategory.Heal);
                     Add(Gallery, RewardCategory.Mod);
                     break;
                 case (2, 7): Add(Well, RewardCategory.None, RoomFunction.Rest); break;

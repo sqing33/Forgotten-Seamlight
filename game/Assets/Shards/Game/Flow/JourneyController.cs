@@ -566,7 +566,11 @@ namespace Shards.Game.Flow
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var rule = _boot.Localizer.Get(_glass != null ? "crossing.glass" : _ink == null ? "journey.field.rule" : "crossing.ink");
+            var ruleKey = plan.WorldId + ".rule.name";
+            var rule = _boot.Localizer.HasKey(ruleKey)
+                ? _boot.Localizer.Get(ruleKey)
+                : _ink == null ? _boot.Localizer.Get("journey.field.rule") : _boot.Localizer.Get("crossing.ink");
+            if (_glass != null) rule += "\n" + _boot.Localizer.Get("crossing.glass");
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
             _menus.Banner(rule, 3.5f);
