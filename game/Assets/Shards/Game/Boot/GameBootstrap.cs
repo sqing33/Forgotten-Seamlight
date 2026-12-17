@@ -230,6 +230,15 @@ namespace Shards.Game.Boot
             {
                 PastoralStress.Install(this);
             }
+            else if (LaunchOptions.HasFlag(Environment.GetCommandLineArgs(), "-shardsComic"))
+            {
+                Shards.Game.Comic.ComicPlaytest.Install(this);
+            }
+            else if (LaunchOptions.HasFlag(Environment.GetCommandLineArgs(), Shards.Game.Rooms.PaperCutPlaytest.Argument)
+                     || LaunchOptions.HasFlag(Environment.GetCommandLineArgs(), UkiyoPlaytest.Argument))
+            {
+                // 剪纸与浮世绘的独立试玩由各自入口的 AfterSceneLoad 钩子挂载；这里不创建正式旅程，避免双重初始化。
+            }
             else
             {
                 Journey = new JourneyController(this);

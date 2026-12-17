@@ -10,6 +10,7 @@ using Shards.Game.Boot;
 using Shards.Game.Camp;
 using Shards.Game.Characters;
 using Shards.Game.Combat;
+using Shards.Game.Comic;
 using Shards.Game.Input;
 using Shards.Game.Player;
 using Shards.Game.Progress;
@@ -49,6 +50,8 @@ namespace Shards.Game.Flow
         PixelWorld _pixel;
         PixelScenery _pixelScenery;
         CyberpunkWorld _cyberpunk;
+        UkiyoWave _ukiyo;
+        ComicWorld _comic;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -775,6 +778,16 @@ namespace Shards.Game.Flow
                         CyberpunkContent.EnsureWasp(_boot.Combat.Content);
                         _cyberpunk = new CyberpunkWorld(_boot, Room, (template as LayoutRoomTemplate)?.Layout, plan.Seed);
                     }
+                    else if (plan.WorldId == "world.ukiyo")
+                    {
+                        _ukiyo = new UkiyoWave(_boot, Room, plan.Seed);
+                        _ukiyo.Warning += OnUkiyoWarning;
+                    }
+                    else if (plan.WorldId == "world.comic")
+                    {
+                        ComicContent.EnsureContent(_boot.Combat.Content);
+                        _comic = new ComicWorld(_boot, Room);
+                    }
                     else
                     {
                         _wind = new PastoralWind(_boot, Room, plan.Seed);
@@ -860,16 +873,29 @@ namespace Shards.Game.Flow
             if (Live) _menus.Hint(entry.Profile.Id, entry.FirstTimeThisRun);
         }
 
+        void OnUkiyoWarning()
+        {
+            if (Live) _menus.Banner(T("ukiyo.warning"), UkiyoWave.Lead);
+        }
+
+        /// <summary>
+        /// 进房规则横幅:田园、水墨、剪纸沿用既有三档文案;其余新增世界取 WorldId + ".rule.name",
+        /// 缺键时回退到田园/水墨的旧横幅,避免显示 ⟦键名⟧。
+        /// </summary>
+        string WorldRuleBanner(RoomPlan plan)
+        {
+            if (plan.WorldId == "world.papercut") return T("journey.field.rule.papercut");
+            if (plan.WorldId == "world.ink") return T("crossing.ink");
+            if (plan.WorldId == "world.pastoral") return T("journey.field.rule");
+            var key = plan.WorldId + ".rule.name";
+            if (!string.IsNullOrEmpty(plan.WorldId) && _boot.Localizer.HasKey(key)) return T(key);
+            return T(_ink == null ? "journey.field.rule" : "crossing.ink");
+        }
+
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var rule = _boot.Localizer.Get(plan.WorldId == "world.papercut"
-                ? "journey.field.rule.papercut"
-                : plan.WorldId == "world.pixel"
-                    ? "journey.field.rule.pixel"
-                    : plan.WorldId == "world.cyberpunk"
-                        ? "journey.field.rule.cyberpunk"
-                        : _ink == null ? "journey.field.rule" : "crossing.ink");
+            var rule = WorldRuleBanner(plan);
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
             _menus.Banner(rule, 3.5f);
@@ -1216,6 +1242,8 @@ namespace Shards.Game.Flow
                 _ink?.Tick(dt);
                 _paperCut?.Tick(dt);
                 _cyberpunk?.Tick(dt);
+                _ukiyo?.Tick(dt);
+                _comic?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
                 if (Live)
@@ -1263,6 +1291,14 @@ namespace Shards.Game.Flow
             _pixelScenery = null;
             _cyberpunk?.Dispose();
             _cyberpunk = null;
+            if (_ukiyo != null)
+            {
+                _ukiyo.Warning -= OnUkiyoWarning;
+                _ukiyo.Dispose();
+                _ukiyo = null;
+            }
+            _comic?.Dispose();
+            _comic = null;
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;

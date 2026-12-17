@@ -127,8 +127,11 @@ namespace Shards.Game.UI.Screens
 
             var page = Push(new Page("JourneyPause"));
             _pause = page;
-            // 同一层可能跨世界，暂停页和规则页共用当前房间的世界定义。
-            var world = _boot.Combat.Content.Worlds.Get(_boot.Journey?.Run?.CurrentRoom?.WorldId ?? "world.pastoral");
+            // 同一层可能跨世界，暂停页和规则页共用当前房间的世界定义；未知世界回退田园，不抛异常。
+            var worldId = _boot.Journey?.Run?.CurrentRoom?.WorldId ?? "world.pastoral";
+            if (!_boot.Combat.Content.Worlds.TryGet(worldId, out var world))
+                _boot.Combat.Content.Worlds.TryGet("world.pastoral", out world);
+            if (world == null) return;
             Ui.Text.Set(page.Root.Q<Label>("pause-world"), "journey.world", WorldNames(world));
             Ui.Text.Set(page.Root.Q<Label>("pause-rule"), world.RuleDescKey);
             page.Click("pause-resume", page.Close);
@@ -292,6 +295,8 @@ namespace Shards.Game.UI.Screens
                 page.Line(Ui.Text.Format("crossing.ink"), UiTheme.TextDimClass);
             else if (world.Id == "world.papercut")
                 page.Line(Ui.Text.Format("journey.field.rule.papercut"), UiTheme.TextDimClass);
+            else if (world.Id == "world.ukiyo")
+                page.Line(Ui.Text.Format("ukiyo.room.rule"), UiTheme.TextDimClass);
         }
 
         private string ModeHint(ViewModeProfile profile, bool first)

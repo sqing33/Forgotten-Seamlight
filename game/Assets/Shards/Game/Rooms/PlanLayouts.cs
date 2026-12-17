@@ -34,6 +34,17 @@ namespace Shards.Game.Rooms
             ["room.cyberpunk.ots.b"] = "cyberpunk.ots.combat.data-vault",
             ["room.cyberpunk.fp.a"] = "cyberpunk.fp.combat.rain-alley",
             ["room.cyberpunk.fp.b"] = "cyberpunk.fp.combat.megastore",
+            ["room.ukiyo.shoulder.a"] = "ukiyo.ots.combat.reefshore",
+            ["room.ukiyo.shoulder.b"] = "ukiyo.ots.combat.tideterminate",
+            ["room.ukiyo.shoulder.c"] = "ukiyo.ots.combat.harbor",
+            ["room.ukiyo.rest"] = "ukiyo.ots.rest.teahouse",
+            ["room.comic.ots.a"] = "comic.ots.combat.newsstand",
+            ["room.comic.ots.b"] = "comic.ots.combat.rooftop",
+            ["room.comic.fp.a"] = "comic.fp.combat.grandstreet",
+            ["room.comic.fp.b"] = "comic.fp.combat.printworks",
+            ["room.comic.td2d.a"] = "comic.td2d.combat.panels",
+            ["room.comic.td2d.b"] = "comic.td2d.combat.halftone",
+            ["room.comic.rest"] = "comic.ots.rest.darkroom",
         };
 
         readonly Dictionary<string, IRoomTemplate> _templates = new Dictionary<string, IRoomTemplate>();

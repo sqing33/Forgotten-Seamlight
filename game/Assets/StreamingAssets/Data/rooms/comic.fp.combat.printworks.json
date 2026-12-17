@@ -1,0 +1,335 @@
+{
+  "id": "comic.fp.combat.printworks",
+  "description": "印刷厂车间。四根承重柱与中央压印机把车间切成回字动线,墨桶与传送带是低掩体;东侧印刷高台靠坡道上去,西北阁楼跳得上去。",
+  "world": "world.comic",
+  "viewMode": "firstPerson",
+  "function": "combat",
+  "arena": {
+    "size": [
+      30,
+      30
+    ],
+    "wallHeight": 5
+  },
+  "walls": [
+    {
+      "center": [
+        -6,
+        -6
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        6,
+        -6
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        -6,
+        6
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        6,
+        6
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        0,
+        0
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "height": 4.5
+    },
+    {
+      "center": [
+        0,
+        12
+      ],
+      "size": [
+        10,
+        1
+      ],
+      "height": 3.5
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        -11,
+        -10
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        -11,
+        10
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.2
+    },
+    {
+      "center": [
+        11,
+        10
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.2
+    },
+    {
+      "center": [
+        0,
+        -11
+      ],
+      "size": [
+        4,
+        1
+      ],
+      "height": 1.2
+    },
+    {
+      "center": [
+        -3.5,
+        -3.5
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        13.5,
+        -3
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        -8,
+        12
+      ],
+      "size": [
+        3,
+        1
+      ],
+      "height": 1.2
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        10.5,
+        0
+      ],
+      "size": [
+        7,
+        10
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -10.5,
+        12
+      ],
+      "size": [
+        7,
+        4
+      ],
+      "height": 0.9
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        10.5,
+        -8.5
+      ],
+      "size": [
+        3,
+        7
+      ],
+      "rise": 1.6,
+      "yaw": 0
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      0,
+      0,
+      -13
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        0,
+        0,
+        14
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -12,
+        0,
+        -4
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        12,
+        0,
+        8
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -8,
+        0,
+        8
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        4,
+        0,
+        -6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -4,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        10.5,
+        1.6,
+        0
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -13,
+        0,
+        4
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        7,
+        0,
+        -12
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        0,
+        -15
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        -15,
+        8
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        15,
+        -8
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        2,
+        15
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    -6,
+    0,
+    -10
+  ]
+}

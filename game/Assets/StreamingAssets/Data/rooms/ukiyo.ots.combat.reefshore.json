@@ -1,0 +1,43 @@
+{
+  "id": "ukiyo.ots.combat.reefshore",
+  "description": "礁岸。南滩进，北岸整条高地台（东西各一条坡道）是浪期安全区；中场三道礁石脊斜交，浪从任何方向来都有掩体可用。",
+  "world": "world.ukiyo",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": { "size": [36, 30], "wallHeight": 6 },
+  "cover": [
+    { "center": [-8, 1], "size": [4, 3], "height": 2.6, "yaw": 12 },
+    { "center": [6, -4], "size": [3, 4], "height": 2.4, "yaw": -18 },
+    { "center": [0, 7.5], "size": [5, 2.5], "height": 2.2 },
+    { "center": [-12.5, -7], "size": [2.5, 2.5], "height": 2.1, "yaw": 30 },
+    { "center": [12, 5], "size": [3, 2], "height": 2.3, "yaw": -12 },
+    { "center": [-4, -9], "size": [2, 3], "height": 2.0 }
+  ],
+  "platforms": [
+    { "center": [0, 11.5], "size": [14, 5], "height": 1.6 }
+  ],
+  "ramps": [
+    { "center": [-8.85, 11], "size": [3, 3.6], "rise": 1.6, "yaw": 90 },
+    { "center": [8.85, 11], "size": [3, 3.6], "rise": 1.6, "yaw": 270 }
+  ],
+  "playerSpawn": { "position": [0, 0, -12], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [0, 1.6, 11.5], "tags": ["elevated"] },
+    { "position": [4.5, 1.6, 12.5], "tags": ["elevated"] },
+    { "position": [-5.5, 0, -3], "tags": ["ground"] },
+    { "position": [7, 0, 0], "tags": ["ground"] },
+    { "position": [-13, 0, 4], "tags": ["ground"] },
+    { "position": [13, 0, -6], "tags": ["ground"] },
+    { "position": [-3, 0, 4.5], "tags": ["ground"] },
+    { "position": [9, 0, 8], "tags": ["ground"] },
+    { "position": [-14, 0, -3], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -15] },
+    { "role": "exit", "position": [-12, 15] },
+    { "role": "exit", "position": [12.5, 15] },
+    { "role": "exit", "position": [18, 4] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 2]
+}

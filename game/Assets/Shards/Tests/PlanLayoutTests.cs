@@ -29,7 +29,7 @@ namespace Shards.Tests
         public IEnumerator AllRegisteredPlansHaveLayouts()
         {
             var plans = Bootstrap.Combat.Content.RoomTemplates.Items;
-            Assert.That(plans.Count, Is.EqualTo(20));
+            Assert.That(plans.Count, Is.EqualTo(31));
             var ids = new HashSet<string>();
             foreach (var p in plans)
             {
