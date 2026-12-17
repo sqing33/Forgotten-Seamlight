@@ -389,7 +389,11 @@ namespace Shards.Core.Tests.Run
                 Assert.IsFalse(rest.HasEnemies);
                 Assert.IsNull(rest.Encounter);
                 Assert.AreEqual(RewardCategory.None, rest.Reward);
-                Assert.That(Db().RoomTemplates.Get(rest.TemplateId).Supports(RoomFunction.Rest), Is.True, rest.TemplateId);
+                var restTemplate = Db().RoomTemplates.Get(rest.TemplateId);
+                Assert.That(restTemplate.Supports(RoomFunction.Rest), Is.True, rest.TemplateId);
+                Assert.That(restTemplate.Category, Is.EqualTo(rest.Category), "休整房应来自计划声明的世界与视角。");
+                Assert.That(Db().Worlds.Get(rest.WorldId).Allows(rest.ViewMode), Is.True, rest.WorldId);
+                Assert.That(RoomTemplates.For(Db(), rest.Category, RoomFunction.Rest), Does.Contain(restTemplate), "休整房应来自其世界登记的休整模板。");
 
                 // ……休整房间没有敌人,进门后就可以继续;之后才是 Boss 房间。
                 run.EnterDoor(0);
@@ -552,9 +556,9 @@ namespace Shards.Core.Tests.Run
         public void 第一阶段的模板登记_所有房间类别都有至少两个战斗模板且模板属于对应类别()
         {
             ContentDatabase db = Db();
-            Assert.AreEqual(31, db.RoomTemplates.Count);
+            Assert.AreEqual(36, db.RoomTemplates.Count);
             LayerPlanDef layer = db.Run.FindLayer(1);
-            Assert.AreEqual(12, layer.RoomCategories.Count);
+            Assert.AreEqual(14, layer.RoomCategories.Count);
             var modes = new List<ViewMode>();
             foreach (RoomCategoryDef category in layer.RoomCategories)
             {
@@ -574,7 +578,15 @@ namespace Shards.Core.Tests.Run
                 ViewMode.OverShoulder, ViewMode.FirstPerson,
                 ViewMode.OverShoulder,
                 ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D,
+                ViewMode.OverShoulder, ViewMode.FirstPerson,
             }, modes);
+
+            var layerWorlds = new HashSet<string>();
+            foreach (RoomCategoryDef category in layer.RoomCategories) layerWorlds.Add(category.World);
+            var templateWorlds = new HashSet<string>();
+            foreach (RoomTemplateDef template in db.RoomTemplates.Items) templateWorlds.Add(template.World);
+            Assert.That(layerWorlds.SetEquals(templateWorlds), Is.True,
+                "层 1 的房间类别应只包含且覆盖所有已登记房间模板的世界。");
 
             var shoulder = new RoomCategory("world.pastoral", ViewMode.OverShoulder);
             Assert.AreEqual(1, RoomTemplates.For(db, shoulder, RoomFunction.Start).Count);

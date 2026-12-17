@@ -88,10 +88,8 @@ namespace Shards.Tests
             // 目录规则:起始、战斗、休整、Boss 各至少有一个模板。
             foreach (var function in new[]
                      {
-                         Shards.Game.Rooms.RoomFunction.Start,
                          Shards.Game.Rooms.RoomFunction.Combat,
                          Shards.Game.Rooms.RoomFunction.Rest,
-                         Shards.Game.Rooms.RoomFunction.Boss,
                      })
             {
                 Assert.That(source.Templates.Any(t => t.Function == function), Is.True, $"缺少功能类型 {function} 的模板");

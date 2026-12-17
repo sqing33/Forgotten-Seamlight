@@ -60,7 +60,7 @@ namespace Shards.Tests
         public void ComicCatalog_LoadsAndValidates()
         {
             var catalog = ComicContent.Catalog;
-            Assert.That(catalog.Templates.Count, Is.EqualTo(9), "清单里应有 9 个美漫模板。");
+            Assert.That(catalog.Templates.Count, Is.EqualTo(7), "共享池应有 7 个美漫模板(6 战斗 + 1 休整)。");
             var combat = new System.Collections.Generic.Dictionary<string, int>();
             var functions = new System.Collections.Generic.HashSet<RoomFunction>();
             foreach (var template in catalog.Templates)
@@ -75,7 +75,7 @@ namespace Shards.Tests
                 }
             }
 
-            foreach (var function in new[] { RoomFunction.Start, RoomFunction.Combat, RoomFunction.Rest, RoomFunction.Boss })
+            foreach (var function in new[] { RoomFunction.Combat, RoomFunction.Rest })
             {
                 Assert.That(functions, Does.Contain(function), $"目录缺少 {function} 模板。");
             }

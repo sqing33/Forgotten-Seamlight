@@ -273,4 +273,57 @@ namespace Shards.Game.Rooms
             }
         }
     }
+
+    /// <summary>按世界筛选或合并模板来源:多个画风的布局统一从共享 Data 读取时用。</summary>
+    public static class RoomTemplateSources
+    {
+        public static IRoomTemplateSource Create(IEnumerable<IRoomTemplate> templates)
+        {
+            var list = new List<IRoomTemplate>();
+            var byId = new Dictionary<string, IRoomTemplate>(StringComparer.Ordinal);
+            foreach (var template in templates)
+            {
+                if (template == null || byId.ContainsKey(template.Id)) continue;
+                list.Add(template);
+                byId[template.Id] = template;
+            }
+            return new View(list, byId);
+        }
+
+        public static IRoomTemplateSource FilterWorld(IRoomTemplateSource source, string worldId)
+        {
+            var list = new List<IRoomTemplate>();
+            foreach (var template in source.Templates)
+            {
+                if (string.Equals(template.World, worldId, StringComparison.Ordinal)) list.Add(template);
+            }
+            return Create(list);
+        }
+
+        public static IRoomTemplateSource Combine(params IRoomTemplateSource[] sources)
+        {
+            var list = new List<IRoomTemplate>();
+            foreach (var source in sources)
+            {
+                if (source != null) list.AddRange(source.Templates);
+            }
+            return Create(list);
+        }
+
+        private sealed class View : IRoomTemplateSource
+        {
+            private readonly IReadOnlyList<IRoomTemplate> _templates;
+            private readonly Dictionary<string, IRoomTemplate> _byId;
+
+            public View(List<IRoomTemplate> templates, Dictionary<string, IRoomTemplate> byId)
+            {
+                _templates = templates;
+                _byId = byId;
+            }
+
+            public IReadOnlyList<IRoomTemplate> Templates => _templates;
+
+            public IRoomTemplate Find(string id) => id != null && _byId.TryGetValue(id, out var template) ? template : null;
+        }
+    }
 }

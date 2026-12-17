@@ -52,6 +52,7 @@ namespace Shards.Game.Flow
         CyberpunkWorld _cyberpunk;
         UkiyoWave _ukiyo;
         ComicWorld _comic;
+        ClayWorld _clay;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -788,6 +789,10 @@ namespace Shards.Game.Flow
                         ComicContent.EnsureContent(_boot.Combat.Content);
                         _comic = new ComicWorld(_boot, Room);
                     }
+                    else if (plan.WorldId == "world.clay")
+                    {
+                        _clay = new ClayWorld(_boot, Room);
+                    }
                     else
                     {
                         _wind = new PastoralWind(_boot, Room, plan.Seed);
@@ -1244,6 +1249,7 @@ namespace Shards.Game.Flow
                 _cyberpunk?.Tick(dt);
                 _ukiyo?.Tick(dt);
                 _comic?.Tick(dt);
+                _clay?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
                 if (Live)
@@ -1289,8 +1295,12 @@ namespace Shards.Game.Flow
             _pixel = null;
             _pixelScenery?.Dispose();
             _pixelScenery = null;
-            _cyberpunk?.Dispose();
-            _cyberpunk = null;
+            if (_cyberpunk != null)
+            {
+                _cyberpunk.Dispose();
+                _cyberpunk = null;
+                _boot.Rendering.Style.SetProfile(WorldStyles.CreatePastoral());
+            }
             if (_ukiyo != null)
             {
                 _ukiyo.Warning -= OnUkiyoWarning;
@@ -1299,6 +1309,8 @@ namespace Shards.Game.Flow
             }
             _comic?.Dispose();
             _comic = null;
+            _clay?.Dispose();
+            _clay = null;
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;

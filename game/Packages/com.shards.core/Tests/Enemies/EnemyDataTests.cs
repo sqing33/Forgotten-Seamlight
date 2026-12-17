@@ -66,6 +66,7 @@ namespace Shards.Core.Tests.Enemies
                 "enemy.pixel_gridhopper", "enemy.overload_wasp",
                 "enemy.ukiyo.reefback", "enemy.ukiyo.crestlet",
                 "enemy.comic_heavypunch", "enemy.comic_halftone",
+                "enemy.clay_lump",
             }, regular);
             CollectionAssert.AreEquivalent(new[] { Scarecrow }, bosses);
 
@@ -118,8 +119,8 @@ namespace Shards.Core.Tests.Enemies
                 }
             }
 
-            // 基础 4 种各 1 种攻击,纸梭 2、格跳虫 1、过载蜂 2、浮世绘 3、美漫 3,Boss 4 种攻击加两个阶段的 3 + 4 次引用,爆裂的爆炸。
-            Assert.AreEqual(4 + 2 + 1 + 2 + 3 + 3 + 4 + 7 + 1, checkedAttacks);
+            // 基础 4 种各 1 种攻击,纸梭 2、格跳虫 1、过载蜂 2、浮世绘 3、美漫 3、黏土 2,Boss 4 种攻击加两个阶段的 3 + 4 次引用,爆裂的爆炸。
+            Assert.AreEqual(4 + 2 + 1 + 2 + 3 + 3 + 2 + 4 + 7 + 1, checkedAttacks);
         }
 
         [Test]

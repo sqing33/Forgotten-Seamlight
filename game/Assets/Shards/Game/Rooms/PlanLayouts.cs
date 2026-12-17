@@ -45,6 +45,11 @@ namespace Shards.Game.Rooms
             ["room.comic.td2d.a"] = "comic.td2d.combat.panels",
             ["room.comic.td2d.b"] = "comic.td2d.combat.halftone",
             ["room.comic.rest"] = "comic.ots.rest.darkroom",
+            ["room.clay.ots.a"] = "clay.ots.combat.kiln",
+            ["room.clay.ots.b"] = "clay.ots.combat.press",
+            ["room.clay.fp.a"] = "clay.fp.combat.workshop",
+            ["room.clay.fp.b"] = "clay.fp.combat.shelf",
+            ["room.clay.rest"] = "clay.ots.rest.soften",
         };
 
         readonly Dictionary<string, IRoomTemplate> _templates = new Dictionary<string, IRoomTemplate>();
