@@ -95,8 +95,8 @@ namespace Shards.Tests
         {
             var audio = Bootstrap.Audio;
             var sources = audio.GetComponentsInChildren<AudioSource>(true);
-            Assert.That(sources.Length, Is.EqualTo(1 + AudioService.DefaultSfxVoices + AudioService.DefaultWarningVoices),
-                "音乐一个、音效池、预警预留。");
+            Assert.That(sources.Length, Is.EqualTo(1 + 1 + AudioService.DefaultSfxVoices + AudioService.DefaultWarningVoices),
+                "音乐一个、环境声一个、音效池、预警预留。");
             Assert.That(audio.SfxVoiceCount, Is.EqualTo(AudioService.DefaultSfxVoices));
             Assert.That(audio.WarningVoiceCount, Is.EqualTo(AudioService.DefaultWarningVoices));
 
@@ -155,6 +155,75 @@ namespace Shards.Tests
             Assert.That(first.IsPlaying || second.IsPlaying, Is.False);
 
             Object.Destroy(audio.gameObject);
+        }
+
+        /// <summary>
+        /// WP-20:环境声走独立的循环音源,音量跟音乐通道(总音量 × 音乐音量),不受音效音量影响;
+        /// 所有音源绕开混响区且混响送出为零,离房/换世界不会拖出残响。
+        /// </summary>
+        [Test]
+        public void Ambience_FollowsMusicVolume_AndAllSourcesBypassReverb()
+        {
+            var audio = Bootstrap.Audio;
+            var settings = Bootstrap.Settings;
+            audio.PlayMusic(CreateTone("music", 2f));
+            audio.PlayAmbience(CreateTone("ambience", 2f), volume: 0.5f);
+
+            Assert.That(audio.AmbienceSource, Is.Not.Null);
+            Assert.That(audio.AmbienceSource, Is.Not.SameAs(audio.MusicSource), "同一世界音乐与环境声同时播放,不能共用一个音源。");
+            Assert.That(audio.IsAmbiencePlaying, Is.True);
+
+            settings.MusicVolume = 0.5f;
+            settings.SfxVolume = 0.25f;
+            settings.MasterVolume = 0.8f;
+
+            Assert.That(audio.AmbienceSource.volume, Is.EqualTo(0.5f * 0.5f * 0.8f).Within(1e-4f), "环境声:自己的 0.5 × 音乐音量 0.5 × 总音量 0.8。");
+            Assert.That(audio.MusicSource.volume, Is.EqualTo(0.5f * 0.8f).Within(1e-4f));
+            var sfx = audio.PlaySfx(CreateTone("sfx", 2f));
+            Assert.That(sfx.CurrentVolume, Is.EqualTo(0.25f * 0.8f).Within(1e-4f), "音效音量只影响音效,不影响环境声。");
+
+            settings.SfxVolume = 0f;
+            Assert.That(audio.AmbienceSource.volume, Is.EqualTo(0.2f).Within(1e-4f), "音效音量归零时环境声照常。");
+            settings.MasterVolume = 0f;
+            Assert.That(audio.AmbienceSource.volume, Is.Zero, "总音量归零时环境声静音。");
+
+            foreach (var source in audio.GetComponentsInChildren<AudioSource>(true))
+            {
+                Assert.That(source.bypassReverbZones, Is.True, source.name + " 必须绕开混响区。");
+                Assert.That(source.reverbZoneMix, Is.Zero, source.name + " 混响送出必须为零。");
+            }
+
+            audio.StopAmbience();
+            Assert.That(audio.IsAmbiencePlaying, Is.False, "停止环境声后立即停播。");
+        }
+
+        /// <summary>WP-20:暂停探针为真时音乐与环境声挂起,暂停解除后接着播;音效声道不受影响。</summary>
+        [UnityTest]
+        public IEnumerator PausePredicate_SuspendsMusicAndAmbience_AndResumes()
+        {
+            var audio = Bootstrap.Audio;
+            var paused = false;
+            audio.PausePredicate = () => paused;
+            audio.PlayMusic(CreateTone("music", 2f));
+            audio.PlayAmbience(CreateTone("ambience", 2f));
+            yield return null;
+            Assert.That(audio.IsSuspended, Is.False);
+
+            paused = true;
+            yield return null;
+            Assert.That(audio.IsSuspended, Is.True, "暂停探针为真时挂起。");
+            Assert.That(audio.IsMusicPlaying, Is.False, "暂停时背景音乐停住。");
+            Assert.That(audio.IsAmbiencePlaying, Is.False, "暂停时环境声停住。");
+
+            paused = false;
+            yield return null;
+            Assert.That(audio.IsSuspended, Is.False);
+            Assert.That(audio.IsMusicPlaying, Is.True, "解除暂停后音乐接着播。");
+            Assert.That(audio.IsAmbiencePlaying, Is.True, "解除暂停后环境声接着播。");
+
+            audio.PausePredicate = null;
+            yield return null;
+            Assert.That(audio.IsSuspended, Is.False);
         }
 
         /// <summary>生成一小段正弦波,只给测试用。</summary>

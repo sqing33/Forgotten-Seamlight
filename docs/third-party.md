@@ -41,9 +41,28 @@ OFL 允许随软件一起分发和嵌入字体;不允许单独出售字体文件
 
 | 作者与发布页 | 原始下载 | 使用文件与用途 | 授权记录 |
 |---|---|---|---|
-| Kenney Vleugels · [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | [RPGsounds_Kenney.zip](https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip) 的 `OGG/` | `chop.ogg` 命中、`knifeSlice2.ogg` 主动与武器技能、`cloth1.ogg` 风向预告（放慢的旗帜布料声） | 包内 `license.txt` → `License-rpg.txt` |
+| Kenney Vleugels · [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | [RPGsounds_Kenney.zip](https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip) 的 `OGG/` | `chop.ogg` 命中、`knifeSlice2.ogg` 主动与武器技能、`cloth1.ogg` 旧版风向布料声（WP-20 起世界预告改用专用合成音 `world_preview.wav`，该文件保留备用） | 包内 `license.txt` → `License-rpg.txt` |
 | Kenney · [Sci-Fi Sounds](https://opengameart.org/content/sci-fi-sounds) | [sci-fi_sounds.zip](https://opengameart.org/sites/default/files/sci-fi_sounds.zip) 的 `Audio/` | `impactMetal_004.ogg` 玩家受击 | 包内 `License.txt` → `License-scifi.txt` |
 | Kenney · [Interface Sounds](https://opengameart.org/content/interface-sounds) | [kenney_interfaceSounds.zip](https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip) 的 `Audio/` | `error_002.ogg` 可弹反预警、`error_003.ogg` 不可弹反预警、`confirmation_002.ogg` 清房、`click_004.ogg` 界面操作 | 包内 `License.txt` → `License-interface.txt` |
 | Emma_MA · [Determined Pursuit (epic orchestra loop)](https://opengameart.org/content/determined-pursuit-epic-orchestra-loop) | [determined_pursuit_loop.wav](https://opengameart.org/sites/default/files/determined_pursuit_loop.wav) | `determined_pursuit_loop.ogg` 局内循环背景乐 | 发布页 License(s): CC0；作者原文：“This track is in the public domain as of January 2017. No attribution necessary.” |
 
 Kenney 音效原样提取，未转码。背景乐用 FFmpeg `-c:a libvorbis -q:a 5` 转码，保留完整 108 秒、44.1 kHz 双声道；原 WAV 的 SHA-256 为 `e4f3be098b50213b56a60aefe60fffae79cd9f7c9008088f93c187ef1bbc856b`。
+
+## 完整版听觉资产（WP-20）
+
+首发六世界(田园、水墨、剪纸、彩色玻璃、像素、浮世绘)各自的循环音乐与环境声，以及世界预告音，全部由本仓库脚本 `tools/audio/generate-journey-audio.mjs` 本地程序化合成(加法/减法/方波/三角波/环形噪声与交叉淡化循环)，**不是第三方素材、没有调用任何付费外部生成服务**；版权归本项目，随游戏分发不附加限制。同目录 `ProceduralAudio-README.txt` 为来源与文件清单说明，`world_preview.wav` 为世界规则预告专用音色。
+
+| 世界 id | 音乐片段(用途) | 环境声片段(用途) | 听感区分参数 |
+|---|---|---|---|
+| `world.pastoral` | `world_music_pastoral.wav` 田园循环音乐 | `world_ambience_pastoral.wav` 微风与鸟鸣 | D 大调五声，96 BPM，拨弦琶音+暖垫+轻笛+木鱼 |
+| `world.ink` | `world_music_ink.wav` 水墨循环音乐 | `world_ambience_ink.wav` 水滴、暗流与远磬 | A 羽五声，66 BPM，稀疏古筝拨弦+低吟+偶发钵 |
+| `world.papercut` | `world_music_papercut.wav` 剪纸循环音乐 | `world_ambience_papercut.wav` 翻纸、剪刀与轻敲 | G 大调五声，120 BPM，明亮木琴 16 分连奏+纸片沙锤+手鼓 |
+| `world.stainedglass` | `world_music_stainedglass.wav` 彩色玻璃循环音乐 | `world_ambience_stainedglass.wav` 教堂空气、高音闪烁与远钟 | D 多利亚，60 BPM，管风琴长和弦+高音钟琴+人声垫 |
+| `world.pixel` | `world_music_pixel.wav` 像素循环音乐 | `world_ambience_pixel.wav` CRT 嗡鸣与 8-bit 提示碎片 | E 大调，150 BPM，方波主旋律+三角波低音+噪声鼓 |
+| `world.ukiyo` | `world_music_ukiyo.wav` 浮世绘循环音乐 | `world_ambience_ukiyo.wav` 海浪、梆子与海风 | E 都节音阶，84 BPM，筝拨弦+太鼓+尺八 |
+| (通用) | — | `world_preview.wav` 世界规则预告(1.25 秒上行钟声动机) | 独立于敌方预警 `error_002/003`，走音效池不占预留预警声道 |
+
+- 格式:世界音乐与环境声为单声道 16 位 PCM WAV、22050 Hz，长度 12.55–23.75 秒(音乐)与 15.5 秒(环境声)，首尾 0.25/0.5 秒等功率交叉淡化保证无缝循环；世界预告为 44100 Hz、1.25 秒。全部由脚本归一化到峰值 0.86–0.88 并去除直流偏移。
+- 七类事件音映射(代码 `WorldAudioCatalog`):命中 `chop`、受击 `impactMetal_004`、技能 `knifeSlice2`、预警 `error_002`(不可弹反 `error_003`)、清房 `confirmation_002`、界面 `click_004`、世界预告 `world_preview`；七类片段互不相同，预警与不可弹反走预留预警声道。
+- 混音:总音量 × 音乐音量作用于音乐与环境声，总音量 × 音效音量作用于音效与预警；所有音源 `bypassReverbZones = true`、`reverbZoneMix = 0`，换世界/离房/结算/暂停不留残响。
+- 资产清单与位置:`game/Assets/Authored/Resources/JourneyAudio/` 下的 13 个 `world_*.wav` 文件与 `ProceduralAudio-README.txt`；生成脚本 `tools/audio/generate-journey-audio.mjs`。
