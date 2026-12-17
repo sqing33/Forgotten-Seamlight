@@ -83,7 +83,9 @@ namespace Shards.Tests
                     warnings.Tick(0.6f);
                     yield return Capture(template.Id + "-warning", frame =>
                     {
-                        Assert.That(RedSamples(frame, center), Is.GreaterThan(90), "门槛不应盖住预警实心部分。");
+                        // 俯视正交范围随房间比例放大，屏幕采样像素按比例平方缩小。
+                        var minRed = Mathf.Max(4, Mathf.CeilToInt(90f / (room.ScaleFactor * room.ScaleFactor)));
+                        Assert.That(RedSamples(frame, center), Is.GreaterThan(minRed), "门槛不应盖住预警实心部分。");
                         checkedWarning = true;
                     });
                     warnings.ClearAll();

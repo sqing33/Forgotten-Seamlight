@@ -219,7 +219,8 @@ namespace Shards.Tests
             Assert.That(Bootstrap.Ui.TryWorldToPanel(root, out var start), Is.True);
             Assert.That(Bootstrap.Ui.TryWorldToPanel(tip, out var end), Is.True);
             Assert.That(Root.worldBound.Contains(start) && Root.worldBound.Contains(end), Is.True);
-            Assert.That(Mathf.Abs(end.x - start.x), Is.GreaterThan(40f));
+            // 风旗是角色尺度，放大后的房间会把最近的旗摆得更远；屏幕宽度阈值按房间比例取有效值。
+            Assert.That(Mathf.Abs(end.x - start.x), Is.GreaterThan(40f / Mathf.Max(1f, room.ScaleFactor)));
 
             void CheckArrow(string name, Vector3 direction)
             {

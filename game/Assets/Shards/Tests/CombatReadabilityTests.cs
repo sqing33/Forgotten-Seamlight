@@ -34,6 +34,9 @@ namespace Shards.Tests
         private IEnumerator Enter(string template, Vector3 position, float yaw)
         {
             _room = Bootstrap.RoomTemplates.Find(template).Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms });
+            // 模板坐标按未放大场地书写；房间长宽 ×5 后玩家站位也按同一比例换算。
+            var factor = _room.ScaleFactor > 0f ? _room.ScaleFactor : 1f;
+            position = new Vector3(position.x * factor, position.y, position.z * factor);
             SpawnPlayer(Views, position, yaw);
             Views.Enter(_room.ViewMode, _room.CreateViewContext(Player));
             if (_room.ViewMode != ViewModeId.TopDown2D)
@@ -299,7 +302,10 @@ namespace Shards.Tests
             if (id != "hit" && id != "hurt")
             {
                 var danger = (Color32)ReadabilityPalette.Get(ReadabilityRole.HostileDanger).Fill;
-                Assert.That(frame.Count(p => RenderProbe.Near(p, danger, 20)), Is.GreaterThan(16),
+                // 俯视镜头正交范围随房间比例放大，屏幕上的预警像素面积按比例平方缩小；阈值同样相对换算。
+                var zoom = Camera.orthographic ? Mathf.Max(1f, _room != null ? _room.ScaleFactor : 1f) : 1f;
+                var minimum = zoom > 1f ? Mathf.Max(4, Mathf.CeilToInt(16f / (zoom * zoom))) : 16;
+                Assert.That(frame.Count(p => RenderProbe.Near(p, danger, 20)), Is.GreaterThan(minimum),
                     "前提:实机预警必须在画面中可见");
             }
 

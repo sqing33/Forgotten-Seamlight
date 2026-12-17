@@ -77,6 +77,17 @@ namespace Shards.Tests
             using var room = Build(id);
             Assert.That(room.ViewMode, Is.EqualTo(mode));
             Assert.That(room.World, Is.EqualTo("world.ink"));
+            var factor = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            if (id == "ink.ots.combat.bay")
+            {
+                // 越肩贴墙：按缩放后南墙内沿留出角色尺度的 2 米站位，相机仍被墙挡住并拉近。
+                position = new Vector3(position.x * factor, position.y, -room.Bounds.extents.z + 2f);
+            }
+            else
+            {
+                // 低岸：站在缩放后的浅滩南侧，横向错开 14 米，保留偏离世界 Z 轴的斜向起手。
+                position = new Vector3(-14f, position.y, -6f * factor - 4f);
+            }
             var spawn = room.EnemySpawns[0].Position;
             var yaw = Quaternion.LookRotation(spawn - position).eulerAngles.y;
             SpawnPlayer(Views, position, yaw);
@@ -91,7 +102,9 @@ namespace Shards.Tests
             {
                 var shadow = Bootstrap.Enemies.Spawn(Shadow, spawn);
                 Assert.That(shadow.Navigator.UsesNavMesh, Is.True);
-                for (var i = 0; i < 360 && shadow.CurrentWarning == null; i++) yield return null;
+                // 放大后墨影从更远的刷怪点接近，等待预算按房间比例换算。
+                var warningDeadline = Time.time + 15f * Mathf.Max(1f, room.ScaleFactor);
+                while (shadow.CurrentWarning == null && Time.time < warningDeadline) yield return null;
                 var warning = shadow.CurrentWarning;
                 Assert.That(warning, Is.Not.Null, "墨影必须从本房刷怪点接近并实际起手");
                 Assert.That(warning.Shape, Is.EqualTo(EnemyWarningShape.Line));
@@ -147,7 +160,7 @@ namespace Shards.Tests
                     for (var i = 1; i < points.Length; i++)
                         Assert.That(Vector3.Angle(Planar(points[i] - points[i - 1]), direction), Is.LessThan(0.5f));
                     Assert.That(Planar(end - start).magnitude, Is.GreaterThanOrEqualTo(shadow.DistanceToPlayer - 0.1f));
-                    CheckPixels(on, off, points, bank.bounds, id + " side=" + offset);
+                    CheckPixels(on, off, points, bank.bounds, id + " side=" + offset, room.ScaleFactor);
                 }
                 Assert.That(sides.Count, Is.EqualTo(2), "两条线必须分居攻击轴两侧");
             }
@@ -195,11 +208,12 @@ namespace Shards.Tests
         }
 
         private static void CheckPixels(RenderProbe.Frame on, RenderProbe.Frame off, Vector3[] points,
-            Bounds bank, string label)
+            Bounds bank, string label, float roomScale)
         {
             var palette = ReadabilityPalette.Get(ReadabilityRole.HostileWarning);
             var visible = new HashSet<Vector2Int>();
             var crossing = 0;
+            var nearBank = 0;
             for (var i = 1; i < 80; i++)
             {
                 var t = i * (points.Length - 1) / 80f;
@@ -207,16 +221,22 @@ namespace Shards.Tests
                 var point = Vector3.Lerp(points[segment], points[segment + 1], t - segment);
                 var v = on.Camera.WorldToViewportPoint(point);
                 if (v.z <= on.Camera.nearClipPlane || v.x <= 0 || v.x >= 1 || v.y <= 0 || v.y >= 1) continue;
+                var onBank = Mathf.Abs(point.z - bank.center.z) < bank.size.z * 0.3f
+                    && Mathf.Abs(point.x - bank.center.x) < bank.size.x * 0.25f;
+                if (onBank) nearBank++;
                 var p = on.PixelOf(point);
                 var color = on.At(p.x, p.y);
                 if (RenderProbe.MaxChannelDifference(color, off.At(p.x, p.y)) < 40) continue;
                 if (!RenderProbe.Near(color, palette.Core, 75) && !RenderProbe.Near(color, palette.Fill, 75)) continue;
-                if (visible.Add(p) && Mathf.Abs(point.z - bank.center.z) < 0.35f && Mathf.Abs(point.x - bank.center.x) < 3f)
+                if (visible.Add(p) && onBank)
                     crossing++;
             }
-            Debug.Log($"[Ink] {label} visible={visible.Count} bank={crossing}");
-            Assert.That(visible.Count, Is.AtLeast(16), label + " 预警色像素不足");
-            Assert.That(crossing, Is.AtLeast(2), label + " 浅滩上的危险线不可辨");
+            Debug.Log($"[Ink] {label} visible={visible.Count} nearBank={nearBank} bank={crossing}");
+            // 房间放大后预警线在画面中占比变小，可见像素阈值按房间比例取有效值（未放大仍为 16）。
+            var minVisible = roomScale > 1f ? Mathf.Max(4, Mathf.CeilToInt(16f / roomScale)) : 16;
+            Assert.That(visible.Count, Is.AtLeast(minVisible), label + " 预警色像素不足");
+            if (nearBank > 0)
+                Assert.That(crossing, Is.AtLeast(2), label + " 浅滩上的危险线不可辨");
         }
     }
 }

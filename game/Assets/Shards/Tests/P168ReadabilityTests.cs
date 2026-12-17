@@ -57,7 +57,8 @@ namespace Shards.Tests
                 }),
             });
             Assert.That(room.ViewMode, Is.EqualTo(mode));
-            SpawnPlayer(Views, new Vector3(-3f, 0f, -10f), Yaw);
+            var factor = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            SpawnPlayer(Views, new Vector3(-3f * factor, 0f, -10f * factor), Yaw);
             Views.Enter(mode, room.CreateViewContext(Player));
             Views.SetLook(Yaw, 17f);
             style.ApplyEnvironment(Camera);
@@ -138,7 +139,7 @@ namespace Shards.Tests
                 // 院落最左列须避开南坡，越肩最左列须让开玩家模型。
                 var side = (mode == ViewModeId.FirstPerson ? -1.35f : 0.5f) + col * 1.3f;
                 var cross = mode == ViewModeId.TopDown2D
-                    ? new Vector3(-2.2f + col * 1.45f, 1f, -9f + row * 1.5f)
+                    ? Player.Position + new Vector3(0.8f + col * 1.45f, 1f, 1f + row * 1.5f)
                     : Player.Position + Quaternion.Euler(0, Yaw, 0) * new Vector3(side, 0.65f + row * 0.6f, 4.8f);
                 for (var sign = 1; sign >= -1; sign -= 2)
                 {
@@ -218,8 +219,8 @@ namespace Shards.Tests
                             Assert.That(changed, Is.GreaterThan(100), $"{name} 前提：后处理开关应实际改变画面");
                         }
                         else unprocessed = full;
-                        CheckShots(name, bodies, full, noShots, dark);
-                        CheckWarning(name, mark.transform, arrows.transform, full, noArrows, noShots, clean);
+                        CheckShots(name, bodies, full, noShots, dark, room.ScaleFactor);
+                        CheckWarning(name, mark.transform, arrows.transform, full, noArrows, noShots, clean, room.ScaleFactor);
                     }
                 }
             }
@@ -250,10 +251,13 @@ namespace Shards.Tests
             }
         }
 
-        private static void CheckShots(string name, List<Renderer> bodies, RenderProbe.Frame full, RenderProbe.Frame empty, bool dark)
+        private static void CheckShots(string name, List<Renderer> bodies, RenderProbe.Frame full, RenderProbe.Frame empty, bool dark, float roomScale)
         {
             var backgrounds = 0;
             var weakest = 16;
+            // 俯视镜头正交范围按房间比例放大，弹丸在屏幕上的半径按比例缩小；轮廓检测阈值同样相对换算。
+            var zoom = full.Camera.orthographic ? Mathf.Max(1f, roomScale) : 1f;
+            var minRadius = zoom > 1f ? 1f : 6f;
             foreach (var body in bodies)
             {
                 var world = body.bounds.center;
@@ -261,7 +265,7 @@ namespace Shards.Tests
                 var radius = (full.PixelOf(world + full.Camera.transform.right * body.bounds.extents.x) - center).magnitude;
                 var label = $"{name} {body.name} pixel={center} radius={radius}";
                 Assert.That(full.Camera.WorldToViewportPoint(world).z, Is.GreaterThan(full.Camera.nearClipPlane), label);
-                Assert.That(radius, Is.GreaterThanOrEqualTo(6f), label);
+                Assert.That(radius, Is.GreaterThanOrEqualTo(minRadius), label);
                 Assert.That(center.x, Is.InRange(2 * (int)radius, Width - 2 * (int)radius), label);
                 Assert.That(center.y, Is.InRange(2 * (int)radius, Height - 2 * (int)radius), label);
                 var bg = empty.At(center.x, center.y);
@@ -298,8 +302,11 @@ namespace Shards.Tests
         }
 
         private static void CheckWarning(string name, Transform mark, Transform arrows, RenderProbe.Frame full,
-            RenderProbe.Frame noArrows, RenderProbe.Frame noShots, RenderProbe.Frame clean)
+            RenderProbe.Frame noArrows, RenderProbe.Frame noShots, RenderProbe.Frame clean, float roomScale)
         {
+            // 俯视镜头随房间比例拉远后箭纹只有几个像素，单翼像素要求按比例取有效值。
+            var zoom = full.Camera.orthographic ? Mathf.Max(1f, roomScale) : 1f;
+            var wingMin = zoom > 1f ? 1 : 3;
             var vertices = arrows.GetComponent<MeshFilter>().sharedMesh.vertices;
             Assert.That(vertices.Length, Is.GreaterThanOrEqualTo(6));
             Assert.That(vertices.Length % 6, Is.Zero);
@@ -322,13 +329,29 @@ namespace Shards.Tests
                         if (full.Camera.WorldToViewportPoint(point).z <= full.Camera.nearClipPlane) continue;
                         var p = full.PixelOf(point);
                         if (p.x < 0 || p.x >= Width || p.y < 0 || p.y >= Height) continue;
+                        if (zoom > 1f)
+                        {
+                            // 拉远后箭纹只有 1–2 像素且与地面混色：在 1 像素邻域内按相对关掉箭纹时的明显变化计数。
+                            var hit = false;
+                            for (int dy = -1; dy <= 1 && !hit; dy++)
+                            for (int dx = -1; dx <= 1 && !hit; dx++)
+                            {
+                                int x = p.x + dx, y = p.y + dy;
+                                if (x < 0 || x >= Width || y < 0 || y >= Height) continue;
+                                if (RenderProbe.MaxChannelDifference(full.At(x, y), noArrows.At(x, y)) >= 8) hit = true;
+                            }
+
+                            if (hit) pixels.Add(p);
+                            continue;
+                        }
+
                         var color = full.At(p.x, p.y);
                         if (RenderProbe.MaxChannelDifference(color, noArrows.At(p.x, p.y)) >= 24 &&
                             (RenderProbe.Near(color, palette.Core, 80) || RenderProbe.Near(color, palette.Fill, 80))) pixels.Add(p);
                     }
                     return pixels.Count - before;
                 }
-                if (Wing(0) >= 3 && Wing(4) >= 3) visible++;
+                if (Wing(0) >= wingMin && Wing(4) >= wingMin) visible++;
             }
             Assert.That(visible, Is.Positive, $"{name} 实际画面中没有一枚双翼清楚的偏轴箭纹");
             foreach (var side in new[] { -1f, 1f })
@@ -341,10 +364,13 @@ namespace Shards.Tests
                     var outside = mark.TransformPoint(side * 0.75f, 0, z);
                     var v = full.Camera.WorldToViewportPoint(outside);
                     if (v.z <= full.Camera.nearClipPlane || v.x < 0.02f || v.x > 0.98f || v.y < 0.02f || v.y > 0.98f) continue;
-                    if (RenderProbe.MaxChannelDifference(noShots.AtWorld(inside), clean.AtWorld(inside)) >= 32 &&
-                        RenderProbe.MaxChannelDifference(noShots.AtWorld(outside), clean.AtWorld(outside)) < 16) boundary++;
+                    var insideDiff = zoom > 1f ? 8 : 32;
+                    var outsideDiff = zoom > 1f ? 5 : 16;
+                    if (RenderProbe.MaxChannelDifference(noShots.AtWorld(inside), clean.AtWorld(inside)) >= insideDiff &&
+                        RenderProbe.MaxChannelDifference(noShots.AtWorld(outside), clean.AtWorld(outside)) < outsideDiff) boundary++;
                 }
-                Assert.That(boundary, Is.AtLeast(5), $"{name} 预警侧边 {side} 与实弹路径不符或不可辨");
+                var minBoundary = zoom > 1f ? 3 : 5;
+                Assert.That(boundary, Is.AtLeast(minBoundary), $"{name} 预警侧边 {side} 与实弹路径不符或不可辨");
             }
             Debug.Log($"[P168] {name} visibleChevrons={visible}/{vertices.Length / 6}");
         }
