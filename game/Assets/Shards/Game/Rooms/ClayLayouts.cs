@@ -69,6 +69,7 @@ namespace Shards.Game.Rooms
                     continue;
                 }
 
+                RoomLayoutScale.Apply(layout, config);
                 RoomLayoutValidator.Validate(layout, config, issues);
                 if (issues.Count == before)
                 {

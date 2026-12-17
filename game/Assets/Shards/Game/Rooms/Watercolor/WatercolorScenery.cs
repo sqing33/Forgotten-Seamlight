@@ -29,6 +29,10 @@ namespace Shards.Game.Rooms
         private readonly float _floorY;
         private readonly float _height;
         private readonly float _unit;
+        private readonly float _scale;
+        private readonly float _width;
+        private readonly float _depth;
+        private readonly RoomLayout _layout;
         private readonly Vector3 _origin;
         private readonly List<Vector3> _decorations = new List<Vector3>();
         private int _count;
@@ -54,7 +58,7 @@ namespace Shards.Game.Rooms
             }
         }
 
-        public WatercolorScenery(Room room, WorldStyleService style, ulong seed)
+        public WatercolorScenery(Room room, WorldStyleService style, ulong seed, RoomLayout layout = null)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
             _style = style ?? throw new ArgumentNullException(nameof(style));
@@ -63,15 +67,17 @@ namespace Shards.Game.Rooms
             var max = room.Bounds.max;
             var width = max.x - min.x;
             var depth = max.z - min.z;
-            var area = width * depth;
-            var perimeter = 2f * (width + depth);
+            _width = width;
+            _depth = depth;
+            _scale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            _layout = layout;
             // 布景挂在 room.PropRoot 下,顶点按房间局部坐标生成;射线落点在世界里,所以要减去房间原点。
             _origin = room.Origin;
             _floorY = min.y - _origin.y;
             _height = max.y - min.y;
             _field = Rect.MinMaxRect(min.x - _origin.x, min.z - _origin.z, max.x - _origin.x, max.z - _origin.z);
             // 房间被面积放大时,物件大小按 √比例 放大:件数按面积成倍增多,单件也不至于缩成小点。
-            _unit = Mathf.Sqrt(Mathf.Max(1f, room.ScaleFactor));
+            _unit = Mathf.Sqrt(Mathf.Max(1f, _scale));
 
             _root = new GameObject(RootName).transform;
             _root.SetParent(room.PropRoot, false);
@@ -84,7 +90,7 @@ namespace Shards.Game.Rooms
                 var wash = BuildWashPalette();
 
                 // 地面水色色斑:面积驱动,几种透明水色轮换,像颜料在纸面上洇开。
-                var blooms = Mathf.Max(3, Mathf.RoundToInt(area / 220f));
+                var blooms = Mathf.Max(3, AreaPer(220f));
                 for (var i = 0; i < blooms; i++)
                 {
                     if (!TryPlace(random, 1.2f * _unit, false, out var point)) continue;
@@ -103,17 +109,19 @@ namespace Shards.Game.Rooms
                 switch (theme)
                 {
                     case "lotuswalk":
-                        BuildLotuswalk(random, area, perimeter);
+                        BuildLotuswalk(random);
                         break;
                     case "teahill":
-                        BuildTeahill(random, area, perimeter);
+                        BuildTeahill(random);
                         break;
                     default:
-                        BuildRainpark(random, area, perimeter);
+                        BuildRainpark(random);
                         break;
                 }
 
-                Debug.Log($"[Shards][Watercolor] scenery {room.TemplateId} scale={room.ScaleFactor} unit={_unit:0.00} area={area:0} blooms={afterBlooms} themeCount={_count - afterBlooms} total={_count}");
+                var afterTheme = _count;
+                MidfieldDressing(random, theme);
+                Debug.Log($"[Shards][Watercolor] scenery {room.TemplateId} scale={room.ScaleFactor} unit={_unit:0.00} area={_width * _depth:0} blooms={afterBlooms} themeCount={afterTheme - afterBlooms} clusterDecor={_count - afterTheme} clusters={(_layout != null ? _layout.MidfieldClusters.Count : 0)} total={_count}");
                 EmitLayers(theme);
             }
             catch
@@ -132,10 +140,21 @@ namespace Shards.Game.Rooms
             return "";
         }
 
-        /// <summary>雨后街心公园:行道树、花丛、水洼与沿园路一圈的长椅。</summary>
-        private void BuildRainpark(Rng random, float area, float perimeter)
+        /// <summary>按面积换算数量:每件占 squareMetresPerItem 平方米,放大后件数随面积成倍增多、不设硬上限。</summary>
+        private int AreaPer(float squareMetresPerItem) =>
+            RoomScaleDensity.FromArea(1f / squareMetresPerItem, new Vector2(_width, _depth));
+
+        /// <summary>按周长换算数量:先按原尺寸周长取基础件数,再按核心层口径乘房间水平比例,不设硬上限。</summary>
+        private int PerimeterPer(float metresPerItem, int minimum)
         {
-            var trees = Mathf.Max(2, Mathf.RoundToInt(area / 320f));
+            var baseCount = Mathf.Max(minimum, Mathf.RoundToInt(2f * (_width + _depth) / _scale / metresPerItem));
+            return RoomScaleDensity.PerimeterCount(baseCount, _scale);
+        }
+
+        /// <summary>雨后街心公园:行道树、花丛、水洼与沿园路一圈的长椅。</summary>
+        private void BuildRainpark(Rng random)
+        {
+            var trees = Mathf.Max(2, AreaPer(320f));
             for (var i = 0; i < trees; i++)
             {
                 if (!TryPlace(random, 2.4f * _unit, false, out var foot)) continue;
@@ -153,7 +172,7 @@ namespace Shards.Game.Rooms
                 Record(foot);
             }
 
-            var flowers = Mathf.Max(4, Mathf.RoundToInt(area / 110f));
+            var flowers = Mathf.Max(4, AreaPer(110f));
             for (var i = 0; i < flowers; i++)
             {
                 if (!TryPlace(random, 0.8f * _unit, false, out var foot)) continue;
@@ -165,7 +184,7 @@ namespace Shards.Game.Rooms
                 Record(foot);
             }
 
-            var puddles = Mathf.Max(1, Mathf.RoundToInt(area / 700f));
+            var puddles = Mathf.Max(1, AreaPer(700f));
             for (var i = 0; i < puddles; i++)
             {
                 if (!TryPlace(random, 1.6f * _unit, true, out var point)) continue;
@@ -179,7 +198,7 @@ namespace Shards.Game.Rooms
                 Record(at);
             }
 
-            var benches = Mathf.Max(2, Mathf.RoundToInt(perimeter / 30f));
+            var benches = PerimeterPer(30f, 2);
             for (var i = 0; i < benches; i++)
             {
                 var foot = PerimeterPoint(random, 1.5f * _unit, out var inward);
@@ -195,9 +214,9 @@ namespace Shards.Game.Rooms
         }
 
         /// <summary>荷塘栈桥:铺满水面的荷叶与偶尔一朵荷花,岸边芦苇,水里散落几块塘石。</summary>
-        private void BuildLotuswalk(Rng random, float area, float perimeter)
+        private void BuildLotuswalk(Rng random)
         {
-            var pads = Mathf.Max(6, Mathf.RoundToInt(area / 90f));
+            var pads = Mathf.Max(6, AreaPer(90f));
             for (var i = 0; i < pads; i++)
             {
                 if (!TryPlace(random, 1.0f * _unit, true, out var point)) continue;
@@ -219,7 +238,7 @@ namespace Shards.Game.Rooms
                 Record(point);
             }
 
-            var reeds = Mathf.Max(4, Mathf.RoundToInt(perimeter / 14f));
+            var reeds = PerimeterPer(14f, 4);
             for (var i = 0; i < reeds; i++)
             {
                 var foot = PerimeterPoint(random, 1.0f * _unit, out _);
@@ -235,7 +254,7 @@ namespace Shards.Game.Rooms
                 Record(foot);
             }
 
-            var stones = Mathf.Max(1, Mathf.RoundToInt(area / 1500f));
+            var stones = Mathf.Max(1, AreaPer(1500f));
             for (var i = 0; i < stones; i++)
             {
                 if (!TryPlace(random, 1.5f * _unit, true, out var point)) continue;
@@ -248,9 +267,9 @@ namespace Shards.Game.Rooms
         }
 
         /// <summary>坡地茶园:茶丛沿梯面成片分布,外围一圈竹丛,低处几汪雨水。</summary>
-        private void BuildTeahill(Rng random, float area, float perimeter)
+        private void BuildTeahill(Rng random)
         {
-            var bushes = Mathf.Max(6, Mathf.RoundToInt(area / 70f));
+            var bushes = Mathf.Max(6, AreaPer(70f));
             for (var i = 0; i < bushes; i++)
             {
                 if (!TryPlace(random, 1.0f * _unit, false, out var point)) continue;
@@ -263,7 +282,7 @@ namespace Shards.Game.Rooms
                 Record(point);
             }
 
-            var bamboo = Mathf.Max(2, Mathf.RoundToInt(perimeter / 40f));
+            var bamboo = PerimeterPer(40f, 2);
             for (var i = 0; i < bamboo; i++)
             {
                 var foot = PerimeterPoint(random, 1.5f * _unit, out _);
@@ -282,7 +301,7 @@ namespace Shards.Game.Rooms
                 Record(foot);
             }
 
-            var puddles = Mathf.Max(1, Mathf.RoundToInt(area / 900f));
+            var puddles = Mathf.Max(1, AreaPer(900f));
             for (var i = 0; i < puddles; i++)
             {
                 if (!TryPlace(random, 1.4f * _unit, true, out var point)) continue;
@@ -294,6 +313,99 @@ namespace Shards.Game.Rooms
                     Quaternion.Euler(0f, random.NextFloat(0f, 360f), 0f),
                     new Vector3(radius * 2f, thickness, radius * 2f)));
                 Record(at);
+            }
+        }
+
+        // 复用核心层按面积生成的中场簇位置:在簇中心及四周空地补本世界的装饰,放大后中场不再只有掩体与空地面。
+        private void MidfieldDressing(Rng random, string theme)
+        {
+            if (_layout == null || _layout.MidfieldClusters.Count == 0) return;
+            var offsets = new[]
+            {
+                Vector2.zero, new Vector2(2.6f, 0f), new Vector2(-2.6f, 0f),
+                new Vector2(0f, 2.6f), new Vector2(0f, -2.6f),
+            };
+            const float margin = 1.0f;
+            foreach (var cluster in _layout.MidfieldClusters)
+            {
+                var placed = 0;
+                for (var i = 0; i < offsets.Length && placed < 3; i++)
+                {
+                    var local = cluster + offsets[i];
+                    if (local.x < _field.xMin + margin || local.x > _field.xMax - margin) continue;
+                    if (local.y < _field.yMin + margin || local.y > _field.yMax - margin) continue;
+                    var rayOrigin = _origin + new Vector3(local.x, _floorY + _height + 1f, local.y);
+                    if (!Physics.Raycast(rayOrigin, Vector3.down, out var hit, _height + 4f)) continue;
+                    if (!IsWalkSurface(hit.collider)) continue;
+                    var foot = hit.point - _origin;
+                    AddClusterDecor(theme, placed, foot, random);
+                    Record(foot);
+                    placed++;
+                }
+            }
+        }
+
+        /// <summary>簇旁装饰:按主题在掩体簇旁补一小组本世界的景(公园小树与花丛/大荷叶与花苞/茶丛)。</summary>
+        private void AddClusterDecor(string theme, int slot, Vector3 foot, Rng random)
+        {
+            if (theme == "lotuswalk")
+            {
+                var radius = random.NextFloat(1.3f, 1.9f) * _unit;
+                var thickness = random.NextFloat(0.03f, 0.06f);
+                var at = new Vector3(foot.x, _floorY + thickness * 0.5f + 0.04f + slot * 0.0006f, foot.z);
+                Layer(StyleSlot.Grass).Append(CylinderShape, Matrix4x4.TRS(
+                    at, Quaternion.Euler(0f, random.NextFloat(0f, 360f), 0f),
+                    new Vector3(radius * 2f, thickness, radius * 2f)));
+                if (slot == 0)
+                {
+                    var bud = random.NextFloat(0.5f, 0.7f) * _unit;
+                    Layer(StyleSlot.Cloth).Append(SphereShape, Matrix4x4.TRS(
+                        new Vector3(foot.x, _floorY + radius * 0.34f + 0.12f, foot.z), Quaternion.identity,
+                        new Vector3(bud, bud * 0.95f, bud)));
+                }
+
+                return;
+            }
+
+            if (theme == "teahill")
+            {
+                for (var i = 0; i < 3; i++)
+                {
+                    var offset = new Vector3(random.NextFloat(-0.9f, 0.9f), 0f, random.NextFloat(-0.9f, 0.9f)) * _unit;
+                    var width = random.NextFloat(1.1f, 1.6f) * _unit;
+                    var height = random.NextFloat(0.75f, 1.05f) * _unit;
+                    var slotIndex = (slot + i) % 3 == 0 ? StyleSlot.Grass : StyleSlot.Foliage;
+                    Layer(slotIndex).Append(SphereShape, Matrix4x4.TRS(
+                        foot + offset + Vector3.up * (height * 0.34f),
+                        Quaternion.Euler(0f, random.NextFloat(0f, 360f), 0f),
+                        new Vector3(width, height, width)));
+                }
+
+                return;
+            }
+
+            if (slot == 0)
+            {
+                var trunk = random.NextFloat(1.9f, 2.7f) * _unit;
+                var girth = random.NextFloat(0.26f, 0.36f) * _unit;
+                Layer(StyleSlot.Wood).Append(CylinderShape, Matrix4x4.TRS(
+                    foot + Vector3.up * (trunk * 0.5f), Quaternion.identity, new Vector3(girth, trunk, girth)));
+                var crown = random.NextFloat(2.4f, 3.1f) * _unit;
+                Layer(StyleSlot.Foliage).Append(SphereShape, Matrix4x4.TRS(
+                    foot + Vector3.up * (trunk + crown * 0.3f), Quaternion.identity,
+                    new Vector3(crown, crown * 0.8f, crown)));
+                return;
+            }
+
+            for (var i = 0; i < 3; i++)
+            {
+                var offset = new Vector3(random.NextFloat(-0.8f, 0.8f), 0f, random.NextFloat(-0.8f, 0.8f)) * _unit;
+                var size = random.NextFloat(0.46f, 0.72f) * _unit;
+                var colorSlot = (slot + i) % 2 == 0 ? StyleSlot.Cloth : StyleSlot.Prop;
+                Layer(colorSlot).Append(SphereShape, Matrix4x4.TRS(
+                    foot + offset + Vector3.up * (size * 0.32f),
+                    Quaternion.Euler(0f, random.NextFloat(0f, 360f), 0f),
+                    new Vector3(size, size * 0.62f, size)));
             }
         }
 

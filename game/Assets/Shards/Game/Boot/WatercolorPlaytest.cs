@@ -158,7 +158,7 @@ namespace Shards.Game.Boot
             _player.Teleport(_room.PlayerSpawn);
             _player.SnapFacing(Quaternion.Euler(0f, _room.PlayerSpawnYaw, 0f) * Vector3.forward);
             _boot.Enemies.BindRoom(_room);
-            _world = new WatercolorWorld(_boot, _room);
+            _world = new WatercolorWorld(_boot, _room, (template as LayoutRoomTemplate)?.Layout);
 
             var agentTypeId = _boot.Tuning.Rooms.Navigation.AgentTypeId;
             var spawns = _room.EnemySpawns;

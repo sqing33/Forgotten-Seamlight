@@ -74,6 +74,21 @@ namespace Shards.Game.Rooms
             }
 
             var fixture = ParseFixture(layoutId, _fixtureSource.ReadText(file));
+            // 布局按房间比例放大后，窗与棱镜的水平坐标跟着同一比例走；高度、方向、光束宽度与棱镜命中半径保持角色尺度不变。
+            var factor = LayoutOf(layoutId)?.ScaleFactor ?? 1f;
+            if (factor > 0f && !Mathf.Approximately(factor, 1f))
+            {
+                foreach (var emitter in fixture.Emitters)
+                {
+                    emitter.From *= factor;
+                }
+
+                foreach (var mirror in fixture.Mirrors)
+                {
+                    mirror.Position *= factor;
+                }
+            }
+
             Fixtures[layoutId] = fixture;
             return fixture;
         }
@@ -113,7 +128,32 @@ namespace Shards.Game.Rooms
                     continue;
                 }
 
-                RoomLayoutValidator.Validate(layout, new RoomBuildConfig(), issues);
+                // 彩色玻璃的窗与棱镜是解谜关键点：读入时标成受保护点位，按面积补掩体时避开它们。
+                var fixtureFile = FixtureFolder + "/" + id + ".json";
+                if (source.Exists(fixtureFile))
+                {
+                    try
+                    {
+                        var rawFixture = ParseFixture(id, source.ReadText(fixtureFile));
+                        foreach (var mirror in rawFixture.Mirrors)
+                        {
+                            layout.ProtectedPoints.Add(mirror.Position);
+                        }
+
+                        foreach (var emitter in rawFixture.Emitters)
+                        {
+                            layout.ProtectedPoints.Add(emitter.From);
+                        }
+                    }
+                    catch (InvalidDataException)
+                    {
+                        // 夹具格式问题交给 FixtureOf 报错；布局校验仍按原流程走。
+                    }
+                }
+
+                var config = new RoomBuildConfig();
+                RoomLayoutScale.Apply(layout, config);
+                RoomLayoutValidator.Validate(layout, config, issues);
                 if (issues.Count == before)
                 {
                     var template = new LayoutRoomTemplate(layout);

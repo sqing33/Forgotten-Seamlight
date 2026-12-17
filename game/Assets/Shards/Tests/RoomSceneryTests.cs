@@ -70,10 +70,26 @@ namespace Shards.Tests
                     Assert.That(camera.orthographic, Is.True, "前提:俯视相机能看清门槛两侧。");
                     Assert.That(room.Exits.Count, Is.EqualTo(3));
                     Assert.That(Vector3.Dot(room.Exits[0].Inward, Vector3.left), Is.GreaterThan(0.99f), "前提:测试的是东门,并非默认 Z 轴。");
-                    foreach (var exit in room.Exits) CheckThreshold(clean, exit, true);
-                    CheckThreshold(clean, room.Entry, false);
-                    var center = room.Exits[0].Position + room.Exits[0].Inward * 1.75f;
-                    Assert.That(RedSamples(clean, center), Is.LessThan(5), "前提:空地没有红色预警。");
+                    // 俯视正交范围保持基线 9（一屏约 32×18 米），放大后的树篱房一屏只容纳一扇门：
+                    // 逐个门把玩家移到门内站位再取景，像素检查口径仍与放大前一致。
+                    foreach (var exit in room.Exits)
+                    {
+                        player.Motor.Teleport(exit.StandPosition);
+                        yield return WaitFrames(6);
+                        yield return Capture(template.Id + "-exit" + exit.Index, frame => CheckThreshold(frame, exit, true));
+                    }
+                    player.Motor.Teleport(room.Entry.StandPosition);
+                    yield return WaitFrames(6);
+                    yield return Capture(template.Id + "-entry", frame => CheckThreshold(frame, room.Entry, false));
+
+                    var exit0 = room.Exits[0];
+                    var center = exit0.Position + exit0.Inward * 1.75f;
+                    // 玩家离预警圆心 6 米以上，避免俯视下角色模型挡住预警实心部分；镜头仍被房间边界夹住，圆心保持入画。
+                    player.Motor.Teleport(exit0.Position + exit0.Inward * 8f);
+                    yield return WaitFrames(6);
+                    RenderProbe.Frame near = null;
+                    yield return Capture(template.Id + "-warning-clean", frame => near = frame);
+                    Assert.That(RedSamples(near, center), Is.LessThan(5), "前提:空地没有红色预警。");
                     var warnings = new EnemyWarningSystem(room.Root, Bootstrap.Rendering.Readability, camera, 0.4f);
                     warnings.Show(new EnemyWarningRequest
                     {

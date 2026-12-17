@@ -91,12 +91,17 @@ namespace Shards.Tests
                 var layout = template.Layout;
                 var raw = RoomTestSupport.LoadLayout(id);
 
-                Assert.That(layout.ScaleFactor, Is.EqualTo(Factor), id + " 应按白名单放大 5 倍");
+                Assert.That(layout.ScaleFactor, Is.EqualTo(Factor), id + " 应按核心层比例放大 5 倍");
                 Assert.That(layout.World, Is.EqualTo("world.watercolor"));
                 Assert.That(layout.ViewMode, Is.EqualTo(ViewModeId.OverTheShoulder));
                 Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor), id + " 长宽各 ×5");
                 Assert.That(layout.Arena.WallHeight, Is.EqualTo(raw.Arena.WallHeight), id + " 墙高与角色尺度不放大");
-                Assert.That(layout.Cover.Count, Is.EqualTo(raw.Cover.Count));
+                // 核心层按面积给战斗房补中场掩体簇:覆盖数不少于原值,并记录供布景复用的簇中心。
+                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count), id + " 放大后掩体覆盖数不应少于原值");
+                Assert.That(layout.MidfieldClusters.Count, Is.GreaterThan(0), id + " 战斗房放大后应有中场掩体簇");
+                // 核心层在玩家半场补最多 8 个近场出现点,原有出现点按比例放大在前。
+                Assert.That(layout.EnemySpawns.Count, Is.GreaterThanOrEqualTo(raw.EnemySpawns.Count), id + " 出现点不应少于原值");
+                Assert.That(layout.EnemySpawns.Count, Is.LessThanOrEqualTo(raw.EnemySpawns.Count + 8), id + " 最多追加 8 个中场出现点");
                 Assert.That(layout.Platforms.Count, Is.EqualTo(raw.Platforms.Count));
                 Assert.That(layout.Ramps.Count, Is.EqualTo(raw.Ramps.Count));
 
@@ -111,7 +116,7 @@ namespace Shards.Tests
                     Is.True, "三个水彩战斗房应是明显不同的布局");
 
                 using var room = template.Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms });
-                Debug.Log($"[Shards][Watercolor] build {id} scale={room.ScaleFactor} bounds={room.Bounds.size} geoMs={room.Stats.GeometryMilliseconds:0.0} navMs={room.Stats.NavMeshMilliseconds:0.0} totalMs={room.Stats.TotalMilliseconds:0.0} covers={layout.Cover.Count} platforms={layout.Platforms.Count} ramps={layout.Ramps.Count} walls={layout.Walls.Count} spawns={room.EnemySpawns.Count} exits={room.Exits.Count}");
+                Debug.Log($"[Shards][Watercolor] build {id} scale={room.ScaleFactor} bounds={room.Bounds.size} geoMs={room.Stats.GeometryMilliseconds:0.0} navMs={room.Stats.NavMeshMilliseconds:0.0} totalMs={room.Stats.TotalMilliseconds:0.0} covers={layout.Cover.Count} rawCovers={raw.Cover.Count} clusters={layout.MidfieldClusters.Count} platforms={layout.Platforms.Count} ramps={layout.Ramps.Count} walls={layout.Walls.Count} spawns={room.EnemySpawns.Count} rawSpawns={raw.EnemySpawns.Count} exits={room.Exits.Count}");
                 Assert.That(room.ScaleFactor, Is.EqualTo(Factor));
                 Assert.That(room.World, Is.EqualTo("world.watercolor"));
                 Assert.That(room.ViewMode, Is.EqualTo(ViewModeId.OverTheShoulder));
@@ -155,15 +160,15 @@ namespace Shards.Tests
                     {
                         Config = Bootstrap.Tuning.Rooms, Origin = Vector3.right * 400f, Style = ResolveStyle,
                     });
-                    using var plainWorld = new WatercolorWorld(Bootstrap, plain, 11UL);
+                    using var plainWorld = new WatercolorWorld(Bootstrap, plain, null, 11UL);
 
-                    // 放大后:共享池里已按白名单 ×5 的布局。
+                    // 放大后:共享池里已按核心层比例 ×5 的布局,并把布局传给布景以复用中场掩体簇。
                     var template = Bootstrap.RoomTemplates.Find(id) as LayoutRoomTemplate;
                     using var scaled = template.Build(new RoomBuildContext
                     {
                         Config = Bootstrap.Tuning.Rooms, Origin = Vector3.right * 900f, Style = ResolveStyle,
                     });
-                    using var scaledWorld = new WatercolorWorld(Bootstrap, scaled, 11UL);
+                    using var scaledWorld = new WatercolorWorld(Bootstrap, scaled, template.Layout, 11UL);
 
                     var plainCount = plainWorld.DecorationCount;
                     var scaledCount = scaledWorld.DecorationCount;
@@ -201,7 +206,26 @@ namespace Shards.Tests
 
                     Assert.That(nearestDecoration, Is.LessThanOrEqualTo(30f), id + $" 最近布景应在 30 米内,现在 {nearestDecoration:0.0} 米");
                     Assert.That(decorationsWithinForty, Is.GreaterThanOrEqualTo(15), id + $" 放大后玩家 40 米内应有成片布景,现在 {decorationsWithinForty} 件");
-                    Debug.Log($"[Shards][Watercolor] decor {id} plain={plainCount} scaled={scaledCount} nearest={nearestDecoration:0.0}m within40={decorationsWithinForty} batches={scaledWorld.BatchCount}");
+
+                    // 布景复用核心层的中场掩体簇:每个簇中心 4.5 米内都要有本世界的装饰(核心层只在簇外围摆掩体)。
+                    var clusterShort = 0;
+                    foreach (var cluster in template.Layout.MidfieldClusters)
+                    {
+                        var center = scaled.Origin + new Vector3(cluster.x, 0f, cluster.y);
+                        var covered = false;
+                        foreach (var decoration in scaledWorld.Decorations)
+                        {
+                            var dx = decoration.x - center.x;
+                            var dz = decoration.z - center.z;
+                            if (dx * dx + dz * dz <= 4.5f * 4.5f) { covered = true; break; }
+                        }
+
+                        if (!covered) clusterShort++;
+                    }
+
+                    Assert.That(template.Layout.MidfieldClusters.Count, Is.GreaterThan(0), id + " 应有中场掩体簇");
+                    Assert.That(clusterShort, Is.EqualTo(0), id + $" 每个中场簇 4.5 米内都应补上水彩装饰,缺 {clusterShort} 个");
+                    Debug.Log($"[Shards][Watercolor] decor {id} plain={plainCount} scaled={scaledCount} nearest={nearestDecoration:0.0}m within40={decorationsWithinForty} batches={scaledWorld.BatchCount} clusters={template.Layout.MidfieldClusters.Count}");
 
                     var plainDensity = plainCount / (raw.Arena.Size.x * raw.Arena.Size.y);
                     var scaledDensity = scaledCount / (scaled.Bounds.size.x * scaled.Bounds.size.z);
@@ -318,7 +342,7 @@ namespace Shards.Tests
                     var room = harness.Room;
                     Assert.That(room, Is.Not.Null);
                     Assert.That(room.TemplateId, Is.EqualTo(id));
-                    Assert.That(room.ScaleFactor, Is.EqualTo(Factor), id + " 应按白名单 ×5 放大");
+                    Assert.That(room.ScaleFactor, Is.EqualTo(Factor), id + " 应按核心层比例 ×5 放大");
                     var nav = RoomValidator.Validate(room, Bootstrap.Tuning.Rooms);
                     Assert.That(nav, Is.Empty, id + " 房间校验应通过: " + RoomTestSupport.Describe(nav));
                     Assert.That(room.Bounds.size.x, Is.EqualTo(Factor * (id.Contains("rainpark") ? 40f : id.Contains("lotuswalk") ? 44f : 38f)).Within(0.01f));

@@ -803,7 +803,7 @@ namespace Shards.Game.Flow
                     {
                         _dunhuang = new DunhuangWorld(_boot, Room, Player);
                     }
-                    else if (plan.WorldId == "world.watercolor") _watercolor = new WatercolorWorld(_boot, Room, plan.Seed);
+                    else if (plan.WorldId == "world.watercolor") _watercolor = new WatercolorWorld(_boot, Room, (template as LayoutRoomTemplate)?.Layout, plan.Seed);
                     else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
                     else
                     {

@@ -33,6 +33,7 @@ namespace Shards.Game.Rooms
 
         private readonly Room _room;
         private readonly float _grid;
+        private readonly float _scale;
         private readonly float _halfX;
         private readonly float _halfZ;
         private readonly int _cellsX;
@@ -47,6 +48,7 @@ namespace Shards.Game.Rooms
         {
             _room = room ?? throw new ArgumentNullException(nameof(room));
             _grid = grid > 0f ? grid : PixelWorld.GridSize;
+            _scale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
             var extents = room.Bounds.extents;
             _halfX = extents.x;
             _halfZ = extents.z;
@@ -71,6 +73,7 @@ namespace Shards.Game.Rooms
             Replace(room, RoomBuilder.RampsName, Cel("Pixel Ramp", CoverBody, Scale(CoverBody, 0.65f), 2.4f));
 
             BuildFloor();
+            BuildFloorBits();
             BuildBoundary();
             BuildDoorPads();
             BuildTraces();
@@ -108,6 +111,53 @@ namespace Shards.Game.Rooms
 
             AddMesh("Pixel Tiles", tiles, Cel("Pixel Tile", Tile, Scale(Tile, 0.5f), 0f));
             AddMesh("Pixel Grid Lines", lines, Cel("Pixel Grid Line", GridLine, Scale(GridLine, 0.45f), 0f));
+        }
+
+        // 地砖碎块:按面积密度散在场内（基准 8 块 ×scale²，不设上限），用低饱和结构色不抢敌我可读性色。
+        private void BuildFloorBits()
+        {
+            var count = RoomScaleDensity.AreaCount(8, _scale);
+            if (count <= 0) return;
+            var rng = new System.Random(SeedOf(_room.TemplateId));
+            var batches = new[] { new Batch(), new Batch(), new Batch() };
+            const float margin = 2.5f;
+            var spanX = Mathf.Max(0.1f, _halfX - margin);
+            var spanZ = Mathf.Max(0.1f, _halfZ - margin);
+            for (var i = 0; i < count; i++)
+            {
+                var x = Mathf.Lerp(-spanX, spanX, (float)rng.NextDouble());
+                var z = Mathf.Lerp(-spanZ, spanZ, (float)rng.NextDouble());
+                var size = 0.3f + (float)rng.NextDouble() * 0.45f;
+                batches[i % batches.Length].Quad(x, z, size, size, 0.026f);
+            }
+
+            var paints = new[]
+            {
+                Cel("Pixel Flat Bit", Tile, Scale(Tile, 0.4f), 0f),
+                Cel("Pixel Grid Bit", GridLine, Scale(GridLine, 0.4f), 0f),
+                Cel("Pixel Trim Bit", WallTrim, Scale(WallTrim, 0.35f), 0f),
+            };
+            for (var i = 0; i < batches.Length; i++)
+            {
+                if (batches[i].Count > 0)
+                {
+                    AddMesh("Pixel Floor Bits " + i, batches[i], paints[i]);
+                }
+            }
+        }
+
+        private static int SeedOf(string text)
+        {
+            unchecked
+            {
+                var hash = 2166136261;
+                if (text != null)
+                {
+                    for (var i = 0; i < text.Length; i++) hash = (hash ^ text[i]) * 16777619;
+                }
+
+                return unchecked((int)hash);
+            }
         }
 
         private void BuildBoundary()

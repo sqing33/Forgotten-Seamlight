@@ -60,7 +60,7 @@ namespace Shards.Tests
                 {
                     Config = Bootstrap.Tuning.Rooms, Origin = Vector3.right * rawX, Style = ResolveStyle,
                 }))
-                using (var plainWorld = new WatercolorWorld(Bootstrap, plain, 11UL))
+                using (var plainWorld = new WatercolorWorld(Bootstrap, plain, null, 11UL))
                 {
                     yield return WaitFrames(3);
                     yield return Overview(plain, "watercolor-" + shortName + "-overview-1x");
@@ -75,7 +75,7 @@ namespace Shards.Tests
                 {
                     Config = Bootstrap.Tuning.Rooms, Origin = Vector3.right * scaledX, Style = ResolveStyle,
                 }))
-                using (var scaledWorld = new WatercolorWorld(Bootstrap, scaled, 11UL))
+                using (var scaledWorld = new WatercolorWorld(Bootstrap, scaled, template.Layout, 11UL))
                 {
                     yield return WaitFrames(3);
                     yield return Overview(scaled, "watercolor-" + shortName + "-overview-5x");

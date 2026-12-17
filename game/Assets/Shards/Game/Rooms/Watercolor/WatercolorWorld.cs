@@ -24,11 +24,11 @@ namespace Shards.Game.Rooms
         /// <summary>每件装饰在世界里的落点(定向用例核对玩家周围有没有布景)。</summary>
         public IReadOnlyList<Vector3> Decorations => _scenery != null ? _scenery.Decorations : Array.Empty<Vector3>();
 
-        public WatercolorWorld(GameBootstrap boot, Room room, ulong seed = 0UL)
+        public WatercolorWorld(GameBootstrap boot, Room room, RoomLayout layout = null, ulong seed = 0UL)
         {
             if (boot == null) throw new ArgumentNullException(nameof(boot));
             if (room == null) throw new ArgumentNullException(nameof(room));
-            _scenery = new WatercolorScenery(room, boot.Rendering.Style, seed);
+            _scenery = new WatercolorScenery(room, boot.Rendering.Style, seed, layout);
         }
 
         /// <summary>每帧推进(当前装饰是静态的,保留入口给后续水面微动与雨丝)。</summary>

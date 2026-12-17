@@ -66,7 +66,7 @@ namespace Shards.Tests
             foreach (var template in source.Templates)
             {
                 var layout = ((LayoutRoomTemplate)template).Layout;
-                var specs = CyberpunkContent.LoadDeviceSpecs(template.Id);
+                var specs = CyberpunkContent.ScaleDeviceSpecs(CyberpunkContent.LoadDeviceSpecs(template.Id), layout.ScaleFactor);
                 Assert.That(specs.Count, Is.GreaterThan(0), template.Id + " 没有机关布置");
                 var halfX = layout.Arena.Size.x * 0.5f;
                 var halfZ = layout.Arena.Size.y * 0.5f;
