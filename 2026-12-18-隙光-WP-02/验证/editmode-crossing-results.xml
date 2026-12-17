@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Passed" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:26Z" duration="4.3218739">
+  <test-suite type="TestSuite" id="1000" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="718" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:26Z" duration="4.321874" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1675" name="Shards.Core.Tests.dll" fullname="C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-9cfcfc4c/game/Library/ScriptAssemblies/Shards.Core.Tests.dll" runstate="Runnable" testcasecount="617" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:26Z" duration="4.313650" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="45200" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1676" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="617" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:26Z" duration="4.307321" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1677" name="Core" fullname="Shards.Core" runstate="Runnable" testcasecount="617" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:26Z" duration="4.301065" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1678" name="Tests" fullname="Shards.Core.Tests" runstate="Runnable" testcasecount="617" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:26Z" duration="4.298471" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1681" name="Run" fullname="Shards.Core.Tests.Run" runstate="Runnable" testcasecount="133" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:26Z" duration="4.295247" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1028" name="CrossingCheckpointTests" fullname="Shards.Core.Tests.Run.CrossingCheckpointTests" classname="Shards.Core.Tests.Run.CrossingCheckpointTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:23Z" duration="0.545842" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1032" name="AllEighteenRooms_CrossLayerWithCanonicalAndStrawmanExtraPickOnlyOnce" fullname="Shards.Core.Tests.Run.CrossingCheckpointTests.AllEighteenRooms_CrossLayerWithCanonicalAndStrawmanExtraPickOnlyOnce" methodname="AllEighteenRooms_CrossLayerWithCanonicalAndStrawmanExtraPickOnlyOnce" classname="Shards.Core.Tests.Run.CrossingCheckpointTests" runstate="Runnable" seed="1261521054" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:22Z" duration="0.173005" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1030" name="Capture_WithStoryAndTrade_RoundTripsAndOldJsonWithoutOptionalFieldsStillLoads" fullname="Shards.Core.Tests.Run.CrossingCheckpointTests.Capture_WithStoryAndTrade_RoundTripsAndOldJsonWithoutOptionalFieldsStillLoads" methodname="Capture_WithStoryAndTrade_RoundTripsAndOldJsonWithoutOptionalFieldsStillLoads" classname="Shards.Core.Tests.Run.CrossingCheckpointTests" runstate="Runnable" seed="1627977786" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:22Z" duration="0.004781" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1031" name="CaptureAfterRewardClaim_RestoresCandidatesAndTakenSelection" fullname="Shards.Core.Tests.Run.CrossingCheckpointTests.CaptureAfterRewardClaim_RestoresCandidatesAndTakenSelection" methodname="CaptureAfterRewardClaim_RestoresCandidatesAndTakenSelection" classname="Shards.Core.Tests.Run.CrossingCheckpointTests" runstate="Runnable" seed="158304347" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:22Z" duration="0.001208" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1029" name="CaptureAndNewtonsoftRoundTrip_RestoresRoomBuildMagazineAndCombatRandom" fullname="Shards.Core.Tests.Run.CrossingCheckpointTests.CaptureAndNewtonsoftRoundTrip_RestoresRoomBuildMagazineAndCombatRandom" methodname="CaptureAndNewtonsoftRoundTrip_RestoresRoomBuildMagazineAndCombatRandom" classname="Shards.Core.Tests.Run.CrossingCheckpointTests" runstate="Runnable" seed="964043361" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:22Z" duration="0.004919" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1034" name="InvalidContentOrBuild_ThrowsWithoutMutatingOriginalRun" fullname="Shards.Core.Tests.Run.CrossingCheckpointTests.InvalidContentOrBuild_ThrowsWithoutMutatingOriginalRun" methodname="InvalidContentOrBuild_ThrowsWithoutMutatingOriginalRun" classname="Shards.Core.Tests.Run.CrossingCheckpointTests" runstate="Runnable" seed="1946944920" result="Passed" start-time="2026-12-17 22:00:22Z" end-time="2026-12-17 22:00:23Z" duration="0.147773" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1033" name="PendingModChoice_RestoresWithoutChargingUntilConfirmed_AndCancelledChoiceRemainsUntaken" fullname="Shards.Core.Tests.Run.CrossingCheckpointTests.PendingModChoice_RestoresWithoutChargingUntilConfirmed_AndCancelledChoiceRemainsUntaken" methodname="PendingModChoice_RestoresWithoutChargingUntilConfirmed_AndCancelledChoiceRemainsUntaken" classname="Shards.Core.Tests.Run.CrossingCheckpointTests" runstate="Runnable" seed="257601616" result="Passed" start-time="2026-12-17 22:00:23Z" end-time="2026-12-17 22:00:23Z" duration="0.003629" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1035" name="CrossingRouteTests" fullname="Shards.Core.Tests.Run.CrossingRouteTests" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-17 22:00:23Z" end-time="2026-12-17 22:00:26Z" duration="3.744387" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1037" name="AllTenForks_KeepPracticeRoomsAndDeliverEveryPromisedReward" fullname="Shards.Core.Tests.Run.CrossingRouteTests.AllTenForks_KeepPracticeRoomsAndDeliverEveryPromisedReward" methodname="AllTenForks_KeepPracticeRoomsAndDeliverEveryPromisedReward" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="727104353" result="Passed" start-time="2026-12-17 22:00:23Z" end-time="2026-12-17 22:00:26Z" duration="3.609837" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1047" name="CombatAndDecorationDrawsCannotChangeDoorsEncountersOrRewards" fullname="Shards.Core.Tests.Run.CrossingRouteTests.CombatAndDecorationDrawsCannotChangeDoorsEncountersOrRewards" methodname="CombatAndDecorationDrawsCannotChangeDoorsEncountersOrRewards" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="1208888871" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.001411" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1044" name="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod" fullname="Shards.Core.Tests.Run.CrossingRouteTests.LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.002605" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1038" name="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(0,1)" fullname="Shards.Core.Tests.Run.CrossingRouteTests.LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(0,1)" methodname="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="1975625437" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.000841" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1039" name="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(0,2)" fullname="Shards.Core.Tests.Run.CrossingRouteTests.LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(0,2)" methodname="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="56989552" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.000205" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1040" name="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(1,0)" fullname="Shards.Core.Tests.Run.CrossingRouteTests.LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(1,0)" methodname="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="795981256" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.000166" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1041" name="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(1,2)" fullname="Shards.Core.Tests.Run.CrossingRouteTests.LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(1,2)" methodname="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="401798217" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.000158" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1042" name="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(2,0)" fullname="Shards.Core.Tests.Run.CrossingRouteTests.LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(2,0)" methodname="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="143351285" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.000155" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1043" name="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(2,1)" fullname="Shards.Core.Tests.Run.CrossingRouteTests.LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod(2,1)" methodname="LayerAward_AllOrdersKeepGunMagazineHealthAndInstalledMod" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="205249174" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.000152" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1036" name="MissingInkFailsBeforeGrantingWeapons_AndP1StillEndsAtItsBoss" fullname="Shards.Core.Tests.Run.CrossingRouteTests.MissingInkFailsBeforeGrantingWeapons_AndP1StillEndsAtItsBoss" methodname="MissingInkFailsBeforeGrantingWeapons_AndP1StillEndsAtItsBoss" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="2076945054" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.006334" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1046" name="ScarceRareRelics_OfferThreeUpgradedModsBeforeTheDoorOpens" fullname="Shards.Core.Tests.Run.CrossingRouteTests.ScarceRareRelics_OfferThreeUpgradedModsBeforeTheDoorOpens" methodname="ScarceRareRelics_OfferThreeUpgradedModsBeforeTheDoorOpens" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="512259278" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.000653" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1045" name="SkippedAwardCannotBeReclaimed_DeathReplaysTheSameModeFromScratch" fullname="Shards.Core.Tests.Run.CrossingRouteTests.SkippedAwardCannotBeReclaimed_DeathReplaysTheSameModeFromScratch" methodname="SkippedAwardCannotBeReclaimed_DeathReplaysTheSameModeFromScratch" classname="Shards.Core.Tests.Run.CrossingRouteTests" runstate="Runnable" seed="2095012083" result="Passed" start-time="2026-12-17 22:00:26Z" end-time="2026-12-17 22:00:26Z" duration="0.000523" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

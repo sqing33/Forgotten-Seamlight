@@ -61,14 +61,16 @@ namespace Shards.Core.Tests.Difficulty
             };
         }
 
-        /// <summary>一份三层的难度表,用来验证跨层的增长。</summary>
-        private static void UseThreeLayers(JObject root)
+        /// <summary>一份与 run.json 五层路线一致的难度表,用来验证跨层增长与跨层校验。</summary>
+        private static void UseFiveLayers(JObject root)
         {
             root["layers"] = new JArray
             {
                 Layer(1, 100f, 50f, 180f),
                 Layer(2, 200f, 80f, 290f),
                 Layer(3, 320f, 110f, 420f),
+                Layer(4, 460f, 140f, 570f),
+                Layer(5, 620f, 170f, 740f),
             };
         }
 
@@ -85,13 +87,16 @@ namespace Shards.Core.Tests.Difficulty
         }
 
         [Test]
-        public void 第一阶段的单层有六个战斗类房间位置和一个Boss位置()
+        public void 正式数据的五层路线每层有六个战斗类房间位置和一个Boss位置()
         {
             DifficultyConfig config = Real();
 
-            Assert.AreEqual(1, config.Layers.Count);
-            Assert.AreEqual(6, config.FindLayer(1).Rooms.Count);
-            Assert.That(config.FindLayer(1).Boss.ExpectedPower, Is.GreaterThan(0f));
+            Assert.AreEqual(5, config.Layers.Count);
+            for (int layer = 1; layer <= 5; layer++)
+            {
+                Assert.AreEqual(6, config.FindLayer(layer).Rooms.Count, "第 " + layer + " 层");
+                Assert.That(config.FindLayer(layer).Boss.ExpectedPower, Is.GreaterThan(0f), "第 " + layer + " 层 Boss");
+            }
         }
 
         [TestCase(1)]
@@ -198,7 +203,7 @@ namespace Shards.Core.Tests.Difficulty
         [Test]
         public void 场景_预期战力随进度增长()
         {
-            ContentLoadResult result = LoadEdited(UseThreeLayers);
+            ContentLoadResult result = LoadEdited(UseFiveLayers);
             Assert.IsTrue(result.Ok, Describe(result));
             DifficultyConfig config = result.Database.Difficulty;
 
@@ -259,7 +264,7 @@ namespace Shards.Core.Tests.Difficulty
         {
             ContentLoadResult result = LoadEdited(root =>
             {
-                UseThreeLayers(root);
+                UseFiveLayers(root);
                 root["layers"][2]["rooms"][1][field] = root["layers"][1]["rooms"][1][field];
             });
 
@@ -273,7 +278,7 @@ namespace Shards.Core.Tests.Difficulty
         {
             ContentLoadResult skipped = LoadEdited(root =>
             {
-                UseThreeLayers(root);
+                UseFiveLayers(root);
                 root["layers"][1]["layer"] = 5;
             });
             StringAssert.Contains("layers[1].layer", Describe(skipped));
@@ -375,8 +380,9 @@ namespace Shards.Core.Tests.Difficulty
             DifficultyConfig config = Real();
 
             Assert.Throws<ArgumentOutOfRangeException>(() => DifficultyCalculator.Evaluate(config, 100f, RoomPosition.Combat(1, 7), DifficultyTier.Normal));
-            Assert.Throws<ArgumentOutOfRangeException>(() => DifficultyCalculator.Evaluate(config, 100f, RoomPosition.Combat(2, 1), DifficultyTier.Normal));
-            Assert.Throws<ArgumentOutOfRangeException>(() => DifficultyCalculator.Evaluate(config, 100f, RoomPosition.Boss(2), DifficultyTier.Normal));
+            Assert.Throws<ArgumentOutOfRangeException>(() => DifficultyCalculator.Evaluate(config, 100f, RoomPosition.Combat(6, 1), DifficultyTier.Normal));
+            Assert.Throws<ArgumentOutOfRangeException>(() => DifficultyCalculator.Evaluate(config, 100f, RoomPosition.Boss(6), DifficultyTier.Normal));
+            Assert.Throws<ArgumentException>(() => DifficultyCalculator.EvaluateFixed(config, 100f, RoomPosition.Combat(1, 1), DifficultyTier.Hard));
             Assert.Throws<ArgumentOutOfRangeException>(() => DifficultyCalculator.Evaluate(config, -1f, RoomPosition.Combat(1, 1), DifficultyTier.Normal));
             Assert.Throws<ArgumentOutOfRangeException>(() => DifficultyCalculator.Evaluate(config, float.NaN, RoomPosition.Combat(1, 1), DifficultyTier.Hard));
             Assert.Throws<ArgumentException>(() => DifficultyCalculator.Evaluate(config, 100f, RoomPosition.Boss(1), DifficultyTier.Hard));

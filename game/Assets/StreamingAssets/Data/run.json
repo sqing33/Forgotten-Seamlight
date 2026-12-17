@@ -1,1 +1,220 @@
-{"startingWeapons":[{"weapon":"weapon.iron_blade","quality":"common"},{"weapon":"weapon.rifle","quality":"common"}],"layers":[{"layer":1,"combatRooms":6,"roomCategories":[{"world":"world.pastoral","viewMode":"overShoulder"},{"world":"world.pastoral","viewMode":"firstPerson"},{"world":"world.pastoral","viewMode":"topDown2D"},{"world":"world.papercut","viewMode":"overShoulder"},{"world":"world.papercut","viewMode":"topDown2D"},{"world":"world.pixel","viewMode":"topDown2D"},{"world":"world.cyberpunk","viewMode":"overShoulder"},{"world":"world.cyberpunk","viewMode":"firstPerson"},{"world":"world.ukiyo","viewMode":"overShoulder"},{"world":"world.comic","viewMode":"overShoulder"},{"world":"world.comic","viewMode":"firstPerson"},{"world":"world.comic","viewMode":"topDown2D"},{"world":"world.clay","viewMode":"overShoulder"},{"world":"world.clay","viewMode":"firstPerson"},{"world":"world.dunhuang","viewMode":"overShoulder"},{"world":"world.woodcut","viewMode":"overShoulder"},{"world":"world.watercolor","viewMode":"overShoulder"},{"world":"world.sketch","viewMode":"overShoulder"},{"world":"world.impasto","viewMode":"overShoulder"},{"world":"world.embroidery","viewMode":"overShoulder"},{"world":"world.shadowplay","viewMode":"overShoulder"},{"world":"world.porcelain","viewMode":"overShoulder"},{"world":"world.chalkboard","viewMode":"overShoulder"},{"world":"world.origami","viewMode":"overShoulder"},{"world":"world.blueprint","viewMode":"overShoulder"}]}],"doors":{"minDoors":2,"maxDoors":3,"extraDoorChance":0.5,"maxViewModeStreak":3,"eliteDoorChance":0.25,"maxEliteDoors":1},"rewards":{"choices":3,"categoryWeights":{"weapon":1,"mod":2,"relic":2,"boon":2.5,"skill":1,"heal":1},"healFraction":0.35,"hardBonus":{"rarityUpWeight":1,"extraPickWeight":1,"extraPicks":1}},"rest":{"healFraction":0.5}}
+{
+  "startingWeapons": [
+    {
+      "weapon": "weapon.iron_blade",
+      "quality": "common"
+    },
+    {
+      "weapon": "weapon.rifle",
+      "quality": "common"
+    }
+  ],
+  "route": {
+    "maxLayers": 5,
+    "minRegularPerLayer": 5,
+    "maxRegularPerLayer": 7,
+    "minTotalRegular": 25,
+    "maxTotalRegular": 35
+  },
+  "worldEligibility": [
+    {
+      "world": "world.ukiyo",
+      "unlockKey": "unlock.world.ukiyo"
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "combatRooms": 6,
+      "roomCategories": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder"
+        },
+        {
+          "world": "world.pastoral",
+          "viewMode": "topDown2D"
+        }
+      ],
+      "bossReward": {
+        "category": "boon",
+        "bonus": "extraPick"
+      },
+      "bossCandidates": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder",
+          "enemy": "enemy.boss.scarecrow"
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "combatRooms": 6,
+      "roomCategories": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder"
+        },
+        {
+          "world": "world.pastoral",
+          "viewMode": "topDown2D"
+        },
+        {
+          "world": "world.pastoral",
+          "viewMode": "firstPerson"
+        }
+      ],
+      "bossReward": {
+        "category": "boon",
+        "bonus": "rarityUp"
+      },
+      "bossCandidates": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder",
+          "enemy": "enemy.boss.scarecrow"
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "combatRooms": 6,
+      "roomCategories": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder"
+        },
+        {
+          "world": "world.pastoral",
+          "viewMode": "topDown2D"
+        },
+        {
+          "world": "world.pastoral",
+          "viewMode": "firstPerson"
+        },
+        {
+          "world": "world.papercut",
+          "viewMode": "overShoulder"
+        }
+      ],
+      "bossReward": {
+        "category": "boon",
+        "bonus": "extraPick"
+      },
+      "bossCandidates": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder",
+          "enemy": "enemy.boss.scarecrow"
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "combatRooms": 6,
+      "roomCategories": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder"
+        },
+        {
+          "world": "world.pastoral",
+          "viewMode": "topDown2D"
+        },
+        {
+          "world": "world.pastoral",
+          "viewMode": "firstPerson"
+        },
+        {
+          "world": "world.papercut",
+          "viewMode": "overShoulder"
+        },
+        {
+          "world": "world.papercut",
+          "viewMode": "topDown2D"
+        }
+      ],
+      "bossReward": {
+        "category": "boon",
+        "bonus": "rarityUp"
+      },
+      "bossCandidates": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder",
+          "enemy": "enemy.boss.scarecrow"
+        }
+      ]
+    },
+    {
+      "layer": 5,
+      "combatRooms": 6,
+      "roomCategories": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder"
+        },
+        {
+          "world": "world.pastoral",
+          "viewMode": "topDown2D"
+        },
+        {
+          "world": "world.pastoral",
+          "viewMode": "firstPerson"
+        },
+        {
+          "world": "world.papercut",
+          "viewMode": "overShoulder"
+        },
+        {
+          "world": "world.papercut",
+          "viewMode": "topDown2D"
+        },
+        {
+          "world": "world.pixel",
+          "viewMode": "topDown2D"
+        },
+        {
+          "world": "world.ukiyo",
+          "viewMode": "overShoulder"
+        }
+      ],
+      "bossCandidates": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder",
+          "enemy": "enemy.boss.scarecrow"
+        }
+      ]
+    }
+  ],
+  "doors": {
+    "minDoors": 2,
+    "maxDoors": 3,
+    "extraDoorChance": 0.5,
+    "maxViewModeStreak": 3,
+    "eliteDoorChance": 0.25,
+    "maxEliteDoors": 1
+  },
+  "rewards": {
+    "choices": 3,
+    "categoryWeights": {
+      "weapon": 1,
+      "mod": 2,
+      "relic": 2,
+      "boon": 2.5,
+      "skill": 1,
+      "heal": 1
+    },
+    "healFraction": 0.35,
+    "hardBonus": {
+      "rarityUpWeight": 1,
+      "extraPickWeight": 1,
+      "extraPicks": 1
+    }
+  },
+  "rest": {
+    "healFraction": 0.5
+  }
+}

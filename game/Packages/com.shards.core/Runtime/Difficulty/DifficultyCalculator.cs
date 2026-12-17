@@ -131,6 +131,54 @@ namespace Shards.Core.Difficulty
         /// 普通档部分跟随战力;高难档用固定的更高倍率;Boss 房间用更低的跟随系数,没有高难档。
         /// 难度表里没有这个位置时抛出异常,不做外推。
         /// </summary>
+        /// <summary>
+        /// 固定难度:实敌=基准,倍率锁在 1.0,不随战力变化。固定难度没有高难档。
+        /// </summary>
+        public static RoomDifficulty EvaluateFixed(DifficultyConfig config, float playerPower, RoomPosition position, DifficultyTier tier)
+        {
+            if (config == null)
+            {
+                throw new ArgumentNullException(nameof(config));
+            }
+
+            if (tier != DifficultyTier.Normal)
+            {
+                throw new ArgumentException("固定难度模式没有高难档。", nameof(tier));
+            }
+
+            LayerDifficultyDef layer = config.FindLayer(position.Layer);
+            if (layer == null)
+            {
+                throw new ArgumentOutOfRangeException(nameof(position), "难度表里没有第 " + position.Layer + " 层。");
+            }
+
+            float expected;
+            float baseBudget;
+            if (position.IsBoss)
+            {
+                if (layer.Boss == null)
+                {
+                    throw new InvalidOperationException("难度表的第 " + position.Layer + " 层缺少 Boss 位置。");
+                }
+
+                expected = layer.Boss.ExpectedPower;
+                baseBudget = 0f;
+            }
+            else
+            {
+                if (position.Room < 1 || position.Room > layer.Rooms.Count)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(position), "难度表的第 " + position.Layer + " 层只有 " + layer.Rooms.Count + " 个房间位置,没有第 " + position.Room + " 个。");
+                }
+
+                RoomDifficultyDef room = layer.Rooms[position.Room - 1];
+                expected = room.ExpectedPower;
+                baseBudget = room.BaseBudget;
+            }
+
+            return new RoomDifficulty(position, tier, playerPower, expected, baseBudget, 1f);
+        }
+
         public static RoomDifficulty Evaluate(DifficultyConfig config, float playerPower, RoomPosition position, DifficultyTier tier)
         {
             if (config == null)

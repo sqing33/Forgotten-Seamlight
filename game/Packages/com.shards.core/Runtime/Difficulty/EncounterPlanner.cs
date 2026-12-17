@@ -75,6 +75,9 @@ namespace Shards.Core.Difficulty
         /// Boss 房间用哪个 Boss(enemies 表里的 id)。不填时,这个世界和档位下恰好只有一个 Boss 就用它,否则报错。
         /// </summary>
         public string BossId { get; set; }
+
+        /// <summary>固定难度模式:房间的实敌倍率锁在基准 1.0,不跟随战力。</summary>
+        public bool FixedDifficulty { get; set; }
     }
 
     /// <summary>
@@ -120,7 +123,10 @@ namespace Shards.Core.Difficulty
                 throw new ArgumentException("房间位置与功能类型不一致:Boss 房间必须用 Boss 位置,其他房间不能用。", nameof(request));
             }
 
-            RoomDifficulty difficulty = DifficultyCalculator.Evaluate(config, request.PlayerPower, request.Position, RoomFunctions.TierOf(request.Function));
+            DifficultyTier tier = RoomFunctions.TierOf(request.Function);
+            RoomDifficulty difficulty = request.FixedDifficulty
+                ? DifficultyCalculator.EvaluateFixed(config, request.PlayerPower, request.Position, tier)
+                : DifficultyCalculator.Evaluate(config, request.PlayerPower, request.Position, tier);
             if (request.Function == RoomFunction.Boss)
             {
                 return EncounterBuilder.BuildBoss(config, ResolveBoss(content, request), difficulty.Multiplier);

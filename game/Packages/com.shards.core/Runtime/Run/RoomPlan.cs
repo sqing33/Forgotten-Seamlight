@@ -166,6 +166,15 @@ namespace Shards.Core.Run
         /// <summary>这一层到目前为止有没有提供过精英门。</summary>
         public bool EliteDoorOffered { get; set; }
 
+        /// <summary>固定难度模式:不生成高难门,房间的实敌倍率锁在基准 1.0。</summary>
+        public bool FixedDifficulty { get; set; }
+
+        /// <summary>五层完整旅程:非末层 Boss 之后继续下一层起点,并发放该层配置的首领奖励。</summary>
+        public bool FullJourney { get; set; }
+
+        /// <summary>本局冻结的被锁世界 id(由调用方的解锁来源给出);为空表示全部世界可用。</summary>
+        public IReadOnlyCollection<string> LockedWorlds { get; set; }
+
         /// <summary>
         /// 当前房间还没领取的清房奖励的类别(没有时为 None)和最多可以选走几件。
         /// 门在清房时生成,那时奖励还没领;算"下一个房间还能发什么奖励"时要把它扣掉,

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Shards.Core.Build;
@@ -111,6 +112,13 @@ namespace Shards.Core.Tests.Run
             }
 
             return RunPlanner.PlanDoors(Db(), sim.Run.Random, sim.Build, context);
+        }
+
+        private static int countDistinctModes(List<RoomCategory> categories)
+        {
+            var modes = new HashSet<ViewMode>();
+            foreach (RoomCategory category in categories) modes.Add(category.ViewMode);
+            return modes.Count;
         }
 
         private static int Count(IReadOnlyList<RoomPlan> doors, RoomFunction function)
@@ -333,35 +341,56 @@ namespace Shards.Core.Tests.Run
         [Test]
         public void 性质_同一次提供的门尽量通向不同的房间类别()
         {
+            // 生产首层按 D02 只有田园 S/T 两类,连续同档上限与必经休整/Boss 同档时不可能每处都剩两类可选;
+            // 这里用同一套数据加载一份含 3 个视角档位、5 个房间类别的单层测试夹具,验证多样性算法本身的保证不变。
+            ContentLoadResult edited = RunFixtures.LoadWithRun(root =>
+            {
+                var layers = (JArray)root["layers"];
+                var first = (JObject)layers[0];
+                first.Remove("bossReward");
+                var categories = (JArray)first["roomCategories"];
+                categories.Add(new JObject { ["world"] = "world.pastoral", ["viewMode"] = "firstPerson" });
+                categories.Add(new JObject { ["world"] = "world.papercut", ["viewMode"] = "overShoulder" });
+                categories.Add(new JObject { ["world"] = "world.papercut", ["viewMode"] = "topDown2D" });
+                root["layers"] = new JArray { first };
+            });
+            Assert.IsTrue(edited.Ok, RunFixtures.Describe(edited));
+
             int allDistinct = 0;
             int sets = 0;
-            ForAllRuns(sim =>
+            for (ulong seed = 1; seed <= Seeds; seed++)
             {
-                RunState run = sim.Run;
-                if (!AtChoicePoint(run))
+                DoorPolicy doors = DoorPolicies[(int)(seed % (ulong)DoorPolicies.Length)];
+                RewardPolicy rewards = RewardPolicies[(int)((seed / (ulong)DoorPolicies.Length) % (ulong)RewardPolicies.Length)];
+                RunSim sim = Play(edited.Database, seed, doors, rewards, s =>
                 {
-                    return;
-                }
+                    RunState run = s.Run;
+                    if (!AtChoicePoint(run))
+                    {
+                        return;
+                    }
 
-                var categories = new HashSet<RoomCategory>();
-                foreach (RoomPlan door in run.Doors)
-                {
-                    categories.Add(door.Category);
-                }
+                    var categories = new HashSet<RoomCategory>();
+                    foreach (RoomPlan door in run.Doors)
+                    {
+                        categories.Add(door.Category);
+                    }
 
-                // 三个房间类别里最多只有一个会因为"同档位连续"被排除,所以至少通向两个不同的类别。
-                Assert.That(categories.Count, Is.GreaterThanOrEqualTo(2), Describe(run.Doors));
+                    // 三个视角档位里最多只有一个会因为"同档位连续"被排除,5 个类别覆盖三档所以至少剩两个类别。
+                    Assert.That(categories.Count, Is.GreaterThanOrEqualTo(2), Describe(run.Doors));
 
-                // 第一个选择点上三个类别都可用:有几扇门就通向几个不同的类别。
-                if (run.CurrentRoom.Step == 1)
-                {
-                    Assert.AreEqual(run.Doors.Count, categories.Count, Describe(run.Doors));
-                }
+                    // 第一个选择点上三个视角档位都可用:有几扇门就通向几个不同的类别。
+                    if (run.CurrentRoom.Step == 1)
+                    {
+                        Assert.AreEqual(run.Doors.Count, categories.Count, Describe(run.Doors));
+                    }
 
-                sets++;
-                allDistinct += categories.Count == run.Doors.Count ? 1 : 0;
-            }, null);
+                    sets++;
+                    allDistinct += categories.Count == run.Doors.Count ? 1 : 0;
+                });
+            }
 
+            Assert.That(sets, Is.GreaterThan(0));
             Assert.That(allDistinct, Is.GreaterThan(sets * 3 / 4));
         }
 
@@ -544,16 +573,16 @@ namespace Shards.Core.Tests.Run
         [Test]
         public void 层的编排来自数据表_改房间数后一局的长度随之变化()
         {
-            ContentLoadResult edited = RunFixtures.LoadWithRun(root => root["layers"][0]["combatRooms"] = 4);
+            ContentLoadResult edited = RunFixtures.LoadWithRun(root => root["layers"][0]["combatRooms"] = 5);
             Assert.IsTrue(edited.Ok, RunFixtures.Describe(edited));
 
             for (ulong seed = 1; seed <= 30; seed++)
             {
                 RunSim sim = Play(edited.Database, seed, DoorPolicy.Random, RewardPolicy.Random, null);
                 Assert.AreEqual(RunOutcome.Victory, sim.Run.Outcome);
-                Assert.AreEqual(4 + 3, sim.Run.History.Count);
-                Assert.AreEqual(RoomFunction.Rest, sim.Run.History[5].Function);
-                Assert.AreEqual(RoomFunction.Boss, sim.Run.History[6].Function);
+                Assert.AreEqual(5 + 3, sim.Run.History.Count);
+                Assert.AreEqual(RoomFunction.Rest, sim.Run.History[6].Function);
+                Assert.AreEqual(RoomFunction.Boss, sim.Run.History[7].Function);
                 Assert.IsTrue(sim.Run.EliteDoorOffered);
             }
         }
@@ -561,62 +590,85 @@ namespace Shards.Core.Tests.Run
         // ---------- room-system:房间类别与模板 ----------
 
         [Test]
-        public void 第一阶段的模板登记_所有房间类别都有至少两个战斗模板且模板属于对应类别()
+        public void 五层路线的房间类别与模板登记_每层按阶扩展且战斗类别各有两个模板()
         {
             ContentDatabase db = Db();
             InMemoryContentSource source = EncounterTestData.FullSource();
             int expectedTemplates = JArray.Parse(source.ReadText("room_templates.json")).Count;
             JObject runJson = JObject.Parse(source.ReadText(RunConfig.FileName));
-            int expectedCategories = ((JArray)runJson["layers"][0]["roomCategories"]).Count;
             Assert.AreEqual(expectedTemplates, db.RoomTemplates.Count);
-            LayerPlanDef layer = db.Run.FindLayer(1);
-            Assert.AreEqual(expectedCategories, layer.RoomCategories.Count);
-            var modes = new List<ViewMode>();
-            foreach (RoomCategoryDef category in layer.RoomCategories)
+            Assert.AreEqual(5, db.Run.Layers.Count);
+
+            var first = db.Run.FindLayer(1);
+            CollectionAssert.AreEqual(new[]
             {
-                Assert.That(db.Worlds.Contains(category.World), Is.True, category.World);
-                modes.Add(category.ViewMode);
-                foreach (RoomFunction function in new[] { RoomFunction.Combat, RoomFunction.Elite, RoomFunction.Hard })
+                new RoomCategory("world.pastoral", ViewMode.OverShoulder),
+                new RoomCategory("world.pastoral", ViewMode.TopDown2D),
+            }, CategoriesOf(first));
+            Assert.AreEqual(1, RoomTemplates.For(db, new RoomCategory("world.pastoral", ViewMode.OverShoulder), RoomFunction.Start).Count);
+            Assert.AreEqual(1, RoomTemplates.For(db, new RoomCategory("world.pastoral", ViewMode.OverShoulder), RoomFunction.Rest).Count);
+            Assert.AreEqual(1, RoomTemplates.For(db, new RoomCategory("world.pastoral", ViewMode.OverShoulder), RoomFunction.Boss).Count);
+
+            var previous = new HashSet<RoomCategory>();
+            var all = new HashSet<RoomCategory>();
+            for (int i = 0; i < db.Run.Layers.Count; i++)
+            {
+                LayerPlanDef layer = db.Run.Layers[i];
+                Assert.AreEqual(i + 1, layer.Layer);
+                Assert.That(layer.CombatRooms, Is.InRange(5, 7), "每层 5–7 个常规位");
+                var current = new HashSet<RoomCategory>(CategoriesOf(layer));
+                Assert.That(current, Is.SupersetOf(previous), "第 " + layer.Layer + " 层应保留前面各层已开放的类别");
+                if (i > 0) Assert.That(current.Count, Is.GreaterThan(previous.Count), "第 " + layer.Layer + " 层应至少新增一个世界或档位");
+                foreach (RoomCategory category in current)
                 {
-                    Assert.That(RoomTemplates.For(db, category.ToCategory(), function).Count, Is.GreaterThanOrEqualTo(2), category.ToCategory() + " " + function);
+                    Assert.That(db.Worlds.Contains(category.WorldId), Is.True, category.WorldId);
+                    Assert.That(db.Worlds.Get(category.WorldId).Allows(category.ViewMode), Is.True, category.ToString());
+                    foreach (RoomFunction function in new[] { RoomFunction.Combat, RoomFunction.Elite, RoomFunction.Hard })
+                    {
+                        Assert.That(RoomTemplates.For(db, category, function).Count, Is.GreaterThanOrEqualTo(2), category + " " + function);
+                    }
                 }
+
+                previous = current;
+                foreach (RoomCategory category in current) all.Add(category);
             }
 
             CollectionAssert.AreEquivalent(new[]
             {
-                ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D,
-                ViewMode.OverShoulder, ViewMode.TopDown2D,
-                ViewMode.TopDown2D,
-                ViewMode.OverShoulder, ViewMode.FirstPerson,
-                ViewMode.OverShoulder,
-                ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D,
-                ViewMode.OverShoulder, ViewMode.FirstPerson,
-                ViewMode.OverShoulder,
-                ViewMode.OverShoulder, ViewMode.OverShoulder, ViewMode.OverShoulder,
-                ViewMode.OverShoulder, ViewMode.OverShoulder, ViewMode.OverShoulder,
-                ViewMode.OverShoulder, ViewMode.OverShoulder, ViewMode.OverShoulder,
-                ViewMode.OverShoulder,
-            }, modes);
+                new RoomCategory("world.pastoral", ViewMode.OverShoulder),
+                new RoomCategory("world.pastoral", ViewMode.TopDown2D),
+                new RoomCategory("world.pastoral", ViewMode.FirstPerson),
+                new RoomCategory("world.papercut", ViewMode.OverShoulder),
+                new RoomCategory("world.papercut", ViewMode.TopDown2D),
+                new RoomCategory("world.ukiyo", ViewMode.OverShoulder),
+                new RoomCategory("world.pixel", ViewMode.TopDown2D),
+            }, all);
+            // 浮世绘只在第 5 层出现,第 5 层同时有不依赖浮世绘的 pixel T 兜底类别。
+            for (int layer = 1; layer <= 4; layer++)
+            {
+                Assert.That(CategoriesOf(db.Run.FindLayer(layer)).Any(c => c.WorldId == "world.ukiyo"), Is.False,
+                    "浮世绘不得出现在第 " + layer + " 层");
+            }
 
-            var layerWorlds = new HashSet<string>();
-            foreach (RoomCategoryDef category in layer.RoomCategories) layerWorlds.Add(category.World);
-            var templateWorlds = new HashSet<string>();
-            foreach (RoomTemplateDef template in db.RoomTemplates.Items) templateWorlds.Add(template.World);
-            Assert.That(layerWorlds.SetEquals(templateWorlds), Is.True,
-                "层 1 的房间类别应只包含且覆盖所有已登记房间模板的世界。");
-
-            var shoulder = new RoomCategory("world.pastoral", ViewMode.OverShoulder);
-            Assert.AreEqual(1, RoomTemplates.For(db, shoulder, RoomFunction.Start).Count);
-            Assert.AreEqual(1, RoomTemplates.For(db, shoulder, RoomFunction.Rest).Count);
-            Assert.AreEqual(1, RoomTemplates.For(db, shoulder, RoomFunction.Boss).Count);
-
-            // 田园世界可用于全部六个视角档位;第一阶段的房间只用其中三个。
+            var fifth = CategoriesOf(db.Run.FindLayer(5));
+            Assert.That(fifth.Contains(new RoomCategory("world.ukiyo", ViewMode.OverShoulder)), Is.True, "第 5 层含可选浮世绘");
+            Assert.That(fifth.Contains(new RoomCategory("world.pixel", ViewMode.TopDown2D)), Is.True, "第 5 层含不依赖浮世绘的兜底类别");
+            var eligibility = db.Run.WorldEligibility;
+            Assert.IsNotNull(eligibility, "run.json 应配置世界资格表");
+            Assert.That(eligibility.Any(e => e.World == "world.ukiyo" && !string.IsNullOrEmpty(e.UnlockKey)), Is.True,
+                "浮世绘应登记解锁键,由 WP-03 接解锁来源");
             CollectionAssert.AreEquivalent(ViewModes.All, db.Worlds.Get("world.pastoral").ViewModes);
             foreach (RoomTemplateDef template in db.RoomTemplates.Items)
             {
-                CollectionAssert.Contains(modes, template.ViewMode);
                 Assert.AreEqual(new RoomCategory(template.World, template.ViewMode), template.Category);
             }
+        }
+
+        private static List<RoomCategory> CategoriesOf(LayerPlanDef layer)
+        {
+            var list = new List<RoomCategory>();
+            foreach (RoomCategoryDef category in layer.RoomCategories) list.Add(category.ToCategory());
+            return list;
         }
 
         [Test]
@@ -657,13 +709,16 @@ namespace Shards.Core.Tests.Run
                 }
             }, null);
 
-            // 场景"同类别房间有变化":每个可通向的模板都有机会被用到。起始房间没有门通向它(田园与敦煌各一张)。
-            int doorable = 0;
-            foreach (RoomTemplateDef template in Db().RoomTemplates.Items)
+            // 首层单层模拟会在首层类别池里遍历所有可通向的模板(起始房没有门通向它)。
+            var layer1Doorable = new HashSet<string>();
+            foreach (RoomCategory category in CategoriesOf(Db().Run.FindLayer(1)))
             {
-                if (!template.Supports(RoomFunction.Start)) doorable++;
+                foreach (RoomTemplateDef template in Db().RoomTemplates.Items)
+                {
+                    if (template.Category.Equals(category) && !template.Supports(RoomFunction.Start)) layer1Doorable.Add(template.Id);
+                }
             }
-            Assert.AreEqual(doorable, templatesUsed.Count, "除了起始房间的模板(没有门通向它),每个模板都应当出现过");
+            CollectionAssert.AreEquivalent(layer1Doorable, templatesUsed, "首层类别池里每个可通向的模板都应当出现过");
         }
 
         [Test]
@@ -688,24 +743,28 @@ namespace Shards.Core.Tests.Run
         [Test]
         public void 场景_短期内不重复模板_除非该类别只有一个模板()
         {
-            // 只留一个视角档位、一个战斗模板:没有别的可选,只能连续用同一个模板,也只能连续用同一个档位。
+            // 只留一个视角档位、一个战斗模板的单层编排:没有别的可选,只能连续用同一个模板,也只能连续用同一个档位。
             InMemoryContentSource source = EncounterTestData.FullSource();
             JArray templates = JArray.Parse(source.ReadText("room_templates.json"));
             for (int i = templates.Count - 1; i >= 0; i--)
             {
                 string id = (string)templates[i]["id"];
-                if (id.Contains(".first.") || id.Contains(".top2d.") || id.StartsWith("room.papercut.") || id == "room.pastoral.shoulder.b")
+                if (id != "room.pastoral.shoulder.a" && id != "room.pastoral.start" && id != "room.pastoral.rest" && id != "room.pastoral.boss")
                 {
                     templates.RemoveAt(i);
                 }
             }
 
             JObject runJson = JObject.Parse(source.ReadText(RunConfig.FileName));
-            var categories = (JArray)runJson["layers"][0]["roomCategories"];
+            var layers = (JArray)runJson["layers"];
+            var firstLayer = (JObject)layers[0];
+            var categories = (JArray)firstLayer["roomCategories"];
             while (categories.Count > 1)
             {
                 categories.RemoveAt(categories.Count - 1);
             }
+            firstLayer.Remove("bossReward");
+            runJson["layers"] = new JArray { firstLayer };
             ContentLoadResult edited = ContentLoader.Load(source.Set("room_templates.json", templates.ToString()).Set(RunConfig.FileName, runJson.ToString()));
             Assert.IsTrue(edited.Ok, RunFixtures.Describe(edited));
 
@@ -1403,15 +1462,23 @@ namespace Shards.Core.Tests.Run
                     Assert.AreEqual(2, s.Run.Doors.Count);
                     bool last = s.Run.CurrentRoom.Step + 1 == 6;
                     Assert.AreEqual(last ? 1 : 0, Count(s.Run.Doors, RoomFunction.Elite), Describe(s.Run.Doors));
-                    foreach (RoomPlan door in s.Run.Doors)
+                    // 首层只有田园 S/T 两个类别,而休整与 Boss 都在越肩档;当前房越肩时异档只剩 2D 俯视,
+                    // 强制同档的休整/Boss 会被 StreakIfChosen 预扣,所以只在存在可用异档时断言不重复当前档。
+                    if (countDistinctModes(CategoriesOf(two.Database.Run.FindLayer(1))) > 2)
                     {
-                        Assert.AreNotEqual(s.Run.CurrentRoom.ViewMode, door.ViewMode);
+                        foreach (RoomPlan door in s.Run.Doors)
+                        {
+                            Assert.AreNotEqual(s.Run.CurrentRoom.ViewMode, door.ViewMode);
+                        }
                     }
                 });
 
-                for (int i = 2; i <= 6; i++)
+                if (countDistinctModes(CategoriesOf(two.Database.Run.FindLayer(1))) > 2)
                 {
-                    Assert.AreNotEqual(sim.Run.History[i - 1].ViewMode, sim.Run.History[i].ViewMode);
+                    for (int i = 2; i <= 6; i++)
+                    {
+                        Assert.AreNotEqual(sim.Run.History[i - 1].ViewMode, sim.Run.History[i].ViewMode);
+                    }
                 }
             }
 
@@ -1504,7 +1571,7 @@ namespace Shards.Core.Tests.Run
             Assert.Throws<ArgumentNullException>(() => RunPlanner.PlanDoors(Db(), run.Random, sim.Build, null));
             Assert.Throws<ArgumentException>(() => RunPlanner.PlanDoors(Db(), run.Random, sim.Build, new DoorContext { PlayerPower = 100f }));
             Assert.Throws<ArgumentOutOfRangeException>(() => RunPlanner.PlanDoors(Db(), run.Random, sim.Build, new DoorContext { Current = run.CurrentRoom, PlayerPower = -1f }));
-            Assert.Throws<ArgumentOutOfRangeException>(() => RunPlanner.PlanStart(Db(), run.Random, 2, 0, 100f));
+            Assert.Throws<ArgumentOutOfRangeException>(() => RunPlanner.PlanStart(Db(), run.Random, 6, 0, 100f));
 
             BuildHarness other = BuildFixturesBuild();
             Assert.Throws<ArgumentException>(() => RunState.Start(Db(), 1UL, other.Build), "构筑必须建立在同一份内容数据上");
@@ -1546,14 +1613,19 @@ namespace Shards.Core.Tests.Run
             ContentLoadResult wrongNumber = RunFixtures.LoadWithRun(root => root["layers"][0]["layer"] = 2);
             StringAssert.Contains("layers[0].layer", RunFixtures.Describe(wrongNumber));
 
-            ContentLoadResult twoLayers = RunFixtures.LoadWithRun(root =>
+            ContentLoadResult sixLayers = RunFixtures.LoadWithRun(root =>
             {
-                var second = (JObject)root["layers"][0].DeepClone();
-                second["layer"] = 2;
-                ((JArray)root["layers"]).Add(second);
+                var extra = (JObject)root["layers"][4].DeepClone();
+                extra["layer"] = 6;
+                extra["bossReward"] = null;
+                ((JArray)root["layers"]).Add(extra);
             });
-            Assert.IsFalse(twoLayers.Ok);
-            StringAssert.Contains("第一阶段只有一层", RunFixtures.Describe(twoLayers));
+            Assert.IsFalse(sixLayers.Ok);
+            StringAssert.Contains("最多 5 层", RunFixtures.Describe(sixLayers));
+
+            ContentLoadResult outOfRange = RunFixtures.LoadWithRun(root => root["layers"][0]["combatRooms"] = 8);
+            Assert.IsFalse(outOfRange.Ok);
+            StringAssert.Contains("layers[0].combatRooms", RunFixtures.Describe(outOfRange));
 
             ContentLoadResult noLayers = RunFixtures.LoadWithRun(root => root["layers"] = new JArray());
             StringAssert.Contains("layers", RunFixtures.Describe(noLayers));
@@ -1607,7 +1679,7 @@ namespace Shards.Core.Tests.Run
             string issues = RunFixtures.Describe(result);
             StringAssert.Contains("room.pastoral.first.a", issues);
             StringAssert.Contains("room.pastoral.first.b", issues);
-            StringAssert.Contains("layers[0].roomCategories[1].viewMode", issues);
+            StringAssert.Contains("layers[2].roomCategories[2].viewMode", issues);
 
             // 把第一人称的模板和房间类别也去掉之后数据合法,一局里不会生成该世界的第一人称房间。
             InMemoryContentSource source = EncounterTestData.FullSource();
@@ -1634,14 +1706,10 @@ namespace Shards.Core.Tests.Run
             }
 
             JObject runJson = JObject.Parse(source.ReadText(RunConfig.FileName));
-            var runCategories = (JArray)runJson["layers"][0]["roomCategories"];
-            for (int i = runCategories.Count - 1; i >= 0; i--)
-            {
-                if ((string)runCategories[i]["viewMode"] == "firstPerson")
-                {
-                    runCategories.RemoveAt(i);
-                }
-            }
+            // 五层路线里只有第 3 层才新增第一人称类别;去掉全部第一人称模板后最少退回首层单层编排来验证无该档生成。
+            var firstLayer = (JObject)((JArray)runJson["layers"])[0];
+            firstLayer.Remove("bossReward");
+            runJson["layers"] = new JArray { firstLayer };
             ContentLoadResult without = ContentLoader.Load(source.Set("worlds.json", worldsJson.ToString())
                 .Set("room_templates.json", templates.ToString()).Set(RunConfig.FileName, runJson.ToString()));
             Assert.IsTrue(without.Ok, RunFixtures.Describe(without));
@@ -1691,7 +1759,7 @@ namespace Shards.Core.Tests.Run
                 }
             });
             Assert.IsFalse(noTemplates.Ok);
-            StringAssert.Contains("layers[0].roomCategories[2]", RunFixtures.Describe(noTemplates));
+            StringAssert.Contains("layers[0].roomCategories[1]", RunFixtures.Describe(noTemplates));
 
             ContentLoadResult emptyFunctions = LoadWithTable("room_templates.json", templates => templates[0]["functions"] = new JArray());
             StringAssert.Contains("functions", RunFixtures.Describe(emptyFunctions));

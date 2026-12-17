@@ -101,10 +101,8 @@ namespace Shards.Tests
                 Assert.That(bindings.ContainsKey(catalogId), Is.True, catalogId + " 应有 PlanLayouts 绑定");
                 Assert.That(bindings[catalogId], Is.EqualTo(layoutId));
             }
-            // 层 1 的 roomCategories 里要有青花瓷越肩类别,游戏里才进得去
-            var layer = content.Run.FindLayer(1);
-            Assert.That(layer.RoomCategories.Any(c => c.World == "world.porcelain" && c.ViewMode == Shards.Core.Difficulty.ViewMode.OverShoulder), Is.True,
-                "run.json 层 1 应包含 world.porcelain × overShoulder");
+            Assert.That(content.RoomTemplates.Items.Count(t => t.World == "world.porcelain"), Is.EqualTo(3),
+                "青花瓷专属三张模板仍登记在共享模板表");
         }
 
         [Test]

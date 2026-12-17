@@ -47,12 +47,6 @@ namespace Shards.Tests
                 Assert.That(functions, Is.EquivalentTo(new[] { "combat", "elite", "hard" }));
             }
 
-            var run = JObject.Parse(ReadData("run.json"));
-            var categories = (JArray)run["layers"][0]["roomCategories"];
-            Assert.That(categories.Any(category => (string)category["world"] == WorldId
-                && (string)category["viewMode"] == "overShoulder"), Is.True,
-                "第 1 层房间类别应登记黑板粉笔世界(越肩)。");
-
             var index = ((JArray)JObject.Parse(ReadData("rooms/index.json"))["templates"]).Select(t => (string)t).ToList();
             foreach (var map in Maps)
             {

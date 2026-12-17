@@ -43,6 +43,7 @@ namespace Shards.Core.Run
                 if (run.Layers[i] != null && run.Layers[i].RoomCategories != null)
                 {
                     CheckLayer(database, run.Layers[i], "layers[" + i + "]", issues);
+                    CheckBossCandidates(database, run.Layers[i], "layers[" + i + "]", issues);
                 }
             }
         }
@@ -205,12 +206,64 @@ namespace Shards.Core.Run
                     Report(issues, prefix + ".roomCategories[" + c + "]", "房间类别 " + category + " 有战斗模板,但没有可以出现的敌人");
                 }
 
-                if (RoomTemplates.Any(database, category, RoomFunction.Boss))
+                if (RoomTemplates.Any(database, category, RoomFunction.Boss) && (layer.BossCandidates == null || layer.BossCandidates.Count == 0))
                 {
                     int bosses = EnemyPool.BossesFor(database, category.WorldId, category.ViewMode).Count;
                     if (bosses != 1)
                     {
                         Report(issues, prefix + ".roomCategories[" + c + "]", "房间类别 " + category + " 有 Boss 模板,它应当恰好有一个可以出现的 Boss,实际有 " + bosses + " 个");
+                    }
+                }
+            }
+        }
+
+        /// <summary>显式配置的首领候选必须落在本层类别池里、有 Boss 模板,且敌人确实是该世界档位可用的 Boss。</summary>
+        private static void CheckBossCandidates(ContentDatabase database, LayerPlanDef layer, string prefix, List<ContentIssue> issues)
+        {
+            if (layer.BossCandidates == null || layer.BossCandidates.Count == 0)
+            {
+                return;
+            }
+
+            for (int i = 0; i < layer.BossCandidates.Count; i++)
+            {
+                BossCandidateDef candidate = layer.BossCandidates[i];
+                if (candidate == null) continue;
+                string field = prefix + ".bossCandidates[" + i + "]";
+                RoomCategory category = candidate.ToCategory();
+                bool inPool = false;
+                if (layer.RoomCategories != null)
+                {
+                    for (int c = 0; c < layer.RoomCategories.Count; c++)
+                    {
+                        if (layer.RoomCategories[c] != null && layer.RoomCategories[c].ToCategory().Equals(category)) inPool = true;
+                    }
+                }
+
+                if (!inPool)
+                {
+                    Report(issues, field, "首领候选类别 " + category + " 不在这一层的房间类别池里");
+                }
+
+                if (!RoomTemplates.Any(database, category, RoomFunction.Boss))
+                {
+                    Report(issues, field, "首领候选类别 " + category + " 没有可用于 Boss 房间的模板");
+                }
+
+                if (!database.Worlds.TryGet(candidate.World, out WorldDef world) || !world.Allows(candidate.ViewMode))
+                {
+                    Report(issues, field + ".viewMode", "世界 " + candidate.World + " 的可用视角档位清单里没有 " + candidate.ViewMode);
+                }
+
+                if (database.Enemies.Count > 0)
+                {
+                    if (!database.Enemies.TryGet(candidate.Enemy, out EnemyDef enemy) || !enemy.IsBoss)
+                    {
+                        Report(issues, field + ".enemy", "首领候选引用的 " + candidate.Enemy + " 不是存在的 Boss");
+                    }
+                    else if (!enemy.AppearsIn(candidate.World, candidate.ViewMode))
+                    {
+                        Report(issues, field + ".enemy", "Boss " + candidate.Enemy + " 不能出现在世界 " + candidate.World + " 的 " + candidate.ViewMode + " 档位");
                     }
                 }
             }

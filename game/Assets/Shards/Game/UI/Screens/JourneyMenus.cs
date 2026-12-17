@@ -44,6 +44,9 @@ namespace Shards.Game.UI.Screens
             _notices.UpdateText("journey-hint", ModeHint(ViewModeCatalog.Get(_hintMode.Value), _hintFirst));
         }
 
+        /// <summary>收起主菜单页(供非按钮触发的正式入口使用,例如回放驱动或后续整合按钮)。</summary>
+        public void CloseMain() => _main?.Close();
+
         public void ShowMain(Action start, Action crossing = null, Action resume = null, string notice = null,
             string resumeKey = null, bool newRunEnabled = true, Action archive = null, Action camp = null)
         {

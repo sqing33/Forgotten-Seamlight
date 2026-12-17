@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Shards.Core.Data;
@@ -22,9 +23,20 @@ namespace Shards.Core.Run
         [JsonProperty(Required = Required.Always)]
         public List<StartingWeaponDef> StartingWeapons { get; set; }
 
-        /// <summary>各层的编排,按层数从 1 起依次排列。第一阶段只有一层。</summary>
+        /// <summary>各层的编排,按层数从 1 起依次排列。完整旅程按数据配置逐层推进。</summary>
         [JsonProperty(Required = Required.Always)]
         public List<LayerPlanDef> Layers { get; set; }
+
+        /// <summary>整条路线的结构约束:最多几层、每层几个常规位、全路线常规位总数范围。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public RouteRulesConfig Route { get; set; }
+
+        /// <summary>
+        /// 世界资格表:列出带解锁条件的世界及解锁键。未列出的世界默认始终可用;
+        /// 运行时由调用方提供被锁世界集合(WP-03 接解锁来源),被锁世界不会进入门牌、模板抽取与首领候选。
+        /// </summary>
+        [JsonProperty]
+        public List<WorldEligibilityDef> WorldEligibility { get; set; }
 
         /// <summary>清房后提供的门的规则。</summary>
         [JsonProperty(Required = Required.Always)]
@@ -66,6 +78,17 @@ namespace Shards.Core.Run
                     if (StartingWeapons[i] != null)
                     {
                         references.Add(ContentTables.Weapons, StartingWeapons[i].Weapon, "startingWeapons[" + i + "].weapon");
+                    }
+                }
+            }
+
+            if (WorldEligibility != null)
+            {
+                for (int i = 0; i < WorldEligibility.Count; i++)
+                {
+                    if (WorldEligibility[i] != null)
+                    {
+                        references.Add(ContentTables.Worlds, WorldEligibility[i].World, "worldEligibility[" + i + "].world");
                     }
                 }
             }
@@ -125,10 +148,50 @@ namespace Shards.Core.Run
                 }
             }
 
+            if (Route == null)
+            {
+                issues.Invalid("route", "缺少路线规则 route");
+            }
+            else
+            {
+                Route.Validate(issues, "route");
+            }
+
+            ValidateWorldEligibility(issues);
             ValidateLayers(issues);
             Doors.Validate(issues, "doors");
             Rewards.Validate(issues, "rewards");
             Rest.Validate(issues, "rest");
+        }
+
+        private void ValidateWorldEligibility(ContentIssueReporter issues)
+        {
+            if (WorldEligibility == null) return;
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < WorldEligibility.Count; i++)
+            {
+                string prefix = "worldEligibility[" + i + "]";
+                WorldEligibilityDef entry = WorldEligibility[i];
+                if (entry == null)
+                {
+                    issues.Invalid(prefix, "不能为空");
+                    continue;
+                }
+
+                if (string.IsNullOrWhiteSpace(entry.World))
+                {
+                    issues.Invalid(prefix + ".world", "世界 id 不能为空");
+                }
+                else if (!seen.Add(entry.World))
+                {
+                    issues.Invalid(prefix + ".world", "世界资格重复:" + entry.World);
+                }
+
+                if (string.IsNullOrWhiteSpace(entry.UnlockKey))
+                {
+                    issues.Invalid(prefix + ".unlockKey", "解锁键不能为空");
+                }
+            }
         }
 
         private void ValidateLayers(ContentIssueReporter issues)
@@ -139,17 +202,37 @@ namespace Shards.Core.Run
                 return;
             }
 
-            if (Layers.Count > 1)
+            RouteRulesConfig route = Route;
+            if (route != null)
             {
-                issues.Invalid("layers", "第一阶段只有一层:击败这一层的 Boss 即通关,多层推进属于后续阶段");
+                if (route.MaxLayers >= 1 && Layers.Count > route.MaxLayers)
+                {
+                    issues.Invalid("layers", "路线最多 " + route.MaxLayers + " 层,当前为 " + Layers.Count);
+                }
+
+                if (Layers.Count > 1 && route.MinTotalRegular > 0 && route.MaxTotalRegular >= route.MinTotalRegular)
+                {
+                    int total = 0;
+                    for (int i = 0; i < Layers.Count; i++)
+                    {
+                        if (Layers[i] != null) total += Layers[i].CombatRooms;
+                    }
+
+                    if (total < route.MinTotalRegular || total > route.MaxTotalRegular)
+                    {
+                        issues.Invalid("layers", "整条路线的常规位总数必须在 " + route.MinTotalRegular + "–" + route.MaxTotalRegular + " 之间,当前为 " + total);
+                    }
+                }
             }
 
+            List<RoomCategory> previous = null;
             for (int i = 0; i < Layers.Count; i++)
             {
                 string prefix = "layers[" + i + "]";
                 if (Layers[i] == null)
                 {
                     issues.Invalid(prefix, "不能为空");
+                    previous = null;
                     continue;
                 }
 
@@ -158,7 +241,86 @@ namespace Shards.Core.Run
                     issues.Invalid(prefix + ".layer", "层数必须从 1 起依次排列,这里应当是 " + (i + 1) + ",当前为 " + Layers[i].Layer);
                 }
 
+                if (route != null && (Layers[i].CombatRooms < route.MinRegularPerLayer || Layers[i].CombatRooms > route.MaxRegularPerLayer))
+                {
+                    issues.Invalid(prefix + ".combatRooms", "每层常规位必须在 " + route.MinRegularPerLayer + "–" + route.MaxRegularPerLayer + " 之间,当前为 " + Layers[i].CombatRooms);
+                }
+
                 Layers[i].Validate(issues, prefix);
+                ValidateBossReward(Layers[i], Layers.Count, i, issues, prefix);
+                ValidateCategoryGrowth(Layers[i], previous, issues, prefix);
+                previous = CategoriesOf(Layers[i]);
+            }
+        }
+
+        private static List<RoomCategory> CategoriesOf(LayerPlanDef layer)
+        {
+            var list = new List<RoomCategory>();
+            if (layer.RoomCategories == null) return list;
+            for (int i = 0; i < layer.RoomCategories.Count; i++)
+            {
+                if (layer.RoomCategories[i] != null) list.Add(layer.RoomCategories[i].ToCategory());
+            }
+
+            return list;
+        }
+
+        /// <summary>各层类别池按层累加:后一层包含前一层的全部类别,并且至少新增一个世界档位类别。</summary>
+        private static void ValidateCategoryGrowth(LayerPlanDef layer, List<RoomCategory> previous, ContentIssueReporter issues, string prefix)
+        {
+            if (previous == null || layer.RoomCategories == null) return;
+            var current = CategoriesOf(layer);
+            bool added = false;
+            for (int i = 0; i < current.Count; i++)
+            {
+                if (!previous.Contains(current[i])) added = true;
+            }
+
+            for (int i = 0; i < previous.Count; i++)
+            {
+                if (!current.Contains(previous[i]))
+                {
+                    issues.Invalid(prefix + ".roomCategories", "各层类别池按层累加,缺少上一层已有的类别 " + previous[i]);
+                    return;
+                }
+            }
+
+            if (!added)
+            {
+                issues.Invalid(prefix + ".roomCategories", "这一层没有新增世界或视角档位类别");
+            }
+        }
+
+        /// <summary>前四层首领奖励价值高于普通清房且必须配置;最后一层不再发奖或出过层门。</summary>
+        private static void ValidateBossReward(LayerPlanDef layer, int layerCount, int index, ContentIssueReporter issues, string prefix)
+        {
+            BossRewardDef reward = layer.BossReward;
+            bool last = index == layerCount - 1;
+            if (last)
+            {
+                if (reward != null && reward.Category != RewardCategory.None)
+                {
+                    issues.Invalid(prefix + ".bossReward", "最后一层是终局,不再发首领奖励");
+                }
+
+                return;
+            }
+
+            if (layerCount <= 1) return;
+            if (reward == null)
+            {
+                issues.Invalid(prefix + ".bossReward", "非末层首领清房后必须发放高于普通清房的首领奖励");
+                return;
+            }
+
+            if (!RewardCategories.IsChoice(reward.Category))
+            {
+                issues.Invalid(prefix + ".bossReward.category", "首领奖励类别必须是三选一类别(武器/模组/遗物/加成/主动技能)");
+            }
+
+            if (reward.Bonus == HardRewardBonus.None)
+            {
+                issues.Invalid(prefix + ".bossReward.bonus", "首领奖励必须高于普通清房(稀有度提升或多选一件)");
             }
         }
     }
@@ -204,22 +366,42 @@ namespace Shards.Core.Run
         [JsonProperty(Required = Required.Always)]
         public int CombatRooms { get; set; }
 
-        /// <summary>这一层的房间类别池:房间只会是这里列出的"世界 × 视角档位"组合。</summary>
+        /// <summary>这一层的房间类别池:房间只会是这里列出的"世界 × 视角档位"组合。各层按层累加。</summary>
         [JsonProperty(Required = Required.Always)]
         public List<RoomCategoryDef> RoomCategories { get; set; }
 
+        /// <summary>首领清房后的奖励:前四层必须配置,价值高于普通清房;最后一层缺省或为 None。</summary>
+        [JsonProperty]
+        public BossRewardDef BossReward { get; set; }
+
+        /// <summary>
+        /// 本层的首领候选列表(世界 × 视角档位 × 首领敌人 id)。缺省时按类别池里带 Boss 模板的类别自动选择,
+        /// 并要求每个这样的类别恰好对应一个首领。配置后同部位候选可多选一。
+        /// </summary>
+        [JsonProperty]
+        public List<BossCandidateDef> BossCandidates { get; set; }
+
         public void CollectReferences(ContentReferenceCollector references, string prefix)
         {
-            if (RoomCategories == null)
+            if (RoomCategories != null)
             {
-                return;
+                for (int i = 0; i < RoomCategories.Count; i++)
+                {
+                    if (RoomCategories[i] != null)
+                    {
+                        references.Add(ContentTables.Worlds, RoomCategories[i].World, prefix + ".roomCategories[" + i + "].world");
+                    }
+                }
             }
 
-            for (int i = 0; i < RoomCategories.Count; i++)
+            if (BossCandidates != null)
             {
-                if (RoomCategories[i] != null)
+                for (int i = 0; i < BossCandidates.Count; i++)
                 {
-                    references.Add(ContentTables.Worlds, RoomCategories[i].World, prefix + ".roomCategories[" + i + "].world");
+                    if (BossCandidates[i] != null)
+                    {
+                        references.Add(ContentTables.Worlds, BossCandidates[i].World, prefix + ".bossCandidates[" + i + "].world");
+                    }
                 }
             }
         }
@@ -250,6 +432,113 @@ namespace Shards.Core.Run
                     issues.Invalid(field, "房间类别重复:" + RoomCategories[i].ToCategory());
                 }
             }
+
+            if (BossCandidates != null)
+            {
+                for (int i = 0; i < BossCandidates.Count; i++)
+                {
+                    string field = prefix + ".bossCandidates[" + i + "]";
+                    if (BossCandidates[i] == null)
+                    {
+                        issues.Invalid(field, "不能为空");
+                    }
+                    else if (string.IsNullOrWhiteSpace(BossCandidates[i].World) || string.IsNullOrWhiteSpace(BossCandidates[i].Enemy))
+                    {
+                        issues.Invalid(field, "首领候选需要 world、viewMode 与 enemy");
+                    }
+                }
+            }
+        }
+    }
+
+    /// <summary>一个带解锁条件的世界(run.json 的 worldEligibility[])。</summary>
+    public sealed class WorldEligibilityDef
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string World { get; set; }
+
+        /// <summary>解锁键:WP-03 将它对应到局外档案的解锁项;没有接入来源时世界仍默认可用。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string UnlockKey { get; set; }
+    }
+
+    /// <summary>整条路线的结构约束(run.json 的 route 一节)。</summary>
+    public sealed class RouteRulesConfig
+    {
+        /// <summary>最多允许的层数。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public int MaxLayers { get; set; }
+
+        /// <summary>每层最少的常规位(战斗/精英/高难)数量。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public int MinRegularPerLayer { get; set; }
+
+        /// <summary>每层最多的常规位数量。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public int MaxRegularPerLayer { get; set; }
+
+        /// <summary>多层路线整局常规位总数下限。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public int MinTotalRegular { get; set; }
+
+        /// <summary>多层路线整局常规位总数上限。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public int MaxTotalRegular { get; set; }
+
+        public void Validate(ContentIssueReporter issues, string prefix)
+        {
+            if (MaxLayers < 1)
+            {
+                issues.Invalid(prefix + ".maxLayers", "最大层数至少为 1");
+            }
+
+            if (MinRegularPerLayer < 2)
+            {
+                issues.Invalid(prefix + ".minRegularPerLayer", "每层最少常规位至少为 2");
+            }
+
+            if (MaxRegularPerLayer < MinRegularPerLayer)
+            {
+                issues.Invalid(prefix + ".maxRegularPerLayer", "每层最多常规位不能小于最少常规位");
+            }
+
+            if (MinTotalRegular < MinRegularPerLayer)
+            {
+                issues.Invalid(prefix + ".minTotalRegular", "总常规位下限不能小于每层下限");
+            }
+
+            if (MaxTotalRegular < MinTotalRegular)
+            {
+                issues.Invalid(prefix + ".maxTotalRegular", "总常规位上限不能小于下限");
+            }
+        }
+    }
+
+    /// <summary>首领清房后的奖励(run.json 的 layers[].bossReward)。</summary>
+    public sealed class BossRewardDef
+    {
+        [JsonProperty(Required = Required.Always)]
+        public RewardCategory Category { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public HardRewardBonus Bonus { get; set; }
+    }
+
+    /// <summary>本层的一个首领候选(run.json 的 layers[].bossCandidates[])。</summary>
+    public sealed class BossCandidateDef
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string World { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public ViewMode ViewMode { get; set; }
+
+        [JsonProperty(Required = Required.Always)]
+        public string Enemy { get; set; }
+
+        public RoomCategory ToCategory()
+        {
+            return new RoomCategory(World, ViewMode);
         }
     }
 
