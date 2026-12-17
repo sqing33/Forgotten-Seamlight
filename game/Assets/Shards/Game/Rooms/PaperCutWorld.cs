@@ -21,6 +21,12 @@ namespace Shards.Game.Rooms
         private const string TagRootName = "Paper Layer Tags";
         private const int MaxScraps = 60;
 
+        /// <summary>纸纹水彩纸的米制周期：世界空间取样，×1 与 ×5 相同，放大后纸纹不变粗。</summary>
+        public const float GroundPatternWashScale = PaperCutScenery.PaperWashScale;
+
+        /// <summary>地面剪纸碎屑的面积密度（片/平方米）。</summary>
+        public const float ScatterDensityPerSquareMetre = PaperCutScenery.ScatterDensityPerSquareMetre;
+
         private readonly GameBootstrap _boot;
         private readonly Room _room;
         private readonly PaperCutLayerPlan _plan;
@@ -38,7 +44,7 @@ namespace Shards.Game.Rooms
             _boot = boot ?? throw new ArgumentNullException(nameof(boot));
             _room = room ?? throw new ArgumentNullException(nameof(room));
             _plan = PaperCutLayouts.For(room.TemplateId, room.ScaleFactor);
-            _scenery = new PaperCutScenery(room, boot.Rendering.PaperNoise);
+            _scenery = new PaperCutScenery(room, boot.Rendering.PaperNoise, MidfieldClustersOf(boot, room));
             _bus = boot.Combat.Bus;
             _bus.Subscribe<BeforeHitEvent>(OnBeforeHit, this);
 
@@ -48,11 +54,36 @@ namespace Shards.Game.Rooms
 
         internal PaperCutScenery Scenery => _scenery;
 
+        // 核心层只在战斗房按面积生成中场掩体簇；这里只取与当前房间同一放大比例且确实已放大的模板数据，
+        // 未放大房间(比例 1)或找不到模板时没有簇可装饰。
+        private static IReadOnlyList<Vector2> MidfieldClustersOf(GameBootstrap boot, Room room)
+        {
+            if (boot.RoomTemplates != null
+                && boot.RoomTemplates.Find(room.TemplateId) is LayoutRoomTemplate template
+                && template.Layout.ScaleFactor > 1f
+                && Mathf.Approximately(template.Layout.ScaleFactor, room.ScaleFactor)
+                && template.Layout.MidfieldClusters.Count > 0)
+            {
+                return template.Layout.MidfieldClusters;
+            }
+
+            return System.Array.Empty<Vector2>();
+        }
+
         /// <summary>铺好的纸面数量(测试与布景核对用)。</summary>
         public int SheetCount => _scenery != null ? _scenery.SheetCount : 0;
 
-        /// <summary>铺在地面上的剪纸碎屑数量（按房间面积换算的布景密度）。</summary>
+        /// <summary>铺在地面上的剪纸碎屑数量（按场地面积密度换算的布景密度）。</summary>
         public int ScatterCount => _scenery != null ? _scenery.ScatterCount : 0;
+
+        /// <summary>围墙外三圈剪纸天际线的块数（按周长换算）。</summary>
+        public int SkylineCount => _scenery != null ? _scenery.SkylineCount : 0;
+
+        /// <summary>折线上纸门架的数量。</summary>
+        public int GateCount => _scenery != null ? _scenery.GateCount : 0;
+
+        /// <summary>中场掩体簇旁已摆上团花与纸灯柱的簇数。</summary>
+        public int DressedClusterCount => _scenery != null ? _scenery.DressedClusterCount : 0;
 
         /// <summary>被分层规则拦下的异层近战命中次数。</summary>
         public int CrossLayerCancels { get; private set; }
