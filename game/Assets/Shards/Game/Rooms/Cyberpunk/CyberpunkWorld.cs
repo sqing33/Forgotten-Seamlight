@@ -188,6 +188,7 @@ namespace Shards.Game.Rooms
         {
             List<CyberpunkContent.CyberDeviceSpec> specs = CyberpunkContent.LoadDeviceSpecs(_room.TemplateId);
             if (specs.Count == 0) specs = DefaultDevices(layout);
+            else specs = CyberpunkContent.ScaleDeviceSpecs(specs, layout != null ? layout.ScaleFactor : 1f);
             foreach (var spec in specs)
             {
                 switch (spec.Kind)
