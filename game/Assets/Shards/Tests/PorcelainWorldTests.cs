@@ -386,6 +386,7 @@ namespace Shards.Tests
 
         private IEnumerator RunPorcelainClearAndTransition(string templateId)
         {
+            var route = TestRoute.WithFirstLayerWorld(Bootstrap.Combat.Content, "world.porcelain", "overShoulder");
             // GameplayTestBase 会在原点搭一块 30×30 的测试夹具(围墙 ±15.5、平台与高块),
             // 真实旅程房间也以原点为中心,不撤掉会在房间里撞上夹具墙。本用例不依赖夹具,先销毁它。
             if (Arena != null && Arena.Root != null)
@@ -435,6 +436,8 @@ namespace Shards.Tests
             Debug.Log($"[Shards][Porcelain] seed={seed} enter room={game.Run.CurrentRoom} layout={game.Room.TemplateId} " +
                       $"scale={game.Room.ScaleFactor} bounds={game.Room.Bounds.size} alive={Bootstrap.Enemies.AliveCount} " +
                       $"enemies={encounter.EnemyCount} waves={encounter.Waves.Count}");
+
+            route.Dispose();
 
             // 2) 清房
             var beforeClear = game.Run.RoomsCleared;

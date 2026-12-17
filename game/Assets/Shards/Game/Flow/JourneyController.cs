@@ -493,10 +493,13 @@ namespace Shards.Game.Flow
         {
             _menus.CloseMain();
             _lockedWorlds = lockedWorlds;
-            Start(false, true, fixedDifficulty);
+            StartRun(false, true, fixedDifficulty);
         }
 
-        void Start(bool crossing, bool fullJourney = false, bool fixedDifficulty = false)
+        /// <summary>保留 main 原有的单参私有开局入口签名(既有世界 PlayMode 用例经反射调用它)。</summary>
+        void Start(bool crossing) => StartRun(crossing, false, false);
+
+        void StartRun(bool crossing, bool fullJourney, bool fixedDifficulty)
         {
             if (_disposed || !_boot.Flow.CanTransition(FlowStateId.RunIntro)) return;
             _boot.Flow.TransitionTo(FlowStateId.RunIntro);

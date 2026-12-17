@@ -313,6 +313,7 @@ namespace Shards.Tests
             ApplyBlueprintProfile();
             RoomPlan found = null;
             var seedUsed = 0UL;
+            using (TestRoute.WithFirstLayerWorld(Combat.Content, BlueprintContent.WorldId, "overShoulder"))
             for (ulong seed = 1; seed <= 128 && found == null; seed++)
             {
                 var random = new RunRandom(seed);

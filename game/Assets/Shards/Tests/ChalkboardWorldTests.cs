@@ -346,6 +346,7 @@ namespace Shards.Tests
         [UnityTest, Timeout(300000)]
         public IEnumerator RealJourney_EntersChalkboardRoom_ClearsRewardAndSwitchesRoom()
         {
+            var route = TestRoute.WithFirstLayerWorld(Bootstrap.Combat.Content, "world.chalkboard", "overShoulder");
             var content = Bootstrap.Combat.Content;
             var seed = FindChalkboardDoorSeed(content);
             Assert.That(seed, Is.Not.Zero, "种子 1..400 内应存在首门通往黑板粉笔世界的样局");
@@ -364,6 +365,7 @@ namespace Shards.Tests
             Assert.That(plan.TemplateId, Is.EqualTo("room.chalkboard.combat.a")
                 .Or.EqualTo("room.chalkboard.combat.b").Or.EqualTo("room.chalkboard.combat.c"),
                 "首门计划应指向黑板粉笔战斗模板");
+            route.Dispose();
             var player = Game.Player;
             var baseAcceleration = player.Motor.Settings.Acceleration;
             var baseDeceleration = player.Motor.Settings.Deceleration;

@@ -543,6 +543,7 @@ namespace Shards.Tests
 
         private IEnumerator RunWoodcutJourney(string planId, string templateId, float sizeX, float sizeZ)
         {
+            var route = TestRoute.WithFirstLayerWorld(Bootstrap.Combat.Content, WoodcutContent.WorldId, "overShoulder");
             var seed = FindSeedWhoseFirstDoorMatches(plan => plan.WorldId == WoodcutContent.WorldId && plan.TemplateId == planId);
             Assert.That(seed, Is.Not.Null, "种子 1..512 里找不到首门通向 " + planId + " 的旅程");
             Bootstrap.ConfigureReplay(new[]
@@ -573,6 +574,7 @@ namespace Shards.Tests
             Assert.That(game.Room.PropRoot.Find("Woodcut Scenery"), Is.Not.Null, "木刻布景应随房间创建");
             Assert.That(Bootstrap.Rendering.Style.Active.Id, Is.EqualTo(WoodcutStyles.Id),
                 "进木刻房时应切到木刻风格档案");
+            route.Dispose();
 
             var enteredAt = Time.time;
             for (var i = 0; i < 90000 && !pilot.Finished && !(game.Run.RoomsReached == 1 && game.Run.Phase == RunPhase.RoomCleared); i++)

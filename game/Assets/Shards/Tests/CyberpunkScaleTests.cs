@@ -509,6 +509,7 @@ namespace Shards.Tests
 
         private IEnumerator JourneysThrough(string planId, string layoutId, Vector2 baseSize)
         {
+            var route = TestRoute.WithFirstLayerWorld(Bootstrap.Combat.Content, WorldId, "overShoulder", "firstPerson");
             var seed = FindSeed(WorldId, planId);
             Assert.That(seed, Is.GreaterThan(0), "在 400 个种子里应能筛到首战门通向 " + planId + " 的局");
             Bootstrap.ConfigureReplay(new[]
@@ -546,6 +547,7 @@ namespace Shards.Tests
             // 让数据金库这类「闸门封住内室主路」的模板也能被驾驶员实际走通并清房。
             foreach (var breaker in world.Breakers) breaker.SetPowered(true);
             Assert.That(world.Shutters.All(s => s.IsOpen), Is.True, "合闸后赛博房间的闸门应全部升起放行。");
+            route.Dispose();
 
             var enteredAt = Time.time;
             for (var i = 0; i < 150000 && !pilot.Finished && !(game.Run.RoomsReached == 1 && game.Run.Phase == RunPhase.RoomCleared); i++)

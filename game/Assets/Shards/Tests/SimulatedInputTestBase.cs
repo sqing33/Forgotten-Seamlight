@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using Shards.Core.Data;
+using Shards.Core.Difficulty;
+using Shards.Core.Run;
 using Shards.Game.Boot;
 using Shards.Game.Input;
 using UnityEngine;
@@ -139,6 +142,51 @@ namespace Shards.Tests
             {
                 yield return null;
             }
+        }
+    }
+
+    /// <summary>
+    /// 测试用路线前置:把某个世界的房间类别临时加进第 1 层类别池,退出作用域时原样还原。
+    /// WP-02 起默认五层路线的第 1 层只含田园;验证其他世界真实旅程的既有 PlayMode 用例仍走真实
+    /// JourneyController 与 RunPlanner,只是显式声明本用例需要的首层类别,不改磁盘上的默认路线数据。
+    /// </summary>
+    internal static class TestRoute
+    {
+        public static System.IDisposable WithFirstLayerWorld(ContentDatabase content, string worldId, params string[] viewModes)
+        {
+            var layer = content?.Run?.FindLayer(1);
+            if (layer == null || layer.RoomCategories == null)
+            {
+                throw new AssertionException("run.json 缺少第 1 层房间类别。");
+            }
+
+            var snapshot = layer.RoomCategories.ToList();
+            foreach (var mode in viewModes)
+            {
+                var view = (ViewMode)System.Enum.Parse(typeof(ViewMode), mode, true);
+                if (!layer.RoomCategories.Any(c => c != null && c.World == worldId && c.ViewMode == view))
+                {
+                    layer.RoomCategories.Add(new RoomCategoryDef { World = worldId, ViewMode = view });
+                }
+            }
+
+            return new Restore(() =>
+            {
+                layer.RoomCategories.Clear();
+                layer.RoomCategories.AddRange(snapshot);
+            });
+        }
+
+        private sealed class Restore : System.IDisposable
+        {
+            private readonly System.Action _restore;
+
+            public Restore(System.Action restore)
+            {
+                _restore = restore;
+            }
+
+            public void Dispose() => _restore();
         }
     }
 }

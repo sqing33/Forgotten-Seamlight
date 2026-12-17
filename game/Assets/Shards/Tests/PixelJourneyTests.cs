@@ -37,6 +37,7 @@ namespace Shards.Tests
 
         private IEnumerator JourneysThrough(string planId, string layoutId)
         {
+            var route = TestRoute.WithFirstLayerWorld(Bootstrap.Combat.Content, WorldId, "topDown2D");
             var seed = FindSeed(WorldId, planId);
             Assert.That(seed, Is.GreaterThan(0), "在 400 个种子里应能筛到首战门通向 " + planId + " 的局。");
 
@@ -71,6 +72,7 @@ namespace Shards.Tests
             Assert.That(Bootstrap.MainCamera.farClipPlane, Is.EqualTo(500f).Within(0.5f), "俯视远裁剪面按 ×5 放大");
             Assert.That(game.WorldRuleBanner(game.Run.CurrentRoom), Is.EqualTo(Bootstrap.Localizer.Get("world.pixel.rule.name")), "进房横幅应是像素规则名");
             Assert.That(GameObject.Find("Pixel Scenery"), Is.Not.Null, "像素房应挂上像素布景");
+            route.Dispose();
 
             var enteredAt = Time.time;
             for (var i = 0; i < 150000 && !pilot.Finished && !(game.Run.RoomsReached == 1 && game.Run.Phase == RunPhase.RoomCleared); i++)

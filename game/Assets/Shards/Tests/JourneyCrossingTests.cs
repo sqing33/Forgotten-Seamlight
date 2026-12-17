@@ -618,6 +618,7 @@ namespace Shards.Tests
             }
 
             RoomPlan papercutPlan = null;
+            using (TestRoute.WithFirstLayerWorld(content, "world.papercut", "overShoulder"))
             for (ulong seed = 1; seed <= 200 && papercutPlan == null; seed++)
             {
                 var run = RunState.Start(content, seed, Fresh());

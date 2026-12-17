@@ -219,11 +219,7 @@ namespace Shards.Tests
                 Assert.That(zh[key]?.Type, Is.EqualTo(JTokenType.String), "缺键: " + key);
             }
 
-            var run = ReadJson("run.json");
-            var categories = run["layers"][0]["roomCategories"].OfType<JObject>().ToList();
-            Assert.That(categories.Any(c => (string)c["world"] == WorldId && (string)c["viewMode"] == "overShoulder"), Is.True,
-                "run.json 第 1 层应含 world.sketch × overShoulder 房间类别");
-
+            // 默认五层路线的首层类别由 WP-02 的路线数据与 FullJourney 测试负责；素描世界的共享池登记与布局绑定见上。
             var bindings = PlanLayouts.Bindings();
             Assert.That(bindings["room.sketch.combat.a"], Is.EqualTo("sketch.ots.combat.classroom"));
             Assert.That(bindings["room.sketch.combat.b"], Is.EqualTo("sketch.ots.combat.rooftop"));

@@ -328,6 +328,7 @@ namespace Shards.Tests
         [UnityTest, Timeout(300000)]
         public IEnumerator RealJourney_SketchRoom_EntersClearsAndTransitions()
         {
+            var route = TestRoute.WithFirstLayerWorld(Bootstrap.Combat.Content, "world.sketch", "overShoulder");
             var journey = Bootstrap.Journey;
             Assert.That(journey, Is.Not.Null);
 
@@ -370,6 +371,7 @@ namespace Shards.Tests
             var layout = (LayoutRoomTemplate)Bootstrap.RoomTemplates.Find(layoutId);
             Assert.That(journey.Room.Bounds.size.x, Is.EqualTo(layout.Layout.Arena.Size.x).Within(0.05f));
             Assert.That(journey.Room.Bounds.size.z, Is.EqualTo(layout.Layout.Arena.Size.y).Within(0.05f));
+            route.Dispose();
 
             var enteredAt = Time.time;
             for (var i = 0; i < 120000 && !pilot.Finished && !(journey.Run.RoomsReached == 1 && journey.Run.Phase == RunPhase.RoomCleared); i++)

@@ -317,6 +317,7 @@ namespace Shards.Tests
 
         private IEnumerator JourneysThrough(string planId, string layoutId, Vector2 baseSize)
         {
+            var route = TestRoute.WithFirstLayerWorld(Bootstrap.Combat.Content, WorldId, "overShoulder", "firstPerson", "topDown2D");
             var seed = FindSeed(WorldId, planId);
             Assert.That(seed, Is.GreaterThan(0), "在 2000 个种子里应能筛到首战门通向 " + planId + " 的局");
 
@@ -347,6 +348,7 @@ namespace Shards.Tests
             var expectedFarClip = game.Room.ViewMode == ViewModeId.TopDown2D ? 500f : 1500f;
             Assert.That(Bootstrap.MainCamera.farClipPlane, Is.EqualTo(expectedFarClip).Within(0.5f), "放大房间的远景裁剪面应按档位换算");
             Assert.That(game.WorldRuleBanner(game.Run.CurrentRoom), Is.EqualTo(Bootstrap.Localizer.Get("world.comic.rule.name")), "进房横幅应是美漫规则名");
+            route.Dispose();
 
             var enteredAt = Time.time;
             for (var i = 0; i < 150000 && !pilot.Finished && !(game.Run.RoomsReached == 1 && game.Run.Phase == RunPhase.RoomCleared); i++)

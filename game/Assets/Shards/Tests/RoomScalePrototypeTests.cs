@@ -317,6 +317,8 @@ namespace Shards.Tests
         [UnityTest, Timeout(300000)]
         public IEnumerator ScaledRoom_RealJourney_FirstCombatEntersClearsAndTransitions()
         {
+            // WP-02 起默认首层只含田园；本用例要实跑两个不同世界的放大房间，临时给首层补剪纸（越肩）类别，退出即还原。
+            using var route = TestRoute.WithFirstLayerWorld(Bootstrap.Combat.Content, "world.papercut", "overShoulder");
             // 不依赖类别池数量或某个种子固定选中的首房模板：类别池扩容后仍然成立；按实际路线清房并换房，
             // 至少实跑两个不同世界的放大房间，记录每个房间的构建、进入、清房与换房耗时。
             Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "4", "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsFixedStep", "-shardsGod" });
@@ -370,7 +372,14 @@ namespace Shards.Tests
                     Assert.That(room.Bounds.size.x, Is.EqualTo(raw.Arena.Size.x * Factor).Within(0.05f));
                     Assert.That(room.Bounds.size.z, Is.EqualTo(raw.Arena.Size.y * Factor).Within(0.05f));
                     Assert.That(plan.Encounter, Is.Not.Null);
-                    Assert.That(plan.Encounter.EnemyCount, Is.InRange(24, 32), "放大后每房敌人应为 24–32 只。");
+                    if (plan.Function == Shards.Core.Difficulty.RoomFunction.Boss)
+                    {
+                        Assert.That(plan.Encounter.EnemyCount, Is.EqualTo(1), "放大后 Boss 房应只有 1 个首领。");
+                    }
+                    else
+                    {
+                        Assert.That(plan.Encounter.EnemyCount, Is.InRange(24, 32), "放大后每房敌人应为 24–32 只。");
+                    }
                     enteredAt = Time.time;
                     Debug.Log($"[Shards][RoomScale][RealRun] enter world={plan.WorldId} template={room.TemplateId} bounds={room.Bounds.size.x:0}x{room.Bounds.size.z:0} " +
                               $"build_ms={room.Stats.TotalMilliseconds:0.0} enemies={plan.Encounter.EnemyCount} waves={plan.Encounter.Waves.Count}");
