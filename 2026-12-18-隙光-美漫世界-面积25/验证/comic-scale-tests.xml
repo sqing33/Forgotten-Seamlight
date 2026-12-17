@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 19:27:01Z" end-time="2026-12-17 19:27:06Z" duration="4.7222298">
+  <test-suite type="TestSuite" id="1878" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:27:01Z" end-time="2026-12-17 19:27:06Z" duration="4.722230" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1879" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:27:01Z" end-time="2026-12-17 19:27:06Z" duration="4.717031" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="50228" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2751" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:27:01Z" end-time="2026-12-17 19:27:06Z" duration="4.709337" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2752" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:27:01Z" end-time="2026-12-17 19:27:06Z" duration="4.708370" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1977" name="ComicScaleTests" fullname="Shards.Tests.ComicScaleTests" classname="Shards.Tests.ComicScaleTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-17 19:27:01Z" end-time="2026-12-17 19:27:06Z" duration="4.699491" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1978" name="ScaledComicTemplates_BuildEnterValidateAndDressByArea" fullname="Shards.Tests.ComicScaleTests.ScaledComicTemplates_BuildEnterValidateAndDressByArea" methodname="ScaledComicTemplates_BuildEnterValidateAndDressByArea" classname="Shards.Tests.ComicScaleTests" runstate="Runnable" seed="998405602" result="Passed" start-time="2026-12-17 19:27:01Z" end-time="2026-12-17 19:27:05Z" duration="3.480521" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.fp.combat.grandstreet scale=5 bounds=150x170 patches=255/255 lines=213/213 frames=85/85 captions=20/20
+[Shards][Comic][Scale] template=comic.fp.combat.grandstreet view=FirstPerson function=Combat bounds=150x170 cover=54 spawns=17 midfield=12 panels=40 patches=255 lines=213 frames=85 captions=20 blotches=50 midfield_dress=36 decals=635 nearest=6.9m within40=81
+[Shards][Comic][Place] template=comic.fp.combat.printworks scale=5 bounds=150x150 patches=225/225 lines=188/188 frames=75/75 captions=20/20
+[Shards][Comic][Scale] template=comic.fp.combat.printworks view=FirstPerson function=Combat bounds=150x150 cover=48 spawns=17 midfield=12 panels=40 patches=225 lines=188 frames=75 captions=20 blotches=50 midfield_dress=36 decals=570 nearest=1.5m within40=97
+[Shards][Comic][Place] template=comic.ots.combat.newsstand scale=5 bounds=150x140 patches=210/210 lines=175/175 frames=70/70 captions=20/20
+[Shards][Comic][Scale] template=comic.ots.combat.newsstand view=OverTheShoulder function=Combat bounds=150x140 cover=28 spawns=17 midfield=10 panels=40 patches=210 lines=175 frames=70 captions=20 blotches=50 midfield_dress=30 decals=535 nearest=1.6m within40=106
+[Shards][Comic][Place] template=comic.ots.combat.rooftop scale=5 bounds=160x150 patches=240/240 lines=200/200 frames=80/80 captions=20/20
+[Shards][Comic][Scale] template=comic.ots.combat.rooftop view=OverTheShoulder function=Combat bounds=160x150 cover=49 spawns=17 midfield=13 panels=40 patches=240 lines=200 frames=80 captions=20 blotches=50 midfield_dress=38 decals=603 nearest=5.6m within40=98
+[Shards][Comic][Place] template=comic.ots.rest.darkroom scale=5 bounds=100x90 patches=90/90 lines=75/75 frames=30/30 captions=20/20
+[Shards][Comic][Scale] template=comic.ots.rest.darkroom view=OverTheShoulder function=Rest bounds=100x90 cover=4 spawns=0 midfield=0 panels=40 patches=90 lines=75 frames=30 captions=20 blotches=50 midfield_dress=0 decals=265 nearest=3.1m within40=126
+[Shards][Comic][Place] template=comic.td2d.combat.halftone scale=5 bounds=160x100 patches=160/160 lines=133/133 frames=53/53 captions=20/20
+[Shards][Comic][Scale] template=comic.td2d.combat.halftone view=TopDown2D function=Combat bounds=160x100 cover=27 spawns=17 midfield=8 panels=40 patches=160 lines=133 frames=53 captions=20 blotches=50 midfield_dress=24 decals=424 nearest=1.5m within40=109
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards][Comic][Scale] template=comic.td2d.combat.panels view=TopDown2D function=Combat bounds=150x90 cover=13 spawns=17 midfield=2 panels=40 patches=135 lines=113 frames=45 captions=20 blotches=50 midfield_dress=6 decals=365 nearest=6.4m within40=83
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1979" name="UnscaledVsScaled_KeepSameWorldMeterTextureCell_AndScaleDecorByArea" fullname="Shards.Tests.ComicScaleTests.UnscaledVsScaled_KeepSameWorldMeterTextureCell_AndScaleDecorByArea" methodname="UnscaledVsScaled_KeepSameWorldMeterTextureCell_AndScaleDecorByArea" classname="Shards.Tests.ComicScaleTests" runstate="Runnable" seed="1481274593" result="Passed" start-time="2026-12-17 19:27:05Z" end-time="2026-12-17 19:27:06Z" duration="1.208782" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="120000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.ots.combat.newsstand scale=1 bounds=30x28 patches=8/8 lines=8/8 frames=3/3 captions=4/4
+[Shards][Comic][Scale] unscaled template=comic.ots.combat.newsstand bounds=30x28 panels=8 patches=8 lines=8 frames=3 captions=4 blotches=2 decals=25 dot_scale=0.90
+[Shards][Comic][Place] template=comic.ots.combat.newsstand scale=5 bounds=150x140 patches=210/210 lines=175/175 frames=70/70 captions=20/20
+[Shards][Comic][Scale] scaled template=comic.ots.combat.newsstand bounds=150x140 panels=40 patches=210 lines=175 frames=70 captions=20 blotches=50 midfield=10 decals=535 nearest=1.6m dot_scale=0.90
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

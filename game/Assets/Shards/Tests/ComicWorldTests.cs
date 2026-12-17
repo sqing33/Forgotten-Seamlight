@@ -108,9 +108,8 @@ namespace Shards.Tests
                     if (child.name.StartsWith("Blotch ")) blotches++;
                 }
 
-                var perSide = Mathf.Max(1, RoomScaleDensity.PerimeterCount(1, 5f));
-                Assert.That(panels, Is.EqualTo(4 * perSide), "背景画格按周长生成：每侧 1×5 块。");
-                Assert.That(blotches, Is.EqualTo(Mathf.Max(2, RoomScaleDensity.AreaCount(2, 5f))),
+                Assert.That(panels, Is.EqualTo(ComicWorld.ExpectedPanels(5f)), "背景画格按周长生成：每侧 2×5 块。");
+                Assert.That(blotches, Is.EqualTo(ComicWorld.ExpectedBlotches(5f)),
                     "地面印渍按面积生成：2×5² = 50 块。");
             }
 

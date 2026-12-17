@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 19:27:18Z" end-time="2026-12-17 19:27:36Z" duration="17.5716461">
+  <test-suite type="TestSuite" id="1878" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:27:18Z" end-time="2026-12-17 19:27:36Z" duration="17.571646" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1879" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:27:18Z" end-time="2026-12-17 19:27:36Z" duration="17.566706" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13772" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2751" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:27:18Z" end-time="2026-12-17 19:27:36Z" duration="17.504561" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2752" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:27:18Z" end-time="2026-12-17 19:27:36Z" duration="17.503516" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1995" name="ComicWorldTests" fullname="Shards.Tests.ComicWorldTests" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-17 19:27:18Z" end-time="2026-12-17 19:27:36Z" duration="17.494455" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2000" name="AttackActiveWindowShocksNearbyLettersIntoFlight" fullname="Shards.Tests.ComicWorldTests.AttackActiveWindowShocksNearbyLettersIntoFlight" methodname="AttackActiveWindowShocksNearbyLettersIntoFlight" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="1846824461" result="Passed" start-time="2026-12-17 19:27:18Z" end-time="2026-12-17 19:27:22Z" duration="3.598072" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1996" name="ComicCatalog_LoadsAndValidates" fullname="Shards.Tests.ComicWorldTests.ComicCatalog_LoadsAndValidates" methodname="ComicCatalog_LoadsAndValidates" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="1389665377" result="Passed" start-time="2026-12-17 19:27:22Z" end-time="2026-12-17 19:27:23Z" duration="1.324749" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2003" name="ComicPlaytestEntry_InstallsFromLaunchArgsAndEntersRoom" fullname="Shards.Tests.ComicWorldTests.ComicPlaytestEntry_InstallsFromLaunchArgsAndEntersRoom" methodname="ComicPlaytestEntry_InstallsFromLaunchArgsAndEntersRoom" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="93761330" result="Passed" start-time="2026-12-17 19:27:23Z" end-time="2026-12-17 19:27:25Z" duration="1.471648" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards][Comic] 试玩入口 layout=comic.td2d.combat.panels view=TopDown2D 规则=拟声字 敌人=enemy.comic_heavypunch
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1998" name="CritForgesSolidLetter_WhoseColliderBlocksTheBulletLine" fullname="Shards.Tests.ComicWorldTests.CritForgesSolidLetter_WhoseColliderBlocksTheBulletLine" methodname="CritForgesSolidLetter_WhoseColliderBlocksTheBulletLine" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="479085773" result="Passed" start-time="2026-12-17 19:27:25Z" end-time="2026-12-17 19:27:26Z" duration="1.255054" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2007" name="EveryWordLetterHasStrokes" fullname="Shards.Tests.ComicWorldTests.EveryWordLetterHasStrokes" methodname="EveryWordLetterHasStrokes" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="585768816" result="Passed" start-time="2026-12-17 19:27:26Z" end-time="2026-12-17 19:27:27Z" duration="1.171402" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2002" name="HeavyPuncherLoads_WithBoxerSilhouette_AndItsHitsForgeLetters" fullname="Shards.Tests.ComicWorldTests.HeavyPuncherLoads_WithBoxerSilhouette_AndItsHitsForgeLetters" methodname="HeavyPuncherLoads_WithBoxerSilhouette_AndItsHitsForgeLetters" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="1698560395" result="Passed" start-time="2026-12-17 19:27:27Z" end-time="2026-12-17 19:27:28Z" duration="1.208094" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1999" name="KnockedLetterFliesAndHurtsTargetsAlongItsPath" fullname="Shards.Tests.ComicWorldTests.KnockedLetterFliesAndHurtsTargetsAlongItsPath" methodname="KnockedLetterFliesAndHurtsTargetsAlongItsPath" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="1963406004" result="Passed" start-time="2026-12-17 19:27:28Z" end-time="2026-12-17 19:27:29Z" duration="1.215972" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2001" name="LetterCapHolds_LettersExpire_DisposeLeavesNoResidue" fullname="Shards.Tests.ComicWorldTests.LetterCapHolds_LettersExpire_DisposeLeavesNoResidue" methodname="LetterCapHolds_LettersExpire_DisposeLeavesNoResidue" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="1829123210" result="Passed" start-time="2026-12-17 19:27:29Z" end-time="2026-12-17 19:27:31Z" duration="1.243437" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2006" name="PerspectiveOutlineSitsBehindGlyph_WhenCameraOnMinusZSide" fullname="Shards.Tests.ComicWorldTests.PerspectiveOutlineSitsBehindGlyph_WhenCameraOnMinusZSide" methodname="PerspectiveOutlineSitsBehindGlyph_WhenCameraOnMinusZSide" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="437928205" result="Passed" start-time="2026-12-17 19:27:31Z" end-time="2026-12-17 19:27:32Z" duration="1.232767" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2004" name="RealComicRoom_DoorsStayOpen_WallsBlock_AndPlayerIsNotEmbedded" fullname="Shards.Tests.ComicWorldTests.RealComicRoom_DoorsStayOpen_WallsBlock_AndPlayerIsNotEmbedded" methodname="RealComicRoom_DoorsStayOpen_WallsBlock_AndPlayerIsNotEmbedded" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="774450156" result="Passed" start-time="2026-12-17 19:27:32Z" end-time="2026-12-17 19:27:33Z" duration="1.256340" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1997" name="ScaledComicRoom_PanelsAndBlotchesFollowPerimeterAndArea" fullname="Shards.Tests.ComicWorldTests.ScaledComicRoom_PanelsAndBlotchesFollowPerimeterAndArea" methodname="ScaledComicRoom_PanelsAndBlotchesFollowPerimeterAndArea" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="95332590" result="Passed" start-time="2026-12-17 19:27:33Z" end-time="2026-12-17 19:27:34Z" duration="1.239213" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.ots.combat.newsstand scale=5 bounds=150x140 patches=210/210 lines=175/175 frames=70/70 captions=20/20
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2005" name="TopDownLetterFacesSky_KeepsChestHighBox_AndBlocksAndKnocks" fullname="Shards.Tests.ComicWorldTests.TopDownLetterFacesSky_KeepsChestHighBox_AndBlocksAndKnocks" methodname="TopDownLetterFacesSky_KeepsChestHighBox_AndBlocksAndKnocks" classname="Shards.Tests.ComicWorldTests" runstate="Runnable" seed="1387533569" result="Passed" start-time="2026-12-17 19:27:34Z" end-time="2026-12-17 19:27:36Z" duration="1.266211" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
