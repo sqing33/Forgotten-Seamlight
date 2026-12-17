@@ -36,7 +36,9 @@ namespace Shards.Tests
                 try
                 {
                     yield return WaitUntilGrounded();
-                    var trapped = room.Origin + Vector3.right * 10.5f;
+                    // 模板里 (10.5, 0) 的树篱掩体随房间 ×5 放大；按房间比例换算落点，不把放大后的坐标写死。
+                    var factor = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+                    var trapped = room.Origin + Vector3.right * (10.5f * factor);
                     Assert.That(room.IsReachable(Player.Position, trapped), Is.False);
                     var enemy = Enemies.Spawn("enemy.chaser", room.EnemySpawns[0].Position);
                     enemy.transform.position = trapped;
@@ -58,7 +60,7 @@ namespace Shards.Tests
                         Assert.That(enemy.Position.y, Is.EqualTo(room.FloorHeight).Within(0.001f));
                     }
                     Assert.That(Vector3.Distance(reset, enemy.Position), Is.GreaterThan(0.2f));
-                    enemy.transform.position = room.Origin + Vector3.right * 60f;
+                    enemy.transform.position = room.Origin + Vector3.right * (12f * factor);
                     yield return null;
                     Assert.That(room.IsOutOfBounds(enemy.Position), Is.False);
                     Assert.That(room.IsReachable(Player.Position, enemy.Position), Is.True);
