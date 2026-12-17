@@ -561,14 +561,17 @@ namespace Shards.Game.Flow
             if (Live) _menus.Hint(entry.Profile.Id, entry.FirstTimeThisRun);
         }
 
+        // 已在 main 的世界:横幅保持合并前文案;只有新增世界按 WorldId 取规则名。
+        private static readonly System.Collections.Generic.HashSet<string> LegacyWorldIds =
+            new System.Collections.Generic.HashSet<string> { "world.pastoral", "world.ink", "world.papercut" };
+
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            // 田园保持原有场域规则文案;其余世界取本世界规则名;缺键退旧兜底。
-            var ruleKey = plan.WorldId == "world.pastoral" ? "journey.field.rule" : plan.WorldId + ".rule.name";
-            if (!_boot.Localizer.HasKey(ruleKey))
-                ruleKey = _ink == null ? "journey.field.rule" : "crossing.ink";
-            var rule = _boot.Localizer.Get(ruleKey);
+            var ruleKey = LegacyWorldIds.Contains(plan.WorldId) ? null : plan.WorldId + ".rule.name";
+            var rule = ruleKey != null && _boot.Localizer.HasKey(ruleKey)
+                ? _boot.Localizer.Get(ruleKey)
+                : _boot.Localizer.Get(_ink == null ? "journey.field.rule" : "crossing.ink");
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
             _menus.Banner(rule, 3.5f);

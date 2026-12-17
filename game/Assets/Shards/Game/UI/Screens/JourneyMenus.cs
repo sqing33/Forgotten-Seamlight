@@ -107,6 +107,8 @@ namespace Shards.Game.UI.Screens
             var page = Push(new Page("JourneyPause"));
             _pause = page;
             Ui.Text.Set(page.Root.Q<Label>("pause-world"), "journey.world", WorldNames(worldId));
+            // UXML 的 pause-rule 静态 loc 只是默认值;暂停页规则行按当前房间世界覆写。
+            Ui.Text.Set(page.Root.Q<Label>("pause-rule"), SafeWorld(worldId).RuleDescKey);
             page.Click("pause-resume", page.Close);
             page.Click("pause-build", openBuild);
             page.Click("pause-rules", () => Rules(worldId));
