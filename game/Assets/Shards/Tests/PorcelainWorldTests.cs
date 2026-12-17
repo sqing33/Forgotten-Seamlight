@@ -59,14 +59,24 @@ namespace Shards.Tests
                 var template = Bootstrap.RoomTemplates.Find(id) as LayoutRoomTemplate;
                 Assert.That(template, Is.Not.Null, id + " 应在共享模板池中");
                 var layout = template.Layout;
-                Assert.That(layout.ScaleFactor, Is.EqualTo(5f), id + " 应按白名单放大到 ×5");
+                Assert.That(layout.ScaleFactor, Is.EqualTo(5f), id + " 应按核心层统一比例放大到 ×5");
                 var raw = RoomTestSupport.LoadLayout(id);
                 Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * 5f), id + " 长宽各 ×5");
                 Assert.That(layout.Arena.WallHeight, Is.EqualTo(raw.Arena.WallHeight), "只放长宽,墙高不变");
+                Assert.That(layout.PlayerSpawn.Position,
+                    Is.EqualTo(new Vector3(raw.PlayerSpawn.Position.x * 5f, raw.PlayerSpawn.Position.y, raw.PlayerSpawn.Position.z * 5f)), id + " 出生点水平 ×5");
+                Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count), id + " 门位数量不变");
+                Assert.That(layout.Doors.Select(d => d.Position), Is.EqualTo(raw.Doors.Select(d => d.Position * 5f)), id + " 门位水平 ×5");
+                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count), id + " 战斗房按面积补掩体");
+                Assert.That(layout.MidfieldClusters.Count, Is.GreaterThan(0), id + " 应按面积生成中场掩体簇");
+                Assert.That(layout.EnemySpawns.Count, Is.GreaterThan(raw.EnemySpawns.Count), id + " 应补中场落点");
+                Assert.That(layout.EnemySpawns.Count, Is.LessThanOrEqualTo(raw.EnemySpawns.Count + 8), id + " 中场落点最多补 8 个");
 
                 var room = Build(id, origin);
                 origin += 500f;
                 Assert.That(room.ScaleFactor, Is.EqualTo(5f), id);
+                Assert.That(room.Doors.Count, Is.EqualTo(raw.Doors.Count), id + " 建成房间门位数量不变");
+                Assert.That(room.EnemySpawns.Count, Is.EqualTo(layout.EnemySpawns.Count), id + " 建成房间落点数与缩放布局一致");
                 var issues = RoomValidator.Validate(room, Bootstrap.Tuning.Rooms);
                 Assert.That(issues, Is.Empty, id + " 房间校验不应拒绝:\n" + RoomTestSupport.Describe(issues));
 
@@ -77,9 +87,12 @@ namespace Shards.Tests
                     yield return WaitUntilGrounded();
                     Assert.That(Views.Current.Id, Is.EqualTo(ViewModeId.OverTheShoulder), id + " 应能进入越肩视角");
                     Assert.That(room.TemplateId, Is.EqualTo(id));
+                    Assert.That(world.NearPropCount, Is.GreaterThan(0), id + " ×5 越肩近景应落下瓷景");
+                    Assert.That(world.MidfieldClusterProps, Is.GreaterThan(0), id + " ×5 应复用核心中场簇摆瓷景");
                 }
                 Debug.Log($"[Shards][Porcelain] template={id} scale={room.ScaleFactor} bounds={room.Bounds.size} " +
-                          $"objects={room.Stats.ObjectCount} total_ms={room.Stats.TotalMilliseconds:0.0} " +
+                          $"objects={room.Stats.ObjectCount} covers={layout.Cover.Count} clusters={layout.MidfieldClusters.Count} " +
+                          $"spawns={layout.EnemySpawns.Count} doors={room.Doors.Count} total_ms={room.Stats.TotalMilliseconds:0.0} " +
                           $"geometry_ms={room.Stats.GeometryMilliseconds:0.0} navmesh_ms={room.Stats.NavMeshMilliseconds:0.0} issues=0");
             }
         }
@@ -115,8 +128,8 @@ namespace Shards.Tests
                     Assert.That(pair.Room.Bounds.size.x / material.mainTextureScale.x, Is.EqualTo(PorcelainWorld.GroundTileMeters).Within(0.01f),
                         "每块地面贴图覆盖的世界尺寸固定,放大后不变粗");
                 }
-                var expectedX5 = Mathf.Max(2, Mathf.RoundToInt(scaled.Bounds.size.x * scaled.Bounds.size.z / 900f));
-                var expectedX1 = Mathf.Max(2, Mathf.RoundToInt(raw.Bounds.size.x * raw.Bounds.size.z / 900f));
+                var expectedX5 = Mathf.Max(2, RoomScaleDensity.FromArea(1f / 900f, new Vector2(scaled.Bounds.size.x, scaled.Bounds.size.z)));
+                var expectedX1 = Mathf.Max(2, RoomScaleDensity.FromArea(1f / 900f, new Vector2(raw.Bounds.size.x, raw.Bounds.size.z)));
                 Assert.That(worldX5.MedallionTarget, Is.EqualTo(expectedX5), "×5 地面团花目标按面积计算,不设数量上限");
                 Assert.That(worldX5.MedallionTarget, Is.GreaterThan(24), "×5 团花目标不应被旧上限 24 截断");
                 Assert.That(worldX1.MedallionTarget, Is.EqualTo(expectedX1), "×1 地面团花保底 2 朵");
@@ -126,6 +139,11 @@ namespace Shards.Tests
                 Assert.That(worldX5.PropCount, Is.GreaterThan(worldX1.PropCount * 4),
                     $"中场布景按面积增长:×1 {worldX1.PropCount} 件,×5 应显著更多,实际 {worldX5.PropCount} 件");
                 Assert.That(worldX5.PropQuads, Is.GreaterThan(worldX1.PropQuads * 4), "×5 布景几何量随面积增长");
+                Assert.That(worldX1.MidfieldClusterProps, Is.Zero, "×1 未放大房间没有核心中场簇,不走簇布景");
+                Assert.That(worldX1.MidfieldClustersUsed, Is.Zero);
+                Assert.That(worldX5.MidfieldClusterProps, Is.GreaterThan(0), "×5 应复用核心层中场簇摆瓷景");
+                Assert.That(worldX5.MidfieldClustersUsed, Is.GreaterThan(0), "×5 中场瓷景应至少落在一个核心簇旁");
+                Assert.That(worldX5.NearPropCount, Is.GreaterThan(0), "×5 出生点近景瓷景不应被核心掩体全部挤掉");
 
                 // 装饰尺寸随房间比例放大:地面团花半径按 scale、布景高度按 min(scale, 2.4)、掩体/平台装饰按 min(scale, 2.4)、墙面纹样竖向按 min(scale, 墙高/3.1)
                 Assert.That(worldX1.VisualScale, Is.EqualTo(1f));
@@ -156,6 +174,7 @@ namespace Shards.Tests
                           $"scale x1={worldX1.VisualScale} x5={worldX5.VisualScale} medallion_r x1={worldX1.MedallionRadius:0.##} x5={worldX5.MedallionRadius:0.##} " +
                           $"prop_size x1={worldX1.PropMaxWidth:0.00}x{worldX1.PropMaxHeight:0.00} x5={worldX5.PropMaxWidth:0.00}x{worldX5.PropMaxHeight:0.00} " +
                           $"deco x1={worldX1.CoverDecoScale}/{worldX1.WallDecoScale:0.##} x5={worldX5.CoverDecoScale}/{worldX5.WallDecoScale:0.##} " +
+                          $"clusters x5={worldX5.MidfieldClustersUsed}/{worldX5.MidfieldClusterProps} near x1={worldX1.NearPropCount} x5={worldX5.NearPropCount} " +
                           $"ground_tiling x5={scaled.Bounds.size.x / PorcelainWorld.GroundTileMeters:0.##}x{scaled.Bounds.size.z / PorcelainWorld.GroundTileMeters:0.##}");
             }
             yield return null;
@@ -409,8 +428,13 @@ namespace Shards.Tests
             Assert.That(game.Room.ScaleFactor, Is.EqualTo(5f), "进入的房间应是 ×5 放大后的房间");
             Assert.That(Bootstrap.Flow.Current, Is.EqualTo(FlowStateId.RoomWaves), "进房后应进入出怪阶段");
             Assert.That(Bootstrap.Enemies.AliveCount, Is.GreaterThan(0), "青花瓷战斗房应刷出敌人");
+            var encounter = game.Run.CurrentRoom.Encounter;
+            Assert.That(encounter, Is.Not.Null, "青花瓷战斗房应有定稿编组");
+            Assert.That(encounter.EnemyCount, Is.InRange(24, 32), "核心层缩放口径下放大战斗房每房 24–32 只");
+            Assert.That(encounter.Waves.Count, Is.InRange(4, 5), "核心层缩放口径下放大战斗房应分 4–5 波");
             Debug.Log($"[Shards][Porcelain] seed={seed} enter room={game.Run.CurrentRoom} layout={game.Room.TemplateId} " +
-                      $"scale={game.Room.ScaleFactor} bounds={game.Room.Bounds.size} alive={Bootstrap.Enemies.AliveCount}");
+                      $"scale={game.Room.ScaleFactor} bounds={game.Room.Bounds.size} alive={Bootstrap.Enemies.AliveCount} " +
+                      $"enemies={encounter.EnemyCount} waves={encounter.Waves.Count}");
 
             // 2) 清房
             var beforeClear = game.Run.RoomsCleared;

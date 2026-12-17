@@ -27,7 +27,9 @@ namespace Shards.Game.Rooms
             if (boot == null) throw new ArgumentNullException(nameof(boot));
             if (room == null) throw new ArgumentNullException(nameof(room));
 
-            _scenery = new PorcelainScenery(room);
+            // 核心层已按面积在放大后的战斗房生成中场掩体簇;把同一批簇中心交给瓷景,复用簇旁空位摆釉缸/坯垛/瓷墩。
+            var template = boot.RoomTemplates != null ? boot.RoomTemplates.Find(room.TemplateId) as LayoutRoomTemplate : null;
+            _scenery = new PorcelainScenery(room, template != null ? template.Layout.MidfieldClusters : null);
 
             // 透视相机出厂是 SolidColor 清屏,不切 Skybox 时青花天空不会入画;离房还原。
             _camera = boot.MainCamera;
@@ -51,6 +53,13 @@ namespace Shards.Game.Rooms
         public int PropCount => _scenery != null ? _scenery.PropCount : 0;
 
         public int PropQuads => _scenery != null ? _scenery.PropQuads : 0;
+
+        /// <summary>复用核心层中场簇落下的瓷景件数与用到的簇数,以及出生点前方近景件数。</summary>
+        public int MidfieldClusterProps => _scenery != null ? _scenery.MidfieldClusterProps : 0;
+
+        public int MidfieldClustersUsed => _scenery != null ? _scenery.MidfieldClustersUsed : 0;
+
+        public int NearPropCount => _scenery != null ? _scenery.NearPropCount : 0;
 
         /// <summary>布景尺寸倍率与实测尺寸(供定向用例核对装饰随房间比例放大)。</summary>
         public float VisualScale => _scenery != null ? _scenery.VisualScale : 1f;

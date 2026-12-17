@@ -15,6 +15,8 @@ namespace Shards.Game.Rooms
     /// 回纹按墙面/边长分格,缠枝莲与云纹按宽度间距铺,地面团花按面积计数;
     /// 不依赖模板专属坐标,种子取自模板 id,同图必同画。
     /// 地面釉面贴图按世界尺寸平铺(每 <see cref="GroundTileMeters"/> 米一块),放大到 ×5 后密度不变,不会变粗变糊。
+    /// 数量按 <see cref="RoomScaleDensity"/> 的面积口径换算、不设固定上限;中场瓷景复用核心层
+    /// <see cref="RoomLayout.MidfieldClusters"/> 的簇中心,与按面积补的掩体簇同区分布。
     /// </summary>
     internal sealed class PorcelainScenery : IDisposable
     {
@@ -74,6 +76,7 @@ namespace Shards.Game.Rooms
         private Transform _pastoral;
         private readonly Mural _mural = new Mural();
         private readonly Mural _props = new Mural();
+        private readonly IReadOnlyList<Vector2> _midfieldClusters;
         private float _scale = 1f;
         private float _propHeight = 1f;
         private int _seed;
@@ -91,6 +94,14 @@ namespace Shards.Game.Rooms
         public int PropCount { get; private set; }
 
         public int PropQuads => _props.QuadCount;
+
+        /// <summary>复用核心层中场簇摆下的瓷景件数与用到的簇数;未放大房间没有中场簇,为 0。</summary>
+        public int MidfieldClusterProps { get; private set; }
+
+        public int MidfieldClustersUsed { get; private set; }
+
+        /// <summary>出生点前方近景位实际落下的件数(不挡正前瞄准线)。</summary>
+        public int NearPropCount { get; private set; }
 
         /// <summary>房间水平比例因子与由此得到的布景尺寸倍率(供定向用例核对装饰随比例放大)。</summary>
         public float VisualScale => _scale;
@@ -110,9 +121,10 @@ namespace Shards.Game.Rooms
 
         public float PropMaxWidth { get; private set; }
 
-        public PorcelainScenery(Room room)
+        public PorcelainScenery(Room room, IReadOnlyList<Vector2> midfieldClusters = null)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
+            _midfieldClusters = midfieldClusters;
             SetSeed(room.TemplateId ?? "");
             // 装饰尺寸随房间水平比例一起放大:×5 房间的纹样、布景与掩体装饰保持与 ×1 相近的画面占比,不会缩成小点。
             _scale = Mathf.Max(1f, room.ScaleFactor);
@@ -680,7 +692,7 @@ namespace Shards.Game.Rooms
             // 地面团花:数量 = 面积 / MedallionAreaMeters,落在抖动网格上,避开几何体与门位
             var area = width * depth;
             // 只设下限、不设上限:放大后按面积算出的朵数不被截断,单位面积密度保持不变。
-            var count = Mathf.Max(2, Mathf.RoundToInt(area / MedallionAreaMeters));
+            var count = Mathf.Max(2, RoomScaleDensity.FromArea(1f / MedallionAreaMeters, new Vector2(width, depth)));
             MedallionTarget = count;
             MedallionRadius = 1.2f * _scale;
             var obstacles = Obstacles(room);
@@ -802,7 +814,7 @@ namespace Shards.Game.Rooms
             var s = _scale;
             var h = _propHeight;
             var area = room.Bounds.size.x * room.Bounds.size.z;
-            var count = Mathf.Max(4, Mathf.RoundToInt(area / 450f));
+            var count = Mathf.Max(4, RoomScaleDensity.FromArea(1f / 450f, new Vector2(room.Bounds.size.x, room.Bounds.size.z)));
             var half = room.Bounds.extents;
             var obstacles = Obstacles(room);
             var doors = new List<Vector3>();
@@ -823,18 +835,23 @@ namespace Shards.Game.Rooms
             {
                 (F: 2.5f, R: -1.7f, K: 0),
                 (F: 2.9f, R: 2.1f, K: 1),
-                (F: 3.3f, R: -2.2f, K: 2),
+                (F: 2.3f, R: -1.5f, K: 2),
+                (F: 2.0f, R: 1.4f, K: 0),
+                (F: 1.9f, R: -1.2f, K: 1),
             };
             var near = 0;
             foreach (var spot in nearOffsets)
             {
                 if (near >= 2) break;
                 var pos = spawn + forward * (spot.F * s) + right * (spot.R * s);
-                if (!PropSpotFree(pos, s, half, obstacles, doors, spawn, reward, enemies, taken, 1.8f)) continue;
+                // 核心层放大后也会在近场补地面落点;近景瓷景只要求不与落点重叠(0.9×比例,约等于布景自身占地),
+                // 仍保持与障碍/门位/奖励点的原避让口径。
+                if (!PropSpotFree(pos, s, half, obstacles, doors, spawn, reward, enemies, taken, 1.8f, 0.9f)) continue;
                 Prop(pos, spot.K, s, h);
                 taken.Add(pos);
                 placed++;
                 near++;
+                NearPropCount++;
             }
 
             // 出生点前方的手位布景(世界米 × 比例,×5 时约 23–38 米),在近景之外继续铺开。
@@ -855,6 +872,33 @@ namespace Shards.Game.Rooms
                 taken.Add(pos);
                 placed++;
                 heroes++;
+            }
+
+            // 复用核心层按面积生成的中场簇中心(仅放大后的战斗房才有):在簇旁找空位摆本世界的瓷景,
+            // 与核心补的中场掩体簇同区分布,避免放大后只有贴墙和出生点附近才有东西。
+            if (_scale > 1.01f && _midfieldClusters != null && _midfieldClusters.Count > 0)
+            {
+                var ring = new[]
+                {
+                    new Vector2(10f, 0f), new Vector2(-10f, 0f), new Vector2(0f, 10f), new Vector2(0f, -10f),
+                    new Vector2(12f, 8f), new Vector2(-12f, 8f), new Vector2(12f, -8f), new Vector2(-12f, -8f),
+                    new Vector2(15f, 0f), new Vector2(-15f, 0f), new Vector2(0f, 15f), new Vector2(0f, -15f),
+                };
+                for (var ci = 0; ci < _midfieldClusters.Count && placed < count; ci++)
+                {
+                    var anchor = _midfieldClusters[ci];
+                    for (var i = 0; i < ring.Length; i++)
+                    {
+                        var pos = new Vector3(anchor.x + ring[i].x, 0f, anchor.y + ring[i].y);
+                        if (!PropSpotFree(pos, s, half, obstacles, doors, spawn, reward, enemies, taken)) continue;
+                        Prop(pos, (ci + i) % 3, s, h);
+                        taken.Add(pos);
+                        placed++;
+                        MidfieldClusterProps++;
+                        MidfieldClustersUsed++;
+                        break;
+                    }
+                }
             }
 
             var cols = Mathf.Max(2, Mathf.RoundToInt(Mathf.Sqrt(count * half.x / Mathf.Max(1f, half.z))));
@@ -889,7 +933,7 @@ namespace Shards.Game.Rooms
 
         private bool PropSpotFree(Vector3 pos, float s, Vector3 half, List<Obstacle> obstacles,
             List<Vector3> doors, Vector3 spawn, Vector3 reward, List<Vector3> enemies, List<Vector3> taken,
-            float spawnClear = 3.4f)
+            float spawnClear = 3.4f, float enemyClearScale = 1.2f)
         {
             var radius = 1.0f * s;
             if (Mathf.Abs(pos.x) > half.x - 2.2f * s || Mathf.Abs(pos.z) > half.z - 2.2f * s) return false;
@@ -901,7 +945,7 @@ namespace Shards.Game.Rooms
             }
             if (new Vector2(pos.x - spawn.x, pos.z - spawn.z).magnitude < spawnClear * s) return false;
             if (new Vector2(pos.x - reward.x, pos.z - reward.z).magnitude < 1.8f * s + radius) return false;
-            var enemyClear = 1.2f * s + radius;
+            var enemyClear = enemyClearScale > 0f ? enemyClearScale * s : 1.2f * s + radius;
             for (var i = 0; i < enemies.Count; i++)
             {
                 if (new Vector2(pos.x - enemies[i].x, pos.z - enemies[i].z).magnitude < enemyClear) return false;
