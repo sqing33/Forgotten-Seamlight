@@ -6,14 +6,15 @@
 收尾合入 main：121f027（dcb58e4、121f027，仅 docs/p1-acceptance.md）
 
 1) 编译：pwsh -NoProfile -File tools/unity.ps1 compile
-   通过（artifacts/unity/compile.log，本地 2026-12-18 03:44:13）
+   通过（artifacts/unity/compile.log，本地 2026-12-18 04:06:19）
 
 2) 定向 PlayMode（-Graphics）：
    pwsh -NoProfile -File tools/unity.ps1 playmode -TestFilter 'StainedGlass|GlassRoute|RuleBanner_FourWorlds|CrossingLayoutTests|PlanLayoutTests' -Assembly Shards.Tests -Graphics -TimeoutSeconds 1500
-   62 / 62 通过，0 失败 0 跳过
-   XML start 2026-12-17 19:44:20Z / end 2026-12-17 19:46:21Z（本地 03:44:20–03:46:21）
-   分类：StainedGlassScaleTests 6、StainedGlassJourneyTests 1、StainedGlassLayoutTests 14、StainedGlassWorldTests 7、StainedGlassLightPathTests 7、StainedGlassReadabilityTests 1、CrossingLayoutTests 19、PlanLayoutTests 5、JourneyCrossingTests 2
-   最后一次源码改动：2026-12-18 03:43:40 +0800（StainedGlassScaleTests.cs）；结果文件晚于最后源码改动。
+   63 / 63 通过，0 失败 0 跳过
+   XML start 2026-12-17 20:06:26Z / end 2026-12-17 20:08:26Z（本地 04:06:26–04:08:26）
+   分类：StainedGlassScaleTests 7、StainedGlassJourneyTests 1、StainedGlassLayoutTests 14、StainedGlassWorldTests 7、StainedGlassLightPathTests 7、StainedGlassReadabilityTests 1、CrossingLayoutTests 19、PlanLayoutTests 5、JourneyCrossingTests 2
+   最后一次源码改动：2026-12-18 04:05:17 +0800（三处核对修正测试文件）；结果文件晚于最后源码改动。
+   核对修正：注入夹具内缩量改为独立字面量 0.35f；棱镜净距恢复字面量 0.25f；新增 ×1→×5 布景增长用例。
 
 3) 独立构建：pwsh -NoProfile -File tools/unity.ps1 build
    通过（artifacts/unity/build.log，本地 2026-12-18 03:47:08），产物 game/Build/Win64/Shards.exe
@@ -24,6 +25,7 @@
    合计 60 张，位于 2026-12-18-隙光-彩色玻璃场景/实拍/放大前 与 实拍/放大后。
 
 5) 关键日志摘录：
+   [Shards][Glass][Scale] growth template=glass.ots.combat.rose-nave x1(inlays=6,candles=4,piers=4,lancets=4,banners=2,total=20) x5(inlays=149,candles=100,piers=20,lancets=10,banners=10,total=301)
    [Shards][Glass] journey switched rose-nave -> pastoral.ots.combat.orchard world=world.pastoral index=11 scale=5
    [Shards][Glass] glass-fp-lantern 玩家手臂/武器 visible=65424
    [Shards][Glass] glass-fp-lantern 贴地预警 visible=20408

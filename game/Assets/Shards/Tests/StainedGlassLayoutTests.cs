@@ -115,7 +115,7 @@ namespace Shards.Tests
                 var halfX = layout.Arena.Size.x * 0.5f;
                 var halfZ = layout.Arena.Size.y * 0.5f;
                 var edge = 0.5f * layout.ScaleFactor;
-                var mirrorClearance = StainedGlassLightPath.MirrorRadius * 0.5f;
+                const float MirrorClearance = 0.25f;
                 foreach (var emitter in fixture.Emitters)
                 {
                     Assert.That(Mathf.Abs(emitter.From.x), Is.LessThanOrEqualTo(halfX), id + " 窗在场地内");
@@ -131,7 +131,7 @@ namespace Shards.Tests
                     {
                         Assert.That(
                             RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, mirror.Position),
-                            Is.GreaterThan(mirrorClearance), id + $" 棱镜 {mirror.Position} 不该埋在几何体里");
+                            Is.GreaterThan(MirrorClearance), id + $" 棱镜 {mirror.Position} 不该埋在几何体里");
                     }
                 }
             }

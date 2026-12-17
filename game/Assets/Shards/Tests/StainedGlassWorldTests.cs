@@ -200,7 +200,10 @@ namespace Shards.Tests
                 });
                 using var world = new StainedGlassWorld(Bootstrap, room, 7);
                 Assert.That(world.Segments.Count, Is.GreaterThan(0), "注入的发射器必须产出光段");
-                Assert.That(world.Segments[0].From.x, Is.EqualTo(emitterX + StainedGlassLightPath.EmitterInset).Within(0.05f), "光段起点必须贴着注入夹具的窗(含 EmitterInset 内偏移)");
+                // 独立基准:内缩量写死字面量 0.35 m,不引用产品常量,避免期望值与被测公式同源而恒真。
+                const float ExpectedEmitterInset = 0.35f;
+                Assert.That(world.Segments[0].From.x, Is.EqualTo(emitterX + ExpectedEmitterInset).Within(0.05f),
+                    "光段起点必须贴着注入夹具的窗(含独立基准的 0.35 m 内缩)");
                 Assert.That(world.Segments[0].From.y, Is.EqualTo(0f).Within(0.01f));
                 Assert.That(world.MirrorCount, Is.EqualTo(1), "注入夹具的棱镜数量生效");
                 Assert.That(world.MirrorPosition(0).x, Is.EqualTo(0f).Within(0.01f), "注入夹具的棱镜位置生效");

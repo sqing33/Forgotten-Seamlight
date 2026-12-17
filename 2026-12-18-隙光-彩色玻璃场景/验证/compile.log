@@ -1,14 +1,17 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 32708)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 46920)
-VBCSCompiler prewarm took 21.33 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 12076)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 30488)
+VBCSCompiler prewarm took 5.05 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
 Built from '6000.7/respin/6000.7.0f1-b7846be941b4' branch; Version is '6000.7.0f1 (ea2b73bb28cf) revision 15346547'; Using compiler version '195136248'; Build Type 'Release'
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T19:43:59.9246835Z"
+[Licensing::IpcConnector] Channel LicenseClient-sqing doesn't exist
 OS: 'Windows 11  (10.0.28000) Professional' Language: 'zh' Physical Memory: 15635 MB
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-17T19:43:59Z
+Date: 2026-12-17T20:06:10Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 46368)
+Starting IPC server.
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-sqing, press Ctrl-C to exit.
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe
@@ -61,31 +64,33 @@ C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-9eddcc6b/game
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
 Logging is directed to a specific file, skipping project log.
-Player connection [12824]  Target information:
+Player connection [46284]  Target information:
 
-Player connection [12824]  * "[IP] 192.168.1.101 [Port] 55505 [Flags] 2 [Guid] 3188227554 [EditorId] 3188227554 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [46284]  * "[IP] 192.168.1.101 [Port] 55504 [Flags] 2 [Guid] 2289225386 [EditorId] 2289225386 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [12824]  * "[IP] 172.30.144.1 [Port] 55505 [Flags] 2 [Guid] 3188227554 [EditorId] 3188227554 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [46284]  * "[IP] 172.30.144.1 [Port] 55504 [Flags] 2 [Guid] 2289225386 [EditorId] 2289225386 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [12824]  * "[IP] 169.254.83.107 [Port] 55505 [Flags] 2 [Guid] 3188227554 [EditorId] 3188227554 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [46284]  * "[IP] 169.254.83.107 [Port] 55504 [Flags] 2 [Guid] 2289225386 [EditorId] 2289225386 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [12824]  * "[IP] 198.18.0.1 [Port] 55505 [Flags] 2 [Guid] 3188227554 [EditorId] 3188227554 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [46284]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 2289225386 [EditorId] 2289225386 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [12824] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [12824] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [46284] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [46284] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 12520, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T20:06:10.3717349Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 46368, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.19.0+4cc3dda
-  Session Id:              a9dba87d4d6742b79c742c18288dd2d3
-  Correlation Id:          04a30e8ffb8e2b9da612508c53ceacfa
-  External correlation Id: 8444452965923530176
+  Session Id:              8e0055f24ff14763b21d5f805c1f3629
+  Correlation Id:          6a14c3f5e191a7ac5d95ba912d2f9609
+  External correlation Id: 4981897704222791293
   Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T19:43:59.9617408Z"
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.10s, validation: 0.10s, handshake: 0.03s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T20:06:10.5040362Z"
+[Licensing::Module] Connected to LicensingClient (PId: 46368, launch time: 0.00, total connection time: 0.23s)
 [Licensing::Module] Error: Access token is unavailable; failed to update
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Module] License group:
@@ -95,8 +100,8 @@ Input System module state changed to: Initialized.
   Expiration: Unlimited
 [Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
 [Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Licensing Background thread has ended after 0.04s
-[Package Manager] Connected to IPC stream "Upm-40392" after 0.2 seconds.
+[Licensing::Module] Licensing Background thread has ended after 0.24s
+[Package Manager] Connected to IPC stream "Upm-15936" after 0.2 seconds.
 [Licensing::Client] Successfully resolved entitlement details
 Library Redirect Path: Library/
 Initialising UDS system complete:
@@ -130,7 +135,7 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Managed
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56392
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56936
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
@@ -138,7 +143,7 @@ Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001368 seconds.
+Registered in 0.001082 seconds.
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 [MODES] Loading mode Default (0) for mode-current-id-Shards
@@ -147,25 +152,25 @@ Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.587 seconds
-Domain Reload Profiling: 1080ms
-	BeginReloadAssembly (100ms)
-		CreateAndSetChildDomain (8ms)
-	RebuildCommonClasses (4ms)
-	RebuildNativeTypeToScriptingClass (9ms)
-	initialDomainReloadingComplete (52ms)
-	LoadAllAssembliesAndSetupDomain (327ms)
-		LoadAssemblies (90ms)
-		TypeCache.Refresh (192ms)
-			TypeCache.ScanAssembly (179ms)
-		AnalyzeDomain (1ms)
-	FinalizeReload (588ms)
+- Finished resetting the current domain, in  0.575 seconds
+Domain Reload Profiling: 1032ms
+	BeginReloadAssembly (107ms)
+		CreateAndSetChildDomain (19ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (50ms)
+	LoadAllAssembliesAndSetupDomain (288ms)
+		LoadAssemblies (86ms)
+		TypeCache.Refresh (165ms)
+			TypeCache.ScanAssembly (154ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (575ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (173ms)
-			ProcessInitializeOnLoadAttributes (50ms)
+			BeforeProcessingInitializeOnLoad (175ms)
+			ProcessInitializeOnLoadAttributes (47ms)
 			ProcessInitializeOnLoadMethodAttributes (97ms)
-	Serialization: 33ms
-		Read: 33ms, 3650380 bytes
+	Serialization: 35ms
+		Read: 35ms, 3650380 bytes
 		Write: 0ms, 0 bytes
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
@@ -247,276 +252,8 @@ Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInter
 Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-9eddcc6b/game
 DisplayProgressbar: Compiling Scripts
-ExitCode: 0 Duration: 3s834ms
-[642/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-[811/827    1s] Csc Library/Bee/artifacts/1900b0aE.dag/Shards.Game.dll (+2 others)
-Assets\Shards\Game\Boot\ClayDemo.cs(36,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Boot\BlueprintPlaytest.cs(63,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Boot\EmbroideryPlaytest.cs(57,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Boot\CyberpunkSandbox.cs(45,24): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
-
-Assets\Shards\Game\Boot\ImpastoPlaytest.cs(49,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Boot\DunhuangPlaytest.cs(62,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Boot\OrigamiPlaytest.cs(68,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Boot\PixelPlaytest.cs(65,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Boot\PixelPlaytest.cs(104,23): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Boot\WatercolorPlaytest.cs(62,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Boot\StainedGlassTrial.cs(75,24): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
-
-Assets\Shards\Game\Rooms\PaperCutPlaytest.cs(77,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-
-Assets\Shards\Game\Comic\ComicGlyphs.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Strokes.
-
-Assets\Shards\Game\Comic\ComicGlyphs.cs(34,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Boot\EmbroideryPlaytest.cs(18,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-
-Assets\Shards\Game\Boot\EmbroideryPlaytest.cs(26,43): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Boot\DunhuangPlaytest.cs(20,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-
-Assets\Shards\Game\Boot\DunhuangPlaytest.cs(26,41): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Boot\ImpastoPlaytest.cs(18,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-
-Assets\Shards\Game\Boot\ImpastoPlaytest.cs(25,40): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Comic\EnemySilhouettes.Comic.cs(11,33): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _customBuilders.
-
-Assets\Shards\Game\Enemies\EnemySilhouettes.cs(46,86): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Characters\PlayableCharacters.cs(29,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Table, _selected.
-
-Assets\Shards\Game\Characters\PlayableCharacters.cs(40,53): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Characters\PlayableCharacters.cs(46,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Boot\OrigamiPlaytest.cs(20,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-
-Assets\Shards\Game\Boot\OrigamiPlaytest.cs(29,40): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Boot\BlueprintPlaytest.cs(21,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-
-Assets\Shards\Game\Boot\BlueprintPlaytest.cs(29,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Comic\ComicStyles.cs(12,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _halftone, _inkFlat, _flatCache.
-
-Assets\Shards\Game\Comic\ComicStyles.cs(30,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Comic\ComicStyles.cs(31,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Comic\ComicStyles.cs(46,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Input\InputKeyNames.cs(9,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: MouseButtons.
-
-Assets\Shards\Game\Input\InputKeyNames.cs(16,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Input\InputNames.cs(18,29): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
-
-Assets\Shards\Game\Input\InputNames.cs(43,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Boot\StainedGlassTrial.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _installed.
-
-Assets\Shards\Game\Boot\StainedGlassTrial.cs(33,29): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Input\InputNames.cs(51,29): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
-
-Assets\Shards\Game\Input\InputNames.cs(62,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Movement\IMovementSpace.cs(26,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Instance.
-
-Assets\Shards\Game\Movement\IMovementSpace.cs(28,50): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Progress\ProgressFormat.cs(34,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
-
-Assets\Shards\Game\Progress\ProgressFormat.cs(37,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Enemies\EnemyFactory.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _nextId.
-
-Assets\Shards\Game\Enemies\EnemyFactory.cs(13,28): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Screenshots\ScreenshotPoints.cs(45,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Points.
-
-Assets\Shards\Game\Screenshots\ScreenshotPoints.cs(47,70): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Enemies\EnemyWatchdog.cs(9,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Colliders.
-
-Assets\Shards\Game\Enemies\EnemyWatchdog.cs(11,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Comic\ComicContent.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _cachedDirectory, _catalog.
-
-Assets\Shards\Game\Comic\ComicContent.cs(24,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Comic\ComicContent.cs(25,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Boot\WatercolorPlaytest.cs(20,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-
-Assets\Shards\Game\Boot\WatercolorPlaytest.cs(39,43): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(34,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Presets, AreaPresets.
-
-Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(36,76): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(56,76): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: OtsStands, OtsYaws, MidStands, MidYaws.
-
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(35,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(45,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(52,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(60,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\ClayLayouts.cs(14,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _templates.
-
-Assets\Shards\Game\Rooms\ClayLayouts.cs(16,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\ClayMound.cs(32,27): warning UAC1001: Field 'Bound' type 'Shards.Core.Combat.CombatUnit' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.7/Documentation/Manual/script-serialization-analyzer.html#uac1001)
-
-Assets\Shards\Game\Rendering\Style\CyberpunkStyles.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _profile.
-
-Assets\Shards\Game\Rendering\Style\CyberpunkStyles.cs(13,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rendering\Style\BlueprintStyles.cs(12,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _profile.
-
-Assets\Shards\Game\Rendering\Style\BlueprintStyles.cs(18,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rendering\Style\WatercolorStyles.cs(12,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _profile.
-
-Assets\Shards\Game\Rendering\Style\WatercolorStyles.cs(25,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Weapons\WeaponPickup.cs(22,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Spawned.
-
-Assets\Shards\Game\Weapons\WeaponPickup.cs(30,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Woodcut\WoodcutStyles.cs(72,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _profile.
-
-Assets\Shards\Game\Rooms\Woodcut\WoodcutStyles.cs(76,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\CrossingLayouts.cs(9,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _templates.
-
-Assets\Shards\Game\Rooms\CrossingLayouts.cs(11,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\DunhuangLayouts.cs(10,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _templates.
-
-Assets\Shards\Game\Rooms\DunhuangLayouts.cs(18,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(20,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Current, PoweredIndicator, UnpoweredIndicator, PlayerRing, EnemyRing, OfflineRing, BurnedRing.
-
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(26,38): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(29,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(30,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(31,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(32,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(33,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(34,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Views\ViewModeProfile.cs(140,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Profiles.
-
-Assets\Shards\Game\Views\ViewModeProfile.cs(142,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\PaperCutLayouts.cs(84,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Plans, SingleLayer.
-
-Assets\Shards\Game\Rooms\PaperCutLayouts.cs(102,71): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\PaperCutLayouts.cs(170,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\PixelLayouts.cs(12,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _cachedDirectory, _templates.
-
-Assets\Shards\Game\Rooms\PixelLayouts.cs(20,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\PixelLayouts.cs(21,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\ImpastoScenery.cs(18,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Wheat, Harbor, Garden.
-
-Assets\Shards\Game\Rooms\ImpastoScenery.cs(39,41): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\ImpastoScenery.cs(53,41): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\ImpastoScenery.cs(67,41): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\RoomBuilder.cs(15,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: PerimeterWallNames.
-
-Assets\Shards\Game\Rooms\RoomBuilder.cs(30,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\RoomStyle.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
-
-Assets\Shards\Game\Rooms\RoomStyle.cs(28,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Ukiyo\UkiyoLayouts.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _cachedDirectory, _templates.
-
-Assets\Shards\Game\Rooms\Ukiyo\UkiyoLayouts.cs(19,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Ukiyo\UkiyoLayouts.cs(20,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(25,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _source, _fixtureSource, _config, Fixtures.
-
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(36,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(37,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(38,40): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(39,73): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\RoomLayout.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
-
-Assets\Shards\Game\Rooms\RoomLayout.cs(41,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassContent.cs(15,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _injected.
-
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassContent.cs(19,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Watercolor\WatercolorScenery.cs(18,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: CubeShape, SphereShape, CylinderShape.
-
-Assets\Shards\Game\Rooms\Watercolor\WatercolorScenery.cs(603,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Watercolor\WatercolorScenery.cs(606,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Game\Rooms\Watercolor\WatercolorScenery.cs(609,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-[814/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Editor.Tests.dll (+pdb)
-Processing assembly Library/Bee/artifacts/1900b0aE.dag/Shards.Editor.Tests.dll, with 153 defines and 311 references
-
-processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
-
-1 processor(s) skipped this assembly
-
-running Unity.Jobs.CodeGen.JobsILPostProcessor
-[815/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Editor.dll (+pdb)
-Processing assembly Library/Bee/artifacts/1900b0aE.dag/Shards.Editor.dll, with 153 defines and 315 references
-
-processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
-
-1 processor(s) skipped this assembly
-
-running Unity.Jobs.CodeGen.JobsILPostProcessor
-[816/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Game.dll (+pdb)
-Processing assembly Library/Bee/artifacts/1900b0aE.dag/Shards.Game.dll, with 155 defines and 308 references
-
-processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
-
-1 processor(s) skipped this assembly
-
-running Unity.Jobs.CodeGen.JobsILPostProcessor
-[821/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Game.pdb
-[822/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Game.dll
+ExitCode: 0 Duration: 1s875ms
+[615/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
 [823/827    1s] Csc Library/Bee/artifacts/1900b0aE.dag/Shards.Tests.dll (+2 others)
 Assets\Shards\Tests\PixelWorldTests.cs(16,32): warning CS0108: 'PixelWorldTests.Planar(Vector3)' hides inherited member 'GameplayTestBase.Planar(Vector3)'. Use the new keyword if hiding was intended.
 
@@ -564,9 +301,35 @@ Assets\Shards\Tests\BlueprintLayoutTests.cs(15,61): warning UAL0013: A type with
 
 Assets\Shards\Tests\BlueprintLayoutTests.cs(22,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 
+Assets\Shards\Tests\ShadowPlayJourneyTests.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
+
+Assets\Shards\Tests\ShadowPlayJourneyTests.cs(28,78): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\PorcelainLayoutTests.cs(16,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseSizes.
+
+Assets\Shards\Tests\PorcelainLayoutTests.cs(25,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\StainedGlassLayoutTests.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: AllIds.
+
+Assets\Shards\Tests\StainedGlassLayoutTests.cs(21,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\UiInputPump.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _update, _always.
+
+Assets\Shards\Tests\UiInputPump.cs(28,35): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\UiInputPump.cs(29,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\SaveRecoveryTests.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
+
+Assets\Shards\Tests\SaveRecoveryTests.cs(39,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
 Assets\Shards\Tests\ChalkboardLayoutTests.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Maps.
 
 Assets\Shards\Tests\ChalkboardLayoutTests.cs(17,120): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\ShadowPlayWorldTests.cs(31,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
+
+Assets\Shards\Tests\ShadowPlayWorldTests.cs(35,96): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 
 Assets\Shards\Tests\BlueprintWorldTests.cs(28,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: ScaledSizes, WallHeights, Themes.
 
@@ -576,41 +339,15 @@ Assets\Shards\Tests\BlueprintWorldTests.cs(37,59): warning UAL0013: A type with 
 
 Assets\Shards\Tests\BlueprintWorldTests.cs(44,80): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 
-Assets\Shards\Tests\StainedGlassLayoutTests.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: AllIds.
+Assets\Shards\Tests\StainedGlassScaleTests.cs(23,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseArena.
 
-Assets\Shards\Tests\StainedGlassLayoutTests.cs(21,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\PorcelainLayoutTests.cs(16,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseSizes.
-
-Assets\Shards\Tests\PorcelainLayoutTests.cs(25,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\StainedGlassScaleTests.cs(37,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 
 Assets\Shards\Tests\JourneyCrossingTests.cs(32,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _storyTable, GlassLocalization.
 
 Assets\Shards\Tests\JourneyCrossingTests.cs(41,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 
 Assets\Shards\Tests\JourneyCrossingTests.cs(47,60): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\UiInputPump.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _update, _always.
-
-Assets\Shards\Tests\UiInputPump.cs(28,35): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\UiInputPump.cs(29,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\ShadowPlayJourneyTests.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
-
-Assets\Shards\Tests\ShadowPlayJourneyTests.cs(28,78): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\StainedGlassScaleTests.cs(23,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseArena.
-
-Assets\Shards\Tests\StainedGlassScaleTests.cs(37,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\ShadowPlayWorldTests.cs(31,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
-
-Assets\Shards\Tests\ShadowPlayWorldTests.cs(35,96): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-
-Assets\Shards\Tests\SaveRecoveryTests.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
-
-Assets\Shards\Tests\SaveRecoveryTests.cs(39,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 
 Assets\Shards\Tests\UiInputPump.cs(63,28): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
 [824/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Tests.dll (+pdb)
@@ -623,128 +360,7 @@ processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.Burst
 running Unity.Jobs.CodeGen.JobsILPostProcessor
 [825/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Tests.pdb
 [826/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Tests.dll
-*** Tundra build success (3.81 seconds), 11 items updated, 827 evaluated
-Assets\Shards\Game\Boot\ClayDemo.cs(36,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Boot\BlueprintPlaytest.cs(63,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Boot\EmbroideryPlaytest.cs(57,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Boot\CyberpunkSandbox.cs(45,24): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
-Assets\Shards\Game\Boot\ImpastoPlaytest.cs(49,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Boot\DunhuangPlaytest.cs(62,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Boot\OrigamiPlaytest.cs(68,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Boot\PixelPlaytest.cs(65,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Boot\PixelPlaytest.cs(104,23): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Boot\WatercolorPlaytest.cs(62,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Boot\StainedGlassTrial.cs(75,24): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
-Assets\Shards\Game\Rooms\PaperCutPlaytest.cs(77,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
-Assets\Shards\Game\Comic\ComicGlyphs.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Strokes.
-Assets\Shards\Game\Comic\ComicGlyphs.cs(34,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Boot\EmbroideryPlaytest.cs(18,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-Assets\Shards\Game\Boot\EmbroideryPlaytest.cs(26,43): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Boot\DunhuangPlaytest.cs(20,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-Assets\Shards\Game\Boot\DunhuangPlaytest.cs(26,41): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Boot\ImpastoPlaytest.cs(18,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-Assets\Shards\Game\Boot\ImpastoPlaytest.cs(25,40): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Comic\EnemySilhouettes.Comic.cs(11,33): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _customBuilders.
-Assets\Shards\Game\Enemies\EnemySilhouettes.cs(46,86): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Characters\PlayableCharacters.cs(29,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Table, _selected.
-Assets\Shards\Game\Characters\PlayableCharacters.cs(40,53): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Characters\PlayableCharacters.cs(46,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Boot\OrigamiPlaytest.cs(20,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-Assets\Shards\Game\Boot\OrigamiPlaytest.cs(29,40): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Boot\BlueprintPlaytest.cs(21,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-Assets\Shards\Game\Boot\BlueprintPlaytest.cs(29,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Comic\ComicStyles.cs(12,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _halftone, _inkFlat, _flatCache.
-Assets\Shards\Game\Comic\ComicStyles.cs(30,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Comic\ComicStyles.cs(31,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Comic\ComicStyles.cs(46,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Input\InputKeyNames.cs(9,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: MouseButtons.
-Assets\Shards\Game\Input\InputKeyNames.cs(16,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Input\InputNames.cs(18,29): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
-Assets\Shards\Game\Input\InputNames.cs(43,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Boot\StainedGlassTrial.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _installed.
-Assets\Shards\Game\Boot\StainedGlassTrial.cs(33,29): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Input\InputNames.cs(51,29): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
-Assets\Shards\Game\Input\InputNames.cs(62,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Movement\IMovementSpace.cs(26,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Instance.
-Assets\Shards\Game\Movement\IMovementSpace.cs(28,50): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Progress\ProgressFormat.cs(34,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
-Assets\Shards\Game\Progress\ProgressFormat.cs(37,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Enemies\EnemyFactory.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _nextId.
-Assets\Shards\Game\Enemies\EnemyFactory.cs(13,28): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Screenshots\ScreenshotPoints.cs(45,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Points.
-Assets\Shards\Game\Screenshots\ScreenshotPoints.cs(47,70): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Enemies\EnemyWatchdog.cs(9,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Colliders.
-Assets\Shards\Game\Enemies\EnemyWatchdog.cs(11,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Comic\ComicContent.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _cachedDirectory, _catalog.
-Assets\Shards\Game\Comic\ComicContent.cs(24,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Comic\ComicContent.cs(25,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Boot\WatercolorPlaytest.cs(20,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _running.
-Assets\Shards\Game\Boot\WatercolorPlaytest.cs(39,43): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(34,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Presets, AreaPresets.
-Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(36,76): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Projectiles\ProjectileVisuals.cs(56,76): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: OtsStands, OtsYaws, MidStands, MidYaws.
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(35,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(45,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(52,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\ChalkboardScreenshotPoint.cs(60,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\ClayLayouts.cs(14,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _templates.
-Assets\Shards\Game\Rooms\ClayLayouts.cs(16,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\ClayMound.cs(32,27): warning UAC1001: Field 'Bound' type 'Shards.Core.Combat.CombatUnit' is skipped by serialization (missing the [Serializable] attribute). Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/6000.7/Documentation/Manual/script-serialization-analyzer.html#uac1001)
-Assets\Shards\Game\Rendering\Style\CyberpunkStyles.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _profile.
-Assets\Shards\Game\Rendering\Style\CyberpunkStyles.cs(13,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rendering\Style\BlueprintStyles.cs(12,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _profile.
-Assets\Shards\Game\Rendering\Style\BlueprintStyles.cs(18,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rendering\Style\WatercolorStyles.cs(12,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _profile.
-Assets\Shards\Game\Rendering\Style\WatercolorStyles.cs(25,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Weapons\WeaponPickup.cs(22,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Spawned.
-Assets\Shards\Game\Weapons\WeaponPickup.cs(30,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Woodcut\WoodcutStyles.cs(72,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _profile.
-Assets\Shards\Game\Rooms\Woodcut\WoodcutStyles.cs(76,42): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\CrossingLayouts.cs(9,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _templates.
-Assets\Shards\Game\Rooms\CrossingLayouts.cs(11,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\DunhuangLayouts.cs(10,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _templates.
-Assets\Shards\Game\Rooms\DunhuangLayouts.cs(18,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(20,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Current, PoweredIndicator, UnpoweredIndicator, PlayerRing, EnemyRing, OfflineRing, BurnedRing.
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(26,38): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(29,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(30,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(31,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(32,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(33,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Cyberpunk\CyberpunkWorld.cs(34,34): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Views\ViewModeProfile.cs(140,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Profiles.
-Assets\Shards\Game\Views\ViewModeProfile.cs(142,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\PaperCutLayouts.cs(84,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Plans, SingleLayer.
-Assets\Shards\Game\Rooms\PaperCutLayouts.cs(102,71): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\PaperCutLayouts.cs(170,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\PixelLayouts.cs(12,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _cachedDirectory, _templates.
-Assets\Shards\Game\Rooms\PixelLayouts.cs(20,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\PixelLayouts.cs(21,49): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\ImpastoScenery.cs(18,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Wheat, Harbor, Garden.
-Assets\Shards\Game\Rooms\ImpastoScenery.cs(39,41): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\ImpastoScenery.cs(53,41): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\ImpastoScenery.cs(67,41): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\RoomBuilder.cs(15,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: PerimeterWallNames.
-Assets\Shards\Game\Rooms\RoomBuilder.cs(30,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\RoomStyle.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
-Assets\Shards\Game\Rooms\RoomStyle.cs(28,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Ukiyo\UkiyoLayouts.cs(11,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _cachedDirectory, _templates.
-Assets\Shards\Game\Rooms\Ukiyo\UkiyoLayouts.cs(19,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Ukiyo\UkiyoLayouts.cs(20,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(25,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _source, _fixtureSource, _config, Fixtures.
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(36,44): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(37,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(38,40): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassLayouts.cs(39,73): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\RoomLayout.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: All.
-Assets\Shards\Game\Rooms\RoomLayout.cs(41,54): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassContent.cs(15,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _injected.
-Assets\Shards\Game\Rooms\StainedGlass\StainedGlassContent.cs(19,58): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Watercolor\WatercolorScenery.cs(18,27): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: CubeShape, SphereShape, CylinderShape.
-Assets\Shards\Game\Rooms\Watercolor\WatercolorScenery.cs(603,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Watercolor\WatercolorScenery.cs(606,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Game\Rooms\Watercolor\WatercolorScenery.cs(609,39): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+*** Tundra build success (1.85 seconds), 5 items updated, 827 evaluated
 Assets\Shards\Tests\PixelWorldTests.cs(16,32): warning CS0108: 'PixelWorldTests.Planar(Vector3)' hides inherited member 'GameplayTestBase.Planar(Vector3)'. Use the new keyword if hiding was intended.
 Assets\Shards\Tests\ClayWorldTests.cs(169,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
 Assets\Shards\Tests\ClayWorldTests.cs(169,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
@@ -768,34 +384,33 @@ Assets\Shards\Tests\TestUserDataFixture.cs(18,27): warning UAL0013: A type with 
 Assets\Shards\Tests\BlueprintLayoutTests.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: RawSizes, WallHeights.
 Assets\Shards\Tests\BlueprintLayoutTests.cs(15,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 Assets\Shards\Tests\BlueprintLayoutTests.cs(22,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\ShadowPlayJourneyTests.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
+Assets\Shards\Tests\ShadowPlayJourneyTests.cs(28,78): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\PorcelainLayoutTests.cs(16,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseSizes.
+Assets\Shards\Tests\PorcelainLayoutTests.cs(25,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\StainedGlassLayoutTests.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: AllIds.
+Assets\Shards\Tests\StainedGlassLayoutTests.cs(21,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\UiInputPump.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _update, _always.
+Assets\Shards\Tests\UiInputPump.cs(28,35): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\UiInputPump.cs(29,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\SaveRecoveryTests.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
+Assets\Shards\Tests\SaveRecoveryTests.cs(39,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 Assets\Shards\Tests\ChalkboardLayoutTests.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Maps.
 Assets\Shards\Tests\ChalkboardLayoutTests.cs(17,120): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\ShadowPlayWorldTests.cs(31,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
+Assets\Shards\Tests\ShadowPlayWorldTests.cs(35,96): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 Assets\Shards\Tests\BlueprintWorldTests.cs(28,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: ScaledSizes, WallHeights, Themes.
 Assets\Shards\Tests\BlueprintWorldTests.cs(30,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 Assets\Shards\Tests\BlueprintWorldTests.cs(37,59): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 Assets\Shards\Tests\BlueprintWorldTests.cs(44,80): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\StainedGlassLayoutTests.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: AllIds.
-Assets\Shards\Tests\StainedGlassLayoutTests.cs(21,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\PorcelainLayoutTests.cs(16,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseSizes.
-Assets\Shards\Tests\PorcelainLayoutTests.cs(25,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\StainedGlassScaleTests.cs(23,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseArena.
+Assets\Shards\Tests\StainedGlassScaleTests.cs(37,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 Assets\Shards\Tests\JourneyCrossingTests.cs(32,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _storyTable, GlassLocalization.
 Assets\Shards\Tests\JourneyCrossingTests.cs(41,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 Assets\Shards\Tests\JourneyCrossingTests.cs(47,60): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\UiInputPump.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _update, _always.
-Assets\Shards\Tests\UiInputPump.cs(28,35): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\UiInputPump.cs(29,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\ShadowPlayJourneyTests.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
-Assets\Shards\Tests\ShadowPlayJourneyTests.cs(28,78): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\StainedGlassScaleTests.cs(23,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: BaseArena.
-Assets\Shards\Tests\StainedGlassScaleTests.cs(37,61): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\ShadowPlayWorldTests.cs(31,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Templates.
-Assets\Shards\Tests\ShadowPlayWorldTests.cs(35,96): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
-Assets\Shards\Tests\SaveRecoveryTests.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
-Assets\Shards\Tests\SaveRecoveryTests.cs(39,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
 Assets\Shards\Tests\UiInputPump.cs(63,28): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
-AssetDatabase: script compilation time: 4.184946s
+AssetDatabase: script compilation time: 2.186801s
 Begin MonoManager ReloadAssembly
-Total cache size 266116611
 Symbol file LoadedFromMemory is not a mono symbol file
 Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
 Out-of-process importers: 'AudioImporter' will import out-of-process when Parallel Import is enabled
@@ -828,124 +443,124 @@ ADB: OOP importers: queue 1700 composition: VideoClipImporter (only the named im
 'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
 'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
 'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
-Refreshing native plugins compatible for Editor in 16.28 ms, found 0 plugins.
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.834 seconds
-Domain Reload Profiling: 2273ms
-	BeginReloadAssembly (308ms)
+- Finished resetting the current domain, in  0.790 seconds
+Domain Reload Profiling: 1572ms
+	BeginReloadAssembly (278ms)
 		DisableScriptedObjects (11ms)
-		CreateAndSetChildDomain (155ms)
+		CreateAndSetChildDomain (141ms)
 	RebuildCommonClasses (6ms)
-	RebuildNativeTypeToScriptingClass (8ms)
+	RebuildNativeTypeToScriptingClass (9ms)
 	initialDomainReloadingComplete (55ms)
-	LoadAllAssembliesAndSetupDomain (1060ms)
-		LoadAssemblies (830ms)
-		TypeCache.Refresh (87ms)
-			TypeCache.ScanAssembly (71ms)
-		AnalyzeDomain (38ms)
-			BuildScriptInfoCaches (35ms)
-	FinalizeReload (834ms)
+	LoadAllAssembliesAndSetupDomain (433ms)
+		LoadAssemblies (220ms)
+		TypeCache.Refresh (79ms)
+			TypeCache.ScanAssembly (70ms)
+		AnalyzeDomain (33ms)
+			BuildScriptInfoCaches (30ms)
+	FinalizeReload (791ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (81ms)
-			ProcessInitializeOnLoadAttributes (163ms)
-			ProcessInitializeOnLoadMethodAttributes (36ms)
+			BeforeProcessingInitializeOnLoad (75ms)
+			ProcessInitializeOnLoadAttributes (155ms)
+			ProcessInitializeOnLoadMethodAttributes (52ms)
 			AfterProcessingInitializeOnLoad (4ms)
 		AwakeInstancesAfterBackupRestoration (15ms)
-	Serialization: 251ms
-		Read: 220ms, 9648115 bytes
-		Write: 30ms, 161791 bytes
+	Serialization: 209ms
+		Read: 181ms, 9647935 bytes
+		Write: 28ms, 161791 bytes
 Starting new worker id: 0 with log in C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-9eddcc6b/game/Logs/AssetImportWorkerHW0.log
 
-Asset Pipeline Refresh (id=d1206f1349a12a04b82d128893a0bbde): Total: 7.315 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=c7fc9c3f814daaf40844b451c5afe393): Total: 4.185 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
-		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=1508 ms
-		Asset DB Callback time: managed=132 ms, native=11 ms
-		Scripting: domain reloads=1, domain reload time=1475 ms, compile time=4187 ms, other=0 ms
-		Serialization: total=259.547 ms / 9758.4 KB (read=222.631 ms / 9567.3 KB, write=36.916 ms / 191.0 KB)
+		Imports: total=38 (actual=0, local cache=38, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1076 ms
+		Asset DB Callback time: managed=95 ms, native=10 ms
+		Scripting: domain reloads=1, domain reload time=814 ms, compile time=2188 ms, other=0 ms
+		Serialization: total=218.462 ms / 9848.8 KB (read=183.101 ms / 9657.6 KB, write=35.361 ms / 191.1 KB)
 		Project Asset Count: scripts=1097, non-scripts=2200
-		Asset File Changes: new=0, changed=2, moved=0, deleted=0
+		Asset File Changes: new=0, changed=3, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 9.996ms
-	ApplyChangesToAssetFolders: 0.576ms
-	Scan: 195.401ms
-	Collect global state as custom dependencies: 14.655ms
-	OnSourceAssetsModified: 0.638ms
-	CategorizeScriptCompilationAssets: 13.769ms
-	ProcessAssetsWithTransientArtifactChanges: 43.086ms
-	CategorizeAssets: 243.764ms
-	CompileScripts: 4186.593ms
-	ImportOutOfDateAssets: 862.674ms (853.074ms without children)
-		UnloadImportedAssets: 0.782ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.629ms
-		ImportSchedulerStart: 8.148ms
-	PostProcessAllAssets: 134.003ms
-		VCAutoAddAssetPostprocess 0.857ms
-		XRBuildSystem.XRAssetImported 0.089ms
-		MonoPostProcessAllAssets: 132.478ms
-			AssetPostprocessor.OnPostprocessAllAssets 44.822ms
-			StyleCatalogPostProcessor.OnPostprocessAllAssets 41.548ms
-			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 13.939ms
-			SyncVS.PostprocessSyncProject 8.781ms
-			BuilderAssetPostprocessor.OnPostprocessAllAssets 4.011ms
-			AssetChangedListener.OnPostprocessAllAssets 1.214ms
-			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.136ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.125ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.992ms
-			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.917ms
-			MaterialPostprocessor.OnPostprocessAllAssets 0.608ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.485ms
-			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.420ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.386ms
-			AssetEvents.OnPostprocessAllAssets 0.356ms
-			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.339ms
-			AudioMixerPostprocessor.OnPostprocessAllAssets 0.296ms
-			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.258ms
-			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.248ms
-			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.244ms
-			TextAssetPostProcessor.OnPostprocessAllAssets 0.237ms
-			PostProcessor.OnPostprocessAllAssets 0.222ms
-			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.209ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.202ms
-			Postprocessor.OnPostprocessAllAssets 0.186ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.166ms
-			CinemachineSettings.OnPostprocessAllAssets 0.164ms
-			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.163ms
-			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.139ms
-			DomainReloadProcessor.OnPostprocessAllAssets 0.130ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.125ms
-			ConfigAssetsTracker.OnPostprocessAllAssets 0.124ms
-			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.111ms
-			SpeedTreePostProcessor.OnPostprocessAllAssets 0.103ms
-			ThemePostprocessor.OnPostprocessAllAssets 0.102ms
-			SamplePostprocessor.OnPostprocessAllAssets 0.080ms
-			AudioContainerPostProcessor.OnPostprocessAllAssets 0.076ms
-			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.072ms
-	PostAssetChangesProfiler: 1.364ms
-	UnloadStreamsBegin: 1.005ms
-	PersistCurrentRevisions: 0.078ms
-	GenerateScriptTypeHashes: 1.104ms
-	GenerateScriptTypeSerializationHashes: 2.077ms
-	Untracked: 1582.330ms
+	InvokePackagesCallback: 8.951ms
+	ApplyChangesToAssetFolders: 0.608ms
+	Scan: 63.326ms
+	Collect global state as custom dependencies: 13.549ms
+	OnSourceAssetsModified: 0.437ms
+	CategorizeScriptCompilationAssets: 18.431ms
+	ProcessAssetsWithTransientArtifactChanges: 39.937ms
+	CategorizeAssets: 33.020ms
+	CompileScripts: 2188.284ms
+	ImportOutOfDateAssets: 800.506ms (793.054ms without children)
+		UnloadImportedAssets: 0.795ms
+		ReloadImportedAssets: 1.429ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.366ms
+		ImportSchedulerStart: 4.828ms
+	PostProcessAllAssets: 96.891ms
+		VCAutoAddAssetPostprocess 0.858ms
+		XRBuildSystem.XRAssetImported 0.083ms
+		MonoPostProcessAllAssets: 95.547ms
+			AssetPostprocessor.OnPostprocessAllAssets 40.893ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 14.113ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 7.591ms
+			SyncVS.PostprocessSyncProject 6.666ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 6.495ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.551ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.360ms
+			AssetChangedListener.OnPostprocessAllAssets 1.263ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.106ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.848ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.476ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.451ms
+			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.425ms
+			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.404ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.378ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.271ms
+			PostProcessor.OnPostprocessAllAssets 0.237ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.236ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.235ms
+			Postprocessor.OnPostprocessAllAssets 0.233ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.220ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.219ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.216ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.206ms
+			AssetEvents.OnPostprocessAllAssets 0.186ms
+			CinemachineSettings.OnPostprocessAllAssets 0.179ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.177ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.166ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.158ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.130ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.129ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.111ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.110ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.103ms
+			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.096ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.084ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.082ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.069ms
+	PostAssetChangesProfiler: 0.853ms
+	UnloadStreamsBegin: 1.034ms
+	PersistCurrentRevisions: 0.228ms
+	GenerateScriptTypeHashes: 0.949ms
+	GenerateScriptTypeSerializationHashes: 1.864ms
+	Untracked: 915.501ms
 
 Application.AssetDatabase Initial Refresh End
 Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
 Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
-Scanning for USB devices : 2.313ms
+Scanning for USB devices : 2.410ms
 Initializing Unity extensions:
 Unloading 73 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4725 unused Assets / (6.4 MB). Loaded Objects now: 5742.
-Memory consumption went from 383.8 MB to 377.4 MB.
-Total: 7.756700 ms (FindLiveObjects: 0.397900 ms CreateObjectMapping: 0.130000 ms MarkObjects: 4.842700 ms  DeleteObjects: 2.242900 ms)
+Unloading 4725 unused Assets / (6.6 MB). Loaded Objects now: 5742.
+Memory consumption went from 382.7 MB to 376.1 MB.
+Total: 8.231600 ms (FindLiveObjects: 0.395600 ms CreateObjectMapping: 0.144500 ms MarkObjects: 4.578500 ms  DeleteObjects: 2.963100 ms)
 
-Serialization during EditorStartup: 309.59 ms / 23301.5 KB (read 272.68 ms / 23110.5 KB, write 36.92 ms / 191.0 KB)
-	DomainReload: 284.19 ms / 13144.8 KB (read 253.83 ms / 12986.8 KB, write 30.36 ms / 158.0 KB)
+Serialization during EditorStartup: 272.30 ms / 23392.0 KB (read 236.94 ms / 23200.9 KB, write 35.36 ms / 191.1 KB)
+	DomainReload: 244.39 ms / 13144.6 KB (read 216.14 ms / 12986.6 KB, write 28.26 ms / 158.0 KB)
 Worker ready: AssetImportWorkerHW0 0
 Batchmode quit successfully invoked - shutting down!
 Curl error 42: Callback aborted
@@ -957,6 +572,7 @@ Input Polling Thread exited.
 Input System module state changed to: Shutdown.
 [Licensing::IpcConnector] LicenseClient-sqing-notifications channel disconnected successfully.
 [Licensing::IpcConnector] LicenseClient-sqing channel disconnected successfully.
+Shut down.
 Lingering sessions upon destruction of worker manager
 Unity Data Store service was successfully shut down
 UDS shutting down local client system
@@ -964,13 +580,13 @@ Shut down UDS service system complete
 AcceleratorClientConnectionCallback - disconnected - :0
 Cleanup mono
 CodeReloadManager destroyed
-abort_threads: Failed aborting id: 00000000000016C8, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000009A24, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 00000000000024D8, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000008FAC, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 00000000000016C8, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000009A24, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 00000000000024D8, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000008FAC, mono_thread_manage will ignore it
 
 debugger-agent: Unable to listen on 3572
 Exiting batchmode successfully now!

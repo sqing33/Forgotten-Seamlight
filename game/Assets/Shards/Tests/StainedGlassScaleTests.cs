@@ -196,6 +196,61 @@ namespace Shards.Tests
         }
 
         [UnityTest]
+        public IEnumerator Scenery_GrowsFromScale1ToScale5_WithoutFixedCap()
+        {
+            SpawnPlayer();
+            const string id = "glass.ots.combat.rose-nave";
+            int baseInlays, baseCandelabra, basePiers, baseLancets, baseBanners, baseTotal;
+            try
+            {
+                // 先按未放大基准构建一次,拿到 ×1 真实布景数量作为独立对照。
+                StainedGlassLayouts.Configure(new RoomBuildConfig { Scale = new RoomScaleConfig { Factor = 1f } });
+                var baseLayout = StainedGlassLayouts.LayoutOf(id);
+                Assert.That(baseLayout.ScaleFactor, Is.EqualTo(1f), "基准对照房应未放大");
+                using (var room = BuildGlassRoom(id, Vector3.zero))
+                {
+                    Bootstrap.Enemies.BindRoom(room);
+                    using var world = new StainedGlassWorld(Bootstrap, room, 7);
+                    var scenery = world.Scenery;
+                    baseInlays = scenery.FloorInlayCount;
+                    baseCandelabra = scenery.CandelabraCount;
+                    basePiers = scenery.PierCount;
+                    baseLancets = scenery.WallLancetCount;
+                    baseBanners = scenery.BannerCount;
+                    baseTotal = scenery.TotalDecorCount;
+                    Assert.That(baseTotal, Is.GreaterThan(0), "×1 基准房应有本世界布景");
+                    world.Dispose();
+                    Bootstrap.Enemies.Clear();
+                }
+            }
+            finally
+            {
+                StainedGlassLayouts.Configure(Bootstrap.Tuning.Rooms);
+            }
+
+            var scaledLayout = StainedGlassLayouts.LayoutOf(id);
+            Assert.That(scaledLayout.ScaleFactor, Is.EqualTo(Factor));
+            using (var room = BuildGlassRoom(id, Vector3.right * 220f))
+            {
+                Bootstrap.Enemies.BindRoom(room);
+                using var world = new StainedGlassWorld(Bootstrap, room, 7);
+                var scenery = world.Scenery;
+                Assert.That(scenery.FloorInlayCount, Is.GreaterThanOrEqualTo(baseInlays * 20), "面积布景地面嵌片随面积 ×25 增长(至少 20 倍)");
+                Assert.That(scenery.CandelabraCount, Is.GreaterThanOrEqualTo(baseCandelabra * 20), "面积布景烛台随面积 ×25 增长(至少 20 倍)");
+                Assert.That(scenery.PierCount, Is.GreaterThanOrEqualTo(basePiers * 4), "周长布景石柱随周长 ×5 增长(至少 4 倍)");
+                Assert.That(scenery.WallLancetCount, Is.GreaterThanOrEqualTo(baseLancets * 2), "周长布景墙彩窗随周长 ×5 增长(至少 2 倍)");
+                Assert.That(scenery.BannerCount, Is.GreaterThanOrEqualTo(baseBanners * 4), "周长布景旗帜随周长 ×5 增长(至少 4 倍)");
+                Assert.That(scenery.TotalDecorCount, Is.GreaterThanOrEqualTo(baseTotal * 10), "×5 总布景数量应显著高于 ×1 基准(至少 10 倍)");
+                Debug.Log($"[Shards][Glass][Scale] growth template={id} x1(inlays={baseInlays},candles={baseCandelabra},piers={basePiers},lancets={baseLancets},banners={baseBanners},total={baseTotal}) " +
+                          $"x5(inlays={scenery.FloorInlayCount},candles={scenery.CandelabraCount},piers={scenery.PierCount},lancets={scenery.WallLancetCount},banners={scenery.BannerCount},total={scenery.TotalDecorCount})");
+                world.Dispose();
+                Bootstrap.Enemies.Clear();
+            }
+
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator LanternAndChoirLighting_FollowRoomScale()
         {
             SpawnPlayer();
