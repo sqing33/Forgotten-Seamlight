@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Shards.Game.Boot;
 using Shards.Game.Enemies;
 using Shards.Game.Player;
 using Shards.Game.Screenshots;
@@ -12,13 +13,24 @@ namespace Shards.Game.Rooms
 {
     /// <summary>
     /// 【开发工具,不是游戏内容】敦煌截图点。主点走真实越肩视角:放玩家、建 DunhuangWorld
-    /// (飘带灵挂上专属外观、敦煌天空接管),等一只飘带灵起手把贴地预警带进画面,再用游戏内相机出图;
-    /// 不覆盖 clearFlags,天空盒如实入画。cloudseats 点用低角度近景对准最高的起跳云座,
-    /// 让云座与飘带在画面里占主体。id 是 dunhuang.&lt;短名&gt;[.cloudseats]。
+    /// (飘带灵挂上专属外观、敦煌天空接管),机位按无遮挡视线检测选在出口门内并朝门站,
+    /// 等一只在画面内、不被房间几何遮挡的飘带灵起手,把贴地预警带进画面,再用游戏内相机出图;
+    /// 不覆盖 clearFlags,天空盒如实入画。入口侧点用手动吊臂机位选在入口门内,保证朱砂柱与金梁三条视线无遮挡;
+    /// cloudseats 点用低角度近景对准最高的起跳云座,让云座与飘带在画面里占主体。
+    /// id 是 dunhuang.&lt;短名&gt;[.cloudseats|.entry]。
     /// </summary>
     public sealed class DunhuangScreenshotPoint : IScreenshotPoint
     {
         private const float FieldOfView = 45f;
+
+        // 主视角优先站 18m 净视线位,被平台/掩体挡住时依次试侧移、缩短距离并换出口门位。
+        private static readonly float[] MainStandDistances = { 18f, 17f, 16f, 15f, 14f, 13f, 12f, 11f, 10f };
+        private static readonly float[] MainLaterals = { 0f, 1f, -1f, 1.5f, -1.5f, 2f, -2f };
+
+        // 入口侧机位优先门内 6m 居中,被掩体挡住时依次试侧移与高度。
+        private static readonly float[] EntryDistances = { 6f, 5.5f, 5f, 6.5f, 7f, 4.5f, 8f, 10f, 12f };
+        private static readonly float[] EntryLaterals = { 0f, 1.2f, -1.2f, 2.2f, -2.2f, 3f, -3f };
+        private static readonly float[] EntryHeights = { 2.8f, 3.2f, 2.4f, 3.6f };
 
         private readonly string _templateId;
         private readonly string _shotId;
@@ -38,8 +50,8 @@ namespace Shards.Game.Rooms
         public string Description => _cloudSeats
             ? $"敦煌 {_templateId}:起跳云座与飘带的低角度近景。"
             : _entry
-                ? $"敦煌 {_templateId}:入口侧越肩视角(入口标记入画、起手预警不被角色挡、敦煌天空)。"
-                : $"敦煌 {_templateId}:真实越肩视角(玩家、起手预警、敦煌天空)。";
+                ? $"敦煌 {_templateId}:入口侧机位(入口朱砂柱与金梁入画、敦煌天空)。"
+                : $"敦煌 {_templateId}:真实越肩视角(玩家、起手预警、出口门标记与敦煌天空)。";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -93,7 +105,7 @@ namespace Shards.Game.Rooms
             }
 
             // 出入口标记与试玩入口同一套:入口朱砂金梁、出口石青白梁,实拍里可辨。
-            Boot.DunhuangPlaytest.BuildDoorMarkers(room, new List<Material>());
+            DunhuangPlaytest.BuildDoorMarkers(room, new List<Material>());
 
             var camera = context.Camera;
             camera.orthographic = false;
@@ -104,48 +116,27 @@ namespace Shards.Game.Rooms
 
             if (!_cloudSeats)
             {
-                // 入口侧机位不挂越肩 rig(rig 每帧夺回相机),相机在循环里手动吊;主视角照挂。
-                if (!_entry)
+                if (_entry)
+                {
+                    if (!PickEntryCamera(room, player, out var entryDoor, out var entryInward, out var entryCamera, out var entryStand))
+                    {
+                        throw new InvalidOperationException($"敦煌 {_templateId}: 找不到能同时看清入口双柱与金梁的无遮挡机位。");
+                    }
+
+                    camera.transform.SetPositionAndRotation(entryCamera, Quaternion.LookRotation(entryDoor + Vector3.up * 1.9f - entryCamera));
+                    Debug.Log($"[Shards][Dunhuang][Shot] id={_shotId} mode=entry door={entryDoor} inward={entryInward} stand={entryStand} camera={entryCamera}");
+                }
+                else
                 {
                     boot.Views.Enter(ViewModeId.OverTheShoulder, room.CreateViewContext(player));
-                }
-
-                // 主视角站到门内 18m 净视线位朝门站;入口侧机位再沿门侧横移 2.2m,让起手预警不被角色挡。
-                foreach (var door in room.Doors)
-                {
-                    if (_entry ? door.Role != RoomDoorRole.Entry : door.Role == RoomDoorRole.Entry)
+                    if (!PickMainSpot(boot, room, out var exitDoor, out var exitInward, out var stand))
                     {
-                        continue;
-                    }
-
-                    var inward = door.Inward;
-                    inward.y = 0f;
-                    if (inward.sqrMagnitude < 0.01f)
-                    {
-                        // 个别门位的 Inward 没填,用房间中心推一个朝内方向,机位不致退回出生点。
-                        inward = room.Bounds.center - door.Position;
-                        inward.y = 0f;
-                        if (inward.sqrMagnitude < 0.01f)
-                        {
-                            continue;
-                        }
-                    }
-
-                    inward.Normalize();
-                    var stand = door.Position + inward * 18f + Vector3.up * 0.1f;
-                    if (_entry)
-                    {
-                        // 入口侧机位:相机悬在门内 14m 侧移 2.2m 处直对入口标记中心,
-                        // 角色退到相机背后,起手预警不被角色挡;入口柱梁稳定入画。
-                        var side = Vector3.Cross(inward, Vector3.up).normalized;
-                        var camPos = door.Position + inward * 14f + side * 2.2f + Vector3.up * 3.2f;
-                        camera.transform.SetPositionAndRotation(camPos, Quaternion.LookRotation(door.Position + Vector3.up * 2.2f - camPos));
-                        stand += side * 2.2f;
+                        throw new InvalidOperationException($"敦煌 {_templateId}: 找不到同时让玩家、预警与出口门标记都无遮挡的主视角站位。");
                     }
 
                     player.Teleport(stand);
-                    player.SnapFacing(-inward);
-                    break;
+                    player.SnapFacing(-exitInward);
+                    Debug.Log($"[Shards][Dunhuang][Shot] id={_shotId} mode=main door={exitDoor} inward={exitInward} stand={stand}");
                 }
 
                 var settle = Time.time + 1.2f;
@@ -154,12 +145,19 @@ namespace Shards.Game.Rooms
                     yield return null;
                 }
 
-                // 等一只飘带灵起手,贴地预警入画后再等半拍,取起手中段。
-                var deadline = Time.time + 12f;
+                if (_entry)
+                {
+                    yield break;
+                }
+
+                // 等一只在画面内且未被掩体挡住的飘带灵起手,贴地预警入画后再等半拍,取起手中段。
+                var deadline = Time.time + 20f;
+                var found = false;
                 while (Time.time < deadline)
                 {
-                    if (actors.Any(actor => actor != null && actor.CurrentWarning != null))
+                    if (actors.Any(actor => HasVisibleWarning(camera, room, actor)))
                     {
+                        found = true;
                         var midWindup = Time.time + 0.3f;
                         while (Time.time < midWindup)
                         {
@@ -172,6 +170,7 @@ namespace Shards.Game.Rooms
                     yield return null;
                 }
 
+                Debug.Log($"[Shards][Dunhuang][Shot] id={_shotId} warning_found={found} camera_after_settle={camera.transform.position} forward={camera.transform.forward}");
                 yield break;
             }
 
@@ -194,6 +193,180 @@ namespace Shards.Game.Rooms
             {
                 yield return null;
             }
+        }
+
+        private static bool PickMainSpot(GameBootstrap boot, Room room, out Vector3 doorPosition, out Vector3 inward, out Vector3 stand)
+        {
+            foreach (var door in room.Doors)
+            {
+                if (door.Role == RoomDoorRole.Entry) continue;
+                var dir = InwardOf(room, door);
+                if (dir == Vector3.zero) continue;
+                var lateralDir = Vector3.Cross(Vector3.up, dir).normalized;
+                foreach (var distance in MainStandDistances)
+                {
+                    foreach (var lateral in MainLaterals)
+                    {
+                        var candidate = door.Position + dir * distance + lateralDir * lateral + Vector3.up * 0.1f;
+                        if (!HorizontallyInside(room.Bounds, candidate)) continue;
+                        if (OverlapsRoom(room, candidate + Vector3.up * 0.6f, 0.15f)) continue;
+
+                        var facing = -dir;
+                        var yaw = Mathf.Atan2(facing.x, facing.z) * Mathf.Rad2Deg;
+                        var cameraPosition = ApproxShoulderCamera(boot, candidate, yaw);
+                        if (!HorizontallyInside(room.Bounds, cameraPosition)) continue;
+                        if (OverlapsRoom(room, cameraPosition, 0.2f)) continue;
+
+                        // 玩家躯干与头部、出口双柱与白梁都要从机位看得见。
+                        if (BlockedByRoom(room, cameraPosition, candidate + Vector3.up * 1.4f)) continue;
+                        if (BlockedByRoom(room, cameraPosition, candidate + Vector3.up * 2.0f)) continue;
+                        if (DoorMarkerPoints(door, dir).Any(point => BlockedByRoom(room, cameraPosition, point))) continue;
+
+                        doorPosition = door.Position;
+                        inward = dir;
+                        stand = candidate;
+                        return true;
+                    }
+                }
+            }
+
+            doorPosition = Vector3.zero;
+            inward = Vector3.right;
+            stand = Vector3.zero;
+            return false;
+        }
+
+        private static bool PickEntryCamera(Room room, PlayerCharacter player, out Vector3 doorPosition, out Vector3 inward,
+            out Vector3 cameraPosition, out Vector3 stand)
+        {
+            foreach (var door in room.Doors)
+            {
+                if (door.Role != RoomDoorRole.Entry) continue;
+                var dir = InwardOf(room, door);
+                if (dir == Vector3.zero) continue;
+                var side = Vector3.Cross(dir, Vector3.up).normalized;
+                var markerPoints = DoorMarkerPoints(door, dir).ToList();
+                var lookAt = door.Position + Vector3.up * 1.9f;
+
+                foreach (var lateral in EntryLaterals)
+                {
+                    foreach (var distance in EntryDistances)
+                    {
+                        foreach (var height in EntryHeights)
+                        {
+                            var camera = door.Position + dir * distance + side * lateral + Vector3.up * height;
+                            if (!HorizontallyInside(room.Bounds, camera)) continue;
+                            if (OverlapsRoom(room, camera, 0.2f)) continue;
+                            if (BlockedByRoom(room, camera, lookAt)) continue;
+                            if (markerPoints.Any(point => BlockedByRoom(room, camera, point))) continue;
+
+                            doorPosition = door.Position;
+                            inward = dir;
+                            cameraPosition = camera;
+                            stand = door.Position + dir * (distance + 5f) + side * lateral + Vector3.up * 0.1f;
+                            player.Teleport(stand);
+                            player.SnapFacing(-dir);
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            doorPosition = Vector3.zero;
+            inward = Vector3.right;
+            cameraPosition = Vector3.zero;
+            stand = Vector3.zero;
+            return false;
+        }
+
+        private static Vector3 InwardOf(Room room, RoomDoorSocket door)
+        {
+            var inward = door.Inward;
+            inward.y = 0f;
+            if (inward.sqrMagnitude < 0.01f)
+            {
+                inward = room.Bounds.center - door.Position;
+                inward.y = 0f;
+            }
+
+            return inward.sqrMagnitude < 0.01f ? Vector3.zero : inward.normalized;
+        }
+
+        private static Vector3 ApproxShoulderCamera(GameBootstrap boot, Vector3 stand, float yawDegrees)
+        {
+            var config = boot.Tuning.Views.OverShoulder;
+            var pivot = stand + Vector3.up * config.PivotHeight;
+            var heading = Quaternion.Euler(0f, yawDegrees, 0f);
+            var shoulder = config.ShoulderOffset;
+            shoulder.x = Mathf.Lerp(-shoulder.x, shoulder.x, config.CameraSide);
+            var rotation = Quaternion.Euler(config.DefaultPitch, yawDegrees, 0f);
+            return pivot + heading * shoulder + rotation * new Vector3(0f, config.VerticalArmLength, 0f)
+                - rotation * Vector3.forward * config.CameraDistance;
+        }
+
+        private static IEnumerable<Vector3> DoorMarkerPoints(RoomDoorSocket door, Vector3 inward)
+        {
+            var side = Vector3.Cross(inward, Vector3.up).normalized;
+            yield return door.Position + side * 1.7f + Vector3.up * 1.7f;
+            yield return door.Position - side * 1.7f + Vector3.up * 1.7f;
+            yield return door.Position + Vector3.up * 3.55f;
+            yield return door.Position + side * 1.7f + Vector3.up * 3.55f;
+            yield return door.Position - side * 1.7f + Vector3.up * 3.55f;
+        }
+
+        private static bool HorizontallyInside(Bounds bounds, Vector3 point)
+        {
+            var flat = new Vector3(point.x, bounds.center.y, point.z);
+            return bounds.Contains(flat);
+        }
+
+        private static bool BlockedByRoom(Room room, Vector3 from, Vector3 to)
+        {
+            var delta = to - from;
+            // 门标记贴在围墙内侧面上,视线终点离墙留 0.3m,避免把目标本身的墙面当成遮挡。
+            var distance = delta.magnitude - 0.3f;
+            if (distance < 0.01f) return false;
+            var hits = Physics.RaycastAll(from, delta.normalized, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            foreach (var hit in hits)
+            {
+                if (hit.collider != null && BelongsToRoom(room, hit.collider)) return true;
+            }
+
+            return false;
+        }
+
+        private static bool OverlapsRoom(Room room, Vector3 center, float radius)
+        {
+            var hits = Physics.OverlapSphere(center, radius, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            foreach (var hit in hits)
+            {
+                if (hit != null && BelongsToRoom(room, hit)) return true;
+            }
+
+            return false;
+        }
+
+        private static bool BelongsToRoom(Room room, Collider collider)
+        {
+            var root = room.Root;
+            return root != null && (collider.transform == root || collider.transform.IsChildOf(root));
+        }
+
+        private static bool HasVisibleWarning(Camera camera, Room room, EnemyActor actor)
+        {
+            if (actor == null || actor.IsDead || actor.CurrentWarning == null || actor.CurrentWarning.IsFinished) return false;
+            var center = actor.Center;
+            var view = camera.WorldToViewportPoint(center);
+            if (view.z <= 0.5f || view.x < 0.08f || view.x > 0.92f || view.y < 0.05f || view.y > 0.9f) return false;
+            if (BlockedByRoom(room, camera.transform.position, center)) return false;
+            var mark = actor.CurrentWarning.Mark;
+            if (mark != null)
+            {
+                var markView = camera.WorldToViewportPoint(mark.transform.position);
+                if (markView.z <= 0.5f || markView.x < -0.05f || markView.x > 1.05f || markView.y < -0.05f || markView.y > 1.05f) return false;
+            }
+
+            return true;
         }
     }
 }

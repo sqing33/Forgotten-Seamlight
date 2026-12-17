@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using Shards.Core.Combat;
 using Shards.Core.Data;
-using Shards.Core.Localization;
 using Shards.Core.Narrative;
 using Shards.Core.Run;
 using Shards.Core.Trading;
@@ -562,16 +561,25 @@ namespace Shards.Game.Flow
             if (Live) _menus.Hint(entry.Profile.Id, entry.FirstTimeThisRun);
         }
 
+        /// <summary>规则横幅的唯一解析入口:剪纸整句 / 水墨世界 crossing.ink / 田园场域规则 /
+        /// 其余新增世界按 WorldId + ".rule.name" 取值并 HasKey 兜底,缺键回退场域规则,不显示键名。
+        /// 语义与 main 的 WorldRuleBanner(RoomPlan) 一致;public 供定向用例直接走生产入口。</summary>
+        public string WorldRuleBanner(RoomPlan plan)
+        {
+            if (plan.WorldId == "world.papercut") return T("journey.field.rule.papercut");
+            if (plan.WorldId == "world.ink") return T("crossing.ink");
+            if (plan.WorldId == "world.pastoral") return T("journey.field.rule");
+            var key = plan.WorldId + ".rule.name";
+            if (!string.IsNullOrEmpty(plan.WorldId) && _boot.Localizer.HasKey(key)) return T(key);
+            return T(_ink == null ? "journey.field.rule" : "crossing.ink");
+        }
+
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var rule = _boot.Localizer.Get(plan.WorldId == "world.papercut"
-                ? "journey.field.rule.papercut"
-                : _ink == null ? "journey.field.rule" : "crossing.ink");
+            var rule = WorldRuleBanner(plan);
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
-            // 四档统一入口:与上方表达式同源,缺键回退场域规则,不显示键名。
-            rule = ResolveRuleText(_boot.Localizer, plan.WorldId, _ink != null, plan.Step);
             _menus.Banner(rule, 3.5f);
             RuleShown?.Invoke(plan);
             _boot.Flow.TransitionTo(FlowStateId.RoomSealEntrance);
@@ -1033,29 +1041,6 @@ namespace Shards.Game.Flow
             if (!_finished && Run != null) Retire();
             _menuAudio?.Dispose();
             _menus.Dispose();
-        }
-
-        /// <summary>规则横幅四档:剪纸整句 / 水墨世界 crossing.ink(Step 3/6 追加句)/ 田园场域规则 /
-        /// 其余新增世界按 WorldId 取规则名,缺键回退场域规则,不显示键名。</summary>
-        public static string ResolveRuleText(Localizer loc, string worldId, bool ink, int step)
-        {
-            string rule;
-            if (worldId == "world.papercut")
-                rule = loc.Get("journey.field.rule.papercut");
-            else if (ink)
-                rule = loc.Get("crossing.ink");
-            else if (worldId == "world.pastoral")
-                rule = loc.Get("journey.field.rule");
-            else
-            {
-                var key = worldId + ".rule.name";
-                rule = loc.HasKey(key) ? loc.Get(key) : loc.Get("journey.field.rule");
-            }
-
-            if (ink && (step == 3 || step == 6))
-                rule += "\n" + loc.Get(step == 3 ? "crossing.line" : "crossing.retrace");
-
-            return rule;
         }
     }
 }
