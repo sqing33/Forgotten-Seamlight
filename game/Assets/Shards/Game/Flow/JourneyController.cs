@@ -765,6 +765,7 @@ namespace Shards.Game.Flow
                     var next = Room.CreateViewContext(Player);
                     context.RoomBounds = next.RoomBounds;
                     context.FloorHeight = next.FloorHeight;
+                    context.RoomScale = next.RoomScale;
                     Player.Teleport(Room.PlayerSpawn);
                     Player.SnapFacing(Quaternion.Euler(0, Room.PlayerSpawnYaw, 0) * Vector3.forward);
                     _sites = new RiftSites(_boot, Room);

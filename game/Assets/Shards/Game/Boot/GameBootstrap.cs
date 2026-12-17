@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using Shards.Core.Data;
 using Shards.Core.Localization;
 using Shards.Game.Audio;
@@ -167,6 +168,19 @@ namespace Shards.Game.Boot
                 Debug.LogWarning($"[Shards] 敦煌敌人表有 {dunhuangIssues.Count} 条校验问题,仍按原样装载。");
 
             Tuning = new GameTuning();
+            // 面积缩放原型对照用：-shardsRoomScale 1 关闭放大，缺省沿用配置里的比例。
+            var scaleText = LaunchOptions.GetValue(Environment.GetCommandLineArgs(), "-shardsRoomScale");
+            if (!string.IsNullOrEmpty(scaleText))
+            {
+                if (float.TryParse(scaleText, NumberStyles.Float, CultureInfo.InvariantCulture, out var roomScale) && roomScale > 0f)
+                {
+                    Tuning.Rooms.Scale.Factor = roomScale;
+                }
+                else
+                {
+                    Debug.LogWarning($"[Shards] 忽略无效的 -shardsRoomScale 值: {scaleText}");
+                }
+            }
 
             // 房间模板与其余内容数据一样在启动时读出并校验(design.md D4、D12)。
             try
@@ -241,6 +255,10 @@ namespace Shards.Game.Boot
             else if (LaunchOptions.HasFlag(Environment.GetCommandLineArgs(), "-shardsStress"))
             {
                 PastoralStress.Install(this);
+            }
+            else if (LaunchOptions.HasFlag(Environment.GetCommandLineArgs(), RoomScalePrototype.Argument))
+            {
+                RoomScalePrototype.Install(this);
             }
             else if (LaunchOptions.HasFlag(Environment.GetCommandLineArgs(), "-shardsComic"))
             {

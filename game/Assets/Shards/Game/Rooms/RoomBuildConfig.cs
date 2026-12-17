@@ -25,6 +25,9 @@ namespace Shards.Game.Rooms
         /// <summary>门位前的站立点离边界多远:玩家进房后出现的位置、检查门是否可达的位置。</summary>
         public float DoorStandOff = 1.8f;
 
+        /// <summary>房间长宽缩放配置；默认只放大果园原型，其余模板保持 1。</summary>
+        public RoomScaleConfig Scale { get; set; } = new RoomScaleConfig();
+
         public RoomNavigationConfig Navigation { get; set; } = new RoomNavigationConfig();
 
         public RoomRuleConfig Rules { get; set; } = new RoomRuleConfig();

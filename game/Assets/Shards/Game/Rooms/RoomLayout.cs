@@ -94,6 +94,9 @@ namespace Shards.Game.Rooms
         /// </summary>
         public Vector3 RewardSpot;
 
+        /// <summary>读入后由 <see cref="RoomLayoutScale"/> 写入的长宽比例；未放大的模板为 1。</summary>
+        public float ScaleFactor = 1f;
+
         /// <summary>数据文件的位置描述(报错用)。</summary>
         public string SourceName => RoomLayoutFiles.FileOf(Id);
     }

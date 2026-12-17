@@ -246,15 +246,16 @@ namespace Shards.Tests
             var room = Build(Bootstrap.RoomTemplates.Find(RoomTestSupport.SampleTemplateId));
             yield return null;
 
+            // 果园模板按长宽 ×5 放大：水平坐标与掩体/平台尺寸同步放大，高度不变。
             var cases = new (string Name, Vector3 Point, float MaxDistance)[]
             {
                 ("掉到回收平面以下", new Vector3(5f, room.FallPlaneHeight - 10f, -8f), 1f),
-                ("在围墙之外", new Vector3(40f, 0f, 30f), 4f),
-                ("卡在矮墙里", new Vector3(-9f, 0.5f, -5f), 2f),
-                ("卡在粗树桩里", new Vector3(13f, 1f, 5f), 3f),
-                ("卡在平台里面", new Vector3(0f, 0.5f, 3f), 2.5f),
-                ("站在掩体顶上", new Vector3(-9f, 1.2f, -5f), 2f),
-                ("本来就合法", new Vector3(10f, 0f, -10f), 0.05f),
+                ("在围墙之外", new Vector3(200f, 0f, 200f), 4f),
+                ("卡在矮墙里", new Vector3(-34f, 0.5f, -25f), 3f),
+                ("卡在粗树桩里", new Vector3(61f, 1f, 25f), 3f),
+                ("卡在平台里面", new Vector3(0f, 0.5f, 19f), 2.5f),
+                ("站在掩体顶上", new Vector3(-34f, 1.2f, -25f), 3f),
+                ("本来就合法", new Vector3(50f, 0f, -50f), 0.05f),
             };
 
             foreach (var (name, point, maxDistance) in cases)
@@ -275,8 +276,8 @@ namespace Shards.Tests
 
             Assert.That(room.IsOutOfBounds(new Vector3(0f, room.FallPlaneHeight - 0.1f, 0f)), Is.True, "低于回收平面算出界。");
             Assert.That(room.IsOutOfBounds(new Vector3(0f, room.FallPlaneHeight + 0.1f, 0f)), Is.False);
-            Assert.That(room.IsOutOfBounds(new Vector3(19f, 1f, 0f)), Is.True, "翻到围墙外面算出界。");
-            Assert.That(room.IsOutOfBounds(new Vector3(17.5f, 1f, 13.5f)), Is.False);
+            Assert.That(room.IsOutOfBounds(new Vector3(95f, 1f, 0f)), Is.True, "翻到围墙外面算出界。");
+            Assert.That(room.IsOutOfBounds(new Vector3(87.5f, 1f, 67.5f)), Is.False);
         }
 
         [UnityTest]
@@ -365,17 +366,18 @@ namespace Shards.Tests
             Assert.That(player.Position.y, Is.EqualTo(room.FloorHeight).Within(0.05f));
             Assert.That(room.IsOutOfBounds(player.Position), Is.False);
 
-            // 把角色放到西侧坡道脚下,面朝东(镜头也朝东),按住前进:应当沿坡道走上 1 米高的平台。
-            player.Motor.Teleport(new Vector3(-10.5f, room.FloorHeight, 3f));
+            // 把角色放到西侧坡道脚下,面朝东(镜头也朝东),按住前进:应当沿 ×5 后的坡道走上 1 米高的平台。
+            // 西侧坡道低端约在 x=-45,平台西缘在 x=-25;从坡道前约 1.5 米出发,以 6 米/秒走完约 21.5 米。
+            player.Motor.Teleport(new Vector3(-46.5f, room.FloorHeight, 15f));
             Bootstrap.Views.SetLook(90f, 10f);
             yield return null;
             Press(Keyboard.wKey);
-            yield return WaitGameSeconds(1.6f);
+            yield return WaitGameSeconds(4.6f);
             Release(Keyboard.wKey);
             yield return WaitGameSeconds(0.3f);
 
             Assert.That(player.Position.y, Is.EqualTo(room.FloorHeight + 1f).Within(0.05f), $"角色应当走上了平台,实际位置 {player.Position}。");
-            Assert.That(player.Position.x, Is.GreaterThan(-5f), "角色应当已经过了坡道的高端。");
+            Assert.That(player.Position.x, Is.GreaterThan(-25f), "角色应当已经过了坡道的高端。");
             Assert.That(player.Motor.IsGrounded, Is.True);
         }
 

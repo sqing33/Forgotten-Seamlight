@@ -15,7 +15,7 @@ namespace Shards.Game.Views
     /// <summary>一次瞄准解算的输入。</summary>
     public readonly struct AimContext
     {
-        public AimContext(Camera camera, Vector2 pointerPosition, Vector3 origin, Vector3 fallbackDirection, Transform ignore, AimConfig config)
+        public AimContext(Camera camera, Vector2 pointerPosition, Vector3 origin, Vector3 fallbackDirection, Transform ignore, AimConfig config, float roomScale = 1f)
         {
             Camera = camera;
             PointerPosition = pointerPosition;
@@ -23,6 +23,7 @@ namespace Shards.Game.Views
             FallbackDirection = fallbackDirection;
             Ignore = ignore;
             Config = config;
+            RoomScale = roomScale;
         }
 
         public Camera Camera { get; }
@@ -40,6 +41,9 @@ namespace Shards.Game.Views
         public Transform Ignore { get; }
 
         public AimConfig Config { get; }
+
+        /// <summary>当前房间的长宽缩放比例；瞄准最远距离按它放大。</summary>
+        public float RoomScale { get; }
     }
 
     /// <summary>
@@ -68,7 +72,7 @@ namespace Shards.Game.Views
             // 从与出手位置齐平的地方开始找:镜头与角色之间的东西(越肩时角色身后的墙)不是瞄准目标。
             var skip = Mathf.Max(0f, Vector3.Dot(context.Origin - ray.origin, ray.direction));
             var start = ray.origin + ray.direction * skip;
-            var maxDistance = context.Config.MaxDistance;
+            var maxDistance = context.Config.MaxDistanceFor(context.RoomScale);
             var target = start + ray.direction * maxDistance;
 
             var count = Physics.RaycastNonAlloc(start, ray.direction, _hits, maxDistance, context.Config.Layers, QueryTriggerInteraction.Ignore);

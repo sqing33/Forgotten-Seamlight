@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="29" result="Passed" total="29" passed="29" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 08:35:46Z" end-time="2026-12-17 08:36:11Z" duration="24.5929123">
+  <test-suite type="TestSuite" id="1716" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="598" result="Passed" start-time="2026-12-17 08:35:46Z" end-time="2026-12-17 08:36:11Z" duration="24.592912" total="29" passed="29" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1717" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="598" result="Passed" start-time="2026-12-17 08:35:46Z" end-time="2026-12-17 08:36:11Z" duration="24.582301" total="29" passed="29" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34236" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2427" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="598" result="Passed" start-time="2026-12-17 08:35:46Z" end-time="2026-12-17 08:36:11Z" duration="24.571730" total="29" passed="29" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2428" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="598" result="Passed" start-time="2026-12-17 08:35:46Z" end-time="2026-12-17 08:36:11Z" duration="24.565674" total="29" passed="29" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2040" name="OverShoulderViewTests" fullname="Shards.Tests.OverShoulderViewTests" classname="Shards.Tests.OverShoulderViewTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 08:35:46Z" end-time="2026-12-17 08:35:49Z" duration="3.252332" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2043" name="OverTheShoulder_AimTargetsWhatTheScreenCenterPointsAt" fullname="Shards.Tests.OverShoulderViewTests.OverTheShoulder_AimTargetsWhatTheScreenCenterPointsAt" methodname="OverTheShoulder_AimTargetsWhatTheScreenCenterPointsAt" classname="Shards.Tests.OverShoulderViewTests" runstate="Runnable" seed="586697722" result="Passed" start-time="2026-12-17 08:35:46Z" end-time="2026-12-17 08:35:48Z" duration="1.455500" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2042" name="OverTheShoulder_BackAgainstTheWall_CameraMovesInFrontOfIt_AndThePlayerStaysVisible" fullname="Shards.Tests.OverShoulderViewTests.OverTheShoulder_BackAgainstTheWall_CameraMovesInFrontOfIt_AndThePlayerStaysVisible" methodname="OverTheShoulder_BackAgainstTheWall_CameraMovesInFrontOfIt_AndThePlayerStaysVisible" classname="Shards.Tests.OverShoulderViewTests" runstate="Runnable" seed="317197711" result="Passed" start-time="2026-12-17 08:35:48Z" end-time="2026-12-17 08:35:48Z" duration="0.620507" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 背靠墙:理想镜头位置 z=-17.63,墙面 z=-15.00,避让后镜头 z=-14.80。
+[Shards][Test] 背靠墙:角色占画面的 6.6%(没有被墙遮住的部分)。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2041" name="OverTheShoulder_CameraStaysBehindTheShoulder_AndTurnsWithTheMouse" fullname="Shards.Tests.OverShoulderViewTests.OverTheShoulder_CameraStaysBehindTheShoulder_AndTurnsWithTheMouse" methodname="OverTheShoulder_CameraStaysBehindTheShoulder_AndTurnsWithTheMouse" classname="Shards.Tests.OverShoulderViewTests" runstate="Runnable" seed="2086750350" result="Passed" start-time="2026-12-17 08:35:48Z" end-time="2026-12-17 08:35:49Z" duration="0.605646" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2044" name="OverTheShoulder_ForwardKey_MovesTheCharacterTheWayTheCameraFaces" fullname="Shards.Tests.OverShoulderViewTests.OverTheShoulder_ForwardKey_MovesTheCharacterTheWayTheCameraFaces" methodname="OverTheShoulder_ForwardKey_MovesTheCharacterTheWayTheCameraFaces" classname="Shards.Tests.OverShoulderViewTests" runstate="Runnable" seed="510807818" result="Passed" start-time="2026-12-17 08:35:49Z" end-time="2026-12-17 08:35:49Z" duration="0.561411" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2188" name="RoomBuilderTests" fullname="Shards.Tests.RoomBuilderTests" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-17 08:35:49Z" end-time="2026-12-17 08:35:56Z" duration="6.083254" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2192" name="BuildThenDispose_Repeatedly_LeavesNoObjectsMaterialsMeshesOrNavMeshDataBehind" fullname="Shards.Tests.RoomBuilderTests.BuildThenDispose_Repeatedly_LeavesNoObjectsMaterialsMeshesOrNavMeshDataBehind" methodname="BuildThenDispose_Repeatedly_LeavesNoObjectsMaterialsMeshesOrNavMeshDataBehind" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1273414870" result="Passed" start-time="2026-12-17 08:35:49Z" end-time="2026-12-17 08:35:50Z" duration="0.854801" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2193" name="Dispose_Twice_IsHarmless_AndQueriesAfterDisposeAreRejected" fullname="Shards.Tests.RoomBuilderTests.Dispose_Twice_IsHarmless_AndQueriesAfterDisposeAreRejected" methodname="Dispose_Twice_IsHarmless_AndQueriesAfterDisposeAreRejected" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="650096180" result="Passed" start-time="2026-12-17 08:35:50Z" end-time="2026-12-17 08:35:51Z" duration="0.541156" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2194" name="FallenOrEmbeddedCharacter_NearestValidPosition_IsLegalGroundNearby" fullname="Shards.Tests.RoomBuilderTests.FallenOrEmbeddedCharacter_NearestValidPosition_IsLegalGroundNearby" methodname="FallenOrEmbeddedCharacter_NearestValidPosition_IsLegalGroundNearby" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1705007289" result="Passed" start-time="2026-12-17 08:35:51Z" end-time="2026-12-17 08:35:51Z" duration="0.558608" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2198" name="PlayerSpawnedAtTheRoomSpawn_StandsOnTheFloor_AndCanWalkUpTheRampOntoThePlatform" fullname="Shards.Tests.RoomBuilderTests.PlayerSpawnedAtTheRoomSpawn_StandsOnTheFloor_AndCanWalkUpTheRampOntoThePlatform" methodname="PlayerSpawnedAtTheRoomSpawn_StandsOnTheFloor_AndCanWalkUpTheRampOntoThePlatform" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="432796588" result="Passed" start-time="2026-12-17 08:35:51Z" end-time="2026-12-17 08:35:52Z" duration="0.713585" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2191" name="Room_EverythingLivesUnderOneRoot_AndStyleSlotsComeFromTheSeam" fullname="Shards.Tests.RoomBuilderTests.Room_EverythingLivesUnderOneRoot_AndStyleSlotsComeFromTheSeam" methodname="Room_EverythingLivesUnderOneRoot_AndStyleSlotsComeFromTheSeam" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1963964919" result="Passed" start-time="2026-12-17 08:35:52Z" end-time="2026-12-17 08:35:53Z" duration="0.514375" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 房间 pastoral.ots.combat.orchard:风格档案没有材质槽 "platform",用平涂占位材质代替。
+[Shards] 房间 pastoral.ots.combat.orchard:风格档案没有材质槽 "prop",用平涂占位材质代替。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2190" name="Room_ExposesBoundsFloorFallPlaneSpawnsDoorsPropsAndReward_AtTheRequestedOrigin" fullname="Shards.Tests.RoomBuilderTests.Room_ExposesBoundsFloorFallPlaneSpawnsDoorsPropsAndReward_AtTheRequestedOrigin" methodname="Room_ExposesBoundsFloorFallPlaneSpawnsDoorsPropsAndReward_AtTheRequestedOrigin" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1858812103" result="Passed" start-time="2026-12-17 08:35:53Z" end-time="2026-12-17 08:35:53Z" duration="0.521162" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2189" name="SampleTemplate_BuildsAndPassesValidation_WithBuildPlusBakeFarBelowTheThreeSecondRoomChangeLimit" fullname="Shards.Tests.RoomBuilderTests.SampleTemplate_BuildsAndPassesValidation_WithBuildPlusBakeFarBelowTheThreeSecondRoomChangeLimit" methodname="SampleTemplate_BuildsAndPassesValidation_WithBuildPlusBakeFarBelowTheThreeSecondRoomChangeLimit" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1018684399" result="Passed" start-time="2026-12-17 08:35:53Z" end-time="2026-12-17 08:35:54Z" duration="0.788815" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][RoomBuild] template=pastoral.ots.combat.orchard objects=25 cold_total_ms=45.3 cold_geometry_ms=31.7 cold_navmesh_ms=13.5 warm_avg_total_ms=41.7 warm_max_total_ms=47.1 warm_avg_geometry_ms=29.4 warm_avg_navmesh_ms=12.2 limit_ms=3000
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2197" name="Validation_DoorBlockedByAWall_IsReportedAsUnreachable" fullname="Shards.Tests.RoomBuilderTests.Validation_DoorBlockedByAWall_IsReportedAsUnreachable" methodname="Validation_DoorBlockedByAWall_IsReportedAsUnreachable" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1205392182" result="Passed" start-time="2026-12-17 08:35:54Z" end-time="2026-12-17 08:35:54Z" duration="0.510517" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2196" name="Validation_EnemySpawnOnAPlatformWithNoRamp_IsReportedAsUnreachable" fullname="Shards.Tests.RoomBuilderTests.Validation_EnemySpawnOnAPlatformWithNoRamp_IsReportedAsUnreachable" methodname="Validation_EnemySpawnOnAPlatformWithNoRamp_IsReportedAsUnreachable" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="1220002342" result="Passed" start-time="2026-12-17 08:35:54Z" end-time="2026-12-17 08:35:55Z" duration="0.528013" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2195" name="Validation_EnemySpawnSealedOffFromThePlayer_IsReportedAsUnreachable" fullname="Shards.Tests.RoomBuilderTests.Validation_EnemySpawnSealedOffFromThePlayer_IsReportedAsUnreachable" methodname="Validation_EnemySpawnSealedOffFromThePlayer_IsReportedAsUnreachable" classname="Shards.Tests.RoomBuilderTests" runstate="Runnable" seed="573824772" result="Passed" start-time="2026-12-17 08:35:55Z" end-time="2026-12-17 08:35:56Z" duration="0.549794" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2230" name="RoomScalePrototypeTests" fullname="Shards.Tests.RoomScalePrototypeTests" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 08:35:56Z" end-time="2026-12-17 08:36:02Z" duration="6.685838" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2232" name="ScaledOrchard_BuildsAndPassesNavigationValidation_WithScaledGeometry" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledOrchard_BuildsAndPassesNavigationValidation_WithScaledGeometry" methodname="ScaledOrchard_BuildsAndPassesNavigationValidation_WithScaledGeometry" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="913286146" result="Passed" start-time="2026-12-17 08:35:56Z" end-time="2026-12-17 08:35:56Z" duration="0.561946" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][RoomScale] template=pastoral.ots.combat.orchard scale=5 bounds=(180.00, 6.00, 140.00) objects=25 total_ms=42.1 geometry_ms=28.8 navmesh_ms=13.3
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2231" name="ScaledOrchard_LayoutGeometryAndValidation_ScaleOnlyThatTemplate" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledOrchard_LayoutGeometryAndValidation_ScaleOnlyThatTemplate" methodname="ScaledOrchard_LayoutGeometryAndValidation_ScaleOnlyThatTemplate" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="116506943" result="Passed" start-time="2026-12-17 08:35:56Z" end-time="2026-12-17 08:35:57Z" duration="0.517946" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2234" name="ScaledOrchard_RealJourney_FirstRoomEntersClearsAndTransitions" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledOrchard_RealJourney_FirstRoomEntersClearsAndTransitions" methodname="ScaledOrchard_RealJourney_FirstRoomEntersClearsAndTransitions" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="423117042" result="Passed" start-time="2026-12-17 08:35:57Z" end-time="2026-12-17 08:36:02Z" duration="5.082543" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="180000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=4 input=full god=True
+[Shards] Run seed=4
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=926A856960C74730 layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Relic power=100 seed=3B5532C650BA71B3 [Combat budget=56 cost=56 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.charger, enemy.shooter, enemy.charger]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=384.2
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.5145 pause=0.0000 travel=0.2345 wall=0.7489
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Relic power=100 seed=3B5532C650BA71B3 [Combat budget=56 cost=56 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.charger, enemy.shooter, enemy.charger] layout=pastoral.ots.combat.orchard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=97.1
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=3B5532C650BA71B3 wave=1/2 | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(-70.00, 0.00, 50.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(-68.70, 0.00, 50.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(-71.30, 0.00, 50.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(-70.00, 0.00, 51.30)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=3B5532C650BA71B3 wave=2/2 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(70.00, 0.00, 50.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-70.00, 0.00, -10.00) | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(70.00, 0.00, -10.00)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.sewing_kit:Common,relic.frost_heart:Rare,relic.tailwind_charm:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.comic×OverShoulder room.comic.ots.a reward=Boon power=100 seed=95D7C0AD89CF0601 [Combat budget=61.27059 cost=58 hp×1.056389 dmg×1.028195 | enemy.shooter, enemy.shooter | enemy.comic_halftone, enemy.charger, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.comic×FirstPerson room.comic.fp.b reward=Heal power=100 seed=43393642ED97DAAD [Combat budget=61.27059 cost=60 hp×1.021176 dmg×1.010588 | enemy.comic_heavypunch, enemy.comic_heavypunch, enemy.shooter | enemy.comic_halftone, enemy.charger]
+[Shards] Door 2: #2/2 L1 Combat world.ukiyo×OverShoulder room.ukiyo.shoulder.b reward=Mod power=100 seed=4FF65E5376AADB8F [Combat budget=61.27059 cost=60 hp×1.021176 dmg×1.010588 | enemy.ukiyo.crestlet, enemy.chaser, enemy.ukiyo.crestlet | enemy.chaser, enemy.ukiyo.reefback, enemy.ukiyo.crestlet, enemy.chaser]
+[Shards] Timing room=1 layout=room.pastoral.shoulder.b fight=2.3528 choice=0.0243 transition=0.0941 pause=0.0000 travel=1.2436 wall=3.7148
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.comic×OverShoulder room.comic.ots.a reward=Boon power=100 seed=95D7C0AD89CF0601 [Combat budget=61.27059 cost=58 hp×1.056389 dmg×1.028195 | enemy.shooter, enemy.shooter | enemy.comic_halftone, enemy.charger, enemy.chaser] layout=comic.ots.combat.newsstand
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=48.6
+[Shards][RoomScale] real-flow orchard scale=5 clear_game_seconds=43.05 transition_game_seconds=27.97 next=comic.ots.combat.newsstand
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="2233" name="ScaledRoom_AppliesSameFactorToViewClipAimConstants_AndUnscaledKeepsBase" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledRoom_AppliesSameFactorToViewClipAimConstants_AndUnscaledKeepsBase" methodname="ScaledRoom_AppliesSameFactorToViewClipAimConstants_AndUnscaledKeepsBase" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="928290042" result="Passed" start-time="2026-12-17 08:36:02Z" end-time="2026-12-17 08:36:02Z" duration="0.521787" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2235" name="RoomSceneryTests" fullname="Shards.Tests.RoomSceneryTests" classname="Shards.Tests.RoomSceneryTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-17 08:36:02Z" end-time="2026-12-17 08:36:04Z" duration="2.252109" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2236" name="Catalog_EntersEachRoomWithGameplayCamera" fullname="Shards.Tests.RoomSceneryTests.Catalog_EntersEachRoomWithGameplayCamera" methodname="Catalog_EntersEachRoomWithGameplayCamera" classname="Shards.Tests.RoomSceneryTests" runstate="Runnable" seed="837809711" result="Passed" start-time="2026-12-17 08:36:02Z" end-time="2026-12-17 08:36:04Z" duration="2.250759" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2237" name="RoomTemplateCatalogTests" fullname="Shards.Tests.RoomTemplateCatalogTests" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 08:36:04Z" end-time="2026-12-17 08:36:08Z" duration="3.329768" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2241" name="EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit" fullname="Shards.Tests.RoomTemplateCatalogTests.EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit" methodname="EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="648427285" result="Passed" start-time="2026-12-17 08:36:04Z" end-time="2026-12-17 08:36:06Z" duration="1.135352" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2240" name="EveryTemplate_BuildsAndPassesNavigationValidation" fullname="Shards.Tests.RoomTemplateCatalogTests.EveryTemplate_BuildsAndPassesNavigationValidation" methodname="EveryTemplate_BuildsAndPassesNavigationValidation" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="1430481539" result="Passed" start-time="2026-12-17 08:36:06Z" end-time="2026-12-17 08:36:06Z" duration="0.708526" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2239" name="EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec" fullname="Shards.Tests.RoomTemplateCatalogTests.EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec" methodname="EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="62254517" result="Passed" start-time="2026-12-17 08:36:06Z" end-time="2026-12-17 08:36:07Z" duration="0.495552" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2242" name="SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts" fullname="Shards.Tests.RoomTemplateCatalogTests.SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts" methodname="SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="1201624062" result="Passed" start-time="2026-12-17 08:36:07Z" end-time="2026-12-17 08:36:07Z" duration="0.500454" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2238" name="TemplateIndex_ListsExactlyTheRegisteredTemplates" fullname="Shards.Tests.RoomTemplateCatalogTests.TemplateIndex_ListsExactlyTheRegisteredTemplates" methodname="TemplateIndex_ListsExactlyTheRegisteredTemplates" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="611320632" result="Passed" start-time="2026-12-17 08:36:07Z" end-time="2026-12-17 08:36:08Z" duration="0.487686" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2331" name="TopDown2DViewTests" fullname="Shards.Tests.TopDown2DViewTests" classname="Shards.Tests.TopDown2DViewTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 08:36:08Z" end-time="2026-12-17 08:36:11Z" duration="2.947391" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2335" name="TopDown2D_CameraIsOrthographicFromAbove_FollowsThePlayer_AndStaysInsideTheRoom" fullname="Shards.Tests.TopDown2DViewTests.TopDown2D_CameraIsOrthographicFromAbove_FollowsThePlayer_AndStaysInsideTheRoom" methodname="TopDown2D_CameraIsOrthographicFromAbove_FollowsThePlayer_AndStaysInsideTheRoom" classname="Shards.Tests.TopDown2DViewTests" runstate="Runnable" seed="1946817705" result="Passed" start-time="2026-12-17 08:36:08Z" end-time="2026-12-17 08:36:08Z" duration="0.577768" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2336" name="TopDown2D_EntitiesAndProjectilesStayOnThePlane" fullname="Shards.Tests.TopDown2DViewTests.TopDown2D_EntitiesAndProjectilesStayOnThePlane" methodname="TopDown2D_EntitiesAndProjectilesStayOnThePlane" classname="Shards.Tests.TopDown2DViewTests" runstate="Runnable" seed="1553565395" result="Passed" start-time="2026-12-17 08:36:08Z" end-time="2026-12-17 08:36:09Z" duration="0.588566" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2334" name="TopDown2D_PointerAt30DegreesUpRight_AimsAndFiresInThatDirection" fullname="Shards.Tests.TopDown2DViewTests.TopDown2D_PointerAt30DegreesUpRight_AimsAndFiresInThatDirection" methodname="TopDown2D_PointerAt30DegreesUpRight_AimsAndFiresInThatDirection" classname="Shards.Tests.TopDown2DViewTests" runstate="Runnable" seed="1960294454" result="Passed" start-time="2026-12-17 08:36:09Z" end-time="2026-12-17 08:36:10Z" duration="0.589885" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2333" name="TopDown2D_PressingJump_DoesNotJumpOrTriggerAnythingElse" fullname="Shards.Tests.TopDown2DViewTests.TopDown2D_PressingJump_DoesNotJumpOrTriggerAnythingElse" methodname="TopDown2D_PressingJump_DoesNotJumpOrTriggerAnythingElse" classname="Shards.Tests.TopDown2DViewTests" runstate="Runnable" seed="1985400436" result="Passed" start-time="2026-12-17 08:36:10Z" end-time="2026-12-17 08:36:10Z" duration="0.566554" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2332" name="TopDown2D_PressingUp_MovesTheCharacterTowardsTheTopOfTheScreen" fullname="Shards.Tests.TopDown2DViewTests.TopDown2D_PressingUp_MovesTheCharacterTowardsTheTopOfTheScreen" methodname="TopDown2D_PressingUp_MovesTheCharacterTowardsTheTopOfTheScreen" classname="Shards.Tests.TopDown2DViewTests" runstate="Runnable" seed="1623885402" result="Passed" start-time="2026-12-17 08:36:10Z" end-time="2026-12-17 08:36:11Z" duration="0.621642" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -60,6 +60,9 @@ namespace Shards.Game.Views
 
         /// <summary>房间地面的高度:有活动平面的档位把一切锁在这个高度上。</summary>
         public float FloorHeight { get; set; }
+
+        /// <summary>房间长宽缩放比例；放大房间的视野、镜头高度、裁剪面与瞄准距离按它放大，未放大为 1。</summary>
+        public float RoomScale { get; set; } = 1f;
     }
 
     /// <summary>镜头装置启用时拿到的全部依赖。</summary>
@@ -76,6 +79,8 @@ namespace Shards.Game.Views
         public Bounds RoomBounds { get; set; }
 
         public float FloorHeight { get; set; }
+
+        public float RoomScale { get; set; } = 1f;
 
         public ViewModeConfig Config { get; set; }
 
