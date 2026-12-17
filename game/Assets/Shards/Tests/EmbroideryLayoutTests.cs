@@ -103,8 +103,10 @@ namespace Shards.Tests
             Assert.That(config.Scale.Factor, Is.EqualTo(5f));
             foreach (var id in Templates)
             {
-                Assert.That(config.Scale.FactorFor(id), Is.EqualTo(5f), id + " 应列在比例白名单里");
+                Assert.That(config.Scale.FactorFor(id), Is.EqualTo(5f), id + " 应按统一比例 ×5 放大");
             }
+            Assert.That(config.Scale.FactorFor("pastoral.ots.combat.orchard"), Is.EqualTo(5f),
+                "核心层不再维护白名单，任何模板都按同一比例放大");
 
             var source = LoadCatalog(config.Scale);
             var layouts = new Dictionary<string, RoomLayout>();

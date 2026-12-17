@@ -79,6 +79,7 @@ namespace Shards.Game.Rooms
         private System.Random _random;
         private string _kind = string.Empty;
         private bool _disposed;
+        private readonly RoomLayout _layout;
 
         /// <summary>已撒出的装饰件数(测试用来核对按面积/周长增长)。</summary>
         public int DecorationCount { get; private set; }
@@ -92,6 +93,9 @@ namespace Shards.Game.Rooms
         /// <summary>中场布景件数(按面积铺开,不截断)。</summary>
         public int InteriorPieceCount { get; private set; }
 
+        /// <summary>复用核心层中场簇摆出的装饰件数。</summary>
+        public int ClusterDressingCount { get; private set; }
+
         /// <summary>地面散布线轴的数量(按面积铺开,不截断)。</summary>
         public int SpoolCount { get; private set; }
 
@@ -104,9 +108,10 @@ namespace Shards.Game.Rooms
         /// <summary>每张织纹贴图覆盖的米数。</summary>
         public static float ThreadTileSize => ThreadTileMeters;
 
-        public EmbroideryScenery(Room room)
+        public EmbroideryScenery(Room room, RoomLayout layout = null)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
+            _layout = layout;
             var seed = StableSeed(room.TemplateId);
             _random = new System.Random(seed);
             _kind = room.TemplateId ?? string.Empty;
@@ -145,11 +150,16 @@ namespace Shards.Game.Rooms
 
         // ---- 几何材质接管 ----
 
+        private static float ScaleOf(Room room) => room != null && room.ScaleFactor > 1f ? room.ScaleFactor : 1f;
+
         private void DressGeometry(Room room, Vector3 size)
         {
-            // 地面：织纹张数 = 实际边长 / 每张覆盖米数；放大后仍是同一线格密度。
-            var tilesX = Mathf.Max(1f, Mathf.Round(size.x / ThreadTileMeters));
-            var tilesZ = Mathf.Max(1f, Mathf.Round(size.z / ThreadTileMeters));
+            // 地面：基础织纹张数按房间水平比例放大(核心层换算口径)，×5 后仍是同一线格密度。
+            var scale = ScaleOf(room);
+            var baseTilesX = Mathf.Max(1f, Mathf.Round(size.x / (ThreadTileMeters * scale)));
+            var baseTilesZ = Mathf.Max(1f, Mathf.Round(size.z / (ThreadTileMeters * scale)));
+            var tilesX = RoomScaleDensity.TextureTiles(baseTilesX, scale);
+            var tilesZ = RoomScaleDensity.TextureTiles(baseTilesZ, scale);
             GroundTiling = new Vector2(tilesX, tilesZ);
             DressGroup(room, RoomBuilder.GroundName, (i, r) => Cloth("Embroidery Ground", GroundLinen, _weave, tilesX, tilesZ, 0.28f));
             DressGroup(room, RoomBuilder.PerimeterName, (i, r) =>
@@ -297,6 +307,7 @@ namespace Shards.Game.Rooms
             DressCoverCaps(room);
             DressLoomBodies(room);
             DressPlatformTops(room);
+            DressMidfieldClusters(room, size);
             ScatterInteriorDressing(room, size);
             ScatterThreadSpools(room, size);
         }
@@ -306,8 +317,8 @@ namespace Shards.Game.Rooms
             var halfX = size.x * 0.5f;
             var halfZ = size.z * 0.5f;
             const float inset = 1.6f;
-            // 间距按世界米数恒定：基础房每边 2 件；×5 后每边按 15 米间距铺开(线密度不因放大而下降)。
-            const float spacing = 15f;
+            // 每边基础 2 件，按周长比例随房间放大(×5 每边 10 件)，线密度不因放大而下降。
+            var perSide = Mathf.Max(2, RoomScaleDensity.PerimeterCount(2, ScaleOf(room)));
             var sides = new[]
             {
                 new { Start = new Vector3(0f, 0f, -halfZ + inset), Along = Vector3.right, Length = size.x, Yaw = 0f },
@@ -317,7 +328,7 @@ namespace Shards.Game.Rooms
             };
             foreach (var side in sides)
             {
-                var count = Mathf.Max(2, Mathf.FloorToInt(side.Length / spacing));
+                var count = perSide;
                 var margin = Mathf.Min(9f, side.Length * 0.12f);
                 var span = Mathf.Max(0f, side.Length - margin * 2f);
                 for (var i = 0; i < count; i++)
@@ -455,13 +466,54 @@ namespace Shards.Game.Rooms
         }
 
         /// <summary>
+        /// 复用核心层按面积生成的中场簇(<see cref="RoomLayout.MidfieldClusters"/>)：每簇在簇心或四周空地上摆一件本模板的大件，
+        /// 让放大后的中场装饰与掩体簇落在同一批点位。簇只在场心区域，近场覆盖仍由网格铺开补足。
+        /// </summary>
+        private void DressMidfieldClusters(Room room, Vector3 size)
+        {
+            if (_layout == null || _layout.MidfieldClusters == null || _layout.MidfieldClusters.Count == 0) return;
+            var halfX = size.x * 0.5f;
+            var halfZ = size.z * 0.5f;
+            var offsets = new[]
+            {
+                Vector2.zero,
+                new Vector2(3.2f, 0f), new Vector2(-3.2f, 0f),
+                new Vector2(0f, 3.2f), new Vector2(0f, -3.2f),
+            };
+            foreach (var cluster in _layout.MidfieldClusters)
+            {
+                var placed = false;
+                var at = Vector3.zero;
+                foreach (var offset in offsets)
+                {
+                    var point = cluster + offset;
+                    if (Mathf.Abs(point.x) > halfX - 4f || Mathf.Abs(point.y) > halfZ - 4f) continue;
+                    var pos = new Vector3(point.x, 0f, point.y);
+                    if (!ClearForDressing(room, pos, 2.4f, 5f, 4f)) continue;
+                    if (NearInterior(pos, 4.5f)) continue;
+                    at = pos;
+                    placed = true;
+                    break;
+                }
+                if (!placed) continue;
+                var yaw = (float)_random.NextDouble() * 360f;
+                var group = Group("Midfield Cluster Dressing", _root.transform, at, yaw);
+                if (_kind.Contains("loom-workshop")) BuildSpoolTower(group, ClusterDressingCount);
+                else if (_kind.Contains("drying-yard")) BuildDryingRack(group, ClusterDressingCount);
+                else BuildEmbroideryFrame(group, ClusterDressingCount);
+                _interiorLocal.Add(at);
+                InteriorPieceCount++;
+                ClusterDressingCount++;
+            }
+        }
+
+        /// <summary>
         /// 中场布景：按场地面积把绣架/线轴塔/晾架铺满整间房(含中场与出生点附近)。
-        /// 用分层抖动网格落点，数量 = max(2, 面积/1000)，不设会截断 ×5 需求的上限。
+        /// 用分层抖动网格落点，数量走 RoomScaleDensity.FromArea(每 1000 平方米一件)，不设会截断 ×5 需求的上限。
         /// </summary>
         private void ScatterInteriorDressing(Room room, Vector3 size)
         {
-            var area = size.x * size.z;
-            var desired = Mathf.Max(2, Mathf.RoundToInt(area / 1000f));
+            var desired = Mathf.Max(2, RoomScaleDensity.FromArea(1f / 1000f, new Vector2(size.x, size.z)));
             var aspect = size.x / Mathf.Max(1f, size.z);
             var cols = Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(desired * aspect)));
             var rows = Mathf.Max(1, Mathf.CeilToInt((float)desired / cols));
@@ -506,9 +558,8 @@ namespace Shards.Game.Rooms
 
         private void ScatterThreadSpools(Room room, Vector3 size)
         {
-            var area = size.x * size.z;
-            // 密度恒定：每 600 平方米一件；×5 时庭院/晾晒场 53 件、织机工坊 59 件，不设低上限截断。
-            var count = Mathf.Max(2, Mathf.RoundToInt(area / 600f));
+            // 密度恒定：每 600 平方米一件(核心层面积密度口径)；×5 时庭院/晾晒场 53 件、织机工坊 59 件，不设低上限截断。
+            var count = Mathf.Max(2, RoomScaleDensity.FromArea(1f / 600f, new Vector2(size.x, size.z)));
             var placed = 0;
             var attempts = 0;
             while (placed < count && attempts++ < count * 40)
@@ -517,6 +568,7 @@ namespace Shards.Game.Rooms
                 var z = ((float)_random.NextDouble() - 0.5f) * Mathf.Max(1f, size.z - 12f);
                 var pos = new Vector3(x, 0f, z);
                 if (!ClearForDressing(room, pos, 3f, 6f, 3f)) continue;
+                if (NearInterior(pos, 4.5f)) continue;
                 var group = Group("Thread Spool", _root.transform, pos, _random.Next(0, 360));
                 var wood = Deco("Wood", WoodDark);
                 Part(group, "Spool Core", PrimitiveType.Cylinder, new Vector3(0f, 0.6f, 0f), new Vector3(0.95f, 0.58f, 0.95f), SilkMaterial(placed, false));

@@ -102,13 +102,15 @@ namespace Shards.Game.Rooms
                 var groundRenderer = groundNode.GetComponent<MeshRenderer>();
                 if (groundRenderer != null) _groundTemplate = groundRenderer.sharedMaterial;
             }
-            var earth = Clay("Clay Earth", Earth, speckle, 7f);
+            // 地面与围墙的贴图按世界尺寸平铺：房间水平放大后贴图密度跟着放大，避免整块地面被拉粗拉糊。
+            var tiling = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            var earth = Clay("Clay Earth", Earth, speckle, RoomScaleDensity.TextureTiles(7f, tiling));
             Replace(room, RoomBuilder.GroundName, earth);
-            Replace(room, RoomBuilder.PerimeterName, Clay("Clay Perimeter", EarthWall, speckle, 7f));
-            Replace(room, RoomBuilder.WallsName, Clay("Clay Coil Wall", CoilWall, coil, 2.5f));
-            Replace(room, RoomBuilder.CoverName, Clay("Clay Cover", CoverClay, coil, 2f));
-            Replace(room, RoomBuilder.PlatformsName, Clay("Clay Platform", PlatformClay, coil, 3f));
-            Replace(room, RoomBuilder.RampsName, Clay("Clay Ramp", PlatformClay * 0.94f, coil, 3f));
+            Replace(room, RoomBuilder.PerimeterName, Clay("Clay Perimeter", EarthWall, speckle, RoomScaleDensity.TextureTiles(7f, tiling)));
+            Replace(room, RoomBuilder.WallsName, Clay("Clay Coil Wall", CoilWall, coil, RoomScaleDensity.TextureTiles(2.5f, tiling)));
+            Replace(room, RoomBuilder.CoverName, Clay("Clay Cover", CoverClay, coil, RoomScaleDensity.TextureTiles(2f, tiling)));
+            Replace(room, RoomBuilder.PlatformsName, Clay("Clay Platform", PlatformClay, coil, RoomScaleDensity.TextureTiles(3f, tiling)));
+            Replace(room, RoomBuilder.RampsName, Clay("Clay Ramp", PlatformClay * 0.94f, coil, RoomScaleDensity.TextureTiles(3f, tiling)));
 
             // 泥团:第一段已带网格与 Collider 就位,这里染成同一窑的泥色并接管动画。
             var moundMaterial = Clay("Clay Mound", MoundClay, coil, 2f);

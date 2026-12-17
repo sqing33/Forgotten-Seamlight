@@ -176,6 +176,37 @@ namespace Shards.Game.Rooms
             return templateId != null && Plans.TryGetValue(templateId, out var plan) ? plan : SingleLayer;
         }
 
+        /// <summary>
+        /// 按房间水平比例换算层划分：区域角点与纸门位置/通道宽度全部 ×roomScale，
+        /// 使分层判定与纸门布景在放大后的房间仍和折线墙缺口对齐。roomScale 为 1 时返回登记的原计划。
+        /// </summary>
+        public static PaperCutLayerPlan For(string templateId, float roomScale)
+        {
+            var factor = roomScale > 0f ? roomScale : 1f;
+            if (Mathf.Approximately(factor, 1f))
+            {
+                return For(templateId);
+            }
+
+            var source = templateId != null && Plans.TryGetValue(templateId, out var plan) ? plan : SingleLayer;
+            var regions = new PaperCutRegion[source.Regions.Count];
+            for (var i = 0; i < regions.Length; i++)
+            {
+                var region = source.Regions[i];
+                regions[i] = new PaperCutRegion(region.Layer, region.Min * factor, region.Max * factor);
+            }
+
+            var passages = new PaperCutPassage[source.Passages.Count];
+            for (var i = 0; i < passages.Length; i++)
+            {
+                var passage = source.Passages[i];
+                passages[i] = new PaperCutPassage(passage.Position.x * factor, passage.Position.y * factor,
+                    passage.Yaw, passage.Width * factor);
+            }
+
+            return new PaperCutLayerPlan(regions, passages);
+        }
+
         public static bool IsKnown(string templateId)
         {
             return templateId != null && Plans.ContainsKey(templateId);

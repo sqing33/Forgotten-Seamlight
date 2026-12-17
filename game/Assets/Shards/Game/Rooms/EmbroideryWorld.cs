@@ -58,6 +58,9 @@ namespace Shards.Game.Rooms
         /// <summary>中场布景件数(按面积铺开)。</summary>
         public int InteriorPieceCount => _scenery != null ? _scenery.InteriorPieceCount : 0;
 
+        /// <summary>复用核心层中场簇摆出的装饰件数。</summary>
+        public int ClusterDressingCount => _scenery != null ? _scenery.ClusterDressingCount : 0;
+
         /// <summary>地面散布线轴数量(按面积铺开)。</summary>
         public int SpoolCount => _scenery != null ? _scenery.SpoolCount : 0;
 
@@ -71,7 +74,14 @@ namespace Shards.Game.Rooms
             _player = player ?? throw new ArgumentNullException(nameof(player));
             _bus = boot.Combat.Bus;
             _bus.Subscribe<DamageStageEvent>(OnDamage, this);
-            _scenery = new EmbroideryScenery(room);
+            // 放大后的战斗房把核心层生成的中场簇交给布景复用；基础尺寸(测试房)不取缩放布局的簇。
+            RoomLayout layout = null;
+            if (room.ScaleFactor > 1.01f)
+            {
+                var template = boot.RoomTemplates.Find(room.TemplateId) as LayoutRoomTemplate;
+                layout = template != null ? template.Layout : null;
+            }
+            _scenery = new EmbroideryScenery(room, layout);
             // 透视相机出厂是 SolidColor 清屏,不切 Skybox 时织锦天空不会入画;离房还原。
             _camera = boot.MainCamera;
             if (_camera != null)

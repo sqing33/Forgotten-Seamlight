@@ -225,13 +225,17 @@ namespace Shards.Tests
                 int scaledCount;
                 int scaledSpools;
                 int scaledInterior;
+                int scaledClusters;
                 Vector2 scaledTiling;
+                var scaledPositions = new List<Vector3>();
                 using (var world = new EmbroideryWorld(Bootstrap, scaled, Player))
                 {
                     scaledCount = world.DecorationCount;
                     scaledSpools = world.SpoolCount;
                     scaledInterior = world.InteriorPieceCount;
+                    scaledClusters = world.ClusterDressingCount;
                     scaledTiling = world.GroundTiling;
+                    scaledPositions.AddRange(world.InteriorPositions);
                     var ground = scaled.Root.Find(RoomBuilder.GroundName).GetComponent<MeshRenderer>().sharedMaterial;
                     Assert.That(ground.mainTextureScale, Is.EqualTo(scaledTiling));
                     Assert.That(world.CoverDressed, Is.GreaterThanOrEqualTo(3), "掩体顶面都应盖上锁边布幅");
@@ -240,8 +244,12 @@ namespace Shards.Tests
 
                 var rawArea = raw.Bounds.size.x * raw.Bounds.size.z;
                 var scaledArea = scaled.Bounds.size.x * scaled.Bounds.size.z;
+                var scaledLayout = ((LayoutRoomTemplate)Bootstrap.RoomTemplates.Find(Court)).Layout;
+                var reusedClusters = scaledLayout.MidfieldClusters.Count(cluster =>
+                    scaledPositions.Any(p => Mathf.Sqrt((p.x - cluster.x) * (p.x - cluster.x) + (p.z - cluster.y) * (p.z - cluster.y)) <= 5.2f));
                 Debug.Log($"[Shards][Embroidery] 布景密度: 放大前 面积 {rawArea:F0} 线轴 {rawSpools} 中场布景 {rawInterior} 装饰总件 {rawCount}; " +
-                    $"放大后 面积 {scaledArea:F0} 线轴 {scaledSpools} 中场布景 {scaledInterior} 装饰总件 {scaledCount}");
+                    $"放大后 面积 {scaledArea:F0} 线轴 {scaledSpools} 中场布景 {scaledInterior} 装饰总件 {scaledCount} " +
+                    $"核心中场簇 {scaledLayout.MidfieldClusters.Count} 复用簇装饰 {scaledClusters} 命中簇 {reusedClusters}");
                 Assert.That(rawTiling, Is.EqualTo(new Vector2(10f, 8f)), "40×32 基础场地按每 4 米一张织纹平铺");
                 Assert.That(scaledTiling, Is.EqualTo(rawTiling * 5f), "放大 5 倍后平铺次数同倍增长,线格密度不变");
                 Assert.That(scaledCount, Is.GreaterThan(rawCount * 2),
@@ -258,6 +266,9 @@ namespace Shards.Tests
                     $"×5 中场布景应按面积铺开(期望约 {expectedInterior} 件,实际 {scaledInterior} 件)");
                 Assert.That(scaledInterior, Is.GreaterThan(rawInterior * 4),
                     $"×5 中场布景应明显多于基础房:放大前 {rawInterior} 件,放大后 {scaledInterior} 件");
+                Assert.That(scaledLayout.MidfieldClusters.Count, Is.GreaterThan(0), "×5 战斗房应由核心层生成中场簇");
+                Assert.That(reusedClusters, Is.GreaterThanOrEqualTo(Mathf.Max(1, scaledLayout.MidfieldClusters.Count / 2)),
+                    $"布景应复用核心层中场簇摆装饰:簇 {scaledLayout.MidfieldClusters.Count} 个,命中 {reusedClusters} 个");
             }
             finally
             {
@@ -296,7 +307,8 @@ namespace Shards.Tests
                             if (d <= 60f) within60++;
                         }
                         Debug.Log($"[Shards][Embroidery] {id}: ×5 出生点最近掩体 {nearestCover:F1} 米, 最近中场布景 {nearestDecor:F1} 米, " +
-                            $"40 米内布景 {within40} 件, 60 米内布景 {within60} 件, 中场布景共 {world.InteriorPieceCount} 件, 线轴 {world.SpoolCount} 件");
+                            $"40 米内布景 {within40} 件, 60 米内布景 {within60} 件, 中场布景共 {world.InteriorPieceCount} 件, 线轴 {world.SpoolCount} 件, " +
+                            $"复用簇装饰 {world.ClusterDressingCount} 件, 出怪点 {room.EnemySpawns.Count} 个");
                         Assert.That(nearestCover, Is.LessThanOrEqualTo(40f),
                             $"{id}: ×5 后玩家 30–40 米内应有掩体(最近 {nearestCover:F1} 米)");
                         Assert.That(nearestDecor, Is.LessThanOrEqualTo(40f),

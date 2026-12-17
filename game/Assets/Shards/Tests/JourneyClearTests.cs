@@ -27,7 +27,9 @@ namespace Shards.Tests
         IEnumerator FirstFight()
         {
             Assert.That(Game.Run, Is.Null);
-            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "full", "-shardsPilotDir", "unused" });
+            // 放大后首房 24–32 只 / 4–5 波，自动回放不加无敌会在最后一波前死亡；用回放无敌源保住流程，
+            // 与死亡相关的用例在触发致命命中前撤掉它。
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsGod" });
             _pilot = Bootstrap.GetComponent<JourneyPilot>();
             yield return DriveUntil(() => Game.InControl && Game.Run.RoomsReached == 0);
             var run = Game.Run;
@@ -60,7 +62,9 @@ namespace Shards.Tests
 
         IEnumerator DriveUntil(System.Func<bool> ready)
         {
-            for (int i = 0; i < 5400 && !_pilot.Finished && !ready(); i++)
+            // 放大后每房 24–32 只、清房目标约 100–120 秒；按真实时间给足预算（不再用与帧率绑定的固定帧数）。
+            var deadline = Time.realtimeSinceStartup + 180f;
+            while (!_pilot.Finished && !ready() && Time.realtimeSinceStartup < deadline)
             {
                 yield return null;
                 UiInputPump.Pump();
@@ -122,9 +126,23 @@ namespace Shards.Tests
             EnemyWarning warning = null;
             Projectile shot = null;
             ProjectileEndReason? shotEnd = null;
+            var shotClearedInFlight = false;
+            Projectile playerShot = null;
+            ProjectileEndReason? playerShotEnd = null;
+            var playerShotClearedInFlight = false;
             Bootstrap.Projectiles.Despawned += (projectile, reason) =>
             {
-                if (projectile == shot) shotEnd = reason;
+                // 回收的对象可能马上被同帧玩家子弹复用，这里只记第一次回收瞬间的状态而不是事后看池对象。
+                if (projectile == shot && !shotEnd.HasValue)
+                {
+                    shotEnd = reason;
+                    shotClearedInFlight = !projectile.IsFlying;
+                }
+                if (projectile == playerShot && !playerShotEnd.HasValue)
+                {
+                    playerShotEnd = reason;
+                    playerShotClearedInFlight = !projectile.IsFlying;
+                }
             };
             int clears = 0, heals = 0, rewards = 0;
             UnitHealedEvent recovery = null;
@@ -149,6 +167,12 @@ namespace Shards.Tests
                     Position = player.Position, Shape = EnemyWarningShape.Circle, Radius = 2f, Duration = 2f,
                 });
                 Assert.That(shot.IsFlying && shot.Faction == Faction.Enemy, Is.True);
+                // 同时留一发玩家在场子弹：清房必须把玩家与敌方的在场投射物一并回收（原场景）。
+                playerShot = Bootstrap.Projectiles.Launch(
+                    new ProjectileState(player.Unit, Bootstrap.Combat.Context.NextAttackId()) { BaseDamage = 1f },
+                    new ProjectileSpec { Speed = 1f, Range = 3f, Radius = 0.05f, Motion = ProjectileMotion.Straight },
+                    player.Center - toward * 2f, -toward);
+                Assert.That(playerShot != null && playerShot.IsFlying && playerShot.Faction == Faction.Player, Is.True);
                 Assert.That(Bootstrap.Enemies.Warnings.Active, Does.Contain(warning));
                 Assert.That(pickup.IsAvailable, Is.True);
                 Assert.That(pickup.Weapon, Is.SameAs(blade));
@@ -158,9 +182,12 @@ namespace Shards.Tests
             var offer = run.Reward;
             Assert.That(offer, Is.Not.Null);
             Assert.That(shotEnd, Is.EqualTo(ProjectileEndReason.Cleared));
-            Assert.That(shot.IsFlying, Is.False);
+            Assert.That(shotClearedInFlight, Is.True);
+            Assert.That(playerShotEnd, Is.EqualTo(ProjectileEndReason.Cleared), "清房应回收玩家的在场子弹。");
+            Assert.That(playerShotClearedInFlight, Is.True, "回收瞬间玩家子弹应停止飞行。");
             Assert.That(warning.IsFinished, Is.True);
-            Assert.That(Bootstrap.Projectiles.Active, Is.Empty);
+            // 清房收回敌方残留投射物；玩家同一帧射出的子弹按设计可以继续飞。
+            Assert.That(Bootstrap.Projectiles.Active.Where(p => p.Faction != Faction.Player), Is.Empty);
             Assert.That(Bootstrap.Enemies.Warnings.Active, Is.Empty);
             Assert.That(Bootstrap.Enemies.PendingEffects, Is.Zero);
             Assert.That(Bootstrap.Ui.Root.Q<Label>("journey-banner").text, Is.EqualTo(Bootstrap.Localizer.Get("journey.field.clear")));
@@ -214,6 +241,7 @@ namespace Shards.Tests
             {
                 // 模拟末敌已出手的致命命中落在同一帧，仍走正式伤害和死亡订阅。
                 enemyFrame = Time.frameCount;
+                player.Unit.Invincibility.Remove("shardsPilot");
                 player.Unit.Invincibility.Remove(InvincibilitySources.HurtProtection);
                 Bootstrap.Combat.ResolveHit(new HitRequest
                 {
@@ -250,6 +278,7 @@ namespace Shards.Tests
             int results = 0, delivered = 0;
             Game.ResultShown += _ => results++;
             pick.clicked += () => delivered++;
+            Game.Player.Unit.Invincibility.Remove("shardsPilot");
             Game.Player.Unit.SetHealth(0f); // 模态暂停期间的非击杀归零。
             yield return WaitFrames(3);
             var snapshot = run.Result;

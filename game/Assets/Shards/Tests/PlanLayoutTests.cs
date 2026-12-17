@@ -106,7 +106,8 @@ namespace Shards.Tests
         public IEnumerator AllRegisteredPlansHaveLayouts()
         {
             var plans = Bootstrap.Combat.Content.RoomTemplates.Items;
-            Assert.That(plans.Count, Is.EqualTo(44));
+            Assert.That(plans.Count, Is.EqualTo(Bootstrap.RoomTemplates.Templates.Count),
+                "计划登记数应与共享池模板数一致");
             var ids = new HashSet<string>();
             foreach (var p in plans)
             {

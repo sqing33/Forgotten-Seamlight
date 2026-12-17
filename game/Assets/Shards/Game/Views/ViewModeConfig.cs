@@ -180,7 +180,11 @@ namespace Shards.Game.Views
         /// <summary>远景裁剪面(米)；房间缩放时乘以同一比例。</summary>
         public float FarClip = 100f;
 
-        public float OrthographicSizeFor(float roomScale) => OrthographicSize * ViewModeConfig.ScaleOrOne(roomScale);
+        /// <summary>
+        /// 俯视正交视野不随房间水平比例拉远：正交大小直接决定屏幕像素/米，全量 ×5 会把角色尺度的子弹、箭纹、
+        /// 贴地预警缩到原来的 1/5，违反轮廓分明的可读性要求。画面范围保持基线，镜头高度与远裁剪仍可随比例放大。
+        /// </summary>
+        public float OrthographicSizeFor(float roomScale) => OrthographicSize;
 
         public float CameraHeightFor(float roomScale) => CameraHeight * ViewModeConfig.ScaleOrOne(roomScale);
 
