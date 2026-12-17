@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 19:03:30Z" end-time="2026-12-17 19:03:49Z" duration="18.5669495">
+  <test-suite type="TestSuite" id="1872" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="727" result="Passed" start-time="2026-12-17 19:03:30Z" end-time="2026-12-17 19:03:49Z" duration="18.566950" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1873" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="727" result="Passed" start-time="2026-12-17 19:03:31Z" end-time="2026-12-17 19:03:49Z" duration="18.557086" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="32008" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2739" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="727" result="Passed" start-time="2026-12-17 19:03:31Z" end-time="2026-12-17 19:03:49Z" duration="18.548340" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2740" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="727" result="Passed" start-time="2026-12-17 19:03:31Z" end-time="2026-12-17 19:03:49Z" duration="18.547469" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1951" name="ClaySceneShotTests" fullname="Shards.Tests.ClaySceneShotTests" classname="Shards.Tests.ClaySceneShotTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-17 19:03:31Z" end-time="2026-12-17 19:03:49Z" duration="18.537192" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1952" name="Kiln_OverviewAndGameplay_BeforeAndAfterScale" fullname="Shards.Tests.ClaySceneShotTests.Kiln_OverviewAndGameplay_BeforeAndAfterScale" methodname="Kiln_OverviewAndGameplay_BeforeAndAfterScale" classname="Shards.Tests.ClaySceneShotTests" runstate="Runnable" seed="1608522057" result="Passed" start-time="2026-12-17 19:03:31Z" end-time="2026-12-17 19:03:35Z" duration="4.576811" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Clay] scenery clay.ots.combat.kiln scale=1 unit=1.00 bounds=30x28 mounds=7 props=19 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kiln-overview-1x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kiln-gameplay-1x.png
+[Shards][Clay] shot clay.ots.combat.kiln tag=1x scale=1 bounds=(30.00, 5.00, 28.00) clusters=0/0 props=19 mounds=7 batches=3 view=OverTheShoulder
+[Shards][Clay] scenery clay.ots.combat.kiln scale=5 unit=2.24 bounds=150x140 mounds=175 props=414 clusters=11 used=11 clusterProps=23 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kiln-overview-5x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kiln-gameplay-5x.png
+[Shards][Clay] shot clay.ots.combat.kiln tag=5x scale=5 bounds=(150.00, 5.00, 140.00) clusters=11/11 props=414 mounds=175 batches=3 view=OverTheShoulder
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1958" name="Kilnhall_OverviewAndGameplay_BeforeAndAfterScale" fullname="Shards.Tests.ClaySceneShotTests.Kilnhall_OverviewAndGameplay_BeforeAndAfterScale" methodname="Kilnhall_OverviewAndGameplay_BeforeAndAfterScale" classname="Shards.Tests.ClaySceneShotTests" runstate="Runnable" seed="406860431" result="Passed" start-time="2026-12-17 19:03:35Z" end-time="2026-12-17 19:03:37Z" duration="2.211508" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Clay] scenery clay.fp.boss.kilnhall scale=1 unit=1.00 bounds=38x36 mounds=7 props=30 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kilnhall-overview-1x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kilnhall-gameplay-1x.png
+[Shards][Clay] shot clay.fp.boss.kilnhall tag=1x scale=1 bounds=(38.00, 6.00, 36.00) clusters=0/0 props=30 mounds=7 batches=3 view=FirstPerson
+[Shards][Clay] scenery clay.fp.boss.kilnhall scale=5 unit=2.24 bounds=190x180 mounds=175 props=634 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kilnhall-overview-5x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kilnhall-gameplay-5x.png
+[Shards][Clay] shot clay.fp.boss.kilnhall tag=5x scale=5 bounds=(190.00, 6.00, 180.00) clusters=0/0 props=634 mounds=175 batches=3 view=FirstPerson
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1957" name="Kilnyard_OverviewAndGameplay_BeforeAndAfterScale" fullname="Shards.Tests.ClaySceneShotTests.Kilnyard_OverviewAndGameplay_BeforeAndAfterScale" methodname="Kilnyard_OverviewAndGameplay_BeforeAndAfterScale" classname="Shards.Tests.ClaySceneShotTests" runstate="Runnable" seed="760196157" result="Passed" start-time="2026-12-17 19:03:37Z" end-time="2026-12-17 19:03:40Z" duration="2.207586" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Clay] scenery clay.ots.start.kilnyard scale=1 unit=1.00 bounds=24x18 mounds=4 props=11 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kilnyard-overview-1x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kilnyard-gameplay-1x.png
+[Shards][Clay] shot clay.ots.start.kilnyard tag=1x scale=1 bounds=(24.00, 4.00, 18.00) clusters=0/0 props=11 mounds=4 batches=3 view=OverTheShoulder
+[Shards][Clay] scenery clay.ots.start.kilnyard scale=5 unit=2.24 bounds=120x90 mounds=100 props=206 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kilnyard-overview-5x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-kilnyard-gameplay-5x.png
+[Shards][Clay] shot clay.ots.start.kilnyard tag=5x scale=5 bounds=(120.00, 4.00, 90.00) clusters=0/0 props=206 mounds=100 batches=3 view=OverTheShoulder
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1953" name="Press_OverviewAndGameplay_BeforeAndAfterScale" fullname="Shards.Tests.ClaySceneShotTests.Press_OverviewAndGameplay_BeforeAndAfterScale" methodname="Press_OverviewAndGameplay_BeforeAndAfterScale" classname="Shards.Tests.ClaySceneShotTests" runstate="Runnable" seed="925273020" result="Passed" start-time="2026-12-17 19:03:40Z" end-time="2026-12-17 19:03:42Z" duration="2.333850" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Clay] scenery clay.ots.combat.press scale=1 unit=1.00 bounds=30x28 mounds=7 props=19 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-press-overview-1x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-press-gameplay-1x.png
+[Shards][Clay] shot clay.ots.combat.press tag=1x scale=1 bounds=(30.00, 5.00, 28.00) clusters=0/0 props=19 mounds=7 batches=3 view=OverTheShoulder
+[Shards][Clay] scenery clay.ots.combat.press scale=5 unit=2.24 bounds=150x140 mounds=175 props=413 clusters=10 used=10 clusterProps=22 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-press-overview-5x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-press-gameplay-5x.png
+[Shards][Clay] shot clay.ots.combat.press tag=5x scale=5 bounds=(150.00, 5.00, 140.00) clusters=10/10 props=413 mounds=175 batches=3 view=OverTheShoulder
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1955" name="Shelf_OverviewAndGameplay_BeforeAndAfterScale" fullname="Shards.Tests.ClaySceneShotTests.Shelf_OverviewAndGameplay_BeforeAndAfterScale" methodname="Shelf_OverviewAndGameplay_BeforeAndAfterScale" classname="Shards.Tests.ClaySceneShotTests" runstate="Runnable" seed="756473656" result="Passed" start-time="2026-12-17 19:03:42Z" end-time="2026-12-17 19:03:44Z" duration="2.306341" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Clay] scenery clay.fp.combat.shelf scale=1 unit=1.00 bounds=26x28 mounds=7 props=17 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-shelf-overview-1x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-shelf-gameplay-1x.png
+[Shards][Clay] shot clay.fp.combat.shelf tag=1x scale=1 bounds=(26.00, 5.00, 28.00) clusters=0/0 props=17 mounds=7 batches=3 view=FirstPerson
+[Shards][Clay] scenery clay.fp.combat.shelf scale=5 unit=2.24 bounds=130x140 mounds=175 props=361 clusters=9 used=9 clusterProps=20 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-shelf-overview-5x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-shelf-gameplay-5x.png
+[Shards][Clay] shot clay.fp.combat.shelf tag=5x scale=5 bounds=(130.00, 5.00, 140.00) clusters=9/9 props=361 mounds=175 batches=3 view=FirstPerson
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1956" name="Soften_OverviewAndGameplay_BeforeAndAfterScale" fullname="Shards.Tests.ClaySceneShotTests.Soften_OverviewAndGameplay_BeforeAndAfterScale" methodname="Soften_OverviewAndGameplay_BeforeAndAfterScale" classname="Shards.Tests.ClaySceneShotTests" runstate="Runnable" seed="402054517" result="Passed" start-time="2026-12-17 19:03:44Z" end-time="2026-12-17 19:03:47Z" duration="2.624118" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Clay] scenery clay.ots.rest.soften scale=1 unit=1.00 bounds=24x18 mounds=4 props=11 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-soften-overview-1x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-soften-gameplay-1x.png
+[Shards][Clay] shot clay.ots.rest.soften tag=1x scale=1 bounds=(24.00, 4.00, 18.00) clusters=0/0 props=11 mounds=4 batches=3 view=OverTheShoulder
+[Shards][Clay] scenery clay.ots.rest.soften scale=5 unit=2.24 bounds=120x90 mounds=100 props=206 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-soften-overview-5x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-soften-gameplay-5x.png
+[Shards][Clay] shot clay.ots.rest.soften tag=5x scale=5 bounds=(120.00, 4.00, 90.00) clusters=0/0 props=206 mounds=100 batches=3 view=OverTheShoulder
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1954" name="Workshop_OverviewAndGameplay_BeforeAndAfterScale" fullname="Shards.Tests.ClaySceneShotTests.Workshop_OverviewAndGameplay_BeforeAndAfterScale" methodname="Workshop_OverviewAndGameplay_BeforeAndAfterScale" classname="Shards.Tests.ClaySceneShotTests" runstate="Runnable" seed="366368598" result="Passed" start-time="2026-12-17 19:03:47Z" end-time="2026-12-17 19:03:49Z" duration="2.266584" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Clay] scenery clay.fp.combat.workshop scale=1 unit=1.00 bounds=26x26 mounds=7 props=17 clusters=0 used=0 clusterProps=0 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-workshop-overview-1x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-workshop-gameplay-1x.png
+[Shards][Clay] shot clay.fp.combat.workshop tag=1x scale=1 bounds=(26.00, 5.00, 26.00) clusters=0/0 props=17 mounds=7 batches=3 view=FirstPerson
+[Shards][Clay] scenery clay.fp.combat.workshop scale=5 unit=2.24 bounds=130x130 mounds=175 props=335 clusters=9 used=9 clusterProps=16 batches=3
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-workshop-overview-5x.png
+[Shards][Clay] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-878a0b9c\artifacts\screenshots\Clay\clay-workshop-gameplay-5x.png
+[Shards][Clay] shot clay.fp.combat.workshop tag=5x scale=5 bounds=(130.00, 5.00, 130.00) clusters=9/9 props=335 mounds=175 batches=3 view=FirstPerson
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
