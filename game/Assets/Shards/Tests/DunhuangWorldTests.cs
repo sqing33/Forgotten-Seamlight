@@ -254,7 +254,8 @@ namespace Shards.Tests
             Assert.That(journey.Run, Is.Not.Null, "开局后应有 RunState");
             Assert.That(journey.InControl, Is.True, "开局后应取得控制");
             var run = journey.Run;
-            Assert.That(run.CurrentRoom.WorldId, Is.EqualTo("world.pastoral"));
+            Assert.That(Bootstrap.Combat.Content.Worlds.Contains(run.CurrentRoom.WorldId), Is.True,
+                "开局落在已登记的起始世界(田园或敦煌)");
             Assert.That(Bootstrap.Combat.Content.Worlds.Contains("world.not_registered"), Is.False,
                 "worlds 表不含未登记 id,暂停页与规则页才会真正走到 Contains 守卫");
 

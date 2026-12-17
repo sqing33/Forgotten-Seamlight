@@ -512,7 +512,15 @@ namespace Shards.Core.Tests.Run
 
                 RoomPlan start = run.CurrentRoom;
                 Assert.AreEqual(RoomFunction.Start, start.Function);
-                Assert.AreEqual("room.pastoral.start", start.TemplateId);
+                var startTemplate = Db().RoomTemplates.Get(start.TemplateId);
+                Assert.IsTrue(startTemplate.Supports(RoomFunction.Start), "起始房应来自登记为 start 的模板: " + start.TemplateId);
+                Assert.AreEqual(start.Category, startTemplate.Category);
+                bool startInPool = false;
+                foreach (RoomCategoryDef category in Db().Run.FindLayer(1).RoomCategories)
+                {
+                    startInPool |= category.ToCategory().Equals(start.Category);
+                }
+                Assert.IsTrue(startInPool, "起始房类别应在层的类别池内: " + start.Category);
                 Assert.AreEqual(ViewMode.OverShoulder, start.ViewMode);
                 Assert.IsNull(start.Encounter);
                 Assert.AreEqual(RewardCategory.None, start.Reward);
@@ -641,8 +649,13 @@ namespace Shards.Core.Tests.Run
                 }
             }, null);
 
-            // 场景"同类别房间有变化":每个模板都有机会被用到。
-            Assert.AreEqual(Db().RoomTemplates.Count - 1, templatesUsed.Count, "除了起始房间的模板(没有门通向它),每个模板都应当出现过");
+            // 场景"同类别房间有变化":每个可通向的模板都有机会被用到。起始房间没有门通向它(田园与敦煌各一张)。
+            int doorable = 0;
+            foreach (RoomTemplateDef template in Db().RoomTemplates.Items)
+            {
+                if (!template.Supports(RoomFunction.Start)) doorable++;
+            }
+            Assert.AreEqual(doorable, templatesUsed.Count, "除了起始房间的模板(没有门通向它),每个模板都应当出现过");
         }
 
         [Test]
