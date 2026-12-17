@@ -1,0 +1,26 @@
+敦煌壁画世界 ×5 比例化指标（来自 2026-12-18 02:52 定向 PlayMode 日志）
+
+一、六张模板放大前后对照（布局数据/实建校验均通过）
+模板                                          功能    放大前场地  ×5 场地   原掩体→放大后  原出现点→放大后  中场簇  是否补掩体簇
+dunhuang.ots.start.gate-hall                  start   30x24       150x120   3→3            0→0              0       否（保持原掩体）
+dunhuang.ots.rest.niche-hermitage             rest    28x24       140x120   3→3            0→0              0       否（保持原掩体）
+dunhuang.ots.combat.niche-court               combat  38x32       190x160   7→56           8→16             10      是（核心层按面积 + 中场簇）
+dunhuang.ots.combat.ribbon-corridor           combat  42x26       210x130   6→42           8→16             12      是（核心层按面积 + 中场簇）
+dunhuang.ots.combat.cloud-terrace             combat  36x30       180x150   5→40           8→16             9       是（核心层按面积 + 中场簇）
+dunhuang.ots.boss.star-court                  boss    44x36       220x180   4→4            6→6              0       否（保持原掩体；Boss 未登记）
+说明：战斗房出现点 8→16 为保持原 8 点 + 最多 8 个中场落点；非战斗房（起始/休整/首领）掩体、出现点数量不变且无中场簇。
+
+二、布景密度（niche-court：×1 → ×5，均在真实 DunhuangWorld 下统计）
+地面莲座环        2 → 50        （RoomScaleDensity.AreaCount(2, scale)，面积 ×25）
+墙面壁龛          4 → 16        （按墙面宽度 / 5m 铺开，×1 时每面墙 1 座）
+墙面彩带条板      90 → 462      （按墙面宽度连续生成）
+墙面佛光          14 → 80       （间距 8.5m，按墙宽换算）
+壁画装饰三角形    6108 → 33204  （含地面、墙面、平台云座、飘带、中场簇装饰）
+中场簇复用        0 → 10        （仅战斗房；每簇地面莲座环 + 卷云，共 20 件）
+地面材质          Shards/Watercolor，世界空间三向投影噪声 _WashScale=5（按世界米取样，无 UV 拉伸），放大后颗粒尺度不变粗。
+
+三、房间校验与生命周期
+DunhuangScaleTests.AllPackTemplates_ScaledLayoutBuildsAndPassesValidation：6/6 模板放大后数据校验、实建、RoomValidator、导航可达全部通过。
+DunhuangScaleTests.CombatTemplates_GainAreaCoverAndMidfieldSpawns_NonCombatKeepRaw：3 战斗 + 3 非战斗门控通过。
+DunhuangScaleTests.AllPackTemplates_PlaytestEnterClearAndSwitch：6/6 模板经真实试玩入口逐张进入、清房、换房；房间校验不拒绝，每个出现点均放出飘带灵。
+DunhuangWorldTests 原有真实输入走出口换图用例（PlaytestInput_MoveAttackAndExitSwitchesRoom）在 ×5 下继续通过。
