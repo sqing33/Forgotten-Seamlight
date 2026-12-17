@@ -83,7 +83,7 @@ namespace Shards.Game.Boot
             player.Weapons.Give("weapon.rifle");
             player.Weapons.SetPrimaryHeld(true);
 
-            var world = new ClayWorld(boot, room);
+            var world = new ClayWorld(boot, room, (template as LayoutRoomTemplate)?.Layout);
             boot.Enemies.BindRoom(room);
             EnemyActor lump = null;
             var spawned = new System.Collections.Generic.List<EnemyActor>();
@@ -150,13 +150,15 @@ namespace Shards.Game.Boot
 
             // 形变前后同框对照 + 预警落点:玩家前锥最近的泥团压到满层,扇形预警从同一处朝玩家张开,
             /// 旁边未受扰的泥团留原形做对照——两者都落在越肩与第一人称的主视线里。
-            var frontPoint = room.PlayerSpawn + facing * 5f;
+            // 摆位距离按房间比例换算:1:1 时玩家前 5 m,×5 时前 25 m,保持同一相对构图。
+            var reach = 5f * Mathf.Max(1f, room.ScaleFactor);
+            var frontPoint = room.PlayerSpawn + facing * reach;
             var haveMound = world.TryNearestMound(frontPoint, out var moundPos);
             if (haveMound)
             {
                 world.StageMoundSquash(moundPos, ClayWorld.Limit);
             }
-            var wedgePos = haveMound ? moundPos : (warnedActor != null ? warnedActor.Center : room.PlayerSpawn + facing * 4f);
+            var wedgePos = haveMound ? moundPos : (warnedActor != null ? warnedActor.Center : room.PlayerSpawn + facing * (reach * 0.8f));
             if (playerActor != null)
             {
                 var planar = playerActor.Center - wedgePos;
