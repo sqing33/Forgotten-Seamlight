@@ -40,6 +40,24 @@ namespace Shards.Tests
             Assert.That(Bootstrap.Flow.Current, Is.EqualTo(FlowStateId.RoomWaves));
         }
 
+        [UnityTest, Timeout(180000)]
+        public IEnumerator NaturalDoorRoute_FullWithoutRerouteFlag_UsesDefaultDoorChoice()
+        {
+            // 不传 -shardsDoors、不传 -shardsReroute：覆盖自然门路与 full 原始不绕行对照臂。
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "full", "-shardsPilotDir", "unused",
+                "-shardsFixedStep", "-shardsGod" });
+            var pilot = Bootstrap.GetComponent<JourneyPilot>();
+            Assert.That(pilot, Is.Not.Null);
+            for (int i = 0; i < 120000 && !pilot.Finished && (Game.Run == null || Game.Run.RoomsReached < 2); i++)
+            {
+                yield return null;
+                UiInputPump.Pump();
+            }
+            Assert.That(Game.Run, Is.Not.Null, pilot.Diagnostic ?? "未开局");
+            Assert.That(Game.Run.RoomsReached, Is.GreaterThanOrEqualTo(2),
+                pilot.Diagnostic ?? $"未沿自然门路进入第二个战斗房:rooms={Game.Run.RoomsReached} room={Game.Run.CurrentRoom}");
+        }
+
         IEnumerator DriveUntil(System.Func<bool> ready)
         {
             for (int i = 0; i < 5400 && !_pilot.Finished && !ready(); i++)

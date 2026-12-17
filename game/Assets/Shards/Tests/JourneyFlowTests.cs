@@ -8,6 +8,7 @@ using Shards.Game.Boot;
 using Shards.Game.Flow;
 using Shards.Game.Rooms;
 using Shards.Game.UI;
+using Shards.Game.Views;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
@@ -90,7 +91,7 @@ namespace Shards.Tests
             yield return FirstDoor();
             Assert.That(rules, Is.EqualTo(2));
             Assert.That(controls, Is.EqualTo(2));
-            Assert.That(Bootstrap.MainCamera.orthographic, Is.True);
+            Assert.That(Bootstrap.MainCamera.orthographic, Is.EqualTo(Game.Room.ViewMode == ViewModeId.TopDown2D));
             yield return WaitFrames(30);
             var enemy = Bootstrap.Enemies.Enemies[0];
             var before = enemy.Position;
@@ -270,7 +271,7 @@ namespace Shards.Tests
         IEnumerator Replay(string mode)
         {
             Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", mode, "-shardsPilotDir", "unused",
-                "-shardsFixedStep", "-shardsDoors", "0,0", mode == "defend" ? "-windowed" : "-shardsGod" });
+                "-shardsFixedStep", "-shardsDoors", "0,0", "-shardsReroute", mode == "defend" ? "-windowed" : "-shardsGod" });
             var pilot = Bootstrap.GetComponent<JourneyPilot>();
             int count = 0, clears = 0, reminders = 0, bossDodges = 0;
             if (mode == "defend")

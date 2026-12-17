@@ -35,15 +35,6 @@ namespace Shards.Game.Rooms
 
         public bool Cleared { get; private set; }
 
-        /// <summary>命令行入口:没有 -shardsPapercut 参数时什么都不做。</summary>
-        public static void Install(GameBootstrap boot)
-        {
-            if (TryResolveTemplate(Environment.GetCommandLineArgs(), out var templateId))
-            {
-                InstallTemplate(boot, templateId);
-            }
-        }
-
         /// <summary>从命令行解析试玩模板 id(无值时缺省三层折纸屏);没有 flag 返回 false。</summary>
         public static bool TryResolveTemplate(string[] args, out string templateId)
         {

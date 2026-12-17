@@ -51,8 +51,8 @@ namespace Shards.Game.Boot
             var stuck = Time.time - _lastHit > 3f;
             var retreat = distance < 3.2f;
             var sideways = Vector3.Cross(Vector3.up, enemy.Position - Player.Position);
-            // 贴掩体持续空射时，沿导航绕回开阔区；单层池接入新画风后 full 也采用同一绕行，避免在方格化场景长期卡死。
-            if (Time.time - _lastHit > 5f && (Time.time - _lastHit) % 6f < 3f)
+            // 贴掩体持续空射时，沿导航绕回开阔区；full 默认保留原版不绕行对照臂，需要时用 -shardsReroute 显式开启。
+            if ((_options.Reroute || _options.Mode != "full") && Time.time - _lastHit > 5f && (Time.time - _lastHit) % 6f < 3f)
                 WalkTo(Journey.Room.Bounds.center);
             else if (blocked || distance > 12f || (stuck && distance > 6f)) WalkTo(enemy.Position);
             else if (stuck || !_moved) Move(sideways);

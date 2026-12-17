@@ -8,7 +8,7 @@ using Shards.Core.Run;
 namespace Shards.Game.Boot
 {
     /// <summary>独立版: -shardsPilot [full|defend|two|death|abandon|again|high|low|exit|crossing|crossing-stop|resume|crossing-death|first-reenter] -shardsSeed 42 -shardsPilotDir PATH
-    /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0] [-shardsPilotFocusProbe 秒]。门按战斗房编号,从首战清房后开始,下标从 0 起。
+    /// [-shardsGod] [-shardsTimeout 600] [-shardsDoors 0,1,0] [-shardsReroute] [-shardsPilotFocusProbe 秒]。门按战斗房编号,从首战清房后开始,下标从 0 起。
     /// 回放专用焦点探测：到时调用产品自身的 OnApplicationFocus(false) 触发失焦暂停，用于截取暂停页并验证驱动点继续。
     /// crossing-death 在首层保留无敌、进入第二层后解除无敌并阵亡,验证死亡结算与再来一局回到首层;first-reenter 从主菜单新开样局重进首层并清房领奖。</summary>
     public sealed class JourneyPilotOptions
@@ -18,6 +18,8 @@ namespace Shards.Game.Boot
         public string Directory { get; private set; }
         public int Timeout { get; private set; }
         public bool God { get; private set; }
+        /// <summary>full 模式是否启用贴掩体绕回场地中心；默认关闭以保留原版不绕行对照臂。</summary>
+        public bool Reroute { get; private set; }
         public float FocusProbeAt { get; private set; } = -1f;
         public bool IsCrossingMode => Mode == "crossing" || Mode == "crossing-stop" || Mode == "resume"
             || Mode == "crossing-death" || Mode == "first-reenter";
@@ -56,7 +58,7 @@ namespace Shards.Game.Boot
                 if (!float.TryParse(probeText, NumberStyles.Float, CultureInfo.InvariantCulture, out focusProbe) || focusProbe <= 0f)
                     throw new ArgumentException("Invalid -shardsPilotFocusProbe (seconds)");
             }
-            var options = new JourneyPilotOptions { FixedStep = LaunchOptions.HasFlag(args, "-shardsFixedStep"), Mode = mode, Directory = Path.GetFullPath(path), God = god, Timeout = seconds, FocusProbeAt = focusProbe };
+            var options = new JourneyPilotOptions { FixedStep = LaunchOptions.HasFlag(args, "-shardsFixedStep"), Mode = mode, Directory = Path.GetFullPath(path), God = god, Reroute = LaunchOptions.HasFlag(args, "-shardsReroute"), Timeout = seconds, FocusProbeAt = focusProbe };
             if (LaunchOptions.HasFlag(args, "-shardsDoors"))
             {
                 foreach (var token in (LaunchOptions.GetValue(args, "-shardsDoors") ?? "").Split(','))

@@ -51,6 +51,17 @@ namespace Shards.Tests
         }
 
         [Test]
+        public void FullModeDefaultsToNoRerouteControlArm_AndRerouteIsOptIn()
+        {
+            var plain = JourneyPilotOptions.Parse(new[] { "-shardsPilot", "full", "-shardsSeed", "3", "-shardsPilotDir", "evidence" });
+            Assert.That(plain.Reroute, Is.False, "full 默认应保留不绕行的原版对照臂。");
+            var opted = JourneyPilotOptions.Parse(new[] { "-shardsPilot", "full", "-shardsSeed", "3", "-shardsPilotDir", "evidence", "-shardsReroute" });
+            Assert.That(opted.Reroute, Is.True, "-shardsReroute 应显式开启绕行。");
+            var defend = JourneyPilotOptions.Parse(new[] { "-shardsPilot", "defend", "-shardsSeed", "3", "-shardsPilotDir", "evidence" });
+            Assert.That(defend.Reroute, Is.False);
+        }
+
+        [Test]
         public void FocusProbeOptionParsesSecondsAndRejectsInvalidValues()
         {
             var options = JourneyPilotOptions.Parse(new[] { "-shardsPilot", "resume", "-shardsSeed", "3", "-shardsPilotDir", "evidence", "-shardsPilotFocusProbe", "12.5" });
