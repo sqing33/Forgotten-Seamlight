@@ -1,0 +1,1843 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 13408)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 28900)
+VBCSCompiler prewarm took 5.29 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.7/respin/6000.7.0f1-b7846be941b4' branch; Version is '6000.7.0f1 (ea2b73bb28cf) revision 15346547'; Using compiler version '195136248'; Build Type 'Release'
+OS: 'Windows 11  (10.0.28000) Professional' Language: 'zh' Physical Memory: 15635 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T11:49:15.8081613Z"
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-17T11:49:15Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 38316, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              ba3cb8cab8cc40adbd98301f01a1c2b7
+  Correlation Id:          4c9f5889be288f12fff223255aac0793
+  External correlation Id: 5965864573282127798
+  Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T11:49:15.85087Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 9072503325914-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.04s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game
+-logFile
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\artifacts\unity\playmode.log
+-runTests
+-testPlatform
+PlayMode
+-testResults
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\artifacts\unity\playmode-results.xml
+-testFilter
+ChalkboardLayoutTests;ChalkboardWorldTests
+-assemblyNames
+Shards.Tests
+Successfully changed project path to: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game
+C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-entities-archetype-allocator-budget=16777216"
+    "memorysetup-entities-query-allocator-budget=16777216"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [25680]  Target information:
+
+Player connection [25680]  * "[IP] 192.168.1.101 [Port] 55505 [Flags] 2 [Guid] 1424109926 [EditorId] 1424109926 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [25680]  * "[IP] 172.30.144.1 [Port] 55505 [Flags] 2 [Guid] 1424109926 [EditorId] 1424109926 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [25680]  * "[IP] 100.84.61.86 [Port] 55505 [Flags] 2 [Guid] 1424109926 [EditorId] 1424109926 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [25680]  * "[IP] 198.18.0.1 [Port] 55505 [Flags] 2 [Guid] 1424109926 [EditorId] 1424109926 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [25680]  * "[IP] 192.168.1.6 [Port] 55505 [Flags] 2 [Guid] 1424109926 [EditorId] 1424109926 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [25680] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [25680] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-4972" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: c12b94044acbbdf1fd9f71670c52a5c7
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/gameUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.7.0f1 (ea2b73bb28cf)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 5070 (ID=0x2f04)
+    Vendor:          NVIDIA
+    VRAM:            11943 MB
+    App VRAM Budget: 11175 MB
+    Driver:          32.0.16.1742
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56972
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.001272 seconds.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Shards
+Package Manager log level set to [2]
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.673 seconds
+Domain Reload Profiling: 1207ms
+	BeginReloadAssembly (124ms)
+		CreateAndSetChildDomain (18ms)
+	RebuildCommonClasses (4ms)
+	RebuildNativeTypeToScriptingClass (10ms)
+	initialDomainReloadingComplete (51ms)
+	LoadAllAssembliesAndSetupDomain (344ms)
+		LoadAssemblies (104ms)
+		TypeCache.Refresh (198ms)
+			TypeCache.ScanAssembly (185ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (674ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (188ms)
+			ProcessInitializeOnLoadAttributes (70ms)
+			ProcessInitializeOnLoadMethodAttributes (115ms)
+	Serialization: 33ms
+		Read: 33ms, 3653452 bytes
+		Write: 0ms, 0 bytes
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 65 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.17 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ai.navigation@bb03111bde40)
+    com.unity.ide.rider@3.0.40 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ide.rider@e4950c6d131b)
+    com.unity.ide.visualstudio@2.0.29 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ide.visualstudio@42af3a235209)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.splines@2.9.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.splines@c3dd4719f1ee)
+    com.unity.searcher@4.9.5 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.settings-manager@2.1.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.settings-manager@a15de55d281e)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.cinemachine@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.cinemachine@3b2489f34009)
+    com.unity.inputsystem@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.inputsystem@c9ac0c56aede)
+    com.unity.render-pipelines.universal@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.render-pipelines.universal@713cdbd875f7)
+    com.unity.test-framework@1.9.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.test-framework@952f6b43970a)
+    com.unity.ugui@2.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ugui@3dbfbfebfadf)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.localizationruntime@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.localizationruntime)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.smartstrings@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.smartstrings)
+    com.unity.modules.spritemask@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.spritemask)
+    com.unity.modules.terrain@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.1 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ext.nunit@f6178be85c6e)
+    com.unity.render-pipelines.core@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.render-pipelines.core@a40cd0677441)
+    com.unity.shadergraph@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.shadergraph@96fdeecf71e5)
+    com.unity.render-pipelines.universal-config@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.render-pipelines.universal-config@767fc04a69c2)
+    com.unity.graph-authoring@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.collections@6d25d07c5a2e)
+    com.unity.profiling.core@1.0.3 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.profiling.core@9f367c25a5d3)
+    com.unity.mathematics@1.4.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.test-framework.performance@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.test-framework.performance@df7918ed21f5)
+  Embedded packages:
+    com.shards.core@file:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Packages\com.shards.core (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Packages\com.shards.core)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s197ms
+[646/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.17 seconds), 1 items updated, 827 evaluated
+AssetDatabase: script compilation time: 0.587145s
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Out-of-process importers: 'AudioImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ComputeShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'FBXImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'Mesh3DSImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'NativeFormatImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'PrefabImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'RayTracingShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextScriptImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextureImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TrueTypeFontImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VideoClipImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VisualEffectImporter' will import out-of-process when Parallel Import is enabled
+ADB: OOP importers: queue -1003 composition: TextureImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1001 composition: ComputeShaderImporter, RayTracingShaderImporter, ShaderImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1000 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 2 composition: TrueTypeFontImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 100 composition: FBXImporter, Mesh3DSImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 150 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 198 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 199 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 200 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1050 composition: TextScriptImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1100 composition: AudioImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1500 composition: PrefabImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1700 composition: VideoClipImporter (only the named importers above run OOP; the rest stay in-process)
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.894 seconds
+Domain Reload Profiling: 1793ms
+	BeginReloadAssembly (331ms)
+		DisableScriptedObjects (13ms)
+		CreateAndSetChildDomain (173ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (55ms)
+	LoadAllAssembliesAndSetupDomain (494ms)
+		LoadAssemblies (233ms)
+		TypeCache.Refresh (90ms)
+			TypeCache.ScanAssembly (79ms)
+		AnalyzeDomain (41ms)
+			BuildScriptInfoCaches (38ms)
+	FinalizeReload (894ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			BeforeProcessingInitializeOnLoad (83ms)
+			ProcessInitializeOnLoadAttributes (185ms)
+			ProcessInitializeOnLoadMethodAttributes (64ms)
+			AfterProcessingInitializeOnLoad (4ms)
+		AwakeInstancesAfterBackupRestoration (20ms)
+	Serialization: 185ms
+		Read: 152ms, 9647935 bytes
+		Write: 32ms, 161647 bytes
+Starting new worker id: 0 with log in C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=50fe81991eea51449b7e65a1f23c32be): Total: 2.868 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1289 ms
+		Asset DB Callback time: managed=41 ms, native=10 ms
+		Scripting: domain reloads=1, domain reload time=937 ms, compile time=589 ms, other=0 ms
+		Serialization: total=194.821 ms / 9758.0 KB (read=154.508 ms / 9567.2 KB, write=40.314 ms / 190.9 KB)
+		Project Asset Count: scripts=1088, non-scripts=2169
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 11.616ms
+	ApplyChangesToAssetFolders: 0.644ms
+	Scan: 169.739ms
+	Collect global state as custom dependencies: 15.059ms
+	CategorizeScriptCompilationAssets: 14.194ms
+	ProcessAssetsWithTransientArtifactChanges: 41.713ms
+	CategorizeAssets: 47.864ms
+	CompileScripts: 589.114ms
+	ImportOutOfDateAssets: 917.958ms (896.934ms without children)
+		UnloadImportedAssets: 0.884ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.429ms
+		ImportSchedulerStart: 19.667ms
+	PostProcessAllAssets: 41.818ms
+		MonoPostProcessAllAssets: 41.738ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 18.007ms
+			SyncVS.PostprocessSyncProject 8.708ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.592ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.390ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.738ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.602ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.340ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.307ms
+			CinemachineSettings.OnPostprocessAllAssets 0.280ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.272ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.256ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.221ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.207ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.136ms
+	UnloadStreamsBegin: 1.109ms
+	PersistCurrentRevisions: 0.103ms
+	GenerateScriptTypeHashes: 1.287ms
+	GenerateScriptTypeSerializationHashes: 2.367ms
+	Untracked: 1013.424ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 2.126ms
+Initializing Unity extensions:
+Unloading 69 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4660 unused Assets / (11.9 MB). Loaded Objects now: 5682.
+Memory consumption went from 362.7 MB to 350.8 MB.
+Total: 10.758100 ms (FindLiveObjects: 0.471200 ms CreateObjectMapping: 0.202400 ms MarkObjects: 6.280100 ms  DeleteObjects: 3.609800 ms)
+
+Serialization during EditorStartup: 247.06 ms / 23295.5 KB (read 206.74 ms / 23104.7 KB, write 40.31 ms / 190.9 KB)
+	DomainReload: 219.06 ms / 13147.5 KB (read 186.39 ms / 12989.6 KB, write 32.66 ms / 157.9 KB)
+[Project] Loading completed in 5.958 seconds
+	Project init time: 				5.684 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.322 seconds
+		Asset Database init time: 		0.379 seconds
+		Global illumination init time: 	0.002 seconds
+		Assemblies load time: 			1.242 seconds
+		Unity extensions init time: 	0.009 seconds
+		Asset Database refresh time: 	2.868 seconds
+	Scene opening time: 			0.088 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797508161752,"processId":4972,"projectLoad":5.958466199999999,"projectInit":5.6844619,"templateInit":0.0,"packageManagerInit":0.3218102,"assetDatabaseInit":0.3788489,"globalIlluminationInit":0.0023884,"assembliesLoad":1.2423024,"unityExtensionsInit":0.0085856,"assetDatabaseRefresh":2.8679785,"sceneOpening":0.0876712}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797508161752,"processId":4972,"editorVersion":"6000.7.0f1 (ea2b73bb28cf)","branch":"6000.7/respin/6000.7.0f1-b7846be941b4","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = PlayMode
+   targetPlatform = 
+   testNames = null
+   groupNames = ChalkboardLayoutTests, ChalkboardWorldTests
+   categoryNames = null
+   assemblyNames = Shards.Tests
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/13952/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.007s, timestamps: [5.961 - 5.968]
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 5837.
+Memory consumption went from 382.3 MB to 382.3 MB.
+Total: 6.110400 ms (FindLiveObjects: 0.282600 ms CreateObjectMapping: 0.163600 ms MarkObjects: 5.516900 ms  DeleteObjects: 0.009300 ms)
+
+Importing 'GUID: 88077a43313bc1e45b0e72e8a7349d62 - Path: Assets/InitTestScenefbd03b0a-2d72-403e-90e3-2684d079c1ca.unity' with importer (DefaultImporter)
+Imported 'GUID: 88077a43313bc1e45b0e72e8a7349d62' -> (Import Result ID: '87ca53287dc8e7dea31f1d99b53e5366') in 0.006 seconds [static dependencies only]. Details - ImportResultOutputID=ef36936767b2a815d21b3483535cfd73 DependenciesID=1c2bd4473662ad8fe8686c6faee306e1 StaticDependenciesID=701dfaeae18872a2ec8c091a7ce28dc8 
+Asset Pipeline Refresh (id=b35f6593152c2c941badbd8da3d4daa9): Total: 0.226 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            1.067 ms
+	Integration:            60.911 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.012 ms
+	Total Operation Time:   61.992 ms
+Serialization during EnterPlayMode: 1.90 ms / 25.1 KB (read 1.79 ms / 23.9 KB, write 0.11 ms / 1.2 KB)
+Worker ready: AssetImportWorkerHW0 0
+Unloading 42 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.128100 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            1.193 ms
+	Integration:            1233.079 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       6.134 ms
+	Total Operation Time:   1240.407 ms
+Unloading 190 unused Assets / (1.6 MB). Loaded Objects now: 6106.
+Memory consumption went from 510.7 MB to 509.1 MB.
+Total: 12.519300 ms (FindLiveObjects: 0.501700 ms CreateObjectMapping: 0.153700 ms MarkObjects: 10.227400 ms  DeleteObjects: 1.327800 ms)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.154200 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.453 ms
+	Integration:            471.948 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       55.061 ms
+	Total Operation Time:   527.464 ms
+Unloading 24 unused Assets / (147.7 KB). Loaded Objects now: 6350.
+Memory consumption went from 0.52 GB to 0.52 GB.
+Total: 10.366800 ms (FindLiveObjects: 0.426200 ms CreateObjectMapping: 0.238600 ms MarkObjects: 9.398800 ms  DeleteObjects: 0.154200 ms)
+
+[Chalkboard][Scenery] template=chalkboard.ots.combat.classroom scale=5 area=220x170 doodles=47 wall=49 erasers=23 total=119 tiles=22x17
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.ChalkboardWorldTests/<EveryScaledTemplate_BuildsValidatesDressesAndEntersOverTheShoulder>d__11:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:94)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/ChalkboardWorldTests.cs Line: 94)
+
+[Chalkboard][Scenery] template=chalkboard.ots.combat.corridor scale=5 area=280x130 doodles=46 wall=51 erasers=23 total=120 tiles=28x13
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.ChalkboardWorldTests/<EveryScaledTemplate_BuildsValidatesDressesAndEntersOverTheShoulder>d__11:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:94)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/ChalkboardWorldTests.cs Line: 94)
+
+[Chalkboard][Scenery] template=chalkboard.ots.combat.playground scale=5 area=240x180 doodles=54 wall=52 erasers=27 total=133 tiles=24x18
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.ChalkboardWorldTests/<EveryScaledTemplate_BuildsValidatesDressesAndEntersOverTheShoulder>d__11:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:94)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/ChalkboardWorldTests.cs Line: 94)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.115000 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.370 ms
+	Integration:            443.917 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       1.524 ms
+	Total Operation Time:   445.812 ms
+Unloading 30 unused Assets / (183.4 KB). Loaded Objects now: 6367.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 17.288100 ms (FindLiveObjects: 0.381800 ms CreateObjectMapping: 0.194900 ms MarkObjects: 16.401300 ms  DeleteObjects: 0.148800 ms)
+
+[Shards] Flow: MainMenu -> RunIntro
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:480)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RealJourney_EntersChalkboardRoom_ClearsRewardAndSwitchesRoom>d__18:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:342)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.EnumerableApplyChangesToContextCommand/<ExecuteEnumerable>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableApplyChangesToContextCommand.cs:23)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=17 input=manual god=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyTiming:.ctor (Shards.Core.Run.RunState,Shards.Game.Boot.JourneyPilot) (at Assets/Shards/Game/Flow/JourneyTiming.cs:31)
+Shards.Game.Flow.JourneyController:AttachRun (bool,Shards.Core.Trading.TradeLedger) (at Assets/Shards/Game/Flow/JourneyController.cs:598)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:515)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RealJourney_EntersChalkboardRoom_ClearsRewardAndSwitchesRoom>d__18:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:342)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.EnumerableApplyChangesToContextCommand/<ExecuteEnumerable>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableApplyChangesToContextCommand.cs:23)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Flow/JourneyTiming.cs Line: 31)
+
+[Shards] Run seed=17
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:AttachRun (bool,Shards.Core.Trading.TradeLedger) (at Assets/Shards/Game/Flow/JourneyController.cs:599)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:515)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RealJourney_EntersChalkboardRoom_ClearsRewardAndSwitchesRoom>d__18:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:342)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.EnumerableApplyChangesToContextCommand/<ExecuteEnumerable>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableApplyChangesToContextCommand.cs:23)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 599)
+
+[Shards] Flow: RunIntro -> RoomEnter
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Enter (Shards.Game.Rooms.IRoomTemplate) (at Assets/Shards/Game/Flow/JourneyController.cs:743)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:519)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RealJourney_EntersChalkboardRoom_ClearsRewardAndSwitchesRoom>d__18:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:342)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.EnumerableApplyChangesToContextCommand/<ExecuteEnumerable>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableApplyChangesToContextCommand.cs:23)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomEnter -> RoomTransition
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Enter (Shards.Game.Rooms.IRoomTemplate) (at Assets/Shards/Game/Flow/JourneyController.cs:749)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:519)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RealJourney_EntersChalkboardRoom_ClearsRewardAndSwitchesRoom>d__18:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:342)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.EnumerableApplyChangesToContextCommand/<ExecuteEnumerable>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableApplyChangesToContextCommand.cs:23)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=35FCDFF4009F346E layout=dunhuang.ots.start.gate-hall
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__0 () (at Assets/Shards/Game/Flow/JourneyController.cs:816)
+Shards.Game.Views.ViewModeTransition:Switch () (at Assets/Shards/Game/Views/ViewModeTransition.cs:269)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:234)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 816)
+
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:926)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:930)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:979)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Door 0: #1/0 L1 Combat world.chalkboard×OverShoulder room.chalkboard.combat.a reward=Boon power=100 seed=F96ADDEA82CAFFD9 [Combat budget=56 cost=48 hp×1.166667 dmg×1.083333 | enemy.chaser, enemy.charger, enemy.shooter, enemy.chaser]
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:OpenDoors () (at Assets/Shards/Game/Flow/JourneyController.cs:1083)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:982)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 1083)
+
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=127.4
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:984)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 984)
+
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.2722 pause=0.0000 travel=0.0494 wall=0.3216
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyTiming:CloseRoom () (at Assets/Shards/Game/Flow/JourneyTiming.cs:69)
+Shards.Game.Flow.JourneyTiming:Enter (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyTiming.cs:60)
+Shards.Game.Flow.JourneyController:CommitDoor (int,Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:1101)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass140_1:<OpenDoors>b__0 () (at Assets/Shards/Game/Flow/JourneyController.cs:1080)
+Shards.Game.Rooms.RiftSites/Site:Interact (Shards.Game.Interaction.Interactor) (at Assets/Shards/Game/Rooms/RiftSites.cs:151)
+Shards.Game.Interaction.Interactor:Update () (at Assets/Shards/Game/Interaction/Interactor.cs:86)
+
+(Filename: Assets/Shards/Game/Flow/JourneyTiming.cs Line: 69)
+
+[Shards] Flow: DoorChoice -> RoomEnter
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Enter (Shards.Game.Rooms.IRoomTemplate) (at Assets/Shards/Game/Flow/JourneyController.cs:743)
+Shards.Game.Flow.JourneyController:CommitDoor (int,Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:1107)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass140_1:<OpenDoors>b__0 () (at Assets/Shards/Game/Flow/JourneyController.cs:1080)
+Shards.Game.Rooms.RiftSites/Site:Interact (Shards.Game.Interaction.Interactor) (at Assets/Shards/Game/Rooms/RiftSites.cs:151)
+Shards.Game.Interaction.Interactor:Update () (at Assets/Shards/Game/Interaction/Interactor.cs:86)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomEnter -> RoomTransition
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Enter (Shards.Game.Rooms.IRoomTemplate) (at Assets/Shards/Game/Flow/JourneyController.cs:749)
+Shards.Game.Flow.JourneyController:CommitDoor (int,Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:1107)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass140_1:<OpenDoors>b__0 () (at Assets/Shards/Game/Flow/JourneyController.cs:1080)
+Shards.Game.Rooms.RiftSites/Site:Interact (Shards.Game.Interaction.Interactor) (at Assets/Shards/Game/Rooms/RiftSites.cs:151)
+Shards.Game.Interaction.Interactor:Update () (at Assets/Shards/Game/Interaction/Interactor.cs:86)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Enter #1/0 L1 Combat world.chalkboard×OverShoulder room.chalkboard.combat.a reward=Boon power=100 seed=F96ADDEA82CAFFD9 [Combat budget=56 cost=48 hp×1.166667 dmg×1.083333 | enemy.chaser, enemy.charger, enemy.shooter, enemy.chaser] layout=chalkboard.ots.combat.classroom
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__0 () (at Assets/Shards/Game/Flow/JourneyController.cs:816)
+Shards.Game.Views.ViewModeTransition:Switch () (at Assets/Shards/Game/Views/ViewModeTransition.cs:269)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:234)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 816)
+
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:926)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:930)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:958)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=346.9
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:984)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 984)
+
+[Shards] Encounter room.chalkboard.combat.a -> chalkboard.ots.combat.classroom seed=F96ADDEA82CAFFD9 wave=1/1 | enemy.chaser pack=-1 elite=False affixes=[] hp=70 hpScale=1.16666663 dmgScale=1.08333325 at=(-90.00, 0.00, 60.00) | enemy.charger pack=-1 elite=False affixes=[] hp=105 hpScale=1.16666663 dmgScale=1.08333325 at=(90.00, 0.00, 60.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=46.6666641 hpScale=1.16666663 dmgScale=1.08333325 at=(-90.00, 0.00, 10.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=70 hpScale=1.16666663 dmgScale=1.08333325 at=(90.00, 0.00, 10.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Rooms.EncounterWaves:SpawnWave () (at Assets/Shards/Game/Rooms/EncounterWaves.cs:163)
+Shards.Game.Rooms.EncounterWaves:Tick (single) (at Assets/Shards/Game/Rooms/EncounterWaves.cs:111)
+Shards.Game.Flow.JourneyController:Tick (single) (at Assets/Shards/Game/Flow/JourneyController.cs:1277)
+Shards.Game.Boot.GameBootstrap:LateUpdate () (at Assets/Shards/Game/Boot/GameBootstrap.cs:303)
+
+(Filename: Assets/Shards/Game/Rooms/EncounterWaves.cs Line: 163)
+
+[Shards] Flow: RoomWaves -> RoomCleared
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:ClearFight () (at Assets/Shards/Game/Flow/JourneyController.cs:1152)
+Shards.Game.Flow.JourneyController:Tick (single) (at Assets/Shards/Game/Flow/JourneyController.cs:1278)
+Shards.Game.Boot.GameBootstrap:LateUpdate () (at Assets/Shards/Game/Boot/GameBootstrap.cs:303)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomCleared -> RoomReward
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:ClearFight () (at Assets/Shards/Game/Flow/JourneyController.cs:1154)
+Shards.Game.Flow.JourneyController:Tick (single) (at Assets/Shards/Game/Flow/JourneyController.cs:1278)
+Shards.Game.Boot.GameBootstrap:LateUpdate () (at Assets/Shards/Game/Boot/GameBootstrap.cs:303)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Reward Boon picks=1 candidates=boon.frost_enchant:Rare,boon.fire_enchant:Rare,boon.dodge_recovery:Common
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:PlaceRewardSite () (at Assets/Shards/Game/Flow/JourneyController.cs:1125)
+Shards.Game.Flow.JourneyController:ClearFight () (at Assets/Shards/Game/Flow/JourneyController.cs:1155)
+Shards.Game.Flow.JourneyController:Tick (single) (at Assets/Shards/Game/Flow/JourneyController.cs:1278)
+Shards.Game.Boot.GameBootstrap:LateUpdate () (at Assets/Shards/Game/Boot/GameBootstrap.cs:303)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 1125)
+
+[Shards] Flow: RoomReward -> DoorChoice
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:ClearFight () (at Assets/Shards/Game/Flow/JourneyController.cs:1156)
+Shards.Game.Flow.JourneyController:Tick (single) (at Assets/Shards/Game/Flow/JourneyController.cs:1278)
+Shards.Game.Boot.GameBootstrap:LateUpdate () (at Assets/Shards/Game/Boot/GameBootstrap.cs:303)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Door 0: #2/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=100 seed=704D57F2C518044C [Combat budget=61.27059 cost=61 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser[elite affix.shield] | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:OpenDoors () (at Assets/Shards/Game/Flow/JourneyController.cs:1083)
+Shards.Game.Flow.JourneyController:ClearFight () (at Assets/Shards/Game/Flow/JourneyController.cs:1157)
+Shards.Game.Flow.JourneyController:Tick (single) (at Assets/Shards/Game/Flow/JourneyController.cs:1278)
+Shards.Game.Boot.GameBootstrap:LateUpdate () (at Assets/Shards/Game/Boot/GameBootstrap.cs:303)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 1083)
+
+[Shards] Door 1: #2/1 L1 Combat world.comic×OverShoulder room.comic.ots.b reward=Mod power=100 seed=7D88F460812F47CD [Combat budget=61.27059 cost=60 hp×1.021176 dmg×1.010588 | enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_heavypunch | enemy.chaser, enemy.chaser, enemy.comic_halftone]
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:OpenDoors () (at Assets/Shards/Game/Flow/JourneyController.cs:1083)
+Shards.Game.Flow.JourneyController:ClearFight () (at Assets/Shards/Game/Flow/JourneyController.cs:1157)
+Shards.Game.Flow.JourneyController:Tick (single) (at Assets/Shards/Game/Flow/JourneyController.cs:1278)
+Shards.Game.Boot.GameBootstrap:LateUpdate () (at Assets/Shards/Game/Boot/GameBootstrap.cs:303)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 1083)
+
+[Shards] Door 2: #2/2 L1 Combat world.ukiyo×OverShoulder room.ukiyo.shoulder.a reward=Skill power=100 seed=B7429B50B88E838B [Combat budget=61.27059 cost=60 hp×1.021176 dmg×1.010588 | enemy.ukiyo.crestlet, enemy.shooter, enemy.ukiyo.crestlet, enemy.shooter[elite affix.shield]]
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:OpenDoors () (at Assets/Shards/Game/Flow/JourneyController.cs:1083)
+Shards.Game.Flow.JourneyController:ClearFight () (at Assets/Shards/Game/Flow/JourneyController.cs:1157)
+Shards.Game.Flow.JourneyController:Tick (single) (at Assets/Shards/Game/Flow/JourneyController.cs:1278)
+Shards.Game.Boot.GameBootstrap:LateUpdate () (at Assets/Shards/Game/Boot/GameBootstrap.cs:303)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 1083)
+
+[Shards] Timing room=1 layout=room.chalkboard.combat.a fight=0.0875 choice=0.0000 transition=0.3428 pause=0.0558 travel=0.0148 wall=0.5008
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyTiming:CloseRoom () (at Assets/Shards/Game/Flow/JourneyTiming.cs:69)
+Shards.Game.Flow.JourneyTiming:Enter (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyTiming.cs:60)
+Shards.Game.Flow.JourneyController:CommitDoor (int,Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:1101)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass140_1:<OpenDoors>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:1079)
+Shards.Game.UI.Screens.JourneyMenus/Page/<>c__DisplayClass8_0:<Click>b__0 () (at Assets/Shards/Game/UI/Screens/JourneyMenus.cs:470)
+UnityEngine.UIElements.Clickable:Invoke (UnityEngine.UIElements.EventBase)
+UnityEngine.UIElements.Clickable:ProcessUpEvent (UnityEngine.UIElements.EventBase,UnityEngine.Vector2,int)
+UnityEngine.UIElements.Clickable:OnPointerUp (UnityEngine.UIElements.PointerUpEvent)
+UnityEngine.UIElements.Clickable/Callbacks/<>c:<.ctor>b__1_2 (UnityEngine.UIElements.PointerUpEvent,UnityEngine.UIElements.Clickable)
+UnityEngine.UIElements.EventBase`1<UnityEngine.UIElements.PointerUpEvent>:InvokeCallback<UnityEngine.UIElements.Clickable> (System.Delegate,UnityEngine.UIElements.Clickable modreq(System.Runtime.InteropServices.InAttribute)&)
+UnityEngine.UIElements.EventArgObjectValue/Invoker`1/<>c<UnityEngine.UIElements.Clickable>:<.cctor>b__1_0 (UnityEngine.UIElements.EventArgObjectValue,UnityEngine.UIElements.EventBase,UnityEngine.UIElements.EventCallbackInternal)
+UnityEngine.UIElements.EventArgObjectValue:Invoke (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.EventCallbackInternal)
+UnityEngine.UIElements.EventCallbackRegistry/DynamicCallbackList:Invoke (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement,UnityEngine.UIElements.EventCallbackRegistry)
+UnityEngine.UIElements.EventDispatchUtilities:HandleEventAcrossPropagationPathWithCompatibilityEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement,bool)
+UnityEngine.UIElements.EventDispatchUtilities:DispatchToCapturingElementOrElementUnderPointer (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,int,UnityEngine.Vector2)
+UnityEngine.UIElements.PointerUpEvent:Dispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:ProcessEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:Dispatch (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.BaseVisualElementPanel:SendEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.VisualElement:SendEvent (UnityEngine.UIElements.EventBase)
+UnityEngine.UIElements.DefaultEventSystem:SendPositionBasedEvent<System.ValueTuple`3<UnityEngine.InputForUI.PointerEvent, int, single>> (UnityEngine.Vector3,UnityEngine.Vector3,int,System.Nullable`1<int>,System.Func`3<UnityEngine.Vector3, System.ValueTuple`3<UnityEngine.InputForUI.PointerEvent, int, single>, UnityEngine.UIElements.EventBase>,System.ValueTuple`3<UnityEngine.InputForUI.PointerEvent, int, single>,bool)
+UnityEngine.UIElements.DefaultEventSystem/InputForUIProcessor:ProcessPointerEvent (UnityEngine.InputForUI.PointerEvent)
+UnityEngine.UIElements.DefaultEventSystem/InputForUIProcessor:ProcessInputForUIEvents ()
+UnityEngine.UIElements.DefaultEventSystem:Update (UnityEngine.UIElements.DefaultEventSystem/UpdateMode)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.UiInputPump:Pump () (at Assets/Shards/Tests/UiInputPump.cs:51)
+Shards.Tests.ChalkboardWorldTests/<RealJourney_EntersChalkboardRoom_ClearsRewardAndSwitchesRoom>d__18:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:447)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.EnumerableApplyChangesToContextCommand/<ExecuteEnumerable>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableApplyChangesToContextCommand.cs:23)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Flow/JourneyTiming.cs Line: 69)
+
+[Shards] Flow: DoorChoice -> RoomEnter
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Enter (Shards.Game.Rooms.IRoomTemplate) (at Assets/Shards/Game/Flow/JourneyController.cs:743)
+Shards.Game.Flow.JourneyController:CommitDoor (int,Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:1107)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass140_1:<OpenDoors>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:1079)
+Shards.Game.UI.Screens.JourneyMenus/Page/<>c__DisplayClass8_0:<Click>b__0 () (at Assets/Shards/Game/UI/Screens/JourneyMenus.cs:470)
+UnityEngine.UIElements.Clickable:Invoke (UnityEngine.UIElements.EventBase)
+UnityEngine.UIElements.Clickable:ProcessUpEvent (UnityEngine.UIElements.EventBase,UnityEngine.Vector2,int)
+UnityEngine.UIElements.Clickable:OnPointerUp (UnityEngine.UIElements.PointerUpEvent)
+UnityEngine.UIElements.Clickable/Callbacks/<>c:<.ctor>b__1_2 (UnityEngine.UIElements.PointerUpEvent,UnityEngine.UIElements.Clickable)
+UnityEngine.UIElements.EventBase`1<UnityEngine.UIElements.PointerUpEvent>:InvokeCallback<UnityEngine.UIElements.Clickable> (System.Delegate,UnityEngine.UIElements.Clickable modreq(System.Runtime.InteropServices.InAttribute)&)
+UnityEngine.UIElements.EventArgObjectValue/Invoker`1/<>c<UnityEngine.UIElements.Clickable>:<.cctor>b__1_0 (UnityEngine.UIElements.EventArgObjectValue,UnityEngine.UIElements.EventBase,UnityEngine.UIElements.EventCallbackInternal)
+UnityEngine.UIElements.EventArgObjectValue:Invoke (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.EventCallbackInternal)
+UnityEngine.UIElements.EventCallbackRegistry/DynamicCallbackList:Invoke (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement,UnityEngine.UIElements.EventCallbackRegistry)
+UnityEngine.UIElements.EventDispatchUtilities:HandleEventAcrossPropagationPathWithCompatibilityEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement,bool)
+UnityEngine.UIElements.EventDispatchUtilities:DispatchToCapturingElementOrElementUnderPointer (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,int,UnityEngine.Vector2)
+UnityEngine.UIElements.PointerUpEvent:Dispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:ProcessEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:Dispatch (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.BaseVisualElementPanel:SendEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.VisualElement:SendEvent (UnityEngine.UIElements.EventBase)
+UnityEngine.UIElements.DefaultEventSystem:SendPositionBasedEvent<System.ValueTuple`3<UnityEngine.InputForUI.PointerEvent, int, single>> (UnityEngine.Vector3,UnityEngine.Vector3,int,System.Nullable`1<int>,System.Func`3<UnityEngine.Vector3, System.ValueTuple`3<UnityEngine.InputForUI.PointerEvent, int, single>, UnityEngine.UIElements.EventBase>,System.ValueTuple`3<UnityEngine.InputForUI.PointerEvent, int, single>,bool)
+UnityEngine.UIElements.DefaultEventSystem/InputForUIProcessor:ProcessPointerEvent (UnityEngine.InputForUI.PointerEvent)
+UnityEngine.UIElements.DefaultEventSystem/InputForUIProcessor:ProcessInputForUIEvents ()
+UnityEngine.UIElements.DefaultEventSystem:Update (UnityEngine.UIElements.DefaultEventSystem/UpdateMode)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.UiInputPump:Pump () (at Assets/Shards/Tests/UiInputPump.cs:51)
+Shards.Tests.ChalkboardWorldTests/<RealJourney_EntersChalkboardRoom_ClearsRewardAndSwitchesRoom>d__18:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:447)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.EnumerableApplyChangesToContextCommand/<ExecuteEnumerable>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableApplyChangesToContextCommand.cs:23)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomEnter -> RoomTransition
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Enter (Shards.Game.Rooms.IRoomTemplate) (at Assets/Shards/Game/Flow/JourneyController.cs:749)
+Shards.Game.Flow.JourneyController:CommitDoor (int,Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:1107)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass140_1:<OpenDoors>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:1079)
+Shards.Game.UI.Screens.JourneyMenus/Page/<>c__DisplayClass8_0:<Click>b__0 () (at Assets/Shards/Game/UI/Screens/JourneyMenus.cs:470)
+UnityEngine.UIElements.Clickable:Invoke (UnityEngine.UIElements.EventBase)
+UnityEngine.UIElements.Clickable:ProcessUpEvent (UnityEngine.UIElements.EventBase,UnityEngine.Vector2,int)
+UnityEngine.UIElements.Clickable:OnPointerUp (UnityEngine.UIElements.PointerUpEvent)
+UnityEngine.UIElements.Clickable/Callbacks/<>c:<.ctor>b__1_2 (UnityEngine.UIElements.PointerUpEvent,UnityEngine.UIElements.Clickable)
+UnityEngine.UIElements.EventBase`1<UnityEngine.UIElements.PointerUpEvent>:InvokeCallback<UnityEngine.UIElements.Clickable> (System.Delegate,UnityEngine.UIElements.Clickable modreq(System.Runtime.InteropServices.InAttribute)&)
+UnityEngine.UIElements.EventArgObjectValue/Invoker`1/<>c<UnityEngine.UIElements.Clickable>:<.cctor>b__1_0 (UnityEngine.UIElements.EventArgObjectValue,UnityEngine.UIElements.EventBase,UnityEngine.UIElements.EventCallbackInternal)
+UnityEngine.UIElements.EventArgObjectValue:Invoke (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.EventCallbackInternal)
+UnityEngine.UIElements.EventCallbackRegistry/DynamicCallbackList:Invoke (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement,UnityEngine.UIElements.EventCallbackRegistry)
+UnityEngine.UIElements.EventDispatchUtilities:HandleEventAcrossPropagationPathWithCompatibilityEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.VisualElement,bool)
+UnityEngine.UIElements.EventDispatchUtilities:DispatchToCapturingElementOrElementUnderPointer (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,int,UnityEngine.Vector2)
+UnityEngine.UIElements.PointerUpEvent:Dispatch (UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:ProcessEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel)
+UnityEngine.UIElements.EventDispatcher:Dispatch (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.BaseVisualElementPanel,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.BaseVisualElementPanel:SendEvent (UnityEngine.UIElements.EventBase,UnityEngine.UIElements.DispatchMode)
+UnityEngine.UIElements.VisualElement:SendEvent (UnityEngine.UIElements.EventBase)
+UnityEngine.UIElements.DefaultEventSystem:SendPositionBasedEvent<System.ValueTuple`3<UnityEngine.InputForUI.PointerEvent, int, single>> (UnityEngine.Vector3,UnityEngine.Vector3,int,System.Nullable`1<int>,System.Func`3<UnityEngine.Vector3, System.ValueTuple`3<UnityEngine.InputForUI.PointerEvent, int, single>, UnityEngine.UIElements.EventBase>,System.ValueTuple`3<UnityEngine.InputForUI.PointerEvent, int, single>,bool)
+UnityEngine.UIElements.DefaultEventSystem/InputForUIProcessor:ProcessPointerEvent (UnityEngine.InputForUI.PointerEvent)
+UnityEngine.UIElements.DefaultEventSystem/InputForUIProcessor:ProcessInputForUIEvents ()
+UnityEngine.UIElements.DefaultEventSystem:Update (UnityEngine.UIElements.DefaultEventSystem/UpdateMode)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.UiInputPump:Pump () (at Assets/Shards/Tests/UiInputPump.cs:51)
+Shards.Tests.ChalkboardWorldTests/<RealJourney_EntersChalkboardRoom_ClearsRewardAndSwitchesRoom>d__18:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:447)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.EnumerableApplyChangesToContextCommand/<ExecuteEnumerable>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableApplyChangesToContextCommand.cs:23)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Enter #2/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=100 seed=704D57F2C518044C [Combat budget=61.27059 cost=61 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser[elite affix.shield] | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.pillars
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__0 () (at Assets/Shards/Game/Flow/JourneyController.cs:816)
+Shards.Game.Views.ViewModeTransition:Switch () (at Assets/Shards/Game/Views/ViewModeTransition.cs:269)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:234)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 816)
+
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:926)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:930)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:958)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Control room=2 mode=TopDown2D hp=100 door_ms=90.3
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:984)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 984)
+
+[Shards] Flow: RoomWaves -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 27 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.132600 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.370 ms
+	Integration:            515.390 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.985 ms
+	Total Operation Time:   516.745 ms
+Unloading 77 unused Assets / (18.7 MB). Loaded Objects now: 6379.
+Memory consumption went from 0.56 GB to 0.54 GB.
+Total: 16.184400 ms (FindLiveObjects: 0.383900 ms CreateObjectMapping: 0.202100 ms MarkObjects: 15.095400 ms  DeleteObjects: 0.332800 ms)
+
+[Shards] Flow: MainMenu -> RunIntro
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:480)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RuleBanner_AndPauseAndRulesPages_UseChalkboardCopyWithoutMissingKeys>d__16:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:267)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=42375240 input=manual god=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyTiming:.ctor (Shards.Core.Run.RunState,Shards.Game.Boot.JourneyPilot) (at Assets/Shards/Game/Flow/JourneyTiming.cs:31)
+Shards.Game.Flow.JourneyController:AttachRun (bool,Shards.Core.Trading.TradeLedger) (at Assets/Shards/Game/Flow/JourneyController.cs:598)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:515)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RuleBanner_AndPauseAndRulesPages_UseChalkboardCopyWithoutMissingKeys>d__16:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:267)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Flow/JourneyTiming.cs Line: 31)
+
+[Shards] Run seed=42375240
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:AttachRun (bool,Shards.Core.Trading.TradeLedger) (at Assets/Shards/Game/Flow/JourneyController.cs:599)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:515)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RuleBanner_AndPauseAndRulesPages_UseChalkboardCopyWithoutMissingKeys>d__16:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:267)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 599)
+
+[Shards] Flow: RunIntro -> RoomEnter
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Enter (Shards.Game.Rooms.IRoomTemplate) (at Assets/Shards/Game/Flow/JourneyController.cs:743)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:519)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RuleBanner_AndPauseAndRulesPages_UseChalkboardCopyWithoutMissingKeys>d__16:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:267)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomEnter -> RoomTransition
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:Enter (Shards.Game.Rooms.IRoomTemplate) (at Assets/Shards/Game/Flow/JourneyController.cs:749)
+Shards.Game.Flow.JourneyController:Start (bool) (at Assets/Shards/Game/Flow/JourneyController.cs:519)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Shards.Tests.ChalkboardWorldTests/<RuleBanner_AndPauseAndRulesPages_UseChalkboardCopyWithoutMissingKeys>d__16:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:267)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=9CD06638E5AB4CB1 layout=pastoral.ots.start.meadow
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__0 () (at Assets/Shards/Game/Flow/JourneyController.cs:816)
+Shards.Game.Views.ViewModeTransition:Switch () (at Assets/Shards/Game/Views/ViewModeTransition.cs:269)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:234)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 816)
+
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:926)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:930)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:TransitionTo (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:86)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:979)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+[Shards] Door 0: #1/0 L1 Combat world.pixel×TopDown2D room.pixel.top2d.b reward=Boon power=100 seed=B2270EE76CCCD4DF [Combat budget=56 cost=54 hp×1.037037 dmg×1.018518 | enemy.charger, enemy.charger, enemy.shooter, enemy.chaser]
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:OpenDoors () (at Assets/Shards/Game/Flow/JourneyController.cs:1083)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:982)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 1083)
+
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=78.6
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Flow.JourneyController:GrantControl (Shards.Core.Run.RoomPlan) (at Assets/Shards/Game/Flow/JourneyController.cs:984)
+Shards.Game.Flow.JourneyController/<>c__DisplayClass126_0:<Enter>b__1 () (at Assets/Shards/Game/Flow/JourneyController.cs:823)
+Shards.Game.Views.ViewModeTransition:Finish () (at Assets/Shards/Game/Views/ViewModeTransition.cs:301)
+Shards.Game.Views.ViewModeTransition:Update () (at Assets/Shards/Game/Views/ViewModeTransition.cs:252)
+
+(Filename: Assets/Shards/Game/Flow/JourneyController.cs Line: 984)
+
+[Shards] Flow: DoorChoice -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.087400 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.349 ms
+	Integration:            506.561 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.754 ms
+	Total Operation Time:   507.666 ms
+Unloading 131 unused Assets / (18.6 MB). Loaded Objects now: 6375.
+Memory consumption went from 0.56 GB to 0.54 GB.
+Total: 15.814300 ms (FindLiveObjects: 0.375500 ms CreateObjectMapping: 0.096400 ms MarkObjects: 14.523600 ms  DeleteObjects: 0.637100 ms)
+
+[Chalkboard][SceneryCompare] base doodles=3 wall=10 erasers=2 tiles=12 tileWidth=11.00 tileDepth=11.33 | scaled doodles=47 wall=49 erasers=23 tiles=374 tileWidth=10.00 tileDepth=10.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.ChalkboardWorldTests/<Scenery_GrowsWithAreaAndPerimeter_WithoutCoarseningGroundTiles>d__14:MoveNext () (at Assets/Shards/Tests/ChalkboardWorldTests.cs:225)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.TestTools.EnumerableTestMethodCommand:AdvanceEnumerator (System.Collections.IEnumerator) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:64)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:47)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:66)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestTools.Utils.CoroutineRunner/<WrapEnumeratorForChecks>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/Utils/CoroutineRunner.cs:58)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/ChalkboardWorldTests.cs Line: 225)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+Saving results to: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\artifacts\unity\playmode-results.xml
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.477 ms
+	Integration:            11.872 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.011 ms
+	Total Operation Time:   12.361 ms
+Unloading 6 unused Assets / (18.3 KB). Loaded Objects now: 6187.
+Memory consumption went from 0.54 GB to 0.54 GB.
+Total: 17.863300 ms (FindLiveObjects: 0.315800 ms CreateObjectMapping: 0.078800 ms MarkObjects: 17.252500 ms  DeleteObjects: 0.063400 ms)
+
+Serialization during ExitPlayMode: 0.23 ms / 1.2 KB (read 0.23 ms / 1.2 KB, write 0.00 ms / 0.0 KB)
+Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 6192.
+Memory consumption went from 0.54 GB to 0.54 GB.
+Total: 13.307600 ms (FindLiveObjects: 0.226900 ms CreateObjectMapping: 0.068900 ms MarkObjects: 12.849500 ms  DeleteObjects: 0.013900 ms)
+
+Asset Pipeline Refresh (id=34f3e03c0523b7540a06ccac751fbc7b): Total: 0.042 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+MonoPathRemapper: Attempts to remap: 15085; Successful remaps: 468
+Serialized file version minimum: 0, current 26
+Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: '67b3268b86c9a23586cd9b1c6b333343') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=7ecf74e7ab12366893a691f380c0935e DependenciesID=3b30ef81d7014298667ea1317b2dcb50 StaticDependenciesID=69be15c963d0839bfa16f0c62cd860cd 
+Asset Pipeline Refresh (id=68c39aea913a04b45b7063f555d92db4): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-sqing-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-sqing channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 000000000000BA58, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000ADA0, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000BA58, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000ADA0, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 5080
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797508173438,"processId":4972,"allocatedMemory":16584059,"memoryLabels":[{"Default":220316},{"Permanent":15524},{"NewDelete":72255},{"Thread":4205560},{"Manager":38781},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":101452},{"Material":132},{"GfxDevice":58552},{"Animation":984},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":467080},{"Input":47064},{"JobScheduler":264},{"TextLib":73142},{"Mono":48},{"MonoCode":192},{"ScriptingNativeRuntime":1292672},{"BaseObject":177584},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":16616},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":616483},{"StaticString":3808},{"Utility":2675990},{"Curl":2676},{"PoolAlloc":2296},{"AI":80},{"TypeTree":475203},{"ScriptManager":12384},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8280},{"CloudService":288},{"WebRequest":584},{"VR":53746},{"SceneManager":640},{"Video":208},{"LazyScriptCache":32},{"Tilemap":16},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":72},{"CoreStats":15784},{"Identifiers":7776},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":115987},{"VersionControl":8},{"Undo":939},{"AssetDatabase":5421377},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":43008},{"Upm":1912},{"UpmDiagnostics":8},{"AssetPackage":120},{"AssetCompliance":160},{"DrivenProperties":72},{"HubClient":784},{"LocalIPC":260},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3077},{"Windowing":456},{"Licensing":12716},{"AssetReference":32},{"IPCStream":32}]}

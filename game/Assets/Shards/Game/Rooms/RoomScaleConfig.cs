@@ -18,8 +18,14 @@ namespace Shards.Game.Rooms
         /// <summary>放大后长宽各乘的比例；1 表示不放大。默认 5（面积 ×25）。</summary>
         public float Factor = 5f;
 
-        /// <summary>本轮只放大果园战斗房；其余模板不列入。</summary>
-        public List<string> Templates = new List<string> { "pastoral.ots.combat.orchard" };
+        /// <summary>本轮放大果园与黑板粉笔世界三张战斗房；其余模板不列入。</summary>
+        public List<string> Templates = new List<string>
+        {
+            "pastoral.ots.combat.orchard",
+            "chalkboard.ots.combat.classroom",
+            "chalkboard.ots.combat.corridor",
+            "chalkboard.ots.combat.playground",
+        };
 
         /// <summary>某个模板应使用的比例；未列入或比例无效时返回 1。</summary>
         public float FactorFor(string templateId)

@@ -20,6 +20,9 @@ namespace Shards.Tests
         /// <summary>模板 id 的完整清单(房间流程的模板登记表要按它对照;id 本身只写在 rooms/index.json 里)。</summary>
         public static readonly string[] ExpectedIds =
         {
+            "chalkboard.ots.combat.classroom",
+            "chalkboard.ots.combat.corridor",
+            "chalkboard.ots.combat.playground",
             "clay.fp.combat.shelf",
             "clay.fp.combat.workshop",
             "clay.ots.combat.kiln",
