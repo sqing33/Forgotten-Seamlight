@@ -46,6 +46,10 @@ namespace Shards.Game.Rooms
             private readonly float _halfX;
             private readonly float _halfZ;
             private readonly float _tolerance;
+            private readonly float _scale;
+            private readonly float _minArenaSide;
+            private readonly float _maxArenaSide;
+            private readonly float _minBossArenaSide;
 
             public Run(RoomLayout layout, RoomBuildConfig config, List<ContentIssue> issues)
             {
@@ -56,6 +60,10 @@ namespace Shards.Game.Rooms
                 _halfX = layout.Arena.Size.x * 0.5f;
                 _halfZ = layout.Arena.Size.y * 0.5f;
                 _tolerance = _rules.PositionTolerance;
+                _scale = layout.ScaleFactor > 0f ? layout.ScaleFactor : 1f;
+                _minArenaSide = _rules.MinArenaSide * _scale;
+                _maxArenaSide = _rules.MaxArenaSide * _scale;
+                _minBossArenaSide = _rules.MinBossArenaSide * _scale;
             }
 
             public void Execute()
@@ -106,10 +114,10 @@ namespace Shards.Game.Rooms
             {
                 var ok = true;
                 var size = _layout.Arena.Size;
-                var minSide = _layout.Function == RoomFunction.Boss ? _rules.MinBossArenaSide : _rules.MinArenaSide;
-                if (size.x < minSide || size.y < minSide || size.x > _rules.MaxArenaSide || size.y > _rules.MaxArenaSide)
+                var minSide = _layout.Function == RoomFunction.Boss ? _minBossArenaSide : _minArenaSide;
+                if (size.x < minSide || size.y < minSide || size.x > _maxArenaSide || size.y > _maxArenaSide)
                 {
-                    Error("arena.size", $"场地每条边要在 {minSide} 到 {_rules.MaxArenaSide} 米之间(这是 {RoomLayoutReader.EnumName(_layout.Function)} 模板),现在是 {size.x} × {size.y}。");
+                    Error("arena.size", $"场地每条边要在 {minSide} 到 {_maxArenaSide} 米之间(这是 {RoomLayoutReader.EnumName(_layout.Function)} 模板),现在是 {size.x} × {size.y}。");
                     ok = false;
                 }
 

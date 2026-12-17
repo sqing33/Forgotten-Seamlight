@@ -36,7 +36,7 @@ namespace Shards.Game.Views
             camera.orthographic = false;
             camera.fieldOfView = config.FieldOfView;
             camera.nearClipPlane = config.NearClip;
-            camera.farClipPlane = config.FarClip;
+            camera.farClipPlane = config.FarClipFor(context.RoomScale);
 
             _viewAnchor = new GameObject("First Person View Anchor").transform;
             _viewAnchor.SetParent(camera.transform, false);

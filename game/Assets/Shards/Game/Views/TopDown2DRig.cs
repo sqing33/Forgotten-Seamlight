@@ -30,9 +30,9 @@ namespace Shards.Game.Views
             var config = context.Config.TopDown2D;
             var camera = context.Camera;
             camera.orthographic = true;
-            camera.orthographicSize = config.OrthographicSize;
+            camera.orthographicSize = config.OrthographicSizeFor(context.RoomScale);
             camera.nearClipPlane = config.NearClip;
-            camera.farClipPlane = config.FarClip;
+            camera.farClipPlane = config.FarClipFor(context.RoomScale);
             PlaceCamera();
         }
 
@@ -56,7 +56,7 @@ namespace Shards.Game.Views
         {
             // 正交镜头没有"距离":从略大的画面范围收回到设定值,就是它自己的推近。
             var zoom = 1f + Mathf.Clamp01(amount) * _context.Config.Transition.SettleZoom;
-            _context.Camera.orthographicSize = _context.Config.TopDown2D.OrthographicSize * zoom;
+            _context.Camera.orthographicSize = _context.Config.TopDown2D.OrthographicSizeFor(_context.RoomScale) * zoom;
             PlaceCamera();
         }
 
@@ -72,7 +72,7 @@ namespace Shards.Game.Views
             var x = ClampToRoom(focus.x, bounds.min.x, bounds.max.x, halfWidth);
             var z = ClampToRoom(focus.z, bounds.min.z, bounds.max.z, halfHeight);
             camera.transform.SetPositionAndRotation(
-                new Vector3(x, _context.FloorHeight + config.CameraHeight, z),
+                new Vector3(x, _context.FloorHeight + config.CameraHeightFor(_context.RoomScale), z),
                 LookDown);
         }
 

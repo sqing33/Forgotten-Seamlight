@@ -124,6 +124,7 @@ namespace Shards.Game.Rooms
                     World = _layout.World,
                     ViewMode = _layout.ViewMode,
                     Function = _layout.Function,
+                    ScaleFactor = _layout.ScaleFactor,
                     Config = _config,
                     Root = _root,
                     PropRoot = propRoot,

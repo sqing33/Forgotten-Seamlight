@@ -106,6 +106,7 @@ namespace Shards.Game.Rooms
         public string World;
         public ViewModeId ViewMode;
         public RoomFunction Function;
+        public float ScaleFactor;
         public RoomBuildConfig Config;
         public Transform Root;
         public Transform PropRoot;
@@ -148,6 +149,7 @@ namespace Shards.Game.Rooms
             World = parts.World;
             ViewMode = parts.ViewMode;
             Function = parts.Function;
+            ScaleFactor = parts.ScaleFactor > 0f ? parts.ScaleFactor : 1f;
             _config = parts.Config;
             Root = parts.Root;
             PropRoot = parts.PropRoot;
@@ -189,6 +191,9 @@ namespace Shards.Game.Rooms
         public ViewModeId ViewMode { get; }
 
         public RoomFunction Function { get; }
+
+        /// <summary>这个房间应用的长宽比例；未放大的模板是 1。</summary>
+        public float ScaleFactor { get; }
 
         /// <summary>房间的根物体:房间的一切都在它下面。</summary>
         public Transform Root { get; }
@@ -241,7 +246,7 @@ namespace Shards.Game.Rooms
         /// <summary>进入这个房间的视角档位时要交给 <c>ViewModeController.Enter</c> 的房间信息。</summary>
         public ViewModeContext CreateViewContext(IViewSubject subject)
         {
-            return new ViewModeContext { Subject = subject, RoomBounds = Bounds, FloorHeight = FloorHeight };
+            return new ViewModeContext { Subject = subject, RoomBounds = Bounds, FloorHeight = FloorHeight, RoomScale = ScaleFactor };
         }
 
         /// <summary>一个碰撞体是不是这个房间的几何体。</summary>

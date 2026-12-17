@@ -44,10 +44,11 @@ namespace Shards.Game.Views
             _look.Set(yawDegrees, _config.DefaultPitch);
 
             var camera = context.Camera;
+            var farClip = _config.FarClipFor(context.RoomScale);
             camera.orthographic = false;
             camera.fieldOfView = _config.FieldOfView;
             camera.nearClipPlane = _config.NearClip;
-            camera.farClipPlane = _config.FarClip;
+            camera.farClipPlane = farClip;
 
             _pivot = new GameObject("Over Shoulder Pivot").transform;
             _pivot.SetParent(context.RigRoot, false);
@@ -63,7 +64,7 @@ namespace Shards.Game.Views
             var lens = LensSettings.Default;
             lens.FieldOfView = _config.FieldOfView;
             lens.NearClipPlane = _config.NearClip;
-            lens.FarClipPlane = _config.FarClip;
+            lens.FarClipPlane = farClip;
             lens.ModeOverride = LensSettings.OverrideModes.Perspective;
             virtualCamera.Lens = lens;
 

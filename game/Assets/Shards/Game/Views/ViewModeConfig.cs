@@ -5,6 +5,9 @@ namespace Shards.Game.Views
     /// <summary>视角档位的调节数值。默认值是调优起点。</summary>
     public sealed class ViewModeConfig
     {
+        /// <summary>房间长宽缩放比例统一从这里进入各档位；无效值按 1 处理。</summary>
+        public static float ScaleOrOne(float roomScale) => roomScale > 0f ? roomScale : 1f;
+
         public LookConfig Look { get; set; } = new LookConfig();
 
         public AimConfig Aim { get; set; } = new AimConfig();
@@ -81,8 +84,10 @@ namespace Shards.Game.Views
     /// <summary>瞄准解算的参数。</summary>
     public sealed class AimConfig
     {
-        /// <summary>准星射线没有打到任何东西时,目标点取这么远(米)。</summary>
+        /// <summary>准星射线没有打到任何东西时,目标点取这么远(米)；房间缩放时乘以同一比例。</summary>
         public float MaxDistance = 100f;
+
+        public float MaxDistanceFor(float roomScale) => MaxDistance * ViewModeConfig.ScaleOrOne(roomScale);
 
         /// <summary>准星射线检测哪些层。</summary>
         public LayerMask Layers = Physics.DefaultRaycastLayers;
@@ -112,7 +117,10 @@ namespace Shards.Game.Views
 
         public float NearClip = 0.1f;
 
+        /// <summary>远景裁剪面(米)；房间缩放时乘以同一比例。</summary>
         public float FarClip = 300f;
+
+        public float FarClipFor(float roomScale) => FarClip * ViewModeConfig.ScaleOrOne(roomScale);
 
         /// <summary>进入房间时镜头的俯角(度,正值向下看)。</summary>
         public float DefaultPitch = 10f;
@@ -142,7 +150,10 @@ namespace Shards.Game.Views
 
         public float NearClip = 0.05f;
 
+        /// <summary>远景裁剪面(米)；房间缩放时乘以同一比例。</summary>
         public float FarClip = 300f;
+
+        public float FarClipFor(float roomScale) => FarClip * ViewModeConfig.ScaleOrOne(roomScale);
 
         public float PitchMin = -85f;
 
@@ -166,6 +177,13 @@ namespace Shards.Game.Views
 
         public float NearClip = 0.3f;
 
+        /// <summary>远景裁剪面(米)；房间缩放时乘以同一比例。</summary>
         public float FarClip = 100f;
+
+        public float OrthographicSizeFor(float roomScale) => OrthographicSize * ViewModeConfig.ScaleOrOne(roomScale);
+
+        public float CameraHeightFor(float roomScale) => CameraHeight * ViewModeConfig.ScaleOrOne(roomScale);
+
+        public float FarClipFor(float roomScale) => FarClip * ViewModeConfig.ScaleOrOne(roomScale);
     }
 }

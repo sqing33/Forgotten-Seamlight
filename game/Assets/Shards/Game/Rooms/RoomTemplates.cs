@@ -150,6 +150,8 @@ namespace Shards.Game.Rooms
                     continue;
                 }
 
+                // 比例因子落在读入之后、校验与搭建之前：几何、坐标和后续校验阈值/视角都读同一份结果。
+                RoomLayoutScale.Apply(layout, config);
                 RoomLayoutValidator.Validate(layout, config, issues);
                 if (issues.Count == before)
                 {

@@ -110,6 +110,7 @@ namespace Shards.Game.Views
                     Subject = context.Subject,
                     RoomBounds = context.RoomBounds,
                     FloorHeight = context.FloorHeight,
+                    RoomScale = context.RoomScale,
                     Config = _config,
                     Settings = _settings,
                 },
@@ -218,7 +219,8 @@ namespace Shards.Game.Views
                 subject.AimOrigin,
                 fallback,
                 subject.Root,
-                _config.Aim));
+                _config.Aim,
+                _context.RoomScale));
         }
 
         private bool SubjectAlive()
