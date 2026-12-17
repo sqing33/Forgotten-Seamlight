@@ -1,0 +1,9 @@
+feat(impasto): 新增油画厚涂世界（world.impasto）三张战斗房模板与厚涂画风接入
+
+- 世界登记：zh-Hans 先补 6 个键，再登记 worlds.json、room_templates.json、rooms/index.json 与 run.json 类别池；横幅与暂停页/规则页沿用 main 既有通用口径
+- 三张越肩战斗房（麦田坡地/港口码头/庭院花园）：基础尺寸 40×30、36×32、34×34 由布局生成器按面积/周长公式产出，接入 RoomScaleConfig 白名单与 PlanLayouts 绑定，本分支按 ×5 验证
+- 画风：ImpastoScenery 以世界米制平铺的颜料/画布纹理接管材质与天空，按面积生成地面色块、按周长生成刮刀棱脊与墙面笔触带；ImpastoWorld 走 IWorldRule 生命周期并在离房还原
+- 接线：JourneyController 分派 world.impasto；新增 -shardsImpasto 试玩入口与 6 个截图点
+- 验收：ImpastoLayoutTests 4 项 + ImpastoWorldTests 5 项 + RoomTemplateCatalogTests 5 项共 14/14 通过（含 ×5 构建/导航校验/进入/清房/换房实跑与暂停页文案）
+
+模型：deepseek-v4.1-flash ｜ 工具：MiniMax Code
