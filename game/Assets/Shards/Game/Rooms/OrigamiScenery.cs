@@ -47,18 +47,22 @@ namespace Shards.Game.Rooms
         private readonly float _halfZ;
         private readonly float _area;
         private readonly float _perimeter;
+        private readonly float _scale;
+        private readonly IReadOnlyList<Vector2> _clusters;
         private readonly System.Random _rng;
         private Material _sky;
         private Light _light;
         private GameObject _root;
         private Transform _pastoral;
 
-        public OrigamiScenery(Room room, Texture grain)
+        public OrigamiScenery(Room room, Texture grain, IReadOnlyList<Vector2> midfieldClusters = null)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
             _grain = grain;
             _templateId = room.TemplateId ?? "";
             _rng = new System.Random(SeedFrom(_templateId));
+            _scale = room.ScaleFactor > 1f ? room.ScaleFactor : 1f;
+            _clusters = midfieldClusters;
 
             _root = new GameObject("Origami Scenery");
             _root.transform.SetParent(room.PropRoot, false);
@@ -95,6 +99,7 @@ namespace Shards.Game.Rooms
                 Replace(room, RoomBuilder.RampsName, ramp);
 
                 DressCreases();
+                DressMidfieldClusters();
                 if (_templateId.EndsWith("crane-forest", StringComparison.Ordinal))
                 {
                     DressTrees();
@@ -386,26 +391,82 @@ namespace Shards.Game.Rooms
             Crease(new Vector3(0f, 0.03f, 0f), new Vector3(0.14f, 0.03f, diag), -yaw, line);
         }
 
-        /// <summary>纸鹤林:折纸树按面积生成(每 650 平方米一棵,至少 6 棵;不设上限,×5 放大后按面积足额生成)。</summary>
-        private void DressTrees()
+        /// <summary>复用核心层按面积生成的中场簇中心:在簇旁空地按本模板布景补装饰簇,让 ×5 后的中场不只有掩体。</summary>
+        private void DressMidfieldClusters()
         {
-            var count = Mathf.Max(6, Mathf.RoundToInt(_area / 650f));
-            var trunk = Deco("Tree Trunk", PaperShade, 0.12f);
-            for (var i = 0; i < count; i++)
+            if (_clusters == null || _clusters.Count == 0) return;
+            var offsets = new[]
             {
-                if (!TrySample(2f, 2.4f, 3.5f, out var p, 4f)) continue;
-                var canopy = Deco("Fold " + (i % FoldPalette.Length), FoldPalette[i % FoldPalette.Length], 0.12f);
-                var turn = Quaternion.Euler(0f, 45f + (float)(_rng.NextDouble() - 0.5) * 16f, 0f);
-                Cube("Origami Tree Trunk", new Vector3(p.x, 0.9f, p.y), new Vector3(0.5f, 1.8f, 0.5f), trunk);
-                Cube("Origami Tree Crown", new Vector3(p.x, 2.1f, p.y), new Vector3(2.6f, 1.5f, 2.6f), canopy, turn);
-                Cube("Origami Tree Tip", new Vector3(p.x, 3.15f, p.y), new Vector3(1.6f, 1.0f, 1.6f), canopy, turn);
+                new Vector2(2.9f, 0f), new Vector2(-2.9f, 0f), new Vector2(0f, 2.9f), new Vector2(0f, -2.9f),
+                new Vector2(6.8f, 0f), new Vector2(-6.8f, 0f), new Vector2(0f, 6.8f), new Vector2(0f, -6.8f),
+                new Vector2(5.2f, 5.2f), new Vector2(-5.2f, 5.2f), new Vector2(5.2f, -5.2f), new Vector2(-5.2f, -5.2f),
+            };
+            var index = 0;
+            foreach (var cluster in _clusters)
+            {
+                var count = 0;
+                foreach (var offset in offsets)
+                {
+                    if (count >= 2) break;
+                    var p = cluster + offset;
+                    if (Mathf.Abs(p.x) > _halfX - 2.4f || Mathf.Abs(p.y) > _halfZ - 2.4f) continue;
+                    if (Blocked(p, 1.6f) || Reserved(p, 2.4f) || Spaced(p, 3.2f)) continue;
+                    _placed.Add(p);
+                    if (_templateId.EndsWith("crane-forest", StringComparison.Ordinal)) BuildTree(p, index);
+                    else if (_templateId.EndsWith("folded-valley", StringComparison.Ordinal)) BuildFoldRock(p);
+                    else BuildCourtLantern(p);
+                    count++;
+                    index++;
+                }
             }
         }
 
-        /// <summary>纸鹤林:纸鹤按面积生成(每 480 平方米一只,至少 8 只;不设上限,×5 放大后按面积足额生成),悬在树梢之间。</summary>
+        private void BuildTree(Vector2 p, int index)
+        {
+            var trunk = Deco("Tree Trunk", PaperShade, 0.12f);
+            var canopy = Deco("Fold " + (index % FoldPalette.Length), FoldPalette[index % FoldPalette.Length], 0.12f);
+            var turn = Quaternion.Euler(0f, 45f + (float)(_rng.NextDouble() - 0.5) * 16f, 0f);
+            Cube("Origami Tree Trunk", new Vector3(p.x, 0.9f, p.y), new Vector3(0.5f, 1.8f, 0.5f), trunk);
+            Cube("Origami Tree Crown", new Vector3(p.x, 2.1f, p.y), new Vector3(2.6f, 1.5f, 2.6f), canopy, turn);
+            Cube("Origami Tree Tip", new Vector3(p.x, 3.15f, p.y), new Vector3(1.6f, 1.0f, 1.6f), canopy, turn);
+        }
+
+        private void BuildFoldRock(Vector2 p)
+        {
+            var body = Deco("Valley Mound", Color.Lerp(PaperCream, Bamboo, 0.28f), 0.1f);
+            var tip = Deco("Valley Mound Tip", Color.Lerp(PaperWhite, Teal, 0.12f), 0.08f);
+            var h = 1.0f + (float)_rng.NextDouble() * 1.6f;
+            var w = 2.0f + (float)_rng.NextDouble() * 1.8f;
+            var yaw = 45f + (float)(_rng.NextDouble() - 0.5) * 20f;
+            Cube("Origami Fold Rock", new Vector3(p.x, h * 0.5f, p.y), new Vector3(w, h, w), body, Quaternion.Euler(0f, yaw, 0f));
+            Cube("Origami Fold Rock Tip", new Vector3(p.x, h + 0.28f, p.y), new Vector3(w * 0.55f, 0.56f, w * 0.55f), tip, Quaternion.Euler(0f, yaw, 0f));
+        }
+
+        private void BuildCourtLantern(Vector2 p)
+        {
+            var post = Deco("Tree Trunk", PaperShade, 0.12f);
+            var lamp = Deco("Lantern", Gold, 0.08f);
+            var cap = Deco("Lantern Cap", Vermilion, 0.08f);
+            Cube("Origami Court Lantern Post", new Vector3(p.x, 1.1f, p.y), new Vector3(0.24f, 2.2f, 0.24f), post);
+            Cube("Origami Court Lantern", new Vector3(p.x, 2.5f, p.y), new Vector3(0.6f, 0.6f, 0.6f), lamp, Quaternion.Euler(0f, 45f, 0f));
+            Cube("Origami Court Lantern Cap", new Vector3(p.x, 2.86f, p.y), new Vector3(0.74f, 0.14f, 0.74f), cap, Quaternion.Euler(0f, 45f, 0f));
+        }
+
+        /// <summary>纸鹤林:折纸树按面积生成(基础 2 棵 × 面积比例²,至少 6 棵;使用 RoomScaleDensity 不设上限截断)。</summary>
+        private void DressTrees()
+        {
+            var count = Mathf.Max(6, RoomScaleDensity.AreaCount(2, _scale));
+            for (var i = 0; i < count; i++)
+            {
+                if (!TrySample(2f, 2.4f, 3.5f, out var p, 4f)) continue;
+                BuildTree(p, i);
+            }
+        }
+
+        /// <summary>纸鹤林:纸鹤按面积生成(基础 3 只 × 面积比例²,至少 8 只;不设上限截断),悬在树梢之间。</summary>
         private void DressCranes()
         {
-            var count = Mathf.Max(8, Mathf.RoundToInt(_area / 480f));
+            var count = Mathf.Max(8, RoomScaleDensity.AreaCount(3, _scale));
             var paper = Deco("Crane Paper", PaperWhite, 0.06f);
             for (var i = 0; i < count; i++)
             {
@@ -437,10 +498,10 @@ namespace Shards.Game.Rooms
             go.GetComponent<MeshRenderer>().sharedMaterial = material;
         }
 
-        /// <summary>折纸山谷:沿围墙一圈按周长生成折面山脊(每 20 米一座)。</summary>
+        /// <summary>折纸山谷:沿围墙一圈按周长生成折面山脊(基础 7 座 × 周长比例,至少 4 座;使用 RoomScaleDensity 不设上限截断)。</summary>
         private void DressValleyRidges()
         {
-            var count = Mathf.Max(4, Mathf.RoundToInt(_perimeter / 20f));
+            var count = Mathf.Max(4, RoomScaleDensity.PerimeterCount(7, _scale));
             var peak = Deco("Peak", Color.Lerp(PaperShade, Indigo, 0.22f), 0.12f);
             var tip = Deco("Peak Tip", Color.Lerp(PaperWhite, Teal, 0.15f), 0.1f);
             var step = _perimeter / count;
@@ -457,36 +518,25 @@ namespace Shards.Game.Rooms
             }
         }
 
-        /// <summary>折纸山谷:谷地里按面积散布折面石丘(每 720 平方米一座,至少 6 座),补上只在围墙生成的山脊。</summary>
+        /// <summary>折纸山谷:谷地里按面积散布折面石丘(基础 2 座 × 面积比例²,至少 6 座;使用 RoomScaleDensity 不设上限截断)。</summary>
         private void DressValleyMounds()
         {
-            var count = Mathf.Max(6, Mathf.RoundToInt(_area / 720f));
-            var body = Deco("Valley Mound", Color.Lerp(PaperCream, Bamboo, 0.28f), 0.1f);
-            var tip = Deco("Valley Mound Tip", Color.Lerp(PaperWhite, Teal, 0.12f), 0.08f);
+            var count = Mathf.Max(6, RoomScaleDensity.AreaCount(2, _scale));
             for (var i = 0; i < count; i++)
             {
                 if (!TrySample(2.2f, 2.0f, 2.6f, out var p, 4f)) continue;
-                var h = 1.0f + (float)_rng.NextDouble() * 1.6f;
-                var w = 2.0f + (float)_rng.NextDouble() * 1.8f;
-                var yaw = 45f + (float)(_rng.NextDouble() - 0.5) * 20f;
-                Cube("Origami Fold Rock", new Vector3(p.x, h * 0.5f, p.y), new Vector3(w, h, w), body, Quaternion.Euler(0f, yaw, 0f));
-                Cube("Origami Fold Rock Tip", new Vector3(p.x, h + 0.28f, p.y), new Vector3(w * 0.55f, 0.56f, w * 0.55f), tip, Quaternion.Euler(0f, yaw, 0f));
+                BuildFoldRock(p);
             }
         }
 
-        /// <summary>纸桥庭院:院落里按面积散布纸灯柱(每 850 平方米一根,至少 6 根),补上只在桥面与围墙的布景。</summary>
+        /// <summary>纸桥庭院:院落里按面积散布纸灯柱(基础 2 根 × 面积比例²,至少 6 根;使用 RoomScaleDensity 不设上限截断)。</summary>
         private void DressCourtLanterns()
         {
-            var count = Mathf.Max(6, Mathf.RoundToInt(_area / 850f));
-            var post = Deco("Tree Trunk", PaperShade, 0.12f);
-            var lamp = Deco("Lantern", Gold, 0.08f);
-            var cap = Deco("Lantern Cap", Vermilion, 0.08f);
+            var count = Mathf.Max(6, RoomScaleDensity.AreaCount(2, _scale));
             for (var i = 0; i < count; i++)
             {
                 if (!TrySample(2.2f, 1.4f, 2.6f, out var p, 4f)) continue;
-                Cube("Origami Court Lantern Post", new Vector3(p.x, 1.1f, p.y), new Vector3(0.24f, 2.2f, 0.24f), post);
-                Cube("Origami Court Lantern", new Vector3(p.x, 2.5f, p.y), new Vector3(0.6f, 0.6f, 0.6f), lamp, Quaternion.Euler(0f, 45f, 0f));
-                Cube("Origami Court Lantern Cap", new Vector3(p.x, 2.86f, p.y), new Vector3(0.74f, 0.14f, 0.74f), cap, Quaternion.Euler(0f, 45f, 0f));
+                BuildCourtLantern(p);
             }
         }
 
@@ -533,10 +583,10 @@ namespace Shards.Game.Rooms
             }
         }
 
-        /// <summary>沿围墙一圈按周长放纸灯柱(每 36 米一盏,至少 4 盏)。</summary>
+        /// <summary>沿围墙一圈按周长放纸灯柱(基础 4 盏 × 周长比例,至少 4 盏;使用 RoomScaleDensity 不设上限截断)。</summary>
         private void DressLanterns()
         {
-            var count = Mathf.Max(4, Mathf.RoundToInt(_perimeter / 36f));
+            var count = Mathf.Max(4, RoomScaleDensity.PerimeterCount(4, _scale));
             var post = Deco("Tree Trunk", PaperShade, 0.12f);
             var lamp = Deco("Lantern", Gold, 0.08f);
             var cap = Deco("Lantern Cap", Vermilion, 0.08f);

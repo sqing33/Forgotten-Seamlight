@@ -40,7 +40,10 @@ namespace Shards.Game.Rooms
             _settings.Gravity = WorldGravity;
             _settings.JumpHeight = WorldJumpHeight;
 
-            _scenery = new OrigamiScenery(room, boot.Rendering.PaperNoise);
+            // 复用核心层按面积生成的中场簇中心,在簇旁摆本世界的折纸装饰,避免放大后中场只有掩体与空地。
+            var template = boot.RoomTemplates.Find(room.TemplateId) as LayoutRoomTemplate;
+            var clusters = template != null ? template.Layout.MidfieldClusters : null;
+            _scenery = new OrigamiScenery(room, boot.Rendering.PaperNoise, clusters);
 
             // 透视相机出厂是 SolidColor 清屏,不切 Skybox 时折纸天空盒不会入画;这里接管清屏标记,离房还原。
             _camera = boot.MainCamera;

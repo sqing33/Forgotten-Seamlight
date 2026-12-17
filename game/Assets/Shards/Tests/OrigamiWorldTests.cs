@@ -84,6 +84,19 @@ namespace Shards.Tests
             return best;
         }
 
+        private static float NearestNamedToCluster(Transform root, Vector2 cluster, params string[] names)
+        {
+            var best = float.MaxValue;
+            foreach (var child in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (!names.Contains(child.name)) continue;
+                var local = root.InverseTransformPoint(child.position);
+                var d = Vector2.Distance(cluster, new Vector2(local.x, local.z));
+                if (d < best) best = d;
+            }
+            return best;
+        }
+
         [UnityTest]
         public IEnumerator Catalog_OrigamiWorldRegistered_WithCompleteChineseKeys()
         {
@@ -130,13 +143,15 @@ namespace Shards.Tests
         }
 
         [UnityTest]
-        public IEnumerator Templates_WhitelistedForScale5_AndLayoutsMatchBaseTimesFactor()
+        public IEnumerator Templates_ScaledWithCoreFactor_AndLayoutsMatchCoreSemantics()
         {
             var scale = Bootstrap.Tuning.Rooms.Scale;
             Assert.That(scale.FactorFor(CraneForest), Is.EqualTo(Factor));
             Assert.That(scale.FactorFor(FoldedValley), Is.EqualTo(Factor));
             Assert.That(scale.FactorFor(BridgeCourt), Is.EqualTo(Factor));
-            Assert.That(scale.FactorFor("pastoral.ots.combat.terrace"), Is.EqualTo(1f), "未列入白名单的模板保持 1:1");
+            // 核心层已取消 Templates 白名单：比例因子 ×5 对所有模板生效，折纸世界不再往白名单加条目。
+            Assert.That(scale.FactorFor("pastoral.ots.combat.terrace"), Is.EqualTo(Factor), "核心层口径：全部模板统一按 Factor 放大，不再有白名单");
+            Assert.That(typeof(RoomScaleConfig).GetField("Templates"), Is.Null, "RoomScaleConfig 不应再有白名单字段");
 
             foreach (var id in TemplateIds)
             {
@@ -144,14 +159,35 @@ namespace Shards.Tests
                 Assert.That(template, Is.Not.Null, id);
                 var layout = template.Layout;
                 var raw = RoomTestSupport.LoadLayout(id);
+                Assert.That(layout.Function, Is.EqualTo(RoomFunction.Combat), id + " 折纸三张均为战斗房");
                 Assert.That(layout.ScaleFactor, Is.EqualTo(Factor), id + " 应按 ×5 放大");
                 Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor), id + " 场地长宽各 ×5");
                 Assert.That(layout.Arena.WallHeight, Is.EqualTo(raw.Arena.WallHeight), id + " 墙高不放大");
-                Assert.That(layout.Cover.Count, Is.EqualTo(raw.Cover.Count), id + " 掩体数量不随放大变化(密度保持)");
+                Assert.That(layout.PlayerSpawn.Position, Is.EqualTo(new Vector3(raw.PlayerSpawn.Position.x * Factor, raw.PlayerSpawn.Position.y, raw.PlayerSpawn.Position.z * Factor)), id);
+                Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count), id);
+                Assert.That(layout.Doors.Select(d => d.Position), Is.EqualTo(raw.Doors.Select(d => d.Position * Factor)), id + " 门位坐标 ×5");
                 Assert.That(layout.Platforms.Count, Is.EqualTo(raw.Platforms.Count), id);
                 Assert.That(layout.Ramps.Count, Is.EqualTo(raw.Ramps.Count), id);
-                Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), id);
-                Assert.That(layout.EnemySpawns.Count, Is.GreaterThanOrEqualTo(8), id + " 至少 8 个敌人出现点");
+                for (var i = 0; i < raw.Ramps.Count; i++)
+                {
+                    var rawSlope = Mathf.Atan2(raw.Ramps[i].Rise, raw.Ramps[i].Size.y) * Mathf.Rad2Deg;
+                    Assert.That(layout.Ramps[i].SlopeDegrees, Is.EqualTo(rawSlope).Within(0.5f), id + $" ramps[{i}] 坡度补偿回放大前");
+                }
+
+                // 核心层口径：战斗房按面积补掩体与中场簇；出现点在原模板基础上最多 +8。
+                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count), id + " 战斗房按面积补掩体，数量不减少");
+                Assert.That(layout.MidfieldClusters.Count, Is.GreaterThan(0), id + " 战斗房按面积生成中场簇");
+                foreach (var cluster in layout.MidfieldClusters)
+                {
+                    Assert.That(layout.Cover.Any(c => Vector2.Distance(c.Center, cluster) < 7f), Is.True, id + $" 中场簇 {cluster} 周围应有核心层补的掩体");
+                }
+                Assert.That(layout.EnemySpawns.Count, Is.GreaterThanOrEqualTo(raw.EnemySpawns.Count), id + " 战斗房出现点不减少");
+                Assert.That(layout.EnemySpawns.Count, Is.LessThanOrEqualTo(raw.EnemySpawns.Count + 8), id + " 战斗房出现点最多增加 8 个（核心层中场落点簇）");
+                for (var i = 0; i < raw.EnemySpawns.Count; i++)
+                {
+                    var expected = raw.EnemySpawns[i].Position;
+                    Assert.That(layout.EnemySpawns[i].Position, Is.EqualTo(new Vector3(expected.x * Factor, expected.y, expected.z * Factor)), id + $" 原 enemySpawns[{i}] 水平 ×5、高度不变");
+                }
                 Assert.That(layout.Doors.Count, Is.EqualTo(4), id + " 1 入口 + 3 出口");
                 Assert.That(layout.EnemySpawns.Select(s => s.Position.x).Distinct().Count(), Is.GreaterThan(1), id + " 出现点应分散");
 
@@ -161,7 +197,7 @@ namespace Shards.Tests
                 var nearestCover = layout.Cover.Min(c => Vector2.Distance(spawnXZ, c.Center));
                 Assert.That(nearCovers, Is.GreaterThanOrEqualTo(2), id + " 出生点 40 米内应有至少 2 处掩体(×5 后近场不空旷)");
                 Assert.That(nearestCover, Is.LessThanOrEqualTo(40f), id + " 最近掩体应在 40 米内");
-                Debug.Log($"[Shards][Origami] near-cover template={id} covers={layout.Cover.Count} within40={nearCovers} nearest={nearestCover:0.0}m");
+                Debug.Log($"[Shards][Origami] near-cover template={id} covers={layout.Cover.Count} within40={nearCovers} nearest={nearestCover:0.0}m clusters={layout.MidfieldClusters.Count} spawns={layout.EnemySpawns.Count}");
 
                 var issues = new List<ContentIssue>();
                 RoomLayoutValidator.Validate(layout, Bootstrap.Tuning.Rooms, issues);
@@ -227,31 +263,39 @@ namespace Shards.Tests
                         Is.True, id + " 默认布景组应让位给折纸布景");
                     Assert.That(CountNamed(scenery, "Origami Crease"), Is.GreaterThan(0), id + " 应有地面折痕");
                     Assert.That(CountNamed(scenery, "Origami Lantern"), Is.GreaterThan(0), id + " 应有纸灯柱");
-                    var area = room.Bounds.size.x * room.Bounds.size.z;
-                    var perimeter = 2f * (room.Bounds.size.x + room.Bounds.size.z);
+                    var scale = room.ScaleFactor;
+                    var layout = ((LayoutRoomTemplate)Bootstrap.RoomTemplates.Find(id)).Layout;
+                    var clusters = layout.MidfieldClusters;
+                    Assert.That(clusters.Count, Is.GreaterThan(0), id + " 应有核心层按面积生成的中场簇可供复用");
                     var nearestDeco = float.MaxValue;
+                    string[] clusterNames;
                     if (id == CraneForest)
                     {
-                        Assert.That(CountNamed(scenery, "Origami Tree Crown"), Is.GreaterThanOrEqualTo(Mathf.Max(6, Mathf.RoundToInt(area / 650f))), id + " 纸树按面积足额生成,不被上限截断");
-                        Assert.That(CountNamed(scenery, "Origami Crane"), Is.GreaterThanOrEqualTo(Mathf.Max(8, Mathf.RoundToInt(area / 480f))), id + " 纸鹤按面积足额生成,不被上限截断");
+                        Assert.That(CountNamed(scenery, "Origami Tree Crown"), Is.GreaterThanOrEqualTo(Mathf.Max(6, RoomScaleDensity.AreaCount(2, scale))), id + " 纸树按 RoomScaleDensity 足额生成,不被上限截断");
+                        Assert.That(CountNamed(scenery, "Origami Crane"), Is.GreaterThanOrEqualTo(Mathf.Max(8, RoomScaleDensity.AreaCount(3, scale))), id + " 纸鹤按 RoomScaleDensity 足额生成,不被上限截断");
                         nearestDeco = NearestNamed(scenery, room.PlayerSpawn, "Origami Tree Crown", "Origami Crane");
                         Assert.That(nearestDeco, Is.LessThanOrEqualTo(40f), id + " 出生点 40 米内应有布景");
+                        clusterNames = new[] { "Origami Tree Crown" };
                     }
                     else if (id == FoldedValley)
                     {
-                        Assert.That(CountNamed(scenery, "Origami Peak"), Is.GreaterThanOrEqualTo(Mathf.Max(4, Mathf.RoundToInt(perimeter / 20f))), id + " 山脊按周长足额生成");
-                        Assert.That(CountNamed(scenery, "Origami Fold Rock"), Is.GreaterThanOrEqualTo(Mathf.Max(6, Mathf.RoundToInt(area / 720f))), id + " 谷地折面石丘按面积足额生成");
+                        Assert.That(CountNamed(scenery, "Origami Peak"), Is.GreaterThanOrEqualTo(Mathf.Max(4, RoomScaleDensity.PerimeterCount(7, scale))), id + " 山脊按 RoomScaleDensity 周长足额生成");
+                        Assert.That(CountNamed(scenery, "Origami Fold Rock"), Is.GreaterThanOrEqualTo(Mathf.Max(6, RoomScaleDensity.AreaCount(2, scale))), id + " 谷地折面石丘按 RoomScaleDensity 面积足额生成");
                         nearestDeco = NearestNamed(scenery, room.PlayerSpawn, "Origami Peak", "Origami Fold Rock");
                         Assert.That(nearestDeco, Is.LessThanOrEqualTo(40f), id + " 出生点 40 米内应有布景");
+                        clusterNames = new[] { "Origami Fold Rock" };
                     }
-                    else if (id == BridgeCourt)
+                    else
                     {
                         Assert.That(CountNamed(scenery, "Origami Gate Beam"), Is.GreaterThan(0), id + " 纸桥应有纸门楼");
-                        Assert.That(CountNamed(scenery, "Origami Court Lantern"), Is.GreaterThanOrEqualTo(Mathf.Max(6, Mathf.RoundToInt(area / 850f))), id + " 院内灯柱按面积足额生成");
+                        Assert.That(CountNamed(scenery, "Origami Court Lantern"), Is.GreaterThanOrEqualTo(Mathf.Max(6, RoomScaleDensity.AreaCount(2, scale))), id + " 院内灯柱按 RoomScaleDensity 面积足额生成");
                         nearestDeco = NearestNamed(scenery, room.PlayerSpawn, "Origami Gate Post", "Origami Court Lantern", "Origami Post Lamp");
                         Assert.That(nearestDeco, Is.LessThanOrEqualTo(40f), id + " 出生点 40 米内应有布景");
+                        clusterNames = new[] { "Origami Court Lantern" };
                     }
-                    Debug.Log($"[Shards][Origami] scenery template={id} trees={CountNamed(scenery, "Origami Tree Crown")} cranes={CountNamed(scenery, "Origami Crane")} peaks={CountNamed(scenery, "Origami Peak")} rocks={CountNamed(scenery, "Origami Fold Rock")} court_lanterns={CountNamed(scenery, "Origami Court Lantern")} nearest_deco={nearestDeco:0.0}m");
+                    var coveredClusters = clusters.Count(c => NearestNamedToCluster(scenery, c, clusterNames) <= 12f);
+                    Assert.That(coveredClusters, Is.GreaterThanOrEqualTo(Mathf.Max(1, clusters.Count / 2)), id + " 至少一半中场簇旁应摆上本世界布景（复用 MidfieldClusters）");
+                    Debug.Log($"[Shards][Origami] scenery template={id} trees={CountNamed(scenery, "Origami Tree Crown")} cranes={CountNamed(scenery, "Origami Crane")} peaks={CountNamed(scenery, "Origami Peak")} rocks={CountNamed(scenery, "Origami Fold Rock")} court_lanterns={CountNamed(scenery, "Origami Court Lantern")} clusters={clusters.Count} cluster_deco={coveredClusters} nearest_deco={nearestDeco:0.0}m");
 
                     Assert.That(scenery.GetComponentsInChildren<Collider>(true).Length, Is.EqualTo(0), id + " 装饰不应带碰撞体");
 
