@@ -159,16 +159,16 @@
 
 ## 5. 验证证据与测试映射
 
-所有用例都在隔离的临时用户目录运行，不接触真实用户数据。命令：
+所有用例都在隔离的临时用户目录运行，不接触真实用户数据。命令（EditMode 组合过滤同时包含 `ProgressStoreTests` 与 `SettingsMigrationTests`，当前产出 39 项；本轮结果见 §5.2）：
 
 ```powershell
-pwsh tools/unity.ps1 editmode -Assembly Shards.Editor.Tests -TestFilter ProgressStoreTests
+pwsh tools/unity.ps1 editmode -Assembly Shards.Editor.Tests -TestFilter "ProgressStoreTests|SettingsMigrationTests"
 pwsh tools/unity.ps1 playmode -TestFilter SaveRecoveryTests
 pwsh tools/unity.ps1 playmode -TestFilter JourneyCrossingTests
 pwsh tools/unity.ps1 playmode -TestFilter SettingsTests
 ```
 
-实测结果（2026-12-17，工作树 `feat/auto-20261217-459516d7`）：
+实测结果（2026-12-17，工作树 `feat/auto-20261217-459516d7`；当时 EditMode 仅单跑 `ProgressStoreTests`）：
 
 - EditMode `ProgressStoreTests`：23/23 通过。
 - PlayMode `SaveRecoveryTests`：8/8 通过。
@@ -176,9 +176,11 @@ pwsh tools/unity.ps1 playmode -TestFilter SettingsTests
 - PlayMode `SettingsTests`：25/25 通过。
 - PlayMode `Journey` 相关用例：50/50 通过。
 
-### 5.1 独立包异常启动样本
+### 5.1 独立包异常启动样本（2026-12-17，工作树 `feat/auto-20261217-459516d7` 的历史证据；本轮 2026-12-18 未重跑）
 
-在本工作树构建 Win64 包（`pwsh tools/unity.ps1 build`，不触碰主目录产物），用 `-shardsUserDataDir` 与 `-logFile` 逐例启动到主菜单后核对文件哈希：
+> 说明：以下 7 个样本是 2026-12-17 在旧工作树 `feat/auto-20261217-459516d7` 的独立包实跑记录，不是 2026-12-18 本轮 `feat/save-recovery-20261218` 的结果。本轮只跑 Editor/PlayMode 定向用例，未构建独立包，也未重跑这些样本。
+
+当时在 `feat/auto-20261217-459516d7` 工作树构建 Win64 包（`pwsh tools/unity.ps1 build`，不触碰主目录产物），用 `-shardsUserDataDir` 与 `-logFile` 逐例启动到主菜单后核对文件哈希：
 
 | 样本 | 结果 |
 |---|---|
@@ -208,7 +210,7 @@ pwsh tools/unity.ps1 playmode -TestFilter SettingsTests
 
 本次只在独立工作树做存档/设置存储定向验证，不跑全量测试；结果文件晚于最后一次源码改动：
 
-- EditMode 定向 38/38 通过：`ProgressStoreTests` 30 项 + `SettingsMigrationTests` 8 项；结果 `C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-eb40c60b\artifacts\unity\editmode-results.xml`。
+- EditMode 定向 39/39 通过：`ProgressStoreTests` 30 项 + `SettingsMigrationTests` 9 项；结果 `C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-eb40c60b\artifacts\unity\editmode-results.xml`。
 - PlayMode 定向 36/36 通过：`SaveRecoveryTests` 13 项、`JourneyCrossingTests` 存档分支 6 项、`SettingsTests` 设置持久化/损坏/未来版本 7 项、`ReadingPreferencesTests` 10 项；结果 `C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-eb40c60b\artifacts\unity\playmode-results.xml`。
 
 本次补齐的逐例证据：
@@ -219,7 +221,7 @@ pwsh tools/unity.ps1 playmode -TestFilter SettingsTests
 | 磁盘不可写 | `ProgressStoreTests.ReadOnlyDirectoryRejectsWritesAndRecoversAfterPermissionRestored`、`ReadOnlyDirectoryRejectsFirstWriteWithoutLeavingProgressFiles`、`SaveRecoveryTests.ReadOnlyDirectory_LegacyUpgradeRejectedWithNoticeAndRetryAfterRestore` | 真实目录 ACL 拒绝写时返回 `Unavailable`，不改主备、不留半成品；控制器显示 `journey.save.unavailable` 与重试，恢复权限后重试升级成功并保留旧档归档 |
 | 主档坏（校验失败） | `ProgressStoreTests.BusinessValidationFailedPrimary_ExposesBackupAndRestoresAfterConfirm`、`SaveRecoveryTests.BusinessValidationFailedPrimary_RequiresConfirmAndArchivesDamage` | 合法信封但业务校验失败的载荷判损坏；只读暴露备份，确认前不改损坏主档/备份，确认后从 `.bak` 恢复，损坏主档归档 `.damaged.`，`.bak` 字节不变 |
 | 主备都坏 | `ProgressStoreTests.BothDamagedWithoutArchive_RejectsAllWritesAndKeepsOriginals`、`SaveRecoveryTests.BothDamagedWithoutArchive_ShowsNoticeKeepsOriginalsAndNoEmptyDialog` | 无归档时 `Save`/`Restore`/`RestoreArchive` 全拒、无新增或改名文件；主菜单只显示 `journey.save.damaged`，不开放新局或空恢复框 |
-| 旧版本设置/进度 | `SettingsMigrationTests.LegacySettings_AreMigratedAndOriginalBytesArchived`、`CorruptSettings_ResetDefaultsAndKeepDamagedOriginal`、`LegacyReadingPreferences_MigrateWithArchive`、`SaveRecoveryTests.LegacyProgressWithCheckpoint_MigratesAndContinuesSameRun` | 旧设置缺 `version`/`version:0` 读取生效，保存升级前归档 `.legacy.`；损坏设置按 D20 重置前归档 `.damaged.`；带局内断点的裸 `version:1` 进度升级为信封、载荷逐字一致并归档 `.v1.`，重启后可续玩到同一房间/种子/构筑 |
+| 旧版本设置/进度 | `SettingsMigrationTests.LegacySettings_AreMigratedAndOriginalBytesArchived`、`ArchiveWriteFailure_RejectsMigrationAndKeepsOriginalSettings`、`CorruptSettings_ResetDefaultsAndKeepDamagedOriginal`、`LegacyReadingPreferences_MigrateWithArchive`、`SaveRecoveryTests.LegacyProgressWithCheckpoint_MigratesAndContinuesSameRun` | 旧设置缺 `version`/`version:0` 读取生效，保存升级前归档 `.legacy.`；归档路径不可写时拒绝替换、原设置字节不变且解除阻塞后可重试；损坏设置按 D20 重置前归档 `.damaged.`；带局内断点的裸 `version:1` 进度升级为信封、载荷逐字一致并归档 `.v1.`，重启后可续玩到同一房间/种子/构筑 |
 | 未来版本 | `ProgressStoreTests.FutureBusinessSchemaEnvelope_IsIncompatibleAndNeverOverwritten`、`SaveRecoveryTests.FutureBusinessSchemaEnvelope_ShowsFutureNoticeAndIsNeverOverwritten`、`SettingsMigrationTests.FutureSettings_StayReadOnlyAndAreNeverOverwrittenOrArchived` | 信封版本相同但业务 `schema>1` 判 `Incompatible`；`Save`/`Restore`/`RestoreArchive` 全拒，主菜单显示 `journey.save.future` 且无入口，原件字节与文件集合不变；未来版本设置只读且不归档 |
 
 ## 6. 边界与未覆盖项
@@ -228,4 +230,4 @@ pwsh tools/unity.ps1 playmode -TestFilter SettingsTests
 - 未来版本没有自动降级/转换器；只能等新版本读取，本版本明确拒写。
 - 损坏设置会按既有设计 D20 用默认值重置该设置文件（仅重置设置），重置前损坏原件归档为 `<文件名>.damaged.<hash>`；旧版本设置升级前归档 `.legacy.`；进度文件的损坏原件始终归档保留，未来版本永不归档或覆盖。
 - 本次 2026-12-18 补测只运行存档/设置存储相关定向用例，不包含全量测试、独立包实跑或真人试玩。
-- 本文档的 `2.7` 过门中断与错误配置场景由控制器级 PlayMode 实测覆盖；3.7 另有独立包异常启动样本。3.6 的独立包实跑（战斗/复活后/重掷/替换/购买/领奖/过层处重启）不在本次范围，未重新执行。
+- 本文档的 `2.7` 过门中断与错误配置场景由控制器级 PlayMode 实测覆盖；3.7 另有独立包异常启动样本（2026-12-17 旧工作树，本轮未重跑）。3.6 的独立包实跑（战斗/复活后/重掷/替换/购买/领奖/过层处重启）不在本次范围，未重新执行。

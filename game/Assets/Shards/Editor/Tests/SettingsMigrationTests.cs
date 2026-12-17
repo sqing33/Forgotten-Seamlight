@@ -89,6 +89,37 @@ namespace Shards.Editor.Tests
             Assert.That(reloaded.InvertY, Is.EqualTo(legacy.Contains("invertY")));
         }
 
+        [Test]
+        public void ArchiveWriteFailure_RejectsMigrationAndKeepsOriginalSettings()
+        {
+            const string legacy = "{\"version\":0,\"masterVolume\":0.25,\"musicVolume\":0.5}";
+            File.WriteAllBytes(SettingsFile, Bytes(legacy));
+            var original = File.ReadAllBytes(SettingsFile);
+            var archive = SettingsFile + ".legacy." + Digest(original);
+            Directory.CreateDirectory(archive);
+
+            var config = new SettingsConfig();
+            var settings = new GameSettings(config);
+            var store = new SettingsStore(SettingsFile);
+            Assert.That(store.Load(settings), Is.EqualTo(SettingsLoadStatus.Loaded));
+            settings.SfxVolume = 0.6f;
+
+            Assert.That(store.Save(settings), Is.False, "归档写入失败时必须拒绝设置升级。");
+            CollectionAssert.AreEqual(original, File.ReadAllBytes(SettingsFile), "归档失败时原设置文件字节必须保持不变。");
+            Assert.That(File.Exists(SettingsFile + ".tmp"), Is.False, "归档失败不得留下设置临时文件。");
+            Assert.That(File.Exists(archive + ".tmp"), Is.False, "归档失败不得留下归档临时文件。");
+            var reread = new GameSettings(config);
+            Assert.That(new SettingsStore(SettingsFile).Load(reread), Is.EqualTo(SettingsLoadStatus.Loaded), "失败后原设置仍可正常读取。");
+            Assert.That(reread.MasterVolume, Is.EqualTo(0.25f).Within(1e-4f));
+
+            Directory.Delete(archive);
+            Assert.That(store.Save(settings), Is.True, "解除归档路径阻塞后重试迁移应成功。");
+            CollectionAssert.AreEqual(original, File.ReadAllBytes(archive), "归档最终保存的是原始设置字节。");
+            var written = JObject.Parse(File.ReadAllText(SettingsFile, Utf8));
+            Assert.That((int)written["version"], Is.EqualTo(SettingsStore.FormatVersion));
+            Assert.That((float)written["sfxVolume"], Is.EqualTo(0.6f).Within(1e-4f));
+        }
+
         [TestCase("{ broken")]
         [TestCase("[1, 2, 3]")]
         public void CorruptSettings_ResetDefaultsAndKeepDamagedOriginal(string content)
