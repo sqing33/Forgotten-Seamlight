@@ -11,6 +11,7 @@ namespace Shards.Game.Rendering
     {
         public const string CelName = "Shards/Cel";
         public const string WatercolorName = "Shards/Watercolor";
+        public const string WoodcutName = "Shards/Woodcut";
         public const string WatercolorSkyName = "Shards/WatercolorSky";
         public const string ReadabilityGroundName = "Shards/Readability/Ground";
         public const string ReadabilitySolidName = "Shards/Readability/Solid";
@@ -25,6 +26,8 @@ namespace Shards.Game.Rendering
         public static Shader Cel => Load("Cel", CelName);
 
         public static Shader Watercolor => Load("Watercolor", WatercolorName);
+
+        public static Shader Woodcut => Load("Woodcut", WoodcutName);
 
         public static Shader WatercolorSky => Load("WatercolorSky", WatercolorSkyName);
 

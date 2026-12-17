@@ -61,6 +61,9 @@ namespace Shards.Tests
             "ukiyo.ots.combat.reefshore",
             "ukiyo.ots.combat.tideterminate",
             "ukiyo.ots.rest.teahouse",
+            "woodcut.ots.combat.barn",
+            "woodcut.ots.combat.clearing",
+            "woodcut.ots.combat.creek",
         };
 
         private RoomBuildConfig Config => Bootstrap.Tuning.Rooms;

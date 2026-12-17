@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using Shards.Core.Build;
 using Shards.Core.Run;
 using Shards.Game.Boot;
 using Shards.Game.Input;
@@ -53,7 +54,8 @@ namespace Shards.Tests
             {
                 var layout = ((LayoutRoomTemplate)item).Layout;
                 var raw = RoomTestSupport.LoadLayout(item.Id);
-                if (item.Id == Orchard)
+                // 白名单里除果园外，本分支追加了木刻版画三张战斗房；它们同样按 ×5 放大，其余模板保持 1:1。
+                if (item.Id == Orchard || System.Array.IndexOf(WoodcutContent.CombatTemplateIds, item.Id) >= 0)
                 {
                     Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor));
                     Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count));
@@ -143,8 +145,9 @@ namespace Shards.Tests
         [UnityTest, Timeout(180000)]
         public IEnumerator ScaledOrchard_RealJourney_FirstRoomEntersClearsAndTransitions()
         {
-            // 种子 4 的首个战斗门就是果园（在正式旅程里走真实进门、波次、清房与下一扇门的过渡）。
-            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "4", "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsFixedStep", "-shardsGod" });
+            // 新增世界类别会改变按种子的门编排；按回放默认选门口径（首个非治疗战斗门）找首个战斗门是果园的种子。
+            var orchardSeed = FindOrchardSeed();
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", orchardSeed.ToString(), "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsFixedStep", "-shardsGod" });
             var pilot = Bootstrap.GetComponent<JourneyPilot>();
             var game = Bootstrap.Journey;
             Assert.That(pilot, Is.Not.Null);
@@ -184,6 +187,29 @@ namespace Shards.Tests
             Assert.That(game.Room.TemplateId, Is.Not.EqualTo(Orchard));
             Debug.Log($"[Shards][RoomScale] real-flow orchard scale={Factor} clear_game_seconds={clearedAt - enteredAt:0.00} " +
                       $"transition_game_seconds={Time.time - clearedAt:0.00} next={game.Room.TemplateId}");
+        }
+
+        private ulong FindOrchardSeed()
+        {
+            var context = Bootstrap.Combat.Context;
+            for (ulong seed = 1; seed <= 512; seed++)
+            {
+                var build = new PlayerBuild(context, context.CreatePlayer("orchard-seed", 100f));
+                var run = RunState.Start(Bootstrap.Combat.Content, seed, build);
+                var doors = run.Doors;
+                if (doors == null || doors.Count == 0) continue;
+                var index = 0;
+                for (var i = 0; i < doors.Count; i++)
+                {
+                    if (doors[i].Function != Shards.Core.Difficulty.RoomFunction.Combat) continue;
+                    index = i;
+                    if (doors[i].Reward != RewardCategory.Heal) break;
+                }
+
+                if (doors[index].WorldId == "world.pastoral" && doors[index].TemplateId == "room.pastoral.shoulder.b") return seed;
+            }
+
+            throw new AssertionException("种子 1..512 里找不到首个战斗门是果园的旅程。");
         }
 
         private Room Build(IRoomTemplate template)

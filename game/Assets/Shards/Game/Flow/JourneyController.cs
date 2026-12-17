@@ -54,6 +54,7 @@ namespace Shards.Game.Flow
         ComicWorld _comic;
         ClayWorld _clay;
         DunhuangWorld _dunhuang;
+        WoodcutWorld _woodcut;
         StainedGlassWorld _glass;
         RunMarket _market;
         TradeVisit _visit;
@@ -756,6 +757,8 @@ namespace Shards.Game.Flow
                     ReleaseRoom();
                     if (plan.WorldId == "world.cyberpunk")
                         _boot.Rendering.Style.SetProfile(CyberpunkStyles.Profile);
+                    if (plan.WorldId == "world.woodcut")
+                        _boot.Rendering.Style.SetProfile(WoodcutStyles.Profile);
                     Room = template.Build(new RoomBuildContext
                     {
                         Config = _boot.Tuning.Rooms, Parent = _boot.transform, Style = ResolveStyle,
@@ -799,6 +802,10 @@ namespace Shards.Game.Flow
                     else if (plan.WorldId == "world.dunhuang")
                     {
                         _dunhuang = new DunhuangWorld(_boot, Room, Player);
+                    }
+                    else if (plan.WorldId == "world.woodcut")
+                    {
+                        _woodcut = new WoodcutWorld(_boot, Room, (template as LayoutRoomTemplate)?.Layout);
                     }
                     else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
                     else
@@ -1332,6 +1339,12 @@ namespace Shards.Game.Flow
             _clay = null;
             _dunhuang?.Dispose();
             _dunhuang = null;
+            if (_woodcut != null)
+            {
+                _woodcut.Dispose();
+                _woodcut = null;
+                _boot.Rendering.Style.SetProfile(WorldStyles.CreatePastoral());
+            }
             _glass?.Dispose();
             _glass = null;
             if (_wind != null)
