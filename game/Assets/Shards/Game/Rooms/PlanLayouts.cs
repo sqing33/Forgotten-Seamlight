@@ -55,6 +55,9 @@ namespace Shards.Game.Rooms
             ["room.dunhuang.combat.a"] = "dunhuang.ots.combat.niche-court",
             ["room.dunhuang.combat.b"] = "dunhuang.ots.combat.ribbon-corridor",
             ["room.dunhuang.combat.c"] = "dunhuang.ots.combat.cloud-terrace",
+            ["room.shadowplay.combat.a"] = "shadowplay.ots.combat.stage-backstage",
+            ["room.shadowplay.combat.b"] = "shadowplay.ots.combat.lantern-corridor",
+            ["room.shadowplay.combat.c"] = "shadowplay.ots.combat.prop-vault",
         };
 
         readonly Dictionary<string, IRoomTemplate> _templates = new Dictionary<string, IRoomTemplate>();

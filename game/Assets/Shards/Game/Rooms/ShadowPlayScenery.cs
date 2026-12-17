@@ -1,0 +1,536 @@
+using System;
+using System.Collections.Generic;
+using Shards.Game.Rendering;
+using Shards.Game.Rendering.Style;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+namespace Shards.Game.Rooms
+{
+    /// <summary>
+    /// 皮影戏世界的场景美术:暖色幕布背光、镂空剪影、灯笼与光晕。
+    /// 围墙(幕布)染成亮暖纸色,地面、掩体与道具(前景)压暗,灯笼与剪影沿场地周长按间距均分,
+    /// 灯排、幕帘、戏箱等额外装饰从房间几何(墙、平台、掩体)与模板特征推导,不写固定数量或固定坐标;
+    /// 因此放大到 ×5 后装饰密度不变。灯笼位置同时供 <see cref="ShadowPlayWorld"/> 的"借光"规则判定。
+    /// </summary>
+    internal sealed class ShadowPlayScenery : IDisposable
+    {
+        /// <summary>光晕半径(米):规则与地面光晕共用。</summary>
+        public const float HaloRadius = 8f;
+
+        private const int MaxLanternLights = 12;
+
+        private static Color Rgb(byte r, byte g, byte b) => new Color32(r, g, b, 255);
+
+        // ---- 皮影戏色表:暖色幕布亮、前景暗 ----
+        private static readonly Color PaperWarm = Rgb(248, 220, 162);
+        private static readonly Color PaperWash = Rgb(232, 190, 116);
+        private static readonly Color ShadowWarm = Rgb(198, 152, 100);
+        private static readonly Color GroundBase = Rgb(78, 50, 36);
+        private static readonly Color GroundWash = Rgb(60, 38, 28);
+        private static readonly Color CoverBase = Rgb(46, 30, 24);
+        private static readonly Color CoverWash = Rgb(66, 42, 32);
+        private static readonly Color StageBase = Rgb(146, 98, 56);
+        private static readonly Color StageWash = Rgb(120, 76, 44);
+        private static readonly Color StageTop = Rgb(176, 122, 70);
+        private static readonly Color RampBase = Rgb(120, 80, 48);
+        private static readonly Color RampWash = Rgb(98, 64, 38);
+        private static readonly Color CurtainBase = Rgb(132, 46, 38);
+        private static readonly Color CurtainWash = Rgb(98, 32, 28);
+        private static readonly Color LanternGlow = new Color(1f, 0.80f, 0.44f);
+        private static readonly Color HaloGlow = new Color(1f, 0.58f, 0.24f);
+        private static readonly Color SilhouetteDark = new Color(0.05f, 0.025f, 0.02f);
+        private static readonly Color WarmWood = new Color(0.22f, 0.14f, 0.09f);
+
+        private readonly Dictionary<MeshRenderer, Material> _originals = new Dictionary<MeshRenderer, Material>();
+        private readonly List<Object> _owned = new List<Object>();
+        private readonly Dictionary<string, Material> _decoCache = new Dictionary<string, Material>();
+        private readonly List<Vector3> _lanternPositions = new List<Vector3>();
+        private readonly Material _oldSky = RenderSettings.skybox;
+        private Material _sky;
+        private readonly Texture _grain;
+        private readonly Transform _pastoral;
+        private readonly Vector3 _origin;
+        private readonly float _halfX;
+        private readonly float _halfZ;
+        private readonly float _height;
+        private GameObject _root;
+        private Light _light;
+        private int _realLights;
+        private bool _disposed;
+
+        /// <summary>场地里所有灯笼的世界坐标(灯芯中心)。</summary>
+        public IReadOnlyList<Vector3> LanternPositions => _lanternPositions;
+
+        private struct Side
+        {
+            public bool AlongX;
+            public float Fixed;
+            public float From;
+            public float To;
+            public Vector3 Inward;
+
+            public Vector3 Point(float t, float inset) => AlongX
+                ? new Vector3(t, 0f, Fixed + Inward.z * inset)
+                : new Vector3(Fixed + Inward.x * inset, 0f, t);
+
+            public float Length => To - From;
+        }
+
+        public ShadowPlayScenery(Room room, Texture grain)
+        {
+            if (room == null) throw new ArgumentNullException(nameof(room));
+            _grain = grain;
+            _origin = room.Bounds.center - Vector3.up * room.Bounds.extents.y;
+            _halfX = room.Bounds.extents.x;
+            _halfZ = room.Bounds.extents.z;
+            _height = room.Bounds.extents.y * 2f;
+
+            _root = new GameObject("ShadowPlay Scenery");
+            _root.transform.SetParent(room.PropRoot, false);
+            _root.transform.position = _origin;
+            _root.transform.rotation = Quaternion.identity;
+
+            var generic = room.Root.Find(RoomBuilder.SceneryName);
+            if (generic != null && generic.gameObject.activeSelf)
+            {
+                _pastoral = generic;
+                _pastoral.gameObject.SetActive(false);
+            }
+
+            try
+            {
+                var ground = Pigment("Ground", GroundBase, GroundWash, null, 0f, 0.1f);
+                var screen = Pigment("Screen", PaperWarm, PaperWash, Rgb(252, 238, 206), 0.35f, 0.16f);
+                var curtain = Pigment("Curtain", CurtainBase, CurtainWash, null, 0f, 0.12f);
+                var cover = Pigment("Cover", CoverBase, CoverWash, null, 0f, 0.08f);
+                var stage = Pigment("Stage", StageBase, StageWash, StageTop, 0.5f, 0.12f);
+                var ramp = Pigment("Ramp", RampBase, RampWash, null, 0f, 0.12f);
+
+                Replace(room, RoomBuilder.GroundName, ground);
+                Replace(room, RoomBuilder.PerimeterName, screen);
+                Replace(room, RoomBuilder.WallsName, curtain);
+                Replace(room, RoomBuilder.CoverName, cover);
+                Replace(room, RoomBuilder.PlatformsName, stage);
+                Replace(room, RoomBuilder.RampsName, ramp);
+
+                BuildSky();
+                BuildLight();
+                DressWalls(room);
+                DressInterior(room);
+            }
+            catch
+            {
+                Dispose();
+                throw;
+            }
+        }
+
+        // ---- 材质 ----
+
+        private Material Pigment(string name, Color pigment, Color wash, Color? top, float topBlend, float grain)
+        {
+            var recipe = new WatercolorRecipe
+            {
+                BaseColor = pigment,
+                WashColor = wash,
+                ColorVariation = 0.72f,
+                WashScale = 9f,
+                WashStrength = 0.16f,
+                ShadowTint = ShadowWarm,
+                PaperColor = PaperWarm,
+                PaperShow = 0.18f,
+                PaperGrain = grain,
+                DistanceWash = 0f,
+            };
+            if (top.HasValue)
+            {
+                recipe.TopColor = top.Value;
+                recipe.TopBlend = topBlend;
+            }
+
+            var material = recipe.CreateMaterial(_grain);
+            material.name = "ShadowPlay " + name;
+            _owned.Add(material);
+            return material;
+        }
+
+        private Material Glow(string name, Color color, float intensity)
+        {
+            var key = "glow|" + name + "|" + color.r + "," + color.g + "," + color.b + "|" + intensity;
+            if (_decoCache.TryGetValue(key, out var cached)) return cached;
+            var material = new Material(ShardsShaders.Cel) { name = "ShadowPlay " + name };
+            material.SetColor("_BaseColor", Color.black);
+            material.SetColor("_EmissionColor", new Color(color.r * intensity, color.g * intensity, color.b * intensity, 1f));
+            material.SetFloat("_OutlineWidth", 0f);
+            material.SetFloat("_PaperGrain", 0f);
+            _decoCache[key] = material;
+            _owned.Add(material);
+            return material;
+        }
+
+        private Material Flat(string name, Color color)
+        {
+            var key = "flat|" + name + "|" + color.r + "," + color.g + "," + color.b;
+            if (_decoCache.TryGetValue(key, out var cached)) return cached;
+            var material = new Material(ShardsShaders.Cel) { name = "ShadowPlay " + name };
+            material.SetColor("_BaseColor", color);
+            material.SetColor("_EmissionColor", Color.black);
+            material.SetFloat("_OutlineWidth", 0f);
+            material.SetFloat("_PaperGrain", 0f);
+            _decoCache[key] = material;
+            _owned.Add(material);
+            return material;
+        }
+
+        private void Replace(Room room, string group, Material material)
+        {
+            var node = room.Root.Find(group);
+            if (node == null) return;
+            foreach (var renderer in node.GetComponentsInChildren<MeshRenderer>())
+            {
+                if (!_originals.ContainsKey(renderer)) _originals.Add(renderer, renderer.sharedMaterial);
+                renderer.sharedMaterial = material;
+            }
+        }
+
+        private void BuildSky()
+        {
+            _sky = new Material(ShardsShaders.WatercolorSky) { name = "ShadowPlay Sky" };
+            _owned.Add(_sky);
+            _sky.SetTexture("_PaperNoise", _grain);
+            _sky.SetColor("_ZenithColor", Rgb(58, 30, 24));
+            _sky.SetColor("_HorizonColor", Rgb(196, 118, 56));
+            _sky.SetColor("_GroundColor", Rgb(64, 36, 26));
+            _sky.SetColor("_CloudColor", Rgb(240, 182, 104));
+            _sky.SetColor("_CloudShadeColor", Rgb(156, 92, 58));
+            _sky.SetFloat("_CloudCoverage", 0.28f);
+            RenderSettings.skybox = _sky;
+        }
+
+        private void BuildLight()
+        {
+            _light = new GameObject("ShadowPlay Light").AddComponent<Light>();
+            _light.transform.SetParent(_root.transform, false);
+            _light.type = LightType.Directional;
+            _light.color = new Color(1f, 0.82f, 0.58f);
+            _light.intensity = 0.62f;
+            _light.shadows = LightShadows.Soft;
+            _light.transform.rotation = Quaternion.Euler(48f, -30f, 0f);
+        }
+
+        // ---- 外墙:灯笼、地面光晕、剪影板(全部按周长与边长均分) ----
+
+        private Side[] Sides()
+        {
+            return new[]
+            {
+                new Side { AlongX = true, Fixed = _halfZ - 1.0f, From = -_halfX + 2f, To = _halfX - 2f, Inward = Vector3.back },
+                new Side { AlongX = true, Fixed = -_halfZ + 1.0f, From = -_halfX + 2f, To = _halfX - 2f, Inward = Vector3.forward },
+                new Side { AlongX = false, Fixed = _halfX - 1.0f, From = -_halfZ + 2f, To = _halfZ - 2f, Inward = Vector3.left },
+                new Side { AlongX = false, Fixed = -_halfX + 1.0f, From = -_halfZ + 2f, To = _halfZ - 2f, Inward = Vector3.right },
+            };
+        }
+
+        private void DressWalls(Room room)
+        {
+            var lanternHeight = Mathf.Clamp(_height - 2.4f, 2.6f, 3.6f);
+            foreach (var side in Sides())
+            {
+                var length = side.Length;
+                if (length < 4f) continue;
+
+                // 灯笼:每 ~11 米一盏,离墙约 1 米。
+                var lanterns = Mathf.Max(1, Mathf.RoundToInt(length / 11f));
+                for (var i = 0; i < lanterns; i++)
+                {
+                    var t = Mathf.Lerp(side.From, side.To, (i + 0.5f) / lanterns);
+                    var basePoint = side.Point(t, 0.15f);
+                    if (NearDoor(room, basePoint, 2.8f)) continue;
+                    AddLantern(basePoint + Vector3.up * lanternHeight, _lanternPositions.Count);
+                    Primitive(PrimitiveType.Cylinder, "Light Pool", basePoint + Vector3.up * 0.03f, Quaternion.identity,
+                        new Vector3(3.4f, 0.012f, 3.4f), Glow("Halo", HaloGlow, 0.30f));
+                }
+
+                // 镂空剪影:每 ~16 米一块,贴在亮幕布前 0.35 米处。
+                var silhouettes = Mathf.Max(1, Mathf.RoundToInt(length / 16f));
+                for (var i = 0; i < silhouettes; i++)
+                {
+                    var t = Mathf.Lerp(side.From, side.To, (i + 0.5f) / silhouettes);
+                    var point = side.Point(t, -0.65f);
+                    if (NearDoor(room, point, 2.2f)) continue;
+                    AddSilhouette(point + Vector3.up * 2.55f, side.AlongX, i);
+                }
+            }
+        }
+
+        private void AddLantern(Vector3 local, int index, float scale = 1f)
+        {
+            _lanternPositions.Add(_origin + local);
+            Primitive(PrimitiveType.Sphere, "Lantern", local, Quaternion.identity,
+                new Vector3(0.62f, 0.78f, 0.62f) * scale, Glow("LanternGlow", LanternGlow, 1.4f));
+            Primitive(PrimitiveType.Cylinder, "Lantern Cap", local + Vector3.up * 0.44f * scale, Quaternion.identity,
+                new Vector3(0.3f, 0.05f, 0.3f) * scale, Flat("LanternCap", WarmWood));
+            var dropTop = Mathf.Max(local.y + 0.5f, _height - 0.15f);
+            var cord = Mathf.Max(0.25f, dropTop - local.y - 0.35f);
+            Primitive(PrimitiveType.Cube, "Lantern Cord", local + Vector3.up * (0.4f * scale + cord * 0.5f), Quaternion.identity,
+                new Vector3(0.04f, cord, 0.04f), Flat("Cord", WarmWood));
+
+            if (_realLights < MaxLanternLights && index % 4 == 0)
+            {
+                _realLights++;
+                var go = new GameObject("Lantern Light");
+                go.transform.SetParent(_root.transform, false);
+                go.transform.localPosition = local;
+                var light = go.AddComponent<Light>();
+                light.type = LightType.Point;
+                light.color = new Color(1f, 0.72f, 0.4f);
+                light.intensity = 1.4f;
+                light.range = 13f;
+                light.shadows = LightShadows.None;
+            }
+        }
+
+        private void AddSilhouette(Vector3 local, bool wallAlongX, int variant)
+        {
+            var dark = Flat("Silhouette", SilhouetteDark);
+            var rotation = wallAlongX ? Quaternion.identity : Quaternion.Euler(0f, 90f, 0f);
+            var width = 1.7f + (variant % 3) * 0.25f;
+            Primitive(PrimitiveType.Cube, "Silhouette", local, rotation,
+                new Vector3(width, 2.4f, 0.05f), dark);
+            // 皮影人物的侧影头与操纵杆。
+            var headOffset = wallAlongX ? new Vector3(width * 0.32f, 1.45f, 0f) : new Vector3(0f, 1.45f, width * 0.32f);
+            Primitive(PrimitiveType.Sphere, "Silhouette Head", local + headOffset, Quaternion.identity,
+                new Vector3(0.52f, 0.52f, 0.08f), dark);
+            var rodOffset = wallAlongX ? new Vector3(-width * 0.25f, -1.65f, 0f) : new Vector3(0f, -1.65f, -width * 0.25f);
+            Primitive(PrimitiveType.Cube, "Silhouette Rod", local + rodOffset, rotation,
+                new Vector3(0.06f, 1.1f, 0.06f), dark);
+        }
+
+        // ---- 场内装饰:从模板特征与房间几何推导 ----
+
+        private void DressInterior(Room room)
+        {
+            var id = room.TemplateId ?? string.Empty;
+            if (id.Contains("lantern-corridor")) DressLanternCorridor(room);
+            else if (id.Contains("stage-backstage")) DressStage(room);
+            else if (id.Contains("prop-vault")) DressPropVault(room);
+        }
+
+        private void DressLanternCorridor(Room room)
+        {
+            // 灯影长廊:沿长轴在南北两排灯列上均匀挂灯,上方加横梁;数量由场地长度决定。
+            var count = Mathf.Max(2, Mathf.RoundToInt(_halfX * 2f / 8f));
+            var rowZ = _halfZ * 0.74f;
+            for (var r = 0; r < 2; r++)
+            {
+                var z = r == 0 ? rowZ : -rowZ;
+                for (var i = 0; i < count; i++)
+                {
+                    var x = Mathf.Lerp(-_halfX + 3f, _halfX - 3f, (i + 0.5f) / count);
+                    var basePoint = new Vector3(x, 0f, z);
+                    if (NearDoor(room, basePoint, 2.6f)) continue;
+                    var local = new Vector3(x, Mathf.Clamp(_height - 1.6f, 2.4f, 4.0f), z);
+                    AddLantern(local, _lanternPositions.Count);
+                    Primitive(PrimitiveType.Cylinder, "Light Pool", new Vector3(x, 0.035f + r * 0.004f, z), Quaternion.identity,
+                        new Vector3(2.8f, 0.012f, 2.8f), Glow("Halo", HaloGlow, 0.26f));
+                }
+            }
+
+            var beams = Mathf.Max(2, Mathf.RoundToInt(_halfX * 2f / 9f));
+            for (var i = 0; i < beams; i++)
+            {
+                var x = Mathf.Lerp(-_halfX + 3f, _halfX - 3f, (i + 0.5f) / beams);
+                Primitive(PrimitiveType.Cube, "Beam", new Vector3(x, _height - 0.65f, 0f), Quaternion.identity,
+                    new Vector3(0.34f, 0.34f, _halfZ * 2f - 2f), Flat("Beam", WarmWood));
+            }
+        }
+
+        private void DressStage(Room room)
+        {
+            // 戏台前后台:隔幕墙挂深红幕帘条(沿墙长均分),各平台顶沿装一圈脚灯(按周长均分)。
+            var walls = room.Root.Find(RoomBuilder.WallsName);
+            if (walls != null)
+            {
+                foreach (Transform block in walls)
+                {
+                    var renderer = block.GetComponent<MeshRenderer>();
+                    if (renderer == null) continue;
+                    var center = renderer.bounds.center - _origin;
+                    var size = renderer.bounds.size;
+                    var alongX = size.x >= size.z;
+                    var length = alongX ? size.x : size.z;
+                    if (length < 1.2f) continue;
+                    var count = Mathf.Max(2, Mathf.RoundToInt(length / 2.6f));
+                    for (var i = 0; i < count; i++)
+                    {
+                        var t = Mathf.Lerp(-length * 0.5f, length * 0.5f, (i + 0.5f) / count);
+                        var pos = alongX
+                            ? new Vector3(center.x + t, size.y * 0.62f, center.z)
+                            : new Vector3(center.x, size.y * 0.62f, center.z + t);
+                        var scale = alongX
+                            ? new Vector3(length / count * 0.62f, size.y * 0.62f, size.z + 0.22f)
+                            : new Vector3(size.x + 0.22f, size.y * 0.62f, length / count * 0.62f);
+                        Primitive(PrimitiveType.Cube, "Curtain Strip", pos, Quaternion.identity, scale,
+                            Flat("CurtainStrip", new Color(0.36f, 0.09f, 0.08f)));
+                    }
+                }
+            }
+
+            var platforms = room.Root.Find(RoomBuilder.PlatformsName);
+            if (platforms != null)
+            {
+                foreach (Transform block in platforms)
+                {
+                    var renderer = block.GetComponent<MeshRenderer>();
+                    if (renderer == null) continue;
+                    var center = renderer.bounds.center - _origin;
+                    var size = renderer.bounds.size;
+                    var top = center.y + size.y * 0.5f;
+                    var perimeter = 2f * (size.x + size.z);
+                    var count = Mathf.Clamp(Mathf.RoundToInt(perimeter / 5f), 4, 60);
+                    var ax = Mathf.Max(0.2f, size.x * 0.5f - 0.45f);
+                    var az = Mathf.Max(0.2f, size.z * 0.5f - 0.45f);
+                    for (var i = 0; i < count; i++)
+                    {
+                        var p = PerimeterPoint(center.x, center.z, ax, az, i / (float)count);
+                        Primitive(PrimitiveType.Sphere, "Footlight", new Vector3(p.x, top + 0.22f, p.y), Quaternion.identity,
+                            new Vector3(0.26f, 0.26f, 0.26f), Glow("Footlight", LanternGlow, 1.1f));
+                    }
+                }
+            }
+        }
+
+        private void DressPropVault(Room room)
+        {
+            // 道具库房:掩体顶上按长边均分堆小戏箱(数量由几何推导),沿外墙再摆一圈落地戏箱(按周长均分,避开门口)。
+            var cover = room.Root.Find(RoomBuilder.CoverName);
+            if (cover != null)
+            {
+                var index = 0;
+                foreach (Transform block in cover)
+                {
+                    var renderer = block.GetComponent<MeshRenderer>();
+                    if (renderer == null) continue;
+                    var center = renderer.bounds.center - _origin;
+                    var size = renderer.bounds.size;
+                    var top = center.y + size.y * 0.5f;
+                    var alongX = size.x >= size.z;
+                    var longSide = alongX ? size.x : size.z;
+                    var count = Mathf.Clamp(Mathf.RoundToInt(longSide / 1.8f), 1, 4);
+                    for (var i = 0; i < count; i++)
+                    {
+                        var k = index * 7 + i * 3;
+                        var t = Mathf.Lerp(-longSide * 0.5f, longSide * 0.5f, (i + 0.5f) / count);
+                        var crate = 0.55f + Frac(Mathf.Sin(k * 12.9898f) * 43758.5453f) * 0.35f;
+                        var pos = alongX
+                            ? new Vector3(center.x + t, top + crate * 0.5f, center.z)
+                            : new Vector3(center.x, top + crate * 0.5f, center.z + t);
+                        Primitive(PrimitiveType.Cube, "Crate", pos, Quaternion.Euler(0f, (k % 17) - 8f, 0f),
+                            new Vector3(crate, crate, crate), Flat("Crate", new Color(0.24f, 0.15f, 0.1f)));
+                    }
+
+                    index++;
+                }
+            }
+
+            foreach (var side in Sides())
+            {
+                var length = side.Length;
+                if (length < 4f) continue;
+                var crates = Mathf.Max(1, Mathf.RoundToInt(length / 14f));
+                for (var i = 0; i < crates; i++)
+                {
+                    var t = Mathf.Lerp(side.From, side.To, (i + 0.5f) / crates);
+                    var point = side.Point(t, 0.55f);
+                    if (NearDoor(room, point, 3.2f)) continue;
+                    var k = i * 5 + side.AlongX.GetHashCode() + (int)Mathf.Round(side.Fixed * 3f);
+                    var crate = 0.8f + Frac(Mathf.Sin(k * 78.233f) * 12543.123f) * 0.45f;
+                    Primitive(PrimitiveType.Cube, "Floor Crate", point + Vector3.up * (crate * 0.5f),
+                        Quaternion.Euler(0f, (k % 23) - 11f, 0f), new Vector3(crate, crate, crate), Flat("Crate", new Color(0.24f, 0.15f, 0.1f)));
+                }
+            }
+        }
+
+        // ---- 工具 ----
+
+        private GameObject Primitive(PrimitiveType type, string name, Vector3 localPosition, Quaternion localRotation,
+            Vector3 localScale, Material material)
+        {
+            var go = GameObject.CreatePrimitive(type);
+            go.name = name;
+            go.transform.SetParent(_root.transform, false);
+            go.transform.localPosition = localPosition;
+            go.transform.localRotation = localRotation;
+            go.transform.localScale = localScale;
+            var renderer = go.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            var collider = go.GetComponent<Collider>();
+            if (collider != null) Object.Destroy(collider);
+            return go;
+        }
+
+        private bool NearDoor(Room room, Vector3 localPoint, float radius)
+        {
+            var doors = room.Doors;
+            for (var i = 0; i < doors.Count; i++)
+            {
+                var p = doors[i].Position - _origin;
+                var dx = p.x - localPoint.x;
+                var dz = p.z - localPoint.z;
+                if (dx * dx + dz * dz < radius * radius) return true;
+            }
+
+            return false;
+        }
+
+        private static Vector2 PerimeterPoint(float cx, float cz, float ax, float az, float u)
+        {
+            var total = 4f * (ax + az);
+            var d = Frac(u) * total;
+            if (d < 2f * ax) return new Vector2(cx - ax + d, cz - az);
+            d -= 2f * ax;
+            if (d < 2f * az) return new Vector2(cx + ax, cz - az + d);
+            d -= 2f * az;
+            if (d < 2f * ax) return new Vector2(cx + ax - d, cz + az);
+            d -= 2f * ax;
+            return new Vector2(cx - ax, cz + az - d);
+        }
+
+        private static float Frac(float v) => v - Mathf.Floor(v);
+
+        public void Dispose()
+        {
+            if (_disposed) return;
+            _disposed = true;
+            if (_sky != null && RenderSettings.skybox == _sky) RenderSettings.skybox = _oldSky;
+            foreach (var pair in _originals)
+            {
+                if (pair.Key != null) pair.Key.sharedMaterial = pair.Value;
+            }
+
+            _originals.Clear();
+            if (_pastoral != null) _pastoral.gameObject.SetActive(true);
+            if (_light != null && _light.gameObject != null) RoomObjects.Destroy(_light.gameObject);
+            _light = null;
+            if (_root != null)
+            {
+                _root.SetActive(false);
+                RoomObjects.Destroy(_root);
+                _root = null;
+            }
+
+            foreach (var asset in _owned)
+            {
+                if (asset != null) RoomObjects.Destroy(asset);
+            }
+
+            _owned.Clear();
+            _decoCache.Clear();
+            _lanternPositions.Clear();
+        }
+    }
+}
