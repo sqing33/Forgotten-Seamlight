@@ -1,40 +1,54 @@
-核心层面积 ×25 比例化指标汇总（2026-12-17）
-生成依据：git 分支 feat/auto-20261217-aa44c910（HEAD 3083eb4），工作树 C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-aa44c910
+核心层面积 ×25 比例化指标汇总（2026-12-17 返工后）
+生成依据：git 分支 feat/auto-20261217-aa44c910，HEAD 0803f7c（最后源码提交 2026-12-17 22:46:43 +0800），工作树 C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-aa44c910
 
 一、模板覆盖
-- 去重后的模板 id 共 59 个：共享 Data/rooms 41 + Crossing 9 + Clay 专属 2 + Dunhuang 6 + StainedGlass 6（共享与敦煌包内同名 5 个去重）。
+- 去重后的模板 id 共 59 个：共享 Data/rooms 41 + Crossing 9 + Clay 专属 2 + Dunhuang 6 + StainedGlass 6（同名去重 5）。
 - 全部模板 RoomLayoutScale.Apply 应用 Factor=5；共享池由 LayoutRoomTemplateSource.Load 缩放，Clay 专属与 StainedGlass 专属加载器已补 Apply 调用。
+- 功能分布：战斗 42、休整 7、起始 4、首领 4、商店 1、事件 1。
 
 二、场地尺寸范围（长 × 宽，单位米）
 - 放大前：18 × 14（最小，pixel.td2d.rest.recharge）至 48 × 44（最大，pastoral.ots.boss.threshing-floor）。
 - 放大后：90 × 70 至 240 × 220。
-- 41 个共享模板逐一放大后的场地/掩体/出现点/中场簇计数见 全模板布局指标.txt。
+- 共享池 41 个模板逐一放大后的场地/掩体/出现点/中场簇计数见 全模板布局指标.txt。
 
 三、坡道坡度
 - 全 59 模板共 87 条坡道；原坡度范围 8.1° – 29.2°。
 - 若水平尺寸整体 ×5 而高度不变：坡度会降到 1.64° – 6.39°（果园 14.04° → 2.86°）。
 - 补偿做法：坡道宽度 ×5，水平跑长与升高保持原值（坡度回到原值 8.1° – 29.2°），坡道中心按放大后的高端位置重定位并把高端吸附到同顶面平台边缘；低端仍落在地面或下层平台上。
 
-四、密度与贴图
+四、掩体门控与布景密度
+- RoomLayoutScale.AddAreaCover 仅对 RoomFunction.Combat 生效：起始/休整/商店/事件/首领房保持原模板掩体（只随房间缩放），不按面积补中场簇；AddMidfieldSpawns 原本也只对战斗房生效。
+- 返工后非战斗房掩体数=原模板值：meadow 3→3（原 23）、well 4→4（原 26）、threshing-floor 6→6（原 102）、pixel rest 4→4（原 15）、ukiyo rest 3→3（原 23）、comic rest 4→4（原 20）、clay rest 4→4（原 24）、dunhuang start/rest 3→3（原 36/34）。
+- 战斗房掩体按面积补足不变：果园 8→54、柱厅 9→41、hedges 3→15、kitemarsh 11→66、cyberpunk megastore 8→37、dunhuang ribbon-corridor 6→42 等（见 全模板布局指标.txt）。
 - 新增 RoomScaleDensity：AreaCount（base × scale²）、PerimeterCount（base × scale）、FromArea（面积密度）、TextureTiles（基础平铺 × scale），均不设截断上限。
-- RoomLayout.MidfieldClusters：核心层按面积在中场生成掩体簇（每约 550 m² 一块角色尺度低掩体，2–3 块/簇），避开门口主路、玩家/敌人出现点、奖励点、平台与草丛；世界布景可复用同一批簇中心（田园已用其摆放中场矮草花点）。
-- 掩体数量示例（原始 → 放大后）：果园 8→54、柱厅 9→41、敦煌飘带长廊 6→约 60+（见 全模板布局指标.txt），并额外含按面积生成的中场簇。
-- 画风世界装饰：黏土泥团 7/4 → 175/100（面积），浮世绘退潮泡沫 14→70（周长），敦煌地面莲座环 2→50（面积），赛博朋克灯条/竖招牌/售货亭按周长、全息广告/水洼按面积不放上限；田园路石线按坐标 ×5、主路石环段数 ×5。
-- 黏土地面/围墙/墙/掩体/平台/坡道贴图 tiles 全部按 room.ScaleFactor 换算（地面基础 7 → 35），避免放大后拉粗拉糊。
+- 本次返工改动：
+  - 水墨：InkSceneryRules.UsesInkwell(width, roomScale) 以 4 m × roomScale 分类，DressCrossing（方砚/印石分支）与 DressInkKit（方柱浮雕分支）共用，按面积补的小掩体（宽 3.2/1.8/2.3 m）走小掩体分支；原 4 m 以上方砚放大后仍走方砚分支。
+  - 剪纸：PaperCutLayouts.For(id, scale) 缩放层区域（Min/Max ×scale）与纸门（位置/宽度 ×scale），PaperCutWorld/PaperCutScenery 改用缩放计划；纸门门架随比例放大；天际线每侧块数用 PerimeterCount(baseCount, scale)；新增地面纸屑 6×5²=150 片（单 Mesh，ScatterCount）。
+  - 像素：新增三组低饱和地砖碎块网格，RoomScaleDensity.AreaCount(8, scale)=200 个四边形（800 顶点）；原有棋盘地格数量随场地格数自动按面积 ×25。
+  - 美漫：场外背景板每侧 PerimeterCount(1, scale)=5 块、四面共 20 块（单块 16×8 m，不设数量上限）；地面印渍 Mathf.Max(2, AreaCount(2, scale))=50 块（前两块保持原坐标公式，其余按模板 id 确定性撒点）。
+  - 黏土/浮世绘/敦煌/赛博/田园/水墨此前已改为 RoomScaleDensity 或按 ScaleFactor 换算；彩色玻璃仅夹具/窗格随布局缩放，未额外改布景数量。
+- 黏土地面/围墙/墙/掩体/平台/坡道贴图 tiles 按 room.ScaleFactor 换算（地面 7 → 35）。
 
-五、敌人出现点与波次口径
-- 战斗房保留原始出现点并补中场落点簇（最多 8 个近场锚点，距玩家 9–40 m，避开几何/门/奖励/既有出现点），共享池示例：果园 9→17、柱厅 10→18、剪纸门扉 13→21。
-- 落点选择优先使用玩家半场（≤40 m）的锚点；近处被占用时自动退回全部锚点，不会卡住波次。
-- 游戏启动时由 RoomScaleEncounters 给同一份难度配置注入：每房 24–32 只、最多 5 波、每波目标 6 只、单波上限保持 7、基础预算 ×4（核心 difficulty.json 与核心测试默认行为不变）。
+五、敌人出现点与波次口径（更正）
+- 战斗房保留原始出现点并补中场落点簇（最多 8 个近场锚点，距玩家 9–40 m），共享池示例：果园 9→17、柱厅 10→18、剪纸门扉 13→21；非战斗房出现点数保持原值（首领房 8→8 等）。
+- 落点选择优先使用玩家半场（≤40 m）的锚点；近处被占用时自动退回全部锚点。
+- 游戏启动时 GameBootstrap 在比例 >1 时确实会直接改写运行期难度配置（content.Database.Difficulty）：MinEnemies≥24、MaxWaves≥5、TargetEnemiesPerWave=clamp(6,…)、MaxTotalEnemies≥min(32,MaxEnemies)、每层 BaseBudget 四舍五入 ×4；磁盘 difficulty.json 不变，参数 -shardsRoomScale 1 时不改写。
+- 每房实测：42 个战斗模板编组均为 24 或 25 只、4–5 波；TargetEnemiesPerWave=6 只是目标值，不是硬性每波人数（果园 25 只/5 波即每波 5 只；其余 24 只/4 波）。单波上限仍 7。
+- 核心 EncounterConfig 新增可选 MaxTotalEnemies（默认 0，核心默认逻辑不使用上限）；核心默认行为测试 P1EnemyTests.Fluff 改为从磁盘原始 difficulty.json 反序列化后验证。
 
-六、最终回归结果（工作树内）
-- EditMode：688 / 688 通过，0 失败，0 跳过；结果 artifacts/unity/editmode-results.xml，时间 2026-12-17 21:28:47。
-- PlayMode（-Graphics）：600 / 600 通过，0 失败，0 跳过；结果 artifacts/unity/playmode-results.xml，时间 2026-12-17 21:44:07。
-- 结果副本：交付目录下 验证/editmode-results.xml、验证/playmode-results.xml。
+六、最终回归结果（返工后重跑）
+- EditMode：688 / 688 通过，0 失败，0 跳过；结果 artifacts/unity/editmode-results.xml，时间 2026-12-17 22:47:47（XML start 22:46:55 / end 22:47:47）。
+- PlayMode（-Graphics）：608 / 608 通过，0 失败，0 跳过；结果 artifacts/unity/playmode-results.xml，时间 2026-12-17 23:02:11（XML start 22:47:55 / end 23:02:11）。
+- 结果文件时间均晚于最后源码提交 0803f7c（2026-12-17 22:46:43）。
+- 结果副本：交付目录 验证/editmode-results.xml、验证/playmode-results.xml。
 - 全模板构建耗时：artifacts/unity/room-build-times-all.txt（副本 指标/room-build-times-all.txt）。
 
-七、放大后真实旅程实跑（种子 4，固定步长 + 回放无敌，PlayMode 真实流程）
-- 世界 1 田园 pastoral.ots.combat.orchard：180 × 140，构建 43.4 ms，25 只 / 5 波，清房 45.15 s，换房 23.95 s。
-- 世界 2 美漫 comic.ots.combat.newsstand：150 × 140，构建 10.9 ms，24 只 / 4 波，清房 103.48 s，换房 20.55 s。
-- 换入下一间 comic.fp.combat.printworks：150 × 150，构建 13.5 ms，24 只 / 4 波（已进入，未继续清房）。
+七、全模板清房生命周期与首领房（新增覆盖）
+- RoomScaleCoverageTests.AllCombatTemplates_BuildEnterClearAndLeave：42/42 战斗模板（共享池 + Crossing + Clay + Dunhuang + StainedGlass 去重）逐个真实构建 → 真实玩家进入对应视角 → EncounterPlanner 按运行期配置定稿（24–32 只 / 4–5 波）→ EncounterWaves 预告与生成 → 真实命中击杀 → Complete=true → 拆房清理；spawned=killed=EnemyCount。日志见 全模板清房与首领覆盖日志.txt。
+- RoomScaleCoverageTests.AllBossTemplates_KeepLayoutAndDefeatBossAfterScaling：4 个首领模板掩体=原模板、出现点=原模板、无中场簇、导航校验通过；ink.fp.boss.pool（200×200，enemy.boss.ink_tide）与 pastoral.ots.boss.threshing-floor（240×220，enemy.boss.scarecrow）经真实 EncounterWaves 生成并击败清房；clay.fp.boss.kilnhall（190×180，掩体 5、出现点 7）与 dunhuang.ots.boss.star-court（220×180，掩体 4、出现点 6）在本分支共享内容中没有首领敌人定义，只核对放大后的布局/导航/掩体门控与 Boss 出现点。
+
+八、放大后真实旅程实跑（种子 4，固定步长 + 回放无敌，PlayMode 真实流程）
+- 世界 1 田园 pastoral.ots.combat.orchard：180 × 140，构建 44.1 ms，25 只 / 5 波（每波 5 只），清房 44.90 s，换房 23.67 s。
+- 世界 2 美漫 comic.ots.combat.newsstand：150 × 140，构建 13.0 ms，24 只 / 4 波，清房 81.73 s，换房 21.68 s。
+- 换入下一间 comic.fp.combat.printworks：150 × 150，构建 12.0 ms，24 只 / 4 波（已进入，未继续清房）。
 - 日志原文：指标/两世界实跑日志.txt。
