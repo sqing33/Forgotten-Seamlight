@@ -83,11 +83,11 @@ namespace Shards.Tests
             Assert.That((string)loc["room.chalkboard.combat.c.name"], Is.EqualTo("白线操场"));
         }
 
-        [TestCase("chalkboard.ots.combat.classroom", "room.chalkboard.combat.a", "room.chalkboard.combat.a.name", 44f, 34f)]
-        [TestCase("chalkboard.ots.combat.corridor", "room.chalkboard.combat.b", "room.chalkboard.combat.b.name", 56f, 26f)]
-        [TestCase("chalkboard.ots.combat.playground", "room.chalkboard.combat.c", "room.chalkboard.combat.c.name", 48f, 36f)]
+        [TestCase("chalkboard.ots.combat.classroom", "room.chalkboard.combat.a", "room.chalkboard.combat.a.name", 44f, 34f, 12)]
+        [TestCase("chalkboard.ots.combat.corridor", "room.chalkboard.combat.b", "room.chalkboard.combat.b.name", 56f, 26f, 12)]
+        [TestCase("chalkboard.ots.combat.playground", "room.chalkboard.combat.c", "room.chalkboard.combat.c.name", 48f, 36f, 13)]
         public void Layout_ValidatesAtBaseAndScaled_FiveTimesArea_HeightsUnchanged(
-            string templateId, string roomId, string nameKey, float baseWidth, float baseDepth)
+            string templateId, string roomId, string nameKey, float baseWidth, float baseDepth, int expectedEnemySpawns)
         {
             var baseConfig = new RoomBuildConfig { Scale = new RoomScaleConfig { Factor = 1f, Templates = new List<string>() } };
             Assert.That(baseConfig.Scale.FactorFor(templateId), Is.EqualTo(1f));
@@ -147,7 +147,8 @@ namespace Shards.Tests
             }
             Assert.That(scaled.EnemySpawns.Count, Is.EqualTo(baseLayout.EnemySpawns.Count));
             Assert.That(scaled.Doors.Count, Is.EqualTo(baseLayout.Doors.Count));
-            Assert.That(scaled.EnemySpawns.Count, Is.GreaterThanOrEqualTo(8));
+            Assert.That(baseLayout.EnemySpawns.Count, Is.EqualTo(expectedEnemySpawns), templateId + " 的敌人出生锚点数应精确等于预期");
+            Assert.That(scaled.EnemySpawns.Count, Is.EqualTo(expectedEnemySpawns), templateId + " 放大后敌人出生锚点数不应改变");
 
             // 共享模板目录按默认配置装载后,这三张图应自动带 ×5 比例。
             var catalogIssues = new List<ContentIssue>();

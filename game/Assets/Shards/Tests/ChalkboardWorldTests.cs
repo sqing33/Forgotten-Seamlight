@@ -262,6 +262,16 @@ namespace Shards.Tests
             Assert.That(banner, Is.EqualTo("粉灰"));
             Assert.That(banner, Does.Not.Contain("⟦"));
 
+            // 既有三档文案一字不变:田园 / 水墨(Step 3 追加提示句) / 剪纸。
+            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.pastoral", 1)),
+                Is.EqualTo("田园  ·  顺风加速，逆风减速。留意风向变化。"));
+            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.ink", 1)),
+                Is.EqualTo("水墨　·　命中叠墨，双方伤害一同提高。停手可退墨。"));
+            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.ink", 3)),
+                Is.EqualTo("水墨　·　命中叠墨，双方伤害一同提高。停手可退墨。\n墨影锁定直线后，向两侧移出双线。"));
+            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.papercut", 1)),
+                Is.EqualTo("剪纸 · 分层:异层挥砍落空,远程穿层可中;找折线上的纸门近身。"));
+
             var start = typeof(JourneyController).GetMethod("Start", BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.That(start, Is.Not.Null);
             start.Invoke(journey, new object[] { false });

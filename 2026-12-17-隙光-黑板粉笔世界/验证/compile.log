@@ -1,0 +1,539 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 29944)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 46920)
+VBCSCompiler prewarm took 17.95 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.7/respin/6000.7.0f1-b7846be941b4' branch; Version is '6000.7.0f1 (ea2b73bb28cf) revision 15346547'; Using compiler version '195136248'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T12:46:48.8941319Z"
+OS: 'Windows 11  (10.0.28000) Professional' Language: 'zh' Physical Memory: 15635 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-17T12:46:48Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 4688, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              f70dee6bd9a74b9d97f7d533d429651e
+  Correlation Id:          923babc37712261a36751a0404ccf412
+  External correlation Id: 5894993521603003492
+  Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.00s, validation: 0.00s, handshake: 0.05s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T12:46:48.9450646Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 9072503325914-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.06s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe
+-batchmode
+-nographics
+-projectPath
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game
+-logFile
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\artifacts\unity\compile.log
+-quit
+Successfully changed project path to: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game
+C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-entities-archetype-allocator-budget=16777216"
+    "memorysetup-entities-query-allocator-budget=16777216"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [14972]  Target information:
+
+Player connection [14972]  * "[IP] 192.168.1.101 [Port] 55504 [Flags] 2 [Guid] 3841410265 [EditorId] 3841410265 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [14972]  * "[IP] 172.30.144.1 [Port] 55504 [Flags] 2 [Guid] 3841410265 [EditorId] 3841410265 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [14972]  * "[IP] 100.84.61.86 [Port] 55504 [Flags] 2 [Guid] 3841410265 [EditorId] 3841410265 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [14972]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 3841410265 [EditorId] 3841410265 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [14972]  * "[IP] 192.168.1.6 [Port] 55504 [Flags] 2 [Guid] 3841410265 [EditorId] 3841410265 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [14972] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [14972] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-23100" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: c12b94044acbbdf1fd9f71670c52a5c7
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/gameUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.7.0f1 (ea2b73bb28cf)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56100
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.002317 seconds.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Shards
+Package Manager log level set to [2]
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.803 seconds
+Domain Reload Profiling: 1368ms
+	BeginReloadAssembly (123ms)
+		CreateAndSetChildDomain (4ms)
+	RebuildCommonClasses (4ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (58ms)
+	LoadAllAssembliesAndSetupDomain (369ms)
+		LoadAssemblies (117ms)
+		TypeCache.Refresh (223ms)
+			TypeCache.ScanAssembly (207ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (804ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (122ms)
+			ProcessInitializeOnLoadAttributes (78ms)
+			ProcessInitializeOnLoadMethodAttributes (310ms)
+	Serialization: 56ms
+		Read: 56ms, 3653452 bytes
+		Write: 0ms, 0 bytes
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 65 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.17 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ai.navigation@bb03111bde40)
+    com.unity.ide.rider@3.0.40 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ide.rider@e4950c6d131b)
+    com.unity.ide.visualstudio@2.0.29 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ide.visualstudio@42af3a235209)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.splines@2.9.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.splines@c3dd4719f1ee)
+    com.unity.searcher@4.9.5 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.settings-manager@2.1.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.settings-manager@a15de55d281e)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.cinemachine@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.cinemachine@3b2489f34009)
+    com.unity.inputsystem@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.inputsystem@c9ac0c56aede)
+    com.unity.render-pipelines.universal@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.render-pipelines.universal@713cdbd875f7)
+    com.unity.test-framework@1.9.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.test-framework@952f6b43970a)
+    com.unity.ugui@2.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ugui@3dbfbfebfadf)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.localizationruntime@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.localizationruntime)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.smartstrings@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.smartstrings)
+    com.unity.modules.spritemask@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.spritemask)
+    com.unity.modules.terrain@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.1 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.ext.nunit@f6178be85c6e)
+    com.unity.render-pipelines.core@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.render-pipelines.core@a40cd0677441)
+    com.unity.shadergraph@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.shadergraph@96fdeecf71e5)
+    com.unity.render-pipelines.universal-config@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.render-pipelines.universal-config@767fc04a69c2)
+    com.unity.graph-authoring@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.collections@6d25d07c5a2e)
+    com.unity.profiling.core@1.0.3 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.profiling.core@9f367c25a5d3)
+    com.unity.mathematics@1.4.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.test-framework.performance@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Library\PackageCache\com.unity.test-framework.performance@df7918ed21f5)
+  Embedded packages:
+    com.shards.core@file:C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Packages\com.shards.core (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\game\Packages\com.shards.core)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 2s326ms
+[645/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[823/827    1s] Csc Library/Bee/artifacts/1900b0aE.dag/Shards.Tests.dll (+2 others)
+Assets\Shards\Tests\PixelWorldTests.cs(16,32): warning CS0108: 'PixelWorldTests.Planar(Vector3)' hides inherited member 'GameplayTestBase.Planar(Vector3)'. Use the new keyword if hiding was intended.
+
+Assets\Shards\Tests\ClayWorldTests.cs(169,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Shards\Tests\ClayWorldTests.cs(169,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\Shards\Tests\ClayWorldTests.cs(206,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Shards\Tests\ClayWorldTests.cs(206,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\Shards\Tests\ClayWorldTests.cs(262,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Shards\Tests\ClayWorldTests.cs(262,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\Shards\Tests\ClayWorldTests.cs(265,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Shards\Tests\ClayWorldTests.cs(265,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\Shards\Tests\PixelPlaytestTests.cs(51,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Shards\Tests\PixelPlaytestTests.cs(51,39): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\Shards\Tests\PaperCutWorldTests.cs(153,27): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\Shards\Tests\PixelPlaytestTests.cs(374,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Shards\Tests\PixelPlaytestTests.cs(374,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\Shards\Tests\JourneyCrossingTests.cs(692,106): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Shards\Tests\JourneyCrossingTests.cs(692,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\Shards\Tests\SaveRecoveryTests.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
+
+Assets\Shards\Tests\ChalkboardLayoutTests.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Maps.
+
+Assets\Shards\Tests\TestUserDataFixture.cs(16,21): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _directory.
+
+Assets\Shards\Tests\UiInputPump.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _update, _always.
+
+Assets\Shards\Tests\SaveRecoveryTests.cs(39,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\ChalkboardLayoutTests.cs(17,120): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\TestUserDataFixture.cs(18,27): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\UiInputPump.cs(28,35): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\UiInputPump.cs(29,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\JourneyCrossingTests.cs(32,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _storyTable, GlassLocalization.
+
+Assets\Shards\Tests\JourneyCrossingTests.cs(41,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\JourneyCrossingTests.cs(47,60): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\StainedGlassLayoutTests.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: AllIds.
+
+Assets\Shards\Tests\StainedGlassLayoutTests.cs(21,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+
+Assets\Shards\Tests\UiInputPump.cs(63,28): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
+[824/827    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Shards.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Shards.Tests.dll, with 155 defines and 303 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[825/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Tests.pdb
+[826/827    0s] CopyFiles Library/ScriptAssemblies/Shards.Tests.dll
+*** Tundra build success (2.30 seconds), 5 items updated, 827 evaluated
+Assets\Shards\Tests\PixelWorldTests.cs(16,32): warning CS0108: 'PixelWorldTests.Planar(Vector3)' hides inherited member 'GameplayTestBase.Planar(Vector3)'. Use the new keyword if hiding was intended.
+Assets\Shards\Tests\ClayWorldTests.cs(169,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Shards\Tests\ClayWorldTests.cs(169,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\Shards\Tests\ClayWorldTests.cs(206,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Shards\Tests\ClayWorldTests.cs(206,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\Shards\Tests\ClayWorldTests.cs(262,90): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Shards\Tests\ClayWorldTests.cs(262,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\Shards\Tests\ClayWorldTests.cs(265,91): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Shards\Tests\ClayWorldTests.cs(265,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\Shards\Tests\PixelPlaytestTests.cs(51,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Shards\Tests\PixelPlaytestTests.cs(51,39): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\Shards\Tests\PaperCutWorldTests.cs(153,27): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\Shards\Tests\PixelPlaytestTests.cs(374,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Shards\Tests\PixelPlaytestTests.cs(374,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\Shards\Tests\JourneyCrossingTests.cs(692,106): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Shards\Tests\JourneyCrossingTests.cs(692,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\Shards\Tests\SaveRecoveryTests.cs(30,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Utf8.
+Assets\Shards\Tests\ChalkboardLayoutTests.cs(13,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: Maps.
+Assets\Shards\Tests\TestUserDataFixture.cs(16,21): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _directory.
+Assets\Shards\Tests\UiInputPump.cs(24,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _update, _always.
+Assets\Shards\Tests\SaveRecoveryTests.cs(39,46): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\ChalkboardLayoutTests.cs(17,120): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\TestUserDataFixture.cs(18,27): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\UiInputPump.cs(28,35): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\UiInputPump.cs(29,31): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\JourneyCrossingTests.cs(32,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: _storyTable, GlassLocalization.
+Assets\Shards\Tests\JourneyCrossingTests.cs(41,51): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\JourneyCrossingTests.cs(47,60): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\StainedGlassLayoutTests.cs(19,25): warning UAL0010: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial. Static members: AllIds.
+Assets\Shards\Tests\StainedGlassLayoutTests.cs(21,52): warning UAL0013: A type with static fields, automatic properties or events must have a Unity.Scripting.LifecycleManagement.AutoStaticsCleanup or NoAutoStaticsCleanup attribute. AutoStaticsCleanup additionally requires the type and all its containing types to be declared partial.
+Assets\Shards\Tests\UiInputPump.cs(63,28): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
+AssetDatabase: script compilation time: 2.722405s
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Out-of-process importers: 'AudioImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ComputeShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'FBXImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'Mesh3DSImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'NativeFormatImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'PrefabImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'RayTracingShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextScriptImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextureImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TrueTypeFontImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VideoClipImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VisualEffectImporter' will import out-of-process when Parallel Import is enabled
+ADB: OOP importers: queue -1003 composition: TextureImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1001 composition: ComputeShaderImporter, RayTracingShaderImporter, ShaderImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1000 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 2 composition: TrueTypeFontImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 100 composition: FBXImporter, Mesh3DSImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 150 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 198 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 199 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 200 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1050 composition: TextScriptImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1100 composition: AudioImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1500 composition: PrefabImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1700 composition: VideoClipImporter (only the named importers above run OOP; the rest stay in-process)
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.884 seconds
+Domain Reload Profiling: 1886ms
+	BeginReloadAssembly (369ms)
+		DisableScriptedObjects (15ms)
+		CreateAndSetChildDomain (173ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (61ms)
+	LoadAllAssembliesAndSetupDomain (554ms)
+		LoadAssemblies (309ms)
+		TypeCache.Refresh (99ms)
+			TypeCache.ScanAssembly (85ms)
+		AnalyzeDomain (41ms)
+			BuildScriptInfoCaches (37ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (885ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (87ms)
+			ProcessInitializeOnLoadAttributes (215ms)
+			ProcessInitializeOnLoadMethodAttributes (61ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (26ms)
+	Serialization: 190ms
+		Read: 154ms, 9648115 bytes
+		Write: 35ms, 161647 bytes
+Starting new worker id: 0 with log in C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=1a09dc49736f5e846a0d2a5d8cd828ef): Total: 5.277 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1373 ms
+		Asset DB Callback time: managed=116 ms, native=17 ms
+		Scripting: domain reloads=1, domain reload time=1045 ms, compile time=2724 ms, other=0 ms
+		Serialization: total=201.369 ms / 9758.5 KB (read=157.919 ms / 9567.3 KB, write=43.450 ms / 191.1 KB)
+		Project Asset Count: scripts=1088, non-scripts=2169
+		Asset File Changes: new=0, changed=2, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 12.650ms
+	ApplyChangesToAssetFolders: 0.698ms
+	Scan: 202.450ms
+	Collect global state as custom dependencies: 18.299ms
+	OnSourceAssetsModified: 0.831ms
+	CategorizeScriptCompilationAssets: 18.529ms
+	ProcessAssetsWithTransientArtifactChanges: 46.653ms
+	CategorizeAssets: 45.383ms
+	CompileScripts: 2724.226ms
+	ImportOutOfDateAssets: 909.541ms (888.687ms without children)
+		UnloadImportedAssets: 1.392ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.670ms
+		ImportSchedulerStart: 18.755ms
+	PostProcessAllAssets: 120.614ms
+		VCAutoAddAssetPostprocess 1.973ms
+		PostProcessCallbackCreateDeferredMaterials 0.353ms
+		WindowTitlePostprocess 0.280ms
+		XRBuildSystem.XRAssetImported 0.090ms
+		MonoPostProcessAllAssets: 116.304ms
+			AssetPostprocessor.OnPostprocessAllAssets 52.194ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 14.496ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 11.187ms
+			SyncVS.PostprocessSyncProject 9.313ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.893ms
+			AssetChangedListener.OnPostprocessAllAssets 1.642ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.619ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.346ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.330ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.967ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.882ms
+			RoslynAnalyzerAssetWatcher.OnPostprocessAllAssets 0.725ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.649ms
+			ResourceTableCollectionPostprocessor.OnPostprocessAllAssets 0.608ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.502ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.424ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.399ms
+			PostProcessor.OnPostprocessAllAssets 0.300ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.289ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.287ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.279ms
+			AssetEvents.OnPostprocessAllAssets 0.278ms
+			Postprocessor.OnPostprocessAllAssets 0.264ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.262ms
+			CinemachineSettings.OnPostprocessAllAssets 0.257ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.251ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.206ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.200ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.174ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.154ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.152ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.147ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.146ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.142ms
+			TextCoreAssetPostprocessor.OnPostprocessAllAssets 0.117ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.095ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.092ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.080ms
+	PostAssetChangesProfiler: 1.380ms
+	UnloadStreamsBegin: 0.990ms
+	PersistCurrentRevisions: 0.129ms
+	GenerateScriptTypeHashes: 1.289ms
+	GenerateScriptTypeSerializationHashes: 2.426ms
+	Untracked: 1170.501ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 3.759ms
+Initializing Unity extensions:
+Unloading 69 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4660 unused Assets / (6.0 MB). Loaded Objects now: 5681.
+Memory consumption went from 378.0 MB to 372.0 MB.
+Total: 7.997900 ms (FindLiveObjects: 0.395300 ms CreateObjectMapping: 0.131500 ms MarkObjects: 4.914700 ms  DeleteObjects: 2.389700 ms)
+
+Serialization during EditorStartup: 298.32 ms / 23259.9 KB (read 254.87 ms / 23068.8 KB, write 43.45 ms / 191.1 KB)
+	DomainReload: 247.15 ms / 13147.7 KB (read 211.72 ms / 12989.8 KB, write 35.43 ms / 157.9 KB)
+Batchmode quit successfully invoked - shutting down!
+Curl error 42: Callback aborted
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-sqing-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-sqing channel disconnected successfully.
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 000000000000AB80, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000002D0C, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000AB80, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000002D0C, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3512
+Exiting batchmode successfully now!
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

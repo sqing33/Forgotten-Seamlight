@@ -1,14 +1,33 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 10988)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 37164)
-VBCSCompiler prewarm took 5.93 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 11476)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 38356)
+VBCSCompiler prewarm took 4.59 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T12:47:30.0871307Z"
 Built from '6000.7/respin/6000.7.0f1-b7846be941b4' branch; Version is '6000.7.0f1 (ea2b73bb28cf) revision 15346547'; Using compiler version '195136248'; Build Type 'Release'
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T11:49:46.5768551Z"
 OS: 'Windows 11  (10.0.28000) Professional' Language: 'zh' Physical Memory: 15635 MB
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-17T11:49:46Z
+Date: 2026-12-17T12:47:30Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 4688, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              c8e7e25655f647fba27e23f09e6ce4f1
+  Correlation Id:          923babc37712261a36751a0404ccf412
+  External correlation Id: 1061829344596220125
+  Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T12:47:30.1253801Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 9072503325914-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.04s
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe
@@ -68,43 +87,24 @@ C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
 Logging is directed to a specific file, skipping project log.
-Player connection [10660]  Target information:
+Player connection [36496]  Target information:
 
-Player connection [10660]  * "[IP] 192.168.1.101 [Port] 55505 [Flags] 2 [Guid] 3126921316 [EditorId] 3126921316 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [36496]  * "[IP] 192.168.1.101 [Port] 55504 [Flags] 2 [Guid] 2521254473 [EditorId] 2521254473 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [10660]  * "[IP] 172.30.144.1 [Port] 55505 [Flags] 2 [Guid] 3126921316 [EditorId] 3126921316 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [36496]  * "[IP] 172.30.144.1 [Port] 55504 [Flags] 2 [Guid] 2521254473 [EditorId] 2521254473 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [10660]  * "[IP] 100.84.61.86 [Port] 55505 [Flags] 2 [Guid] 3126921316 [EditorId] 3126921316 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [36496]  * "[IP] 100.84.61.86 [Port] 55504 [Flags] 2 [Guid] 2521254473 [EditorId] 2521254473 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [10660]  * "[IP] 198.18.0.1 [Port] 55505 [Flags] 2 [Guid] 3126921316 [EditorId] 3126921316 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [36496]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 2521254473 [EditorId] 2521254473 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [10660]  * "[IP] 192.168.1.6 [Port] 55505 [Flags] 2 [Guid] 3126921316 [EditorId] 3126921316 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [36496]  * "[IP] 192.168.1.6 [Port] 55504 [Flags] 2 [Guid] 2521254473 [EditorId] 2521254473 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [10660] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [10660] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [36496] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [36496] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 38316, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
-[Licensing::Module] LicensingClient has failed validation; ignoring
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.19.0+4cc3dda
-  Session Id:              2940fa92ea784d779ed548284a7c1fc4
-  Correlation Id:          4c9f5889be288f12fff223255aac0793
-  External correlation Id: 4151092022704794364
-  Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T11:49:46.6199197Z"
-[Licensing::Module] Error: Access token is unavailable; failed to update
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] License group:
-  Id: 9072503325914-UnityPersXXXX
-  Product: Unity Personal
-  Type: Assigned
-  Expiration: Unlimited
-[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
-[Licensing::Module] Licensing Background thread has ended after 0.04s
-[Package Manager] Connected to IPC stream "Upm-35892" after 0.2 seconds.
+[Package Manager] Connected to IPC stream "Upm-31800" after 0.2 seconds.
 [Licensing::Client] Successfully resolved entitlement details
 Library Redirect Path: Library/
 Initialising UDS system complete:
@@ -141,7 +141,7 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Managed
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56892
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56800
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
@@ -149,7 +149,7 @@ Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001329 seconds.
+Registered in 0.001278 seconds.
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 [MODES] Loading mode Default (0) for mode-current-id-Shards
@@ -158,25 +158,25 @@ Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  1.005 seconds
-Domain Reload Profiling: 1577ms
-	BeginReloadAssembly (125ms)
-		CreateAndSetChildDomain (9ms)
+- Finished resetting the current domain, in  0.666 seconds
+Domain Reload Profiling: 1184ms
+	BeginReloadAssembly (110ms)
+		CreateAndSetChildDomain (6ms)
 	RebuildCommonClasses (4ms)
 	RebuildNativeTypeToScriptingClass (10ms)
 	initialDomainReloadingComplete (55ms)
-	LoadAllAssembliesAndSetupDomain (377ms)
-		LoadAssemblies (113ms)
-		TypeCache.Refresh (207ms)
-			TypeCache.ScanAssembly (193ms)
+	LoadAllAssembliesAndSetupDomain (340ms)
+		LoadAssemblies (102ms)
+		TypeCache.Refresh (198ms)
+			TypeCache.ScanAssembly (185ms)
 		AnalyzeDomain (1ms)
-	FinalizeReload (1007ms)
+	FinalizeReload (666ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (402ms)
-			ProcessInitializeOnLoadAttributes (62ms)
-			ProcessInitializeOnLoadMethodAttributes (159ms)
-	Serialization: 320ms
-		Read: 320ms, 3653452 bytes
+			BeforeProcessingInitializeOnLoad (192ms)
+			ProcessInitializeOnLoadAttributes (56ms)
+			ProcessInitializeOnLoadMethodAttributes (123ms)
+	Serialization: 41ms
+		Read: 41ms, 3653452 bytes
 		Write: 0ms, 0 bytes
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
@@ -257,10 +257,10 @@ Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInter
 Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game
 DisplayProgressbar: Compiling Scripts
-ExitCode: 0 Duration: 0s264ms
+ExitCode: 0 Duration: 0s170ms
 [646/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-*** Tundra build success (0.20 seconds), 1 items updated, 827 evaluated
-AssetDatabase: script compilation time: 0.713615s
+*** Tundra build success (0.15 seconds), 1 items updated, 827 evaluated
+AssetDatabase: script compilation time: 0.537020s
 Begin MonoManager ReloadAssembly
 Symbol file LoadedFromMemory is not a mono symbol file
 Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
@@ -300,100 +300,101 @@ Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.934 seconds
-Domain Reload Profiling: 1823ms
-	BeginReloadAssembly (310ms)
-		DisableScriptedObjects (13ms)
-		CreateAndSetChildDomain (151ms)
+- Finished resetting the current domain, in  0.814 seconds
+Domain Reload Profiling: 1671ms
+	BeginReloadAssembly (319ms)
+		DisableScriptedObjects (19ms)
+		CreateAndSetChildDomain (145ms)
 	RebuildCommonClasses (7ms)
 	RebuildNativeTypeToScriptingClass (10ms)
-	initialDomainReloadingComplete (53ms)
-	LoadAllAssembliesAndSetupDomain (508ms)
-		LoadAssemblies (231ms)
-		TypeCache.Refresh (98ms)
-			TypeCache.ScanAssembly (83ms)
-		AnalyzeDomain (39ms)
-			BuildScriptInfoCaches (36ms)
-	FinalizeReload (935ms)
+	initialDomainReloadingComplete (63ms)
+	LoadAllAssembliesAndSetupDomain (457ms)
+		LoadAssemblies (228ms)
+		TypeCache.Refresh (75ms)
+			TypeCache.ScanAssembly (66ms)
+		AnalyzeDomain (41ms)
+			BuildScriptInfoCaches (37ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (815ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (91ms)
-			ProcessInitializeOnLoadAttributes (222ms)
-			ProcessInitializeOnLoadMethodAttributes (45ms)
-			AfterProcessingInitializeOnLoad (4ms)
+			BeforeProcessingInitializeOnLoad (81ms)
+			ProcessInitializeOnLoadAttributes (173ms)
+			ProcessInitializeOnLoadMethodAttributes (61ms)
+			AfterProcessingInitializeOnLoad (5ms)
 		AwakeInstancesAfterBackupRestoration (16ms)
-	Serialization: 185ms
-		Read: 155ms, 9647935 bytes
-		Write: 30ms, 161647 bytes
+	Serialization: 149ms
+		Read: 113ms, 9647935 bytes
+		Write: 36ms, 161647 bytes
 Starting new worker id: 0 with log in C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-a82ec23c/game/Logs/AssetImportWorkerHW0.log
 
-Asset Pipeline Refresh (id=4883d23b23eaa39499d64c0408f3b027): Total: 4.290 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=748ff1f8d38668c40b29b5c88645772a): Total: 2.620 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=1432 ms
-		Asset DB Callback time: managed=1201 ms, native=13 ms
-		Scripting: domain reloads=1, domain reload time=926 ms, compile time=715 ms, other=0 ms
-		Serialization: total=200.906 ms / 9758.3 KB (read=158.142 ms / 9567.2 KB, write=42.764 ms / 191.1 KB)
+		Asset DB Process Time: managed=0 ms, native=1140 ms
+		Asset DB Callback time: managed=35 ms, native=9 ms
+		Scripting: domain reloads=1, domain reload time=895 ms, compile time=539 ms, other=0 ms
+		Serialization: total=159.445 ms / 9758.3 KB (read=115.875 ms / 9567.2 KB, write=43.571 ms / 191.1 KB)
 		Project Asset Count: scripts=1088, non-scripts=2169
 		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 15.062ms
-	ApplyChangesToAssetFolders: 0.689ms
-	Scan: 214.281ms
-	Collect global state as custom dependencies: 19.469ms
-	CategorizeScriptCompilationAssets: 14.629ms
-	ProcessAssetsWithTransientArtifactChanges: 49.928ms
-	CategorizeAssets: 36.134ms
-	CompileScripts: 715.448ms
-	ImportOutOfDateAssets: 943.007ms (937.234ms without children)
-		UnloadImportedAssets: 0.655ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.327ms
-		ImportSchedulerStart: 4.758ms
-	PostProcessAllAssets: 1201.943ms
-		MonoPostProcessAllAssets: 1201.890ms
-			SyncVS.PostprocessSyncProject 1156.864ms
-			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 32.321ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 1.250ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.225ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.523ms
-			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.379ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.325ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.221ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.202ms
-			CinemachineSettings.OnPostprocessAllAssets 0.194ms
-			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.179ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.157ms
-			DomainReloadProcessor.OnPostprocessAllAssets 0.140ms
-			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.115ms
-	UnloadStreamsBegin: 1.138ms
-	PersistCurrentRevisions: 0.069ms
-	GenerateScriptTypeHashes: 1.217ms
-	GenerateScriptTypeSerializationHashes: 2.258ms
-	Untracked: 1074.568ms
+	InvokePackagesCallback: 10.940ms
+	ApplyChangesToAssetFolders: 0.599ms
+	Scan: 124.314ms
+	Collect global state as custom dependencies: 14.716ms
+	CategorizeScriptCompilationAssets: 15.372ms
+	ProcessAssetsWithTransientArtifactChanges: 43.318ms
+	CategorizeAssets: 36.400ms
+	CompileScripts: 538.828ms
+	ImportOutOfDateAssets: 822.687ms (816.904ms without children)
+		UnloadImportedAssets: 0.780ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.402ms
+		ImportSchedulerStart: 4.555ms
+	PostProcessAllAssets: 35.541ms
+		MonoPostProcessAllAssets: 35.482ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 15.233ms
+			SyncVS.PostprocessSyncProject 6.852ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.655ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.637ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.528ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.518ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.312ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.277ms
+			CinemachineSettings.OnPostprocessAllAssets 0.255ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.215ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.196ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.191ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.178ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.140ms
+	UnloadStreamsBegin: 1.318ms
+	PersistCurrentRevisions: 0.082ms
+	GenerateScriptTypeHashes: 1.073ms
+	GenerateScriptTypeSerializationHashes: 2.053ms
+	Untracked: 973.006ms
 
 Application.AssetDatabase Initial Refresh End
-Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
-Scanning for USB devices : 2.144ms
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 2.652ms
 Initializing Unity extensions:
 Unloading 69 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4660 unused Assets / (10.2 MB). Loaded Objects now: 5682.
-Memory consumption went from 363.3 MB to 353.1 MB.
-Total: 8.280900 ms (FindLiveObjects: 0.512400 ms CreateObjectMapping: 0.161500 ms MarkObjects: 4.996200 ms  DeleteObjects: 2.452400 ms)
+Unloading 4660 unused Assets / (9.7 MB). Loaded Objects now: 5682.
+Memory consumption went from 362.6 MB to 352.8 MB.
+Total: 8.244600 ms (FindLiveObjects: 0.429500 ms CreateObjectMapping: 0.155000 ms MarkObjects: 4.728900 ms  DeleteObjects: 2.751400 ms)
 
-Serialization during EditorStartup: 551.01 ms / 23296.1 KB (read 508.24 ms / 23104.9 KB, write 42.76 ms / 191.1 KB)
-	DomainReload: 505.73 ms / 13147.5 KB (read 475.71 ms / 12989.6 KB, write 30.03 ms / 157.9 KB)
-[Project] Loading completed in 8.270 seconds
-	Project init time: 				7.472 seconds
+Serialization during EditorStartup: 216.51 ms / 23296.1 KB (read 172.94 ms / 23104.9 KB, write 43.57 ms / 191.1 KB)
+	DomainReload: 191.24 ms / 13147.5 KB (read 154.99 ms / 12989.6 KB, write 36.25 ms / 157.9 KB)
+[Project] Loading completed in 5.273 seconds
+	Project init time: 				4.943 seconds
 		Template init time: 		0.000 seconds
-		Package Manager init time: 		0.211 seconds
-		Asset Database init time: 		0.281 seconds
-		Global illumination init time: 	0.003 seconds
-		Assemblies load time: 			1.620 seconds
-		Unity extensions init time: 	0.012 seconds
-		Asset Database refresh time: 	4.290 seconds
-	Scene opening time: 			0.076 seconds
-##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797508194221,"processId":35892,"projectLoad":8.2702202,"projectInit":7.4717088,"templateInit":0.0,"packageManagerInit":0.2110779,"assetDatabaseInit":0.2809852,"globalIlluminationInit":0.0033331,"assembliesLoad":1.6197006,"unityExtensionsInit":0.0122876,"assetDatabaseRefresh":4.2900641,"sceneOpening":0.075853}
-##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797508194221,"processId":35892,"editorVersion":"6000.7.0f1 (ea2b73bb28cf)","branch":"6000.7/respin/6000.7.0f1-b7846be941b4","buildType":"Release","platform":"Windows"}
+		Package Manager init time: 		0.171 seconds
+		Asset Database init time: 		0.234 seconds
+		Global illumination init time: 	0.002 seconds
+		Assemblies load time: 			1.221 seconds
+		Unity extensions init time: 	0.008 seconds
+		Asset Database refresh time: 	2.621 seconds
+	Scene opening time: 			0.074 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797511655346,"processId":31800,"projectLoad":5.2733976,"projectInit":4.9432655,"templateInit":0.0,"packageManagerInit":0.1710005,"assetDatabaseInit":0.2336649,"globalIlluminationInit":0.00249,"assembliesLoad":1.2206799,"unityExtensionsInit":0.008411,"assetDatabaseRefresh":2.6205417,"sceneOpening":0.0738246}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797511655346,"processId":31800,"editorVersion":"6000.7.0f1 (ea2b73bb28cf)","branch":"6000.7/respin/6000.7.0f1-b7846be941b4","buildType":"Release","platform":"Windows"}
 [Licensing::Client] Successfully resolved entitlement details
 Running tests for ExecutionSettings with details:
 targetPlatform = 
@@ -422,17 +423,16 @@ UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 (Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
 
 [UnityConnectServicesConfig] config is NOT valid, switching to default
-Created GICache directory at C:/Users/13952/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.009s, timestamps: [8.272 - 8.281]
+Created GICache directory at C:/Users/13952/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.011s, timestamps: [5.276 - 5.287]
 [Licensing::Client] Successfully resolved entitlement details
-Worker ready: AssetImportWorkerHW0 0
 Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
 Unloading 0 unused Assets / (0 B). Loaded Objects now: 5837.
-Memory consumption went from 383.2 MB to 383.2 MB.
-Total: 8.240000 ms (FindLiveObjects: 0.430900 ms CreateObjectMapping: 0.108900 ms MarkObjects: 7.446800 ms  DeleteObjects: 0.042300 ms)
+Memory consumption went from 382.2 MB to 382.2 MB.
+Total: 5.843200 ms (FindLiveObjects: 0.252900 ms CreateObjectMapping: 0.083800 ms MarkObjects: 5.358600 ms  DeleteObjects: 0.007000 ms)
 
-Importing 'GUID: 077d1b7066e5661419f13dbd1ac738d3 - Path: Assets/InitTestScene44e77f8e-2a78-4591-be2d-99953ad5d7df.unity' with importer (DefaultImporter)
-Imported 'GUID: 077d1b7066e5661419f13dbd1ac738d3' -> (Import Result ID: '9b02532f0bcb49c4053c0c5b9e539758') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=b407c3023adf8e488a96d1ad72632fb0 DependenciesID=b66814af90814e5d21bdf843ebe825f6 StaticDependenciesID=d8b409e92fbf06cb4344162617f17a7f 
-Asset Pipeline Refresh (id=6c379d5b0ee62194fa4de0203d1e3add): Total: 0.120 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: df9170b168d1225489fffcef23ca6ec2 - Path: Assets/InitTestScene1eb03342-3ad4-4c07-9de0-40e8820cae98.unity' with importer (DefaultImporter)
+Imported 'GUID: df9170b168d1225489fffcef23ca6ec2' -> (Import Result ID: '3de4de40d4459b32bddd0b6764800ff6') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=24f07236f9e2502e961f397ce2f9d722 DependenciesID=76e9db7adda3a9d2c12ad35cfa61fa36 StaticDependenciesID=e732adc2e7d3365d72c5732f19b8219e 
+Asset Pipeline Refresh (id=8441e0c14220b0d46b75c3b9847591d6): Total: 0.115 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -451,14 +451,15 @@ UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 Entering Playmode with Reload Domain disabled.
 If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
 Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            1.100 ms
-	Integration:            61.351 ms
-	Integration of assets:  0.002 ms
-	Thread Wait Time:       0.012 ms
-	Total Operation Time:   62.465 ms
-Serialization during EnterPlayMode: 2.09 ms / 25.2 KB (read 1.98 ms / 23.9 KB, write 0.11 ms / 1.3 KB)
+	Deserialize:            1.012 ms
+	Integration:            54.338 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.011 ms
+	Total Operation Time:   55.362 ms
+Serialization during EnterPlayMode: 2.13 ms / 25.2 KB (read 1.98 ms / 23.9 KB, write 0.15 ms / 1.3 KB)
 Unloading 42 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.082900 ms
+UnloadTime: 0.086500 ms
+Worker ready: AssetImportWorkerHW0 0
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -474,14 +475,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.701 ms
-	Integration:            879.121 ms
+	Deserialize:            1.018 ms
+	Integration:            779.686 ms
 	Integration of assets:  0.002 ms
-	Thread Wait Time:       6.835 ms
-	Total Operation Time:   886.658 ms
+	Thread Wait Time:       8.328 ms
+	Total Operation Time:   789.034 ms
 Unloading 190 unused Assets / (1.6 MB). Loaded Objects now: 6106.
-Memory consumption went from 508.1 MB to 506.5 MB.
-Total: 10.182400 ms (FindLiveObjects: 0.380600 ms CreateObjectMapping: 0.084400 ms MarkObjects: 8.621600 ms  DeleteObjects: 0.924700 ms)
+Memory consumption went from 509.4 MB to 507.9 MB.
+Total: 9.381200 ms (FindLiveObjects: 0.422800 ms CreateObjectMapping: 0.100700 ms MarkObjects: 7.698900 ms  DeleteObjects: 0.999900 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -497,7 +498,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 12 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.184600 ms
+UnloadTime: 0.150400 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -513,14 +514,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.447 ms
-	Integration:            498.923 ms
-	Integration of assets:  0.003 ms
-	Thread Wait Time:       148.444 ms
-	Total Operation Time:   647.817 ms
-Unloading 11 unused Assets / (63.6 KB). Loaded Objects now: 6122.
-Memory consumption went from 511.3 MB to 511.3 MB.
-Total: 8.585900 ms (FindLiveObjects: 0.342800 ms CreateObjectMapping: 0.080700 ms MarkObjects: 7.942200 ms  DeleteObjects: 0.076500 ms)
+	Deserialize:            0.325 ms
+	Integration:            467.600 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       110.145 ms
+	Total Operation Time:   578.072 ms
+Unloading 11 unused Assets / (63.1 KB). Loaded Objects now: 6122.
+Memory consumption went from 0.51 GB to 0.51 GB.
+Total: 10.470300 ms (FindLiveObjects: 0.420400 ms CreateObjectMapping: 0.190100 ms MarkObjects: 9.591400 ms  DeleteObjects: 0.094700 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -536,7 +537,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.117800 ms
+UnloadTime: 0.099800 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -552,14 +553,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.290 ms
-	Integration:            563.041 ms
-	Integration of assets:  0.003 ms
-	Thread Wait Time:       21.934 ms
-	Total Operation Time:   585.268 ms
-Unloading 11 unused Assets / (64.6 KB). Loaded Objects now: 6136.
-Memory consumption went from 0.50 GB to 0.50 GB.
-Total: 10.261800 ms (FindLiveObjects: 0.426500 ms CreateObjectMapping: 0.114500 ms MarkObjects: 9.446100 ms  DeleteObjects: 0.088500 ms)
+	Deserialize:            0.285 ms
+	Integration:            485.495 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       24.469 ms
+	Total Operation Time:   510.252 ms
+Unloading 11 unused Assets / (63.0 KB). Loaded Objects now: 6136.
+Memory consumption went from 0.51 GB to 0.51 GB.
+Total: 8.496800 ms (FindLiveObjects: 0.353800 ms CreateObjectMapping: 0.079100 ms MarkObjects: 7.740500 ms  DeleteObjects: 0.168300 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -575,7 +576,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 14 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.111900 ms
+UnloadTime: 0.111400 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -591,14 +592,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.303 ms
-	Integration:            545.238 ms
+	Deserialize:            0.263 ms
+	Integration:            481.786 ms
 	Integration of assets:  0.002 ms
-	Thread Wait Time:       28.832 ms
-	Total Operation Time:   574.375 ms
-Unloading 25 unused Assets / (107.8 KB). Loaded Objects now: 6353.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 8.538700 ms (FindLiveObjects: 0.339100 ms CreateObjectMapping: 0.075500 ms MarkObjects: 7.817000 ms  DeleteObjects: 0.138600 ms)
+	Thread Wait Time:       26.122 ms
+	Total Operation Time:   508.174 ms
+Unloading 25 unused Assets / (109.9 KB). Loaded Objects now: 6353.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 8.757600 ms (FindLiveObjects: 0.349700 ms CreateObjectMapping: 0.088000 ms MarkObjects: 8.013700 ms  DeleteObjects: 0.156200 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -614,7 +615,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 8 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.106400 ms
+UnloadTime: 0.120500 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -630,14 +631,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.353 ms
-	Integration:            557.144 ms
+	Deserialize:            0.356 ms
+	Integration:            491.995 ms
 	Integration of assets:  0.002 ms
-	Thread Wait Time:       19.954 ms
-	Total Operation Time:   577.453 ms
-Unloading 25 unused Assets / (96.1 KB). Loaded Objects now: 6359.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 16.693700 ms (FindLiveObjects: 0.408500 ms CreateObjectMapping: 0.103600 ms MarkObjects: 15.815400 ms  DeleteObjects: 0.204600 ms)
+	Thread Wait Time:       11.612 ms
+	Total Operation Time:   503.965 ms
+Unloading 25 unused Assets / (318.8 KB). Loaded Objects now: 6359.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 16.424900 ms (FindLiveObjects: 0.415900 ms CreateObjectMapping: 0.102100 ms MarkObjects: 15.282400 ms  DeleteObjects: 0.472400 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -653,7 +654,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.104000 ms
+UnloadTime: 0.102500 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -669,14 +670,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.294 ms
-	Integration:            553.854 ms
-	Integration of assets:  0.002 ms
-	Thread Wait Time:       7.431 ms
-	Total Operation Time:   561.581 ms
-Unloading 11 unused Assets / (67.4 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 16.424400 ms (FindLiveObjects: 0.322800 ms CreateObjectMapping: 0.091700 ms MarkObjects: 15.763900 ms  DeleteObjects: 0.079900 ms)
+	Deserialize:            0.281 ms
+	Integration:            464.433 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       1.512 ms
+	Total Operation Time:   466.227 ms
+Unloading 11 unused Assets / (66.4 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 15.998500 ms (FindLiveObjects: 0.329900 ms CreateObjectMapping: 0.202500 ms MarkObjects: 15.222500 ms  DeleteObjects: 0.077600 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -692,7 +693,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.093600 ms
+UnloadTime: 0.077500 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -708,14 +709,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.302 ms
-	Integration:            536.117 ms
+	Deserialize:            0.273 ms
+	Integration:            479.587 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.745 ms
-	Total Operation Time:   537.164 ms
-Unloading 11 unused Assets / (66.1 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 17.928100 ms (FindLiveObjects: 0.368600 ms CreateObjectMapping: 0.089200 ms MarkObjects: 17.179000 ms  DeleteObjects: 0.109800 ms)
+	Thread Wait Time:       0.656 ms
+	Total Operation Time:   480.516 ms
+Unloading 11 unused Assets / (66.6 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 15.359300 ms (FindLiveObjects: 0.446600 ms CreateObjectMapping: 0.129600 ms MarkObjects: 14.539100 ms  DeleteObjects: 0.078800 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -731,7 +732,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.091600 ms
+UnloadTime: 0.084100 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -747,14 +748,131 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.313 ms
-	Integration:            555.429 ms
+	Deserialize:            0.285 ms
+	Integration:            471.630 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.941 ms
-	Total Operation Time:   556.684 ms
-Unloading 11 unused Assets / (68.0 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 16.671100 ms (FindLiveObjects: 0.709700 ms CreateObjectMapping: 0.179000 ms MarkObjects: 15.531900 ms  DeleteObjects: 0.081500 ms)
+	Thread Wait Time:       0.695 ms
+	Total Operation Time:   472.611 ms
+Unloading 11 unused Assets / (61.9 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 14.250000 ms (FindLiveObjects: 0.295600 ms CreateObjectMapping: 0.072400 ms MarkObjects: 13.660000 ms  DeleteObjects: 0.076100 ms)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.077300 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.370 ms
+	Integration:            481.234 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.863 ms
+	Total Operation Time:   482.467 ms
+Unloading 11 unused Assets / (60.0 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 20.229400 ms (FindLiveObjects: 0.356900 ms CreateObjectMapping: 0.084500 ms MarkObjects: 19.508400 ms  DeleteObjects: 0.093600 ms)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.092100 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.366 ms
+	Integration:            491.791 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.625 ms
+	Total Operation Time:   492.783 ms
+Unloading 88 unused Assets / (0.8 MB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 16.438900 ms (FindLiveObjects: 0.323500 ms CreateObjectMapping: 0.088500 ms MarkObjects: 15.688700 ms  DeleteObjects: 0.170700 ms)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.089000 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.260 ms
+	Integration:            489.416 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.676 ms
+	Total Operation Time:   490.353 ms
+Unloading 11 unused Assets / (70.9 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 16.224700 ms (FindLiveObjects: 0.372800 ms CreateObjectMapping: 0.092100 ms MarkObjects: 15.529200 ms  DeleteObjects: 0.077900 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -786,53 +904,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.404 ms
-	Integration:            543.436 ms
+	Deserialize:            0.395 ms
+	Integration:            476.888 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.644 ms
-	Total Operation Time:   544.484 ms
-Unloading 11 unused Assets / (64.1 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 16.917800 ms (FindLiveObjects: 0.356000 ms CreateObjectMapping: 0.092900 ms MarkObjects: 16.148800 ms  DeleteObjects: 0.085700 ms)
-
-[Shards] Flow: MainMenu -> None
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
-Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.101200 ms
-[Shards] Flow: None -> MainMenu
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
-Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
-Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.449 ms
-	Integration:            554.763 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.867 ms
-	Total Operation Time:   556.080 ms
-Unloading 88 unused Assets / (130.4 KB). Loaded Objects now: 6360.
+	Thread Wait Time:       0.655 ms
+	Total Operation Time:   477.940 ms
+Unloading 11 unused Assets / (64.0 KB). Loaded Objects now: 6360.
 Memory consumption went from 0.53 GB to 0.53 GB.
-Total: 16.632500 ms (FindLiveObjects: 0.402500 ms CreateObjectMapping: 0.105500 ms MarkObjects: 15.768300 ms  DeleteObjects: 0.182800 ms)
+Total: 16.416000 ms (FindLiveObjects: 0.305000 ms CreateObjectMapping: 0.069300 ms MarkObjects: 15.797700 ms  DeleteObjects: 0.081500 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -848,7 +927,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.111700 ms
+UnloadTime: 0.088700 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -864,209 +943,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.316 ms
-	Integration:            539.611 ms
+	Deserialize:            0.278 ms
+	Integration:            497.517 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.814 ms
-	Total Operation Time:   540.742 ms
-Unloading 11 unused Assets / (64.9 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 17.868000 ms (FindLiveObjects: 0.375100 ms CreateObjectMapping: 0.091700 ms MarkObjects: 17.128600 ms  DeleteObjects: 0.104200 ms)
-
-[Shards] Flow: MainMenu -> None
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
-Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.092100 ms
-[Shards] Flow: None -> MainMenu
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
-Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
-Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.379 ms
-	Integration:            582.031 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.641 ms
-	Total Operation Time:   583.053 ms
-Unloading 11 unused Assets / (62.0 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 20.173200 ms (FindLiveObjects: 0.374100 ms CreateObjectMapping: 0.144800 ms MarkObjects: 19.422800 ms  DeleteObjects: 0.090800 ms)
-
-[Shards] Flow: MainMenu -> None
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
-Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.096500 ms
-[Shards] Flow: None -> MainMenu
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
-Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
-Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.319 ms
-	Integration:            564.566 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.775 ms
-	Total Operation Time:   565.661 ms
-Unloading 11 unused Assets / (65.7 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 15.902500 ms (FindLiveObjects: 0.342800 ms CreateObjectMapping: 0.100400 ms MarkObjects: 15.217600 ms  DeleteObjects: 0.078500 ms)
-
-[Shards] Flow: MainMenu -> None
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
-Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.076900 ms
-[Shards] Flow: None -> MainMenu
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
-Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
-Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.309 ms
-	Integration:            562.656 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.574 ms
-	Total Operation Time:   563.540 ms
-Unloading 11 unused Assets / (63.4 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 19.775000 ms (FindLiveObjects: 0.890100 ms CreateObjectMapping: 0.250400 ms MarkObjects: 18.221200 ms  DeleteObjects: 0.088100 ms)
-
-[Shards] Flow: MainMenu -> None
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
-Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.090100 ms
-[Shards] Flow: None -> MainMenu
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
-Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
-Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.318 ms
-	Integration:            540.945 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.748 ms
-	Total Operation Time:   542.012 ms
-Unloading 11 unused Assets / (60.0 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 20.354300 ms (FindLiveObjects: 0.471400 ms CreateObjectMapping: 0.220800 ms MarkObjects: 19.369000 ms  DeleteObjects: 0.125300 ms)
-
-[Shards] Flow: MainMenu -> None
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
-Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.103000 ms
-[Shards] Flow: None -> MainMenu
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
-Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
-Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.343 ms
-	Integration:            544.754 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.345 ms
-	Total Operation Time:   545.443 ms
+	Thread Wait Time:       0.605 ms
+	Total Operation Time:   498.401 ms
 Unloading 11 unused Assets / (64.1 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 18.002100 ms (FindLiveObjects: 0.347400 ms CreateObjectMapping: 0.081200 ms MarkObjects: 17.300400 ms  DeleteObjects: 0.109200 ms)
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 17.325100 ms (FindLiveObjects: 0.368500 ms CreateObjectMapping: 0.081100 ms MarkObjects: 16.640500 ms  DeleteObjects: 0.082700 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1082,7 +966,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.115000 ms
+UnloadTime: 0.096800 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1098,14 +982,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.361 ms
-	Integration:            519.265 ms
+	Deserialize:            0.438 ms
+	Integration:            505.156 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       1.154 ms
-	Total Operation Time:   520.782 ms
-Unloading 11 unused Assets / (64.8 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 16.294800 ms (FindLiveObjects: 0.323100 ms CreateObjectMapping: 0.080600 ms MarkObjects: 15.655500 ms  DeleteObjects: 0.083600 ms)
+	Thread Wait Time:       0.624 ms
+	Total Operation Time:   506.219 ms
+Unloading 11 unused Assets / (90.5 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 16.770500 ms (FindLiveObjects: 0.309200 ms CreateObjectMapping: 0.075700 ms MarkObjects: 16.119700 ms  DeleteObjects: 0.075700 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1121,7 +1005,46 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.090300 ms
+UnloadTime: 0.079100 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.283 ms
+	Integration:            497.465 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.624 ms
+	Total Operation Time:   498.373 ms
+Unloading 11 unused Assets / (66.8 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 15.591400 ms (FindLiveObjects: 0.329600 ms CreateObjectMapping: 0.076400 ms MarkObjects: 14.932400 ms  DeleteObjects: 0.084600 ms)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.087500 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1138,13 +1061,13 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
 	Deserialize:            0.299 ms
-	Integration:            530.900 ms
+	Integration:            491.264 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.919 ms
-	Total Operation Time:   532.119 ms
-Unloading 11 unused Assets / (59.8 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 19.456600 ms (FindLiveObjects: 0.467900 ms CreateObjectMapping: 0.209100 ms MarkObjects: 18.420300 ms  DeleteObjects: 0.139200 ms)
+	Thread Wait Time:       0.316 ms
+	Total Operation Time:   491.879 ms
+Unloading 11 unused Assets / (62.4 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 17.276900 ms (FindLiveObjects: 0.299600 ms CreateObjectMapping: 0.083200 ms MarkObjects: 16.641800 ms  DeleteObjects: 0.074200 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1160,7 +1083,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.112400 ms
+UnloadTime: 0.095600 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1176,14 +1099,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.351 ms
-	Integration:            514.938 ms
+	Deserialize:            0.328 ms
+	Integration:            479.943 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.722 ms
-	Total Operation Time:   516.012 ms
-Unloading 11 unused Assets / (66.5 KB). Loaded Objects now: 6360.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 16.921800 ms (FindLiveObjects: 0.357200 ms CreateObjectMapping: 0.097600 ms MarkObjects: 16.207500 ms  DeleteObjects: 0.103500 ms)
+	Thread Wait Time:       0.810 ms
+	Total Operation Time:   481.082 ms
+Unloading 11 unused Assets / (68.8 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 16.601300 ms (FindLiveObjects: 0.305200 ms CreateObjectMapping: 0.084200 ms MarkObjects: 15.950500 ms  DeleteObjects: 0.109800 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1199,7 +1122,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.083300 ms
+UnloadTime: 0.089300 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1215,14 +1138,92 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.302 ms
-	Integration:            562.844 ms
+	Deserialize:            0.399 ms
+	Integration:            531.015 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.577 ms
-	Total Operation Time:   563.724 ms
-Unloading 211 unused Assets / (144.8 KB). Loaded Objects now: 6160.
-Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 24.893500 ms (FindLiveObjects: 0.505400 ms CreateObjectMapping: 0.242700 ms MarkObjects: 23.578200 ms  DeleteObjects: 0.384600 ms)
+	Thread Wait Time:       0.843 ms
+	Total Operation Time:   532.258 ms
+Unloading 11 unused Assets / (64.5 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 17.948400 ms (FindLiveObjects: 0.375500 ms CreateObjectMapping: 0.105800 ms MarkObjects: 17.195100 ms  DeleteObjects: 0.112600 ms)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.087000 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.289 ms
+	Integration:            479.521 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.643 ms
+	Total Operation Time:   480.453 ms
+Unloading 11 unused Assets / (60.7 KB). Loaded Objects now: 6360.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 17.385200 ms (FindLiveObjects: 0.313000 ms CreateObjectMapping: 0.070700 ms MarkObjects: 16.774500 ms  DeleteObjects: 0.075700 ms)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.085800 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.307 ms
+	Integration:            502.715 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.639 ms
+	Total Operation Time:   503.661 ms
+Unloading 211 unused Assets / (151.2 KB). Loaded Objects now: 6160.
+Memory consumption went from 0.53 GB to 0.53 GB.
+Total: 18.233800 ms (FindLiveObjects: 0.444100 ms CreateObjectMapping: 0.085900 ms MarkObjects: 17.344100 ms  DeleteObjects: 0.201300 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1238,7 +1239,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 25 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.107400 ms
+UnloadTime: 0.079300 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1254,14 +1255,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.617 ms
-	Integration:            525.178 ms
+	Deserialize:            0.371 ms
+	Integration:            464.759 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.545 ms
-	Total Operation Time:   526.341 ms
-Unloading 133 unused Assets / (204.0 KB). Loaded Objects now: 6160.
+	Thread Wait Time:       0.549 ms
+	Total Operation Time:   465.680 ms
+Unloading 133 unused Assets / (215.9 KB). Loaded Objects now: 6160.
 Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 20.906800 ms (FindLiveObjects: 0.432800 ms CreateObjectMapping: 0.194200 ms MarkObjects: 19.789200 ms  DeleteObjects: 0.292600 ms)
+Total: 19.164800 ms (FindLiveObjects: 0.285700 ms CreateObjectMapping: 0.076600 ms MarkObjects: 18.436100 ms  DeleteObjects: 0.220500 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1277,7 +1278,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.105800 ms
+UnloadTime: 0.081400 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1293,14 +1294,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.393 ms
-	Integration:            481.454 ms
+	Deserialize:            0.392 ms
+	Integration:            498.247 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.830 ms
-	Total Operation Time:   482.679 ms
-Unloading 11 unused Assets / (55.5 KB). Loaded Objects now: 6160.
-Memory consumption went from 0.51 GB to 0.51 GB.
-Total: 17.060700 ms (FindLiveObjects: 0.272200 ms CreateObjectMapping: 0.067600 ms MarkObjects: 16.492300 ms  DeleteObjects: 0.085300 ms)
+	Thread Wait Time:       0.626 ms
+	Total Operation Time:   499.267 ms
+Unloading 11 unused Assets / (63.5 KB). Loaded Objects now: 6160.
+Memory consumption went from 0.52 GB to 0.52 GB.
+Total: 18.818900 ms (FindLiveObjects: 0.363200 ms CreateObjectMapping: 0.143800 ms MarkObjects: 18.038600 ms  DeleteObjects: 0.099800 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1316,7 +1317,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.078500 ms
+UnloadTime: 0.170100 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1332,53 +1333,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.390 ms
-	Integration:            490.091 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.470 ms
-	Total Operation Time:   490.952 ms
-Unloading 11 unused Assets / (62.4 KB). Loaded Objects now: 6160.
-Memory consumption went from 0.51 GB to 0.51 GB.
-Total: 15.191500 ms (FindLiveObjects: 0.279700 ms CreateObjectMapping: 0.072000 ms MarkObjects: 14.626500 ms  DeleteObjects: 0.073100 ms)
-
-[Shards] Flow: MainMenu -> None
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
-Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.073600 ms
-[Shards] Flow: None -> MainMenu
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
-Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
-Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
-Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
-
-(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
-
-Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.380 ms
-	Integration:            487.061 ms
+	Deserialize:            0.532 ms
+	Integration:            693.536 ms
 	Integration of assets:  0.002 ms
-	Thread Wait Time:       0.443 ms
-	Total Operation Time:   487.886 ms
-Unloading 11 unused Assets / (64.9 KB). Loaded Objects now: 6160.
-Memory consumption went from 0.51 GB to 0.51 GB.
-Total: 16.710700 ms (FindLiveObjects: 0.270800 ms CreateObjectMapping: 0.066500 ms MarkObjects: 16.131500 ms  DeleteObjects: 0.076700 ms)
+	Thread Wait Time:       1.111 ms
+	Total Operation Time:   695.181 ms
+Unloading 11 unused Assets / (56.0 KB). Loaded Objects now: 6160.
+Memory consumption went from 0.52 GB to 0.52 GB.
+Total: 31.741400 ms (FindLiveObjects: 0.968800 ms CreateObjectMapping: 0.288400 ms MarkObjects: 30.034600 ms  DeleteObjects: 0.190800 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1394,7 +1356,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.077600 ms
+UnloadTime: 0.176100 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1410,14 +1372,53 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.352 ms
-	Integration:            542.985 ms
+	Deserialize:            0.600 ms
+	Integration:            522.095 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.390 ms
-	Total Operation Time:   543.727 ms
-Unloading 11 unused Assets / (64.6 KB). Loaded Objects now: 6160.
-Memory consumption went from 0.51 GB to 0.51 GB.
-Total: 18.609500 ms (FindLiveObjects: 0.351300 ms CreateObjectMapping: 0.138200 ms MarkObjects: 17.889300 ms  DeleteObjects: 0.087300 ms)
+	Thread Wait Time:       0.695 ms
+	Total Operation Time:   523.391 ms
+Unloading 11 unused Assets / (63.4 KB). Loaded Objects now: 6160.
+Memory consumption went from 0.52 GB to 0.52 GB.
+Total: 19.279800 ms (FindLiveObjects: 0.375500 ms CreateObjectMapping: 0.093700 ms MarkObjects: 18.512300 ms  DeleteObjects: 0.091400 ms)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:315)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.087300 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:388)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:248)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.324 ms
+	Integration:            532.469 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.344 ms
+	Total Operation Time:   533.139 ms
+Unloading 11 unused Assets / (63.4 KB). Loaded Objects now: 6160.
+Memory consumption went from 0.52 GB to 0.52 GB.
+Total: 18.772800 ms (FindLiveObjects: 0.350800 ms CreateObjectMapping: 0.077900 ms MarkObjects: 18.103700 ms  DeleteObjects: 0.082200 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1433,7 +1434,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 25 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.108900 ms
+UnloadTime: 0.104600 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1449,14 +1450,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.388 ms
-	Integration:            493.785 ms
-	Integration of assets:  0.009 ms
-	Thread Wait Time:       4.380 ms
-	Total Operation Time:   498.562 ms
-Unloading 133 unused Assets / (324.8 KB). Loaded Objects now: 6160.
+	Deserialize:            0.386 ms
+	Integration:            491.140 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.775 ms
+	Total Operation Time:   492.302 ms
+Unloading 133 unused Assets / (215.0 KB). Loaded Objects now: 6160.
 Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 20.201100 ms (FindLiveObjects: 0.305800 ms CreateObjectMapping: 0.074400 ms MarkObjects: 19.273800 ms  DeleteObjects: 0.359400 ms)
+Total: 18.057600 ms (FindLiveObjects: 0.290400 ms CreateObjectMapping: 0.074300 ms MarkObjects: 17.304600 ms  DeleteObjects: 0.241800 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1472,7 +1473,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 25 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.087100 ms
+UnloadTime: 0.085500 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1488,14 +1489,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.300 ms
-	Integration:            467.895 ms
+	Deserialize:            0.308 ms
+	Integration:            449.656 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.936 ms
-	Total Operation Time:   469.131 ms
-Unloading 133 unused Assets / (323.6 KB). Loaded Objects now: 6160.
+	Thread Wait Time:       2.420 ms
+	Total Operation Time:   452.384 ms
+Unloading 133 unused Assets / (0.7 MB). Loaded Objects now: 6160.
 Memory consumption went from 0.52 GB to 0.52 GB.
-Total: 19.335100 ms (FindLiveObjects: 0.343500 ms CreateObjectMapping: 0.077200 ms MarkObjects: 18.516300 ms  DeleteObjects: 0.240900 ms)
+Total: 17.430300 ms (FindLiveObjects: 0.306900 ms CreateObjectMapping: 0.071800 ms MarkObjects: 16.689400 ms  DeleteObjects: 0.211800 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1511,7 +1512,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.097800 ms
+UnloadTime: 0.089600 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1527,14 +1528,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.381 ms
-	Integration:            543.493 ms
+	Deserialize:            0.331 ms
+	Integration:            480.798 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.918 ms
-	Total Operation Time:   544.794 ms
-Unloading 11 unused Assets / (65.1 KB). Loaded Objects now: 6160.
-Memory consumption went from 0.51 GB to 0.51 GB.
-Total: 18.812400 ms (FindLiveObjects: 0.338600 ms CreateObjectMapping: 0.081100 ms MarkObjects: 18.153100 ms  DeleteObjects: 0.080700 ms)
+	Thread Wait Time:       0.689 ms
+	Total Operation Time:   481.818 ms
+Unloading 11 unused Assets / (65.3 KB). Loaded Objects now: 6160.
+Memory consumption went from 0.52 GB to 0.52 GB.
+Total: 17.854100 ms (FindLiveObjects: 0.304300 ms CreateObjectMapping: 0.072200 ms MarkObjects: 17.206500 ms  DeleteObjects: 0.104000 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1550,7 +1551,7 @@ Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBoot
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 0.084000 ms
+UnloadTime: 0.081600 ms
 [Shards] Flow: None -> MainMenu
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1566,14 +1567,14 @@ Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstra
 (Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 388)
 
 Loaded scene 'Assets/Generated/Scenes/Main.unity'
-	Deserialize:            0.337 ms
-	Integration:            522.520 ms
+	Deserialize:            0.304 ms
+	Integration:            520.405 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.821 ms
-	Total Operation Time:   523.679 ms
-Unloading 11 unused Assets / (63.8 KB). Loaded Objects now: 6160.
-Memory consumption went from 0.52 GB to 0.51 GB.
-Total: 21.234900 ms (FindLiveObjects: 0.302400 ms CreateObjectMapping: 0.124200 ms MarkObjects: 20.560000 ms  DeleteObjects: 0.088300 ms)
+	Thread Wait Time:       0.600 ms
+	Total Operation Time:   521.310 ms
+Unloading 11 unused Assets / (63.2 KB). Loaded Objects now: 6160.
+Memory consumption went from 0.52 GB to 0.52 GB.
+Total: 19.587800 ms (FindLiveObjects: 0.296700 ms CreateObjectMapping: 0.077100 ms MarkObjects: 18.801500 ms  DeleteObjects: 0.112800 ms)
 
 [Shards] Flow: MainMenu -> None
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1592,16 +1593,16 @@ Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
 Saving results to: C:\Codes\roguelike-game\.worktrees\feat-auto-20261217-a82ec23c\artifacts\unity\playmode-results.xml
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
 Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            0.604 ms
-	Integration:            13.649 ms
+	Deserialize:            0.600 ms
+	Integration:            11.932 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.008 ms
-	Total Operation Time:   14.262 ms
+	Thread Wait Time:       0.010 ms
+	Total Operation Time:   12.543 ms
 Unloading 2 unused Assets / (5.9 KB). Loaded Objects now: 5982.
 Memory consumption went from 0.51 GB to 0.51 GB.
-Total: 22.771800 ms (FindLiveObjects: 0.360700 ms CreateObjectMapping: 0.152700 ms MarkObjects: 21.257300 ms  DeleteObjects: 0.834500 ms)
+Total: 20.814300 ms (FindLiveObjects: 0.302200 ms CreateObjectMapping: 0.069800 ms MarkObjects: 19.686700 ms  DeleteObjects: 0.594400 ms)
 
-Serialization during ExitPlayMode: 0.47 ms / 1.3 KB (read 0.47 ms / 1.3 KB, write 0.00 ms / 0.0 KB)
+Serialization during ExitPlayMode: 0.31 ms / 1.3 KB (read 0.31 ms / 1.3 KB, write 0.00 ms / 0.0 KB)
 Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1620,9 +1621,9 @@ UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
 Unloading 0 unused Assets / (Unknown). Loaded Objects now: 5987.
 Memory consumption went from 0.51 GB to 0.51 GB.
-Total: 14.871900 ms (FindLiveObjects: 0.246400 ms CreateObjectMapping: 0.065800 ms MarkObjects: 14.401500 ms  DeleteObjects: 0.011000 ms)
+Total: 21.192100 ms (FindLiveObjects: 0.401900 ms CreateObjectMapping: 0.157300 ms MarkObjects: 20.463800 ms  DeleteObjects: 0.015200 ms)
 
-Asset Pipeline Refresh (id=7534c5e69866e9b48997be5a1cf06260): Total: 0.233 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=e26f23052ba4bdd40ba525fb89a6cc52): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 DisplayProgressbar: Undo
 Test run completed. Exiting with code 0 (Ok). Run completed.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -1637,11 +1638,11 @@ UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 
 (Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
 
-MonoPathRemapper: Attempts to remap: 28815; Successful remaps: 468
+MonoPathRemapper: Attempts to remap: 28132; Successful remaps: 468
 Serialized file version minimum: 0, current 26
 Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
 Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: '67b3268b86c9a23586cd9b1c6b333343') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=7ecf74e7ab12366893a691f380c0935e DependenciesID=3b30ef81d7014298667ea1317b2dcb50 StaticDependenciesID=69be15c963d0839bfa16f0c62cd860cd 
-Asset Pipeline Refresh (id=e37eea19a824f67479e981832400d780): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=cf8a7793cc5e18b4a82a17db393d3550): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 [Physics::Module] Cleanup current backend.
 [Physics::Module] Id: 0xf2b8ea05
 Input System module state changed to: ShutdownInProgress.
@@ -1656,17 +1657,17 @@ Shut down UDS service system complete
 AcceleratorClientConnectionCallback - disconnected - :0
 Cleanup mono
 CodeReloadManager destroyed
-abort_threads: Failed aborting id: 000000000000310C, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000003D78, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 0000000000008774, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 000000000000732C, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 000000000000310C, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000003D78, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 0000000000008774, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 000000000000732C, mono_thread_manage will ignore it
 
-debugger-agent: Unable to listen on 5084
+debugger-agent: Unable to listen on 5080
 VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
 Checking for leaked weakptr:
   Found no leaked weakptrs.
 [Package Manager] Server process was shutdown
-##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797508218947,"processId":35892,"allocatedMemory":16543397,"memoryLabels":[{"Default":208048},{"Permanent":15524},{"NewDelete":72255},{"Thread":4205560},{"Manager":38973},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":101452},{"Material":132},{"GfxDevice":58552},{"Animation":984},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":467080},{"Input":47064},{"JobScheduler":264},{"TextLib":67894},{"Mono":48},{"MonoCode":192},{"ScriptingNativeRuntime":1314904},{"BaseObject":753584},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":16616},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":582838},{"StaticString":3808},{"Utility":2675990},{"Curl":2676},{"PoolAlloc":2296},{"AI":80},{"TypeTree":475203},{"ScriptManager":12384},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8280},{"CloudService":288},{"WebRequest":584},{"VR":53746},{"SceneManager":640},{"Video":208},{"LazyScriptCache":32},{"Tilemap":16},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":72},{"CoreStats":15784},{"Identifiers":7776},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":115987},{"VersionControl":8},{"Undo":939},{"AssetDatabase":5421377},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":43008},{"Upm":1912},{"UpmDiagnostics":8},{"AssetPackage":120},{"AssetCompliance":160},{"DrivenProperties":72},{"HubClient":784},{"LocalIPC":211},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3077},{"Windowing":456},{"Licensing":840},{"AssetReference":32},{"IPCStream":32}]}
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797511677352,"processId":31800,"allocatedMemory":16431086,"memoryLabels":[{"Default":208368},{"Permanent":15524},{"NewDelete":72255},{"Thread":4205560},{"Manager":38781},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":101452},{"Material":132},{"GfxDevice":58552},{"Animation":984},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":467080},{"Input":47064},{"JobScheduler":264},{"TextLib":74454},{"Mono":48},{"MonoCode":192},{"ScriptingNativeRuntime":1314904},{"BaseObject":753584},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":16616},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":451894},{"StaticString":3808},{"Utility":2675990},{"Curl":2696},{"PoolAlloc":2296},{"AI":80},{"TypeTree":475203},{"ScriptManager":12384},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8280},{"CloudService":288},{"WebRequest":584},{"VR":53746},{"SceneManager":640},{"Video":208},{"LazyScriptCache":32},{"Tilemap":16},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":72},{"CoreStats":15784},{"Identifiers":7776},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":115987},{"VersionControl":8},{"Undo":939},{"AssetDatabase":5421377},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":43008},{"Upm":1912},{"UpmDiagnostics":8},{"AssetPackage":120},{"AssetCompliance":160},{"DrivenProperties":72},{"HubClient":784},{"LocalIPC":260},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3077},{"Windowing":456},{"Licensing":12716},{"AssetReference":32},{"IPCStream":32}]}
