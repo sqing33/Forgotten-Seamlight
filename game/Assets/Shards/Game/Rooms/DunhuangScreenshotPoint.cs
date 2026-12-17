@@ -87,6 +87,9 @@ namespace Shards.Game.Rooms
                 actors.Add(boot.Enemies.Spawn(DunhuangContent.RibbonEnemyId, spawn.Position, agentTypeId));
             }
 
+            // 出入口标记与试玩入口同一套:入口朱砂金梁、出口石青白梁,实拍里可辨。
+            Boot.DunhuangPlaytest.BuildDoorMarkers(room, new List<Material>());
+
             var camera = context.Camera;
             camera.orthographic = false;
             camera.fieldOfView = FieldOfView;

@@ -33,7 +33,7 @@ namespace Shards.Game.Boot
         private IReadOnlyList<string> _templateIds = Array.Empty<string>();
         private int _roomIndex;
         private string _currentId;
-        private readonly List<GameObject> _doorMarkers = new List<GameObject>();
+        private List<GameObject> _doorMarkers = new List<GameObject>();
         private readonly List<Material> _markerMaterials = new List<Material>();
         private float _doorCooldown;
         private bool _entered;
@@ -232,13 +232,20 @@ namespace Shards.Game.Boot
 
         private void BuildDoorMarkers()
         {
-            if (_room == null) return;
+            _doorMarkers = BuildDoorMarkers(_room, _markerMaterials);
+        }
+
+        /// <summary>门位标记:入口朱砂金梁,出口石青白梁。试玩入口与截图点共用;材质记入 ownedMaterials 供离房释放。</summary>
+        public static List<GameObject> BuildDoorMarkers(Room room, List<Material> ownedMaterials)
+        {
+            var markers = new List<GameObject>();
+            if (room == null) return markers;
             Material MarkerMaterial(Color color)
             {
                 var primitive = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 var template = primitive.GetComponent<Renderer>().sharedMaterial;
                 var material = new Material(template) { color = color };
-                _markerMaterials.Add(material);
+                ownedMaterials.Add(material);
                 Destroy(primitive);
                 return material;
             }
@@ -248,7 +255,7 @@ namespace Shards.Game.Boot
             var exitPost = MarkerMaterial(new Color32(66, 104, 156, 255));
             var exitBeam = MarkerMaterial(new Color32(238, 230, 208, 255));
 
-            foreach (var door in _room.Doors)
+            foreach (var door in room.Doors)
             {
                 var inward = door.Inward;
                 var side = Vector3.Cross(inward, Vector3.up).normalized;
@@ -262,7 +269,7 @@ namespace Shards.Game.Boot
                     post.transform.SetPositionAndRotation(door.Position + side * (s * 1.7f) + Vector3.up * 1.7f, rotation);
                     post.transform.localScale = new Vector3(0.35f, 3.4f, 0.35f);
                     post.GetComponent<Renderer>().sharedMaterial = isEntry ? entryPost : exitPost;
-                    _doorMarkers.Add(post);
+                    markers.Add(post);
                 }
                 var beam = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 beam.name = "Dunhuang Door Beam";
@@ -270,8 +277,10 @@ namespace Shards.Game.Boot
                 beam.transform.SetPositionAndRotation(door.Position + Vector3.up * 3.55f, rotation);
                 beam.transform.localScale = new Vector3(4.1f, 0.4f, 0.4f);
                 beam.GetComponent<Renderer>().sharedMaterial = isEntry ? entryBeam : exitBeam;
-                _doorMarkers.Add(beam);
+                markers.Add(beam);
             }
+
+            return markers;
         }
 
         private void DestroyDoorMarkers()
