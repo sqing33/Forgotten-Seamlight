@@ -147,6 +147,7 @@ namespace Shards.Game.Boot
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
+            Shards.Core.Run.CrossingRoute.GlassRoomsEnabled = Options.GlassRoute;
 
             // 先读内容数据:校验不通过就什么都不创建(design.md D4)。
             ContentLoadResult content;
@@ -248,6 +249,7 @@ namespace Shards.Game.Boot
         {
             if (Journey?.Run != null || Flow.Current != FlowStateId.MainMenu) throw new InvalidOperationException();
             Options = LaunchOptions.Parse(args);
+            Shards.Core.Run.CrossingRoute.GlassRoomsEnabled = Options.GlassRoute;
             var options = JourneyPilotOptions.Parse(args);
             if (options != null) gameObject.AddComponent<JourneyPilot>().BeginTest(this, options);
         }

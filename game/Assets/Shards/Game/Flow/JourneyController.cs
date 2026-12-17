@@ -7,6 +7,8 @@ using Shards.Core.Run;
 using Shards.Core.Trading;
 using Shards.Game.Audio;
 using Shards.Game.Boot;
+using Shards.Game.Camp;
+using Shards.Game.Characters;
 using Shards.Game.Combat;
 using Shards.Game.Input;
 using Shards.Game.Player;
@@ -21,6 +23,7 @@ using Shards.Game.UI.Screens;
 using Shards.Game.Views;
 using Shards.Game.Weapons;
 using UnityEngine;
+using UnityEngine.UIElements;
 using Function = Shards.Core.Difficulty.RoomFunction;
 using Object = UnityEngine.Object;
 
@@ -42,17 +45,37 @@ namespace Shards.Game.Flow
         RiftSites _sites;
         PastoralWind _wind;
         InkWorld _ink;
+        PaperCutWorld _paperCut;
         StainedGlassWorld _glass;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
         public int InkStacks => _ink?.Stacks ?? 0;
-        bool _loading, _finished, _disposed, _started, _pendingSettlement;
+        bool _loading, _finished, _disposed, _started, _formalStarted, _pendingSettlement;
+        CampText _campText;
+        CampScreen _camp;
+        CampScene _campScene;
+        CampLoadout _loadout;
+        PracticeSession _practice;
+        bool _inPractice, _campOpen, _practiceSeen;
         int _lastModalFrame = -1;
         double _doorTime;
         float _geometryCheck;
         readonly Collider[] _overlaps = new Collider[12];
         public RunState Run { get; private set; }
+
+        /// <summary>正在进行的练习;不在练习时为空。</summary>
+        public PracticeSession Practice => _practice;
+
+        /// <summary>当前是否处在练习里(练习的局不写存档、不结算)。</summary>
+        public bool InPractice => _inPractice;
+
+        /// <summary>营地界面是否打开着。</summary>
+        public bool IsCampOpen => _campOpen;
+
+        /// <summary>营地专属场景;还没有打开过营地时为空。</summary>
+        public CampScene CampScene => _campScene;
+
         public JourneyTiming Timing { get; private set; }
         public Room Room { get; private set; }
         public PlayerCharacter Player { get; private set; }
@@ -85,7 +108,9 @@ namespace Shards.Game.Flow
             boot.Transitions.ControlHintRequested += OnHint;
             boot.Ui.ModalsChanged += OnModals;
             OpenProfile();
-            ShowMainMenu();
+            // 整合前由启动参数直接进营地;整合后由主菜单与结算界面的入口按钮调用 EnterCamp。
+            if (LaunchOptions.HasFlag(Environment.GetCommandLineArgs(), "-shardsCamp")) EnterCamp();
+            else ShowMainMenu();
         }
 
         void OpenProfile()
@@ -123,6 +148,7 @@ namespace Shards.Game.Flow
 
         void ShowMainMenu(string notice = null)
         {
+            CloseCamp();
             var read = _save.Read;
             bool newRun = false;
             Action resume = null;
@@ -143,7 +169,17 @@ namespace Shards.Game.Flow
                     }
                     else if (checkpoint != null)
                     {
-                        resume = Resume;
+                        if (CanResumeCheckpoint(checkpoint))
+                        {
+                            resume = Resume;
+                        }
+                        else
+                        {
+                            // 配置与断点不匹配时保留原进度，留在主菜单说明，不进入空房间。
+                            notice ??= T("journey.save.unavailable");
+                            resume = RetryOpen;
+                            resumeKey = "journey.save.retry";
+                        }
                     }
                     else newRun = true;
                     break;
@@ -153,9 +189,17 @@ namespace Shards.Game.Flow
                     resumeKey = "journey.save.restore";
                     break;
                 case ProgressStatus.Damaged:
-                    notice ??= T(HasRestorableArchive() ? "journey.save.archive" : "journey.save.damaged");
-                    resume = ShowArchives;
-                    resumeKey = "journey.save.restore";
+                    if (HasRestorableArchive())
+                    {
+                        notice ??= T("journey.save.archive");
+                        resume = ShowArchives;
+                        resumeKey = "journey.save.restore";
+                    }
+                    else
+                    {
+                        // 没有可恢复旧档时不给空对话框；原件保留，只显示说明。
+                        notice ??= T("journey.save.damaged");
+                    }
                     break;
                 case ProgressStatus.Incompatible:
                     notice ??= T("journey.save.future");
@@ -167,7 +211,185 @@ namespace Shards.Game.Flow
                     break;
             }
             _menus.ShowMain(() => Start(false), newRun && _boot.CrossingAvailable ? () => Start(true) : null,
-                resume, notice, resumeKey, newRun, _story != null ? (Action)ShowStoryArchive : null);
+                resume, notice, resumeKey, newRun, _story != null ? (Action)ShowStoryArchive : null,
+                CanUseCamp() ? () => EnterCamp() : null);
+        }
+
+        // ---- 营地:两局之间的入口、练习与出发 ----
+
+        /// <summary>
+        /// 营地入口(J01、C02)。只在两局之间可用;只读档案,不写存档。
+        /// 整合前由启动参数 -shardsCamp、主菜单上的入口或测试调用进入,整合后由主菜单与结算界面的按钮调用。
+        /// </summary>
+        public void EnterCamp(string notice = null)
+        {
+            if (_disposed || Run != null || _inPractice || _boot.Flow.Current != FlowStateId.MainMenu) return;
+            // 主菜单页在输入离开界面模式时自行收起;营地是它的替代页。
+            _boot.Input.SetMode(InputMode.Gameplay);
+            _boot.Input.SetMode(InputMode.Ui);
+            _boot.Ui.CloseAllModals();
+            _menus.HideStory();
+            _campText ??= new CampText(_boot);
+            _campScene ??= new CampScene(_boot);
+            _campScene.Show();
+            _camp ??= new CampScreen
+            {
+                Practice = CampPractice,
+                Depart = CampDepart,
+                Resume = CampResume,
+                Settings = () => _boot.Ui.PushModal(new SettingsScreen(_boot.Settings, _boot.SettingsService)),
+                Back = () =>
+                {
+                    CloseCamp();
+                    ShowMainMenu();
+                },
+                Toggle = CampToggle,
+            };
+            var content = _boot.CrossingContent ?? _boot.Combat.Content;
+            _loadout = CampLoadout.Create(content);
+            _camp.SetCapacity(content.Build.Weapons.CarryLimit, content.Build.Mods.ReserveLimit,
+                content.Build.Relics.CarryLimit, content.Build.Skills.Slots);
+            _campOpen = true;
+            _boot.Ui.PushModal(_camp);
+            RefreshCamp(notice);
+            Debug.Log($"[Shards] Camp open settled={_save.Document?.Profile?.SettledRuns?.Count ?? 0} " +
+                $"checkpoint={_save.Document?.Checkpoint != null} depart={CanDepartFromCamp()}");
+        }
+
+        void CloseCamp()
+        {
+            _campOpen = false;
+            _camp?.Close();
+            _campScene?.Hide();
+        }
+
+        /// <summary>存档可不可以读写:缺档(还没写过)与正常档案都可以,备份、损坏、未知版本和被占用时不行。</summary>
+        bool SaveUsable() => _save.Read != null && !_save.LegacyUpgradeFailed
+            && (_save.Read.Status == ProgressStatus.Ready || _save.Read.Status == ProgressStatus.Missing);
+
+        /// <summary>当前能不能进营地:需要样局内容,以及一份可以读写的存档(或还没有存档)。</summary>
+        bool CanUseCamp() => _boot.CrossingAvailable && SaveUsable();
+
+        /// <summary>当前不能出发的理由键;可以出发时为空。</summary>
+        string DepartBlock()
+        {
+            if (!_boot.CrossingAvailable) return "camp.block.content";
+            if (!SaveUsable()) return "camp.block.save";
+            if (_save.Document?.Checkpoint != null) return "camp.block.checkpoint";
+            if (_loadout == null || !_loadout.IsComplete) return "camp.block.loadout";
+            return null;
+        }
+
+        bool CanDepartFromCamp() => DepartBlock() == null;
+
+        void RefreshCamp(string notice = null, string feedbackKey = null)
+        {
+            if (_camp == null || !_campOpen) return;
+            var checkpoint = _save.Document?.Checkpoint;
+            var block = DepartBlock();
+            string message = feedbackKey != null ? _campText.Format(feedbackKey)
+                : notice ?? (block != null ? _campText.Format(block) : null);
+            _camp.Present(_campText, new CampView
+            {
+                Loadout = _loadout,
+                Last = CampLastRun.From(_save.Document?.Profile, _save.Document?.Profile?.StoryState),
+                CanDepart = block == null,
+                CanResume = checkpoint != null && _boot.CrossingAvailable && SaveUsable() && CanResumeCheckpoint(checkpoint),
+                Notice = message,
+                PracticeSeen = _practiceSeen,
+            });
+        }
+
+        void CampToggle(string id)
+        {
+            if (!_campOpen || _loadout == null) return;
+            var result = _loadout.Toggle(id);
+            RefreshCamp(null, result == LoadoutToggle.Locked ? "camp.loadout.locked" : null);
+        }
+
+        void CampPractice()
+        {
+            if (!_campOpen || Run != null) return;
+            CloseCamp();
+            StartPractice();
+        }
+
+        void CampDepart()
+        {
+            if (!_campOpen || Run != null) return;
+            if (!CanDepartFromCamp())
+            {
+                RefreshCamp();
+                return;
+            }
+
+            CloseCamp();
+            Start(true);
+        }
+
+        void CampResume()
+        {
+            if (!_campOpen || Run != null) return;
+            CloseCamp();
+            Resume();
+        }
+
+        /// <summary>
+        /// 进入练习(J01):无致死风险的田园房间,亲手完成各项操作。
+        /// 练习用自己的临时局与构筑,不写断点、不结算、不记叙事;离开时全部丢弃。
+        /// </summary>
+        void StartPractice()
+        {
+            if (_disposed || Run != null || _inPractice || !_boot.Flow.CanTransition(FlowStateId.RunIntro)) return;
+            _boot.Flow.TransitionTo(FlowStateId.RunIntro);
+            _finished = false;
+            try
+            {
+                _boot.Ui.CloseAllModals();
+                _menus.HideStory();
+                _boot.TimeControl.ResetRun();
+                // 练习始终用单层内容:不碰样局内容,也不续任何断点。
+                _boot.RenewCombat(false);
+                _started = true;
+                _boot.Transitions.BeginRun();
+                _boot.Rendering.Style.ApplyEnvironment(_boot.MainCamera);
+                Player = PlayerFactory.Create(new PlayerDependencies
+                {
+                    Config = _boot.Tuning.Player, Combat = _boot.Combat, Displacement = _boot.Displacement,
+                    Input = _boot.Input, Interactions = _boot.Interactions, View = _boot.Views,
+                }, Vector3.zero, 0f);
+                Run = RunState.Start(_boot.Combat.Content, unchecked((ulong)(Guid.NewGuid().GetHashCode() & int.MaxValue)), Player.Build);
+                _runId = "pc-" + Guid.NewGuid().ToString("N");
+                _checkpoint = null;
+                _savedState = null;
+                _pendingSettlement = false;
+                _inPractice = true;
+                _practiceSeen = true;
+                AttachRun(false);
+                _practice = new PracticeSession(_boot, _campText ??= new CampText(_boot), Run, Player, LeavePractice);
+                Enter(_boot.Layouts.Resolve(Run.CurrentRoom));
+                Debug.Log($"[Shards] Practice start seed={Run.Seed} layout={Run.CurrentRoom.TemplateId}");
+            }
+            catch (Exception error) { Fail(error); }
+        }
+
+        /// <summary>离开练习:只回收场景,不做结算、不写存档,然后回营地。</summary>
+        void LeavePractice()
+        {
+            if (!_inPractice) return;
+            _inPractice = false;
+            _practice?.Dispose();
+            _practice = null;
+            Retire();
+            Run = null;
+            _runId = null;
+            _checkpoint = null;
+            _savedState = null;
+            if (_boot.Flow.CanTransition(FlowStateId.MainMenu))
+            {
+                _boot.Flow.TransitionTo(FlowStateId.MainMenu);
+                EnterCamp();
+            }
         }
 
         bool HasRestorableArchive()
@@ -175,6 +397,31 @@ namespace Shards.Game.Flow
             foreach (var archive in _save.ListArchives())
                 if (archive.CanRestore) return true;
             return false;
+        }
+
+        /// <summary>恢复前先核对样局内容与断点房间布局均可解析；缺配置时保留原进度，不进入空场景。</summary>
+        bool CanResumeCheckpoint(CrossingCheckpoint checkpoint)
+        {
+            if (checkpoint == null || !_boot.CrossingAvailable) return false;
+            if (checkpoint.History == null || checkpoint.History.Count == 0) return false;
+            try
+            {
+                for (int i = 0; i < checkpoint.History.Count; i++) _boot.Layouts.Resolve(checkpoint.History[i]);
+                if (checkpoint.Doors != null)
+                    for (int i = 0; i < checkpoint.Doors.Count; i++) _boot.Layouts.Resolve(checkpoint.Doors[i]);
+                if (checkpoint.DoorHistory != null)
+                    for (int i = 0; i < checkpoint.DoorHistory.Count; i++)
+                    {
+                        var route = checkpoint.DoorHistory[i];
+                        if (route == null) continue;
+                        for (int j = 0; j < route.Count; j++) _boot.Layouts.Resolve(route[j]);
+                    }
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
         }
 
         void RetryOpen()
@@ -229,9 +476,11 @@ namespace Shards.Game.Flow
                 _menus.HideStory();
                 _boot.TimeControl.ResetRun();
                 if (_started || crossing) _boot.RenewCombat(crossing);
-                var seed = !_started && _boot.Options.Seed.HasValue ? unchecked((ulong)_boot.Options.Seed.Value)
+                // 练习不占用启动种子:第一次正式局仍然用 -shardsSeed 指定的种子。
+                var seed = !_formalStarted && _boot.Options.Seed.HasValue ? unchecked((ulong)_boot.Options.Seed.Value)
                     : unchecked((ulong)(Guid.NewGuid().GetHashCode() & int.MaxValue));
                 _started = true;
+                _formalStarted = true;
                 _boot.Transitions.BeginRun();
                 _boot.Rendering.Style.ApplyEnvironment(_boot.MainCamera);
                 Player = PlayerFactory.Create(new PlayerDependencies
@@ -265,11 +514,29 @@ namespace Shards.Game.Flow
 
         void Resume()
         {
-            if (_disposed || !_boot.CrossingAvailable || !_boot.Flow.CanTransition(FlowStateId.RunIntro)) return;
+            if (_disposed) return;
+            if (!_boot.Flow.CanTransition(FlowStateId.RunIntro) || !_boot.CrossingAvailable)
+            {
+                ShowMainMenu(T("journey.save.unavailable"));
+                return;
+            }
             var read = _save.Read;
-            if (read == null || read.Status != ProgressStatus.Ready || _save.LegacyUpgradeFailed) return;
+            if (read == null || read.Status != ProgressStatus.Ready || _save.LegacyUpgradeFailed)
+            {
+                ShowMainMenu(T("journey.save.unavailable"));
+                return;
+            }
             var checkpoint = _save.Document?.Checkpoint;
-            if (checkpoint == null) return;
+            if (checkpoint == null)
+            {
+                ShowMainMenu();
+                return;
+            }
+            if (!CanResumeCheckpoint(checkpoint))
+            {
+                ShowMainMenu(T("journey.save.unavailable"));
+                return;
+            }
             _boot.Flow.TransitionTo(FlowStateId.RunIntro);
             _finished = false;
             try
@@ -279,6 +546,7 @@ namespace Shards.Game.Flow
                 _boot.TimeControl.ResetRun();
                 _boot.RenewCombat(true);
                 _started = true;
+                _formalStarted = true;
                 _boot.Transitions.BeginRun();
                 _boot.Rendering.Style.ApplyEnvironment(_boot.MainCamera);
                 Player = PlayerFactory.Create(new PlayerDependencies
@@ -301,7 +569,19 @@ namespace Shards.Game.Flow
                 ObserveStory();
                 Enter(_boot.Layouts.Resolve(Run.CurrentRoom));
             }
-            catch (Exception error) { Fail(error); }
+            catch (Exception error)
+            {
+                // 恢复失败时清掉半成品并回到主菜单，保留原进度，不留下空场景。
+                Debug.LogWarning($"[Shards] 恢复断点失败，原进度保持不变: {error.Message}");
+                Retire();
+                Run = null;
+                if (_boot.Flow.CanTransition(FlowStateId.MainMenu))
+                {
+                    _boot.Flow.TransitionTo(FlowStateId.MainMenu);
+                    ShowMainMenu(T("journey.save.unavailable"));
+                }
+                else Fail(error);
+            }
         }
 
         void AttachRun(bool crossing, TradeLedger restored = null)
@@ -363,7 +643,8 @@ namespace Shards.Game.Flow
 
         void ObserveStory()
         {
-            if (_story == null) return;
+            // 练习与正式进度隔离:练习里的任何观察都不进叙事记录。
+            if (_inPractice || _story == null) return;
             if (Run != null)
             {
                 try { _story.Observe(StorySnapshotMapper.FromRun(Run)); }
@@ -374,7 +655,8 @@ namespace Shards.Game.Flow
 
         void PersistStory()
         {
-            if (_story == null) return;
+            // 练习与正式进度隔离:练习期间不写存档。
+            if (_inPractice || _story == null) return;
             string state = _story.ExportState();
             try
             {
@@ -478,6 +760,7 @@ namespace Shards.Game.Flow
                     _sites = new RiftSites(_boot, Room);
                     _boot.Enemies.BindRoom(Room);
                     if (plan.WorldId == "world.ink") _ink = new InkWorld(_boot, Room);
+                    else if (plan.WorldId == "world.papercut") _paperCut = new PaperCutWorld(_boot, Room);
                     else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
                     else
                     {
@@ -500,7 +783,8 @@ namespace Shards.Game.Flow
 
         void SaveCheckpoint()
         {
-            if (Run == null || !Run.IsCrossing || Run.IsEnded) return;
+            // 练习与正式进度隔离:练习期间不写断点。
+            if (_inPractice || Run == null || !Run.IsCrossing || Run.IsEnded) return;
             string key = StateKey();
             try
             {
@@ -525,7 +809,7 @@ namespace Shards.Game.Flow
 
         void SaveIfStateChanged()
         {
-            if (Run == null || !Run.IsCrossing || Run.IsEnded || Run.Phase != RunPhase.RoomCleared) return;
+            if (_inPractice || Run == null || !Run.IsCrossing || Run.IsEnded || Run.Phase != RunPhase.RoomCleared) return;
             if (StateKey() == _savedState) return;
             SaveCheckpoint();
         }
@@ -566,13 +850,17 @@ namespace Shards.Game.Flow
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var ruleKey = plan.WorldId + ".rule.name";
-            var rule = _boot.Localizer.HasKey(ruleKey)
-                ? _boot.Localizer.Get(ruleKey)
-                : _ink == null ? _boot.Localizer.Get("journey.field.rule") : _boot.Localizer.Get("crossing.ink");
-            if (_glass != null) rule += "\n" + _boot.Localizer.Get("crossing.glass");
+            var rule = _boot.Localizer.Get(plan.WorldId == "world.papercut"
+                ? "journey.field.rule.papercut"
+                : _ink == null ? "journey.field.rule" : "crossing.ink");
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
+            // 既有世界横幅文案保持 main 原样;新增世界按 WorldId 取规则键,带 HasKey 兜底。
+            var ruleKey = plan.WorldId + ".rule.name";
+            if (plan.WorldId != "world.pastoral" && plan.WorldId != "world.ink" && plan.WorldId != "world.papercut"
+                && _boot.Localizer.HasKey(ruleKey))
+                rule = _boot.Localizer.Get(ruleKey);
+            if (_glass != null) rule += "\n" + _boot.Localizer.Get("crossing.glass");
             _menus.Banner(rule, 3.5f);
             RuleShown?.Invoke(plan);
             _boot.Flow.TransitionTo(FlowStateId.RoomSealEntrance);
@@ -581,6 +869,17 @@ namespace Shards.Game.Flow
             Player.Interactor.enabled = true;
             _boot.Input.SetMode(InputMode.Gameplay);
             _loading = false;
+            if (_inPractice)
+            {
+                // 练习不开正式的门、摊位和叙事:只摆靶子、练习武器、出口裂隙和步骤面板。
+                _boot.Flow.TransitionTo(FlowStateId.DoorChoice);
+                _practice?.GrantControl(Room, _sites, _hud);
+                _menus.Banner(_campText.Format("camp.practice.lore"), 8f);
+                Debug.Log($"[Shards] Practice control room={plan.RoomIndex} mode={Room.ViewMode} targets={_practice?.Targets.Count ?? 0}");
+                ControlGranted?.Invoke(plan);
+                return;
+            }
+
             ObserveStory();
             if (plan.HasEnemies && Run.Phase == RunPhase.RoomCleared)
             {
@@ -798,13 +1097,27 @@ namespace Shards.Game.Flow
         internal void ReadInput()
         {
             if (!Live || _boot.Ui.IsModalOpen || Time.frameCount == _lastModalFrame) return;
+            if (_inPractice)
+            {
+                // 练习只有暂停与跳过:没有放弃本局、保存退出和构筑面板。
+                if (_boot.Input.Pause.WasPressedThisFrame())
+                {
+                    try { _practice?.OpenPause(); }
+                    catch (Exception error) { Fail(error); }
+                }
+
+                return;
+            }
+
             if (_boot.Input.Pause.WasPressedThisFrame() || (_loading && _boot.Input.UiMap.FindAction(InputNames.Ui.Cancel).WasPressedThisFrame())) Pause();
             else if (!_loading && _boot.Input.BuildPanel.WasPressedThisFrame()) _loot.OpenBuild();
         }
 
         internal void FocusLost()
         {
-            if (Live && !_boot.TimeControl.IsPaused) Pause();
+            if (!Live || _boot.TimeControl.IsPaused) return;
+            if (_inPractice) _practice?.OpenPause();
+            else Pause();
         }
 
         void Pause()
@@ -867,9 +1180,19 @@ namespace Shards.Game.Flow
         // 在战斗和所有死亡订阅完成后才检查全灭。末击同帧归零优先判负，延迟爆裂由波次等待。
         internal void Tick(float dt)
         {
-            if (_disposed || _finished || Run == null) return;
+            if (_disposed) return;
+            if (_campOpen) _campScene?.Tick(Time.unscaledDeltaTime);
+            if (_finished || Run == null) return;
             try
             {
+                if (_inPractice && Run.IsEnded)
+                {
+                    // 练习保护之下不应出现;真出现了也只离开练习,不做结算。
+                    Debug.LogWarning("[Shards] 练习中出现了结束状态,直接离开练习。");
+                    LeavePractice();
+                    return;
+                }
+
                 if (!Run.IsEnded && Player.IsDead) Run.PlayerDied();
                 if (Run.IsEnded) { Finish(); return; }
                 SaveIfStateChanged();
@@ -880,10 +1203,15 @@ namespace Shards.Game.Flow
                 CheckBoundary(dt);
                 _wind?.Tick(dt);
                 _ink?.Tick(dt);
+                _paperCut?.Tick(dt);
                 _glass?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
-                if (Live) _hud.Refresh(Run, _wind?.Direction ?? Vector3.zero, _wind?.Forecast ?? Vector3.zero, _wind?.WarningSeconds ?? 0f, InkStacks);
+                if (Live)
+                {
+                    _hud.Refresh(Run, _wind?.Direction ?? Vector3.zero, _wind?.Forecast ?? Vector3.zero, _wind?.WarningSeconds ?? 0f, InkStacks);
+                    _practice?.Tick(dt);
+                }
             }
             catch (Exception error) { Fail(error); }
         }
@@ -902,7 +1230,9 @@ namespace Shards.Game.Flow
                 if (!stuck) return;
             }
             Player.Teleport(Room.NearestValidPosition(point));
-            Player.Unit.SetHealth(Mathf.Max(Mathf.Min(1f, Player.Health), Player.Health - _boot.Tuning.Rooms.RecoveryDamage));
+            // 练习里送回合法位置不扣血:练习没有致死风险。
+            if (!_inPractice)
+                Player.Unit.SetHealth(Mathf.Max(Mathf.Min(1f, Player.Health), Player.Health - _boot.Tuning.Rooms.RecoveryDamage));
         }
 
         void ReleaseRoom()
@@ -914,6 +1244,8 @@ namespace Shards.Game.Flow
             _sites = null;
             _ink?.Dispose();
             _ink = null;
+            _paperCut?.Dispose();
+            _paperCut = null;
             _glass?.Dispose();
             _glass = null;
             if (_wind != null)
@@ -942,6 +1274,8 @@ namespace Shards.Game.Flow
             _market = null;
             _menus.HideStory();
             _shownCueId = null;
+            // 清场关页也会触发 ModalsChanged，先解除局内音效订阅，避免退出时向已停用的音源播放点击音。
+            _audio?.Dispose();
             _boot.Ui.CloseAllModals();
             _boot.Input.SetMode(InputMode.Ui);
             if (_loot != null)
@@ -955,7 +1289,6 @@ namespace Shards.Game.Flow
             Run?.Build.LeaveRoom();
             _hud?.Dispose();
             _hud = null;
-            _audio?.Dispose();
             _audio = null;
             if (!_disposed) _menuAudio ??= JourneyAudio.BindMenus(_boot);
             _boot.Views.Exit();
@@ -971,6 +1304,13 @@ namespace Shards.Game.Flow
 
         void Finish()
         {
+            // 练习没有结算:真走到了结束状态也只离开练习。
+            if (_inPractice)
+            {
+                LeavePractice();
+                return;
+            }
+
             Timing.Finish(Run);
             ObserveStory();
             if (_runId != null)
@@ -991,29 +1331,57 @@ namespace Shards.Game.Flow
             Debug.Log($"[Shards] Result {Run.Outcome} seed={Run.Seed} rooms={Run.RoomsReached} kills={Run.Kills} elapsed={Run.ElapsedSeconds:0.0}");
             Retire();
             _boot.Flow.TransitionTo(FlowStateId.Results);
-            _menus.ShowResult(result, () => Start(Run.IsCrossing), Menu, Run.IsCrossing);
+            _menus.ShowResult(result, () => Start(Run.IsCrossing), Menu, Run.IsCrossing,
+                Run.IsCrossing && CanUseCamp() ? ToCamp : null);
             ResultShown?.Invoke(result);
+            PresentStoryCues();
+        }
+
+        void RetrySettlement()
+        {
+            if (!_pendingSettlement || Run == null) return;
+            try
+            {
+                var settled = _save.SaveSettled(_runId, Run.Outcome, _story?.ExportState());
+                _pendingSettlement = settled != ProgressWrite.Saved;
+            }
+            catch (Exception error)
+            {
+                _pendingSettlement = true;
+                Debug.LogWarning($"[Shards] 结算重试失败: {error.Message}");
+            }
+        }
+
+        void GreetCamp()
+        {
+            if (_story == null || !_story.IsRunEnded) return;
+            try { _story.VisitCamp(); }
+            catch (Exception error) { Debug.LogWarning($"[Shards] 营地迎接失败: {error.Message}"); }
+            PersistStory();
+        }
+
+        void ToCamp()
+        {
+            if (_boot.Flow.Current != FlowStateId.Results) return;
+            RetrySettlement();
+            GreetCamp();
+            Run = null;
+            _boot.Flow.TransitionTo(FlowStateId.MainMenu);
+            EnterCamp();
             PresentStoryCues();
         }
 
         void Menu()
         {
+            if (_inPractice)
+            {
+                LeavePractice();
+                return;
+            }
+
             if (_boot.Flow.Current != FlowStateId.Results) return;
-            if (_story != null && _story.IsRunEnded)
-            {
-                try { _story.VisitCamp(); }
-                catch (Exception error) { Debug.LogWarning($"[Shards] 营地迎接失败: {error.Message}"); }
-                PersistStory();
-            }
-            if (_pendingSettlement && Run != null)
-            {
-                try
-                {
-                    var settled = _save.SaveSettled(_runId, Run.Outcome, _story?.ExportState());
-                    _pendingSettlement = settled != ProgressWrite.Saved;
-                }
-                catch (Exception error) { Debug.LogWarning($"[Shards] 结算重试失败: {error.Message}"); }
-            }
+            RetrySettlement();
+            GreetCamp();
             Run = null;
             _boot.Flow.TransitionTo(FlowStateId.MainMenu);
             ShowMainMenu();
@@ -1024,6 +1392,16 @@ namespace Shards.Game.Flow
         {
             Debug.LogError($"[Shards] {Run?.CurrentRoom}: {error}");
             if (!_finished) Retire();
+            if (_inPractice)
+            {
+                // 练习出错只回收练习:不结算、不写存档。
+                _inPractice = false;
+                _practice?.Dispose();
+                _practice = null;
+                Run = null;
+                _runId = null;
+            }
+
             if (_boot.Flow.CanTransition(FlowStateId.Results)) _boot.Flow.TransitionTo(FlowStateId.Results);
             _menus.Fatal(_boot.Localizer.Get("journey.field.failed") + "\n" + Run?.CurrentRoom?.TemplateId, Menu);
         }
@@ -1035,6 +1413,10 @@ namespace Shards.Game.Flow
             _boot.Ui.ModalsChanged -= OnModals;
             _boot.Transitions.ControlHintRequested -= OnHint;
             if (!_finished && Run != null) Retire();
+            _practice?.Dispose();
+            _practice = null;
+            _camp?.Close();
+            _campScene?.Dispose();
             _menuAudio?.Dispose();
             _menus.Dispose();
         }

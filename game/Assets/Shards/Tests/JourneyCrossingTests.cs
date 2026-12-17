@@ -478,6 +478,43 @@ namespace Shards.Tests
             Assert.That(payload["checkpoint"].Type, Is.EqualTo(JTokenType.Null));
         }
 
+        /// <summary>开关开启后,回放驾驶沿基线门序走到第二层第一战斗位,经 JourneyController 实际进入玻璃房并完成房间规则。</summary>
+        [UnityTest, Timeout(3600000)]
+        public IEnumerator GlassRoute_JourneyController_EntersGlassRoomAndCompletesRoomRule()
+        {
+            CrossingRoute.GlassRoomsEnabled = true;
+            try
+            {
+                string dir = SubDir("glass-route");
+                yield return StartSession(dir);
+                _game.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "crossing", "-shardsPilotDir", "unused",
+                    "-shardsGod", "-shardsGlassRoute", "-shardsDoors", "0,0,0,0,0,0,0,0,0,0", "-shardsTimeout", "3600" });
+                var pilot = _game.GetComponent<JourneyPilot>();
+                Assert.That(pilot, Is.Not.Null, "未创建回放驾驶器。");
+                int frames = 0;
+                while (frames++ < 150000 && !pilot.Finished
+                    && !(_game.Journey.Run != null && _game.Journey.Run.CurrentRoom.RoomIndex == 10 && _game.Journey.InControl))
+                {
+                    yield return null;
+                    UiInputPump.Pump();
+                }
+                Assert.That(pilot.Finished, Is.False, "Pilot 提前结束: " + pilot.Diagnostic);
+                var run = _game.Journey.Run;
+                Assert.That(run != null && run.CurrentRoom.RoomIndex == 10 && _game.Journey.InControl, Is.True,
+                    "未到达玻璃房。 " + pilot.Diagnostic);
+                Assert.That(run.CurrentRoom.WorldId, Is.EqualTo("world.stainedglass"));
+                Assert.That(run.CurrentRoom.TemplateId, Is.EqualTo("glass.ots.combat.rose-nave"));
+                // 房间规则完成:规则键可解析,且玻璃布景真实挂载(场景信号而非数据字段)。
+                Assert.That(_game.Ui.Text.Localizer.HasKey("world.stainedglass.rule.name"), Is.True);
+                Assert.That(UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                    .Any(t => t.name == "Stained Glass Scenery"), Is.True, "玻璃布景未挂载。");
+            }
+            finally
+            {
+                CrossingRoute.GlassRoomsEnabled = false;
+            }
+        }
+
         [UnityTest, Timeout(3600000)]
         public IEnumerator Crossing_CoinStallTradeWitnessAndRedraw_PersistThroughController()
         {

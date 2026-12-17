@@ -30,7 +30,7 @@ namespace Shards.Game.UI.Screens
         }
 
         public void ShowMain(Action start, Action crossing = null, Action resume = null, string notice = null,
-            string resumeKey = null, bool newRunEnabled = true, Action archive = null)
+            string resumeKey = null, bool newRunEnabled = true, Action archive = null, Action camp = null)
         {
             ClearPages();
             if (_boot.Input.Mode != InputMode.Ui)
@@ -78,6 +78,12 @@ namespace Shards.Game.UI.Screens
                 if (archive == null) storyButton.style.display = DisplayStyle.None;
                 else _main.Click("main-story", archive);
             }
+            var campButton = _main.Root.Q<Button>("main-camp");
+            if (campButton != null)
+            {
+                if (camp == null) campButton.style.display = DisplayStyle.None;
+                else _main.Click("main-camp", camp, close: true);
+            }
             _main.Click("main-settings", Settings);
             _main.Click("main-exit", () => AppExit.Quit(0));
         }
@@ -106,10 +112,13 @@ namespace Shards.Game.UI.Screens
 
             var page = Push(new Page("JourneyPause"));
             _pause = page;
-            Ui.Text.Set(page.Root.Q<Label>("pause-world"), "journey.world", WorldNames());
+            // 同一层可能跨世界，暂停页和规则页共用当前房间的世界定义。
+            var world = _boot.Combat.Content.Worlds.Get(_boot.Journey?.Run?.CurrentRoom?.WorldId ?? "world.pastoral");
+            Ui.Text.Set(page.Root.Q<Label>("pause-world"), "journey.world", WorldNames(world));
+            Ui.Text.Set(page.Root.Q<Label>("pause-rule"), world.RuleDescKey);
             page.Click("pause-resume", page.Close);
             page.Click("pause-build", openBuild);
-            page.Click("pause-rules", Rules);
+            page.Click("pause-rules", () => Rules(world));
             page.Click("pause-controls", Controls);
             var storyButton = page.Root.Q<Button>("pause-story");
             if (storyButton != null)
@@ -251,19 +260,23 @@ namespace Shards.Game.UI.Screens
 
         private void Settings() => Push(new SettingsScreen(_boot.Settings, _boot.SettingsService));
 
-        // P1 只有田园世界。标题与说明使用正式数据表中的同一组键。
-        private LocArgs WorldNames() => new LocArgs
+        private LocArgs WorldNames(WorldDef world) => new LocArgs
         {
-            { "world", _boot.Localizer.Get("world.pastoral.name") },
-            { "rule", _boot.Localizer.Get("world.pastoral.rule.name") },
+            { "world", _boot.Localizer.Get(world.NameKey) },
+            { "rule", _boot.Localizer.Get(world.RuleNameKey) },
         };
 
-        private void Rules()
+        private void Rules(WorldDef world)
         {
             var page = Dialog("journey.pause.rules");
-            page.Line(Ui.Text.Format("journey.world", WorldNames()), "journey-accent");
-            page.Line(Ui.Text.Format("world.pastoral.rule.desc"));
-            page.Line(Ui.Text.Format("journey.rules.tip"), UiTheme.TextDimClass);
+            page.Line(Ui.Text.Format("journey.world", WorldNames(world)), "journey-accent");
+            page.Line(Ui.Text.Format(world.RuleDescKey));
+            if (world.Id == "world.pastoral")
+                page.Line(Ui.Text.Format("journey.rules.tip"), UiTheme.TextDimClass);
+            else if (world.Id == "world.ink")
+                page.Line(Ui.Text.Format("crossing.ink"), UiTheme.TextDimClass);
+            else if (world.Id == "world.papercut")
+                page.Line(Ui.Text.Format("journey.field.rule.papercut"), UiTheme.TextDimClass);
         }
 
         private string ModeHint(ViewModeProfile profile, bool first)
@@ -321,13 +334,17 @@ namespace Shards.Game.UI.Screens
             }));
         }
 
-        public void ShowResult(RunResult result, Action restart, Action menu, bool crossing = false)
+        public void ShowResult(RunResult result, Action restart, Action menu, bool crossing = false, Action camp = null)
         {
             ClearPages();
             var page = Push(new Page("JourneyResults", cancelable: false));
             JourneyResults.Populate(page.Root, Ui.Text, result, crossing);
             page.Click("results-again", restart, close: true);
             page.Click("results-menu", menu, close: true);
+            var campButton = page.Root.Q<Button>("results-camp");
+            if (campButton == null) return;
+            if (camp == null) campButton.style.display = DisplayStyle.None;
+            else page.Click("results-camp", camp, close: true);
         }
 
         public void Fatal(string message, Action menu)

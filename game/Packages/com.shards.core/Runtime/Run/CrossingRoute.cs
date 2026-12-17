@@ -9,9 +9,12 @@ using Shards.Core.Randomness;
 namespace Shards.Core.Run
 {
     /// <summary>两层样局。保留教学顺序和左右门的收益，只在获准的双图之间换布局。</summary>
-    internal static class CrossingRoute
+    public static class CrossingRoute
     {
         internal const int LastLayer = 2;
+
+        /// <summary>玻璃房开关:默认关闭保持田园→水墨基线组成;开启后六个登记房位换为彩色玻璃房。</summary>
+        public static bool GlassRoomsEnabled;
         internal const string Ink = "world.ink";
         internal const string Glass = "world.stainedglass";
         private const string Pastoral = "world.pastoral";
@@ -60,6 +63,19 @@ namespace Shards.Core.Run
             Require(Lane, ViewMode.FirstPerson, RoomFunction.Combat);
             Require(Rest, ViewMode.OverShoulder, RoomFunction.Rest);
             Require(Boss, ViewMode.OverShoulder, RoomFunction.Boss);
+            // 玻璃世界存在时严格校验三视角与哨兵;世界缺失由 BindCrossing 的房间登记 fail-fast 兜底。
+            if (content.Worlds.Contains(Glass))
+            {
+                var glass = content.Worlds.Get(Glass);
+                if (!glass.Allows(ViewMode.OverShoulder) || !glass.Allows(ViewMode.FirstPerson) || !glass.Allows(ViewMode.TopDown2D))
+                    throw new InvalidOperationException("样局世界表缺少 world.stainedglass 的三视角授权。");
+                if (!content.Enemies.Contains("enemy.prism_sentinel"))
+                    throw new InvalidOperationException("样局敌人表缺少棱镜哨兵定义。");
+                var sentinel = content.Enemies.Get("enemy.prism_sentinel");
+                if (!sentinel.AppearsIn(Glass, ViewMode.OverShoulder) || !sentinel.AppearsIn(Glass, ViewMode.FirstPerson)
+                    || !sentinel.AppearsIn(Glass, ViewMode.TopDown2D))
+                    throw new InvalidOperationException("棱镜哨兵缺少彩色玻璃三视角的出现配置。");
+            }
             CrossingEncounters.Validate(content);
 
             // 最多领取 3 + 2 + 3 个加成。即使先升满最便宜的几项，最后一次仍须有三项可选。
@@ -169,27 +185,28 @@ namespace Shards.Core.Run
                 case (1, 7): Add(Rest, RewardCategory.None, RoomFunction.Rest); break;
                 case (1, 8): Add(Boss, RewardCategory.Boon, RoomFunction.Boss); break;
                 case (2, 0): Add(Cloth, RewardCategory.None, RoomFunction.Start); break;
-                case (2, 1): Add(Alternate(Bay, RoseNave), RewardCategory.Mod); break;
+                case (2, 1): Add(GlassRoomsEnabled ? RoseNave : Bay, RewardCategory.Mod); break;
                 case (2, 2):
                     Add(Hay, RewardCategory.None);
-                    Add(Alternate(Yard, Lattice), RewardCategory.Heal);
+                    Add(GlassRoomsEnabled ? Lattice : Yard, RewardCategory.Heal);
+                    if (GlassRoomsEnabled) Add(Fountain, RewardCategory.None);
                     break;
                 case (2, 3):
-                    Add(Alternate(Gallery, Choir), RewardCategory.Relic);
+                    Add(GlassRoomsEnabled ? Choir : Gallery, RewardCategory.Relic);
                     Add(Ferry, RewardCategory.Boon);
                     break;
                 case (2, 4):
                     Add(Bridge, RewardCategory.Mod);
                     if (context.InkStallAllowed) Add(Stall, RewardCategory.None, RoomFunction.Event);
-                    else Add(Alternate(Lane, Fountain), RewardCategory.Heal);
+                    else Add(Lane, RewardCategory.Heal);
                     break;
                 case (2, 5):
-                    Add(Alternate(Bay, Triforium), RewardCategory.Boon);
+                    Add(GlassRoomsEnabled ? Triforium : Bay, RewardCategory.Boon);
                     Add(Bay, RewardCategory.Relic, RoomFunction.Elite);
                     Add(Market, RewardCategory.None, RoomFunction.Shop);
                     break;
                 case (2, 6):
-                    Add(Alternate(Ferry, Lantern), RewardCategory.Heal);
+                    Add(GlassRoomsEnabled ? Lantern : Ferry, RewardCategory.Heal);
                     Add(Gallery, RewardCategory.Mod);
                     break;
                 case (2, 7): Add(Well, RewardCategory.None, RoomFunction.Rest); break;
