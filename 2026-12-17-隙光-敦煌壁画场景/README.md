@@ -5,8 +5,10 @@ game/Assets/StreamingAssets/Dunhuang/，不触共享注册入口；共用接线�
 
 返工提交（第一轮六条意见）：f3bbb82 提亮 / 5662d0d 目录接线与离房还原 / fb9ce83 接线文本对齐 /
 e12ce22 测试与截图点。第二轮返工（本轮核验六条意见）：f014609 Skybox 清屏 / e3a28b9 共享数据根与
-Remove 回退 / f307d74 横幅与菜单回退 / fe12293 RoomExit 断言 / 本说明随 docs 提交入库。
-更早提交：ae21b6d(data) / 93b38da(rooms) / 8857aaa(tests) / 0f0b8b2(docs) / 9acef53(第一轮 docs)。
+Remove 回退 / f307d74 横幅与菜单回退 / fe12293 RoomExit 断言。第三轮返工：292b1eb 既有世界横幅
+不变与 pause-rule 按世界覆写 / 167a543 出现点断言限战斗与首领房 / 本说明随 docs 提交入库(含提交后
+复跑的结果 xml)。更早提交：ae21b6d(data) / 93b38da(rooms) / 8857aaa(tests) / 0f0b8b2(docs) /
+9acef53(第一轮 docs) / faf4e73(第二轮 docs)。
 
 ## 进入方式（可玩性入口）
 
@@ -28,7 +30,9 @@ W20 允许集 SHBP 中当前仅 OverTheShoulder 已实现，故只开 overShould
 
 - tools/unity.ps1 compile：退出码 0。
 - PlayMode 定向（-testFilter Dunhuang -assemblyNames Shards.Tests）：11/11 通过，
-  结果存 验证/playmode-results-dunhuang-11of11.xml。用例覆盖：
+  结果存 验证/playmode-results-dunhuang-11of11.xml（该 xml 为第三轮代码提交 292b1eb / 167a543
+  之后在最终代码上复跑，用例 start-time 晚于全部代码提交；此前几轮 xml 曾早于代码提交，已修正）。
+  用例覆盖：
   包内 ≥2 张 OTS 战斗图、六张图数据级校验、三图结构签名互异、飘带灵定义与 worlds.json 键、
   跳跃抬高与滑翔封顶下落、玩家/滑翔飘带灵空中加成与离房还原、离房无场景残留（装饰/天空/事件订阅/敌人定义）、
   六张图实建 + RoomValidator 空 + 出生点/出现点/出口断言、试玩入口实进房 + 8 出现点全出怪 + 收尾清空、
@@ -60,12 +64,20 @@ W20 允许集 SHBP 中当前仅 OverTheShoulder 已实现，故只开 overShould
 Skybox 并离房还原；GrantControl 按 plan.WorldId 取规则键（田园保持原文案、缺键退旧兜底）；JourneyMenus
 SafeWorld 对缺失 id 回退田园。整合仍需落以下六处（共享数据根与入口，均给文本）：
 
-1. 目录登记（共享数据根成套）：StreamingAssets/Dunhuang/rooms/ 六张布局拷入 Data/rooms/，index.json
-   加六个 id；room_templates.json 加六条计划定义（room.dunhuang.start / .rest / .boss / .combat.a /
-   .combat.b / .combat.c，world=world.dunhuang、viewMode=overShoulder，functions 按 start / rest / boss /
-   combat-elite-hard）；worlds.json 加 world.dunhuang（nameKey / ruleNameKey / ruleDescKey 指向
-   world.dunhuang.*，viewModes ["overShoulder"]）；PlanLayouts.Bindings() 加六条绑定
-   （room.dunhuang.start→dunhuang.ots.start.gate-hall 等同名映射）。
+1. 目录登记（共享数据根成套）：StreamingAssets/Dunhuang/rooms/ 五张布局拷入 Data/rooms/
+   （start.gate-hall / rest.niche-hermitage / combat.niche-court / combat.ribbon-corridor /
+   combat.cloud-terrace；boss.star-court 不拷），index.json 加对应五个 id；room_templates.json
+   加五条计划定义且每条带 nameKey：room.dunhuang.start（nameKey room.dunhuang.start.name，
+   functions ["start"]）/ .rest（.rest.name，["rest"]）/ .combat.a / .combat.b / .combat.c
+   （.combat.a.name 等，["combat","elite","hard"]），均 world=world.dunhuang、viewMode=overShoulder；
+   不登记 room.dunhuang.boss——RunDataRules 要求含 Boss 模板的类别恰好有一个可出现的 Boss 敌人，
+   包内只有非 Boss 的 enemy.dunhuang_ribbon，登记 boss 模板会在启动校验抛 ContentValidationException；
+   boss 布局 star-court 留在内容包内供试玩入口直进。worlds.json 加 world.dunhuang（nameKey /
+   ruleNameKey / ruleDescKey 指向 world.dunhuang.*，viewModes ["overShoulder"]）；
+   PlanLayouts.Bindings() 加五条绑定（room.dunhuang.start→dunhuang.ots.start.gate-hall 等同名映射）。
+   行号注记：与 main 合并后 JourneyController 的 GrantControl、JourneyMenus 的 Pause/Rules 行号会
+   漂移，落文本前按方法名重定位；JourneyMenus.Pause 保持 main 的签名形状，世界编号走可选参数，
+   pause-rule 标签由代码按当前世界覆写（UXML 静态 loc 只是默认值）。
 2. JourneyController.cs（约 479 行 world.ink 分支处）世界实例接线：
    - 字段：private DunhuangWorld _dunhuang;
    - 进入：else if (plan.WorldId == "world.dunhuang") _dunhuang = new DunhuangWorld(_boot, Room, Player);
@@ -108,6 +120,9 @@ SafeWorld 对缺失 id 回退田园。整合仍需落以下六处（共享数据
   已按核验意见在 e3a28b9 回退），用例补了「定义在库中」的前提断言与离房后常驻断言。
 - 瞬态噪声：playmode12.log 出现过一次 Shards.Core.Tests 的 EndOfStreamException（程序集引用加载瞬态错误，
   与被滤用例无关；删 Library/ScriptAssemblies/Shards.*.dll 强制重编后消失）。本轮 11/11 结果不受影响。
+- 第三轮共享行为修正：既有世界（田园 / 水墨 / 剪纸）横幅文案完全恢复合并前取值
+  （LegacyWorldIds 名单 + HasKey 兜底），只有新增世界按 WorldId 取规则名；暂停页 pause-rule 标签
+  按当前房间世界覆写，JourneyMenuTests 的田园兜底断言不受影响。
 - 接线第 3 条选型说明：目录必须成套登记（index.json 驱动 catalog，布局不进 index 就不进 catalog；
   PlanLayouts 构造要求计划条目与 catalog 模板成套），故整合任务把六张布局成套登记进 Data/rooms；
   crossing 式独立库（BindCrossing 路线）仅作为后续多内容包扩展的备选记录在案。共享数据根在本分支按
