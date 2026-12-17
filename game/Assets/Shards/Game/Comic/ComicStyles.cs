@@ -21,9 +21,10 @@ namespace Shards.Game.Comic
         public static readonly Color Shadow = Rgb(128, 122, 148);
 
         // 拟声字的用色:高饱和、互相区分,保证在亮暗背景上都跳得出来。
+        // 首字恒为索引 0:把场景里不存在的绿/橙放最前,像素断言不会与黄画格板、平台亮部撞色。
         public static readonly Color[] LetterPalette =
         {
-            Yellow, Red, Cyan, Rgb(240, 120, 190), Rgb(120, 220, 90), Rgb(255, 150, 40),
+            Rgb(120, 220, 90), Rgb(255, 150, 40), Yellow, Red, Cyan, Rgb(240, 120, 190),
         };
 
         private static Shader _halftone;

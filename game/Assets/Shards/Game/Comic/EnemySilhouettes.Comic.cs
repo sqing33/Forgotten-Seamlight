@@ -10,24 +10,12 @@ namespace Shards.Game.Enemies
     /// </summary>
     public static partial class EnemySilhouettes
     {
-        static EnemySilhouettes()
+        /// <summary>启动时登记本世界轮廓:与 main 的字典版注册同源,多世界并存互不覆盖。</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void RegisterComicSilhouettes()
         {
-            // 委托注册:别的世界再加自己的 partial 方法不会与这里撞签名。
-            WorldSilhouetteHook = ComicSilhouette;
-        }
-
-        /// <summary>本世界专属轮廓:重拳怪走拳手,网点射手复用共享射手。</summary>
-        private static EnemySilhouette? ComicSilhouette(string id, Transform parent)
-        {
-            switch (id)
-            {
-                case "enemy.comic_heavypunch":
-                    return ComicBoxer(parent);
-                case "enemy.comic_halftone":
-                    return BuildShooter(parent);
-                default:
-                    return null;
-            }
+            RegisterCustomBuilder("enemy.comic_heavypunch", ComicBoxer);
+            RegisterCustomBuilder("enemy.comic_halftone", BuildShooter);
         }
 
         /// <summary>重拳怪:拳套比头还大,预警和命中都更好认。</summary>

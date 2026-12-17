@@ -160,6 +160,22 @@ namespace Shards.Tests
             }
 
             Assert.That(count, Is.GreaterThan(0), "落盘实拍里字的屏幕区域应有字专属色像素,证明拟声字在画面上。");
+
+            // 联合判定:同一区域内还必须有黑描边像素,只有彩字没有描边不算完整实字。
+            var inkCount = 0;
+            for (var y = Mathf.Max(0, cy - 140); y <= Mathf.Min(tex.height - 1, cy + 140); y++)
+            {
+                for (var x = Mathf.Max(0, cx - 140); x <= Mathf.Min(tex.width - 1, cx + 140); x++)
+                {
+                    var pixel = tex.GetPixel(x, y);
+                    if (pixel.r < 0.15f && pixel.g < 0.15f && pixel.b < 0.15f)
+                    {
+                        inkCount++;
+                    }
+                }
+            }
+
+            Assert.That(inkCount, Is.GreaterThan(0), "落盘实拍里字的屏幕区域应有黑描边像素,彩字与描边联合才算实字。");
             Object.DestroyImmediate(tex);
         }
 

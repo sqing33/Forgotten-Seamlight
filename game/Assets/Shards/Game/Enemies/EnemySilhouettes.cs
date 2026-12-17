@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Shards.Core.Enemies;
 using Shards.Game.Rendering.Style;
 using UnityEngine;
@@ -34,8 +35,14 @@ namespace Shards.Game.Enemies
     /// </summary>
     public static partial class EnemySilhouettes
     {
-        /// <summary>世界专属轮廓的注册钩子:各世界 partial 在自己的静态构造里赋值,避免跨世界同名 partial 方法冲突。</summary>
-        internal static Func<string, Transform, EnemySilhouette?> WorldSilhouetteHook;
+        private static readonly Dictionary<string, Func<Transform, EnemySilhouette>> _customBuilders =
+            new Dictionary<string, Func<Transform, EnemySilhouette>>(System.StringComparer.Ordinal);
+
+        /// <summary>各画风世界的剪影注册钩子:注册后 Build 优先用它生成该 id 的轮廓。多世界各注册各的 id,互不覆盖。</summary>
+        public static void RegisterCustomBuilder(string enemyId, Func<Transform, EnemySilhouette> builder)
+        {
+            _customBuilders[enemyId] = builder;
+        }
 
         private static readonly Color ChaserBody = new Color(0.62f, 0.18f, 0.20f);
         private static readonly Color ChaserDark = new Color(0.38f, 0.10f, 0.12f);
@@ -65,11 +72,10 @@ namespace Shards.Game.Enemies
                     return BuildShooter(parent);
 
                 default:
-                    // 世界专属轮廓经注册钩子接入(各世界 partial 静态构造赋值),共享 switch 不持有世界 id。
-                    var hooked = WorldSilhouetteHook != null ? WorldSilhouetteHook(def.Id, parent) : null;
-                    if (hooked != null)
+                    // 世界专属轮廓经 RegisterCustomBuilder 字典接入,共享 switch 不持有世界 id。
+                    if (_customBuilders.TryGetValue(def.Id, out var builder))
                     {
-                        return hooked.Value;
+                        return builder(parent);
                     }
 
                     return BuildGeneric(parent, def);

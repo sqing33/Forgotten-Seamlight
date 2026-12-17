@@ -402,6 +402,52 @@ namespace Shards.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator PerspectiveOutlineSitsBehindGlyph_WhenCameraOnMinusZSide()
+        {
+            Bootstrap.Enemies.Clear();
+            SpawnPlayer();
+            var layout = ComicContent.GetLayout(EmptyLayout);
+            layout.Walls.Clear();
+            layout.Cover.Clear();
+            layout.Platforms.Clear();
+            layout.Ramps.Clear();
+            var room = RoomBuilder.Build(layout, new RoomBuildContext
+            {
+                Config = Bootstrap.Tuning.Rooms,
+                Origin = Vector3.right * 140f,
+                Style = slot => Bootstrap.Rendering.Style.GetMaterial(StyleSlot.Ground),
+            });
+            Player.Teleport(room.PlayerSpawn);
+            var comic = new ComicWorld(Bootstrap, room);
+            var enemy = SpawnEnemy(room, room.Origin + new Vector3(0f, 0f, 0f));
+            Player.Unit.Stats.SetBase(StatIds.CritChance, 1f);
+            Strike(Player.Unit, enemy.Unit, 20f);
+            Assert.That(comic.LetterCount, Is.EqualTo(1), "暴击应砸出一个实字。");
+            var letter = comic.Letters[0];
+
+            // 前提:相机站到字的 -Z 侧朝 +Z 看——上一轮黑描边压彩字的触发朝向。
+            var camera = Bootstrap.MainCamera;
+            camera.orthographic = false;
+            var eye = letter.Center + Vector3.forward * -5f + Vector3.up * 1.2f;
+            camera.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(letter.Center - eye));
+            for (var frame = 0; frame < 10; frame++)
+            {
+                comic.Tick(Time.deltaTime);
+                yield return null;
+            }
+
+            Assert.That(Vector3.Dot(letter.Root.transform.Find("Glyph").forward, (camera.transform.position - letter.Center).normalized), Is.GreaterThan(0.9f), "前提:字面应正对 -Z 侧的相机。");
+            var glyph = letter.Root.transform.Find("Glyph");
+            var outline = letter.Root.transform.Find("Outline");
+            Assert.That(Vector3.Dot(outline.position - glyph.position, camera.transform.forward), Is.GreaterThan(0.05f), "描边应垫在观者背面(沿视线方向),黑描边不得压到彩字前面。");
+
+            comic.Dispose();
+            room.Dispose();
+            Bootstrap.Enemies.Clear();
+            yield return null;
+        }
+
         [Test]
         public void EveryWordLetterHasStrokes()
         {

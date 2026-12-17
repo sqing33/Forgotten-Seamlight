@@ -263,10 +263,9 @@ namespace Shards.Game.Comic
             if (_outlineRoot != null)
             {
                 _outlineRoot.transform.rotation = rot;
-                // 描边永远垫在观者背面:正交档相机在天上,背面是世界向下=本地 +Z;透视档背面=本地 -Z。
-                _outlineRoot.transform.localPosition = camera.orthographic
-                    ? new Vector3(0f, CenterY - 0.03f, 0.1f)
-                    : new Vector3(0f, CenterY - 0.03f, -0.1f);
+                // 描边永远垫在观者背面:沿相机视线方向偏移 0.1 米,与档位和 Root 局部空间无关,
+                // 相机在任何侧(含 -Z 侧)都不会黑描边压到彩字前面。
+                _outlineRoot.transform.localPosition = new Vector3(0f, CenterY - 0.03f, 0f) + camera.transform.forward * 0.1f;
             }
         }
 
