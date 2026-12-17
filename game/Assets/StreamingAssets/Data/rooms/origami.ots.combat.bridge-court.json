@@ -1,0 +1,396 @@
+{
+  "id": "origami.ots.combat.bridge-court",
+  "description": "纸桥庭院。东西两座高台由中间纸台与两道纸桥相连，西台、中台、东台各有一条南坡落地；南北两侧立着折屏与纸灯柱，桥面本身也是可站的猎场。",
+  "world": "world.origami",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": {
+    "size": [
+      44,
+      28
+    ],
+    "wallHeight": 6
+  },
+  "walls": [
+    {
+      "center": [
+        -20,
+        -10
+      ],
+      "size": [
+        3,
+        6
+      ],
+      "height": 3
+    },
+    {
+      "center": [
+        20,
+        -10
+      ],
+      "size": [
+        3,
+        6
+      ],
+      "height": 3
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        -8,
+        -8
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.2
+    },
+    {
+      "center": [
+        8,
+        -8
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.2
+    },
+    {
+      "center": [
+        -17,
+        9
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        17,
+        9
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        0,
+        10
+      ],
+      "size": [
+        2.5,
+        2.5
+      ],
+      "height": 1.2
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        -15,
+        0
+      ],
+      "size": [
+        8,
+        10
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        0,
+        0
+      ],
+      "size": [
+        8,
+        10
+      ],
+      "height": 1.2
+    },
+    {
+      "center": [
+        15,
+        0
+      ],
+      "size": [
+        8,
+        10
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        -7.5,
+        0
+      ],
+      "size": [
+        7,
+        2.4
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        7.5,
+        0
+      ],
+      "size": [
+        7,
+        2.4
+      ],
+      "height": 1.4
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        -15,
+        6.5
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "rise": 1.4,
+      "yaw": 180
+    },
+    {
+      "center": [
+        0,
+        6.5
+      ],
+      "size": [
+        4,
+        3
+      ],
+      "rise": 1.2,
+      "yaw": 180
+    },
+    {
+      "center": [
+        15,
+        6.5
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "rise": 1.4,
+      "yaw": 180
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      0,
+      0,
+      -11
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        -15,
+        1.4,
+        0
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -15,
+        1.4,
+        -3
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        15,
+        1.4,
+        0
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        15,
+        1.4,
+        3
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        0,
+        1.2,
+        -3
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        0,
+        1.2,
+        3
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -7.5,
+        1.4,
+        0
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        7.5,
+        1.4,
+        0
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -12,
+        0,
+        -11
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        12,
+        0,
+        -11
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -20,
+        0,
+        6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        20,
+        0,
+        6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -6,
+        0,
+        10
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        6,
+        0,
+        10
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -6,
+        0,
+        -5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        6,
+        0,
+        -5
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        0,
+        -14
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        22,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        -22,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        0,
+        14
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    0,
+    0,
+    -9
+  ]
+}

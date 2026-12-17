@@ -1,0 +1,28 @@
+《遗忘：隙光》折纸世界定向验证运行摘要（2026-12-17）
+
+最后一次业务源码改动：game/Assets/Shards/Game/Rooms/OrigamiScreenshotPoint.cs，mtime 2026-12-17 18:43:11 (+0800)
+
+1) 编译
+命令：pwsh -NoProfile -File tools/unity.ps1 compile
+结果：通过（artifacts/unity/compile.log，mtime 2026-12-17 18:43:27）
+
+2) 定向 PlayMode（Shards.Tests，-Graphics）
+命令：pwsh -NoProfile -File tools/unity.ps1 playmode -TestFilter "Origami|RoomTemplateCatalogTests|CrossingLayoutTests|PlanLayoutTests|RoomScalePrototypeTests" -Assembly Shards.Tests -Graphics -TimeoutSeconds 1500
+结果：39/39 通过（折纸 6 项 + 受影响既有回归 33 项），失败 0、跳过 0
+运行时间：2026-12-17 18:49:08 ~ 18:49:48 (+0800)，结果文件 playmode-results.xml（本目录）mtime 18:49:48
+
+3) 核心库 EditMode 回归
+命令：pwsh -NoProfile -File tools/unity.ps1 editmode -TestFilter "RoomTemplateCatalogTests|CrossingLayoutTests|PlanLayoutTests|RoomScalePrototypeTests|RunPlannerTests" -TimeoutSeconds 900
+结果：51/51 通过（Shards.Core.Tests.dll，含 RunPlannerTests 全套），失败 0
+运行时间：2026-12-17 18:50:23 ~ 18:50:42 (+0800)，结果文件 editmode-results.xml（本目录）mtime 18:50:43
+
+4) 折纸实跑日志摘录（取自 artifacts/unity/playmode.log）
+[Shards][Origami] template=origami.ots.combat.crane-forest scale=5 bounds=(200.00, 6.00, 150.00) spawns=14 objects=31 total_ms=16.9
+[Shards][Origami] template=origami.ots.combat.folded-valley scale=5 bounds=(180.00, 7.00, 180.00) spawns=16 objects=27 total_ms=15.9
+[Shards][Origami] template=origami.ots.combat.bridge-court scale=5 bounds=(220.00, 6.00, 140.00) spawns=16 objects=27 total_ms=15.8
+[Shards][Origami] Enter origami.ots.combat.crane-forest layout=origami.ots.combat.crane-forest scale=5
+[Shards][Origami] Switch origami.ots.combat.crane-forest -> origami.ots.combat.folded-valley
+[Shards][Origami] Enter origami.ots.combat.folded-valley layout=origami.ots.combat.folded-valley scale=5
+
+5) 实拍与布局总览
+2026-12-17 18:44 ~ 18:48 生成，共 15 张（放大前 6 张、放大后 9 张），全部 code=0；批处理日志见 _work/shots-batch.log

@@ -53,8 +53,9 @@ namespace Shards.Tests
             {
                 var layout = ((LayoutRoomTemplate)item).Layout;
                 var raw = RoomTestSupport.LoadLayout(item.Id);
-                if (item.Id == Orchard)
+                if (Bootstrap.Tuning.Rooms.Scale.FactorFor(item.Id) > 1f)
                 {
+                    // 列入白名单的模板(果园与折纸三张)按 ×5 放大；其余保持 1:1。
                     Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor));
                     Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count));
                     Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count));
@@ -143,8 +144,8 @@ namespace Shards.Tests
         [UnityTest, Timeout(180000)]
         public IEnumerator ScaledOrchard_RealJourney_FirstRoomEntersClearsAndTransitions()
         {
-            // 种子 4 的首个战斗门就是果园（在正式旅程里走真实进门、波次、清房与下一扇门的过渡）。
-            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "4", "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsFixedStep", "-shardsGod" });
+            // 折纸类别入池后种子 4 的首门不再是果园;种子 73 的首个战斗门仍是果园(在正式旅程里走真实进门、波次、清房与下一扇门的过渡)。
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "73", "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsFixedStep", "-shardsGod" });
             var pilot = Bootstrap.GetComponent<JourneyPilot>();
             var game = Bootstrap.Journey;
             Assert.That(pilot, Is.Not.Null);
