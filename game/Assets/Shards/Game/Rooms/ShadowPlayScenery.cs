@@ -41,7 +41,7 @@ namespace Shards.Game.Rooms
         private static readonly Color LanternGlow = new Color(1f, 0.80f, 0.44f);
         private static readonly Color HaloGlow = new Color(1f, 0.58f, 0.24f);
         private static readonly Color SilhouetteDark = new Color(0.05f, 0.025f, 0.02f);
-        private static readonly Color WarmWood = new Color(0.22f, 0.14f, 0.09f);
+        private static readonly Color WarmWood = new Color(0.34f, 0.22f, 0.14f);
 
         private readonly Dictionary<MeshRenderer, Material> _originals = new Dictionary<MeshRenderer, Material>();
         private readonly List<Object> _owned = new List<Object>();
@@ -55,6 +55,7 @@ namespace Shards.Game.Rooms
         private readonly float _halfX;
         private readonly float _halfZ;
         private readonly float _height;
+        private readonly float _scale;
         private GameObject _root;
         private Light _light;
         private int _realLights;
@@ -86,6 +87,7 @@ namespace Shards.Game.Rooms
             _halfX = room.Bounds.extents.x;
             _halfZ = room.Bounds.extents.z;
             _height = room.Bounds.extents.y * 2f;
+            _scale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
 
             _root = new GameObject("ShadowPlay Scenery");
             _root.transform.SetParent(room.PropRoot, false);
@@ -236,21 +238,23 @@ namespace Shards.Game.Rooms
         private void DressWalls(Room room)
         {
             var lanternHeight = Mathf.Clamp(_height - 2.4f, 2.6f, 3.6f);
+            var inset = 0.15f * _scale;
+            var halo = 3.4f * Mathf.Sqrt(_scale);
             foreach (var side in Sides())
             {
                 var length = side.Length;
                 if (length < 4f) continue;
 
-                // 灯笼:每 ~11 米一盏,离墙约 1 米。
+                // 灯笼:每 ~11 米一盏,离墙按放大比例内缩,避免大灯笼穿墙。
                 var lanterns = Mathf.Max(1, Mathf.RoundToInt(length / 11f));
                 for (var i = 0; i < lanterns; i++)
                 {
                     var t = Mathf.Lerp(side.From, side.To, (i + 0.5f) / lanterns);
-                    var basePoint = side.Point(t, 0.15f);
-                    if (NearDoor(room, basePoint, 2.8f)) continue;
+                    var basePoint = side.Point(t, inset);
+                    if (NearDoor(room, basePoint, 2.8f * _scale)) continue;
                     AddLantern(basePoint + Vector3.up * lanternHeight, _lanternPositions.Count);
                     Primitive(PrimitiveType.Cylinder, "Light Pool", basePoint + Vector3.up * 0.03f, Quaternion.identity,
-                        new Vector3(3.4f, 0.012f, 3.4f), Glow("Halo", HaloGlow, 0.30f));
+                        new Vector3(halo, 0.012f, halo), Glow("Halo", HaloGlow, 0.30f));
                 }
 
                 // 镂空剪影:每 ~16 米一块,贴在亮幕布前 0.35 米处。
@@ -259,23 +263,27 @@ namespace Shards.Game.Rooms
                 {
                     var t = Mathf.Lerp(side.From, side.To, (i + 0.5f) / silhouettes);
                     var point = side.Point(t, -0.65f);
-                    if (NearDoor(room, point, 2.2f)) continue;
-                    AddSilhouette(point + Vector3.up * 2.55f, side.AlongX, i);
+                    if (NearDoor(room, point, 2.2f * _scale)) continue;
+                    AddSilhouette(point, side.AlongX, i);
                 }
             }
         }
 
-        private void AddLantern(Vector3 local, int index, float scale = 1f)
+        private void AddLantern(Vector3 local, int index)
         {
+            // 横向随场地比例放大,高度受限(层高不变),避免大灯笼碰顶;比例 1 时尺寸与原来一致。
+            var horizontal = Mathf.Min(_scale, 3f);
+            var vertical = Mathf.Min(_scale, 2.2f);
             _lanternPositions.Add(_origin + local);
             Primitive(PrimitiveType.Sphere, "Lantern", local, Quaternion.identity,
-                new Vector3(0.62f, 0.78f, 0.62f) * scale, Glow("LanternGlow", LanternGlow, 1.4f));
-            Primitive(PrimitiveType.Cylinder, "Lantern Cap", local + Vector3.up * 0.44f * scale, Quaternion.identity,
-                new Vector3(0.3f, 0.05f, 0.3f) * scale, Flat("LanternCap", WarmWood));
+                new Vector3(0.62f * horizontal, 0.78f * vertical, 0.62f * horizontal), Glow("LanternGlow", LanternGlow, 1.4f));
+            Primitive(PrimitiveType.Cylinder, "Lantern Cap", local + Vector3.up * 0.44f * vertical, Quaternion.identity,
+                new Vector3(0.3f * horizontal, 0.05f * vertical, 0.3f * horizontal), Flat("LanternCap", WarmWood));
             var dropTop = Mathf.Max(local.y + 0.5f, _height - 0.15f);
-            var cord = Mathf.Max(0.25f, dropTop - local.y - 0.35f);
-            Primitive(PrimitiveType.Cube, "Lantern Cord", local + Vector3.up * (0.4f * scale + cord * 0.5f), Quaternion.identity,
-                new Vector3(0.04f, cord, 0.04f), Flat("Cord", WarmWood));
+            var cord = Mathf.Max(0.25f, dropTop - local.y - 0.35f * vertical);
+            var cordWidth = 0.04f * Mathf.Min(_scale, 3f);
+            Primitive(PrimitiveType.Cube, "Lantern Cord", local + Vector3.up * (0.4f * vertical + cord * 0.5f), Quaternion.identity,
+                new Vector3(cordWidth, cord, cordWidth), Flat("Cord", WarmWood));
 
             if (_realLights < MaxLanternLights && index % 4 == 0)
             {
@@ -287,25 +295,30 @@ namespace Shards.Game.Rooms
                 light.type = LightType.Point;
                 light.color = new Color(1f, 0.72f, 0.4f);
                 light.intensity = 1.4f;
-                light.range = 13f;
+                light.range = 13f * Mathf.Min(_scale, 2.5f);
                 light.shadows = LightShadows.None;
             }
         }
 
-        private void AddSilhouette(Vector3 local, bool wallAlongX, int variant)
+        private void AddSilhouette(Vector3 wallPoint, bool wallAlongX, int variant)
         {
             var dark = Flat("Silhouette", SilhouetteDark);
             var rotation = wallAlongX ? Quaternion.identity : Quaternion.Euler(0f, 90f, 0f);
-            var width = 1.7f + (variant % 3) * 0.25f;
-            Primitive(PrimitiveType.Cube, "Silhouette", local, rotation,
-                new Vector3(width, 2.4f, 0.05f), dark);
-            // 皮影人物的侧影头与操纵杆。
-            var headOffset = wallAlongX ? new Vector3(width * 0.32f, 1.45f, 0f) : new Vector3(0f, 1.45f, width * 0.32f);
-            Primitive(PrimitiveType.Sphere, "Silhouette Head", local + headOffset, Quaternion.identity,
-                new Vector3(0.52f, 0.52f, 0.08f), dark);
-            var rodOffset = wallAlongX ? new Vector3(-width * 0.25f, -1.65f, 0f) : new Vector3(0f, -1.65f, -width * 0.25f);
-            Primitive(PrimitiveType.Cube, "Silhouette Rod", local + rodOffset, rotation,
-                new Vector3(0.06f, 1.1f, 0.06f), dark);
+            var width = (1.7f + (variant % 3) * 0.25f) * _scale;
+            var height = Mathf.Min(2.4f * _scale, _height * 0.55f);
+            var thickness = 0.05f * Mathf.Min(_scale, 3f);
+            var center = wallPoint + Vector3.up * (1.15f + height * 0.5f);
+            Primitive(PrimitiveType.Cube, "Silhouette", center, rotation,
+                new Vector3(width, height, thickness), dark);
+            // 皮影人物的侧影头与操纵杆,朝向随墙边旋转,尺寸按放大比例但不超过板高。
+            var headSize = Mathf.Min(0.52f * _scale, height * 0.8f);
+            var headOffset = rotation * new Vector3(width * 0.32f, height * 0.5f - headSize * 0.35f, 0f);
+            Primitive(PrimitiveType.Sphere, "Silhouette Head", center + headOffset, rotation,
+                new Vector3(headSize, headSize, 0.08f * Mathf.Min(_scale, 3f)), dark);
+            var rodOffset = rotation * new Vector3(-width * 0.25f, -(height * 0.5f + 0.35f), 0f);
+            var rodWidth = 0.06f * Mathf.Min(_scale, 4f);
+            Primitive(PrimitiveType.Cube, "Silhouette Rod", center + rodOffset, rotation,
+                new Vector3(rodWidth, 1.1f, rodWidth), dark);
         }
 
         // ---- 场内装饰:从模板特征与房间几何推导 ----
@@ -323,6 +336,7 @@ namespace Shards.Game.Rooms
             // 灯影长廊:沿长轴在南北两排灯列上均匀挂灯,上方加横梁;数量由场地长度决定。
             var count = Mathf.Max(2, Mathf.RoundToInt(_halfX * 2f / 8f));
             var rowZ = _halfZ * 0.74f;
+            var rowHalo = 2.8f * Mathf.Sqrt(_scale);
             for (var r = 0; r < 2; r++)
             {
                 var z = r == 0 ? rowZ : -rowZ;
@@ -330,20 +344,22 @@ namespace Shards.Game.Rooms
                 {
                     var x = Mathf.Lerp(-_halfX + 3f, _halfX - 3f, (i + 0.5f) / count);
                     var basePoint = new Vector3(x, 0f, z);
-                    if (NearDoor(room, basePoint, 2.6f)) continue;
+                    if (NearDoor(room, basePoint, 2.6f * _scale)) continue;
                     var local = new Vector3(x, Mathf.Clamp(_height - 1.6f, 2.4f, 4.0f), z);
                     AddLantern(local, _lanternPositions.Count);
                     Primitive(PrimitiveType.Cylinder, "Light Pool", new Vector3(x, 0.035f + r * 0.004f, z), Quaternion.identity,
-                        new Vector3(2.8f, 0.012f, 2.8f), Glow("Halo", HaloGlow, 0.26f));
+                        new Vector3(rowHalo, 0.012f, rowHalo), Glow("Halo", HaloGlow, 0.26f));
                 }
             }
 
-            var beams = Mathf.Max(2, Mathf.RoundToInt(_halfX * 2f / 9f));
+            // 横梁数量保持基准间距(按放大比例折算回基准长度),沿跨度对称分布,避免近景横梁挡满视野。
+            var beams = Mathf.Max(2, Mathf.RoundToInt(_halfX * 2f / (9f * _scale)));
+            var beamSize = 0.34f * Mathf.Min(_scale, 2.5f);
             for (var i = 0; i < beams; i++)
             {
-                var x = Mathf.Lerp(-_halfX + 3f, _halfX - 3f, (i + 0.5f) / beams);
+                var x = Mathf.Lerp(-_halfX + 3f, _halfX - 3f, i / (float)(beams - 1));
                 Primitive(PrimitiveType.Cube, "Beam", new Vector3(x, _height - 0.65f, 0f), Quaternion.identity,
-                    new Vector3(0.34f, 0.34f, _halfZ * 2f - 2f), Flat("Beam", WarmWood));
+                    new Vector3(beamSize, beamSize, _halfZ * 2f - 2f), Flat("Beam", WarmWood));
             }
         }
 
@@ -389,14 +405,17 @@ namespace Shards.Game.Rooms
                     var size = renderer.bounds.size;
                     var top = center.y + size.y * 0.5f;
                     var perimeter = 2f * (size.x + size.z);
-                    var count = Mathf.Clamp(Mathf.RoundToInt(perimeter / 5f), 4, 60);
-                    var ax = Mathf.Max(0.2f, size.x * 0.5f - 0.45f);
-                    var az = Mathf.Max(0.2f, size.z * 0.5f - 0.45f);
+                    var count = Mathf.Max(4, Mathf.RoundToInt(perimeter / 5f));
+                    var inset = 0.45f * Mathf.Min(_scale, 4f);
+                    var ax = Mathf.Max(0.2f, size.x * 0.5f - inset);
+                    var az = Mathf.Max(0.2f, size.z * 0.5f - inset);
+                    var bulb = 0.26f * Mathf.Min(_scale, 4f);
+                    var lift = 0.22f * Mathf.Min(_scale, 2f);
                     for (var i = 0; i < count; i++)
                     {
                         var p = PerimeterPoint(center.x, center.z, ax, az, i / (float)count);
-                        Primitive(PrimitiveType.Sphere, "Footlight", new Vector3(p.x, top + 0.22f, p.y), Quaternion.identity,
-                            new Vector3(0.26f, 0.26f, 0.26f), Glow("Footlight", LanternGlow, 1.1f));
+                        Primitive(PrimitiveType.Sphere, "Footlight", new Vector3(p.x, top + lift, p.y), Quaternion.identity,
+                            new Vector3(bulb, bulb, bulb), Glow("Footlight", LanternGlow, 1.1f));
                     }
                 }
             }
@@ -418,17 +437,19 @@ namespace Shards.Game.Rooms
                     var top = center.y + size.y * 0.5f;
                     var alongX = size.x >= size.z;
                     var longSide = alongX ? size.x : size.z;
-                    var count = Mathf.Clamp(Mathf.RoundToInt(longSide / 1.8f), 1, 4);
+                    var count = Mathf.Max(1, Mathf.RoundToInt(longSide / (1.8f * _scale)));
                     for (var i = 0; i < count; i++)
                     {
                         var k = index * 7 + i * 3;
                         var t = Mathf.Lerp(-longSide * 0.5f, longSide * 0.5f, (i + 0.5f) / count);
                         var crate = 0.55f + Frac(Mathf.Sin(k * 12.9898f) * 43758.5453f) * 0.35f;
+                        var crateXZ = crate * _scale;
+                        var crateY = crate * Mathf.Min(_scale, 1.6f);
                         var pos = alongX
-                            ? new Vector3(center.x + t, top + crate * 0.5f, center.z)
-                            : new Vector3(center.x, top + crate * 0.5f, center.z + t);
+                            ? new Vector3(center.x + t, top + crateY * 0.5f, center.z)
+                            : new Vector3(center.x, top + crateY * 0.5f, center.z + t);
                         Primitive(PrimitiveType.Cube, "Crate", pos, Quaternion.Euler(0f, (k % 17) - 8f, 0f),
-                            new Vector3(crate, crate, crate), Flat("Crate", new Color(0.24f, 0.15f, 0.1f)));
+                            new Vector3(crateXZ, crateY, crateXZ), Flat("Crate", new Color(0.24f, 0.15f, 0.1f)));
                     }
 
                     index++;
@@ -439,16 +460,18 @@ namespace Shards.Game.Rooms
             {
                 var length = side.Length;
                 if (length < 4f) continue;
-                var crates = Mathf.Max(1, Mathf.RoundToInt(length / 14f));
+                var crates = Mathf.Max(1, Mathf.RoundToInt(length / (14f * Mathf.Sqrt(_scale))));
                 for (var i = 0; i < crates; i++)
                 {
                     var t = Mathf.Lerp(side.From, side.To, (i + 0.5f) / crates);
-                    var point = side.Point(t, 0.55f);
-                    if (NearDoor(room, point, 3.2f)) continue;
+                    var point = side.Point(t, 0.55f * _scale);
+                    if (NearDoor(room, point, 3.2f * _scale)) continue;
                     var k = i * 5 + side.AlongX.GetHashCode() + (int)Mathf.Round(side.Fixed * 3f);
                     var crate = 0.8f + Frac(Mathf.Sin(k * 78.233f) * 12543.123f) * 0.45f;
-                    Primitive(PrimitiveType.Cube, "Floor Crate", point + Vector3.up * (crate * 0.5f),
-                        Quaternion.Euler(0f, (k % 23) - 11f, 0f), new Vector3(crate, crate, crate), Flat("Crate", new Color(0.24f, 0.15f, 0.1f)));
+                    var crateXZ = crate * _scale;
+                    var crateY = crate * Mathf.Min(_scale, 1.6f);
+                    Primitive(PrimitiveType.Cube, "Floor Crate", point + Vector3.up * (crateY * 0.5f),
+                        Quaternion.Euler(0f, (k % 23) - 11f, 0f), new Vector3(crateXZ, crateY, crateXZ), Flat("Crate", new Color(0.24f, 0.15f, 0.1f)));
                 }
             }
         }
