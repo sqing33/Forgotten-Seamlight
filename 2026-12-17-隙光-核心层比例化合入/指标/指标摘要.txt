@@ -1,0 +1,20 @@
+核心层面积 ×25 合入与回归摘要（2026-12-17）
+仓库：C:\Codes\roguelike-game
+分支：main（本次合入前顶端 04d31f6）
+合入方式：fast-forward 合入 feat/auto-20261217-aa44c910；合入源码提交 c0166d3（2026-12-17 23:12:19 +0800，含共享池 41 模板导航断言）
+工作树：未删除任何工作树，未改十个新画风分支，未推送；主目录既有未跟踪目录未删除/未提交。
+
+一、共享池 41 模板 ×5 导航覆盖核对
+- 原覆盖：仅果园 ScaledOrchard_BuildsAndPassesNavigationValidation_WithScaledGeometry 与 18 个专属模板（Crossing/Clay/Dunhuang/StainedGlass）有构建+RoomValidator.Validate 断言；共享池其余模板只做了 RoomLayoutValidator.Validate（数据校验），缺真实搭建与导航断言。
+- 本次补齐：RoomScalePrototypeTests.ScaledRooms_SharedPool_BuildAndPassNavigationValidation_ForEveryTemplate：遍历 Bootstrap.RoomTemplates.Templates（断言 41 个），逐个断言 ScaleFactor==5 → 真实 template.Build → 断言 room.ScaleFactor==5 → RoomValidator.Validate(room, Tuning.Rooms) 结果为空 → 释放并输出 [Shards][RoomScale][Nav] 日志。断言未放宽。
+- 核对结论：41/41 模板全部通过，未发现放大后导航不通的模板；逐条日志见 指标/共享池导航覆盖日志.txt（41 行，全部 issues=0）。其他 18 个专属模板原有断言仍保留并通过。
+
+二、主目录 main 全量回归（结果晚于最后源码提交 c0166d3 23:12:19）
+- EditMode：688 / 688 通过，0 失败，0 跳过；XML start-time 2026-12-17 15:12:36Z / end-time 15:13:28Z（本地 23:12:36–23:13:28），结果副本：验证/editmode-results.xml。
+- PlayMode（-Graphics）：609 / 609 通过，0 失败，0 跳过（较合入前 608 增加 1 项共享池导航用例）；XML start-time 15:13:36Z / end-time 15:27:49Z（本地 23:13:36–23:27:49），结果副本：验证/playmode-results.xml。
+- 结果源文件：C:\Codes\roguelike-game\artifacts\unity\editmode-results.xml、C:\Codes\roguelike-game\artifacts\unity\playmode-results.xml。
+
+三、交付物索引
+- 主目录本次合入交付：C:\Codes\roguelike-game\2026-12-17-隙光-核心层比例化合入\交付说明.md
+- 完整核心层比例化说明与证据（随分支合入）：C:\Codes\roguelike-game\2026-12-17-隙光-核心层比例化\交付说明.md
+- 共享池导航覆盖日志：2026-12-17-隙光-核心层比例化合入\指标\共享池导航覆盖日志.txt
