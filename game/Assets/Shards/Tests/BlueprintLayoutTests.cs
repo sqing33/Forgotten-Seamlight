@@ -99,12 +99,15 @@ namespace Shards.Tests
         {
             // 只校验 ×5 放大后的布局;未放大的基础布局仅作为坐标/数量 ×5 的对照,不单独过校验
             // (与模板池加载顺序一致:Apply 之后才 Validate)。
+            // 核心层已取消 RoomScaleConfig 白名单,比例因子 ×5 对全部模板生效。
             var scale = new RoomScaleConfig();
             Assert.That(scale.Factor, Is.EqualTo(ScaleFactor), "核心比例因子应为 5(面积 ×25)");
+            Assert.That(typeof(RoomScaleConfig).GetField("Templates"), Is.Null, "核心层已取消白名单字段");
+            Assert.That(scale.FactorFor("pastoral.ots.combat.orchard"), Is.EqualTo(ScaleFactor),
+                "白名单已取消,非本世界模板也按同一因子放大");
             foreach (var id in BlueprintContent.TemplateIds)
             {
-                Assert.That(scale.FactorFor(id), Is.EqualTo(ScaleFactor), id + " 应列入本分支的缩放白名单");
-                Assert.That(scale.Templates, Contains.Item(id));
+                Assert.That(scale.FactorFor(id), Is.EqualTo(ScaleFactor), id + " 应按核心层统一因子放大");
             }
 
             foreach (var id in BlueprintContent.TemplateIds)
@@ -121,8 +124,42 @@ namespace Shards.Tests
                 Assert.That(scaled.PlayerSpawn.Position.z, Is.EqualTo(raw.PlayerSpawn.Position.z * ScaleFactor).Within(0.001f));
                 Assert.That(scaled.PlayerSpawn.Position.y, Is.EqualTo(raw.PlayerSpawn.Position.y).Within(0.001f),
                     id + " 出生点水平坐标 ×5、高度不变");
-                Assert.That(scaled.Doors.Count, Is.EqualTo(raw.Doors.Count));
-                Assert.That(scaled.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count));
+                Assert.That(scaled.Doors.Count, Is.EqualTo(raw.Doors.Count), id + " 门数量不变");
+                for (var i = 0; i < raw.Doors.Count; i++)
+                {
+                    Assert.That(scaled.Doors[i].Position.x, Is.EqualTo(raw.Doors[i].Position.x * ScaleFactor).Within(0.001f),
+                        id + " 门位水平坐标 ×5");
+                    Assert.That(scaled.Doors[i].Position.y, Is.EqualTo(raw.Doors[i].Position.y * ScaleFactor).Within(0.001f),
+                        id + " 门位水平坐标 ×5");
+                }
+
+                // 核心层口径:战斗房按面积补中场掩体簇与中场出现点;原有掩体/出现点保持 ×5 前缀,新增部分有上限。
+                Assert.That(scaled.EnemySpawns.Count, Is.GreaterThanOrEqualTo(raw.EnemySpawns.Count),
+                    id + " 战斗房出现点不减少");
+                Assert.That(scaled.EnemySpawns.Count, Is.LessThanOrEqualTo(raw.EnemySpawns.Count + 8),
+                    id + " 核心层最多按面积补 8 个中场出现点");
+                Assert.That(scaled.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count),
+                    id + " 战斗房按面积补中场掩体,数量不减少");
+                Assert.That(scaled.Cover.Count, Is.GreaterThan(raw.Cover.Count), id + " 放大后应实际补出中场掩体");
+                for (var i = 0; i < raw.Cover.Count; i++)
+                {
+                    Assert.That(scaled.Cover[i].Center.x, Is.EqualTo(raw.Cover[i].Center.x * ScaleFactor).Within(0.001f),
+                        id + " 原掩体水平坐标 ×5");
+                    Assert.That(scaled.Cover[i].Center.y, Is.EqualTo(raw.Cover[i].Center.y * ScaleFactor).Within(0.001f));
+                    Assert.That(scaled.Cover[i].Size.x, Is.EqualTo(raw.Cover[i].Size.x * ScaleFactor).Within(0.001f));
+                    Assert.That(scaled.Cover[i].Size.y, Is.EqualTo(raw.Cover[i].Size.y * ScaleFactor).Within(0.001f));
+                    Assert.That(scaled.Cover[i].Height, Is.EqualTo(raw.Cover[i].Height).Within(0.001f));
+                }
+
+                Assert.That(scaled.MidfieldClusters.Count, Is.GreaterThan(0), id + " 战斗房应由核心层生成按面积的中场簇");
+                foreach (var cluster in scaled.MidfieldClusters)
+                {
+                    Assert.That(Mathf.Abs(cluster.x), Is.LessThan(scaled.Arena.Size.x * 0.5f), id + " 中场簇应在场地内");
+                    Assert.That(Mathf.Abs(cluster.y), Is.LessThan(scaled.Arena.Size.y * 0.5f), id + " 中场簇应在场地内");
+                    Assert.That(scaled.Cover.Any(box => Vector2.Distance(box.Center, cluster) < 7f), Is.True,
+                        id + " 中场簇 " + cluster + " 周围应有核心层按面积补的掩体");
+                }
+
                 Assert.That(scaled.EnemySpawns[0].Position.x, Is.EqualTo(raw.EnemySpawns[0].Position.x * ScaleFactor).Within(0.001f));
                 Assert.That(scaled.EnemySpawns[0].Position.z, Is.EqualTo(raw.EnemySpawns[0].Position.z * ScaleFactor).Within(0.001f));
                 Assert.That(scaled.EnemySpawns[0].Position.y, Is.EqualTo(raw.EnemySpawns[0].Position.y).Within(0.001f),

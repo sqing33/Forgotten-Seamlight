@@ -31,7 +31,8 @@ namespace Shards.Tests
         [TestCase("glass.td2d.combat.fountain", ViewModeId.TopDown2D, RoomFunction.Combat)]
         public void BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(string id, ViewModeId mode, RoomFunction function)
         {
-            Assert.That(Bootstrap.RoomTemplates.Templates.Count, Is.EqualTo(44));
+            Assert.That(Bootstrap.RoomTemplates.Templates.Count, Is.EqualTo(RoomTemplateCatalogTests.ExpectedIds.Length),
+                "共享池模板数应与房间清单一致（含蓝图制图 3 个）。");
             Assert.That(Bootstrap.RoomTemplates.Find(id), Is.Null);
             using var room = Build(id);
             Assert.That(room.TemplateId, Is.EqualTo(id));

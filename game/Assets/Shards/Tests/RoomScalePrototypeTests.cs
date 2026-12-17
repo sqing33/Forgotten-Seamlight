@@ -215,8 +215,10 @@ namespace Shards.Tests
         public IEnumerator ScaledRooms_SharedPool_BuildAndPassNavigationValidation_ForEveryTemplate()
         {
             // 共享池全部模板在 ×5 下逐个真实搭建并跑导航校验：不只验证数据字段，也不只抽样果园。
+            // 共享池目录随世界接入增长(含蓝图制图 3 个战斗房)，以模板清单为单一来源，不再写死 41。
             var templates = Bootstrap.RoomTemplates.Templates.ToList();
-            Assert.That(templates.Count, Is.EqualTo(41), "共享池应有 41 个模板，逐个纳入导航断言。");
+            Assert.That(templates.Count, Is.EqualTo(RoomTemplateCatalogTests.ExpectedIds.Length),
+                "共享池模板数应与登记清单一致，逐个纳入导航断言。");
             var checkedTemplates = 0;
             foreach (var template in templates)
             {
@@ -242,7 +244,7 @@ namespace Shards.Tests
                 yield return null;
             }
 
-            Assert.That(checkedTemplates, Is.EqualTo(41), "共享池 41 个模板都应完成构建与导航校验。");
+            Assert.That(checkedTemplates, Is.EqualTo(RoomTemplateCatalogTests.ExpectedIds.Length), "共享池全部模板都应完成构建与导航校验。");
         }
 
         [UnityTest]

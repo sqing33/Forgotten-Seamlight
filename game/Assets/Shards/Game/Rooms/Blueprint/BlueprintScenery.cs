@@ -33,6 +33,9 @@ namespace Shards.Game.Rooms
         /// <summary>门位周围的净空半径(米),周墙布景避开这里。</summary>
         private const float DoorClearance = 4.2f;
 
+        /// <summary>中场布景密度:每平方米约 1/900 组,目标数量由 RoomScaleDensity.FromArea 换算,不设固定上限。</summary>
+        private const float InteriorClusterDensity = 1f / 900f;
+
         private readonly Room _room;
         private readonly RoomLayout _layout;
         private readonly Rng _rng;
@@ -369,35 +372,97 @@ namespace Shards.Game.Rooms
         // ---- 中场布景:按面积铺开,不设数量上限 ----
 
         /// <summary>
-        /// 在整个场地内部按固定间距的网格铺一层主题布景组;网格单元数由场地尺寸决定(与面积成正比),
-        /// 不做数量封顶,×5 放大后单元数随面积增长。每个格子先避开既有盒体、门洞两侧与关键站位,
-        /// 只用无碰撞装饰;离房时随根节点一起销毁。
+        /// 中场主题布景:目标数量由 <see cref="RoomScaleDensity.FromArea"/> 按场地面积换算(无固定上限),
+        /// 先复用核心层 <see cref="RoomLayout.MidfieldClusters"/> 按面积生成的中场掩体簇中心,再用主题间距网格补足余量。
+        /// 所有候选位置都避开既有盒体、门洞两侧与关键站位,只用无碰撞装饰;离房时随根节点一起销毁。
         /// </summary>
         private void PlaceInteriorClusters(float spacing, float margin, Action<Vector3, Quaternion, int> place)
         {
-            const float edge = 8f;
-            var spanX = Mathf.Max(1f, _halfX * 2f - edge * 2f);
-            var spanZ = Mathf.Max(1f, _halfZ * 2f - edge * 2f);
-            var nx = Mathf.Max(1, Mathf.FloorToInt(spanX / spacing));
-            var nz = Mathf.Max(1, Mathf.FloorToInt(spanZ / spacing));
+            var arena = new Vector2(_halfX * 2f, _halfZ * 2f);
+            var target = RoomScaleDensity.FromArea(InteriorClusterDensity, arena);
+            if (target <= 0) return;
+
             var playerLocal = _room.PlayerSpawn - _room.Origin;
+            var minGap = spacing * 0.5f;
+            var placed = new List<Vector2>();
             var index = 0;
-            for (var ix = 0; ix <= nx; ix++)
+
+            bool TryPlace(float x, float z)
             {
-                var x = Mathf.Lerp(-spanX * 0.5f, spanX * 0.5f, ix / (float)nx);
-                for (var iz = 0; iz <= nz; iz++)
+                if (InteriorCount >= target) return false;
+                if (!IsFree(x, z, margin)) return false;
+                if (IsReserved(x, z)) return false;
+                for (var i = 0; i < placed.Count; i++)
                 {
-                    var z = Mathf.Lerp(-spanZ * 0.5f, spanZ * 0.5f, iz / (float)nz);
-                    if (!IsFree(x, z, margin)) continue;
-                    if (IsReserved(x, z)) continue;
-                    var rotation = Quaternion.Euler(0f, (ix + iz) % 2 == 0 ? 0f : 90f, 0f);
-                    place(new Vector3(x, 0f, z), rotation, index);
-                    InteriorCount++;
-                    index++;
-                    var dx = x - playerLocal.x;
-                    var dz = z - playerLocal.z;
-                    var distance = Mathf.Sqrt(dx * dx + dz * dz);
-                    if (distance < NearestInteriorDistance) NearestInteriorDistance = distance;
+                    var dx0 = x - placed[i].x;
+                    var dz0 = z - placed[i].y;
+                    if (dx0 * dx0 + dz0 * dz0 < minGap * minGap) return false;
+                }
+
+                var rotation = Quaternion.Euler(0f, index % 2 == 0 ? 0f : 90f, 0f);
+                place(new Vector3(x, 0f, z), rotation, index);
+                InteriorCount++;
+                index++;
+                placed.Add(new Vector2(x, z));
+                var dx = x - playerLocal.x;
+                var dz = z - playerLocal.z;
+                var distance = Mathf.Sqrt(dx * dx + dz * dz);
+                if (distance < NearestInteriorDistance) NearestInteriorDistance = distance;
+                return true;
+            }
+
+            // 1) 优先落在核心层按面积生成的中场簇中心附近(掩体簇的间隙里),与核心层共用同一批面积点位。
+            if (_layout != null && _layout.MidfieldClusters.Count > 0)
+            {
+                var offsets = new[]
+                {
+                    Vector2.zero, new Vector2(5.2f, 0f), new Vector2(-5.2f, 0f),
+                    new Vector2(0f, 5.2f), new Vector2(0f, -5.2f),
+                    new Vector2(5.2f, 5.2f), new Vector2(-5.2f, 5.2f),
+                    new Vector2(5.2f, -5.2f), new Vector2(-5.2f, -5.2f),
+                };
+                for (var i = 0; i < _layout.MidfieldClusters.Count && InteriorCount < target; i++)
+                {
+                    var cluster = _layout.MidfieldClusters[i];
+                    for (var k = 0; k < offsets.Length; k++)
+                    {
+                        if (TryPlace(cluster.x + offsets[k].x, cluster.y + offsets[k].y)) break;
+                    }
+                }
+            }
+
+            // 2) 余量按主题间距网格铺满整个场地内部(包括玩家出生点周围),直到达到面积换算的目标数量。
+            if (InteriorCount < target)
+            {
+                const float edge = 8f;
+                var spanX = Mathf.Max(1f, _halfX * 2f - edge * 2f);
+                var spanZ = Mathf.Max(1f, _halfZ * 2f - edge * 2f);
+                var nx = Mathf.Max(1, Mathf.FloorToInt(spanX / spacing));
+                var nz = Mathf.Max(1, Mathf.FloorToInt(spanZ / spacing));
+                for (var ix = 0; ix <= nx && InteriorCount < target; ix++)
+                {
+                    var x = Mathf.Lerp(-spanX * 0.5f, spanX * 0.5f, ix / (float)nx);
+                    for (var iz = 0; iz <= nz && InteriorCount < target; iz++)
+                    {
+                        var z = Mathf.Lerp(-spanZ * 0.5f, spanZ * 0.5f, iz / (float)nz);
+                        TryPlace(x, z);
+                    }
+                }
+            }
+
+            // 3) 面积目标仍有余量、但出生点附近被核心层按面积补的掩体占掉近点时,在出生点周围按环补到位。
+            if (InteriorCount < target && NearestInteriorDistance > 24f)
+            {
+                for (var ring = 0; ring < 4 && InteriorCount < target; ring++)
+                {
+                    var radius = 12f + ring * 6f;
+                    for (var step = 0; step < 16 && InteriorCount < target; step++)
+                    {
+                        var angle = step * Mathf.PI * 2f / 16f + ring * 0.2f;
+                        TryPlace(playerLocal.x + Mathf.Cos(angle) * radius, playerLocal.z + Mathf.Sin(angle) * radius);
+                    }
+
+                    if (NearestInteriorDistance <= 24f) break;
                 }
             }
         }

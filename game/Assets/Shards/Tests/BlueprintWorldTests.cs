@@ -114,8 +114,14 @@ namespace Shards.Tests
                 var template = Bootstrap.RoomTemplates.Find(id) as LayoutRoomTemplate;
                 Assert.That(template, Is.Not.Null, id + " 应已登记进模板池");
                 var layout = template.Layout;
+                var rawLayout = RoomTestSupport.LoadLayout(id);
                 Assert.That(layout.ScaleFactor, Is.EqualTo(5f), id + " 应按 ×5 放大");
                 Assert.That(layout.Arena.Size, Is.EqualTo(ScaledSizes[id]), id + " 放大后的场地尺寸");
+                Assert.That(layout.Cover.Count, Is.GreaterThan(rawLayout.Cover.Count), id + " 核心层应按面积补中场掩体");
+                Assert.That(layout.MidfieldClusters.Count, Is.GreaterThan(0), id + " 核心层应生成按面积的中场簇");
+                Assert.That(layout.EnemySpawns.Count, Is.GreaterThanOrEqualTo(rawLayout.EnemySpawns.Count), id + " 战斗房出现点不减少");
+                Assert.That(layout.EnemySpawns.Count, Is.LessThanOrEqualTo(rawLayout.EnemySpawns.Count + 8),
+                    id + " 核心层最多向战斗房补 8 个中场出现点");
 
                 var origin = Vector3.right * (1200f + index * 450f);
                 var room = template.Build(new RoomBuildContext
@@ -166,6 +172,7 @@ namespace Shards.Tests
                     Debug.Log($"[Shards][Blueprint] scaled template={id} bounds={ScaledSizes[id].x:0}x{ScaledSizes[id].y:0} " +
                               $"wall={WallHeights[id]:0.0} scale={layout.ScaleFactor:0} build_ms={room.Stats.TotalMilliseconds:0.0} " +
                               $"decor={world.Scenery.DecorCount} interior={world.Scenery.InteriorCount} " +
+                              $"midfield={layout.MidfieldClusters.Count} covers={layout.Cover.Count} " +
                               $"nearest_interior={world.Scenery.NearestInteriorDistance:0.0} nearest_cover={nearCover[0]:0.0} " +
                               $"covers_within_40m={nearCover.Count(distance => distance <= 40f)} " +
                               $"spawns={room.EnemySpawns.Count} exits={room.Exits.Count}");
@@ -200,24 +207,8 @@ namespace Shards.Tests
             }
         }
 
-        private static readonly Dictionary<string, float> InteriorGridSpacing = new Dictionary<string, float>
-        {
-            [BlueprintContent.MachineShopTemplateId] = 18f,
-            [BlueprintContent.AssemblyLineTemplateId] = 20f,
-            [BlueprintContent.RackAisleTemplateId] = 17f,
-        };
-
-        // 与 BlueprintScenery.PlaceInteriorClusters 的「边缘 8 米 + 固定间距网格」面积口径一致:
-        // 网格单元数只由场地尺寸决定,随面积增长,用独立重算来验证布景确实按面积铺开。
-        private static int InteriorGridCells(Vector2 arenaSize, float spacing)
-        {
-            const float edge = 8f;
-            var spanX = Mathf.Max(1f, arenaSize.x - edge * 2f);
-            var spanZ = Mathf.Max(1f, arenaSize.y - edge * 2f);
-            var nx = Mathf.Max(1, Mathf.FloorToInt(spanX / spacing));
-            var nz = Mathf.Max(1, Mathf.FloorToInt(spanZ / spacing));
-            return (nx + 1) * (nz + 1);
-        }
+        // 中场布景目标数量由 RoomScaleDensity.FromArea(1/900, 场地面积) 换算;独立重算验证按面积增长且无固定上限。
+        private const float InteriorClusterDensity = 1f / 900f;
 
         [UnityTest]
         public IEnumerator SceneryDensity_ScaledDecorGrows_AndInteriorFillsAreaGrid()
@@ -239,6 +230,7 @@ namespace Shards.Tests
                 var rawCount = rawWorld.Scenery.DecorCount;
                 var rawInterior = rawWorld.Scenery.InteriorCount;
                 var rawHalfX = rawWorld.Scenery.HalfX;
+                var rawTarget = RoomScaleDensity.FromArea(InteriorClusterDensity, rawLayout.Arena.Size);
                 rawWorld.Dispose();
                 yield return null;
                 rawRoom.Dispose();
@@ -257,25 +249,23 @@ namespace Shards.Tests
                 var scaledHalfX = scaledWorld.Scenery.HalfX;
                 try
                 {
-                    var spacing = InteriorGridSpacing[id];
-                    var rawCells = InteriorGridCells(rawLayout.Arena.Size, spacing);
-                    var scaledCells = InteriorGridCells(template.Layout.Arena.Size, spacing);
+                    var scaledTarget = RoomScaleDensity.FromArea(InteriorClusterDensity, template.Layout.Arena.Size);
+                    Debug.Log($"[Shards][Blueprint] density template={id} raw_decor={rawCount} scaled_decor={scaledCount} " +
+                              $"ratio={scaledCount / (float)rawCount:0.00} raw_interior={rawInterior} scaled_interior={scaledInterior} " +
+                              $"raw_target={rawTarget} scaled_target={scaledTarget} " +
+                              $"raw_perimeter={rawHalfX * 4f:0.0} scaled_perimeter={scaledHalfX * 4f:0.0}");
                     Assert.That(rawCount, Is.GreaterThan(0), id + " 未放大房间也应有蓝图布景");
                     Assert.That(scaledHalfX, Is.EqualTo(rawHalfX * 5f).Within(0.01f));
                     Assert.That(scaledCount, Is.GreaterThan(rawCount * 2),
                         id + ": 放大后周长与面积增大,装饰数量应显著增长(未放大 " + rawCount + ",放大后 " + scaledCount + ")");
-                    Assert.That(scaledCells, Is.GreaterThanOrEqualTo(rawCells * 15),
-                        id + ": 按面积铺开的网格容量应随 ×5 放大增长(未放大 " + rawCells + " 格,放大后 " + scaledCells + " 格)");
-                    Assert.That(scaledInterior, Is.GreaterThanOrEqualTo(Mathf.CeilToInt(scaledCells * 0.2f)),
-                        id + ": 放大后中场布景应覆盖面积网格至少两成(网格 " + scaledCells + " 格,实际 " + scaledInterior + " 组)");
-                    Assert.That(scaledInterior, Is.LessThanOrEqualTo(scaledCells),
-                        id + ": 中场布景组数不可能超过网格容量(网格 " + scaledCells + " 格,实际 " + scaledInterior + " 组)");
+                    Assert.That(scaledTarget, Is.GreaterThanOrEqualTo(Mathf.Max(1, rawTarget) * 15),
+                        id + ": 按 RoomScaleDensity.FromArea 换算的中场目标应随 ×5 面积增长(未放大 " + rawTarget + ",放大后 " + scaledTarget + ")");
+                    Assert.That(scaledInterior, Is.GreaterThanOrEqualTo(Mathf.CeilToInt(scaledTarget * 0.5f)),
+                        id + ": 放大后中场布景应至少达到面积目标的五成(目标 " + scaledTarget + ",实际 " + scaledInterior + " 组)");
+                    Assert.That(scaledInterior, Is.LessThanOrEqualTo(scaledTarget),
+                        id + ": 中场布景组数不应超过面积目标(目标 " + scaledTarget + ",实际 " + scaledInterior + " 组)");
                     Assert.That(scaledCount, Is.GreaterThan(240),
                         id + ": 放大后布景块数应超过 240(验证不存在把面积产物砍到 240 的上限;实测 " + scaledCount + ")");
-                    Debug.Log($"[Shards][Blueprint] density template={id} raw_decor={rawCount} scaled_decor={scaledCount} " +
-                              $"ratio={scaledCount / (float)rawCount:0.00} raw_interior={rawInterior} scaled_interior={scaledInterior} " +
-                              $"raw_cells={rawCells} scaled_cells={scaledCells} " +
-                              $"raw_perimeter={rawHalfX * 4f:0.0} scaled_perimeter={scaledHalfX * 4f:0.0}");
                 }
                 finally
                 {
@@ -348,7 +338,8 @@ namespace Shards.Tests
 
             Assert.That(found, Is.Not.Null, "固定种子扫描应能在普通局计划里抽到蓝图战斗房");
             Assert.That(found.TemplateId, Does.StartWith("room.blueprint.combat."), "计划应使用蓝图房间计划 id");
-            Assert.That(found.Encounter.Waves.Count, Is.GreaterThanOrEqualTo(1));
+            Assert.That(found.Encounter.Waves.Count, Is.InRange(4, 5), "面积×25 运行期难度下蓝图房应分 4–5 波");
+            Assert.That(found.Encounter.EnemyCount, Is.InRange(24, 32), "面积×25 运行期难度下蓝图房每房应为 24–32 只");
             Assert.That(found.Encounter.EnemyCount, Is.EqualTo(found.Encounter.Waves.Sum(wave => wave.Enemies.Count)));
 
             var template = Bootstrap.Layouts.Resolve(found);
@@ -432,7 +423,9 @@ namespace Shards.Tests
             Assert.That(harness.Room.ScaleFactor, Is.EqualTo(5f));
             Assert.That(harness.World, Is.Not.Null);
             Assert.That(harness.World.Scenery.Theme, Is.EqualTo(BlueprintScenery.ThemeKind.MachineShop));
-            Assert.That(harness.Room.EnemySpawns.Count, Is.EqualTo(21), "车间出现点数量应与布局一致");
+            var firstRaw = RoomTestSupport.LoadLayout(cycle[0]);
+            Assert.That(harness.Room.EnemySpawns.Count, Is.InRange(firstRaw.EnemySpawns.Count, firstRaw.EnemySpawns.Count + 8),
+                "车间出现点数量应等于原布局出现点加上核心层按面积补的中场出现点");
             Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(harness.Room.EnemySpawns.Count), "全部出现点应放出通用敌人");
             Assert.That(GroundShader(harness.Room), Is.EqualTo(BlueprintStyles.GridShaderName));
             Assert.That(Bootstrap.Rendering.Style.Active.Id, Is.EqualTo(BlueprintStyles.ProfileId));

@@ -157,7 +157,8 @@ namespace Shards.Tests
             var templates = AllTemplates().Where(t => t.Layout.Function == RoomFunction.Combat)
                 .OrderBy(t => t.Id, StringComparer.Ordinal).ToList();
             Debug.Log($"[Shards][RoomScale][Lifecycle] combat_templates={templates.Count}");
-            Assert.That(templates.Count, Is.EqualTo(42), "应覆盖全部战斗房模板（共享池 + 各世界专属池，按 id 去重）。");
+            // 共享池含蓝图制图 3 个战斗房，战斗房总数由 42 变为 45。
+            Assert.That(templates.Count, Is.EqualTo(45), "应覆盖全部战斗房模板（共享池 + 各世界专属池，按 id 去重，含蓝图制图 3 个）。");
             var content = Bootstrap.Combat.Content;
             foreach (var template in templates)
             {
