@@ -25,6 +25,26 @@ namespace Shards.Game.Rooms
         public static LayoutRoomTemplate Resolve(string id) =>
             (LayoutRoomTemplate)(Source.Find(id) ?? throw new InvalidOperationException($"未找到敦煌房间模板 {id}。"));
 
+        /// <summary>按原始(未缩放)尺寸读取包内模板，供放大前后对照与证据工具使用。</summary>
+        public static RoomLayout LoadUnscaled(string id)
+        {
+            var issues = new List<ContentIssue>();
+            var file = RoomLayoutFiles.FileOf(id);
+            var path = Path.Combine(PackDirectory, file);
+            if (!File.Exists(path))
+            {
+                throw new InvalidOperationException($"未找到敦煌房间模板 {id} 的原始文件 {path}。");
+            }
+
+            var layout = RoomLayoutReader.Read(id, File.ReadAllText(path), issues);
+            if (issues.Count > 0 || layout == null)
+            {
+                throw new ContentValidationException(issues);
+            }
+
+            return layout;
+        }
+
         /// <summary>包里全部战斗模板的 id,按清单顺序。</summary>
         public static IReadOnlyList<string> CombatTemplateIds()
         {

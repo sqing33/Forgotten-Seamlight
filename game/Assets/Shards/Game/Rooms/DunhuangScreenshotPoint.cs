@@ -24,12 +24,14 @@ namespace Shards.Game.Rooms
         private const float FieldOfView = 45f;
 
         // 主视角优先站 18m 净视线位,被平台/掩体挡住时依次试侧移、缩短距离并换出口门位。
+        // 这里的数值是 ×1 基准，实际机位按 room.ScaleFactor 换算（×5 时拉到 90m 量级）。
         private static readonly float[] MainStandDistances = { 18f, 17f, 16f, 15f, 14f, 13f, 12f, 11f, 10f };
         private static readonly float[] MainLaterals = { 0f, 1f, -1f, 1.5f, -1.5f, 2f, -2f };
 
-        // 入口侧机位优先门内 6m 居中,被掩体挡住时依次试侧移与高度。
-        private static readonly float[] EntryDistances = { 6f, 5.5f, 5f, 6.5f, 7f, 4.5f, 8f, 10f, 12f };
-        private static readonly float[] EntryLaterals = { 0f, 1.2f, -1.2f, 2.2f, -2.2f, 3f, -3f };
+        // 入口侧机位以固定尺寸的门标记为基准:先按视场角算出让 3.55m 高柱梁占画面约 70% 的贴合距离，
+        // 再按该距离的倍率试远近、按门柱半距的倍率试侧移、按高度试抬升。门标记不随房间放大，机位也不随房间拉远。
+        private static readonly float[] EntryDistanceScales = { 1f, 0.92f, 0.83f, 1.08f, 1.17f, 0.75f, 1.33f, 1.67f, 2f };
+        private static readonly float[] EntryLateralScales = { 0f, 0.7f, -0.7f, 1.3f, -1.3f, 1.8f, -1.8f };
         private static readonly float[] EntryHeights = { 2.8f, 3.2f, 2.4f, 3.6f };
 
         private readonly string _templateId;
@@ -93,7 +95,7 @@ namespace Shards.Game.Rooms
             player.Weapons.Give("weapon.rifle");
 
             // 建世界:scenery 与天空接管,飘带灵在 director.Spawned 里挂上专属外观。
-            _ = new DunhuangWorld(boot, room, player);
+            _ = new DunhuangWorld(boot, room, player, template.Layout);
             player.Teleport(room.PlayerSpawn);
             player.SnapFacing(Quaternion.Euler(0f, room.PlayerSpawnYaw, 0f) * Vector3.forward);
             boot.Enemies.BindRoom(room);
@@ -186,7 +188,9 @@ namespace Shards.Game.Rooms
                 toCenter = Vector3.forward;
             }
 
-            var position = target + toCenter.normalized * 7.5f + Vector3.up * 3.2f;
+            // 机位向心距离按云座自身边长换算（×1 的 10m 台座为 7.5m），放大后仍贴着台顶取景。
+            var padRadius = pad != null ? Mathf.Max(2f, Mathf.Max(pad.Size.x, pad.Size.y) * 0.75f) : 7.5f;
+            var position = target + toCenter.normalized * padRadius + Vector3.up * 3.2f;
             camera.transform.SetPositionAndRotation(position, Quaternion.LookRotation(target + Vector3.up * 0.9f - position));
             var hold = Time.time + 0.4f;
             while (Time.time < hold)
@@ -197,16 +201,19 @@ namespace Shards.Game.Rooms
 
         private static bool PickMainSpot(GameBootstrap boot, Room room, out Vector3 doorPosition, out Vector3 inward, out Vector3 stand)
         {
+            var scale = room.ScaleFactor > 1f ? room.ScaleFactor : 1f;
             foreach (var door in room.Doors)
             {
                 if (door.Role == RoomDoorRole.Entry) continue;
                 var dir = InwardOf(room, door);
                 if (dir == Vector3.zero) continue;
                 var lateralDir = Vector3.Cross(Vector3.up, dir).normalized;
-                foreach (var distance in MainStandDistances)
+                foreach (var baseDistance in MainStandDistances)
                 {
-                    foreach (var lateral in MainLaterals)
+                    var distance = baseDistance * scale;
+                    foreach (var baseLateral in MainLaterals)
                     {
+                        var lateral = baseLateral * scale;
                         var candidate = door.Position + dir * distance + lateralDir * lateral + Vector3.up * 0.1f;
                         if (!HorizontallyInside(room.Bounds, candidate)) continue;
                         if (OverlapsRoom(room, candidate + Vector3.up * 0.6f, 0.15f)) continue;
@@ -239,6 +246,8 @@ namespace Shards.Game.Rooms
         private static bool PickEntryCamera(Room room, PlayerCharacter player, out Vector3 doorPosition, out Vector3 inward,
             out Vector3 cameraPosition, out Vector3 stand)
         {
+            // 门标记是角色尺度的固定几何:按视场角与梁高算出能看全门标记的基准距离，再按倍率试机位。
+            var fitDistance = DunhuangPlaytest.DoorBeamHeight * 1.4f / (2f * Mathf.Tan(FieldOfView * 0.5f * Mathf.Deg2Rad));
             foreach (var door in room.Doors)
             {
                 if (door.Role != RoomDoorRole.Entry) continue;
@@ -248,10 +257,12 @@ namespace Shards.Game.Rooms
                 var markerPoints = DoorMarkerPoints(door, dir).ToList();
                 var lookAt = door.Position + Vector3.up * 1.9f;
 
-                foreach (var lateral in EntryLaterals)
+                foreach (var lateralScale in EntryLateralScales)
                 {
-                    foreach (var distance in EntryDistances)
+                    var lateral = lateralScale * DunhuangPlaytest.DoorPostLateral;
+                    foreach (var distanceScale in EntryDistanceScales)
                     {
+                        var distance = fitDistance * distanceScale;
                         foreach (var height in EntryHeights)
                         {
                             var camera = door.Position + dir * distance + side * lateral + Vector3.up * height;
@@ -263,7 +274,7 @@ namespace Shards.Game.Rooms
                             doorPosition = door.Position;
                             inward = dir;
                             cameraPosition = camera;
-                            stand = door.Position + dir * (distance + 5f) + side * lateral + Vector3.up * 0.1f;
+                            stand = door.Position + dir * (distance + fitDistance * 0.83f) + side * lateral + Vector3.up * 0.1f;
                             player.Teleport(stand);
                             player.SnapFacing(-dir);
                             return true;
@@ -307,11 +318,13 @@ namespace Shards.Game.Rooms
         private static IEnumerable<Vector3> DoorMarkerPoints(RoomDoorSocket door, Vector3 inward)
         {
             var side = Vector3.Cross(inward, Vector3.up).normalized;
-            yield return door.Position + side * 1.7f + Vector3.up * 1.7f;
-            yield return door.Position - side * 1.7f + Vector3.up * 1.7f;
-            yield return door.Position + Vector3.up * 3.55f;
-            yield return door.Position + side * 1.7f + Vector3.up * 3.55f;
-            yield return door.Position - side * 1.7f + Vector3.up * 3.55f;
+            var lateral = DunhuangPlaytest.DoorPostLateral;
+            var beam = DunhuangPlaytest.DoorBeamHeight;
+            yield return door.Position + side * lateral + Vector3.up * lateral;
+            yield return door.Position - side * lateral + Vector3.up * lateral;
+            yield return door.Position + Vector3.up * beam;
+            yield return door.Position + side * lateral + Vector3.up * beam;
+            yield return door.Position - side * lateral + Vector3.up * beam;
         }
 
         private static bool HorizontallyInside(Bounds bounds, Vector3 point)

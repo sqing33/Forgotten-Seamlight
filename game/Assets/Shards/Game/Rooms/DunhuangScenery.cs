@@ -61,12 +61,43 @@ namespace Shards.Game.Rooms
         private readonly Transform _pastoral;
         private readonly Mural _mural = new Mural();
         private readonly Texture _grain;
+        private readonly RoomLayout _layout;
+        private readonly float _scale;
         private int _seed = 12345;
 
-        public DunhuangScenery(Room room, Texture grain)
+        /// <summary>按面积生成的地面莲座环数量。</summary>
+        public int GroundRingCount { get; private set; }
+
+        /// <summary>墙面彩带条板数量。</summary>
+        public int WallRegisterPanelCount { get; private set; }
+
+        /// <summary>墙面佛光数量。</summary>
+        public int WallHaloCount { get; private set; }
+
+        /// <summary>墙面壁龛数量（按墙面宽度生成）。</summary>
+        public int WallNicheCount { get; private set; }
+
+        /// <summary>墙面风化斑块数量。</summary>
+        public int WallWeatherBlobCount { get; private set; }
+
+        /// <summary>平台之间的飘带数量。</summary>
+        public int PadRibbonCount { get; private set; }
+
+        /// <summary>复用的中场掩体簇数量（仅战斗房有）。</summary>
+        public int MidfieldClustersUsed { get; private set; }
+
+        /// <summary>中场簇旁补的莲座环与卷云件数。</summary>
+        public int MidfieldDecorCount { get; private set; }
+
+        /// <summary>全部壁画装饰三角形的总数，用来核对布景密度随房间比例增长。</summary>
+        public int DecorTriangleCount => _mural.TriangleCount;
+
+        public DunhuangScenery(Room room, Texture grain, RoomLayout layout = null)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
             _grain = grain;
+            _layout = layout;
+            _scale = room.ScaleFactor > 1f ? room.ScaleFactor : 1f;
             SetSeed(room.TemplateId ?? "");
             _root.transform.SetParent(room.PropRoot, false);
             _root.transform.position = room.Bounds.center - Vector3.up * room.Bounds.extents.y;
@@ -300,6 +331,7 @@ namespace Shards.Game.Rooms
             const float panel = 1.5f;
             const float gap = 0.3f;
             var count = Mathf.Max(1, Mathf.FloorToInt(face.Width / (panel + gap)));
+            WallRegisterPanelCount += count;
             var start = -count * (panel + gap) * 0.5f + gap * 0.5f;
             for (var i = 0; i < count; i++)
             {
@@ -316,6 +348,7 @@ namespace Shards.Game.Rooms
         private void PaintHalos(Face face, float spacing, float heightFraction, float radius)
         {
             var count = Mathf.Max(1, Mathf.FloorToInt(face.Width / spacing));
+            WallHaloCount += count;
             var y = face.Bottom + face.Height * heightFraction;
             for (var i = 0; i < count; i++)
             {
@@ -333,28 +366,41 @@ namespace Shards.Game.Rooms
             if (face.Width < 2.6f || face.Height < 2.6f) return;
             const float w = 2.0f;
             const float h = 2.4f;
+            // 壁龛按墙面宽度铺开：基准墙宽约 5 米一座，房间放大后长墙按同密度继续排龛，而不是整面墙只留一座。
+            const float baseSpacing = 5f;
             var bottom = face.Bottom + 0.5f;
             if (bottom + h > face.Bottom + face.Height - 0.2f) return;
             var frame = Deco("NicheFrame", BandOchre, 0.05f);
             var inner = Deco("NicheInner", NicheRed, 0.06f);
-            _mural.Quad(face.Point(-w * 0.5f - 0.18f, bottom - 0.18f), face.Point(w * 0.5f + 0.18f, bottom - 0.18f),
-                face.Point(w * 0.5f + 0.18f, bottom), face.Point(-w * 0.5f - 0.18f, bottom), frame);
-            _mural.Quad(face.Point(-w * 0.5f - 0.18f, bottom + h), face.Point(w * 0.5f + 0.18f, bottom + h),
-                face.Point(w * 0.5f + 0.18f, bottom + h + 0.18f), face.Point(-w * 0.5f - 0.18f, bottom + h + 0.18f), frame);
-            _mural.Quad(face.Point(-w * 0.5f - 0.18f, bottom), face.Point(-w * 0.5f, bottom),
-                face.Point(-w * 0.5f, bottom + h), face.Point(-w * 0.5f - 0.18f, bottom + h), frame);
-            _mural.Quad(face.Point(w * 0.5f, bottom), face.Point(w * 0.5f + 0.18f, bottom),
-                face.Point(w * 0.5f + 0.18f, bottom + h), face.Point(w * 0.5f, bottom + h), frame);
-            _mural.Quad(face.Point(-w * 0.5f, bottom), face.Point(w * 0.5f, bottom),
-                face.Point(w * 0.5f, bottom + h), face.Point(-w * 0.5f, bottom + h), inner);
-            _mural.Disc(face.Point(0f, bottom + h * 0.62f), face.Tangent, face.Normal, 0.5f, Deco("NicheHalo", HaloGold, 0.05f));
-            _mural.Quad(face.Point(-w * 0.62f, bottom - 0.34f), face.Point(w * 0.62f, bottom - 0.34f),
-                face.Point(w * 0.62f, bottom - 0.18f), face.Point(-w * 0.62f, bottom - 0.18f), Deco("BandWhite", BandWhite, 0.05f));
+            var halo = Deco("NicheHalo", HaloGold, 0.05f);
+            var white = Deco("BandWhite", BandWhite, 0.05f);
+            var count = Mathf.Max(1, Mathf.FloorToInt(face.Width / baseSpacing));
+            var step = face.Width / count;
+            for (var i = 0; i < count; i++)
+            {
+                var cx = -face.Width * 0.5f + (i + 0.5f) * step;
+                _mural.Quad(face.Point(cx - w * 0.5f - 0.18f, bottom - 0.18f), face.Point(cx + w * 0.5f + 0.18f, bottom - 0.18f),
+                    face.Point(cx + w * 0.5f + 0.18f, bottom), face.Point(cx - w * 0.5f - 0.18f, bottom), frame);
+                _mural.Quad(face.Point(cx - w * 0.5f - 0.18f, bottom + h), face.Point(cx + w * 0.5f + 0.18f, bottom + h),
+                    face.Point(cx + w * 0.5f + 0.18f, bottom + h + 0.18f), face.Point(cx - w * 0.5f - 0.18f, bottom + h + 0.18f), frame);
+                _mural.Quad(face.Point(cx - w * 0.5f - 0.18f, bottom), face.Point(cx - w * 0.5f, bottom),
+                    face.Point(cx - w * 0.5f, bottom + h), face.Point(cx - w * 0.5f - 0.18f, bottom + h), frame);
+                _mural.Quad(face.Point(cx + w * 0.5f, bottom), face.Point(cx + w * 0.5f + 0.18f, bottom),
+                    face.Point(cx + w * 0.5f + 0.18f, bottom + h), face.Point(cx + w * 0.5f, bottom + h), frame);
+                _mural.Quad(face.Point(cx - w * 0.5f, bottom), face.Point(cx + w * 0.5f, bottom),
+                    face.Point(cx + w * 0.5f, bottom + h), face.Point(cx - w * 0.5f, bottom + h), inner);
+                _mural.Disc(face.Point(cx, bottom + h * 0.62f), face.Tangent, face.Normal, 0.5f, halo);
+                _mural.Quad(face.Point(cx - w * 0.62f, bottom - 0.34f), face.Point(cx + w * 0.62f, bottom - 0.34f),
+                    face.Point(cx + w * 0.62f, bottom - 0.18f), face.Point(cx - w * 0.62f, bottom - 0.18f), white);
+            }
+
+            WallNicheCount += count;
         }
 
         private void PaintWeather(Face face, float spacing, float scale)
         {
             var count = Mathf.Max(1, Mathf.FloorToInt(face.Width / spacing));
+            WallWeatherBlobCount += count;
             var under = Deco("Under", BrickUnder, 0.2f);
             for (var i = 0; i < count; i++)
             {
@@ -405,6 +451,7 @@ namespace Shards.Game.Rooms
                 var landing = LandFor(pads[i], pads, room.Bounds.extents, _seed + i * 91);
                 var ribbon = Deco("Ribbon" + (i % ribbonColors.Length), ribbonColors[i % ribbonColors.Length], 0.06f);
                 _mural.Ribbon(pads[i].Point + Vector3.up * 0.3f, landing, 0.44f, 0.2f, i * 2.1f, ribbon);
+                PadRibbonCount++;
             }
 
             // 两条高空环境飘带,横贯场地,营造壁画的天衣感。
@@ -421,8 +468,8 @@ namespace Shards.Game.Rooms
         private void PaintPad(Vector3 edge, float top)
         {
             var point = new Vector3(edge.x, top + 0.02f, edge.z);
-            _mural.Disc(point, Vector3.right, Vector3.up, 0.85f, Deco("Pad", CloudWhite, 0.1f));
-            _mural.Ring(point + Vector3.up * 0.005f, Vector3.right, Vector3.up, 1.0f, 0.85f, Deco("BandCinnabar", BandCinnabar, 0.05f));
+            _mural.Disc(point, Vector3.right, Vector3.forward, 0.85f, Deco("Pad", CloudWhite, 0.1f));
+            _mural.Ring(point + Vector3.up * 0.005f, Vector3.right, Vector3.forward, 1.0f, 0.85f, Deco("BandCinnabar", BandCinnabar, 0.05f));
             _mural.ScrollCloud(point + Vector3.right * 1.15f, Vector3.right, Vector3.forward, 0.5f, Deco("PadCloud", CloudWhite, 0.12f));
         }
 
@@ -459,18 +506,20 @@ namespace Shards.Game.Rooms
             var half = room.Bounds.extents;
             var rings = new[] { BandCinnabar, BandWhite, BandAzurite, HaloGold };
             // 地面莲座环按面积生成：放大后按房间比例的平方补足数量，房间中部不显空。
-            var ringCount = Mathf.Max(2, RoomScaleDensity.AreaCount(2, room.ScaleFactor));
+            var ringCount = Mathf.Max(2, RoomScaleDensity.AreaCount(2, _scale));
+            GroundRingCount = ringCount;
             for (var m = 0; m < ringCount; m++)
             {
                 var seed = _seed + m * 57;
                 var x = (Frac(Mathf.Sin(seed * 12.9898f) * 43758.5453f) * 2f - 1f) * (half.x - 8f);
                 var z = (Frac(Mathf.Sin(seed * 78.233f) * 12543.123f) * 2f - 1f) * (half.y - 7f);
-                var point = new Vector3(x, 0.012f + m * 0.002f, z);
+                var point = new Vector3(x, 0.012f + (m % 8) * 0.001f, z);
                 var radii = new[] { 2.3f, 1.7f, 1.1f, 0.55f };
                 for (var i = 0; i < radii.Length; i++)
                 {
                     var inner = i + 1 < radii.Length ? radii[i + 1] : 0f;
-                    _mural.Ring(point, Vector3.right, Vector3.up, radii[i], inner, Deco("FloorRing" + i, rings[i], 0.08f));
+                    // 莲座环平铺在地面（XZ 平面），不是竖立的半圆拱。
+                    _mural.Ring(point, Vector3.right, Vector3.forward, radii[i], inner, Deco("FloorRing" + i, rings[i], 0.08f));
                 }
             }
 
@@ -484,6 +533,27 @@ namespace Shards.Game.Rooms
                 {
                     _mural.ScrollCloud(new Vector3(basePoint.x + side.x * s * 1.9f, 0.02f, basePoint.z + side.z * s * 1.9f),
                         side, Vector3.forward, 0.62f, Deco("DoorCloud", CloudWhite, 0.12f));
+                }
+            }
+
+            // 中场簇装饰：复用核心层按面积生成的中场掩体簇中心（仅战斗房有），每簇铺一座莲座小环与一朵卷云，
+            // 让放大后的房间中场在掩体之间也有本世界的矿彩布景，而不是只靠随机散点。
+            if (_layout != null && _layout.MidfieldClusters != null && _layout.MidfieldClusters.Count > 0)
+            {
+                var clusterColors = new[] { BandAzurite, BandMalachite, BandCinnabar, HaloGold };
+                for (var c = 0; c < _layout.MidfieldClusters.Count; c++)
+                {
+                    var cluster = _layout.MidfieldClusters[c];
+                    var point = new Vector3(cluster.x, 0.014f + c * 0.001f, cluster.y);
+                    _mural.Ring(point, Vector3.right, Vector3.forward, 2.6f, 2.0f, Deco("ClusterRingA", BandOchre, 0.08f));
+                    _mural.Ring(point, Vector3.right, Vector3.forward, 1.8f, 1.2f,
+                        Deco("ClusterRingB" + (c % clusterColors.Length), clusterColors[c % clusterColors.Length], 0.08f));
+                    _mural.Disc(point, Vector3.right, Vector3.forward, 0.55f, Deco("ClusterDisc", CloudWhite, 0.1f));
+                    var angle = c * 2.39996f;
+                    var cloudPoint = point + new Vector3(Mathf.Cos(angle) * 5.2f, 0f, Mathf.Sin(angle) * 5.2f);
+                    _mural.ScrollCloud(cloudPoint, Vector3.right, Vector3.forward, 0.9f, Deco("ClusterCloud", CloudWhite, 0.12f));
+                    MidfieldClustersUsed++;
+                    MidfieldDecorCount += 2;
                 }
             }
         }
@@ -522,6 +592,16 @@ namespace Shards.Game.Rooms
         {
             private readonly Dictionary<Material, List<Vector3>> _vertices = new Dictionary<Material, List<Vector3>>();
             private readonly Dictionary<Material, List<int>> _indices = new Dictionary<Material, List<int>>();
+
+            public int TriangleCount
+            {
+                get
+                {
+                    var total = 0;
+                    foreach (var list in _indices.Values) total += list.Count / 3;
+                    return total;
+                }
+            }
 
             public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Material material)
             {
