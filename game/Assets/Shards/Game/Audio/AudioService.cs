@@ -16,6 +16,9 @@ namespace Shards.Game.Audio
 
         /// <summary>预警音效:音量同音效,但只用预留的那几个音源,不会被其他音效挤掉。</summary>
         Warning,
+
+        /// <summary>环境声:一个专用循环音源,音量 = 音乐音量 × 总音量(随音乐通道一起调节与暂停)。</summary>
+        Ambience,
     }
 
     /// <summary>
@@ -75,19 +78,40 @@ namespace Shards.Game.Audio
         private readonly List<AudioVoice> _warning = new List<AudioVoice>();
         private GameSettings _settings;
         private float _musicLevel = 1f;
+        private float _ambienceLevel = 1f;
         private uint _sequence;
+        private bool _initialized;
+        private bool _suspended;
 
         /// <summary>背景音乐的音源。</summary>
         public AudioSource MusicSource { get; private set; }
 
+        /// <summary>环境声的循环音源;与音乐同时播放,走音乐音量通道。</summary>
+        public AudioSource AmbienceSource { get; private set; }
+
         /// <summary>背景音乐的实际音量:音乐音量 × 总音量。</summary>
         public float MusicVolume => _settings.MasterVolume * _settings.MusicVolume;
+
+        /// <summary>环境声的实际音量:音乐音量 × 总音量。</summary>
+        public float AmbienceVolume => _settings.MasterVolume * _settings.MusicVolume;
+
+        /// <summary>
+        /// 外部暂停探针(如 TimeController.IsPaused)。为真时背景音乐与环境声暂停,转假后接着播;
+        /// 供流程暂停菜单/复活界面使用,不改时间缩放之外的任何状态。
+        /// </summary>
+        public Func<bool> PausePredicate { get; set; }
+
+        /// <summary>当前是否因暂停探针而挂起(测试与诊断用)。</summary>
+        public bool IsSuspended => _suspended;
 
         /// <summary>音效与预警音效的实际音量:音效音量 × 总音量。</summary>
         public float SfxVolume => _settings.MasterVolume * _settings.SfxVolume;
 
         /// <summary>背景音乐是否在播(音量调成零时仍然在播,只是听不见)。</summary>
         public bool IsMusicPlaying => MusicSource != null && MusicSource.isPlaying;
+
+        /// <summary>环境声是否在播(音量调成零时仍然在播,只是听不见)。</summary>
+        public bool IsAmbiencePlaying => AmbienceSource != null && AmbienceSource.isPlaying;
 
         /// <summary>对象池里音效音源的个数;不随播放次数变化。</summary>
         public int SfxVoiceCount => _sfx.Count;
@@ -132,10 +156,40 @@ namespace Shards.Game.Audio
             MusicSource.clip = clip;
             MusicSource.loop = loop;
             MusicSource.Play();
+            if (_suspended) MusicSource.Pause();
         }
 
-        /// <summary>停止背景音乐。</summary>
+        /// <summary>停止背景音乐(立即静音,不留残响)。</summary>
         public void StopMusic() => MusicSource.Stop();
+
+        /// <summary>
+        /// 播放环境声。同一段环境声已经在播时不重新开始;换世界时直接切过去,旧片段立即停止。
+        /// </summary>
+        /// <param name="volume">这条环境声自己的音量(0 到 1),再乘上音乐音量与总音量。</param>
+        public void PlayAmbience(AudioClip clip, bool loop = true, float volume = 1f)
+        {
+            if (clip == null)
+            {
+                Debug.LogWarning("[Shards][Audio] 环境声没有音频片段,播放请求被忽略。");
+                return;
+            }
+
+            _ambienceLevel = Mathf.Clamp01(volume);
+            AmbienceSource.volume = _ambienceLevel * AmbienceVolume;
+            if (AmbienceSource.clip == clip && AmbienceSource.isPlaying)
+            {
+                AmbienceSource.loop = loop;
+                return;
+            }
+
+            AmbienceSource.clip = clip;
+            AmbienceSource.loop = loop;
+            AmbienceSource.Play();
+            if (_suspended) AmbienceSource.Pause();
+        }
+
+        /// <summary>停止环境声(立即静音,不留残响)。</summary>
+        public void StopAmbience() => AmbienceSource.Stop();
 
         /// <summary>
         /// 播放一个音效。池子里的音源都占着时,顶掉最早开始的那个。
@@ -202,6 +256,7 @@ namespace Shards.Game.Audio
             }
 
             MusicSource = CreateSource("Music");
+            AmbienceSource = CreateSource("Ambience");
             for (var i = 0; i < sfxVoices; i++)
             {
                 _sfx.Add(CreateVoice($"Sfx {i + 1}", AudioCategory.Sfx));
@@ -213,6 +268,25 @@ namespace Shards.Game.Audio
             }
 
             _settings.Changed += ApplyVolumes;
+            _initialized = true;
+        }
+
+        private void Update()
+        {
+            if (!_initialized) return;
+            var paused = PausePredicate != null && PausePredicate();
+            if (paused == _suspended) return;
+            _suspended = paused;
+            if (paused)
+            {
+                if (MusicSource.clip != null) MusicSource.Pause();
+                if (AmbienceSource.clip != null) AmbienceSource.Pause();
+            }
+            else
+            {
+                MusicSource.UnPause();
+                AmbienceSource.UnPause();
+            }
         }
 
         private void OnDestroy()
@@ -233,6 +307,9 @@ namespace Shards.Game.Audio
             var source = host.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.spatialBlend = 0f;
+            // 离房/换世界/暂停都不留混响尾巴:所有音源绕开混响区,混响送出为零。
+            source.bypassReverbZones = true;
+            source.reverbZoneMix = 0f;
             return source;
         }
 
@@ -285,6 +362,7 @@ namespace Shards.Game.Audio
         private void ApplyVolumes()
         {
             MusicSource.volume = _musicLevel * MusicVolume;
+            AmbienceSource.volume = _ambienceLevel * AmbienceVolume;
             foreach (var voice in _sfx)
             {
                 voice.Source.volume = voice.Level * SfxVolume;
