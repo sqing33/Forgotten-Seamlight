@@ -39,7 +39,8 @@ namespace Shards.Tests
                 var template = (LayoutRoomTemplate)source.Find(id);
                 Assert.That(template.World, Is.EqualTo(StainedGlassLayouts.WorldId), id);
                 Assert.That(template.Function, Is.EqualTo(RoomFunction.Combat), id);
-                Assert.That(template.Layout.Arena.Size.x, Is.GreaterThanOrEqualTo(12f), id);
+                Assert.That(template.Layout.ScaleFactor, Is.EqualTo(5f), id + " 按核心层统一比例 ×5 放大");
+                Assert.That(template.Layout.Arena.Size.x, Is.GreaterThanOrEqualTo(12f * template.Layout.ScaleFactor), id + " 场地宽按比例放大");
                 Assert.That(template.Layout.Arena.WallHeight, Is.GreaterThanOrEqualTo(3f), id);
                 Assert.That(template.Layout.Doors.Count(d => d.Role == RoomDoorRole.Exit), Is.EqualTo(3), id + " 出口数量");
                 Assert.That(template.Layout.EnemySpawns, Has.Count.GreaterThanOrEqualTo(8), id + " 刷怪点数量");
@@ -113,6 +114,8 @@ namespace Shards.Tests
                 Assert.That(fixture.Mirrors.Count, Is.GreaterThan(0), id);
                 var halfX = layout.Arena.Size.x * 0.5f;
                 var halfZ = layout.Arena.Size.y * 0.5f;
+                var edge = 0.5f * layout.ScaleFactor;
+                var mirrorClearance = StainedGlassLightPath.MirrorRadius * 0.5f;
                 foreach (var emitter in fixture.Emitters)
                 {
                     Assert.That(Mathf.Abs(emitter.From.x), Is.LessThanOrEqualTo(halfX), id + " 窗在场地内");
@@ -122,13 +125,13 @@ namespace Shards.Tests
                 var boxes = layout.Walls.Concat(layout.Cover).Concat(layout.Platforms).ToList();
                 foreach (var mirror in fixture.Mirrors)
                 {
-                    Assert.That(Mathf.Abs(mirror.Position.x), Is.LessThan(halfX - 0.5f), id + " 棱镜在场地内");
-                    Assert.That(Mathf.Abs(mirror.Position.y), Is.LessThan(halfZ - 0.5f), id + " 棱镜在场地内");
+                    Assert.That(Mathf.Abs(mirror.Position.x), Is.LessThan(halfX - edge), id + " 棱镜在场地内");
+                    Assert.That(Mathf.Abs(mirror.Position.y), Is.LessThan(halfZ - edge), id + " 棱镜在场地内");
                     foreach (var box in boxes)
                     {
                         Assert.That(
                             RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, mirror.Position),
-                            Is.GreaterThan(0.25f), id + $" 棱镜 {mirror.Position} 不该埋在几何体里");
+                            Is.GreaterThan(mirrorClearance), id + $" 棱镜 {mirror.Position} 不该埋在几何体里");
                     }
                 }
             }

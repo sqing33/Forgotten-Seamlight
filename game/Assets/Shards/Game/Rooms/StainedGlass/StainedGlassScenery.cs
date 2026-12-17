@@ -36,7 +36,7 @@ namespace Shards.Game.Rooms
         private readonly List<Mesh> _beamMeshes = new List<Mesh>();
         private readonly List<GameObject> _mirrorViews = new List<GameObject>();
         private readonly Dictionary<Renderer, Material> _originals = new Dictionary<Renderer, Material>();
-        private readonly Dictionary<Color, Material> _glowMaterials = new Dictionary<Color, Material>();
+        private readonly Dictionary<(Color Color, float Intensity), Material> _glowMaterials = new Dictionary<(Color Color, float Intensity), Material>();
         private readonly Dictionary<Color, Material> _paneMaterials = new Dictionary<Color, Material>();
         private readonly List<MirrorView> _mirrors = new List<MirrorView>();
         private readonly Rng _rng;
@@ -49,7 +49,33 @@ namespace Shards.Game.Rooms
         private readonly Material _platform;
         private readonly Material _lead;
         private readonly Material _dressSilver;
+        private readonly float _scale;
+        private readonly float _halfX;
+        private readonly float _halfZ;
+        private readonly RoomLayout _layout;
+        private readonly System.Random _placementRng;
+        private readonly List<Vector2> _placedDecor = new List<Vector2>();
         private bool _disposed;
+
+        /// <summary>地面嵌片数量(按场地面积用 RoomScaleDensity.FromArea 换算,放大后不设上限)。</summary>
+        public int FloorInlayCount { get; private set; }
+
+        /// <summary>落地烛台数量(按 RoomScaleDensity.AreaCount 换算)。</summary>
+        public int CandelabraCount { get; private set; }
+
+        /// <summary>沿墙石柱数量(按 RoomScaleDensity.PerimeterCount 换算)。</summary>
+        public int PierCount { get; private set; }
+
+        /// <summary>墙面彩窗数量(按 RoomScaleDensity.PerimeterCount 换算)。</summary>
+        public int WallLancetCount { get; private set; }
+
+        /// <summary>垂挂旗帜数量(按 RoomScaleDensity.PerimeterCount 换算)。</summary>
+        public int BannerCount { get; private set; }
+
+        /// <summary>中场簇旁的本世界布景数量(覆盖核心层 MidfieldClusters)。</summary>
+        public int ClusterDecorCount { get; private set; }
+
+        public int TotalDecorCount => FloorInlayCount + CandelabraCount + PierCount + WallLancetCount + BannerCount + ClusterDecorCount;
 
         public StainedGlassScenery(Room room, InteractionRegistry interactions, StainedGlassFixture fixture, Texture grain, Action<int, float> turnMirror)
         {
@@ -59,6 +85,11 @@ namespace Shards.Game.Rooms
             _grain = grain;
             _turnMirror = turnMirror ?? throw new ArgumentNullException(nameof(turnMirror));
             _rng = new Rng(unchecked((ulong)(fixture.Layout?.GetHashCode() ?? 17)));
+            _scale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            _layout = StainedGlassLayouts.LayoutOf(room.TemplateId);
+            _halfX = room.Bounds.extents.x;
+            _halfZ = room.Bounds.extents.z;
+            _placementRng = new System.Random(StableSeed(room.TemplateId ?? fixture.Layout ?? "glass"));
 
             _paneShader = Resources.Load<Shader>("StainedGlass/StainedGlassPane");
             _glowShader = Resources.Load<Shader>("StainedGlass/StainedGlassGlow");
@@ -122,6 +153,7 @@ namespace Shards.Game.Rooms
                 BuildDoors();
                 BuildMirrors();
                 BuildLanternTowers();
+                DressDensityDecor();
             }
             catch
             {
@@ -461,51 +493,56 @@ namespace Shards.Game.Rooms
             _beamMeshes.Clear();
         }
 
-        /// <summary>灯楼布局在臂端加自发光灯柱与中央光环、臂端地面光斑，抬第一人称档的基准亮度。</summary>
+        /// <summary>把按未放大房间书写的水平坐标/水平尺寸换算到当前房间比例;高度保持角色尺度不变。</summary>
+        private Vector3 P(float x, float y, float z) => new Vector3(x * _scale, y, z * _scale);
+
+        private Vector3 S(float x, float y, float z) => new Vector3(x * _scale, y, z * _scale);
+
+        /// <summary>灯楼布局在臂端加自发光灯柱与中央光环、臂端地面光斑，抬第一人称档的基准亮度。坐标按房间比例换算。</summary>
         private void BuildLanternTowers()
         {
             if (_room.TemplateId == "glass.fp.combat.lantern")
             {
-            var warm = new Color(1f, 0.62f, 0.25f);
-            var cool = new Color(0.42f, 0.58f, 0.85f);
-            var floor = new Color(0.62f, 0.76f, 0.95f);
-            var washA = new Color(0.95f, 0.6f, 0.3f);
-            var washB = new Color(0.5f, 0.7f, 1f);
-            foreach (var screen in new[]
-                     {
-                         new Vector3(-2.5f, 0f, -10.5f), new Vector3(0f, 0f, 10.5f),
-                         new Vector3(-10.5f, 0f, 0f), new Vector3(10.5f, 0f, 0f),
-                     })
-            {
-                Vector3 along = Math.Abs(screen.x) > 0.1f ? new Vector3(0f, 0f, 1f) : new Vector3(1f, 0f, 0f);
-                for (int side = -1; side <= 1; side += 2)
+                var warm = new Color(1f, 0.62f, 0.25f);
+                var cool = new Color(0.42f, 0.58f, 0.85f);
+                var floor = new Color(0.62f, 0.76f, 0.95f);
+                var washA = new Color(0.95f, 0.6f, 0.3f);
+                var washB = new Color(0.5f, 0.7f, 1f);
+                foreach (var screen in new[]
+                         {
+                             P(-2.5f, 0f, -10.5f), P(0f, 0f, 10.5f),
+                             P(-10.5f, 0f, 0f), P(10.5f, 0f, 0f),
+                         })
                 {
-                    Vector3 pos = screen + along * (1.6f * side);
-                    Box("Lantern Post", _root.transform, new Vector3(0.16f, 2.6f, 0.16f), pos + new Vector3(0f, 1.3f, 0f), Quaternion.identity, _lead);
-                    Box("Lantern Flame", _root.transform, new Vector3(0.8f, 0.9f, 0.8f), pos + new Vector3(0f, 2.4f, 0f), Quaternion.identity, GlowMaterial(warm));
+                    Vector3 along = Math.Abs(screen.x) > 0.1f ? new Vector3(0f, 0f, 1f) : new Vector3(1f, 0f, 0f);
+                    for (int side = -1; side <= 1; side += 2)
+                    {
+                        Vector3 pos = screen + along * (1.6f * side);
+                        Box("Lantern Post", _root.transform, new Vector3(0.16f, 2.6f, 0.16f), pos + new Vector3(0f, 1.3f, 0f), Quaternion.identity, _lead);
+                        Box("Lantern Flame", _root.transform, new Vector3(0.8f, 0.9f, 0.8f), pos + new Vector3(0f, 2.4f, 0f), Quaternion.identity, GlowMaterial(warm));
+                    }
+                    Box("Arm Glow", _root.transform, S(4f, 0.04f, 4f), screen * 0.82f + new Vector3(0f, 0.03f, 0f), Quaternion.identity, FloorGlowMaterial(floor));
                 }
-                Box("Arm Glow", _root.transform, new Vector3(4f, 0.04f, 4f), screen * 0.82f + new Vector3(0f, 0.03f, 0f), Quaternion.identity, GlowMaterial(floor));
-            }
-            // 臂端窗洗光:四条臂各一面大自发光窗面,抬第一人称视野里的亮部占比。
-            Box("Window Wash N", _root.transform, new Vector3(6f, 3f, 0.15f), new Vector3(0f, 1.9f, 13.4f), Quaternion.identity, GlowMaterial(washB));
-            Box("Window Wash S", _root.transform, new Vector3(6f, 3f, 0.15f), new Vector3(0f, 1.9f, -13.4f), Quaternion.identity, GlowMaterial(washA));
-            Box("Window Wash E", _root.transform, new Vector3(0.15f, 3f, 6f), new Vector3(13.4f, 1.9f, 0f), Quaternion.identity, GlowMaterial(washA));
-            Box("Window Wash W", _root.transform, new Vector3(0.15f, 3f, 6f), new Vector3(-13.4f, 1.9f, 0f), Quaternion.identity, GlowMaterial(washB));
-            foreach (var diag in new[] { new Vector3(5f, 0.03f, 5f), new Vector3(-5f, 0.03f, 5f), new Vector3(5f, 0.03f, -5f), new Vector3(-5f, 0.03f, -5f) })
-            {
-                Box("Diag Glow", _root.transform, new Vector3(3f, 0.04f, 3f), diag, Quaternion.identity, GlowMaterial(floor));
-            }
-            // 南臂前景光斑:出生点视线范围内的地面提亮。
-            Box("Fore Glow S", _root.transform, new Vector3(7f, 0.04f, 5f), new Vector3(0f, 0.03f, -11.4f), Quaternion.identity, GlowMaterial(floor));
-            Box("Fore Glow M", _root.transform, new Vector3(6f, 0.04f, 4f), new Vector3(0f, 0.03f, -4.6f), Quaternion.identity, GlowMaterial(floor));
-            foreach (var rim in new[]
-                     {
-                         new Vector3(3.1f, 1.12f, 0f), new Vector3(-3.1f, 1.12f, 0f),
-                         new Vector3(0f, 1.12f, 3.1f), new Vector3(0f, 1.12f, -3.1f),
-                     })
-            {
-                Box("Font Light Ring", _root.transform, new Vector3(0.6f, 0.24f, 0.6f), rim, Quaternion.identity, GlowMaterial(cool));
-            }
+                // 臂端窗洗光:四条臂各一面大自发光窗面,抬第一人称视野里的亮部占比。
+                Box("Window Wash N", _root.transform, S(6f, 3f, 0.15f), P(0f, 1.9f, 13.4f), Quaternion.identity, GlowMaterial(washB));
+                Box("Window Wash S", _root.transform, S(6f, 3f, 0.15f), P(0f, 1.9f, -13.4f), Quaternion.identity, GlowMaterial(washA));
+                Box("Window Wash E", _root.transform, S(0.15f, 3f, 6f), P(13.4f, 1.9f, 0f), Quaternion.identity, GlowMaterial(washA));
+                Box("Window Wash W", _root.transform, S(0.15f, 3f, 6f), P(-13.4f, 1.9f, 0f), Quaternion.identity, GlowMaterial(washB));
+                foreach (var diag in new[] { P(5f, 0.03f, 5f), P(-5f, 0.03f, 5f), P(5f, 0.03f, -5f), P(-5f, 0.03f, -5f) })
+                {
+                    Box("Diag Glow", _root.transform, S(3f, 0.04f, 3f), diag, Quaternion.identity, FloorGlowMaterial(floor));
+                }
+                // 南臂前景光斑:出生点视线范围内的地面提亮。
+                Box("Fore Glow S", _root.transform, S(7f, 0.04f, 5f), P(0f, 0.03f, -11.4f), Quaternion.identity, FloorGlowMaterial(floor));
+                Box("Fore Glow M", _root.transform, S(6f, 0.04f, 4f), P(0f, 0.03f, -4.6f), Quaternion.identity, FloorGlowMaterial(floor));
+                foreach (var rim in new[]
+                         {
+                             P(3.1f, 1.12f, 0f), P(-3.1f, 1.12f, 0f),
+                             P(0f, 1.12f, 3.1f), P(0f, 1.12f, -3.1f),
+                         })
+                {
+                    Box("Font Light Ring", _root.transform, new Vector3(0.6f, 0.24f, 0.6f), rim, Quaternion.identity, GlowMaterial(cool));
+                }
             }
             // 唱诗席:玫瑰大窗 + 侧墙高窗 + 地面大面积光斑 + 左右/后墙洗光,让暮色里的彩窗、地面与墙面都可辨。
             if (_room.TemplateId == "glass.fp.combat.choir")
@@ -522,32 +559,32 @@ namespace Shards.Game.Rooms
             var wallAzure = new Color(0.16f, 0.28f, 0.48f);
             var wallViolet = new Color(0.3f, 0.2f, 0.46f);
 
-            // 地面光斑:中殿三段 + 两侧廊,铺满第一人称视野里的地面。
-            Box("Nave Glow", _root.transform, new Vector3(6f, 0.04f, 12f), new Vector3(0f, 0.03f, -1f), Quaternion.identity, GlowMaterial(floor));
-            Box("Nave Glow W", _root.transform, new Vector3(6f, 0.04f, 12f), new Vector3(-8f, 0.03f, -1f), Quaternion.identity, GlowMaterial(floor));
-            Box("Nave Glow E", _root.transform, new Vector3(6f, 0.04f, 12f), new Vector3(8f, 0.03f, -1f), Quaternion.identity, GlowMaterial(floor));
-            Box("Choir Fore Glow", _root.transform, new Vector3(11f, 0.04f, 4f), new Vector3(0f, 0.03f, -10.2f), Quaternion.identity, GlowMaterial(floor));
-            Box("Choir Aisle W", _root.transform, new Vector3(2.4f, 0.04f, 18f), new Vector3(-11.2f, 0.03f, 0f), Quaternion.identity, GlowMaterial(aisle));
-            Box("Choir Aisle E", _root.transform, new Vector3(2.4f, 0.04f, 18f), new Vector3(11.2f, 0.03f, 0f), Quaternion.identity, GlowMaterial(floor));
+            // 地面光斑:中殿三段 + 两侧廊,铺满第一人称视野里的地面(水平尺寸与位置随房间比例放大,竖向仍贴地)。
+            Box("Nave Glow", _root.transform, S(6f, 0.04f, 12f), P(0f, 0.03f, -1f), Quaternion.identity, FloorGlowMaterial(floor));
+            Box("Nave Glow W", _root.transform, S(6f, 0.04f, 12f), P(-8f, 0.03f, -1f), Quaternion.identity, FloorGlowMaterial(floor));
+            Box("Nave Glow E", _root.transform, S(6f, 0.04f, 12f), P(8f, 0.03f, -1f), Quaternion.identity, FloorGlowMaterial(floor));
+            Box("Choir Fore Glow", _root.transform, S(11f, 0.04f, 4f), P(0f, 0.03f, -10.2f), Quaternion.identity, FloorGlowMaterial(floor));
+            Box("Choir Aisle W", _root.transform, S(2.4f, 0.04f, 18f), P(-11.2f, 0.03f, 0f), Quaternion.identity, FloorGlowMaterial(aisle));
+            Box("Choir Aisle E", _root.transform, S(2.4f, 0.04f, 18f), P(11.2f, 0.03f, 0f), Quaternion.identity, FloorGlowMaterial(floor));
 
-            // 墙面洗光:左右墙红/蓝、祭坛内墙紫、后墙高处补一盏,压掉大片近黑墙面与天空。
-            Box("Wash West", _root.transform, new Vector3(0.12f, 13.5f, 24f), new Vector3(-12.92f, 6.75f, 0f), Quaternion.identity, GlowMaterial(wallRuby));
-            Box("Wash East", _root.transform, new Vector3(0.12f, 13.5f, 24f), new Vector3(12.92f, 6.75f, 0f), Quaternion.identity, GlowMaterial(wallAzure));
-            Box("Wash Chancel", _root.transform, new Vector3(12f, 5f, 0.12f), new Vector3(0f, 2.5f, 10.2f), Quaternion.identity, GlowMaterial(wallViolet));
-            Box("Wash North", _root.transform, new Vector3(24f, 13.5f, 0.12f), new Vector3(0f, 6.75f, 12.9f), Quaternion.identity, GlowMaterial(wallViolet));
+            // 墙面洗光:左右墙红/蓝、祭坛内墙紫、后墙高处补一盏,压掉大片近黑墙面与天空;墙高保持不变。
+            Box("Wash West", _root.transform, S(0.12f, 13.5f, 24f), P(-12.92f, 6.75f, 0f), Quaternion.identity, GlowMaterial(wallRuby));
+            Box("Wash East", _root.transform, S(0.12f, 13.5f, 24f), P(12.92f, 6.75f, 0f), Quaternion.identity, GlowMaterial(wallAzure));
+            Box("Wash Chancel", _root.transform, S(12f, 5f, 0.12f), P(0f, 2.5f, 10.2f), Quaternion.identity, GlowMaterial(wallViolet));
+            Box("Wash North", _root.transform, S(24f, 13.5f, 0.12f), P(0f, 6.75f, 12.9f), Quaternion.identity, GlowMaterial(wallViolet));
             // 出生点前两块掩体的迎脸补一点暖灰洗光,避免画面下缘整块近黑。
             var coverWash = new Color(0.26f, 0.22f, 0.33f);
-            Box("Cover Wash W", _root.transform, new Vector3(2.3f, 1.05f, 0.05f), new Vector3(-2.5f, 0.6f, -10.28f), Quaternion.identity, GlowMaterial(coverWash));
-            Box("Cover Wash E", _root.transform, new Vector3(2.3f, 1.05f, 0.05f), new Vector3(2.5f, 0.6f, -10.28f), Quaternion.identity, GlowMaterial(coverWash));
+            Box("Cover Wash W", _root.transform, S(2.3f, 1.05f, 0.05f), P(-2.5f, 0.6f, -10.28f), Quaternion.identity, GlowMaterial(coverWash));
+            Box("Cover Wash E", _root.transform, S(2.3f, 1.05f, 0.05f), P(2.5f, 0.6f, -10.28f), Quaternion.identity, GlowMaterial(coverWash));
 
             // 彩窗:后墙玫瑰大窗 + 两侧高窗,分格自发光,确保画面里能辨认出彩色玻璃。
-            BuildChoirRose(new Vector3(0f, 3.15f, 10.12f), 1.25f);
-            BuildChoirLancet(new Vector3(-3.9f, 2.9f, 10.12f), 180f, new[] { "ruby", "amber" });
-            BuildChoirLancet(new Vector3(3.9f, 2.9f, 10.12f), 180f, new[] { "azure", "violet" });
-            BuildChoirLancet(new Vector3(-12.86f, 3.1f, -5.5f), 90f, new[] { "ruby", "violet" });
-            BuildChoirLancet(new Vector3(-12.86f, 3.1f, 3.5f), 90f, new[] { "amber", "emerald" });
-            BuildChoirLancet(new Vector3(12.86f, 3.1f, -5f), -90f, new[] { "azure", "emerald" });
-            BuildChoirLancet(new Vector3(12.86f, 3.1f, 3f), -90f, new[] { "azure", "gold" });
+            BuildChoirRose(P(0f, 3.15f, 10.12f), 1.25f);
+            BuildChoirLancet(P(-3.9f, 2.9f, 10.12f), 180f, new[] { "ruby", "amber" });
+            BuildChoirLancet(P(3.9f, 2.9f, 10.12f), 180f, new[] { "azure", "violet" });
+            BuildChoirLancet(P(-12.86f, 3.1f, -5.5f), 90f, new[] { "ruby", "violet" });
+            BuildChoirLancet(P(-12.86f, 3.1f, 3.5f), 90f, new[] { "amber", "emerald" });
+            BuildChoirLancet(P(12.86f, 3.1f, -5f), -90f, new[] { "azure", "emerald" });
+            BuildChoirLancet(P(12.86f, 3.1f, 3f), -90f, new[] { "azure", "gold" });
         }
 
         /// <summary>唱诗席后墙的大玫瑰窗:外框铅条 + 十二瓣多色玻璃 + 金色心。</summary>
@@ -586,13 +623,13 @@ namespace Shards.Game.Rooms
         }
 
         /// <summary>唱诗席侧墙高窗:铅条框 + 两种颜色交替分格的自发光彩绘玻璃。</summary>
-        private void BuildChoirLancet(Vector3 position, float yaw, string[] palette)
+        private GameObject BuildChoirLancet(Vector3 position, float yaw, string[] palette, string name = "Choir Lancet Window")
         {
             const float width = 1.6f;
             const float height = 2.7f;
             const int cols = 2;
             const int rows = 3;
-            var root = new GameObject("Choir Lancet Window");
+            var root = new GameObject(name);
             root.transform.SetParent(_root.transform, false);
             root.transform.localPosition = position;
             root.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
@@ -630,6 +667,478 @@ namespace Shards.Game.Rooms
                 Box($"Transom {strip}", root.transform, new Vector3(innerWidth, 0.06f, 0.1f),
                     new Vector3(0f, -innerHeight / 2f + cellHeight * strip, 0.07f), Quaternion.identity, _lead);
             }
+
+            return root;
+        }
+
+        // ---------- 比例化布景(按面积或周长生成,不设固定上限) ----------
+
+        private static int StableSeed(string text)
+        {
+            unchecked
+            {
+                var hash = 2166136261u;
+                foreach (var c in text)
+                {
+                    hash = (hash ^ c) * 16777619u;
+                }
+
+                return unchecked((int)hash);
+            }
+        }
+
+        private Vector2 ArenaSize => new Vector2(_halfX * 2f, _halfZ * 2f);
+
+        private static readonly Color[] InlayColors =
+        {
+            StainedGlassPalette.Violet,
+            StainedGlassPalette.GoldBright,
+            StainedGlassPalette.AmberBright,
+            StainedGlassLayouts.ColorOf("azure"),
+            StainedGlassLayouts.ColorOf("ruby"),
+            StainedGlassLayouts.ColorOf("emerald"),
+        };
+
+        private static readonly string[][] WallPalettes =
+        {
+            new[] { "ruby", "amber" },
+            new[] { "azure", "violet" },
+            new[] { "emerald", "gold" },
+            new[] { "ruby", "violet" },
+            new[] { "amber", "emerald" },
+            new[] { "azure", "gold" },
+        };
+
+        private static readonly Color CandleWarm = new Color(1f, 0.68f, 0.32f);
+
+        /// <summary>
+        /// 面积 ×25 后的布景密度补齐:地面嵌片与烛台按面积、石柱与墙面彩窗/旗帜按周长,
+        /// 数量由核心层 <see cref="RoomScaleDensity"/> 换算且不设硬上限;中场簇复用核心层
+        /// <see cref="RoomLayout.MidfieldClusters"/>,每簇旁放一座棱镜龛。全部是无可碰撞装饰,不影响导航。
+        /// </summary>
+        private void DressDensityDecor()
+        {
+            if (_layout == null)
+            {
+                return;
+            }
+
+            DressPerimeterPiers();
+            DressWallLancets();
+            DressBanners();
+            DressFloorInlays();
+            DressCandelabra();
+            DressMidfieldClusters();
+        }
+
+        private void DressFloorInlays()
+        {
+            var target = Mathf.Max(3, RoomScaleDensity.FromArea(1f / 160f, ArenaSize));
+            FloorInlayCount = ScatterDecor(target, 1.2f, 0.7f, 1.8f, point =>
+            {
+                var root = NewDecorRoot("Stained Floor Inlay", new Vector3(point.x, 0.015f, point.y),
+                    Quaternion.Euler(0f, _placementRng.Next(0, 2) == 0 ? 0f : 45f, 0f));
+                var color = InlayColors[_placementRng.Next(InlayColors.Length)];
+                Box("Lead Bed", root.transform, new Vector3(2.42f, 0.012f, 2.42f), new Vector3(0f, -0.004f, 0f),
+                    Quaternion.identity, _lead);
+                Box("Glass Tile", root.transform, new Vector3(2.2f, 0.02f, 2.2f), Vector3.zero,
+                    Quaternion.identity, PaneMaterial(Tint(color, 0.7f), 0.34f));
+            });
+        }
+
+        private void DressCandelabra()
+        {
+            var target = Mathf.Max(4, RoomScaleDensity.AreaCount(4, _scale));
+            CandelabraCount = ScatterDecor(target, 2f, 1.2f, 3f, point =>
+            {
+                var root = NewDecorRoot("Stained Candelabra", new Vector3(point.x, 0f, point.y), Quaternion.identity);
+                Box("Base", root.transform, new Vector3(0.62f, 0.16f, 0.62f), new Vector3(0f, 0.08f, 0f),
+                    Quaternion.identity, _lead);
+                Box("Stem", root.transform, new Vector3(0.14f, 1.5f, 0.14f), new Vector3(0f, 0.9f, 0f),
+                    Quaternion.identity, _cover);
+                Box("Flame", root.transform, new Vector3(0.3f, 0.38f, 0.3f), new Vector3(0f, 1.84f, 0f),
+                    Quaternion.Euler(0f, 45f, 0f), GlowMaterial(CandleWarm));
+            });
+        }
+
+        private void DressPerimeterPiers()
+        {
+            var target = Mathf.Max(4, RoomScaleDensity.PerimeterCount(4, _scale));
+            var wallHeight = Mathf.Max(2.5f, _room.Bounds.size.y);
+            var height = Mathf.Min(4.4f, wallHeight - 0.6f);
+            PierCount = 0;
+            if (target <= 0 || _halfX < 4f || _halfZ < 4f)
+            {
+                return;
+            }
+
+            var perSide = Mathf.Max(24, target * 2 + 4);
+            for (var round = 0; round < perSide && PierCount < target; round++)
+            {
+                for (var side = 0; side < 4 && PierCount < target; side++)
+                {
+                    var t = (round + 0.5f) / perSide;
+                    if (!WallPoint(side, t, 2f, out var point, out _, out _))
+                    {
+                        continue;
+                    }
+
+                    if (!IsScatterFree(point, 1.2f, 1.2f, 2f))
+                    {
+                        continue;
+                    }
+
+                    var root = NewDecorRoot("Stained Pier", new Vector3(point.x, 0f, point.y), Quaternion.identity);
+                    Box("Base", root.transform, new Vector3(1.15f, 0.35f, 1.15f), new Vector3(0f, 0.175f, 0f),
+                        Quaternion.identity, _lead);
+                    Box("Shaft", root.transform, new Vector3(0.9f, height, 0.9f), new Vector3(0f, height * 0.5f, 0f),
+                        Quaternion.identity, _platform);
+                    Box("Cap", root.transform, new Vector3(1.2f, 0.22f, 1.2f), new Vector3(0f, height + 0.11f, 0f),
+                        Quaternion.identity, _lead);
+                    _placedDecor.Add(point);
+                    PierCount++;
+                }
+            }
+        }
+
+        private void DressWallLancets()
+        {
+            var target = Mathf.Max(4, RoomScaleDensity.PerimeterCount(2, _scale));
+            var centerY = Mathf.Clamp(_room.Bounds.size.y * 0.38f, 2.2f, 4.2f);
+            WallLancetCount = 0;
+            var perSide = Mathf.Max(16, target * 2 + 4);
+            for (var round = 0; round < perSide && WallLancetCount < target; round++)
+            {
+                for (var side = 0; side < 4 && WallLancetCount < target; side++)
+                {
+                    var t = (round + 0.5f) / perSide;
+                    if (!WallPoint(side, t, 0.28f, out var point, out _, out var yaw) || NearDoorOrCorner(point))
+                    {
+                        continue;
+                    }
+
+                    var palette = WallPalettes[(WallLancetCount + side) % WallPalettes.Length];
+                    BuildChoirLancet(new Vector3(point.x, centerY, point.y), yaw, palette, "Stained Wall Lancet");
+                    WallLancetCount++;
+                }
+            }
+        }
+
+        private void DressBanners()
+        {
+            var target = Mathf.Max(2, RoomScaleDensity.PerimeterCount(2, _scale));
+            BannerCount = 0;
+            var perSide = Mathf.Max(12, target * 2 + 4);
+            for (var round = 0; round < perSide && BannerCount < target; round++)
+            {
+                for (var side = 0; side < 4 && BannerCount < target; side++)
+                {
+                    var t = (round + 0.5f) / perSide;
+                    if (!WallPoint(side, t, 0.34f, out var point, out _, out var yaw) || NearDoorOrCorner(point))
+                    {
+                        continue;
+                    }
+
+                    var root = NewDecorRoot("Stained Banner", new Vector3(point.x, 2.2f, point.y),
+                        Quaternion.Euler(0f, yaw, 0f));
+                    var color = BannerColor(BannerCount);
+                    Box("Rod", root.transform, new Vector3(1.5f, 0.12f, 0.16f), new Vector3(0f, 1.25f, 0f),
+                        Quaternion.identity, _lead);
+                    Box("Cloth", root.transform, new Vector3(1.0f, 2.1f, 0.06f), new Vector3(0f, 0.05f, 0f),
+                        Quaternion.identity, PaneMaterial(Tint(color, 0.8f), 0.82f));
+                    Box("Trim", root.transform, new Vector3(1.16f, 0.12f, 0.08f), new Vector3(0f, -1.05f, 0f),
+                        Quaternion.identity, PaneMaterial(StainedGlassPalette.GoldBright, 0.88f));
+                    BannerCount++;
+                }
+            }
+        }
+
+        private void DressMidfieldClusters()
+        {
+            ClusterDecorCount = 0;
+            foreach (var cluster in _layout.MidfieldClusters)
+            {
+                if (!TryFindClusterDecorPoint(cluster, out var point))
+                {
+                    continue;
+                }
+
+                var root = NewDecorRoot("Stained Prism Shrine", new Vector3(point.x, 0f, point.y), Quaternion.identity);
+                Box("Plinth", root.transform, new Vector3(0.9f, 0.45f, 0.9f), new Vector3(0f, 0.225f, 0f),
+                    Quaternion.identity, _lead);
+                Box("Spire", root.transform, new Vector3(0.46f, 1.7f, 0.46f), new Vector3(0f, 1.3f, 0f),
+                    Quaternion.Euler(0f, 45f, 0f), PaneMaterial(StainedGlassPalette.Violet, 0.62f));
+                Box("Core", root.transform, new Vector3(0.26f, 0.26f, 0.26f), new Vector3(0f, 1.3f, 0f),
+                    Quaternion.Euler(0f, 45f, 0f), GlowMaterial(StainedGlassPalette.GoldBright));
+                ClusterDecorCount++;
+            }
+        }
+
+        private Color BannerColor(int index) => InlayColors[index % InlayColors.Length];
+
+        private GameObject NewDecorRoot(string name, Vector3 localPosition, Quaternion localRotation)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(_root.transform, false);
+            go.transform.localPosition = localPosition;
+            go.transform.localRotation = localRotation;
+            _owned.Add(go);
+            return go;
+        }
+
+        private int ScatterDecor(int target, float margin, float geometryClearance, float spacing, Action<Vector2> place)
+        {
+            var placed = 0;
+            var attempts = 0;
+            var maxAttempts = Mathf.Max(600, target * 360);
+            while (placed < target && attempts < maxAttempts)
+            {
+                attempts++;
+                var point = new Vector2(
+                    ((float)_placementRng.NextDouble() * 2f - 1f) * _halfX,
+                    ((float)_placementRng.NextDouble() * 2f - 1f) * _halfZ);
+                if (!IsScatterFree(point, margin, geometryClearance, spacing))
+                {
+                    continue;
+                }
+
+                place(point);
+                _placedDecor.Add(point);
+                placed++;
+            }
+
+            if (placed < target)
+            {
+                var step = Mathf.Max(1.5f, spacing * 0.75f);
+                for (var z = -_halfZ + margin; z <= _halfZ - margin && placed < target; z += step)
+                {
+                    for (var x = -_halfX + margin; x <= _halfX - margin && placed < target; x += step)
+                    {
+                        var point = new Vector2(x, z);
+                        if (!IsScatterFree(point, margin, geometryClearance, spacing))
+                        {
+                            continue;
+                        }
+
+                        place(point);
+                        _placedDecor.Add(point);
+                        placed++;
+                    }
+                }
+            }
+
+            return placed;
+        }
+
+        private bool IsScatterFree(Vector2 point, float margin, float geometryClearance, float spacing)
+        {
+            if (Mathf.Abs(point.x) > _halfX - margin || Mathf.Abs(point.y) > _halfZ - margin)
+            {
+                return false;
+            }
+
+            if (_layout == null)
+            {
+                return true;
+            }
+
+            if (RoomGeometry.SupportHeight(_layout, point, 0f) > 0.02f)
+            {
+                return false;
+            }
+
+            if (!ClearOfGeometry(point, geometryClearance))
+            {
+                return false;
+            }
+
+            foreach (var protectedPoint in _layout.ProtectedPoints)
+            {
+                if (Vector2.Distance(point, protectedPoint) < 1.6f)
+                {
+                    return false;
+                }
+            }
+
+            var player = new Vector2(_layout.PlayerSpawn.Position.x, _layout.PlayerSpawn.Position.z);
+            if (Vector2.Distance(point, player) < 2.5f)
+            {
+                return false;
+            }
+
+            foreach (var door in _layout.Doors)
+            {
+                if (Vector2.Distance(point, door.Position) < 2.6f)
+                {
+                    return false;
+                }
+            }
+
+            foreach (var spawn in _layout.EnemySpawns)
+            {
+                if (Vector2.Distance(point, new Vector2(spawn.Position.x, spawn.Position.z)) < 1.1f)
+                {
+                    return false;
+                }
+            }
+
+            foreach (var placed in _placedDecor)
+            {
+                if (Vector2.Distance(point, placed) < spacing)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private bool ClearOfGeometry(Vector2 point, float clearance)
+        {
+            if (_layout == null)
+            {
+                return true;
+            }
+
+            foreach (var box in _layout.Walls)
+            {
+                if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < clearance) return false;
+            }
+
+            foreach (var box in _layout.Cover)
+            {
+                if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < clearance) return false;
+            }
+
+            foreach (var box in _layout.Platforms)
+            {
+                if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < clearance) return false;
+            }
+
+            foreach (var ramp in _layout.Ramps)
+            {
+                if (RoomGeometry.DistanceToFootprint(ramp.Center, ramp.Size, ramp.Yaw, point) < clearance) return false;
+            }
+
+            return true;
+        }
+
+        private bool TryFindClusterDecorPoint(Vector2 cluster, out Vector2 point)
+        {
+            var radii = new[] { 2.6f, 3.8f, 5.2f, 1.8f };
+            foreach (var radius in radii)
+            {
+                for (var direction = 0; direction < 8; direction++)
+                {
+                    var angle = Mathf.PI * 2f * direction / 8f;
+                    var candidate = cluster + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                    if (Mathf.Abs(candidate.x) > _halfX - 1.2f || Mathf.Abs(candidate.y) > _halfZ - 1.2f)
+                    {
+                        continue;
+                    }
+
+                    if (!ClearOfGeometry(candidate, 0.9f))
+                    {
+                        continue;
+                    }
+
+                    var blocked = false;
+                    foreach (var placed in _placedDecor)
+                    {
+                        if (Vector2.Distance(candidate, placed) < 1.4f)
+                        {
+                            blocked = true;
+                            break;
+                        }
+                    }
+
+                    if (blocked)
+                    {
+                        continue;
+                    }
+
+                    foreach (var door in _layout.Doors)
+                    {
+                        if (Vector2.Distance(candidate, door.Position) < 2.5f)
+                        {
+                            blocked = true;
+                            break;
+                        }
+                    }
+
+                    if (blocked)
+                    {
+                        continue;
+                    }
+
+                    point = candidate;
+                    _placedDecor.Add(candidate);
+                    return true;
+                }
+            }
+
+            if (ClearOfGeometry(cluster, 0.02f))
+            {
+                point = cluster;
+                _placedDecor.Add(cluster);
+                return true;
+            }
+
+            point = cluster;
+            return false;
+        }
+
+        private bool WallPoint(int side, float t, float inset, out Vector2 point, out Vector2 inward, out float yaw)
+        {
+            var u = Mathf.Clamp01(t) * 2f - 1f;
+            var hx = Mathf.Max(0.1f, _halfX - inset);
+            var hz = Mathf.Max(0.1f, _halfZ - inset);
+            switch (side & 3)
+            {
+                case 0:
+                    point = new Vector2(u * hx, hz);
+                    inward = new Vector2(0f, -1f);
+                    yaw = 180f;
+                    return true;
+                case 1:
+                    point = new Vector2(hx, -u * hz);
+                    inward = new Vector2(-1f, 0f);
+                    yaw = -90f;
+                    return true;
+                case 2:
+                    point = new Vector2(-u * hx, -hz);
+                    inward = new Vector2(0f, 1f);
+                    yaw = 0f;
+                    return true;
+                default:
+                    point = new Vector2(-hx, u * hz);
+                    inward = new Vector2(1f, 0f);
+                    yaw = 90f;
+                    return true;
+            }
+        }
+
+        private bool NearDoorOrCorner(Vector2 point)
+        {
+            if (Mathf.Abs(point.x) > _halfX - 2.4f && Mathf.Abs(point.y) > _halfZ - 2.4f)
+            {
+                return true;
+            }
+
+            if (_layout == null)
+            {
+                return false;
+            }
+
+            foreach (var door in _layout.Doors)
+            {
+                if (Vector2.Distance(point, door.Position) < 3.4f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void AddMeshObject(string name, Mesh mesh, Material material)
@@ -708,19 +1217,30 @@ namespace Shards.Game.Rooms
             return material;
         }
 
-        private Material GlowMaterial(Color color)
+        private Material GlowMaterial(Color color, float intensity = 0.95f)
         {
-            if (_glowMaterials.TryGetValue(color, out var existing))
+            var key = (color, intensity);
+            if (_glowMaterials.TryGetValue(key, out var existing))
             {
                 return existing;
             }
 
             var material = new Material(_glowShader) { name = "Stained Glass Glow" };
             material.SetColor("_Color", color);
-            material.SetFloat("_Intensity", 0.95f);
-            _glowMaterials.Add(color, material);
+            material.SetFloat("_Intensity", intensity);
+            _glowMaterials.Add(key, material);
             _owned.Add(material);
             return material;
+        }
+
+        /// <summary>
+        /// 地面加法光斑随房间面积比例调暗：房间放大后光池覆盖面积按比例²增长，强度按同一比例²降下来，
+        /// 远处大光斑才不会铺满画面、盖住石面纹理。
+        /// </summary>
+        private Material FloorGlowMaterial(Color color)
+        {
+            var intensity = _scale > 1f ? 0.95f / (_scale * _scale) : 0.95f;
+            return GlowMaterial(color, Mathf.Max(0.02f, intensity));
         }
 
         private Material PaneMaterial(Color color, float alpha)

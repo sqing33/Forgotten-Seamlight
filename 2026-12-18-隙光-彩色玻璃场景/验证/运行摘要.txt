@@ -1,0 +1,29 @@
+《遗忘：隙光》彩窗世界 ×5 定向验证运行摘要（2026-12-18）
+
+分支：feat/auto-20261218-9eddcc6b
+工作树：C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-9eddcc6b
+开工合入 main：a94faa6（快进）
+收尾合入 main：121f027（dcb58e4、121f027，仅 docs/p1-acceptance.md）
+
+1) 编译：pwsh -NoProfile -File tools/unity.ps1 compile
+   通过（artifacts/unity/compile.log，本地 2026-12-18 03:44:13）
+
+2) 定向 PlayMode（-Graphics）：
+   pwsh -NoProfile -File tools/unity.ps1 playmode -TestFilter 'StainedGlass|GlassRoute|RuleBanner_FourWorlds|CrossingLayoutTests|PlanLayoutTests' -Assembly Shards.Tests -Graphics -TimeoutSeconds 1500
+   62 / 62 通过，0 失败 0 跳过
+   XML start 2026-12-17 19:44:20Z / end 2026-12-17 19:46:21Z（本地 03:44:20–03:46:21）
+   分类：StainedGlassScaleTests 6、StainedGlassJourneyTests 1、StainedGlassLayoutTests 14、StainedGlassWorldTests 7、StainedGlassLightPathTests 7、StainedGlassReadabilityTests 1、CrossingLayoutTests 19、PlanLayoutTests 5、JourneyCrossingTests 2
+   最后一次源码改动：2026-12-18 03:43:40 +0800（StainedGlassScaleTests.cs）；结果文件晚于最后源码改动。
+
+3) 独立构建：pwsh -NoProfile -File tools/unity.ps1 build
+   通过（artifacts/unity/build.log，本地 2026-12-18 03:47:08），产物 game/Build/Win64/Shards.exe
+
+4) 截图重拍（最终源码/最终构建）：
+   布局总览 12 张（放大前 6 + 放大后 6，编辑器 ScreenshotBatch.Run，seed 7，1920×1080）
+   实拍 48 张（6 图 × 2 比例 × 4 帧：01-lightpath / 02-mirror-turned / 03-entry / 04-restored，独立包 StainedGlassTrial，seed 7，1600×900）
+   合计 60 张，位于 2026-12-18-隙光-彩色玻璃场景/实拍/放大前 与 实拍/放大后。
+
+5) 关键日志摘录：
+   [Shards][Glass] journey switched rose-nave -> pastoral.ots.combat.orchard world=world.pastoral index=11 scale=5
+   [Shards][Glass] glass-fp-lantern 玩家手臂/武器 visible=65424
+   [Shards][Glass] glass-fp-lantern 贴地预警 visible=20408

@@ -35,7 +35,26 @@ namespace Shards.Game.Rooms
 
         private static IRoomTemplateSource _source;
         private static IContentSource _fixtureSource;
+        private static RoomBuildConfig _config = new RoomBuildConfig();
         private static readonly Dictionary<string, StainedGlassFixture> Fixtures = new Dictionary<string, StainedGlassFixture>(StringComparer.Ordinal);
+
+        /// <summary>
+        /// 设置本世界模板读取时使用的房间配置(含 <see cref="RoomBuildConfig.Scale"/>)。
+        /// 专享池不走 bootstrap 的共享模板加载,启动与截图参数 <c>-shardsRoomScale</c> 需要显式同步到这里;
+        /// 配置对象变化时清空已读模板与夹具缓存,让布局与夹具按同一比例重新换算。
+        /// </summary>
+        public static void Configure(RoomBuildConfig config)
+        {
+            var next = config ?? new RoomBuildConfig();
+            if (ReferenceEquals(_config, next))
+            {
+                return;
+            }
+
+            _config = next;
+            _source = null;
+            Fixtures.Clear();
+        }
 
         /// <summary>全部彩色玻璃布局模板(读取并校验,有问题就抛)。</summary>
         public static IRoomTemplateSource Source
@@ -151,7 +170,7 @@ namespace Shards.Game.Rooms
                     }
                 }
 
-                var config = new RoomBuildConfig();
+                var config = _config ?? new RoomBuildConfig();
                 RoomLayoutScale.Apply(layout, config);
                 RoomLayoutValidator.Validate(layout, config, issues);
                 if (issues.Count == before)

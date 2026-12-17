@@ -182,6 +182,9 @@ namespace Shards.Game.Boot
                 }
             }
 
+            // 彩色玻璃专享池也按同一份房间配置读取，-shardsRoomScale 1 的基准对照与默认 ×5 走同一条路径。
+            Rooms.StainedGlassLayouts.Configure(Tuning.Rooms);
+
             // 面积比例大于 1 时按 24–32 只/房、最多 5 波的口径改写运行期难度配置（磁盘上的核心数据表不变，单波上限仍为 7）。
             if (Tuning.Rooms.Scale.FactorFor("room") > 1.01f)
             {
