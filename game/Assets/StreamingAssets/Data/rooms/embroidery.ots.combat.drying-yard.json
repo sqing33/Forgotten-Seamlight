@@ -1,0 +1,311 @@
+{
+  "id": "embroidery.ots.combat.drying-yard",
+  "description": "晾晒场。三道成排晾架沿东西向铺开，架间留出直通东西门的晾晒通道；北侧晒台由坡道上去，西南与东侧空地给出绕行空间。",
+  "world": "world.embroidery",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": {
+    "size": [
+      42,
+      30
+    ],
+    "wallHeight": 6
+  },
+  "walls": [],
+  "cover": [
+    {
+      "center": [
+        -13,
+        6
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -6.5,
+        6
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        6.5,
+        6
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        13,
+        6
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -13,
+        -6
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -6.5,
+        -6
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        0,
+        -6
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        6.5,
+        -6
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        13,
+        -6
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -9.75,
+        0
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        9.75,
+        0
+      ],
+      "size": [
+        4.2,
+        1.2
+      ],
+      "height": 1.6
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        0,
+        11
+      ],
+      "size": [
+        12,
+        5
+      ],
+      "height": 1.2
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        0,
+        7
+      ],
+      "size": [
+        4,
+        3
+      ],
+      "rise": 1.2,
+      "yaw": 0
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      -18.5,
+      0,
+      0
+    ],
+    "yaw": 90
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        -3,
+        1.2,
+        11
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        3,
+        1.2,
+        11
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        0,
+        1.2,
+        12
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        -11
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -15,
+        0,
+        -11
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        15,
+        0,
+        -11
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -17,
+        0,
+        10
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        17,
+        0,
+        10
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        4
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -19,
+        0,
+        12
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -21,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        21,
+        -8
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        21,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        21,
+        8
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    16,
+    0,
+    -8
+  ]
+}
