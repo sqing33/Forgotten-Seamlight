@@ -97,7 +97,7 @@ namespace Shards.Game.UI.Screens
             _main = null;
         }
 
-        public void Pause(Action openBuild, Action abandon, Action saveExit = null, Action archive = null, string worldId = null)
+        public void Pause(Action openBuild, Action abandon, Action saveExit = null, Action archive = null)
         {
             if (_pause?.IsOpen == true)
             {
@@ -106,12 +106,13 @@ namespace Shards.Game.UI.Screens
 
             var page = Push(new Page("JourneyPause"));
             _pause = page;
-            Ui.Text.Set(page.Root.Q<Label>("pause-world"), "journey.world", WorldNames(worldId));
-            // UXML 的 pause-rule 静态 loc 只是默认值;暂停页规则行按当前房间世界覆写。
-            Ui.Text.Set(page.Root.Q<Label>("pause-rule"), SafeWorld(worldId).RuleDescKey);
+            // 同一层可能跨世界，暂停页和规则页共用当前房间的世界定义。
+            var world = SafeWorld(_boot.Journey?.Run?.CurrentRoom?.WorldId ?? "world.pastoral");
+            Ui.Text.Set(page.Root.Q<Label>("pause-world"), "journey.world", WorldNames(world));
+            Ui.Text.Set(page.Root.Q<Label>("pause-rule"), world.RuleDescKey);
             page.Click("pause-resume", page.Close);
             page.Click("pause-build", openBuild);
-            page.Click("pause-rules", () => Rules(worldId));
+            page.Click("pause-rules", () => Rules(world));
             page.Click("pause-controls", Controls);
             var storyButton = page.Root.Q<Button>("pause-story");
             if (storyButton != null)
@@ -255,35 +256,23 @@ namespace Shards.Game.UI.Screens
 
         // 世界名与规则取自传入的世界编号(当前局房间的世界);未传时退回田园。
         // 键走 worlds 表的 nameKey/ruleNameKey/ruleDescKey,与正式数据表同一组键。
-        // worlds 表查找对缺失 id 回退田园:ContentTable.Get 对缺失 id 抛 KeyNotFoundException。
-        private WorldDef SafeWorld(string worldId)
+        private LocArgs WorldNames(WorldDef world) => new LocArgs
         {
-            var worlds = _boot.Combat.Content.Worlds;
-            if (worldId != null && worlds.Contains(worldId))
-            {
-                return worlds.Get(worldId);
-            }
+            { "world", _boot.Localizer.Get(world.NameKey) },
+            { "rule", _boot.Localizer.Get(world.RuleNameKey) },
+        };
 
-            return worlds.Get("world.pastoral");
-        }
-
-        private LocArgs WorldNames(string worldId = null)
+        private void Rules(WorldDef world)
         {
-            var world = SafeWorld(worldId);
-            return new LocArgs
-            {
-                { "world", _boot.Localizer.Get(world.NameKey) },
-                { "rule", _boot.Localizer.Get(world.RuleNameKey) },
-            };
-        }
-
-        private void Rules(string worldId = null)
-        {
-            var world = SafeWorld(worldId);
             var page = Dialog("journey.pause.rules");
-            page.Line(Ui.Text.Format("journey.world", WorldNames(worldId)), "journey-accent");
+            page.Line(Ui.Text.Format("journey.world", WorldNames(world)), "journey-accent");
             page.Line(Ui.Text.Format(world.RuleDescKey));
-            page.Line(Ui.Text.Format("journey.rules.tip"), UiTheme.TextDimClass);
+            if (world.Id == "world.pastoral")
+                page.Line(Ui.Text.Format("journey.rules.tip"), UiTheme.TextDimClass);
+            else if (world.Id == "world.ink")
+                page.Line(Ui.Text.Format("crossing.ink"), UiTheme.TextDimClass);
+            else if (world.Id == "world.papercut")
+                page.Line(Ui.Text.Format("journey.field.rule.papercut"), UiTheme.TextDimClass);
         }
 
         private string ModeHint(ViewModeProfile profile, bool first)
@@ -452,6 +441,13 @@ namespace Shards.Game.UI.Screens
                 Require<ScrollView>("dialog-body").Add(label);
                 return label;
             }
+        }
+
+        // worlds 表对缺失 id 抛 KeyNotFoundException:未登记的世界回退田园再取表。
+        private WorldDef SafeWorld(string worldId)
+        {
+            var worlds = _boot.Combat.Content.Worlds;
+            return worlds.Contains(worldId) ? worlds.Get(worldId) : worlds.Get("world.pastoral");
         }
     }
 }
