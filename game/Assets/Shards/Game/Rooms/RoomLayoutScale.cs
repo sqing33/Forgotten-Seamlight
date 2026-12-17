@@ -101,7 +101,8 @@ namespace Shards.Game.Rooms
         /// </summary>
         private static void AddAreaCover(RoomLayout layout, float factor)
         {
-            if (!(factor > 1.01f))
+            // 掩体只对战斗房按面积补中场簇；起始、休整、商店、事件与首领房保持原模板掩体（只随房间缩放）。
+            if (!(factor > 1.01f) || layout.Function != RoomFunction.Combat)
             {
                 return;
             }

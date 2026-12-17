@@ -158,12 +158,29 @@ namespace Shards.Tests
                     Bootstrap.Rendering.Style.ConfigureCamera(camera);
                     yield return WaitFrames(25);
                     var layer = Kit(room);
+                    // 俯视正交范围保持基线 9：一屏只覆盖 32×18 米，放大后的房间套件不再全部入画。
+                    // 若当前出生点一屏里没有套件，把镜头移到房间里最大的一件套件上再核对真实渲染。
+                    var planes = GeometryUtility.CalculateFrustumPlanes(camera);
+                    bool KitInFrame() => layer.GetComponentsInChildren<Renderer>()
+                        .Any(r => r.enabled && GeometryUtility.TestPlanesAABB(planes, r.bounds));
+                    if (!KitInFrame())
+                    {
+                        var piece = layer.GetComponentsInChildren<MeshRenderer>()
+                            .Where(r => r.bounds.size.x > 0.2f
+                                && Mathf.Abs(r.bounds.center.x) < room.Bounds.extents.x - 1f
+                                && Mathf.Abs(r.bounds.center.z) < room.Bounds.extents.z - 1f)
+                            .OrderByDescending(r => r.bounds.size.x * r.bounds.size.z)
+                            .FirstOrDefault();
+                        Assert.That(piece, Is.Not.Null, id + " 前提：房间里有可入画的房间套件。");
+                        Player.Motor.Teleport(new Vector3(piece.bounds.center.x, room.PlayerSpawn.y, piece.bounds.center.z));
+                        yield return WaitFrames(6);
+                        planes = GeometryUtility.CalculateFrustumPlanes(camera);
+                    }
+
                     var pose = camera.worldToCameraMatrix;
                     Assert.That(layer.gameObject.activeInHierarchy, Is.True, id);
                     // 批处理由离屏请求驱动。首帧之前用主镜头视锥作前提，最终以开关布景的真实像素差判断。
-                    var planes = GeometryUtility.CalculateFrustumPlanes(camera);
-                    Assert.That(layer.GetComponentsInChildren<Renderer>().Any(r =>
-                        r.enabled && GeometryUtility.TestPlanesAABB(planes, r.bounds)), Is.True, id);
+                    Assert.That(KitInFrame(), Is.True, id);
                     layer.gameObject.SetActive(false);
                     RenderProbe.Frame bare = null, shown = null;
                     yield return RenderProbe.Capture(camera, f => bare = f);
@@ -178,7 +195,17 @@ namespace Shards.Tests
                     Assert.That(changed, Is.GreaterThan(450), id + " 布景需实际入画");
                     if (id == "ink.fp.combat.ferry" || id == "pastoral.td2d.combat.pillars")
                     {
-                        // 田园柱厅的风草地中心随房间放大；预警仍按角色尺度 1.15 米半径放在同一相对位置。
+                        if (ink == null)
+                        {
+                            // 俯视正交范围保持基线 9，画面只覆盖约 32×18 米；放大后的柱厅风草地中心在场中，
+                            // 先把玩家移到草圈南侧，让整圈与预警完整入画再取景，像素阈值仍按基线口径。
+                            var grassCenter = room.PlayerSpawn + Vector3.forward * (3f * room.ScaleFactor);
+                            Player.Motor.Teleport(grassCenter - Vector3.forward * 4f);
+                            yield return WaitFrames(6);
+                            yield return RenderProbe.Capture(camera, f => shown = f);
+                        }
+
+                        // 预警按角色尺度 1.15 米半径放在草地上。
                         var center = room.PlayerSpawn + Vector3.forward * (ink == null ? 3f * room.ScaleFactor : 8f);
                         var pixel = shown.PixelOf(center);
                         Assert.That(pixel.x, Is.InRange(60, RenderProbe.Width-61), "前提：预警完整入画");
@@ -198,10 +225,7 @@ namespace Shards.Tests
                                 if (color.r > 170 && color.g < 85 && color.b < 85 &&
                                     RenderProbe.MaxChannelDifference(color, shown.At(x,y)) > 55) red++;
                             }
-                            // 俯视正交范围随房间比例放大，预警的屏幕面积按比例平方缩小。
-                            var zoom = camera.orthographic ? Mathf.Max(1f, room.ScaleFactor) : 1f;
-                            var minRed = zoom > 1f ? Mathf.Max(40, Mathf.CeilToInt(900f / (zoom * zoom))) : 900;
-                            Assert.That(red, Is.GreaterThan(minRed), id);
+                            Assert.That(red, Is.GreaterThan(900), id);
                             if (ink == null) CheckGrassRing(room, frame, center);
                         });
                         warnings.ClearAll();
@@ -230,19 +254,8 @@ namespace Shards.Tests
                 for (int cm = 102; cm <= 108; cm++)
                 {
                     var pixel = frame.PixelOf(center + direction * (cm * 0.01f));
-                    // 俯视镜头随房间比例拉远后贴地圈只有 1 像素量级，按像素邻域找红色描边而不是要求像素中心恰好落在圈上。
-                    var hit = false;
-                    for (int dy = -3; dy <= 3 && !hit; dy++)
-                    for (int dx = -3; dx <= 3 && !hit; dx++)
-                    {
-                        int x = pixel.x + dx, y = pixel.y + dy;
-                        if (x < 0 || x >= RenderProbe.Width || y < 0 || y >= RenderProbe.Height) continue;
-                        var c = frame.At(x, y);
-                        // 拉远后细圈会被抗锯齿与草地混色，只要该像素明显偏红就算圈存在。
-                        if (c.r > 95 && c.r > c.g + 28 && c.r > c.b + 18) hit = true;
-                    }
-
-                    if (!hit) continue;
+                    var c = frame.At(pixel.x, pixel.y);
+                    if (c.r <= 160 || c.g >= 100 || c.b >= 100) continue;
                     visible++;
                     break;
                 }

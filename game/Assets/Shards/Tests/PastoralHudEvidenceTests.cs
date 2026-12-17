@@ -246,8 +246,16 @@ namespace Shards.Tests
                 var mesh = room.PropRoot.Find("Rift Sites/Rift " + plan.DoorIndex).GetComponent<MeshFilter>();
                 Assert.That(mesh.GetComponent<MeshRenderer>().enabled, Is.True);
                 Assert.That(Vector3.Dot(mesh.transform.up, room.Exits[plan.DoorIndex].Inward), Is.GreaterThan(0.99f));
-                Assert.That(Bootstrap.Ui.TryWorldToPanel(site.InteractionPoint, out var point) && Root.worldBound.Contains(point), Is.True);
+                Assert.That(Bootstrap.Ui.TryWorldToPanel(site.InteractionPoint, out var point), Is.True);
+                var onScreen = Root.worldBound.Contains(point);
                 var plate = Root.Q("hud-door-" + plan.DoorIndex).Q(className: "fh-door");
+                if (!onScreen)
+                {
+                    // 俯视正交范围保持基线 9 后，放大房间的侧墙裂隙会落在视锥外：门牌应贴边显示方向箭头。
+                    var arrow = plate.Query(className: "fh-symbol").First();
+                    Assert.That(arrow.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex),
+                        "视锥外的裂隙门牌应显示方向箭头。");
+                }
                 Assert.That(plate.Q(className: "fh-door-detail").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
                 Assert.That(plate.ClassListContains("fh-hard"), Is.EqualTo(plan.Tier == DifficultyTier.Hard));
                 var title = plate.Q<Label>(className: "fh-door-title");

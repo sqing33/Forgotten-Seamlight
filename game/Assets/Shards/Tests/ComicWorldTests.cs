@@ -88,6 +88,36 @@ namespace Shards.Tests
         }
 
         [UnityTest]
+        public IEnumerator ScaledComicRoom_PanelsAndBlotchesFollowPerimeterAndArea()
+        {
+            Bootstrap.Enemies.Clear();
+            SpawnPlayer();
+            var template = Bootstrap.RoomTemplates.Find("comic.ots.combat.newsstand");
+            Assert.That(template, Is.Not.Null);
+            using var room = template.Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms });
+            Assert.That(room.ScaleFactor, Is.EqualTo(5f));
+            using (new ComicWorld(Bootstrap, room))
+            {
+                var root = room.PropRoot.Find("Comic Landscape");
+                Assert.That(root, Is.Not.Null);
+                var panels = 0;
+                var blotches = 0;
+                foreach (Transform child in root)
+                {
+                    if (child.name.StartsWith("Panel ") && !child.name.EndsWith(" Frame")) panels++;
+                    if (child.name.StartsWith("Blotch ")) blotches++;
+                }
+
+                var perSide = Mathf.Max(1, RoomScaleDensity.PerimeterCount(1, 5f));
+                Assert.That(panels, Is.EqualTo(4 * perSide), "背景画格按周长生成：每侧 1×5 块。");
+                Assert.That(blotches, Is.EqualTo(Mathf.Max(2, RoomScaleDensity.AreaCount(2, 5f))),
+                    "地面印渍按面积生成：2×5² = 50 块。");
+            }
+
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator CritForgesSolidLetter_WhoseColliderBlocksTheBulletLine()
         {
             using (var room = BuildEmptyComicRoom())

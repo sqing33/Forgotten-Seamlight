@@ -302,10 +302,7 @@ namespace Shards.Tests
             if (id != "hit" && id != "hurt")
             {
                 var danger = (Color32)ReadabilityPalette.Get(ReadabilityRole.HostileDanger).Fill;
-                // 俯视镜头正交范围随房间比例放大，屏幕上的预警像素面积按比例平方缩小；阈值同样相对换算。
-                var zoom = Camera.orthographic ? Mathf.Max(1f, _room != null ? _room.ScaleFactor : 1f) : 1f;
-                var minimum = zoom > 1f ? Mathf.Max(4, Mathf.CeilToInt(16f / (zoom * zoom))) : 16;
-                Assert.That(frame.Count(p => RenderProbe.Near(p, danger, 20)), Is.GreaterThan(minimum),
+                Assert.That(frame.Count(p => RenderProbe.Near(p, danger, 20)), Is.GreaterThan(16),
                     "前提:实机预警必须在画面中可见");
             }
 

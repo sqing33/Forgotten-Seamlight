@@ -86,15 +86,31 @@ namespace Shards.Tests
                 Assert.That(layout.Arena.WallHeight, Is.EqualTo(raw.Arena.WallHeight), item.Id + " 的墙高不变。");
                 Assert.That(layout.PlayerSpawn.Position, Is.EqualTo(new Vector3(raw.PlayerSpawn.Position.x * Factor, raw.PlayerSpawn.Position.y, raw.PlayerSpawn.Position.z * Factor)), item.Id);
                 Assert.That(layout.Doors.Select(door => door.Position), Is.EqualTo(raw.Doors.Select(door => door.Position * Factor)), item.Id);
-                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count), item.Id + " 的掩体数量不减少。");
+                if (layout.Function == RoomFunction.Combat)
+                {
+                    Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count), item.Id + " 战斗房应按面积补掩体，数量不减少。");
+                }
+                else
+                {
+                    Assert.That(layout.Cover.Count, Is.EqualTo(raw.Cover.Count), item.Id + " 非战斗房保持原模板掩体（只随房间缩放），不按面积增加。");
+                    Assert.That(layout.MidfieldClusters.Count, Is.Zero, item.Id + " 非战斗房不应生成中场掩体簇。");
+                }
                 for (var i = 0; i < raw.Ramps.Count; i++)
                 {
                     var rawSlope = Mathf.Atan2(raw.Ramps[i].Rise, raw.Ramps[i].Size.y) * Mathf.Rad2Deg;
                     Assert.That(layout.Ramps[i].SlopeDegrees, Is.EqualTo(rawSlope).Within(0.5f), item.Id + $" ramps[{i}] 坡度应补偿回放大前。");
                 }
+                if (layout.Function != RoomFunction.Combat)
+                {
+                    Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), item.Id + " 非战斗房保持原出现点数量。");
+                }
+
                 if (raw.EnemySpawns.Count > 0)
                 {
-                    Assert.That(layout.EnemySpawns.Count, Is.GreaterThanOrEqualTo(raw.EnemySpawns.Count), item.Id + " 的出现点数量不减少。");
+                    if (layout.Function == RoomFunction.Combat)
+                    {
+                        Assert.That(layout.EnemySpawns.Count, Is.GreaterThanOrEqualTo(raw.EnemySpawns.Count), item.Id + " 的出现点数量不减少。");
+                    }
                     for (var i = 0; i < raw.EnemySpawns.Count; i++)
                     {
                         var expected = raw.EnemySpawns[i].Position;
@@ -121,6 +137,44 @@ namespace Shards.Tests
             Assert.That(RoomScaleDensity.PerimeterCount(14, 5f), Is.EqualTo(70));
             Assert.That(RoomScaleDensity.FromArea(1f / 550f, new Vector2(180f, 140f)), Is.EqualTo(46));
             Assert.That(RoomScaleDensity.TextureTiles(7f, 5f), Is.EqualTo(35f));
+        }
+
+        [Test]
+        public void InkCoverRules_KeepCharacterScaleSplit_OnScaledCovers()
+        {
+            // 水墨两类掩体装饰（墙面纹样的方砚/印石分支与 RoomKit 的方柱浮雕分支）都按角色尺度阈值判断。
+            // 缩放 ×5 后原方砚掩体仍归大方砚，按面积新加的中场小掩体仍归小掩体，与原尺寸口径一致。
+            var streaming = Application.streamingAssetsPath;
+            var source = LayoutRoomTemplateSource.LoadOrThrow(
+                new DirectoryContentSource(Path.Combine(streaming, "Crossing")), Bootstrap.Tuning.Rooms);
+            var checkedTemplates = 0;
+            foreach (var template in source.Templates.Where(t => t.World == "world.ink"))
+            {
+                var layout = ((LayoutRoomTemplate)template).Layout;
+                Assert.That(layout.ScaleFactor, Is.EqualTo(Factor), template.Id);
+                var raw = LoadRawTemplate(template.Id);
+                Assert.That(raw, Is.Not.Null, template.Id);
+                for (var i = 0; i < raw.Cover.Count; i++)
+                {
+                    var rawBig = InkSceneryRules.UsesInkwell(raw.Cover[i].Size.x, 1f);
+                    var scaledBig = InkSceneryRules.UsesInkwell(layout.Cover[i].Size.x, Factor);
+                    Assert.That(scaledBig, Is.EqualTo(rawBig),
+                        template.Id + $" cover[{i}] 原宽 {raw.Cover[i].Size.x}，放大后宽 {layout.Cover[i].Size.x}，应走同一类掩体装饰。");
+                }
+
+                foreach (var added in layout.Cover.Skip(raw.Cover.Count))
+                {
+                    Assert.That(InkSceneryRules.UsesInkwell(added.Size.x, Factor), Is.False,
+                        template.Id + $" 按面积补的中场小掩体（宽 {added.Size.x}）应走小掩体装饰分支。");
+                }
+
+                checkedTemplates++;
+            }
+
+            Assert.That(checkedTemplates, Is.GreaterThanOrEqualTo(5), "应覆盖水墨全部房间模板。");
+            Assert.That(InkSceneryRules.UsesInkwell(3.2f * Factor, Factor), Is.False,
+                "3.2 米宽的中场小掩体放大 ×5 后（16 米）仍应按角色尺度算小掩体，不能被旧的 4 米绝对阈值误判成方砚。");
+            Assert.That(InkSceneryRules.UsesInkwell(4f * Factor, Factor), Is.True, "原 4 米以上方砚掩体放大后仍走方砚分支。");
         }
 
         [UnityTest]
@@ -192,7 +246,8 @@ namespace Shards.Tests
             Assert.That(views.Aim.MaxDistance, Is.EqualTo(100f));
 
             Assert.That(views.TopDown2D.OrthographicSizeFor(1f), Is.EqualTo(9f));
-            Assert.That(views.TopDown2D.OrthographicSizeFor(Factor), Is.EqualTo(45f));
+            // 俯视正交范围不随房间比例拉远：保持基线 9（棋盘 32×18 米一屏），角色尺度的子弹/箭纹/预警像素大小不缩水。
+            Assert.That(views.TopDown2D.OrthographicSizeFor(Factor), Is.EqualTo(9f));
             Assert.That(views.TopDown2D.CameraHeightFor(Factor), Is.EqualTo(150f));
             Assert.That(views.TopDown2D.FarClipFor(Factor), Is.EqualTo(500f));
             Assert.That(views.OverShoulder.FarClipFor(Factor), Is.EqualTo(1500f));
