@@ -1,0 +1,509 @@
+{
+  "id": "blueprint.ots.combat.assembly-line",
+  "description": "装配线平台。北侧整条抬高的传送带平台(两条南坡)横贯场地；中央主传送带把大厅分成南北两道，西侧上料平台与南侧传送带、东侧焊接台和机械臂工位各自成区；入口在西南，出口在北墙两角与东墙。",
+  "world": "world.blueprint",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": {
+    "size": [
+      46,
+      30
+    ],
+    "wallHeight": 6
+  },
+  "cover": [
+    {
+      "center": [
+        0,
+        0
+      ],
+      "size": [
+        18,
+        2.4
+      ],
+      "height": 1.2
+    },
+    {
+      "center": [
+        -12,
+        3
+      ],
+      "size": [
+        7,
+        2.2
+      ],
+      "height": 1.1
+    },
+    {
+      "center": [
+        15,
+        4
+      ],
+      "size": [
+        4,
+        4
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        20,
+        -4
+      ],
+      "size": [
+        3,
+        4
+      ],
+      "height": 1.8
+    },
+    {
+      "center": [
+        -20,
+        -9
+      ],
+      "size": [
+        4,
+        4
+      ],
+      "height": 2.2
+    },
+    {
+      "center": [
+        19,
+        9
+      ],
+      "size": [
+        4,
+        4
+      ],
+      "height": 2.4
+    },
+    {
+      "center": [
+        -6,
+        -12.5
+      ],
+      "size": [
+        6,
+        2.2
+      ],
+      "height": 1.1
+    },
+    {
+      "center": [
+        3,
+        -11
+      ],
+      "size": [
+        3.5,
+        3
+      ],
+      "height": 2
+    },
+    {
+      "center": [
+        -12,
+        -3
+      ],
+      "size": [
+        3.5,
+        2.4
+      ],
+      "height": 1.7
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        0,
+        10.5
+      ],
+      "size": [
+        26,
+        5
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        -11,
+        -8
+      ],
+      "size": [
+        12,
+        5
+      ],
+      "height": 1.2
+    },
+    {
+      "center": [
+        10,
+        -6
+      ],
+      "size": [
+        10,
+        6
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -19,
+        4
+      ],
+      "size": [
+        5,
+        8
+      ],
+      "height": 1
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        -9,
+        6.5
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "rise": 1.5,
+      "yaw": 0
+    },
+    {
+      "center": [
+        9,
+        6.5
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "rise": 1.5,
+      "yaw": 0
+    },
+    {
+      "center": [
+        -7,
+        -4
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "rise": 1.2,
+      "yaw": 180
+    },
+    {
+      "center": [
+        3.5,
+        -6
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "rise": 1.6,
+      "yaw": 90
+    },
+    {
+      "center": [
+        -19,
+        -1.5
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "rise": 1,
+      "yaw": 0
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      -12,
+      0,
+      -12
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        -9,
+        1.5,
+        10.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        0,
+        1.5,
+        11
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        9,
+        1.5,
+        10.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -4,
+        1.5,
+        9.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        4,
+        1.5,
+        11.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -13,
+        1.2,
+        -8
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -9,
+        1.2,
+        -9
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -15,
+        1.2,
+        -6.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        8,
+        1.6,
+        -6
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        12,
+        1.6,
+        -7
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        13,
+        1.6,
+        -4.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -19,
+        1,
+        3
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -19,
+        1,
+        6
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -19,
+        0,
+        -5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -2,
+        0,
+        -13
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        7,
+        0,
+        -12
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        3
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        6,
+        0,
+        3.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -6,
+        0,
+        4
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        14,
+        0,
+        11.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -16,
+        0,
+        12
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        20,
+        0,
+        -10
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -20,
+        0,
+        11.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        11,
+        0,
+        -12
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -10,
+        -15
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        -18,
+        15
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        18,
+        15
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        23,
+        5
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    -16,
+    0,
+    -12
+  ]
+}
