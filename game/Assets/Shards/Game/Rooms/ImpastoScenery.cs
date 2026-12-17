@@ -105,6 +105,9 @@ namespace Shards.Game.Rooms
         /// <summary>墙面笔触带数量(按周长生成)。</summary>
         public int BandCount { get; private set; }
 
+        /// <summary>装饰水平尺寸随房间放大比例(基础房 1,×5 房 5),与地面贴图的米制平铺对应。</summary>
+        public float DecorationScale { get; private set; } = 1f;
+
         public int DecorationCount => RidgeCount + DabCount + BandCount;
 
         public ImpastoScenery(Room room, Texture grain)
@@ -141,7 +144,7 @@ namespace Shards.Game.Rooms
                 Replace(room, RoomBuilder.PlatformsName, platform);
                 Replace(room, RoomBuilder.RampsName, ramp);
 
-                BuildDecorations(bounds.size.x, bounds.size.z);
+                BuildDecorations(bounds.size.x, bounds.size.z, room.ScaleFactor);
                 BuildSky();
                 BuildLight();
             }
@@ -246,68 +249,91 @@ namespace Shards.Game.Rooms
             return (x & 0xFFFFFFu) / 16777216f;
         }
 
-        private void BuildDecorations(float width, float depth)
+        private void BuildDecorations(float width, float depth, float scale)
         {
             _state = SeedOf(_palette == Wheat ? "wheat" : _palette == Harbor ? "harbor" : "garden");
             var halfX = width * 0.5f;
             var halfZ = depth * 0.5f;
             var perimeter = 2f * (width + depth);
             var area = width * depth;
+            var safeScale = scale > 0f ? scale : 1f;
+            DecorationScale = safeScale;
 
             var ridges = new Batch();
             var dabs = new Batch();
             var bands = new Batch();
 
-            // 1) 刮刀棱脊:数量 = 周长 / 5 米(有上下限),沿四面墙内侧撒开。
-            RidgeCount = Mathf.Clamp(Mathf.RoundToInt(perimeter / 5f), 8, 160);
+            // 1) 刮刀棱脊:数量 = 周长 / 5 米(至少 8 条,不设上限);
+            //    一半沿四面墙内侧铺(墙脚向内的距离按放大比例算),一半撒到场地内场,
+            //    这样 ×5 放大后玩家周围与中场也有棱脊,不会只剩远处墙脚一圈。
+            RidgeCount = Mathf.Max(8, Mathf.RoundToInt(perimeter / 5f));
+            var wallRidges = Mathf.RoundToInt(RidgeCount * 0.5f);
             for (var i = 0; i < RidgeCount; i++)
             {
-                var side = NextFloat() * perimeter;
-                float x, z, alongExtent;
-                var alongX = side < width || (side >= width + depth && side < 2f * width + depth);
-                if (side < width) { // 北墙
-                    alongExtent = halfX - 1.2f;
-                    x = (NextFloat() * 2f - 1f) * alongExtent;
-                    z = halfZ - (0.7f + NextFloat() * 1.8f);
+                float x, z;
+                bool alongX;
+                if (i < wallRidges)
+                {
+                    var side = NextFloat() * perimeter;
+                    var inset = (0.7f + NextFloat() * 1.8f) * safeScale;
+                    if (side < width)
+                    {   // 北墙
+                        alongX = true;
+                        x = (NextFloat() * 2f - 1f) * Mathf.Max(halfX - inset, 0f);
+                        z = halfZ - inset;
+                    }
+                    else if (side < width + depth)
+                    {   // 东墙
+                        alongX = false;
+                        z = (NextFloat() * 2f - 1f) * Mathf.Max(halfZ - inset, 0f);
+                        x = halfX - inset;
+                    }
+                    else if (side < 2f * width + depth)
+                    {   // 南墙
+                        alongX = true;
+                        x = (NextFloat() * 2f - 1f) * Mathf.Max(halfX - inset, 0f);
+                        z = -halfZ + inset;
+                    }
+                    else
+                    {   // 西墙
+                        alongX = false;
+                        z = (NextFloat() * 2f - 1f) * Mathf.Max(halfZ - inset, 0f);
+                        x = -halfX + inset;
+                    }
                 }
-                else if (side < width + depth) { // 东墙
-                    alongExtent = halfZ - 1.2f;
-                    z = (NextFloat() * 2f - 1f) * alongExtent;
-                    x = halfX - (0.7f + NextFloat() * 1.8f);
-                }
-                else if (side < 2f * width + depth) { // 南墙
-                    alongExtent = halfX - 1.2f;
-                    x = (NextFloat() * 2f - 1f) * alongExtent;
-                    z = -halfZ + (0.7f + NextFloat() * 1.8f);
-                }
-                else { // 西墙
-                    alongExtent = halfZ - 1.2f;
-                    z = (NextFloat() * 2f - 1f) * alongExtent;
-                    x = -halfX + (0.7f + NextFloat() * 1.8f);
+                else
+                {
+                    // 内场棱脊:离墙至少 20% 半宽 + 一倍比例,铺在前场到中场。
+                    var marginX = Mathf.Max(halfX * 0.2f + safeScale, 1f);
+                    var marginZ = Mathf.Max(halfZ * 0.2f + safeScale, 1f);
+                    x = (NextFloat() * 2f - 1f) * Mathf.Max(halfX - marginX, 0.5f);
+                    z = (NextFloat() * 2f - 1f) * Mathf.Max(halfZ - marginZ, 0.5f);
+                    alongX = NextFloat() < 0.5f;
                 }
 
-                var length = 1.6f + NextFloat() * 2.0f;
-                var thick = 0.28f + NextFloat() * 0.27f;
-                var height = 0.12f + NextFloat() * 0.12f;
+                var length = (1.6f + NextFloat() * 2.0f) * safeScale;
+                var thick = (0.28f + NextFloat() * 0.27f) * safeScale;
+                var height = (0.12f + NextFloat() * 0.12f) * Mathf.Sqrt(safeScale);
                 var yaw = (alongX ? 0f : 90f) + (NextFloat() - 0.5f) * 36f;
                 var color = _palette.Strokes[(int)(NextFloat() * _palette.Strokes.Length) % _palette.Strokes.Length];
                 ridges.Box(Accent(color), new Vector3(x, height * 0.5f, z), new Vector3(length, height, thick), yaw);
             }
 
-            // 2) 地面颜料色块:数量 = 面积 / 70 平方米(有上下限),按种子撒满场地。
-            DabCount = Mathf.Clamp(Mathf.RoundToInt(area / 70f), 12, 240);
+            // 2) 地面颜料色块:数量 = 面积 / 70 平方米(至少 12 块,不设上限),按种子撒满场地;尺寸按比例放大。
+            DabCount = Mathf.Max(12, Mathf.RoundToInt(area / 70f));
             for (var i = 0; i < DabCount; i++)
             {
-                var x = (NextFloat() * 2f - 1f) * (halfX - 1.2f);
-                var z = (NextFloat() * 2f - 1f) * (halfZ - 1.2f);
-                var sizeX = 0.9f + NextFloat() * 1.7f;
-                var sizeZ = 0.5f + NextFloat() * 0.9f;
+                var inset = 1.2f * safeScale;
+                var x = (NextFloat() * 2f - 1f) * Mathf.Max(halfX - inset, 0.5f);
+                var z = (NextFloat() * 2f - 1f) * Mathf.Max(halfZ - inset, 0.5f);
+                var sizeX = (0.9f + NextFloat() * 1.7f) * safeScale;
+                var sizeZ = (0.5f + NextFloat() * 0.9f) * safeScale;
                 var yaw = NextFloat() * 360f;
                 var y = 0.03f + (i % 7) * 0.002f;
                 dabs.Flat(Accent(_palette.Dabs[i % _palette.Dabs.Length]), new Vector3(x, y, z), sizeX, sizeZ, yaw);
             }
 
-            // 3) 墙面笔触带:每面墙按墙长每 4 米一条,沿墙均匀铺开(数量随周长增长)。
+            // 3) 墙面笔触带:每面墙按墙长每 4 米一条(不设上限),沿墙均匀铺开;带宽随比例放大,带高最多放大到 2 倍。
             var bandIndex = 0;
             void WallBands(float length, Vector3 origin, Vector3 along, Vector3 inward)
             {
@@ -316,8 +342,8 @@ namespace Shards.Game.Rooms
                 {
                     var slot = length / count;
                     var t = (i + 0.5f) * slot + (NextFloat() - 0.5f) * slot * 0.45f;
-                    var w = 2.0f + NextFloat() * 1.6f;
-                    var h = 0.5f + NextFloat() * 0.5f;
+                    var w = (2.0f + NextFloat() * 1.6f) * safeScale;
+                    var h = (0.5f + NextFloat() * 0.5f) * Mathf.Min(safeScale, 2f);
                     var y = 1.5f + NextFloat() * 1.9f;
                     var color = _palette.Strokes[bandIndex % _palette.Strokes.Length];
                     var center = origin + along * t + inward * 0.06f + Vector3.up * y;

@@ -184,19 +184,37 @@ namespace Shards.Tests
                 Assert.That(RenderSettings.skybox, Is.Not.EqualTo(oldSky), "厚涂天空应接管");
                 Assert.That(camera.clearFlags, Is.EqualTo(CameraClearFlags.Skybox), "相机清屏应切到天空盒");
 
-                var baseArea = raw.Arena.Size.x * raw.Arena.Size.y;
-                var basePerimeter = 2f * (raw.Arena.Size.x + raw.Arena.Size.y);
-                Assert.That(baseWorld.DabCount, Is.EqualTo(Mathf.Clamp(Mathf.RoundToInt(baseArea / 70f), 12, 240)), "色块数量按面积生成");
-                Assert.That(scaledWorld.DabCount, Is.GreaterThan(baseWorld.DabCount), "放大后色块随面积变多");
-                Assert.That(baseWorld.RidgeCount, Is.EqualTo(Mathf.Clamp(Mathf.RoundToInt(basePerimeter / 5f), 8, 160)), "棱脊数量按周长生成");
-                Assert.That(scaledWorld.RidgeCount, Is.GreaterThan(baseWorld.RidgeCount), "放大后棱脊随周长变多");
-                Assert.That(scaledWorld.BandCount, Is.GreaterThan(baseWorld.BandCount), "放大后墙面笔触带随周长变多");
-                Assert.That(scaledWorld.DecorationCount, Is.GreaterThan(baseWorld.DecorationCount * 3), "×5 后装饰按面积/周长成倍增加,房间不空旷");
+                var baseW = raw.Arena.Size.x;
+                var baseD = raw.Arena.Size.y;
+                var baseArea = baseW * baseD;
+                var basePerimeter = 2f * (baseW + baseD);
+                var scaledW = baseW * 5f;
+                var scaledD = baseD * 5f;
+                var scaledArea = scaledW * scaledD;
+                var scaledPerimeter = 2f * (scaledW + scaledD);
+
+                // 数量口径(不设上限截断):色块 = max(12, 面积 / 70);棱脊 = max(8, 周长 / 5);笔触带 = 每面墙每 4m 一条。
+                var expectedBaseDabs = Mathf.Max(12, Mathf.RoundToInt(baseArea / 70f));
+                var expectedScaledDabs = Mathf.Max(12, Mathf.RoundToInt(scaledArea / 70f));
+                var expectedBaseRidges = Mathf.Max(8, Mathf.RoundToInt(basePerimeter / 5f));
+                var expectedScaledRidges = Mathf.Max(8, Mathf.RoundToInt(scaledPerimeter / 5f));
+                var expectedBaseBands = 2 * Mathf.Max(1, Mathf.RoundToInt(baseW / 4f)) + 2 * Mathf.Max(1, Mathf.RoundToInt(baseD / 4f));
+                var expectedScaledBands = 2 * Mathf.Max(1, Mathf.RoundToInt(scaledW / 4f)) + 2 * Mathf.Max(1, Mathf.RoundToInt(scaledD / 4f));
+                Assert.That(baseWorld.DabCount, Is.EqualTo(expectedBaseDabs), "基础房色块数量 = 面积 / 70");
+                Assert.That(scaledWorld.DabCount, Is.EqualTo(expectedScaledDabs), "×5 房色块数量 = 面积 / 70(不截断)");
+                Assert.That(scaledWorld.DabCount, Is.EqualTo(Mathf.RoundToInt(baseArea * 25f / 70f)), "×5 后色块随面积 ×25");
+                Assert.That(baseWorld.RidgeCount, Is.EqualTo(expectedBaseRidges), "基础房棱脊数量 = 周长 / 5");
+                Assert.That(scaledWorld.RidgeCount, Is.EqualTo(expectedScaledRidges), "×5 房棱脊数量 = 周长 / 5(不截断)");
+                Assert.That(baseWorld.BandCount, Is.EqualTo(expectedBaseBands), "基础房笔触带按墙长每 4m 一条");
+                Assert.That(scaledWorld.BandCount, Is.EqualTo(expectedScaledBands), "×5 房笔触带按墙长每 4m 一条");
+                Assert.That(baseWorld.DecorationScale, Is.EqualTo(1f), "基础房装饰尺寸比例 1");
+                Assert.That(scaledWorld.DecorationScale, Is.EqualTo(5f), "×5 房装饰尺寸随房间放大 5 倍");
+                Assert.That(scaledWorld.DecorationCount, Is.GreaterThan(baseWorld.DecorationCount * 5), "×5 后装饰总数至少成倍增加");
 
                 var ground = scaledRoom.Root.Find(RoomBuilder.GroundName).GetComponentInChildren<MeshRenderer>();
                 Assert.That(ground.sharedMaterial.name, Does.StartWith("Impasto Ground"), "地面材质应换成厚涂颜料");
-                Debug.Log($"[Shards][Impasto] scenery base dabs={baseWorld.DabCount} ridges={baseWorld.RidgeCount} bands={baseWorld.BandCount} " +
-                          $"scaled dabs={scaledWorld.DabCount} ridges={scaledWorld.RidgeCount} bands={scaledWorld.BandCount}");
+                Debug.Log($"[Shards][Impasto] scenery base dabs={baseWorld.DabCount} ridges={baseWorld.RidgeCount} bands={baseWorld.BandCount} scale={baseWorld.DecorationScale} " +
+                          $"scaled dabs={scaledWorld.DabCount} ridges={scaledWorld.RidgeCount} bands={scaledWorld.BandCount} scale={scaledWorld.DecorationScale}");
 
                 scaledWorld.Dispose();
                 baseWorld.Dispose();

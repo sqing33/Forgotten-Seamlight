@@ -32,6 +32,9 @@ namespace Shards.Game.Rooms
 
         public int DecorationCount => _scenery.DecorationCount;
 
+        /// <summary>装饰水平尺寸随房间放大比例(基础房 1,×5 房 5)。</summary>
+        public float DecorationScale => _scenery.DecorationScale;
+
         public ImpastoWorld(GameBootstrap boot, Room room)
         {
             if (boot == null) throw new ArgumentNullException(nameof(boot));

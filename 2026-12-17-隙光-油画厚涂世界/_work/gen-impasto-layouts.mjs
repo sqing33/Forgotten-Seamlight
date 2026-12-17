@@ -1,6 +1,8 @@
 // 油画厚涂世界（world.impasto）战斗房布局生成器。
 // 所有数量与坐标都从场地面积 / 周长 / 平台尺寸推导，不维护手写的固定坐标表；
-// 生成后按 RoomLayoutValidator 的口径在本地自检（间距、净空、门位、坡道、可达性）。
+// 掩体先按圈层（出生点前弧、中场环、外环）成簇布置，让放大后玩家周围 30~40 米内也有掩体，
+// 剩余的按面积/周长目标数补采样；生成后按 RoomLayoutValidator 的口径在本地自检（间距、净空、门位、坡道、可达性），
+// 另加质量约束：掩体互不重叠、不压平台/坡道、不堵出生点/门位/奖励点。
 // 用法：node gen-impasto-layouts.mjs [--write]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,12 +44,28 @@ function distToFp(f, x, z) {
 function insideFp(f, x, z) {
   return Math.abs(x - f.cx) <= f.hx && Math.abs(z - f.cz) <= f.hz;
 }
+function fpGap(a, b) {
+  const dx = Math.max(Math.abs(a.cx - b.cx) - a.hx - b.hx, 0);
+  const dz = Math.max(Math.abs(a.cz - b.cz) - a.hz - b.hz, 0);
+  return Math.hypot(dx, dz);
+}
 
 const RULES = {
   clearance: 0.6, clearanceHeight: 2, enemyMinFromPlayer: 6, doorCornerMargin: 2.5,
   doorMinSpacing: 5, maxExits: 3, maxSlope: 30, minRampWidth: 2, maxJumpStep: 1,
   minCover3d: 3, minCoverHeight: 1, minPlatforms3d: 1, minPlatformHeight: 0.5,
   minSpawnsCombat: 8, minExitsCombat: 3, minArenaSide: 12, maxArenaSide: 80, minWallHeight: 3,
+};
+
+// 质量约束（生成口径，比 C# 校验器更严一点，保证放大后不挤、不堵）。
+const QUALITY = {
+  border: 1.5,          // 掩体离围墙的最小净空（基础尺寸，米）
+  coverGap: 1.0,        // 相邻掩体之间的最小净空
+  geomPad: 0.8,         // 掩体离平台/坡道/塔吊的最小净空
+  playerPad: 1.5,       // 掩体离玩家出生点的最小净空
+  standPad: 1.0,        // 掩体离门前站立点的最小净空
+  rewardPad: 1.2,       // 掩体离奖励点的最小净空
+  clusterRadius: 2.8,   // 一簇掩体的散布半径
 };
 
 class Scene {
@@ -82,6 +100,17 @@ class Scene {
     const c = { center: [r2(cx), r2(cz)], size: [r2(sx), r2(sz)], height: r2(height) };
     if (base) c.base = r2(base);
     if (yaw) c.yaw = yaw;
+    this.cover.push(c);
+    return c;
+  }
+  pushCover(cand) {
+    const c = {
+      center: [r2(cand.center[0]), r2(cand.center[1])],
+      size: [r2(cand.size[0]), r2(cand.size[1])],
+      height: r2(cand.height),
+    };
+    if (cand.base) c.base = r2(cand.base);
+    if (cand.yaw) c.yaw = cand.yaw;
     this.cover.push(c);
     return c;
   }
@@ -128,46 +157,112 @@ class Scene {
     return true;
   }
 
-  // 平台顶面上的站立点：在平台内且离自身边缘 margin 米，0.6 半径内不碰坡道/掩体/墙/别的平台。
-  canStandOnPlatform(x, z, p, clearance = RULES.clearance, edgeMargin = 0.8) {
-    const f = footprint(p);
-    if (Math.abs(x - f.cx) > f.hx - edgeMargin || Math.abs(z - f.cz) > f.hz - edgeMargin) return false;
-    for (const r of this.ramps) if (distToFp(footprint(r), x, z) < clearance) return false;
-    for (const c of this.cover) if (this.blocks(c, p.height, x, z, clearance)) return false;
-    for (const w of this.walls) if (this.blocks(w, p.height, x, z, clearance)) return false;
-    for (const q of this.platforms) if (q !== p && this.blocks(q, p.height, x, z, clearance)) return false;
-    return true;
-  }
+  // ---- 掩体布置 ----
 
-  coverFree(x, z, fx, fz, gap) {
-    for (const c of this.cover) if (distToFp(footprint(c), x, z) < gap + Math.max(fx, fz) * 0) return false;
-    return true;
-  }
-
-  // 按面积目标数用拒绝采样铺掩体；每种掩体的尺寸由类型模板 × 微扰决定。
-  scatterCover(target, makeCandidates, gap = 2.0, border = 1.6) {
+  // 掩体候选是否合法：边界、平台/坡道/塔吊净空、玩家出生点/门前站立点/奖励点净空、与已有掩体间距。
+  coverAllowed(cand, opts = {}) {
+    const o = { ...QUALITY, ...opts };
+    const f = footprint(cand);
     const hx = this.arena[0] / 2, hz = this.arena[1] / 2;
-    const stands = this.doorStands();
+    if (Math.abs(f.cx) + f.hx > hx - o.border || Math.abs(f.cz) + f.hz > hz - o.border) return false;
+    for (const p of this.platforms) if (fpGap(f, footprint(p)) < o.geomPad) return false;
+    for (const r of this.ramps) if (fpGap(f, footprint(r)) < o.geomPad) return false;
+    for (const w of this.walls) if (fpGap(f, footprint(w)) < o.geomPad) return false;
+    const player = this.playerSpawn.position;
+    if (distToFp(f, player[0], player[2]) < o.playerPad) return false;
+    const reward = this.rewardSpot;
+    if (reward && distToFp(f, reward[0], reward[2]) < o.rewardPad) return false;
+    for (const s of this.doorStands()) if (distToFp(f, s.x, s.z) < o.standPad) return false;
+    for (const c of this.cover) if (fpGap(f, footprint(c)) < o.coverGap) return false;
+    return true;
+  }
+
+  // 掩体目标数：同时受面积与周长约束（×5 后面积 ×25、周长 ×5，数量随房间变大而增加）。
+  coverTarget(gapArea = 48, gapPerimeter = 7) {
+    const [W, D] = this.arena;
+    return Math.max(10, Math.round((W * D) / gapArea), Math.ceil((2 * (W + D)) / gapPerimeter));
+  }
+
+  groundSitesUsable(sites) {
+    const hx = this.arena[0] / 2, hz = this.arena[1] / 2;
     const player = this.playerSpawn.position;
     const reward = this.rewardSpot;
-    let guard = 0;
-    while (this.cover.length < target && guard++ < 120000) {
-      const x = (this.rand() * 2 - 1) * (hx - border);
-      const z = (this.rand() * 2 - 1) * (hz - border);
-      const cand = makeCandidates(this.rand);
-      const f = footprint({ ...cand, center: [x, z] });
-      const pad = Math.max(f.hx, f.hz);
-      if (Math.abs(f.cx) > hx - border - pad || Math.abs(f.cz) > hz - border - pad) continue;
-      if (this.platforms.some((p) => distToFp(footprint(p), f.cx, f.cz) < 1.2 + pad)) continue;
-      if (this.ramps.some((r) => distToFp(footprint(r), f.cx, f.cz) < 1.2 + pad)) continue;
-      if (this.walls.some((w) => distToFp(footprint(w), f.cx, f.cz) < 1.2 + pad)) continue;
-      if (Math.hypot(f.cx - player[0], f.cz - player[2]) < 4.2 + pad) continue;
-      if (stands.some((s) => Math.hypot(f.cx - s.x, f.cz - s.z) < 2.6 + pad)) continue;
-      if (reward && Math.hypot(f.cx - reward[0], f.cz - reward[2]) < 2.6 + pad) continue;
-      if (this.cover.some((c) => distToFp(footprint(c), f.cx, f.cz) < gap + pad)) continue;
-      this.cover.push({ center: [r2(f.cx), r2(f.cz)], size: [r2(cand.size[0]), r2(cand.size[1])], height: r2(cand.height), ...(cand.yaw ? { yaw: cand.yaw } : {}) });
+    return sites.filter((site) => {
+      if (Math.abs(site.x) > hx - 1.2 || Math.abs(site.z) > hz - 1.2) return false;
+      if (Math.hypot(site.x - player[0], site.z - player[2]) < 3.0) return false;
+      if (reward && Math.hypot(site.x - reward[0], site.z - reward[2]) < 1.4) return false;
+      for (const p of this.platforms) if (insideFp(footprint(p), site.x, site.z)) return false;
+      for (const r of this.ramps) if (insideFp(footprint(r), site.x, site.z)) return false;
+      for (const w of this.walls) if (insideFp(footprint(w), site.x, site.z)) return false;
+      return true;
+    });
+  }
+
+  // 出生点前方扇形：以玩家出生点为圆心、min(W,D)*radiusFactor 为半径，朝北（+z）展开 5 个簇位。
+  spawnArcSites(radiusFactor = 0.21) {
+    const [W, D] = this.arena;
+    const player = this.playerSpawn.position;
+    const radius = Math.min(W, D) * radiusFactor;
+    return [-95, -48, 0, 48, 95].map((deg) => {
+      const a = (deg * Math.PI) / 180;
+      return { x: player[0] + Math.sin(a) * radius, z: player[2] + Math.cos(a) * radius };
+    });
+  }
+
+  // 椭圆环上的簇位：按椭圆参数角均分，offsetDeg 让环位错开坐标轴与门位。
+  ringSites(rxFactor, rzFactor, count, offsetDeg = 22) {
+    const [W, D] = this.arena;
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const a = ((offsetDeg + (i * 360) / count) * Math.PI) / 180;
+      out.push({ x: Math.cos(a) * W * rxFactor, z: Math.sin(a) * D * rzFactor });
     }
-    if (this.cover.length < target) this.issues.push('cover scatter short: ' + this.cover.length + '/' + target);
+    return out;
+  }
+
+  // 在簇位附近撒 count 件掩体：每次在簇半径内随机取点 + 用掩体模板生成尺寸。
+  placeCluster(site, makeCandidates, count, opts = {}, limit = Infinity) {
+    const o = { ...QUALITY, ...opts };
+    let placed = 0;
+    for (let attempt = 0; attempt < 90 && placed < count && this.cover.length < limit; attempt++) {
+      const r = o.clusterRadius * (0.3 + 0.7 * this.rand());
+      const a = this.rand() * Math.PI * 2;
+      const cand = makeCandidates(this.rand);
+      cand.center = [site.x + Math.cos(a) * r, site.z + Math.sin(a) * r];
+      if (!this.coverAllowed(cand, o)) continue;
+      this.pushCover(cand);
+      placed++;
+    }
+    return placed;
+  }
+
+  placeCoverClusters(sites, makeCandidates, perCluster, opts = {}, limit = Infinity) {
+    const usable = this.groundSitesUsable(sites);
+    let placed = 0;
+    for (const site of usable) {
+      if (this.cover.length >= limit) break;
+      placed += this.placeCluster(site, makeCandidates, perCluster, opts, limit);
+    }
+    return placed;
+  }
+
+  // 按目标数补采样：簇已铺满就地返回；不够时全场地拒绝采样补足。
+  scatterCover(target, makeCandidates, opts = {}) {
+    const o = { ...QUALITY, ...opts };
+    const hx = this.arena[0] / 2, hz = this.arena[1] / 2;
+    const usable = this.cover.filter((c) => !c.base);
+    let guard = 0;
+    while (usable.length < target && guard++ < 120000) {
+      const cand = makeCandidates(this.rand);
+      cand.center = [
+        (this.rand() * 2 - 1) * (hx - o.border),
+        (this.rand() * 2 - 1) * (hz - o.border),
+      ];
+      if (!this.coverAllowed(cand, o)) continue;
+      this.pushCover(cand);
+      usable.push(cand);
+    }
+    if (usable.length < target) this.issues.push('cover short: ' + usable.length + '/' + target);
   }
 
   // 地面出现点：拒绝采样，避开几何与玩家出生点。
@@ -278,7 +373,21 @@ class Scene {
     if (usable < RULES.minPlatforms3d) errs.push('usable platforms ' + usable);
     // 奖励点
     checkStand('rewardSpot', this.rewardSpot, RULES.clearance);
-    // 出现点间距（额外质量约束，非校验器要求）
+
+    // 质量约束：掩体不互相重叠、不压平台/坡道、不堵出生点/奖励点/门前站立点（平台上的构件除外）。
+    for (let i = 0; i < this.cover.length; i++) {
+      const c = this.cover[i];
+      if (c.base) continue;
+      const f = footprint(c);
+      if (distToFp(f, ps[0], ps[2]) < 1.2) errs.push('cover[' + i + '] too close to player');
+      if (this.rewardSpot && distToFp(f, this.rewardSpot[0], this.rewardSpot[2]) < 0.8) errs.push('cover[' + i + '] blocks reward');
+      for (const p of this.platforms) if (fpGap(f, footprint(p)) < 0.5) errs.push('cover[' + i + '] overlaps platform');
+      for (const r of this.ramps) if (fpGap(f, footprint(r)) < 0.5) errs.push('cover[' + i + '] overlaps ramp');
+      for (let k = 0; k < stands.length; k++) if (distToFp(f, stands[k].x, stands[k].z) < 0.9) errs.push('cover[' + i + '] blocks door[' + k + ']');
+      for (let j = 0; j < i; j++) {
+        if (fpGap(f, footprint(this.cover[j])) < 0.6) errs.push('cover[' + i + '] overlaps cover[' + j + ']');
+      }
+    }
     return errs;
   }
 
@@ -304,6 +413,24 @@ class Scene {
   }
 }
 
+// 圈层掩体布置：出生点前弧（5 簇）→ 中场环（按周长/24 取簇数）→ 外环（按周长/48 取簇数），
+// 每簇 2 件；铺到目标数为止，不足由 scatterCover 补采样。
+function layoutCoverClusters(s, makeCandidates, opts = {}) {
+  const [W, D] = s.arena;
+  const perimeter = 2 * (W + D);
+  const target = s.coverTarget();
+  const midCount = Math.max(4, Math.round(perimeter / 24));
+  const outerCount = Math.max(2, Math.round(perimeter / 48));
+  const spawnSites = s.spawnArcSites(0.21);
+  const midSites = s.ringSites(0.26, 0.26, midCount, 22);
+  const outerSites = s.ringSites(0.4, 0.39, outerCount, 90);
+  const placed = s.placeCoverClusters(spawnSites, makeCandidates, 2, opts, target)
+    + s.placeCoverClusters(midSites, makeCandidates, 2, opts, target)
+    + s.placeCoverClusters(outerSites, makeCandidates, 2, opts, target);
+  s.scatterCover(target, makeCandidates, opts);
+  return { target, placed };
+}
+
 // ---------------------------------------------------------------------------
 // 场景一：麦田坡地（起伏地形与草垛）
 // ---------------------------------------------------------------------------
@@ -312,9 +439,9 @@ function buildWheatSlope() {
   const s = new Scene({
     id: 'impasto.ots.combat.wheat-slope', name: '麦田坡地', world: 'world.impasto',
     arena: [W, D], wallHeight: 6, seed: 0x5ea1,
-    description: '麦田坡地。三座高低不同的麦丘（中央主丘两侧坡道、西侧梯田、东北土丘、东南矮丘）铺出起伏地形，草垛按场地面积散在麦浪里；南进北出。',
+    description: '麦田坡地。四座高低不同的麦丘（中央主丘西东两条坡道、西侧梯田、东北土丘、东南矮丘）铺出起伏地形；草垛按场地面积与周长定目标数，先在出生点前方、中场与外圈成簇摆放，再补采样散在麦浪里；南进北出。',
   });
-  // 三/四座平台：高度与体量由场地长宽的比例决定；坡道长度保证坡度 ≤ 20°。
+  // 平台：高度与体量由场地长宽的比例决定；坡道长度保证坡度 ≤ 20°。
   const hill = s.addPlatform(0, D * 0.13, W * 0.3, D * 0.27, 1.6);
   s.rampOnSide(hill, 'W', 4, 4.8);
   s.rampOnSide(hill, 'E', 4, 4.8);
@@ -329,17 +456,17 @@ function buildWheatSlope() {
   s.setDoors([0, -D / 2], [[-W * 0.25, D / 2], [0, D / 2], [W * 0.25, D / 2]]);
   s.setReward(0, -D * 0.28);
 
-  // 草垛：数量 = 面积 / 100（1200 → 12），圆形草垛与方形草垛交替，位置由种子采样决定。
-  const bales = Math.max(8, Math.round(area / 100));
-  s.scatterCover(bales, (rand) => {
+  // 草垛：圆形草垛与方形草垛交替，每簇 2 件，目标数 = max(10, round(area/48), ceil(perimeter/7))。
+  const makeBale = (rand) => {
     if (rand() < 0.45) {
       const d = 2.0 + rand() * 0.5;
       return { center: [0, 0], size: [d, d], height: 1.5 + rand() * 0.4, yaw: 0 };
     }
     return { center: [0, 0], size: [2.8 + rand() * 0.6, 1.6 + rand() * 0.3], height: 1.4 + rand() * 0.3, yaw: rand() < 0.5 ? 0 : 90 };
-  }, 2.0);
+  };
+  layoutCoverClusters(s, makeBale);
 
-  // 出现点：每块平台按其宽度给出 1~3 个高台点，其余按面积补地面点。
+  // 出现点：每块平台按其宽度给出 1~2 个高台点，其余按面积补地面点。
   for (const p of s.platforms) {
     const [cx, cz] = p.center; const [sx] = p.size;
     const count = 1 + Math.floor(sx / 10);
@@ -355,6 +482,7 @@ function buildWheatSlope() {
     if (Math.abs(x) < 3 && z < -2) return false;
     return true;
   });
+  s.meta = { area, perimeter, spawnTarget };
   return s;
 }
 
@@ -362,18 +490,18 @@ function buildWheatSlope() {
 // 场景二：港口码头（栈桥、集装箱与吊臂）
 // ---------------------------------------------------------------------------
 function buildHarborQuay() {
-  const W = 36, D = 32, area = W * D;
+  const W = 36, D = 32, area = W * D, perimeter = 2 * (W + D);
   const s = new Scene({
     id: 'impasto.ots.combat.harbor-quay', name: '港口码头', world: 'world.impasto',
     arena: [W, D], wallHeight: 7, seed: 0x4a2b,
-    description: '港口码头。北侧一条栈桥式高台带两条坡道，东北角吊臂基座只有西侧一条窄坡道；集装箱与木箱按面积散放在码头面，两座吊臂塔吊立在场内。南门进，北墙三扇门出。',
+    description: '港口码头。北侧一条栈桥式高台带两条坡道，东北角吊臂基座只有西侧一条窄坡道；集装箱与木箱按面积与周长定目标数，在出生点前方、中场与外圈成簇散放，两座吊臂塔吊立在场内。南门进，北墙三扇门出。',
   });
   const deck = s.addPlatform(0, D * 0.185, W * 0.44, D * 0.19, 1.2);
   s.addRamp(-W * 0.12, deck.center[1] - deck.size[1] / 2 - 2, 3, 4, deck.height, 0);
   s.addRamp(W * 0.12, deck.center[1] - deck.size[1] / 2 - 2, 3, 4, deck.height, 0);
   const crane = s.addPlatform(W * 0.36, D * 0.3, W * 0.14, D * 0.16, 1.6);
   s.rampOnSide(crane, 'W', 3, 3.2);
-  // 吊臂塔吊：竖长的墙，数量 = 周长 / 34（124 → 3），沿两侧边缘摆。
+  // 吊臂塔吊：竖长的墙，数量 = 周长 / 41（136 → 3），沿两侧边缘摆。
   const masts = Math.max(2, Math.round((2 * (W + D)) / 41));
   const mastSpots = [[-W * 0.4, D * 0.25], [W * 0.335, -D * 0.23], [-W * 0.37, -D * 0.1]];
   for (let i = 0; i < masts; i++) {
@@ -385,22 +513,24 @@ function buildHarborQuay() {
   s.setDoors([0, -D / 2], [[-W * 0.25, D / 2], [0, D / 2], [W * 0.25, D / 2]]);
   s.setReward(0, -D * 0.19);
 
-  // 集装箱（高、长）与木箱（矮）各按面积取数：round(area/200) 各 6 个，共 12。
-  const containers = Math.max(4, Math.round(area / 200));
-  const crates = Math.max(4, Math.round(area / 200));
-  s.scatterCover(containers, (rand) => {
-    const along = 4.2 + rand() * 1.2;
-    const across = 2.2 + rand() * 0.4;
-    const horizontal = rand() < 0.5;
-    return { center: [0, 0], size: horizontal ? [along, across] : [across, along], height: 2.2 + rand() * 0.6, yaw: 0 };
-  }, 2.0, 1.4);
-  s.scatterCover(containers + crates, (rand) => {
-    if (rand() < 0.5) return { center: [0, 0], size: [1.8 + rand() * 0.6, 1.6 + rand() * 0.4], height: 1.2 + rand() * 0.3, yaw: rand() < 0.5 ? 0 : 90 };
-    return { center: [0, 0], size: [2.0 + rand() * 0.5, 2.0 + rand() * 0.4], height: 1.1 + rand() * 0.3, yaw: 0 };
-  }, 1.8, 1.4);
+  // 集装箱（高、长）约 1/3、木箱约 2/3，成簇摆放，目标数 = max(10, round(area/48), ceil(perimeter/7))。
+  const makeCargo = (rand) => {
+    const roll = rand();
+    if (roll < 0.34) {
+      const along = 4.2 + rand() * 0.9;
+      const across = 2.1 + rand() * 0.4;
+      const horizontal = rand() < 0.5;
+      return { center: [0, 0], size: horizontal ? [along, across] : [across, along], height: 2.1 + rand() * 0.5, yaw: 0 };
+    }
+    if (roll < 0.67) {
+      return { center: [0, 0], size: [1.6 + rand() * 0.5, 1.5 + rand() * 0.4], height: 1.2 + rand() * 0.3, yaw: rand() < 0.5 ? 0 : 90 };
+    }
+    return { center: [0, 0], size: [1.9 + rand() * 0.4, 1.9 + rand() * 0.3], height: 1.1 + rand() * 0.3, yaw: 0 };
+  };
+  layoutCoverClusters(s, makeCargo, { border: 1.4, clusterRadius: 3.2 });
 
   // 高台出现点：栈桥按宽度给 3 个，吊臂基座 1 个。
-  const deckCount = Math.max(2, Math.floor(deck.size[0] / 5.2)); // 16/5.2 → 3
+  const deckCount = Math.max(2, Math.floor(deck.size[0] / 5.2)); // 15.84/5.2 → 3
   for (let i = 0; i < deckCount; i++) {
     const x = deck.center[0] + (i - (deckCount - 1) / 2) * (deck.size[0] * 0.28);
     s.addSpawn(x, deck.height, deck.center[1] + (i === deckCount - 1 ? deck.size[1] * 0.12 : 0), 'elevated');
@@ -411,6 +541,7 @@ function buildHarborQuay() {
     if (Math.abs(x) < 3 && z < -2) return false;
     return true;
   });
+  s.meta = { area, perimeter, spawnTarget: total };
   return s;
 }
 
@@ -418,11 +549,11 @@ function buildHarborQuay() {
 // 场景三：庭院花园（对称花坛与喷泉）——整体左右对称，按场地长宽的比例摆位
 // ---------------------------------------------------------------------------
 function buildGardenCourt() {
-  const W = 34, D = 34;
+  const W = 34, D = 34, area = W * D, perimeter = 2 * (W + D);
   const s = new Scene({
     id: 'impasto.ots.combat.garden-court', name: '庭院花园', world: 'world.impasto',
     arena: [W, D], wallHeight: 6, seed: 0x6a2d,
-    description: '庭院花园。正中一座圆形花坛改的喷泉台，南北各一条坡道；两侧对称的梯台、花坛、花盆与矮篱以中轴对称排布，东西两翼各有一座小高台。南门进，北墙三扇门出。',
+    description: '庭院花园。正中一座圆形花坛改的喷泉台，南北各一条坡道；两侧对称的梯台与 12 组镜像花坛/花盆/矮篱（含出生点正前方一对、中场、两翼、北侧与南北角）以中轴对称排布，东西两翼各有一座小高台。南门进，北墙三扇门出。',
   });
   // 喷泉台与南北坡道
   const fountain = s.addPlatform(0, 0, W * 0.176, D * 0.176, 1.0);
@@ -434,24 +565,38 @@ function buildGardenCourt() {
     const t = s.addPlatform(sign * W * 0.32, D * 0.26, W * 0.176, D * 0.147, 1.0);
     s.rampOnSide(t, 'S', 3, 4);
   }
-  // 对称花坛/花盆/矮篱：组数 = 面积 / 190（1156 → 6 组，每组镜像成 12 件）
-  const pairs = [
-    { x: W * 0.23, z: -D * 0.2, sx: W * 0.13, sz: D * 0.047, h: 1.4 },   // 南侧横花坛
-    { x: W * 0.19, z: D * 0.29, sx: W * 0.047, sz: D * 0.13, h: 1.4 },   // 北侧竖花坛
-    { x: W * 0.38, z: -D * 0.06, sx: 1.8, sz: 1.8, h: 2.0 },             // 石花盆
-    { x: W * 0.36, z: -D * 0.26, sx: 2.6, sz: 2.6, h: 1.6 },             // 角部花箱
-    { x: W * 0.09, z: -D * 0.29, sx: 2.2, sz: 1.6, h: 1.2 },             // 入口矮篱
-    { x: W * 0.11, z: D * 0.22, sx: 1.8, sz: 1.4, h: 1.3 },              // 中轴花坛
-  ];
-  const pairTarget = Math.max(4, Math.round((W * D) / 190)); // 6
-  for (let i = 0; i < pairTarget; i++) {
-    const p = pairs[i % pairs.length];
-    for (const sign of [-1, 1]) s.addCover(sign * p.x, p.z, p.sx, p.sz, p.h);
-  }
 
   s.setPlayerSpawn(0, -D * 0.41, 0);
   s.setDoors([0, -D / 2], [[-W * 0.29, D / 2], [0, D / 2], [W * 0.29, D / 2]]);
   s.setReward(0, -D * 0.25);
+
+  // 12 组镜像花坛/花盆/矮篱（24 件）＋ 喷泉柱 = 25 件，满足覆盖目标 max(10, round(area/48), ceil(perimeter/7)) = 24。
+  const pairs = [
+    { x: W * 0.225, z: -D * 0.2, sx: W * 0.13, sz: D * 0.047, h: 1.4 },   // 1 南侧横花坛
+    { x: W * 0.178, z: D * 0.29, sx: W * 0.047, sz: D * 0.13, h: 1.4 },    // 2 北侧竖花坛
+    { x: W * 0.38, z: -D * 0.06, sx: 1.8, sz: 1.8, h: 2.0 },                 // 3 石花盆
+    { x: W * 0.36, z: -D * 0.26, sx: 2.6, sz: 2.6, h: 1.6 },                 // 4 角部花箱
+    { x: W * 0.09, z: -D * 0.29, sx: 2.2, sz: 1.6, h: 1.2 },                 // 5 入口矮篱
+    { x: W * 0.097, z: D * 0.22, sx: 1.6, sz: 1.4, h: 1.3 },                 // 6 中轴花坛
+    { x: W * 0.1, z: -D * 0.21, sx: 1.8, sz: 1.2, h: 1.3 },                  // 7 出生点正前方矮篱（约 7.7m 基础 / ×5 后 38m）
+    { x: W * 0.2, z: -D * 0.04, sx: 1.6, sz: 1.6, h: 1.4 },                  // 8 中场内圈花坛
+    { x: W * 0.42, z: D * 0.12, sx: 1.5, sz: 1.5, h: 1.5 },                  // 9 两翼花盆
+    { x: W * 0.29, z: D * 0.385, sx: 1.8, sz: 1.6, h: 1.4 },                 // 10 北侧花坛
+    { x: W * 0.31, z: -D * 0.36, sx: 1.8, sz: 1.8, h: 1.5 },                 // 11 南角花箱
+    { x: W * 0.16, z: -D * 0.39, sx: 1.6, sz: 1.2, h: 1.3 },                 // 12 近出生点花坛
+  ];
+  const pairTarget = Math.max(4, Math.round(area / 96)); // 12 组（每组 2 件）
+  for (let i = 0; i < Math.min(pairTarget, pairs.length); i++) {
+    const p = pairs[i];
+    for (const sign of [-1, 1]) {
+      const cand = { center: [sign * p.x, p.z], size: [p.sx, p.sz], height: p.h, yaw: 0 };
+      if (!s.coverAllowed(cand)) {
+        s.issues.push('garden pair ' + (i + 1) + ' sign ' + sign + ' not allowed at ' + r2(sign * p.x) + ',' + r2(p.z));
+        continue;
+      }
+      s.pushCover(cand);
+    }
+  }
 
   // 出现点：喷泉台沿口 4 个（对称），两座梯台各 1 个，地面 6 个（镜像 3 组）。
   const rim = fountain.size[0] * 0.34;
@@ -465,13 +610,14 @@ function buildGardenCourt() {
   }
   const groundPairs = [
     [W * 0.176, -D * 0.29],
-    [W * 0.4, D * 0.12],
-    [W * 0.12, D * 0.35],
+    [W * 0.17, D * 0.04],
+    [W * 0.24, D * 0.08],
   ];
   for (const [x, z] of groundPairs) {
     s.addSpawn(x, 0, z, 'ground');
     s.addSpawn(-x, 0, z, 'ground');
   }
+  s.meta = { area, perimeter, spawnTarget: 12 };
   return s;
 }
 
@@ -482,13 +628,17 @@ const report = [];
 for (const s of scenes) {
   const issues = [...s.issues, ...s.validate()];
   const scaled = [s.arena[0] * 5, s.arena[1] * 5];
+  const player = s.playerSpawn.position;
+  const near8 = s.cover.filter((c) => Math.hypot(c.center[0] - player[0], c.center[1] - player[2]) <= 8).length;
   const entry = {
     id: s.id, name: s.name, arena: s.arena, scaledArena: scaled,
-    walls: s.walls.length, cover: s.cover.length, platforms: s.platforms.length,
-    ramps: s.ramps.length, enemySpawns: s.enemySpawns.length,
+    walls: s.walls.length, cover: s.cover.length, coverTarget: s.coverTarget(),
+    platforms: s.platforms.length, ramps: s.ramps.length,
+    enemySpawns: s.enemySpawns.length,
     elevated: s.enemySpawns.filter((e) => e.tags[0] === 'elevated').length,
     ground: s.enemySpawns.filter((e) => e.tags[0] === 'ground').length,
-    doors: s.doors.length, ok: issues.length === 0, issues,
+    doors: s.doors.length, coverWithin8mBase: near8,
+    ok: issues.length === 0, issues,
   };
   report.push(entry);
   console.log(JSON.stringify(entry));

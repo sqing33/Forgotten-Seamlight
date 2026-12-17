@@ -109,20 +109,44 @@ namespace Shards.Tests
                 var depth = layout.Arena.Size.y;
                 var area = width * depth;
                 var perimeter = 2f * (width + depth);
+                var hx = width * 0.5f;
+                var hz = depth * 0.5f;
+                var spawn = layout.PlayerSpawn.Position;
+                var spawnXZ = new Vector2(spawn.x, spawn.z);
 
-                // 出现点数量 = 面积 / 100(至少 10),其中高台点取自平台体量;
-                // 掩体数量至少达到 面积 / 120;出口固定 3 扇。数量都随场地面积走,不是写死的常数表。
-                Assert.That(layout.EnemySpawns.Count, Is.EqualTo(Mathf.Max(10, Mathf.RoundToInt(area / 100f))), id);
+                // 出现点数量 = 面积 / 100(至少 10),其中高台点取自平台体量;出口固定 3 扇。
+                Assert.That(layout.EnemySpawns.Count, Is.EqualTo(Mathf.Max(10, Mathf.RoundToInt(area / 100f))), id + " 出现点按面积");
                 Assert.That(layout.EnemySpawns.Count(s => s.Tags.Contains(RoomSpawnTags.Elevated)), Is.GreaterThanOrEqualTo(4), id);
-                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(Mathf.RoundToInt(area / 120f)), id);
+
+                // 掩体目标数 = max(10, 面积 / 48, 周长 / 7 向上取整):面积与周长两条口径都成立。
+                var coverAreaBound = Mathf.Max(10, Mathf.RoundToInt(area / 48f));
+                var coverPerimeterBound = Mathf.CeilToInt(perimeter / 7f);
+                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(coverAreaBound), id + " 掩体数量至少达到面积口径下界");
+                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(coverPerimeterBound), id + " 掩体数量至少达到周长口径下界");
+                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(Mathf.Max(10, coverAreaBound, coverPerimeterBound)), id);
                 Assert.That(layout.Cover.Count(c => c.Height >= 1f), Is.GreaterThanOrEqualTo(3), id);
+
+                // 掩体不是只贴墙和角落:离四面墙都超过 5m(基础;×5 后 25m)的中场掩体至少 周长 / 12 件;
+                // 玩家出生点 8m(基础;×5 后 40m)内至少 4 件,其中位于出生点前方半场(z > 出生点)的至少 2 件。
+                var interior = layout.Cover.Count(c => Mathf.Abs(c.Center.x) < hx - 5f && Mathf.Abs(c.Center.y) < hz - 5f);
+                Assert.That(interior, Is.GreaterThanOrEqualTo(Mathf.RoundToInt(perimeter / 12f)), id + " 中场掩体按周长");
+                var near = layout.Cover.Count(c => Vector2.Distance(c.Center, spawnXZ) <= 8f);
+                Assert.That(near, Is.GreaterThanOrEqualTo(4), id + " 出生点 8m(×5 后 40m)内应有掩体");
+                var frontNear = layout.Cover.Count(c => c.Center.y > spawn.z && Vector2.Distance(c.Center, spawnXZ) <= 8f);
+                Assert.That(frontNear, Is.GreaterThanOrEqualTo(2), id + " 出生点前方半场(z > 出生点)8m(×5 后 40m)内应有掩体");
+
+                // 周长口径的独立结构:港口码头的吊臂塔数量 = max(2, 周长 / 41 四舍五入)。
+                if (id.EndsWith("harbor-quay"))
+                {
+                    Assert.That(layout.Walls.Count, Is.EqualTo(Mathf.Max(2, Mathf.RoundToInt(perimeter / 41f))), id + " 吊臂塔按周长");
+                }
+
                 Assert.That(layout.Platforms.Count, Is.GreaterThanOrEqualTo(1), id);
                 Assert.That(layout.Ramps.Count, Is.GreaterThanOrEqualTo(layout.Platforms.Count), id, "每块平台至少一条坡道可达");
                 Assert.That(layout.Doors.Count(d => d.Role == RoomDoorRole.Exit), Is.EqualTo(3), id);
-                Assert.That(perimeter, Is.GreaterThan(0f));
                 Debug.Log($"[Shards][Impasto] template={id} base={width}x{depth} area={area:0} perimeter={perimeter:0} " +
-                          $"cover={layout.Cover.Count} platforms={layout.Platforms.Count} ramps={layout.Ramps.Count} " +
-                          $"spawns={layout.EnemySpawns.Count} doors={layout.Doors.Count}");
+                          $"cover={layout.Cover.Count}(areaBound={coverAreaBound},perimBound={coverPerimeterBound},interior={interior},near8m={near},frontNear8m={frontNear}) " +
+                          $"platforms={layout.Platforms.Count} ramps={layout.Ramps.Count} spawns={layout.EnemySpawns.Count} doors={layout.Doors.Count}");
             }
         }
     }
