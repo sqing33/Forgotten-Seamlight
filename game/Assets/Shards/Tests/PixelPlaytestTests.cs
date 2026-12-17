@@ -112,10 +112,12 @@ namespace Shards.Tests
                 vertices += filter.sharedMesh.vertexCount;
             }
 
-            var quads = RoomScaleDensity.AreaCount(8, 5f);
-            Assert.That(quads, Is.EqualTo(200));
-            Assert.That(groups, Is.EqualTo(3));
-            Assert.That(vertices, Is.EqualTo(quads * 4), "地砖碎块按面积密度生成：基准 8 块 ×5² = 200 个四边形。");
+            var scale = _probe.Room.ScaleFactor;
+            var quads = RoomScaleDensity.AreaCount(PixelScenery.FloorBitBaseCount, scale);
+            Assert.That(groups, Is.EqualTo(PixelScenery.FloorBitBatchCount));
+            Assert.That(vertices, Is.EqualTo(quads * 4), $"地砖碎块按面积密度生成：基准 {PixelScenery.FloorBitBaseCount} 块 ×{scale:0.##}² = {quads} 个四边形。");
+            Assert.That(quads, Is.GreaterThan(PixelScenery.FloorBitBaseCount), "放大后碎块应随面积增多。");
+            Assert.That(_probe.Scenery.FloorCellSize, Is.EqualTo(PixelWorld.GridSize), "地格格距保持世界规则格距，不随房间拉粗。");
         }
 
         [UnityTest]
@@ -140,7 +142,7 @@ namespace Shards.Tests
 
             Release(Keyboard.wKey);
             Assert.That(moved, Is.True, "前提:角色应真的在动。");
-            Assert.That(Planar(_probe.Player.Position - start).magnitude, Is.GreaterThan(0.8f), "移动距离应可观。");
+            Assert.That(Planar(_probe.Player.Position - start).magnitude, Is.GreaterThan(PixelWorld.GridSize * 0.5f), "移动距离应可观（至少半格）。");
 
             // 闪避:朝向 −30°、无移动输入时向后闪避(150°),轨迹应吸附到 135° 且走满三格。
             _probe.Player.SnapFacing(Quaternion.Euler(0f, -30f, 0f) * Vector3.forward);
@@ -149,7 +151,7 @@ namespace Shards.Tests
             Assert.That(_probe.Player.Controller.IsDodging, Is.True);
             yield return WaitGameSeconds(1.0f);
             var travelled = Planar(_probe.Player.Position - dodgeStart);
-            Assert.That(travelled.magnitude, Is.EqualTo(PixelWorld.GridSize * PixelWorld.DodgeCells).Within(0.2f), "闪避走满三格。");
+            Assert.That(travelled.magnitude, Is.EqualTo(PixelWorld.GridSize * PixelWorld.DodgeCells).Within(PixelWorld.GridSize * 0.15f), "闪避走满三格。");
             Assert.That(Vector3.Angle(travelled, Planar(new Vector3(0.7071f, 0f, -0.7071f))), Is.LessThan(3f), "150° 闪避吸附到 135°。");
         }
 
@@ -334,8 +336,9 @@ namespace Shards.Tests
             }
 
             Assert.That(accumulating, Is.True, "前提:观察期内格跳虫应真的出手突进。");
-            // 突进距离由攻击时间线给定(lunge=3.0=两格);方向跟随瞄准但逐帧被位移滤镜吸附到八方向。
-            Assert.That(total.magnitude, Is.InRange(2.0f, 3.6f), $"突进应走约两格:{total}");
+            // 突进距离由攻击时间线给定（两格格距）；方向跟随瞄准但逐帧被位移滤镜吸附到八方向。
+            var lunge = PixelWorld.ChargeCells * PixelWorld.GridSize;
+            Assert.That(total.magnitude, Is.InRange(lunge * 0.7f, lunge * 1.2f), $"突进应走约 {PixelWorld.ChargeCells} 格（{lunge:0.##} 米）:{total}");
             Assert.That(Mathf.Abs(total.y), Is.LessThan(0.01f), "突进应在水平面上:{total}");
         }
 
@@ -405,8 +408,8 @@ namespace Shards.Tests
                     $"预警标记渲染器应可见:{mark.name} active={mark.gameObject.activeInHierarchy} renderer={(renderer == null ? "null" : renderer.enabled.ToString())}");
             }
 
-            Assert.That(marks.Any(m => Planar(m.position - charger.transform.position).magnitude < 10f),
-                Is.True, "预警标记应挂在出手敌人附近。");
+            Assert.That(marks.Any(m => Planar(m.position - charger.transform.position).magnitude < PixelWorld.GridSize * 8f),
+                Is.True, "预警标记应挂在出手敌人附近（按格距的相对范围）。");
             yield return WaitGameSeconds(0.1f);
             yield return CaptureTo("pixel-warning.png");
         }
@@ -444,9 +447,9 @@ namespace Shards.Tests
                 image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
                 image.Apply();
                 RenderTexture.active = previous;
-                // 写进 _work/render(过程产物):交付实拍/ 是随提交留存的快照副本,跑测试不再弄脏受控文件。
+                // 写进本任务 _work/render(过程产物):实拍/ 是随提交留存的快照副本,跑测试不再弄脏受控文件。
                 var folder = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..",
-                    "2026-12-17-隙光-像素场景", "_work", "render"));
+                    "2026-12-18-隙光-像素世界", "_work", "render"));
                 Directory.CreateDirectory(folder);
                 File.WriteAllBytes(Path.Combine(folder, fileName), image.EncodeToPNG());
                 Object.Destroy(image);

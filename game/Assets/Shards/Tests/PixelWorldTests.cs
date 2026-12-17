@@ -42,10 +42,11 @@ namespace Shards.Tests
         [Test]
         public void QuantizeDistance_圆整到整格_至少一格()
         {
-            Assert.That(PixelWorld.QuantizeDistance(4.5f), Is.EqualTo(4.5f).Within(0.0001f));
-            Assert.That(PixelWorld.QuantizeDistance(5.0f), Is.EqualTo(4.5f).Within(0.0001f));
-            Assert.That(PixelWorld.QuantizeDistance(5.4f), Is.EqualTo(6.0f).Within(0.0001f));
-            Assert.That(PixelWorld.QuantizeDistance(0.4f), Is.EqualTo(1.5f).Within(0.0001f), "至少一格。");
+            var grid = PixelWorld.GridSize;
+            Assert.That(PixelWorld.QuantizeDistance(grid * 3f), Is.EqualTo(grid * 3f).Within(0.0001f));
+            Assert.That(PixelWorld.QuantizeDistance(grid * 3.33f), Is.EqualTo(grid * 3f).Within(0.0001f));
+            Assert.That(PixelWorld.QuantizeDistance(grid * 3.6f), Is.EqualTo(grid * 4f).Within(0.0001f));
+            Assert.That(PixelWorld.QuantizeDistance(grid * 0.27f), Is.EqualTo(grid).Within(0.0001f), "至少一格。");
         }
 
         [UnityTest]
