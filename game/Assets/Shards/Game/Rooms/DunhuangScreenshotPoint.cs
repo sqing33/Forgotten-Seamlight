@@ -100,6 +100,23 @@ namespace Shards.Game.Rooms
             if (!_cloudSeats)
             {
                 boot.Views.Enter(ViewModeId.OverTheShoulder, room.CreateViewContext(player));
+                // 主视角朝出口门位站,让出入口标记(朱砂金梁/石青白梁)入画。
+                foreach (var door in room.Doors)
+                {
+                    if (door.Role == RoomDoorRole.Entry)
+                    {
+                        continue;
+                    }
+
+                    var toExit = door.Position - player.Position;
+                    toExit.y = 0f;
+                    if (toExit.sqrMagnitude > 0.01f)
+                    {
+                        player.SnapFacing(toExit.normalized);
+                        break;
+                    }
+                }
+
                 var settle = Time.time + 1.2f;
                 while (Time.time < settle)
                 {
