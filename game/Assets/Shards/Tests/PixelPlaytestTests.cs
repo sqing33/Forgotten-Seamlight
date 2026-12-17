@@ -142,7 +142,8 @@ namespace Shards.Tests
 
             Release(Keyboard.wKey);
             Assert.That(moved, Is.True, "前提:角色应真的在动。");
-            Assert.That(Planar(_probe.Player.Position - start).magnitude, Is.GreaterThan(PixelWorld.GridSize * 0.5f), "移动距离应可观（至少半格）。");
+            // 角色尺度的移动量阈值，不随房间放大比例放宽（原值 0.8 米）。
+            Assert.That(Planar(_probe.Player.Position - start).magnitude, Is.GreaterThan(0.8f), "移动距离应可观。");
 
             // 闪避:朝向 −30°、无移动输入时向后闪避(150°),轨迹应吸附到 135° 且走满三格。
             _probe.Player.SnapFacing(Quaternion.Euler(0f, -30f, 0f) * Vector3.forward);
@@ -151,7 +152,7 @@ namespace Shards.Tests
             Assert.That(_probe.Player.Controller.IsDodging, Is.True);
             yield return WaitGameSeconds(1.0f);
             var travelled = Planar(_probe.Player.Position - dodgeStart);
-            Assert.That(travelled.magnitude, Is.EqualTo(PixelWorld.GridSize * PixelWorld.DodgeCells).Within(PixelWorld.GridSize * 0.15f), "闪避走满三格。");
+            Assert.That(travelled.magnitude, Is.EqualTo(PixelWorld.GridSize * PixelWorld.DodgeCells).Within(0.2f), "闪避走满三格。");
             Assert.That(Vector3.Angle(travelled, Planar(new Vector3(0.7071f, 0f, -0.7071f))), Is.LessThan(3f), "150° 闪避吸附到 135°。");
         }
 
@@ -408,8 +409,9 @@ namespace Shards.Tests
                     $"预警标记渲染器应可见:{mark.name} active={mark.gameObject.activeInHierarchy} renderer={(renderer == null ? "null" : renderer.enabled.ToString())}");
             }
 
-            Assert.That(marks.Any(m => Planar(m.position - charger.transform.position).magnitude < PixelWorld.GridSize * 8f),
-                Is.True, "预警标记应挂在出手敌人附近（按格距的相对范围）。");
+            // 角色尺度的预警挂点范围，不随房间放大比例放宽（原值 10 米）。
+            Assert.That(marks.Any(m => Planar(m.position - charger.transform.position).magnitude < 10f),
+                Is.True, "预警标记应挂在出手敌人附近。");
             yield return WaitGameSeconds(0.1f);
             yield return CaptureTo("pixel-warning.png");
         }
