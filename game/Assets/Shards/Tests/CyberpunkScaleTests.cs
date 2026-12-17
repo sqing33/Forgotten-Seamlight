@@ -35,6 +35,14 @@ namespace Shards.Tests
     {
         private const float Factor = 5f;
 
+        // 独立期望锚点：写死在测试里的 ×1 基线，不读产品 RoomScaleDensity / CyberpunkStyles 常量，
+        // 这样产品的面积/周长换算或地面噪声尺度被改坏时用例会失败，而不是跟着产品公式一起“全绿”。
+        private const float ExpectedGroundWashMetres = 9f;
+        private const int BaseRainDropsX1 = 90;
+        private const int ExpectedRainDropsX5 = BaseRainDropsX1 * 5 * 5;
+        private const float MinCentralDecorShare = 0.2f;
+        private const float MaxNearestDecorMetres = 20f;
+
         protected override IEnumerator OnSceneReady()
         {
             Bootstrap.MainCamera.aspect = 16f / 9f;
@@ -161,13 +169,13 @@ namespace Shards.Tests
 
                     var groundMaterial = room.Root.Find(RoomBuilder.GroundName).GetComponent<MeshRenderer>().sharedMaterial;
                     Assert.That(groundMaterial.shader.name, Is.EqualTo("Shards/Watercolor"), template.Id + " 地面应走水彩世界空间着色器。");
-                    Assert.That(groundMaterial.GetFloat("_WashScale"), Is.EqualTo(CyberpunkStyles.GroundWashMetres).Within(0.001f),
-                        template.Id + " 地面噪声应以米写死（每 9 米重复），不随 ×5 放大。");
+                    Assert.That(groundMaterial.GetFloat("_WashScale"), Is.EqualTo(ExpectedGroundWashMetres).Within(0.001f),
+                        template.Id + " 地面噪声应以米写死（测试独立锚点：每 9 米重复），不随 ×5 放大。");
                     Assert.That(groundMaterial.GetTexture("_PaperNoise"), Is.Not.Null, template.Id + " 地面纸纹贴图应在。");
-                    var scaledTilesAcross = room.Bounds.size.x / groundMaterial.GetFloat("_WashScale");
-                    var rawTilesAcross = raw.Arena.Size.x / CyberpunkStyles.GroundWashMetres;
-                    Assert.That(scaledTilesAcross, Is.GreaterThan(rawTilesAcross * 4f),
-                        template.Id + " 放大后地面纹理每米重复次数不变、横向平铺次数随边长增长而不是被拉粗。");
+                    var scaledTilesAcross = room.Bounds.size.x / ExpectedGroundWashMetres;
+                    var rawTilesAcross = raw.Arena.Size.x / ExpectedGroundWashMetres;
+                    Assert.That(scaledTilesAcross, Is.EqualTo(rawTilesAcross * Factor).Within(0.05f),
+                        template.Id + " 放大后地面纹理每米重复次数不变（仍按 9 米一格）、横向平铺次数应精确是 ×1 的 5 倍，而不是被拉粗。");
 
                     using var world = new CyberpunkWorld(Bootstrap, room, layout, 7);
                     yield return null; // 让装饰体的临时碰撞体销毁落地
@@ -176,14 +184,17 @@ namespace Shards.Tests
                     Assert.That(scenery, Is.Not.Null, template.Id + " 应有赛博街景根。");
                     Assert.That(scenery.GetComponentsInChildren<Collider>(true), Is.Empty, template.Id + " 街景应全部无碰撞，不堵导航。");
 
-                    var minAreaHolo = RoomScaleDensity.AreaCount(2, scale);
-                    var maxAreaHolo = RoomScaleDensity.AreaCount(3, scale);
-                    var minAreaPuddle = RoomScaleDensity.AreaCount(5, scale);
-                    var maxAreaPuddle = RoomScaleDensity.AreaCount(8, scale);
-                    var minPerimeterVendor = RoomScaleDensity.PerimeterCount(3, scale);
-                    var maxPerimeterVendor = RoomScaleDensity.PerimeterCount(4, scale);
-                    var expectedBlades = 4 * RoomScaleDensity.PerimeterCount(2, scale);
-                    var expectedStripsFloor = layout.Walls.Count * 2 * RoomScaleDensity.PerimeterCount(1, scale);
+                    // ×5 独立锚点：基础件数（×1 实测口径）× 面积 25 / 周长 5，不使用产品的 RoomScaleDensity 现算。
+                    const int areaMultiple = 25; // 5 × 5
+                    const int perimeterMultiple = 5;
+                    var minAreaHolo = 2 * areaMultiple; // 50
+                    var maxAreaHolo = 3 * areaMultiple; // 75
+                    var minAreaPuddle = 5 * areaMultiple; // 125
+                    var maxAreaPuddle = 8 * areaMultiple; // 200
+                    var minPerimeterVendor = 3 * perimeterMultiple; // 15
+                    var maxPerimeterVendor = 4 * perimeterMultiple; // 20
+                    var expectedBlades = 4 * 2 * perimeterMultiple; // 40：四面墙各 2 块 ×5
+                    var expectedStripsFloor = layout.Walls.Count * 2 * 1 * perimeterMultiple; // 每面墙两侧各至少 1 段 ×5
 
                     var holo = CountDirect(scenery, "Holo Ad");
                     var puddles = CountDirect(scenery, "Puddle");
@@ -205,8 +216,8 @@ namespace Shards.Tests
                     Assert.That(conduits, Is.EqualTo(4), template.Id + " 四面墙顶应有管线。");
                     Assert.That(joints, Is.GreaterThanOrEqualTo(4), template.Id);
                     Assert.That(rain, Is.Not.Null, template.Id + " 应有雨幕。");
-                    Assert.That(rain.childCount, Is.EqualTo(RoomScaleDensity.AreaCount(CyberpunkContent.RainDropsAtBase, scale)),
-                        template.Id + " 雨滴应按面积生成（×5 = 90×25 = 2250）。");
+                    Assert.That(rain.childCount, Is.EqualTo(ExpectedRainDropsX5),
+                        template.Id + " 雨滴应按面积生成（测试独立锚点：×1 基线 90 滴，×5 = 90×25 = 2250）。");
 
                     // 放大后街面不空旷：场地中部（60% 范围）应有可观数量的地面/半空布景，出生点附近也应有装饰。
                     var halfX = room.Bounds.extents.x;
@@ -227,10 +238,10 @@ namespace Shards.Tests
                     }
 
                     var decorTotal = holo + puddles + vendors + blades;
-                    Assert.That(central, Is.GreaterThanOrEqualTo(Mathf.CeilToInt(decorTotal * 0.2f)),
-                        template.Id + " 场地中部不应只靠墙摆布景（中场应占至少两成）。");
-                    Assert.That(nearest, Is.LessThanOrEqualTo(Mathf.Min(halfX, halfZ) * 0.5f),
-                        template.Id + " 出生点附近应有可见装饰，放大后不空旷。");
+                    Assert.That(central, Is.GreaterThanOrEqualTo(Mathf.CeilToInt(decorTotal * MinCentralDecorShare)),
+                        template.Id + " 场地中部不应只靠墙摆布景（固定阈值：中场占比至少两成）。");
+                    Assert.That(nearest, Is.LessThanOrEqualTo(MaxNearestDecorMetres),
+                        template.Id + " 出生点 20 米内应有可见装饰（固定阈值），放大后不空旷。");
 
                     Debug.Log($"[Shards][Cyber][Scenery] template={template.Id} bounds={room.Bounds.size.x:0}x{room.Bounds.size.z:0} " +
                               $"holo={holo} puddles={puddles} vending={vendors} blades={blades} strips={strips} joints={joints} " +

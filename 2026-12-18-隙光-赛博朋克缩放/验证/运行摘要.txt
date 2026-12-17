@@ -6,8 +6,8 @@
 结果：共 17，通过 17，失败 0，跳过 0
 结果 XML：C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-5fee4527\2026-12-18-隙光-赛博朋克缩放\验证\playmode-cyberpunk-results.xml
 原始结果 XML：C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-5fee4527\artifacts\unity\playmode-results.xml
-XML 时间：start-time 2026-12-17 19:24:16Z / end-time 2026-12-17 19:25:23Z（本地 2026-12-18 03:24:16–03:25:23）
-最后一次源码改动：2026-12-18 03:23:44（CyberpunkScaleTests.cs）；结果文件 mtime 2026-12-18 03:25:24，晚于源码改动。
+XML 时间：start-time 2026-12-17 19:51:50Z / end-time 2026-12-17 19:52:50Z（本地 2026-12-18 03:51:50–03:52:50，独立锚点返工后重跑）
+最后一次源码改动：2026-12-18 03:50:30（CyberpunkScaleTests.cs）；结果文件 mtime 2026-12-18 03:52:50，晚于源码改动。
 
 通过用例（17）：
 - CyberpunkScaleTests.AllCyberTemplates_ScaledLayoutsValidateAndPassNavigation
@@ -28,6 +28,6 @@ XML 时间：start-time 2026-12-17 19:24:16Z / end-time 2026-12-17 19:25:23Z（�
 - CyberpunkWorldTests.WaspGetsPulseComponentAndRewritesTurrets
 - CyberpunkWorldTests.DisposeLeavesNoResidueAndRebuildIsFresh
 
-截图：放大前 8 张、放大后 8 张，均 seed=7，1920×1080，全部 code=0、uniform=False（distinctColors 380–2020）。
+截图：放大前 8 张、放大后 8 张，均 seed=7，1920×1080，逐张日志均有 saved／distinctColors／uniform=False 行（distinctColors 380–2020）。其中 data-vault／rain-alley／megastore 共 12 张在批量日志 shots-batch.log 有 OK code=0 记录；neon-market 4 张为独立单次调用，仅有逐张日志 saved／distinctColors=424／1420／1288／1956 行。
 批量日志：C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-5fee4527\2026-12-18-隙光-赛博朋克缩放\_work\shots-batch.log
 逐张日志：C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-5fee4527\2026-12-18-隙光-赛博朋克缩放\_work\shot-logs\
