@@ -190,7 +190,7 @@ namespace Shards.Editor.Tests
         [Test]
         public void StyleProfilesHaveNoWayToReachReadabilityColours()
         {
-            // 材质做法只有这两种,而且外部程序集不能再派生新的(创建材质的方法是 internal abstract)。
+            // 材质做法只有这三种(赛璐璐、水彩、木刻),而且外部程序集不能再派生新的(创建材质的方法是 internal abstract)。
             var recipeTypes = AppDomain.CurrentDomain.GetAssemblies()
                 .SelectMany(assembly =>
                 {
@@ -205,7 +205,7 @@ namespace Shards.Editor.Tests
                 })
                 .Where(type => !type.IsAbstract && typeof(StyleMaterialRecipe).IsAssignableFrom(type))
                 .ToArray();
-            Assert.That(recipeTypes, Is.EquivalentTo(new[] { typeof(CelRecipe), typeof(WatercolorRecipe) }));
+            Assert.That(recipeTypes, Is.EquivalentTo(new[] { typeof(CelRecipe), typeof(WatercolorRecipe), typeof(WoodcutRecipe) }));
 
             // 每个槽做出来的材质都不是可读性着色器。
             var paperNoise = PaperTextures.CreateNoise();
