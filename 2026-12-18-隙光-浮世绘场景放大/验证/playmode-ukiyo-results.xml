@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="16" result="Passed" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 19:19:40Z" end-time="2026-12-17 19:20:02Z" duration="22.6159108">
+  <test-suite type="TestSuite" id="1864" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="721" result="Passed" start-time="2026-12-17 19:19:40Z" end-time="2026-12-17 19:20:02Z" duration="22.615911" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1865" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="721" result="Passed" start-time="2026-12-17 19:19:40Z" end-time="2026-12-17 19:20:02Z" duration="22.603472" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="38376" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2723" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="721" result="Passed" start-time="2026-12-17 19:19:40Z" end-time="2026-12-17 19:20:02Z" duration="22.569678" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2724" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="721" result="Passed" start-time="2026-12-17 19:19:40Z" end-time="2026-12-17 19:20:02Z" duration="22.562306" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2628" name="UkiyoContentTests" fullname="Shards.Tests.UkiyoContentTests" classname="Shards.Tests.UkiyoContentTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 19:19:40Z" end-time="2026-12-17 19:19:42Z" duration="1.971227" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2630" name="ApplyTo_IsIdempotent_AndRegistersNativeEnemies" fullname="Shards.Tests.UkiyoContentTests.ApplyTo_IsIdempotent_AndRegistersNativeEnemies" methodname="ApplyTo_IsIdempotent_AndRegistersNativeEnemies" classname="Shards.Tests.UkiyoContentTests" runstate="Runnable" seed="907283414" result="Passed" start-time="2026-12-17 19:19:40Z" end-time="2026-12-17 19:19:40Z" duration="0.184979" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2633" name="CombatMaps_AreTacticallyDistinct" fullname="Shards.Tests.UkiyoContentTests.CombatMaps_AreTacticallyDistinct" methodname="CombatMaps_AreTacticallyDistinct" classname="Shards.Tests.UkiyoContentTests" runstate="Runnable" seed="1071936108" result="Passed" start-time="2026-12-17 19:19:40Z" end-time="2026-12-17 19:19:41Z" duration="0.756269" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2632" name="EveryTemplate_ScalesByFive_AndOnlyCombatRoomsGetMidfieldClusters" fullname="Shards.Tests.UkiyoContentTests.EveryTemplate_ScalesByFive_AndOnlyCombatRoomsGetMidfieldClusters" methodname="EveryTemplate_ScalesByFive_AndOnlyCombatRoomsGetMidfieldClusters" classname="Shards.Tests.UkiyoContentTests" runstate="Runnable" seed="340710704" result="Passed" start-time="2026-12-17 19:19:41Z" end-time="2026-12-17 19:19:42Z" duration="0.809743" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards][Ukiyo][Scale] ukiyo.ots.combat.reefshore function=Combat arena=36x30->180x150 covers=6->50 clusters=13 spawns=9->17 ramps=2
+[Shards][Ukiyo][Scale] ukiyo.ots.combat.tideterminate function=Combat arena=40x32->200x160 covers=7->57 clusters=12 spawns=10->18 ramps=3
+[Shards][Ukiyo][Scale] ukiyo.ots.combat.harbor function=Combat arena=34x34->170x170 covers=5->55 clusters=11 spawns=9->17 ramps=1
+[Shards][Ukiyo][Scale] ukiyo.ots.rest.teahouse function=Rest arena=22x20->110x100 covers=3->3 clusters=0 spawns=0->0 ramps=0
+]]></output>
+            </test-case>
+            <test-case id="2631" name="UkiyoLayouts_LoadAndValidate_EveryTemplate" fullname="Shards.Tests.UkiyoContentTests.UkiyoLayouts_LoadAndValidate_EveryTemplate" methodname="UkiyoLayouts_LoadAndValidate_EveryTemplate" classname="Shards.Tests.UkiyoContentTests" runstate="Runnable" seed="1408536651" result="Passed" start-time="2026-12-17 19:19:42Z" end-time="2026-12-17 19:19:42Z" duration="0.088465" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2629" name="WorldEnemiesAndLocalization_MergeIntoMainTables_AndValidate" fullname="Shards.Tests.UkiyoContentTests.WorldEnemiesAndLocalization_MergeIntoMainTables_AndValidate" methodname="WorldEnemiesAndLocalization_MergeIntoMainTables_AndValidate" classname="Shards.Tests.UkiyoContentTests" runstate="Runnable" seed="166242950" result="Passed" start-time="2026-12-17 19:19:42Z" end-time="2026-12-17 19:19:42Z" duration="0.122781" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2634" name="UkiyoSceneShotTests" fullname="Shards.Tests.UkiyoSceneShotTests" classname="Shards.Tests.UkiyoSceneShotTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 19:19:42Z" end-time="2026-12-17 19:19:53Z" duration="10.835566" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2637" name="Harbor_OverviewAndGameplay_BeforeAfter" fullname="Shards.Tests.UkiyoSceneShotTests.Harbor_OverviewAndGameplay_BeforeAfter" methodname="Harbor_OverviewAndGameplay_BeforeAfter" classname="Shards.Tests.UkiyoSceneShotTests" runstate="Runnable" seed="1139702937" result="Passed" start-time="2026-12-17 19:19:42Z" end-time="2026-12-17 19:19:46Z" duration="3.871962" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-harbor-ots-1x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-harbor-overview-1x.png
+[Shards][Ukiyo] shot ukiyo.ots.combat.harbor scale=1 bounds=(34.00, 6.00, 34.00) decorations=42 foam=14 pools=4 ripples=12 reeds=12 clusters=0
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-harbor-ots-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-harbor-overview-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-harbor-dispose-overview-5x.png
+[Shards][Ukiyo] shot ukiyo.ots.combat.harbor scale=5 bounds=(170.00, 6.00, 170.00) decorations=567 foam=70 pools=111 ripples=304 reeds=60 clusters=11
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2635" name="Reefshore_OverviewAndGameplay_BeforeAfter_WithWavePhases" fullname="Shards.Tests.UkiyoSceneShotTests.Reefshore_OverviewAndGameplay_BeforeAfter_WithWavePhases" methodname="Reefshore_OverviewAndGameplay_BeforeAfter_WithWavePhases" classname="Shards.Tests.UkiyoSceneShotTests" runstate="Runnable" seed="1555162708" result="Passed" start-time="2026-12-17 19:19:46Z" end-time="2026-12-17 19:19:48Z" duration="2.838410" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-reefshore-ots-1x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-reefshore-overview-1x.png
+[Shards][Ukiyo] shot ukiyo.ots.combat.reefshore scale=1 bounds=(36.00, 6.00, 30.00) decorations=41 foam=14 pools=4 ripples=11 reeds=12 clusters=0
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-reefshore-ots-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-reefshore-overview-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-reefshore-warning-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-reefshore-warning-overview-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-reefshore-sweep-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-reefshore-dispose-overview-5x.png
+[Shards][Ukiyo] shot ukiyo.ots.combat.reefshore scale=5 bounds=(180.00, 6.00, 150.00) decorations=544 foam=70 pools=104 ripples=284 reeds=60 clusters=13
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2638" name="Teahouse_Rest_OverviewAndGameplay_BeforeAfter" fullname="Shards.Tests.UkiyoSceneShotTests.Teahouse_Rest_OverviewAndGameplay_BeforeAfter" methodname="Teahouse_Rest_OverviewAndGameplay_BeforeAfter" classname="Shards.Tests.UkiyoSceneShotTests" runstate="Runnable" seed="1275203901" result="Passed" start-time="2026-12-17 19:19:48Z" end-time="2026-12-17 19:19:51Z" duration="2.096352" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-teahouse-ots-1x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-teahouse-overview-1x.png
+[Shards][Ukiyo] shot ukiyo.ots.rest.teahouse scale=1 bounds=(22.00, 6.00, 20.00) decorations=34 foam=14 pools=2 ripples=6 reeds=12 clusters=0
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-teahouse-ots-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-teahouse-overview-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-teahouse-dispose-overview-5x.png
+[Shards][Ukiyo] shot ukiyo.ots.rest.teahouse scale=5 bounds=(110.00, 6.00, 100.00) decorations=288 foam=70 pools=42 ripples=116 reeds=60 clusters=0
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2636" name="Tideterminate_OverviewAndGameplay_BeforeAfter" fullname="Shards.Tests.UkiyoSceneShotTests.Tideterminate_OverviewAndGameplay_BeforeAfter" methodname="Tideterminate_OverviewAndGameplay_BeforeAfter" classname="Shards.Tests.UkiyoSceneShotTests" runstate="Runnable" seed="2113384565" result="Passed" start-time="2026-12-17 19:19:51Z" end-time="2026-12-17 19:19:53Z" duration="2.025687" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-tideterminate-ots-1x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-tideterminate-overview-1x.png
+[Shards][Ukiyo] shot ukiyo.ots.combat.tideterminate scale=1 bounds=(40.00, 6.00, 32.00) decorations=44 foam=14 pools=5 ripples=13 reeds=12 clusters=0
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-tideterminate-ots-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-tideterminate-overview-5x.png
+[Shards][Ukiyo] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c40493e5\artifacts\screenshots\Ukiyo\ukiyo-tideterminate-dispose-overview-5x.png
+[Shards][Ukiyo] shot ukiyo.ots.combat.tideterminate scale=5 bounds=(200.00, 6.00, 160.00) decorations=614 foam=70 pools=123 ripples=337 reeds=60 clusters=12
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2639" name="UkiyoWorldTests" fullname="Shards.Tests.UkiyoWorldTests" classname="Shards.Tests.UkiyoWorldTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-17 19:19:53Z" end-time="2026-12-17 19:20:02Z" duration="9.744749" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2643" name="Dispose_LeavesNoSceneStateBehind" fullname="Shards.Tests.UkiyoWorldTests.Dispose_LeavesNoSceneStateBehind" methodname="Dispose_LeavesNoSceneStateBehind" classname="Shards.Tests.UkiyoWorldTests" runstate="Runnable" seed="689973778" result="Passed" start-time="2026-12-17 19:19:53Z" end-time="2026-12-17 19:19:54Z" duration="1.228927" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2644" name="EveryMap_Builds_AndPassesNavigationValidation" fullname="Shards.Tests.UkiyoWorldTests.EveryMap_Builds_AndPassesNavigationValidation" methodname="EveryMap_Builds_AndPassesNavigationValidation" classname="Shards.Tests.UkiyoWorldTests" runstate="Runnable" seed="1421438227" result="Passed" start-time="2026-12-17 19:19:54Z" end-time="2026-12-17 19:19:55Z" duration="1.257138" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2646" name="EveryTemplate_BuildsEntersClearsAndSwitches_Cleanly" fullname="Shards.Tests.UkiyoWorldTests.EveryTemplate_BuildsEntersClearsAndSwitches_Cleanly" methodname="EveryTemplate_BuildsEntersClearsAndSwitches_Cleanly" classname="Shards.Tests.UkiyoWorldTests" runstate="Runnable" seed="1336568863" result="Passed" start-time="2026-12-17 19:19:55Z" end-time="2026-12-17 19:19:57Z" duration="1.604575" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2641" name="OpenUnits_AreHurtedAndKnockedBack_ShieldedUnitsAreNot" fullname="Shards.Tests.UkiyoWorldTests.OpenUnits_AreHurtedAndKnockedBack_ShieldedUnitsAreNot" methodname="OpenUnits_AreHurtedAndKnockedBack_ShieldedUnitsAreNot" classname="Shards.Tests.UkiyoWorldTests" runstate="Runnable" seed="173008480" result="Passed" start-time="2026-12-17 19:19:57Z" end-time="2026-12-17 19:19:58Z" duration="1.351173" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2642" name="PlayerInOpen_IsHurtedByTheWave" fullname="Shards.Tests.UkiyoWorldTests.PlayerInOpen_IsHurtedByTheWave" methodname="PlayerInOpen_IsHurtedByTheWave" classname="Shards.Tests.UkiyoWorldTests" runstate="Runnable" seed="1951814100" result="Passed" start-time="2026-12-17 19:19:58Z" end-time="2026-12-17 19:20:00Z" duration="1.537993" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[UkiyoDiag] player=(180.00, 0.00, -60.00) hits=South@15.0
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2645" name="ScaledRooms_SceneryUsesAreaAndPerimeter_AndCoversMidfieldClusters" fullname="Shards.Tests.UkiyoWorldTests.ScaledRooms_SceneryUsesAreaAndPerimeter_AndCoversMidfieldClusters" methodname="ScaledRooms_SceneryUsesAreaAndPerimeter_AndCoversMidfieldClusters" classname="Shards.Tests.UkiyoWorldTests" runstate="Runnable" seed="1587166994" result="Passed" start-time="2026-12-17 19:20:00Z" end-time="2026-12-17 19:20:01Z" duration="1.492499" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Ukiyo][Scenery] ukiyo.ots.combat.harbor scale=5 foam=14->70 pools=4->111 ripples=12->304 reeds=12->60 clusters=11 midfield=22 total=567 density=0.0138->0.0144 ground=Shards/Watercolor washScale=9
+[Shards][Ukiyo][Scenery] ukiyo.ots.combat.reefshore scale=5 foam=14->70 pools=4->104 ripples=11->284 reeds=12->60 clusters=13 midfield=26 total=544 density=0.0139->0.0144 ground=Shards/Watercolor washScale=9
+[Shards][Ukiyo][Scenery] ukiyo.ots.combat.tideterminate scale=5 foam=14->70 pools=5->123 ripples=13->337 reeds=12->60 clusters=12 midfield=24 total=614 density=0.0141->0.0144 ground=Shards/Watercolor washScale=9
+[Shards][Ukiyo][Scenery] ukiyo.ots.rest.teahouse scale=5 foam=14->70 pools=2->42 ripples=6->116 reeds=12->60 clusters=0 midfield=0 total=288 density=0.0182->0.0144 ground=Shards/Watercolor washScale=9
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2640" name="WarningAlwaysPrecedesSweep_ByAtLeastTwoSeconds" fullname="Shards.Tests.UkiyoWorldTests.WarningAlwaysPrecedesSweep_ByAtLeastTwoSeconds" methodname="WarningAlwaysPrecedesSweep_ByAtLeastTwoSeconds" classname="Shards.Tests.UkiyoWorldTests" runstate="Runnable" seed="1260593405" result="Passed" start-time="2026-12-17 19:20:01Z" end-time="2026-12-17 19:20:02Z" duration="1.269499" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

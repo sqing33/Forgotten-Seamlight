@@ -1,0 +1,2 @@
+pwsh -NoProfile -File tools/unity.ps1 compile
+pwsh -NoProfile -File tools/unity.ps1 playmode -Graphics -TestFilter 'UkiyoContentTests|UkiyoWorldTests|UkiyoSceneShotTests' -TimeoutSeconds 1800

@@ -136,7 +136,7 @@ namespace Shards.Game.Boot
             SpawnEnemies();
 
             var seed = unchecked((ulong)(_boot.Options.Seed ?? 1));
-            _wave = new UkiyoWave(_boot, _room, seed);
+            _wave = new UkiyoWave(_boot, _room, seed, (template as LayoutRoomTemplate)?.Layout);
             // 试玩座席固定波向"从北岸来":玩家越肩视角里预警帘与浪头都在镜头前方。
             _wave.SelectHeading(Vector3.back);
 
@@ -181,7 +181,9 @@ namespace Shards.Game.Boot
             camera.orthographic = false;
             camera.fieldOfView = 55f;
             var target = _room.Bounds.center;
-            camera.transform.position = target + new Vector3(0f, 26f, -30f);
+            // 相机距离按房间水平跨度换算,放大后仍能一眼看全布局。
+            var span = Mathf.Max(_room.Bounds.size.x, _room.Bounds.size.z);
+            camera.transform.position = target + new Vector3(0f, span * 0.55f, -span * 0.75f);
             camera.transform.rotation = Quaternion.LookRotation(target - camera.transform.position, Vector3.up);
         }
 

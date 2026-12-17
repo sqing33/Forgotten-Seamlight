@@ -97,6 +97,93 @@ namespace Shards.Tests
         }
 
         [Test]
+        public void EveryTemplate_ScalesByFive_AndOnlyCombatRoomsGetMidfieldClusters()
+        {
+            const float Factor = 5f;
+            var scaledConfig = new RoomBuildConfig();
+            Assert.That(scaledConfig.Scale.Factor, Is.EqualTo(Factor), "核心层默认比例应为 ×5");
+            Assert.That(typeof(RoomScaleConfig).GetField("Templates"), Is.Null, "核心层已取消比例白名单");
+            var rawConfig = new RoomBuildConfig { Scale = new RoomScaleConfig { Factor = 1f } };
+            var scaledSource = LayoutRoomTemplateSource.LoadOrThrow(
+                new DirectoryContentSource(UkiyoLayouts.DefaultDirectory), scaledConfig);
+            var rawSource = LayoutRoomTemplateSource.LoadOrThrow(
+                new DirectoryContentSource(UkiyoLayouts.DefaultDirectory), rawConfig);
+            var ukiyo = RoomTemplateSources.FilterWorld(scaledSource, UkiyoContent.WorldId);
+            Assert.That(ukiyo.Templates.Count, Is.EqualTo(4), "浮世绘共享池应有 3 张战斗 + 1 张休整模板");
+
+            foreach (var item in ukiyo.Templates)
+            {
+                var template = (LayoutRoomTemplate)item;
+                var layout = template.Layout;
+                var raw = ((LayoutRoomTemplate)rawSource.Find(template.Id)).Layout;
+                Assert.That(layout.ScaleFactor, Is.EqualTo(Factor), template.Id + " 应按核心层比例 ×5 放大");
+                Assert.That(layout.World, Is.EqualTo(UkiyoContent.WorldId), template.Id);
+                Assert.That(layout.ViewMode, Is.EqualTo(ViewModeId.OverTheShoulder), template.Id);
+                Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor), template.Id + " 长宽各 ×5");
+                Assert.That(layout.Arena.WallHeight, Is.EqualTo(raw.Arena.WallHeight), template.Id + " 墙高不放大");
+                Assert.That(layout.PlayerSpawn.Position.x, Is.EqualTo(raw.PlayerSpawn.Position.x * Factor).Within(0.001f), template.Id);
+                Assert.That(layout.PlayerSpawn.Position.z, Is.EqualTo(raw.PlayerSpawn.Position.z * Factor).Within(0.001f), template.Id);
+                Assert.That(layout.PlayerSpawn.Position.y, Is.EqualTo(raw.PlayerSpawn.Position.y).Within(0.001f), template.Id);
+                Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count), template.Id);
+                for (var i = 0; i < raw.Doors.Count; i++)
+                {
+                    Assert.That(layout.Doors[i].Position, Is.EqualTo(raw.Doors[i].Position * Factor), template.Id + $" door[{i}]");
+                    Assert.That(layout.Doors[i].Role, Is.EqualTo(raw.Doors[i].Role), template.Id + $" door[{i}]");
+                }
+
+                Assert.That(layout.Platforms.Count, Is.EqualTo(raw.Platforms.Count), template.Id);
+                Assert.That(layout.Ramps.Count, Is.EqualTo(raw.Ramps.Count), template.Id);
+                for (var i = 0; i < raw.Ramps.Count; i++)
+                {
+                    var rawSlope = Mathf.Atan2(raw.Ramps[i].Rise, raw.Ramps[i].Size.y) * Mathf.Rad2Deg;
+                    Assert.That(layout.Ramps[i].SlopeDegrees, Is.EqualTo(rawSlope).Within(0.5f), template.Id + $" ramps[{i}] 坡度应补偿回放大前");
+                    Assert.That(layout.Ramps[i].Size.x, Is.EqualTo(raw.Ramps[i].Size.x * Factor).Within(0.001f), template.Id + $" ramps[{i}] 宽度 ×5");
+                    Assert.That(layout.Ramps[i].Size.y, Is.EqualTo(raw.Ramps[i].Size.y).Within(0.001f), template.Id + $" ramps[{i}] 跑长不放大");
+                    Assert.That(layout.Ramps[i].Rise, Is.EqualTo(raw.Ramps[i].Rise).Within(0.001f), template.Id + $" ramps[{i}] 坡高不变");
+                }
+
+                for (var i = 0; i < raw.Cover.Count; i++)
+                {
+                    Assert.That(layout.Cover[i].Height, Is.EqualTo(raw.Cover[i].Height), template.Id + $" cover[{i}] 高度不放大");
+                    Assert.That(layout.Cover[i].Size, Is.EqualTo(raw.Cover[i].Size * Factor), template.Id + $" cover[{i}] 平面尺寸 ×5");
+                }
+
+                if (layout.Function == Shards.Game.Rooms.RoomFunction.Combat)
+                {
+                    Assert.That(layout.Cover.Count, Is.GreaterThan(raw.Cover.Count), template.Id + " 战斗房应按面积补掩体");
+                    Assert.That(layout.MidfieldClusters.Count, Is.GreaterThan(0), template.Id + " 战斗房应有核心层中场簇");
+                    foreach (var cluster in layout.MidfieldClusters)
+                    {
+                        Assert.That(layout.Cover.Any(c => Vector2.Distance(c.Center, cluster) < 7f), Is.True,
+                            template.Id + $" 中场簇 {cluster} 周围应有掩体");
+                    }
+
+                    Assert.That(layout.EnemySpawns.Count, Is.InRange(raw.EnemySpawns.Count, raw.EnemySpawns.Count + 8),
+                        template.Id + " 战斗房原出现点保留并最多补 8 个中场落点");
+                    for (var i = 0; i < raw.EnemySpawns.Count; i++)
+                    {
+                        Assert.That(layout.EnemySpawns[i].Position.x, Is.EqualTo(raw.EnemySpawns[i].Position.x * Factor).Within(0.001f), template.Id);
+                        Assert.That(layout.EnemySpawns[i].Position.z, Is.EqualTo(raw.EnemySpawns[i].Position.z * Factor).Within(0.001f), template.Id);
+                        Assert.That(layout.EnemySpawns[i].Position.y, Is.EqualTo(raw.EnemySpawns[i].Position.y).Within(0.001f), template.Id);
+                    }
+                }
+                else
+                {
+                    Assert.That(layout.Cover.Count, Is.EqualTo(raw.Cover.Count), template.Id + " 非战斗房不应被加掩体");
+                    Assert.That(layout.MidfieldClusters, Is.Empty, template.Id + " 非战斗房不应被加掩体簇");
+                    Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), template.Id + " 非战斗房不应补出现点");
+                }
+
+                var issues = new List<ContentIssue>();
+                RoomLayoutValidator.Validate(layout, scaledConfig, issues);
+                Assert.That(issues, Is.Empty, template.Id + " 数据校验应通过: " + string.Join("; ", issues.Select(i => i.ToString())));
+                Debug.Log($"[Shards][Ukiyo][Scale] {template.Id} function={layout.Function} arena={raw.Arena.Size.x:0}x{raw.Arena.Size.y:0}->{layout.Arena.Size.x:0}x{layout.Arena.Size.y:0} " +
+                          $"covers={raw.Cover.Count}->{layout.Cover.Count} clusters={layout.MidfieldClusters.Count} " +
+                          $"spawns={raw.EnemySpawns.Count}->{layout.EnemySpawns.Count} ramps={layout.Ramps.Count}");
+            }
+        }
+
+        [Test]
         public void CombatMaps_AreTacticallyDistinct()
         {
             var layouts = UkiyoLayouts.Source.Templates
