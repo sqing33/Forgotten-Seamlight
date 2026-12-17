@@ -92,7 +92,7 @@ namespace Shards.Game.Rooms
         private float _frontEnd;
         private bool _disposed;
 
-        public UkiyoWave(GameBootstrap boot, Room room, ulong seed)
+        public UkiyoWave(GameBootstrap boot, Room room, ulong seed, RoomLayout layout = null)
         {
             _boot = boot ?? throw new ArgumentNullException(nameof(boot));
             _room = room ?? throw new ArgumentNullException(nameof(room));
@@ -117,7 +117,14 @@ namespace Shards.Game.Rooms
             RecomputeSpan();
 
             // 布景先摆:巨浪的视觉与房间几何都挂在房间下,随房间一起销毁。
-            _scenery = new UkiyoScenery(room, boot.Rendering.PaperNoise, seed);
+            // 不传布局时按模板 id 从启动对象取同一份布局(带核心层中场簇),供布景复用。
+            if (layout == null)
+            {
+                var template = boot.RoomTemplates?.Find(room.TemplateId) as LayoutRoomTemplate;
+                layout = template != null ? template.Layout : null;
+            }
+
+            _scenery = new UkiyoScenery(room, boot.Rendering.PaperNoise, seed, layout);
 
             // 田园的"天空"是布景里的地平线穹顶,布景一藏天就黑:主镜头临时改 Skybox 清除,
             // 让 RenderSettings 里的浮世绘天空盒露出来;离房时还原,不碰共享设置。
@@ -133,6 +140,30 @@ namespace Shards.Game.Rooms
 
         /// <summary>当前波向(水平单位向量,浪沿这个方向推进)。</summary>
         public Vector3 WaveDirection => _direction;
+
+        /// <summary>本世界按周长生成的退潮泡沫圆斑数量。</summary>
+        public int TideFoamCount => _scenery.TideFoamCount;
+
+        /// <summary>本世界按面积生成的潮池数量。</summary>
+        public int TidePoolCount => _scenery.TidePoolCount;
+
+        /// <summary>本世界按面积生成的沙纹数量。</summary>
+        public int SandRippleCount => _scenery.SandRippleCount;
+
+        /// <summary>本世界按周长生成的岸边芦苇簇数量。</summary>
+        public int ShoreReedCount => _scenery.ShoreReedCount;
+
+        /// <summary>布景复用的核心层中场掩体簇数量。</summary>
+        public int MidfieldClusterCount => _scenery.MidfieldClusterCount;
+
+        /// <summary>围绕中场簇摆放的装饰数量。</summary>
+        public int MidfieldDressingCount => _scenery.MidfieldDressingCount;
+
+        /// <summary>地面布景总数(不含场地外浪脊与日轮)。</summary>
+        public int SceneryDecorationCount => _scenery.TotalDecorationCount;
+
+        /// <summary>地面布景的世界坐标,供密度与中场簇覆盖核对。</summary>
+        public IReadOnlyList<Vector3> SceneryDecorations => _scenery.Decorations;
 
         /// <summary>当前阶段。</summary>
         public UkiyoWavePhase Phase => _phase;
