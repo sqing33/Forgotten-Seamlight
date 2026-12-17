@@ -13,8 +13,8 @@
 
 注入入口：`Shards.Game.Rooms.StainedGlassContent.EnsureInstalled(GameBootstrap)`，对主库 `boot.ContentDatabase` 与样局库 `boot.CrossingContent` 各注入一次（`HashSet<ContentDatabase>` 幂等）。调用点：
 
-1. `GameBootstrap` crossing 块内、`BindCrossing` 之前（样局库）；
-2. `_content = content` 之后（主库）。
+1. `GameBootstrap` crossing 块内、`BindCrossing` 之前（样局库；`GameBootstrap.cs:185`）；
+2. `_content = content` 之后、紧接 `Combat = CreateCombat(content)` 之前（主库；`GameBootstrap.cs:197`）。
 
 共享数据不静态携带玻璃条目：`Data/crossing/worlds.json`、`Data/crossing/enemies.json` 保持 main 原形；**共享房间根 `StreamingAssets/Crossing/rooms/` 与其 `index.json` 也不携带玻璃布局/登记条目**（只含九张田园/水墨布局）。玻璃六图只保留包内专属根 `StreamingAssets/StainedGlass/rooms/` 这一份：`PlanLayouts.BindCrossing` 的玻璃校验从 `StainedGlassLayouts.Source` 读取，`CrossingLayouts.Resolve` 也回退到该专属源；`StainedGlassLayoutTests.SharedCrossingRoot_DoesNotCarryGlassLayouts` 与 `PlanLayoutTests.BindCrossing_RegistersGlassRooms_FromPackageRoot` 守护这一点。整合若需在 `Data/crossing` 静态登记世界/敌人，按共享表格式另行补；运行时注入已覆盖两库。
 
@@ -67,10 +67,10 @@
 - 独立试玩入口：`Shards.exe -shardsStainedGlass [-shardsStainedGlassLayout <布局id>] [-shardsStainedGlassShots <目录>] [-shardsSeed n]`（默认布局 `glass.ots.combat.rose-nave`）。截图帧：150（`01-lightpath.png`）、200（`03-entry.png`）、205（还原朝向）、330（`02-mirror-turned.png`）、365（`04-restored.png`，先 `Dispose` 世界）、380 退出。
 - **`03-entry.png` 的真实取景**：第 200 帧保存朝向、调用 `SnapFacing(-forward)` 后截图，205 帧还原朝向；第一人称机位由视角 rig 的视线决定，因此 fp-lantern 的 01 与 03 取景一致，画面差异来自入口标记/提示特效，不是「转身 180° 后的新机位」。六种布局现已全部补拍 `03-entry.png`（实拍目录各含 01/02/03/04 四帧）。
 - `JourneyController` 锚点（均为 main 锚点上的纯增量）：字段 `_glass`；Enter `else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);`；`_glass?.Tick(dt)`；ReleaseRoom `_glass?.Dispose(); _glass = null;`。
-- **横幅解析只有一处**：`JourneyController.WorldRuleBanner(RoomPlan)`（public，供测试走生产路径），`GrantControl` 直接调用它写横幅，不再有内联重复分支或镜像方法。规则：田园/水墨/剪纸三档按 main 专门取值一字不变；新增世界取 `WorldId + ".rule.name"` 并带 `HasKey` 兜底（缺键回退旧文案）；水墨 Step 3/6 追加 `crossing.line` / `crossing.retrace`；玻璃世界追加 `crossing.glass`。
-- **整合注意：main 的 `WorldRuleBanner(RoomPlan)` 没有玻璃追加句**。合并时要在 main 的 `WorldRuleBanner(RoomPlan)` 中补上玻璃追加：
-  `if (plan.WorldId == "world.stainedglass") rule += "\n" + T("crossing.glass");`
-  并保留 main 对田园/水墨/剪纸的三档取值、缺键回退与 Step 3/6 水墨追加逻辑；不要改动三档既有文案。
+- **横幅解析只有一处（分支内）**：`JourneyController.WorldRuleBanner(RoomPlan)`（`JourneyController.cs:855`，public 供测试走生产路径），`GrantControl`（`:877`）直接调用它写横幅，不再有内联重复分支或镜像方法。分支方法用局部 `rule` 变量统一产出：田园/水墨/剪纸三档按 main 专门取值一字不变；其余新增世界取 `WorldId + ".rule.name"` 并带 `HasKey` 兜底（缺键回退旧文案）；水墨 Step 3/6 追加 `crossing.line` / `crossing.retrace`；玻璃世界追加 `crossing.glass`。
+- **合并时必须二选一（merge-base `fbf8cba` 没有 `WorldRuleBanner`）**：`fbf8cba` 的 `JourneyController` 只有 `GrantControl` 内联取值，没有 `WorldRuleBanner`；main（`fda5c51`）与分支是**各自独立新增**了同名 `WorldRuleBanner(RoomPlan)`，git 合并不会自动只剩一处。实测 main 的 `WorldRuleBanner(RoomPlan)` 是 `private`、每条路径直接 `return`、方法体内没有 `rule` 变量；main 的 Step 3/6 水墨追加在 `GrantControl` 里（`var rule = WorldRuleBanner(plan);` 之后追加 `crossing.line` / `crossing.retrace`），同文件还有 `OnUkiyoWarning()`（浮世绘 `ukiyo.warning` 横幅及 Enter/ReleaseRoom 处的订阅/退订）。**不要**往 main 的早返回方法里插 `rule += ...`（无法编译）。整合时二选一：
+  - **建议：采用分支的方法体并改为 `public`**（保留局部 `rule`、三档原值、缺键回退、水墨 Step 3/6 与玻璃 `crossing.glass` 追加），合并 `JourneyController` 时保留 main 的 `OnUkiyoWarning()` 及其订阅/退订和 main 其它世界分支；随后删掉 main `GrantControl` 中原有的 Step 3/6 追加块（`if (_ink != null && (plan.Step == 3 || plan.Step == 6)) rule += ...`），避免与分支方法体内的追加重复（三档文案字面值与最终 Step 3/6 追加结果保持不变）。分支用例 `JourneyCrossingTests.cs:583/601/605/612/634/637` 直接调用 `journey.WorldRuleBanner(...)`，要求该方法为 `public`。
+  - **备选：保留 main 的早返回实现**，则同步修改分支用例（不能再直接调用 `journey.WorldRuleBanner` 并期待它返回水墨 Step 3 追加句，改为验证真实 `GrantControl` 写出的 HUD 横幅或相应 API），并把玻璃 `crossing.glass` 追加放到 main 的 `GrantControl`（`_menus.Banner(rule, 3.5f)` 之前）或 main 方法的新增世界分支里；三档原有文案保持不变。
 - 暂停页/规则页：`JourneyMenus` 保持 main 形态（`WorldNames(WorldDef)` / `Rules(WorldDef)`、`Pause` 四参签名、世界从 `_boot.Journey?.Run?.CurrentRoom?.WorldId ?? "world.pastoral"` 取并按世界追加提示行、`journey.rules.tip` 仅田园追加）；容错并入取值处：世界表未命中（`Worlds.Contains` 为假）回退田园，不抛异常也不显示键名。
 - 实拍：`实拍/<ots-rose-nave|ots-triforium|fp-choir|fp-lantern|td2d-lattice|td2d-fountain>/` 各四帧。唱诗席提亮由 `StainedGlassScenery.BuildChoirLight()`（地面光斑、左右/后墙洗光、玫瑰大窗、六扇侧墙高窗、出生点掩体洗光）与 `glass.fp.combat.choir.json` 加高围墙（`arena.wallHeight` 14，内部墙 6/5m）承担；另把 `StainedGlassStyle` 环境光/主光整体小幅抬高（`AmbientSky` 82/78/132、`AmbientEquator` 72/68/98、`AmbientGround` 50/46/64、`SunIntensity` 0.78），六布局均以当前构建重拍。
 
