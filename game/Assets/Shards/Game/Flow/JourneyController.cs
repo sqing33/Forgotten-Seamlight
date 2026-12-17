@@ -54,6 +54,7 @@ namespace Shards.Game.Flow
         ComicWorld _comic;
         ClayWorld _clay;
         DunhuangWorld _dunhuang;
+        PorcelainWorld _porcelain;
         StainedGlassWorld _glass;
         RunMarket _market;
         TradeVisit _visit;
@@ -800,6 +801,11 @@ namespace Shards.Game.Flow
                     {
                         _dunhuang = new DunhuangWorld(_boot, Room, Player);
                     }
+                    else if (plan.WorldId == "world.porcelain")
+                    {
+                        // 青花瓷世界没有额外战斗规则，只有釉面布景；走独立分支，不落到田园风场的兜底。
+                        _porcelain = new PorcelainWorld(_boot, Room);
+                    }
                     else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
                     else
                     {
@@ -1332,6 +1338,8 @@ namespace Shards.Game.Flow
             _clay = null;
             _dunhuang?.Dispose();
             _dunhuang = null;
+            _porcelain?.Dispose();
+            _porcelain = null;
             _glass?.Dispose();
             _glass = null;
             if (_wind != null)
