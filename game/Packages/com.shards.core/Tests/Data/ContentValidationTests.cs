@@ -31,6 +31,7 @@ namespace Shards.Core.Tests.Data
                 ""nameKey"": ""mod.sample.name"",
                 ""meleeDescKey"": ""mod.sample.desc"",
                 ""rangedDescKey"": ""mod.sample.ranged"",
+                ""castingDescKey"": ""mod.sample.casting"",
                 ""rarity"": ""rare"",
                 ""tags"": [""tag.fire""],
                 ""behavior"": ""sample.behavior"",
@@ -40,7 +41,7 @@ namespace Shards.Core.Tests.Data
 
         private const string SampleLocalizationEntries =
             @", ""sample.fire.name"": ""火焰"", ""sample.fire.desc"": ""持有 2 件火焰物品时激活共鸣"", ""sample.frost.name"": ""冰霜"""
-            + @", ""mod.sample.name"": ""样例模组"", ""mod.sample.desc"": ""样例说明"", ""mod.sample.ranged"": ""样例说明(远程)""";
+            + @", ""mod.sample.name"": ""样例模组"", ""mod.sample.desc"": ""样例说明"", ""mod.sample.ranged"": ""样例说明(远程)"", ""mod.sample.casting"": ""样例说明(施法)""";
 
         private static BehaviorRegistry SampleBehaviors()
         {
@@ -192,7 +193,7 @@ namespace Shards.Core.Tests.Data
                 fields.Add(issue.Field);
             }
 
-            CollectionAssert.AreEquivalent(new[] { "rarity", "meleeDescKey", "rangedDescKey", "tags" }, fields, Describe(result));
+            CollectionAssert.AreEquivalent(new[] { "rarity", "meleeDescKey", "rangedDescKey", "castingDescKey", "tags" }, fields, Describe(result));
         }
 
         [Test]

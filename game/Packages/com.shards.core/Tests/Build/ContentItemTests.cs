@@ -125,13 +125,14 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 第一阶段有3个标签_各有一档2件激活的共鸣()
+        public void 三个标签各有两档共鸣_2件与4件激活()
         {
             Assert.AreEqual(3, _content.Tags.Count);
             foreach (TagDef tag in _content.Tags.Items)
             {
-                Assert.AreEqual(1, tag.Resonances.Count, tag.Id + " 第一阶段只有一级共鸣");
+                Assert.AreEqual(2, tag.Resonances.Count, tag.Id + " 有一级和二级两档共鸣");
                 Assert.AreEqual(2, tag.Resonances[0].Count, tag.Id + " 的一级共鸣在 2 件时激活");
+                Assert.AreEqual(4, tag.Resonances[1].Count, tag.Id + " 的二级共鸣在 4 件时激活");
             }
         }
 
@@ -165,7 +166,7 @@ namespace Shards.Core.Tests.Build
                     count += relic.Tags.Contains(tag.Id) ? 1 : 0;
                 }
 
-                Assert.GreaterOrEqual(count, tag.Resonances[0].Count, tag.Id);
+                Assert.GreaterOrEqual(count, tag.Resonances[tag.Resonances.Count - 1].Count, tag.Id);
             }
         }
 
@@ -207,22 +208,29 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 场景_说明写出各类效果_每个模组分别写明装在近战和远程武器上的效果()
+        public void 场景_说明写出各类效果_每个模组分别写明装在近战_远程和施法武器上的效果()
         {
             Localizer localizer = RealContent.NewLocalizer();
             foreach (ModDef mod in _content.Mods.Items)
             {
                 Assert.IsFalse(string.IsNullOrEmpty(mod.MeleeDescKey), mod.Id);
                 Assert.IsFalse(string.IsNullOrEmpty(mod.RangedDescKey), mod.Id);
+                Assert.IsFalse(string.IsNullOrEmpty(mod.CastingDescKey), mod.Id);
                 Assert.AreNotEqual(mod.MeleeDescKey, mod.RangedDescKey, mod.Id);
+                Assert.AreNotEqual(mod.MeleeDescKey, mod.CastingDescKey, mod.Id);
+                Assert.AreNotEqual(mod.RangedDescKey, mod.CastingDescKey, mod.Id);
 
                 ItemCard card = ItemCards.ForOffer(mod, null);
-                Assert.AreEqual(2, card.Texts.Count, mod.Id + " 第一阶段写出近战和远程两类");
+                Assert.AreEqual(3, card.Texts.Count, mod.Id + " 写出近战、远程和施法三类");
                 Assert.AreEqual("weapon.category.melee", card.Texts[0].LabelKey);
                 Assert.AreEqual("weapon.category.ranged", card.Texts[1].LabelKey);
+                Assert.AreEqual("weapon.category.casting", card.Texts[2].LabelKey);
                 string melee = localizer.Get(card.Texts[0].TextKey, card.Texts[0].Args);
                 string ranged = localizer.Get(card.Texts[1].TextKey, card.Texts[1].Args);
-                Assert.AreNotEqual(melee, ranged, mod.Id + " 在两类武器上是不同形式的效果");
+                string casting = localizer.Get(card.Texts[2].TextKey, card.Texts[2].Args);
+                Assert.AreNotEqual(melee, ranged, mod.Id + " 在近战和远程武器上是不同形式的效果");
+                Assert.AreNotEqual(melee, casting, mod.Id + " 在近战和施法武器上是不同形式的效果");
+                Assert.AreNotEqual(ranged, casting, mod.Id + " 在远程和施法武器上是不同形式的效果");
             }
         }
 

@@ -62,6 +62,14 @@ namespace Shards.Game.UI
                             icon.AddToClassList(UiTheme.TextFriendlyClass);
                             SetSymbol(icon, FieldSymbol.Frost);
                             break;
+                        case StatusIds.Shock:
+                            icon.AddToClassList(UiTheme.TextFriendlyClass);
+                            SetSymbol(icon, FieldSymbol.Shock);
+                            break;
+                        case StatusIds.Poison:
+                            icon.AddToClassList(UiTheme.TextPositiveClass);
+                            SetSymbol(icon, FieldSymbol.Poison);
+                            break;
                         default:
                             icon.AddToClassList("fh-gold");
                             SetSymbol(icon, FieldSymbol.Stagger);

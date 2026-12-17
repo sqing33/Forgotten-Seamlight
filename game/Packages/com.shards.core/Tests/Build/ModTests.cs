@@ -418,7 +418,7 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 模组卡片分别写出它在近战和远程武器上的效果()
+        public void 模组卡片分别写出它在近战_远程和施法武器上的效果()
         {
             ModDef def = _h.Build.Content.Mods.Get(BuildFixtures.PowerMod);
 
@@ -428,11 +428,13 @@ namespace Shards.Core.Tests.Build
             Assert.AreEqual(Rarity.Rare, card.Rarity);
             Assert.AreEqual(1, card.Tags.Count);
             Assert.AreEqual(BuildFixtures.FireTag, card.Tags[0].Id);
-            Assert.AreEqual(2, card.Texts.Count);
+            Assert.AreEqual(3, card.Texts.Count);
             Assert.AreEqual("weapon.category.melee", card.Texts[0].LabelKey);
             Assert.AreEqual(def.MeleeDescKey, card.Texts[0].TextKey);
             Assert.AreEqual("weapon.category.ranged", card.Texts[1].LabelKey);
             Assert.AreEqual(def.RangedDescKey, card.Texts[1].TextKey);
+            Assert.AreEqual("weapon.category.casting", card.Texts[2].LabelKey);
+            Assert.AreEqual(def.CastingDescKey, card.Texts[2].TextKey);
             Assert.AreEqual(BuildFixtures.MeleeBonus, (float)card.Texts[0].Args["meleeBonus"], 1e-6f);
             Assert.AreEqual(BuildFixtures.RangedBonus, (float)card.Texts[1].Args["rangedBonus"], 1e-6f);
         }

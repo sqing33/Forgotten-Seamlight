@@ -9,7 +9,7 @@ namespace Shards.Game.UI
     internal enum FieldSymbol
     {
         Meadow, Eye, Shoulder, Map, Arrow, Sword, Gun, Mod, Relic, Boon, Skill, Heal, Rest,
-        Boss, Normal, Hard, Shield, Split, Blast, Fire, Frost, Stagger,
+        Boss, Normal, Hard, Shield, Split, Blast, Fire, Frost, Stagger, Shock, Poison,
     }
 
     internal static class FieldHudSymbols
@@ -116,6 +116,11 @@ namespace Shards.Game.UI
                     Move(12, 2); Line(12, 22); Move(3, 7); Line(21, 17); Move(3, 17); Line(21, 7); Diamond(12, 12, 4); break;
                 case FieldSymbol.Stagger:
                     Move(2, 14); Line(8, 5); Line(12, 17); Line(16, 5); Line(22, 14); Move(6, 21); Line(18, 21); break;
+                case FieldSymbol.Shock:
+                    Move(12, 2); Line(7, 10); Line(11, 10); Line(8, 22); Line(17, 11); Line(13, 11); Line(16, 2); pen.ClosePath(); break;
+                case FieldSymbol.Poison:
+                    Move(12, 2); Line(5, 12); Line(7, 18); Line(12, 22); Line(17, 18); Line(19, 12); pen.ClosePath();
+                    Move(9, 13); Line(15, 19); Move(15, 13); Line(9, 19); break;
             }
             pen.Stroke();
         }

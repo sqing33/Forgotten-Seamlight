@@ -27,6 +27,9 @@ namespace Shards.Core.Build
 
         /// <summary>投射物额外的穿透数(加算),基础值 0。</summary>
         public const string ProjectilePierce = "projectilePierce";
+
+        /// <summary>施法投射物的射程倍率,基础值 1;只对施法类武器生效。</summary>
+        public const string SpellRange = "spellRange";
     }
 
     /// <summary>订阅优先级的约定。</summary>

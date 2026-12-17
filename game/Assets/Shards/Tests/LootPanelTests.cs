@@ -225,6 +225,7 @@ namespace Shards.Tests
             var build = run.Build;
             var mod = GiveMod("mod.ember_core");
             build.AcquireRelic(Combat.Content.Relics.Get("relic.ember_charm"));
+            build.AcquireRelic(Combat.Content.Relics.Get("relic.frost_heart"));
             build.AcquireSkill(Combat.Content.Skills.Items[0]);
             build.AcquireBoon(Combat.Content.Boons.Items[0]);
             using var panels = new LootPanels(Bootstrap, run);
@@ -235,6 +236,10 @@ namespace Shards.Tests
             Assert.That(HasLine(Ui, "loot.level"), Is.True);
             Assert.That(HasLine(Ui, "loot.gap"), Is.True);
             Assert.That(HasLine(Ui, "tag.fire.resonance1"), Is.True);
+            Assert.That(HasLine(Ui, "tag.fire.resonance2"), Is.True, "一级已激活时面板预览二级共鸣");
+            Assert.That(HasLine(Ui, "loot.combinations"), Is.True);
+            Assert.That(HasLine(Ui, "loot.comboActive"), Is.True);
+            Assert.That(HasLine(Ui, "combo.frostfire.desc"), Is.True);
             Assert.That(HasLine(Ui, build.Skills.Get(0).Def.NameKey), Is.True);
             Assert.That(HasLine(Ui, "relic.ember_charm.name"), Is.True);
             Click(Ui, "loot-cancel");

@@ -57,6 +57,9 @@ namespace Shards.Core.Data
             // 武器与构筑(任务组 3)
             CheckConfig(database, localization, BuildConfig.FileName, database.Build, issues);
 
+            // 指定组合引用的模组/遗物必须存在
+            CombinationDataRules.Validate(database, issues);
+
             // 战力评分表与物品表、武器品质的对应(任务 4.1)
             PowerScore.ValidateData(database, issues);
 

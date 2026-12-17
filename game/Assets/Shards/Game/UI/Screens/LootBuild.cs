@@ -102,7 +102,40 @@ namespace Shards.Game.UI.Screens
                     panel.Line(slots, status.ActiveTier.DescKey, status.ActiveTier.CreateLocArgs());
                 }
 
+                if (status.NextTier != null)
+                {
+                    panel.Line(slots, status.NextTier.DescKey, status.NextTier.CreateLocArgs(), UiTheme.TextDimClass);
+                }
+
                 panel.Line(slots, status.MissingForNext.HasValue ? "loot.gap" : "loot.max", args);
+            }
+
+            panel.Section(slots, "loot.combinations");
+            var combinations = _build.Combinations;
+            var comboShown = false;
+            foreach (var status in combinations.Statuses)
+            {
+                if (!status.IsActive && !combinations.IsRegistered(status.Def.Id))
+                {
+                    continue;
+                }
+
+                comboShown = true;
+                if (status.IsActive)
+                {
+                    panel.Line(slots, "loot.comboActive", new LocArgs().With("combo", panel.Text.Format(status.Def.NameKey)), UiTheme.TextPositiveClass);
+                    panel.Line(slots, status.Def.DescKey, status.Def.CreateLocArgs());
+                }
+                else
+                {
+                    panel.Line(slots, "loot.comboProgress", new LocArgs().With("combo", panel.Text.Format(status.Def.NameKey))
+                        .With("missing", status.Missing.Count), UiTheme.TextDimClass);
+                }
+            }
+
+            if (!comboShown)
+            {
+                panel.Line(slots, "loot.comboNone", style: UiTheme.TextDimClass);
             }
 
             panel.Section(details, "item.kind.mod");

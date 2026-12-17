@@ -23,6 +23,7 @@ namespace Shards.Core.Data
             Boons = Register(new ContentTable<BoonDef>(ContentTables.Boons, "boons.json"));
             Skills = Register(new ContentTable<SkillDef>(ContentTables.Skills, "skills.json"));
             Statuses = Register(new ContentTable<StatusDef>(ContentTables.Statuses, "statuses.json"));
+            Combinations = Register(new ContentTable<CombinationDef>(ContentTables.Combinations, "combinations.json"));
 
             // 敌人与词缀(任务 4.3)
             Enemies = Register(new ContentTable<EnemyDef>(ContentTables.Enemies, "enemies.json"));
@@ -47,6 +48,9 @@ namespace Shards.Core.Data
 
         /// <summary>状态效果。</summary>
         public ContentTable<StatusDef> Statuses { get; }
+
+        /// <summary>指定组合(两到三件模组或遗物)。</summary>
+        public ContentTable<CombinationDef> Combinations { get; }
 
         /// <summary>敌人(含 Boss)。</summary>
         public ContentTable<EnemyDef> Enemies { get; }

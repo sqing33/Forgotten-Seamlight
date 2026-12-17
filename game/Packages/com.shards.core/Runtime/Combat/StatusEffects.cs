@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Shards.Core.Build;
 using Shards.Core.Data;
 using Shards.Core.Events;
 using Shards.Core.Stats;
@@ -17,6 +18,12 @@ namespace Shards.Core.Combat
 
         /// <summary>失衡:短时间内受到的伤害提高。</summary>
         public const string OffBalance = "status.offbalance";
+
+        /// <summary>感电:受到武器命中时把伤害传导给附近的敌人。</summary>
+        public const string Shock = "status.shock";
+
+        /// <summary>中毒:可叠加的持续伤害,随时间衰减层数。</summary>
+        public const string Poison = "status.poison";
     }
 
     /// <summary>状态效果被移除的原因。</summary>
@@ -458,6 +465,144 @@ namespace Shards.Core.Combat
         }
     }
 
+
+    /// <summary>
+    /// 感电:受到武器直接命中时,将伤害传导给附近的敌人,并给它们附加感电层数。
+    /// 数值:radius(传导半径)、damage(每层传导的基础伤害)、conductStacks(传导附加的层数)。
+    /// 传导本身是范围效果,不会再次引发传导,避免两个感电单位之间无限回响。
+    /// </summary>
+    public sealed class ShockBehavior : StatusBehavior
+    {
+        public const string BehaviorId = "status.shock";
+        public const string Radius = "radius";
+        public const string Damage = "damage";
+        public const string ConductStacks = "conductStacks";
+        public const string ConductVisual = "burst_shock";
+
+        public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            RequirePositiveValue(def, issues, Radius);
+            RequirePositiveValue(def, issues, Damage);
+            RequirePositiveValue(def, issues, ConductStacks);
+        }
+
+        public override void OnApplied(StatusInstance status)
+        {
+            status.Scope.Subscribe<AfterHitEvent>(evt => Conduct(status, evt));
+        }
+
+        private static void Conduct(StatusInstance status, AfterHitEvent evt)
+        {
+            if (!status.IsActive || evt == null || evt.Result == null || !ReferenceEquals(evt.Hit.Target, status.Owner))
+            {
+                return;
+            }
+
+            // 只有武器的直接命中触发传导;感电自身的范围伤害是技能类,不会再触发。
+            if (evt.Hit.Kind != AttackKind.Melee && evt.Hit.Kind != AttackKind.Ranged)
+            {
+                return;
+            }
+
+            if (evt.Result.Outcome != HitOutcome.Damaged || !(evt.Result.HealthLost > 0f) || status.Owner.IsDead)
+            {
+                return;
+            }
+
+            CombatUnit source = status.Source ?? status.Owner;
+            int stacks = Math.Max(1, (int)Math.Round(status.Def.GetValue(ConductStacks)));
+            status.Context.Bus.Publish(new AreaEffectRequest(source, status.Def.GetValue(Radius))
+            {
+                Anchor = EffectAnchor.Unit,
+                AnchorUnit = status.Owner,
+                BaseDamage = status.Def.GetValue(Damage) * status.Stacks,
+                Visual = ConductVisual,
+                Statuses = new List<StatusApplication> { new StatusApplication(status.Def.Id, stacks) },
+            });
+        }
+    }
+
+    /// <summary>
+    /// 中毒:持续时间内按固定间隔造成每层伤害,并每隔一段时间衰减一层;层数减到 0 时状态结束。
+    /// 数值:tickInterval(伤害间隔秒数)、damagePerStack(每层每跳伤害)、decayInterval(衰减间隔秒数)。
+    /// 伤害走伤害管线,种类为状态伤害,不暴击;施加者的"状态伤害倍率"属性对它生效。
+    /// </summary>
+    public sealed class PoisonBehavior : StatusBehavior
+    {
+        public const string BehaviorId = "status.poison";
+        public const string TickInterval = "tickInterval";
+        public const string DamagePerStack = "damagePerStack";
+        public const string DecayInterval = "decayInterval";
+
+        private const float Epsilon = 1e-4f;
+
+        private float _untilDamage;
+        private float _untilDecay;
+
+        public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            RequirePositiveValue(def, issues, TickInterval);
+            RequirePositiveValue(def, issues, DamagePerStack);
+            RequirePositiveValue(def, issues, DecayInterval);
+        }
+
+        public override void OnApplied(StatusInstance status)
+        {
+            _untilDamage = status.Def.GetValue(TickInterval);
+            _untilDecay = status.Def.GetValue(DecayInterval);
+        }
+
+        public override void OnReapplied(StatusInstance status, int previousStacks)
+        {
+            // 再次施加刷新持续时间,同时让衰减计时重新开始,方便重新叠毒。
+            _untilDecay = status.Def.GetValue(DecayInterval);
+        }
+
+        public override void OnTick(StatusInstance status, float dt)
+        {
+            float damageInterval = Math.Max(Epsilon, status.Def.GetValue(TickInterval));
+            float decayInterval = Math.Max(Epsilon, status.Def.GetValue(DecayInterval));
+            float step = Math.Min(dt, Math.Max(0f, status.Remaining));
+
+            _untilDamage -= step;
+            while (_untilDamage <= Epsilon && status.IsActive && !status.Owner.IsDead)
+            {
+                _untilDamage += damageInterval;
+                status.Context.Hits.Resolve(new HitRequest
+                {
+                    Attacker = status.Source,
+                    AttackFaction = status.Source != null ? status.Source.Faction : Faction.Neutral,
+                    Target = status.Owner,
+                    BaseDamage = status.Def.GetValue(DamagePerStack) * status.Stacks,
+                    Kind = AttackKind.Status,
+                    StatusId = status.Def.Id,
+                    CanCrit = false,
+                });
+            }
+
+            if (!status.IsActive || status.Owner.IsDead)
+            {
+                return;
+            }
+
+            _untilDecay -= step;
+            while (_untilDecay <= Epsilon && status.IsActive)
+            {
+                _untilDecay += decayInterval;
+                if (status.Stacks > 0)
+                {
+                    status.Stacks--;
+                }
+
+                if (status.Stacks <= 0)
+                {
+                    status.Remaining = 0f;
+                    break;
+                }
+            }
+        }
+    }
+
     /// <summary>状态效果行为的注册。</summary>
     public static class StatusBehaviors
     {
@@ -466,6 +611,8 @@ namespace Shards.Core.Combat
             registry.Register<IStatusBehavior>(BurnBehavior.BehaviorId, () => new BurnBehavior());
             registry.Register<IStatusBehavior>(FreezeBehavior.BehaviorId, () => new FreezeBehavior());
             registry.Register<IStatusBehavior>(OffBalanceBehavior.BehaviorId, () => new OffBalanceBehavior());
+            registry.Register<IStatusBehavior>(ShockBehavior.BehaviorId, () => new ShockBehavior());
+            registry.Register<IStatusBehavior>(PoisonBehavior.BehaviorId, () => new PoisonBehavior());
         }
     }
 

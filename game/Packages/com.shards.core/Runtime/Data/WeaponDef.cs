@@ -9,6 +9,9 @@ namespace Shards.Core.Data
     {
         Sword = 0,
         Gun = 1,
+
+        /// <summary>法杖:施法类别;具体武器内容由武器扩容另加,这里先给出类别映射供模组按施法载体验证。</summary>
+        Staff = 2,
     }
 
     /// <summary>武器类别。模组按它选用近战、远程或施法的实现;第一阶段只有近战和远程。</summary>
@@ -29,6 +32,7 @@ namespace Shards.Core.Data
             switch (type)
             {
                 case WeaponType.Gun: return WeaponCategory.Ranged;
+                case WeaponType.Staff: return WeaponCategory.Casting;
                 default: return WeaponCategory.Melee;
             }
         }
@@ -39,6 +43,7 @@ namespace Shards.Core.Data
             switch (type)
             {
                 case WeaponType.Gun: return "weapon.type.gun";
+                case WeaponType.Staff: return "weapon.type.staff";
                 default: return "weapon.type.sword";
             }
         }

@@ -34,6 +34,7 @@ namespace Shards.Core.Build
     public sealed class ItemCard
     {
         private static readonly ResonancePreview[] NoPreviews = new ResonancePreview[0];
+        private static readonly CombinationPreview[] NoCombinationPreviews = new CombinationPreview[0];
 
         internal ItemCard(ContentDef def, ItemKind kind)
         {
@@ -42,6 +43,7 @@ namespace Shards.Core.Build
             Tags = new List<TagDef>();
             Texts = new List<ItemText>();
             ActivatesResonances = NoPreviews;
+            ActivatesCombinations = NoCombinationPreviews;
         }
 
         public ContentDef Def { get; }
@@ -93,6 +95,9 @@ namespace Shards.Core.Build
         /// <summary>获得它会激活(或升档)的共鸣("会激活共鸣"的标示);没有时为空。</summary>
         public IReadOnlyList<ResonancePreview> ActivatesResonances { get; internal set; }
 
+        /// <summary>获得它可以达成的已登记指定组合("可组成组合"的标示);没有时为空。</summary>
+        public IReadOnlyList<CombinationPreview> ActivatesCombinations { get; internal set; }
+
         /// <summary>武器:要展示的类型、品质、基础数值等;其他物品为 null。</summary>
         public WeaponInfo Weapon { get; internal set; }
 
@@ -134,6 +139,7 @@ namespace Shards.Core.Build
             if (build != null)
             {
                 card.ActivatesResonances = build.Resonances.Preview(def);
+                card.ActivatesCombinations = build.Combinations.Preview(def);
             }
 
             return card;
