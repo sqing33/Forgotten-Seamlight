@@ -314,7 +314,7 @@ namespace Shards.Game.Rooms
             {
                 var gapMid = (gap.x + gap.y) * 0.5f;
                 var gapLength = gap.y - gap.x;
-                // 按放大后的河宽足额铺满,不设数量上限(×5 河宽约 34 m → 每处约 14 颗)。
+                // 按放大后的河宽足额铺满,不设数量上限(基础河宽 6 m、×5 后 30 m;30÷2.4=12.5,Mathf.RoundToInt 取偶为 12,每处 12 颗、两处共 24 颗)。
                 var across = Mathf.Max(3, Mathf.RoundToInt(channelWidth / 2.4f));
                 for (var i = 0; i < across; i++)
                 {
