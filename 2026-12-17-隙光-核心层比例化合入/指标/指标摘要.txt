@@ -18,3 +18,14 @@
 - 主目录本次合入交付：C:\Codes\roguelike-game\2026-12-17-隙光-核心层比例化合入\交付说明.md
 - 完整核心层比例化说明与证据（随分支合入）：C:\Codes\roguelike-game\2026-12-17-隙光-核心层比例化\交付说明.md
 - 共享池导航覆盖日志：2026-12-17-隙光-核心层比例化合入\指标\共享池导航覆盖日志.txt
+
+四、定向可读性回归证据
+- 在 main 上以 -Graphics 重跑 P168ReadabilityTests/CombatReadabilityTests/RoomKitTests/RoomSceneryTests/InkReadabilityTests：16 / 16 通过，0 失败，0 跳过；XML start-time 2026-12-17 15:29:03Z / end-time 15:29:34Z（本地 23:29:03–23:29:34）。
+- 结果副本：2026-12-17-隙光-核心层比例化合入\验证\readability-targeted-results.xml（同时置于 2026-12-17-隙光-核心层比例化\验证\readability-targeted-results.xml）；全量 609 项结果仍保存在 验证\playmode-results.xml。
+
+五、独立核对结论与三项遗留口径
+- 独立核对结论：六项返工全部成立、可以合入 main。
+- 遗留三项现状：
+  1. 真实走门换房为抽样：田园与美漫共三间（orchard、newsstand 清房+换房；printworks 已进入未继续清房）。
+  2. 共享池 41 模板放大后的导航校验未逐条取证：合入前遗留；本合入已补逐条构建+导航断言，main 全量 PlayMode 实测 41/41 通过（issues=0、断言未放宽，日志见 指标\共享池导航覆盖日志.txt）。合入后已补证，性质仍是构建+导航校验，不是玩法级走门。
+  3. 42 间清房为事件级而非玩法级：真实构建/进入视角/编组定稿/波次生成/命中击杀/Complete/拆房，不经过完整 JourneyController 门/奖励/换房流程与逐房世界规则玩法循环。
