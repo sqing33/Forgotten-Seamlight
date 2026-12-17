@@ -70,7 +70,7 @@
   - 机位实现：主视角走真实越肩视角（`Views.Enter` + 玩家 + `DunhuangWorld` 接管镜头 `clearFlags = Skybox`
     让敦煌天空入画）；机位在出口门内候选中按视线检测选择（`MainStandDistances` 18→10m、`MainLaterals`
     0/±1/±1.5/±2m；要求玩家躯干/头部与出口双柱/白梁对理想肩后机位无遮挡、机位不嵌几何），实际选中位置见
-    `_work/shot-positions.log`。入口侧 `.entry` 不挂越肩 rig，用门内候选距离（6→4.5m、8/10/12m）、侧移
+    `_work/shot-positions.log`。入口侧 `.entry` 不挂越肩 rig，用门内候选距离（6 / 5.5 / 5 / 6.5 / 7 / 4.5 / 8 / 10 / 12m）、侧移
     （0/±1.2/±2.2/±3m）、高度（2.8/3.2/2.4/3.6m）逐项试出能同时看见入口双柱与金梁的机位，玩家放在相机背后
     约 5m 处。cloudseats 为最高平台顶向心 7.5m、抬 3.2m 的低角度近景。`DunhuangWorld` 已在三组实拍里接管
     天空（主视角顶部可见天空；入口近机位正对门墙，画面里无天空）。
@@ -91,13 +91,14 @@
     - `dunhuang.ribbon-corridor-seed7.png`：玩家背影在画面左下；前方飘带灵脚下有一条竖向红色起手预警带
       指向玩家；出口石青双柱与白梁在正前方中景（门位 (21,5)）；右侧石青掩体与朱砂飘带、墙顶彩带、顶部天空入画。
     - `dunhuang.cloud-terrace-seed7.png`：玩家背影在画面中下；左上角飘带灵起手，红色线形预警带横贯画面上方；
-      出口石青双柱与白梁在正前方中景（门位 (18,-6)）；左侧绿色坡台、前方石青掩体、天空入画。
-    - `dunhuang.niche-court.entry-seed7.png`：入口朱砂双柱与金梁居中完整可见，正对门墙与墙顶彩带；左下角
-      有石青掩体但不遮柱梁；画面无玩家、无起手预警、无天空。
+      出口石青双柱与白梁在正前方中景（门位 (18,-6)）；左侧是墙土色坡面，大块绿色平台在画面中下偏右，
+      前方偏右有石青掩体，顶部天空入画。
+    - `dunhuang.niche-court.entry-seed7.png`：入口朱砂双柱与金梁居中完整可见，正对门墙与墙顶彩带；
+      左下区域是地面与土色墙面，没有掩体遮挡柱梁；画面无玩家、无起手预警、无天空。
     - `dunhuang.ribbon-corridor.entry-seed7.png`：入口朱砂双柱与金梁居中完整可见，前景无遮挡；门墙彩带
       与风化墙；画面无玩家、无起手预警、无天空。
-    - `dunhuang.cloud-terrace.entry-seed7.png`：入口朱砂双柱与金梁居中完整可见；左侧前景有石青掩体贴近
-      画面左缘、不遮双柱与金梁；画面无玩家、无起手预警、无天空。
+    - `dunhuang.cloud-terrace.entry-seed7.png`：入口朱砂双柱与金梁居中完整可见；左侧前景有一块中性灰
+      （约 130,137,138，非石青）掩体贴近画面左缘、不遮双柱与金梁；画面无玩家、无起手预警、无天空。
     - `dunhuang.niche-court.cloudseats-seed7.png` / `ribbon-corridor.cloudseats` / `cloud-terrace.cloudseats`：
       三张均为低角度近景，主体是绿色云台座、飘带装饰/彩绘墙面与一到两只飘带灵；看不到玩家、起手预警与
       出入口门标记（三张 cloudseats 预警像素计数为 0）。
@@ -105,9 +106,10 @@
     137.5（niche），topMean 154.1–170.8，>128 亮度像素占比 53.9%–67.9%；
     cloudseats mean 134.1–146.2、topMean 200.0–200.5、brightPct 60.3%–75.1%；入口三张 mean 131.0–146.8、
     topMean 141.8–164.4、brightPct 57.4%–74.7%。全组 >128 亮像素占比 53.9%–75.1%。
-  - 逐张像素核对（脚本对实拍目录统计）：主视角三张起手预警色（229,38,31 附近）像素均 > 2 万，出口石青柱
-    渲染色（36,57,94 附近）均约 9000–10070 像素；入口三张入口朱砂柱渲染色（116,54,47 附近）均约 10.7 万–11.7 万
-    像素、金梁渲染色（140,116,70 附近）均 > 10 万像素；三张 entry 预警像素均为 0（画面不含起手预警）。
+  - 逐张像素核对（本轮对实拍目录逐张采样统计）：主视角三张起手预警色（229,38,31 附近）像素均 > 2 万，出口石青柱
+    渲染色（36,57,94 附近）均约 9000–10070 像素；入口三张入口朱砂柱渲染色（116,54,47 附近）分别约
+    11.2 万 / 12.3 万 / 11.2 万像素（niche / cloud / ribbon）、金梁渲染色（140,116,70 附近）均 > 10 万像素；
+    三张 entry 预警像素均为 0（画面不含起手预警）。
 - 复跑命令：`bash 2026-12-17-隙光-敦煌壁画场景/_work/_work_chain.sh`。脚本自动定位工作树根，顺序执行：
   compile → Unity `-batchmode -runTests -testPlatform PlayMode -testFilter Dunhuang -assemblyNames Shards.Tests`
   （结果复制为 `验证/playmode-results-dunhuang-16of16.xml`）→ 9 个截图点全部重拍并复制到 `实拍/` →
@@ -193,7 +195,7 @@
 
 ## 返工披露（本轮核验六条意见的落实与历史）
 
-- 对当前 main（本机 `4dd205d`）只读试合并实测：**2 个文件、3 个冲突块**（并非无冲突）：
+- 对当前 main（本机 `fda5c51`）只读试合并实测：**2 个文件、3 个冲突块**（并非无冲突）：
   1. `JourneyController.cs` 的 `WorldRuleBanner` 声明块（main 在此前新增了 `OnUkiyoWarning()`，且方法为 private；
      分支为 public 且注释不同；方法体逻辑一致）→ 保留 main 的 `OnUkiyoWarning()` 与单份 `WorldRuleBanner`
      （设为 public 供定向用例调用），不要留两份；`GrantControl` 本体的 `var rule = WorldRuleBanner(plan);` 与
