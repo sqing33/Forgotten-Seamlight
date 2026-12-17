@@ -1,0 +1,2 @@
+Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like '*Unity*' } | Select-Object DisplayName, InstallLocation | Format-Table -AutoSize | Out-String -Width 200
+Get-ItemProperty 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like '*Unity*' } | Select-Object DisplayName, InstallLocation | Format-Table -AutoSize | Out-String -Width 200

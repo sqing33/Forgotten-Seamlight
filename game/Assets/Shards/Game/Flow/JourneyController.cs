@@ -884,25 +884,33 @@ namespace Shards.Game.Flow
         }
 
         /// <summary>
-        /// 进房规则横幅:田园、水墨、剪纸沿用既有三档文案;其余新增世界取 WorldId + ".rule.name",
-        /// 缺键时回退到田园/水墨的旧横幅,避免显示 ⟦键名⟧。
+        /// 进房规则横幅的唯一解析入口:田园、水墨、剪纸沿用既有三档文案;其余新增世界取
+        /// WorldId + ".rule.name",缺键时回退到田园/水墨的旧横幅,避免显示 ⟦键名⟧;
+        /// 水墨 Step 3/6 在此追加直线/回溯提示,彩色玻璃世界追加 crossing.glass。
+        /// public 供定向用例直接走生产入口。
         /// </summary>
-        string WorldRuleBanner(RoomPlan plan)
+        public string WorldRuleBanner(RoomPlan plan)
         {
-            if (plan.WorldId == "world.papercut") return T("journey.field.rule.papercut");
-            if (plan.WorldId == "world.ink") return T("crossing.ink");
-            if (plan.WorldId == "world.pastoral") return T("journey.field.rule");
-            var key = plan.WorldId + ".rule.name";
-            if (!string.IsNullOrEmpty(plan.WorldId) && _boot.Localizer.HasKey(key)) return T(key);
-            return T(_ink == null ? "journey.field.rule" : "crossing.ink");
+            var worldId = plan != null ? plan.WorldId : null;
+            string rule;
+            if (worldId == "world.papercut") rule = T("journey.field.rule.papercut");
+            else if (worldId == "world.ink") rule = T("crossing.ink");
+            else if (worldId == "world.pastoral") rule = T("journey.field.rule");
+            else
+            {
+                var key = worldId + ".rule.name";
+                if (!string.IsNullOrEmpty(worldId) && _boot.Localizer.HasKey(key)) rule = T(key);
+                else rule = T(_ink == null ? "journey.field.rule" : "crossing.ink");
+            }
+            if (worldId == "world.ink" && plan != null && (plan.Step == 3 || plan.Step == 6))
+                rule += "\n" + T(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
+            return rule;
         }
 
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
             var rule = WorldRuleBanner(plan);
-            if (_ink != null && (plan.Step == 3 || plan.Step == 6))
-                rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
             _menus.Banner(rule, 3.5f);
             RuleShown?.Invoke(plan);
             _boot.Flow.TransitionTo(FlowStateId.RoomSealEntrance);
