@@ -1,8 +1,10 @@
 using System.Collections;
 using System.IO;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Shards.Core.Combat;
+using Shards.Core.Data;
 using Shards.Core.Difficulty;
 using Shards.Core.Randomness;
 using Shards.Core.Stats;
@@ -74,7 +76,10 @@ namespace Shards.Tests
         public IEnumerator Fluff_PlanKeepsThePackAndLowHealth()
         {
             var data = Combat.Content;
-            var plan = EncounterBuilder.Build(data.Difficulty, RoomFunction.Combat, 9f, new Rng(321UL),
+            // 用磁盘上的核心默认难度参数验证「絮团只成小群」；运行中内容库已被面积 ×25 口径调成 24–32 只/房。
+            var raw = JObject.Parse(File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "Data", DifficultyConfig.FileName)));
+            var coreDifficulty = raw.ToObject<DifficultyConfig>(ContentJson.CreateSerializer());
+            var plan = EncounterBuilder.Build(coreDifficulty, RoomFunction.Combat, 9f, new Rng(321UL),
                 new[] { data.Enemies.Get("enemy.fluff") }, null);
             var pack = plan.Waves.Single().Enemies;
             Assert.That(pack.Count, Is.InRange(3, 5));

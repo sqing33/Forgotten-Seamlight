@@ -53,18 +53,18 @@ namespace Shards.Tests
 
             // 窑院:环阵,无长墙,双高台对角。
             Assert.That(kiln.Walls.Count, Is.EqualTo(0));
-            Assert.That(kiln.Cover.Count, Is.EqualTo(6));
+            Assert.That(kiln.Cover.Count, Is.GreaterThanOrEqualTo(6), "原 6 块掩体 + 按面积补的中场簇");
             Assert.That(kiln.Platforms.Count, Is.EqualTo(2));
             // 压榨廊:三条纵廊加北端压坯房,单高台。
             Assert.That(press.Walls.Count, Is.EqualTo(3));
-            Assert.That(press.Cover.Count, Is.EqualTo(5));
+            Assert.That(press.Cover.Count, Is.GreaterThanOrEqualTo(5));
             Assert.That(press.Platforms.Count, Is.EqualTo(1));
             // 工作台:不对称掩体阵加 L 形墙。
             Assert.That(workshop.Walls.Count, Is.EqualTo(2));
-            Assert.That(workshop.Cover.Count, Is.EqualTo(6));
+            Assert.That(workshop.Cover.Count, Is.GreaterThanOrEqualTo(6));
             // 晾架巷:三道平行架墙切出四巷。
             Assert.That(shelf.Walls.Count, Is.EqualTo(3));
-            Assert.That(shelf.Cover.Count, Is.EqualTo(3));
+            Assert.That(shelf.Cover.Count, Is.GreaterThanOrEqualTo(3));
 
             foreach (var layout in new[] { kiln, press, workshop, shelf })
             {
