@@ -71,14 +71,77 @@ namespace Shards.Game.Comic
             _room = room ?? throw new ArgumentNullException(nameof(room));
             _bus = boot.Combat.Bus;
             _shots = boot.Projectiles;
-            _scenery = new ComicScenery(room, boot.Rendering.PaperNoise, boot.MainCamera);
+            _scenery = new ComicScenery(room, boot.Rendering.PaperNoise, boot.MainCamera, MidfieldClustersOf(boot, room));
             _bus.Subscribe<AfterHitEvent>(OnAfterHit, this);
             _bus.Subscribe<AttackPhaseChangedEvent>(OnAttackPhase, this);
             _shots.Despawned += OnDespawned;
         }
 
+        private static IReadOnlyList<Vector2> MidfieldClustersOf(GameBootstrap boot, Room room)
+        {
+            if (room == null || room.ScaleFactor <= 1.01f || boot.RoomTemplates == null || string.IsNullOrEmpty(room.TemplateId))
+            {
+                return null;
+            }
+
+            return boot.RoomTemplates.Find(room.TemplateId) is LayoutRoomTemplate template
+                ? template.Layout.MidfieldClusters
+                : null;
+        }
+
         /// <summary>字与飘字都挂在房间的道具根下,随房间一起清理。</summary>
         public Transform PropParent => _room.PropRoot;
+
+        /// <summary>场外背景画格板数量(按周长)。</summary>
+        public int PanelCount => _scenery.PanelCount;
+
+        /// <summary>地面印渍数量(按面积)。</summary>
+        public int BlotchCount => _scenery.BlotchCount;
+
+        /// <summary>地面半调网点色块数量(按面积)。</summary>
+        public int PrintPatchCount => _scenery.PrintPatchCount;
+
+        /// <summary>地面墨线数量(按面积)。</summary>
+        public int InkLineCount => _scenery.InkLineCount;
+
+        /// <summary>地面漫画分格框数量(按面积)。</summary>
+        public int FrameCount => _scenery.FrameCount;
+
+        /// <summary>沿墙标题框数量(按周长)。</summary>
+        public int CaptionBoxCount => _scenery.CaptionBoxCount;
+
+        /// <summary>复用核心层中场簇铺下的半调标记数量。</summary>
+        public int MidfieldClusterCount => _scenery.MidfieldClusterCount;
+
+        /// <summary>中场簇周围摆下的布景件数(含标记与速度线)。</summary>
+        public int MidfieldDressingCount => _scenery.MidfieldDressingCount;
+
+        /// <summary>地面布景总数(色块 + 墨线 + 分格框 + 标题框 + 印渍 + 中场标记站点)。</summary>
+        public int GroundDecalCount => _scenery.GroundDecalCount;
+
+        /// <summary>按场地尺寸预期的背景画格板数量。</summary>
+        public static int ExpectedPanels(float roomScale) => ComicScenery.ExpectedPanels(roomScale);
+
+        /// <summary>按场地尺寸预期的地面印渍数量。</summary>
+        public static int ExpectedBlotches(float roomScale) => ComicScenery.ExpectedBlotches(roomScale);
+
+        /// <summary>按场地面积预期的半调色块数量。</summary>
+        public static int ExpectedPrintPatches(float width, float depth) => ComicScenery.ExpectedPrintPatches(width, depth);
+
+        /// <summary>按场地面积预期的地面墨线数量。</summary>
+        public static int ExpectedInkLines(float width, float depth) => ComicScenery.ExpectedInkLines(width, depth);
+
+        /// <summary>按场地面积预期的地面分格框数量。</summary>
+        public static int ExpectedFrames(float width, float depth) => ComicScenery.ExpectedFrames(width, depth);
+
+        /// <summary>按房间比例预期的沿墙标题框数量。</summary>
+        public static int ExpectedCaptionBoxes(float roomScale) => ComicScenery.ExpectedCaptionBoxes(roomScale);
+
+        /// <summary>离给定世界坐标最近的室内地面布景水平距离(米)。</summary>
+        public float NearestSceneryDistance(Vector3 worldPosition) => _scenery.NearestSceneryDistance(worldPosition);
+
+        /// <summary>给定世界坐标半径内的室内地面布景站点数。</summary>
+        public int SceneryWithin(Vector3 worldPosition, float radius) => _scenery.SceneryWithin(worldPosition, radius);
 
         /// <summary>当前存活的实字数量。</summary>
         public int LetterCount => _letters.Count;

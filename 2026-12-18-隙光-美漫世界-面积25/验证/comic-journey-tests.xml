@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 19:45:10Z" end-time="2026-12-17 19:45:56Z" duration="46.2546178">
+  <test-suite type="TestSuite" id="1878" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:45:10Z" end-time="2026-12-17 19:45:56Z" duration="46.254618" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1879" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:45:10Z" end-time="2026-12-17 19:45:56Z" duration="46.245654" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8248" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2751" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:45:10Z" end-time="2026-12-17 19:45:56Z" duration="46.233964" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2752" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="732" result="Passed" start-time="2026-12-17 19:45:10Z" end-time="2026-12-17 19:45:56Z" duration="46.233258" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1980" name="ComicJourneyTests" fullname="Shards.Tests.ComicJourneyTests" classname="Shards.Tests.ComicJourneyTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-17 19:45:10Z" end-time="2026-12-17 19:45:56Z" duration="46.224770" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1983" name="RealJourney_GrandStreet_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.ComicJourneyTests.RealJourney_GrandStreet_EntersClearsAndSwitchesRoom" methodname="RealJourney_GrandStreet_EntersClearsAndSwitchesRoom" classname="Shards.Tests.ComicJourneyTests" runstate="Runnable" seed="267467348" result="Passed" start-time="2026-12-17 19:45:10Z" end-time="2026-12-17 19:45:18Z" duration="8.140170" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=9 input=full god=True
+[Shards] Run seed=9
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=F55C0A47FE86F06E layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.comic×FirstPerson room.comic.fp.a reward=Mod power=100 seed=2F342D026477EA59 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.comic_halftone, enemy.charger, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.charger, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=1032.3
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=1.1851 pause=0.0000 travel=0.5538 wall=1.7389
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards][Comic][Place] template=comic.fp.combat.grandstreet scale=5 bounds=150x170 patches=255/255 lines=213/213 frames=85/85 captions=20/20
+[Shards] Enter #1/0 L1 Combat world.comic×FirstPerson room.comic.fp.a reward=Mod power=100 seed=2F342D026477EA59 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.comic_halftone, enemy.charger, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.charger, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone] layout=comic.fp.combat.grandstreet
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=FirstPerson hp=100 door_ms=81.8
+[Shards] Encounter room.comic.fp.a -> comic.fp.combat.grandstreet seed=2F342D026477EA59 wave=1/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(15.00, 0.00, -45.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-9.88, 0.00, -37.31) | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -43.25) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.56, 0.00, -43.63) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(9.83, 0.00, -42.45) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-14.21, 0.00, -47.10)
+[Shards] Encounter room.comic.fp.a -> comic.fp.combat.grandstreet seed=2F342D026477EA59 wave=2/4 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(15.00, 0.00, -45.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-9.88, 0.00, -37.31) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -43.25) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.56, 0.00, -43.63) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(9.83, 0.00, -42.45) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-14.21, 0.00, -47.10)
+[Shards] Encounter room.comic.fp.a -> comic.fp.combat.grandstreet seed=2F342D026477EA59 wave=3/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-9.88, 0.00, -37.31) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -43.25) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.56, 0.00, -43.63) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(9.83, 0.00, -42.45) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-14.21, 0.00, -47.10) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-23.27, 0.00, -50.22)
+[Shards] Encounter room.comic.fp.a -> comic.fp.combat.grandstreet seed=2F342D026477EA59 wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -43.25) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(3.56, 0.00, -43.63) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(9.83, 0.00, -42.45) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-14.21, 0.00, -47.10) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-23.27, 0.00, -50.22) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-16.43, 0.00, -57.50)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.lightweight:Common,mod.pierce:Common,mod.frost_pattern:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.pixel×TopDown2D room.pixel.top2d.a reward=Relic power=100 seed=0491EA65DF381979 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.charger, enemy.chaser, enemy.shooter, enemy.charger, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.pixel_gridhopper, enemy.shooter, enemy.chaser, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.shooter, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.charger, enemy.charger, enemy.shooter, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper]
+[Shards] Door 1: #2/1 L1 Elite world.cyberpunk×FirstPerson room.cyberpunk.fp.a reward=Boon power=100 seed=B43381A06023DE43 [Elite budget=245.0824 cost=245 hp×1.000336 dmg×1.000168 | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser[elite affix.shield], enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp]
+[Shards] Timing room=1 layout=room.comic.fp.a fight=3.1974 choice=0.0285 transition=0.0781 pause=0.0000 travel=0.9972 wall=4.3012
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.pixel×TopDown2D room.pixel.top2d.a reward=Relic power=100 seed=0491EA65DF381979 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.charger, enemy.chaser, enemy.shooter, enemy.charger, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.pixel_gridhopper, enemy.shooter, enemy.chaser, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.shooter, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper | enemy.charger, enemy.charger, enemy.shooter, enemy.pixel_gridhopper, enemy.pixel_gridhopper, enemy.pixel_gridhopper] layout=pixel.td2d.combat.bitworks
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=TopDown2D hp=100 door_ms=155.4
+[Shards][Comic][Journey] real-flow seed=9 room=comic.fp.combat.grandstreet scale=5 bounds=150x170 clear_game_seconds=69.77 transition_game_seconds=27.10 next=pixel.td2d.combat.bitworks
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="1986" name="RealJourney_Halftone_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.ComicJourneyTests.RealJourney_Halftone_EntersClearsAndSwitchesRoom" methodname="RealJourney_Halftone_EntersClearsAndSwitchesRoom" classname="Shards.Tests.ComicJourneyTests" runstate="Runnable" seed="1538521791" result="Passed" start-time="2026-12-17 19:45:18Z" end-time="2026-12-17 19:45:25Z" duration="6.950498" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=31 input=full god=True
+[Shards] Run seed=31
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=E153D8070828E77D layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.comic×TopDown2D room.comic.td2d.b reward=Mod power=100 seed=86E49F41EBA01343 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.charger, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.charger, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=541.5
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.6682 pause=0.0000 travel=0.6642 wall=1.3324
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards][Comic][Place] template=comic.td2d.combat.halftone scale=5 bounds=160x100 patches=160/160 lines=133/133 frames=53/53 captions=20/20
+[Shards] Enter #1/0 L1 Combat world.comic×TopDown2D room.comic.td2d.b reward=Mod power=100 seed=86E49F41EBA01343 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.charger, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.charger, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone] layout=comic.td2d.combat.halftone
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=60.1
+[Shards] Encounter room.comic.td2d.b -> comic.td2d.combat.halftone seed=86E49F41EBA01343 wave=1/4 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(-30.00, 0.00, -15.00) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-65.00, 0.00, 35.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-26.88, 0.00, -6.59) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-26.27, 0.00, 6.33) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-31.62, 0.00, 6.59) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-32.23, 0.00, -6.33)
+[Shards] Encounter room.comic.td2d.b -> comic.td2d.combat.halftone seed=86E49F41EBA01343 wave=2/4 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(-65.00, 0.00, 35.00) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-26.88, 0.00, -6.59) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-26.27, 0.00, 6.33) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-31.62, 0.00, 6.59) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-32.23, 0.00, -6.33) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-35.58, 0.00, 2.98)
+[Shards] Encounter room.comic.td2d.b -> comic.td2d.combat.halftone seed=86E49F41EBA01343 wave=3/4 | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-26.27, 0.00, 6.33) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-31.62, 0.00, 6.59) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-32.23, 0.00, -6.33) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-35.84, 0.00, -2.37) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-39.69, 0.00, 5.94) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(65.00, 0.00, 35.00)
+[Shards] Encounter room.comic.td2d.b -> comic.td2d.combat.halftone seed=86E49F41EBA01343 wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-26.88, 0.00, -6.59) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-26.27, 0.00, 6.33) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-31.62, 0.00, 6.59) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-32.23, 0.00, -6.33) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-35.58, 0.00, 2.98) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-35.84, 0.00, -2.37)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.pierce:Common,mod.overload:Epic,mod.lightweight:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.porcelain×OverShoulder room.porcelain.ots.c reward=Mod power=100 seed=C759C713EC3BCB9E [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.impasto×OverShoulder room.impasto.combat.a reward=Relic power=100 seed=79A6996FAC3B5F92 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 2: #2/2 L1 Combat world.comic×OverShoulder room.comic.ots.a reward=Boon power=100 seed=7E29E989794A55F7 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.charger, enemy.chaser, enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.shooter, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.shooter, enemy.comic_heavypunch, enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.comic_heavypunch, enemy.charger, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone]
+[Shards] Timing room=1 layout=room.comic.td2d.b fight=3.5093 choice=0.0136 transition=0.0573 pause=0.0000 travel=0.7588 wall=4.3390
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.porcelain×OverShoulder room.porcelain.ots.c reward=Mod power=100 seed=C759C713EC3BCB9E [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=porcelain.ots.combat.gallery-corridor
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=111.7
+[Shards][Comic][Journey] real-flow seed=31 room=comic.td2d.combat.halftone scale=5 bounds=160x100 clear_game_seconds=75.13 transition_game_seconds=25.05 next=porcelain.ots.combat.gallery-corridor
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="1981" name="RealJourney_Newsstand_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.ComicJourneyTests.RealJourney_Newsstand_EntersClearsAndSwitchesRoom" methodname="RealJourney_Newsstand_EntersClearsAndSwitchesRoom" classname="Shards.Tests.ComicJourneyTests" runstate="Runnable" seed="856985731" result="Passed" start-time="2026-12-17 19:45:25Z" end-time="2026-12-17 19:45:31Z" duration="6.499104" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=28 input=full god=True
+[Shards] Run seed=28
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=4F0B4EB711105E8D layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.comic×OverShoulder room.comic.ots.a reward=Boon power=100 seed=B8EEE45D904A8A56 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.shooter, enemy.comic_halftone, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_heavypunch, enemy.chaser, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=60.5
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.1879 pause=0.0000 travel=0.6855 wall=0.8735
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards][Comic][Place] template=comic.ots.combat.newsstand scale=5 bounds=150x140 patches=210/210 lines=175/175 frames=70/70 captions=20/20
+[Shards] Enter #1/0 L1 Combat world.comic×OverShoulder room.comic.ots.a reward=Boon power=100 seed=B8EEE45D904A8A56 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.shooter, enemy.comic_halftone, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_heavypunch, enemy.chaser, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone] layout=comic.ots.combat.newsstand
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=65.4
+[Shards] Encounter room.comic.ots.a -> comic.ots.combat.newsstand seed=B8EEE45D904A8A56 wave=1/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-7.76, 0.00, -21.90) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-4.17, 0.00, -33.62) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.32, 0.00, -33.97) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(9.22, 0.00, -21.43) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-3.32, 0.00, -15.53) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-9.22, 0.00, -28.07)
+[Shards] Encounter room.comic.ots.a -> comic.ots.combat.newsstand seed=B8EEE45D904A8A56 wave=2/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-7.76, 0.00, -21.90) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-4.17, 0.00, -33.62) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(9.22, 0.00, -21.43) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-3.32, 0.00, -15.53) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-9.22, 0.00, -28.07) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(8.87, 0.00, -28.92)
+[Shards] Encounter room.comic.ots.a -> comic.ots.combat.newsstand seed=B8EEE45D904A8A56 wave=3/4 | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-4.17, 0.00, -33.62) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(9.22, 0.00, -21.43) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-3.32, 0.00, -15.53) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-9.22, 0.00, -28.07) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(8.87, 0.00, -28.92) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-17.72, 0.00, -28.91)
+[Shards] Encounter room.comic.ots.a -> comic.ots.combat.newsstand seed=B8EEE45D904A8A56 wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.32, 0.00, -33.97) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(9.22, 0.00, -21.43) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-3.32, 0.00, -15.53) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-9.22, 0.00, -28.07) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(8.87, 0.00, -28.92) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-17.72, 0.00, -28.91)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.max_health:Common,boon.frost_enchant:Rare,boon.sword_wave:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.shadowplay×OverShoulder room.shadowplay.combat.b reward=Weapon power=100 seed=200A6A4DA4F95A3B [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.sketch×OverShoulder room.sketch.combat.a reward=Mod power=100 seed=CF3E92AEF7326DFF [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Timing room=1 layout=room.comic.ots.a fight=3.6376 choice=0.0151 transition=0.0616 pause=0.0000 travel=0.6353 wall=4.3497
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.shadowplay×OverShoulder room.shadowplay.combat.b reward=Weapon power=100 seed=200A6A4DA4F95A3B [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=shadowplay.ots.combat.lantern-corridor
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=120 door_ms=74.4
+[Shards][Comic][Journey] real-flow seed=28 room=comic.ots.combat.newsstand scale=5 bounds=150x140 clear_game_seconds=67.22 transition_game_seconds=20.42 next=shadowplay.ots.combat.lantern-corridor
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="1985" name="RealJourney_Panels_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.ComicJourneyTests.RealJourney_Panels_EntersClearsAndSwitchesRoom" methodname="RealJourney_Panels_EntersClearsAndSwitchesRoom" classname="Shards.Tests.ComicJourneyTests" runstate="Runnable" seed="1578324454" result="Passed" start-time="2026-12-17 19:45:31Z" end-time="2026-12-17 19:45:39Z" duration="7.656599" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=26 input=full god=True
+[Shards] Run seed=26
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3F5461B1E4834AD3 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.comic×TopDown2D room.comic.td2d.a reward=Relic power=100 seed=D5C1E9D3AE0FDDE2 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.charger, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.charger, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=82.9
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2088 pause=0.0000 travel=0.4270 wall=0.6358
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards][Comic][Place] template=comic.td2d.combat.panels scale=5 bounds=150x90 patches=135/135 lines=113/113 frames=45/45 captions=20/20
+[Shards] Enter #1/0 L1 Combat world.comic×TopDown2D room.comic.td2d.a reward=Relic power=100 seed=D5C1E9D3AE0FDDE2 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.charger, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.charger, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_heavypunch, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone] layout=comic.td2d.combat.panels
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=58.7
+[Shards] Encounter room.comic.td2d.a -> comic.td2d.combat.panels seed=D5C1E9D3AE0FDDE2 wave=1/4 | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-34.95, 0.00, 2.68) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-35.18, 0.00, -2.13) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-31.93, 0.00, -5.70) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-26.57, 0.00, 5.70) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-31.38, 0.00, 5.93) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-27.12, 0.00, -5.93)
+[Shards] Encounter room.comic.td2d.a -> comic.td2d.combat.panels seed=D5C1E9D3AE0FDDE2 wave=2/4 | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(20.00, 0.00, 30.00) | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(50.00, 0.00, 0.00) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(0.00, 0.00, 0.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(65.00, 0.00, -30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(20.00, 0.00, -30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-20.00, 0.00, 30.00)
+[Shards] Encounter room.comic.td2d.a -> comic.td2d.combat.panels seed=D5C1E9D3AE0FDDE2 wave=3/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(50.00, 0.00, 0.00) | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(0.00, 0.00, 0.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(65.00, 0.00, 30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(65.00, 0.00, -30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-20.00, 0.00, 30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-20.00, 0.00, -30.00)
+[Shards] Encounter room.comic.td2d.a -> comic.td2d.combat.panels seed=D5C1E9D3AE0FDDE2 wave=4/4 | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(0.00, 0.00, 0.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(65.00, 0.00, 30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(65.00, 0.00, -30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-20.00, 0.00, 30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-20.00, 0.00, -30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-50.00, 0.00, 37.50)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.tailwind_charm:Common,relic.last_stand:Rare,relic.frost_heart:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.clay×FirstPerson room.clay.fp.b reward=Mod power=100 seed=864DBA3F4DA02E95 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.clay_lump, enemy.chaser, enemy.chaser, enemy.clay_lump, enemy.chaser, enemy.chaser | enemy.shooter, enemy.shooter, enemy.clay_lump, enemy.clay_lump, enemy.chaser, enemy.clay_lump | enemy.chaser, enemy.chaser, enemy.chaser, enemy.clay_lump, enemy.chaser, enemy.clay_lump | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.clay_lump, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.blueprint×OverShoulder room.blueprint.combat.c reward=Boon power=100 seed=5D4682E564DE3F74 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Timing room=1 layout=room.comic.td2d.a fight=4.2194 choice=0.0147 transition=0.0545 pause=0.0000 travel=1.1036 wall=5.3922
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.clay×FirstPerson room.clay.fp.b reward=Mod power=100 seed=864DBA3F4DA02E95 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.clay_lump, enemy.chaser, enemy.chaser, enemy.clay_lump, enemy.chaser, enemy.chaser | enemy.shooter, enemy.shooter, enemy.clay_lump, enemy.clay_lump, enemy.chaser, enemy.clay_lump | enemy.chaser, enemy.chaser, enemy.chaser, enemy.clay_lump, enemy.chaser, enemy.clay_lump | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.clay_lump, enemy.chaser] layout=clay.fp.combat.shelf
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=FirstPerson hp=100 door_ms=512.6
+[Shards][Comic][Journey] real-flow seed=26 room=comic.td2d.combat.panels scale=5 bounds=150x90 clear_game_seconds=93.12 transition_game_seconds=31.58 next=clay.fp.combat.shelf
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="1984" name="RealJourney_Printworks_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.ComicJourneyTests.RealJourney_Printworks_EntersClearsAndSwitchesRoom" methodname="RealJourney_Printworks_EntersClearsAndSwitchesRoom" classname="Shards.Tests.ComicJourneyTests" runstate="Runnable" seed="648467069" result="Passed" start-time="2026-12-17 19:45:39Z" end-time="2026-12-17 19:45:48Z" duration="9.511484" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=30 input=full god=True
+[Shards] Run seed=30
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=7576DADA907FA21A layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.comic×FirstPerson room.comic.fp.b reward=Mod power=100 seed=AED87D081DD139E5 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.chaser, enemy.comic_halftone, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.charger, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.charger, enemy.comic_halftone, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=61.2
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.1832 pause=0.0000 travel=0.6495 wall=0.8327
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards][Comic][Place] template=comic.fp.combat.printworks scale=5 bounds=150x150 patches=225/225 lines=188/188 frames=75/75 captions=20/20
+[Shards] Enter #1/0 L1 Combat world.comic×FirstPerson room.comic.fp.b reward=Mod power=100 seed=AED87D081DD139E5 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.chaser, enemy.comic_halftone, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.chaser, enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.charger, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.charger, enemy.comic_halftone, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone] layout=comic.fp.combat.printworks
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=FirstPerson hp=100 door_ms=63.0
+[Shards] Encounter room.comic.fp.b -> comic.fp.combat.printworks seed=AED87D081DD139E5 wave=1/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(35.00, 0.00, -60.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-7.76, 0.00, -31.90) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -38.75) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.56, 0.00, -39.13) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(4.45, 0.00, -48.23) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(13.35, 0.00, -43.46)
+[Shards] Encounter room.comic.fp.b -> comic.fp.combat.printworks seed=AED87D081DD139E5 wave=2/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(35.00, 0.00, -60.00) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-7.76, 0.00, -31.90) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -38.75) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.56, 0.00, -39.13) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(4.45, 0.00, -48.23) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(13.35, 0.00, -43.46)
+[Shards] Encounter room.comic.fp.b -> comic.fp.combat.printworks seed=AED87D081DD139E5 wave=3/4 | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-60.00, 0.00, -20.00) | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(60.00, 0.00, 40.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-40.00, 0.00, 40.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(20.00, 0.00, -30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-20.00, 0.00, 0.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-65.00, 0.00, 20.00)
+[Shards] Encounter room.comic.fp.b -> comic.fp.combat.printworks seed=AED87D081DD139E5 wave=4/4 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(60.00, 0.00, 40.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-40.00, 0.00, 40.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(20.00, 0.00, -30.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(52.50, 1.60, 0.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-65.00, 0.00, 20.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(35.00, 0.00, -60.00)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.pierce:Common,mod.ember_core:Rare,mod.lightweight:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.cyberpunk×OverShoulder room.cyberpunk.ots.a reward=Weapon power=100 seed=8BED55B9AD6B39E5 [Combat budget=245.0824 cost=245 hp×1.000336 dmg×1.000168 | enemy.charger, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.charger, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.charger, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp]
+[Shards] Door 1: #2/1 L1 Combat world.dunhuang×OverShoulder room.dunhuang.combat.a reward=Mod power=100 seed=6FC80FBDEBBA230D [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.charger, enemy.shooter, enemy.dunhuang_ribbon, enemy.dunhuang_ribbon, enemy.dunhuang_ribbon | enemy.chaser, enemy.charger, enemy.shooter, enemy.dunhuang_ribbon, enemy.dunhuang_ribbon, enemy.dunhuang_ribbon | enemy.dunhuang_ribbon, enemy.shooter, enemy.charger, enemy.dunhuang_ribbon, enemy.dunhuang_ribbon, enemy.dunhuang_ribbon | enemy.chaser, enemy.charger, enemy.dunhuang_ribbon, enemy.dunhuang_ribbon, enemy.dunhuang_ribbon, enemy.dunhuang_ribbon]
+[Shards] Door 2: #2/2 L1 Elite world.embroidery×OverShoulder room.embroidery.combat.c reward=Boon power=100 seed=54651762320F9F7B [Elite budget=245.0824 cost=260 hp×0.942624 dmg×0.971312 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser[elite affix.explosive], enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Timing room=1 layout=room.comic.fp.b fight=6.4803 choice=0.0110 transition=0.0578 pause=0.0000 travel=0.8655 wall=7.4146
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.cyberpunk×OverShoulder room.cyberpunk.ots.a reward=Weapon power=100 seed=8BED55B9AD6B39E5 [Combat budget=245.0824 cost=245 hp×1.000336 dmg×1.000168 | enemy.charger, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.charger, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.charger, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp] layout=cyberpunk.ots.combat.neon-market
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=92.1
+[Shards][Comic][Journey] real-flow seed=30 room=comic.fp.combat.printworks scale=5 bounds=150x150 clear_game_seconds=161.05 transition_game_seconds=29.32 next=cyberpunk.ots.combat.neon-market
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="1982" name="RealJourney_Rooftop_EntersClearsAndSwitchesRoom" fullname="Shards.Tests.ComicJourneyTests.RealJourney_Rooftop_EntersClearsAndSwitchesRoom" methodname="RealJourney_Rooftop_EntersClearsAndSwitchesRoom" classname="Shards.Tests.ComicJourneyTests" runstate="Runnable" seed="343832739" result="Passed" start-time="2026-12-17 19:45:48Z" end-time="2026-12-17 19:45:56Z" duration="7.457156" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=89 input=full god=True
+[Shards] Run seed=89
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=24F6D98B5686CF10 layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.comic×OverShoulder room.comic.ots.b reward=Boon power=100 seed=3B4EFBD1B7119370 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.comic_halftone, enemy.comic_heavypunch, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_heavypunch, enemy.shooter, enemy.comic_heavypunch, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.comic_halftone, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.chaser, enemy.comic_halftone, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=457.7
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.5782 pause=0.0000 travel=0.6594 wall=1.2375
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards][Comic][Place] template=comic.ots.combat.rooftop scale=5 bounds=160x150 patches=240/240 lines=200/200 frames=80/80 captions=20/20
+[Shards] Enter #1/0 L1 Combat world.comic×OverShoulder room.comic.ots.b reward=Boon power=100 seed=3B4EFBD1B7119370 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.comic_halftone, enemy.comic_heavypunch, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_heavypunch, enemy.shooter, enemy.comic_heavypunch, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.comic_halftone, enemy.shooter, enemy.comic_halftone, enemy.comic_halftone, enemy.comic_halftone | enemy.comic_halftone, enemy.chaser, enemy.comic_halftone, enemy.chaser, enemy.comic_halftone, enemy.comic_halftone] layout=comic.ots.combat.rooftop
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=69.6
+[Shards] Encounter room.comic.ots.b -> comic.ots.combat.rooftop seed=3B4EFBD1B7119370 wave=1/4 | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(0.00, 0.00, -20.00) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-7.76, 0.00, -26.90) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(9.83, 0.00, -27.45) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-9.50, 0.00, -22.53) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -36.50) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.56, 0.00, -36.88)
+[Shards] Encounter room.comic.ots.b -> comic.ots.combat.rooftop seed=3B4EFBD1B7119370 wave=2/4 | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-7.76, 0.00, -26.90) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(9.83, 0.00, -27.45) | enemy.comic_heavypunch pack=-1 elite=False affixes=[] hp=130 hpScale=1 dmgScale=1 at=(-9.50, 0.00, -22.53) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -36.50) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.56, 0.00, -36.88) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(13.35, 0.00, -41.21)
+[Shards] Encounter room.comic.ots.b -> comic.ots.combat.rooftop seed=3B4EFBD1B7119370 wave=3/4 | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(9.83, 0.00, -27.45) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-9.50, 0.00, -22.53) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-4.47, 0.00, -36.50) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(3.56, 0.00, -36.88) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(13.35, 0.00, -41.21) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-14.21, 0.00, -40.35)
+[Shards] Encounter room.comic.ots.b -> comic.ots.combat.rooftop seed=3B4EFBD1B7119370 wave=4/4 | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-60.00, 0.00, 10.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(65.00, 0.00, -40.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-30.00, 0.00, 50.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-65.00, 0.00, -40.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(0.00, 0.00, -20.00) | enemy.comic_halftone pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(-20.00, 0.00, 15.00)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.fire_enchant:Rare,boon.sword_wave:Epic,boon.special_mastery:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.impasto×OverShoulder room.impasto.combat.c reward=Heal power=100 seed=A891AB01F72D8210 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Elite world.chalkboard×OverShoulder room.chalkboard.combat.c reward=Relic power=100 seed=05F5DF940838329F [Elite budget=245.0824 cost=260 hp×0.942624 dmg×0.971312 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser[elite affix.explosive], enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Timing room=1 layout=room.comic.ots.b fight=4.0993 choice=0.0136 transition=0.0626 pause=0.0000 travel=0.7786 wall=4.9541
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.impasto×OverShoulder room.impasto.combat.c reward=Heal power=100 seed=A891AB01F72D8210 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=impasto.ots.combat.garden-court
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=72.6
+[Shards][Comic][Journey] real-flow seed=89 room=comic.ots.combat.rooftop scale=5 bounds=160x150 clear_game_seconds=84.32 transition_game_seconds=25.10 next=impasto.ots.combat.garden-court
+[Shards] Flow: RoomWaves -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

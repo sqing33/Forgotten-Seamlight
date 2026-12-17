@@ -22,8 +22,9 @@ namespace Shards.Tests
     /// </summary>
     public sealed class ComicRenderProofTests : GameplayTestBase
     {
+        // 本轮产物只写在本任务自己的交付目录，不再改写其他任务目录里的旧实拍。
         private static string RenderDirectory =>
-            Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "2026-12-17-隙光-美漫场景", "renders"));
+            Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "2026-12-18-隙光-美漫世界-面积25", "实拍", "render-proof"));
 
         [UnityTest]
         public IEnumerator OverTheShoulderNewsstand_RendersPanelsLettersAndBoxers()
@@ -153,10 +154,13 @@ namespace Shards.Tests
             Assert.That(viewport.z, Is.GreaterThan(0f), "前提:实字应在相机前方。");
             var cx = Mathf.Clamp((int)(viewport.x * tex.width), 0, tex.width - 1);
             var cy = Mathf.Clamp((int)(viewport.y * tex.height), 0, tex.height - 1);
+            // 检查窗口按画面短边的比例取（720p 下为 140 px），分辨率或宽高比变化时同步换算，不写死像素。
+            const float WindowFraction = 140f / 720f;
+            var radius = Mathf.RoundToInt(Mathf.Min(tex.width, tex.height) * WindowFraction);
             var count = 0;
-            for (var y = Mathf.Max(0, cy - 140); y <= Mathf.Min(tex.height - 1, cy + 140); y++)
+            for (var y = Mathf.Max(0, cy - radius); y <= Mathf.Min(tex.height - 1, cy + radius); y++)
             {
-                for (var x = Mathf.Max(0, cx - 140); x <= Mathf.Min(tex.width - 1, cx + 140); x++)
+                for (var x = Mathf.Max(0, cx - radius); x <= Mathf.Min(tex.width - 1, cx + radius); x++)
                 {
                     var pixel = tex.GetPixel(x, y);
                     if (Mathf.Abs(pixel.r - letterColor.r) < 0.12f
@@ -172,9 +176,9 @@ namespace Shards.Tests
 
             // 联合判定:同一区域内还必须有黑描边像素,只有彩字没有描边不算完整实字。
             var inkCount = 0;
-            for (var y = Mathf.Max(0, cy - 140); y <= Mathf.Min(tex.height - 1, cy + 140); y++)
+            for (var y = Mathf.Max(0, cy - radius); y <= Mathf.Min(tex.height - 1, cy + radius); y++)
             {
-                for (var x = Mathf.Max(0, cx - 140); x <= Mathf.Min(tex.width - 1, cx + 140); x++)
+                for (var x = Mathf.Max(0, cx - radius); x <= Mathf.Min(tex.width - 1, cx + radius); x++)
                 {
                     var pixel = tex.GetPixel(x, y);
                     if (pixel.r < 0.15f && pixel.g < 0.15f && pixel.b < 0.15f)
