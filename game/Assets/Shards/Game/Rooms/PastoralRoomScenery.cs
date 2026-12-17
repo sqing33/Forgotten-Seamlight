@@ -12,6 +12,8 @@ namespace Shards.Game.Rooms
         private readonly SceneryMesh _mesh;
         private readonly System.Random _random = new System.Random(7831);
         private readonly bool _plan;
+        private readonly List<Object> _owned;
+        private RoomKit _kit;
         private float Height => _room.Arena.WallHeight;
         private float HalfX => _room.Arena.Size.x * 0.5f;
         private float HalfZ => _room.Arena.Size.y * 0.5f;
@@ -21,6 +23,7 @@ namespace Shards.Game.Rooms
         public PastoralRoomScenery(RoomLayout layout, Material source, List<Object> owned)
         {
             _room = layout;
+            _owned = owned;
             _mesh = new SceneryMesh(source, owned);
             _plan = layout.ViewMode == Views.ViewModeId.TopDown2D;
         }
@@ -43,6 +46,8 @@ namespace Shards.Game.Rooms
             _mesh.Frame(Vector3.zero);
             Paths();
             _mesh.Flush(layer);
+            _kit = RoomKit.Harvest(layer, _owned);
+            HarvestBeds();
         }
 
         private void Box(Paint color, float x, float y, float z, float w, float h, float d, float roll = 0f) =>
@@ -413,19 +418,89 @@ namespace Shards.Game.Rooms
             }
         }
 
+        // 新物件只占既有实心掩体的顶面。俯视可用整片种植床，低掩体只铺矮草。
+        private void HarvestBeds()
+        {
+            int index = 0;
+            foreach (var box in _room.Cover)
+            {
+                var top = V(box.Center.x, box.Base + box.Height + 0.055f, box.Center.y);
+                float yaw = box.Yaw + (box.Size.y > box.Size.x ? 90 : 0);
+                Vector3 Offset(float x) => top + Quaternion.Euler(0, yaw, 0) * V(x, 0, 0);
+                if (_plan)
+                {
+                    if (_room.Id == "pastoral.td2d.shop.market")
+                    {
+                        _kit.Place("Cart", top, yaw + 90, 0.95f);
+                        _kit.Place("Basket", top + V(0.35f, 0.65f, 0), yaw, 0.85f);
+                    }
+                    else if (Mathf.Min(box.Size.x, box.Size.y) >= 1.5f)
+                    {
+                        float scale = Mathf.Min(box.Size.x, box.Size.y) * 0.4f;
+                        _kit.Place("Tilled_2x2", top, yaw, scale);
+                        _kit.Place("Barley_2x2", top + Vector3.up * 0.04f, yaw, scale);
+                    }
+                    else
+                    {
+                        _kit.Place("Hedge", top, yaw, V(1.22f, 0.8f, 0.68f));
+                        _kit.Place("Sheaf", Offset(0.7f), yaw, 0.85f);
+                    }
+                }
+                else if (box.Height < 2f)
+                {
+                    var length = Mathf.Max(box.Size.x, box.Size.y);
+                    for (int j = 0; j < (int)length; j++)
+                        _kit.Place("Sward" + (1 + (index + j) % 3), Offset(j + 0.5f - length/2), yaw, 0.75f);
+                    _kit.Place("Daisies", Offset(length * 0.23f), yaw, 0.7f);
+                }
+                else if (_room.Id != "pastoral.ots.combat.orchard" && _room.Function != RoomFunction.Rest)
+                {
+                    _kit.Place("Sunflowers", top, yaw, Mathf.Min(0.78f, box.Size.x * 0.7f));
+                }
+                index++;
+            }
+            if (_room.Id != "pastoral.td2d.combat.pillars") return;
+            foreach (var wall in _room.Walls)
+            {
+                var center = V(wall.Center.x, wall.Base + wall.Height + 0.14f, wall.Center.y);
+                _kit.Place("Cart", center, 64, 1.45f);
+                for (int i = -1; i <= 1; i++)
+                {
+                    _kit.Place("Sheaf", center + V(-3, 0, i), 30*i, 1.35f);
+                    _kit.Place("Basket", center + V(3, 0, i), 15*i, 1.34f);
+                }
+            }
+        }
+
         public void BuildHorizon(Transform horizon)
         {
             Grove(V(0, 0, HalfZ), 180, HalfX);
             Grove(V(0, 0, -HalfZ), 0, HalfX);
             Grove(V(HalfX, 0, 0), -90, HalfZ);
             Grove(V(-HalfX, 0, 0), 90, HalfZ);
-            float distance = _room.Id == "pastoral.ots.combat.terrace" ? 16f : 5.2f;
-            _mesh.Frame(V(HalfX*0.53f, Height, HalfZ+distance));
-            if (_room.Function == RoomFunction.Boss || _room.Id == "pastoral.ots.combat.terrace") Mill();
-            else if (_room.Function == RoomFunction.Rest) GardenPavilion();
-            else Farmhouse();
-            // 远景不向可行走区域投射阴影。
             _mesh.Flush(horizon, shadows: false);
+
+            // 谷仓原点在门口，轮轴朝院内偏移 1.21 m。谷仓后半向墙外延伸。
+            float x = HalfX * 0.53f;
+            var barn = V(x, Height - 1.3f, HalfZ + 3.6f);
+            float yaw = 196f;
+            _kit.Place("Granary", barn, yaw);
+            _kit.Place("GranaryRoof", barn, yaw);
+            _kit.Place("Sunwheel", barn + Quaternion.Euler(0, yaw, 0) * V(0, 4.92f, 1.21f), yaw);
+            var pear = V(-x, Height - 1.5f, HalfZ + 4.2f);
+            _kit.Place("PearTrunk", pear);
+            _kit.Place("PearCrown", pear);
+            _kit.Place("Cypress", pear + V(-3, 0, -1), 0, 1.34f);
+            _kit.Place("Cypress", pear + V(3, 0, -1));
+            // 两米栏杆和石边件的原点在右端，负 X 方向拼接。
+            for (int i = 0; i <= 3; i++)
+            {
+                var post = V(x + 3 - i*2, Height + 0.1f, HalfZ + 1.2f);
+                _kit.Place("RailPost", post);
+                if (i == 3) break;
+                _kit.Place("Rail_2m", post);
+                _kit.Place("LowWall_2m", post - Vector3.up * 0.32f);
+            }
         }
 
         private void Grove(Vector3 at, float yaw, float half)
@@ -435,7 +510,7 @@ namespace Shards.Game.Rooms
                 _mesh.Crown(Sage, V(x, Height-5, -21), V(13, Range(7, 14), 10), 9);
             for (float x = -half; x < half; x += Range(2.6f, 5.4f))
             {
-                if (yaw == 180 && Mathf.Abs(x+half*0.53f) < 3.4f) continue;
+                if (yaw == 180 && Mathf.Abs(Mathf.Abs(x)-half*0.53f) < 4.4f) continue;
                 float h = Height+Range(-0.5f, 2.4f);
                 if (Range(0,1) < 0.32f)
                 {
@@ -448,51 +523,6 @@ namespace Shards.Game.Rooms
                     _mesh.Crown(i == 4 ? Bud : Leaf, V(x+Range(-1.55f,1.55f), h+Range(0,1.45f), -2.34f),
                         V(Range(1,1.78f), Range(0.88f,1.36f), 1.23f));
             }
-        }
-
-        private void GardenPavilion()
-        {
-            for (int i = -1; i <= 1; i++)
-            {
-                Box(Cedar, i*2.4f, 0, 0, 0.24f, 3.5f, 0.24f);
-                for (int j = 0; j < 4; j++)
-                    _mesh.Crown(j%2 == 0 ? Cream : Straw, V(i*2.4f+Range(-0.88f,0.88f), Range(0.63f,1.35f), -0.42f), V(0.24f, 0.47f, 0.24f));
-            }
-            Box(Bark, 0, 1.7f, 0, 6.2f, 0.27f, 0.54f);
-            for (int i = 0; i < 4; i++)
-                Box(Tile, 0, 1.97f+i*0.38f, 0, 7-i*0.67f, 0.4f, 3.4f-i*0.87f);
-            Box(Cedar, 0, 3.41f, 0, 5.2f, 0.25f, 0.36f);
-        }
-
-        private void Farmhouse()
-        {
-            Box(Cream, 0, -0.25f, 0, 5.45f, 4.5f, 4);
-            Box(Bark, 0, 1.64f, -2, 5.6f, 0.24f, 0.25f);
-            Box(Cedar, 1.74f, 2.25f, 0, 0.6f, 3, 0.7f);
-            Box(Bark, 1.74f, 3.76f, 0, 0.74f, 0.23f, 0.83f);
-            for (int s = -1; s <= 1; s += 2)
-            {
-                _mesh.Box(Clay, V(0, 2.46f, s*1.2f), V(6.32f, 0.34f, 2.83f), Quaternion.Euler(s*28f, 0, 0));
-                Box(Tile, s*1.27f, 0.88f, -2, 0.84f, 1.13f, 0.12f);
-                Box(Cedar, s*1.27f, 0.35f, -2, 1.13f, 0.15f, 0.3f);
-            }
-        }
-
-        private void Mill()
-        {
-            Box(Cream, 0, 0.88f, 0, 3.6f, 8, 3.6f);
-            Box(Bark, 0, 4.77f, 0, 4.2f, 0.36f, 4.2f);
-            _mesh.Crown(Clay, V(0, 5, 0), V(3.1f, 2.4f, 3.1f), 8);
-            var hub = V(0, 3.6f, -2.62f);
-            for (int i = 0; i < 4; i++)
-            {
-                var rotation = Quaternion.Euler(0, 0, i*90+32);
-                _mesh.Box(Bark, hub+rotation*V(0, 2.18f, 0), V(0.2f, 4.4f, 0.2f), rotation);
-                _mesh.Box(Straw, hub+rotation*V(0.51f, 2.9f, 0), V(0.89f, 2.94f, 0.14f), rotation);
-                for (int j = 0; j <= 4; j++)
-                    _mesh.Box(Cedar, hub+rotation*V(0.51f, 1.46f+j*0.71f, -0.1f), V(1.03f, 0.08f, 0.09f), rotation);
-            }
-            _mesh.Crown(Bark, hub, V(0.52f,0.52f,0.52f));
         }
     }
 }

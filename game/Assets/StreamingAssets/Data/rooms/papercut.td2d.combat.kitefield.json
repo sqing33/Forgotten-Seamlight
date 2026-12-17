@@ -1,0 +1,52 @@
+{
+  "id": "papercut.td2d.combat.kitefield",
+  "description": "纸鸢畑:南场一张大纸,北场被走廊墙分成西北、东北两张纸,纸门错开;比一屏大,镜头跟随。",
+  "world": "world.papercut",
+  "viewMode": "topDown2D",
+  "function": "combat",
+  "arena": { "size": [42, 28], "wallHeight": 6 },
+  "walls": [
+    { "center": [-17, 2], "size": [8, 0.4], "height": 2.4 },
+    { "center": [-6.2, 2], "size": [8.4, 0.4], "height": 2.4 },
+    { "center": [6.2, 2], "size": [8.4, 0.4], "height": 2.4 },
+    { "center": [17, 2], "size": [8, 0.4], "height": 2.4 },
+    { "center": [-2, 4], "size": [0.4, 4], "height": 2.4 },
+    { "center": [-2, 11.3], "size": [0.4, 5.4], "height": 2.4 },
+    { "center": [2, 3], "size": [0.4, 2], "height": 2.4 },
+    { "center": [2, 10.3], "size": [0.4, 7.4], "height": 2.4 }
+  ],
+  "cover": [
+    { "center": [-14, -8], "size": [3, 1.4], "height": 2.2 },
+    { "center": [-6, -4], "size": [1.8, 1.8], "height": 2.4 },
+    { "center": [6, -9], "size": [4, 1.2], "height": 2.2 },
+    { "center": [14, -3], "size": [2, 2], "height": 2.6 },
+    { "center": [2.5, -11], "size": [2.4, 2.4], "height": 2.2 },
+    { "center": [-16, 8], "size": [2.4, 2.4], "height": 2.2 },
+    { "center": [-8, 11], "size": [3, 1.2], "height": 2.4 },
+    { "center": [8, 7], "size": [2.4, 2.4], "height": 2.2 },
+    { "center": [17, 10], "size": [3, 1.2], "height": 2.4 },
+    { "center": [12, 4.5], "size": [1.8, 1.8], "height": 2.2 },
+    { "center": [14, 10], "size": [1.6, 1.6], "height": 2.6 }
+  ],
+  "playerSpawn": { "position": [-16, 0, -10], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [-16, 0, -2], "tags": ["ground"] },
+    { "position": [-8, 0, -11], "tags": ["ground"] },
+    { "position": [0, 0, -6], "tags": ["ground"] },
+    { "position": [10, 0, -10], "tags": ["ground"] },
+    { "position": [-14, 0, 6], "tags": ["ground"] },
+    { "position": [-6, 0, 9.5], "tags": ["ground"] },
+    { "position": [-18, 0, 12], "tags": ["ground"] },
+    { "position": [10, 0, 10], "tags": ["ground"] },
+    { "position": [16, 0, 6], "tags": ["ground"] },
+    { "position": [0, 0, 11.5], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [-14, -14] },
+    { "role": "exit", "position": [-12, 14] },
+    { "role": "exit", "position": [12, 14] },
+    { "role": "exit", "position": [21, -4] }
+  ],
+  "props": {},
+  "rewardSpot": [2, 0, -2]
+}

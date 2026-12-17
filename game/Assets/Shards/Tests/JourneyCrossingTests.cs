@@ -189,6 +189,37 @@ namespace Shards.Tests
 
         private static HashSet<string> Strings(JToken array) => new HashSet<string>(array.Select(t => (string)t));
 
+        [UnityTest, Timeout(360000)]
+        public IEnumerator FocusLost_InInkRoom_ShowsInkRuleOnPauseAndDetails()
+        {
+            yield return StartSession(_userData);
+            _game.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "crossing", "-shardsPilotDir", "unused",
+                "-shardsGod", "-shardsTimeout", "3600" });
+            var pilot = _game.GetComponent<JourneyPilot>();
+            yield return WaitUntil(() => _game.Journey.Run?.CurrentRoom?.RoomIndex == 10 && _game.Journey.InControl,
+                150000, "未进入第 10 房。", pump: true);
+            Assert.That(_game.Journey.Run.CurrentRoom.WorldId, Is.EqualTo("world.ink"));
+            Assert.That(_game.Ui.IsModalOpen, Is.False);
+            pilot.enabled = false;
+            BindTestDevices();
+            _game.SendMessage("OnApplicationFocus", false);
+            yield return WaitFrames(2);
+            Assert.That(_game.TimeControl.IsPaused, Is.True);
+            var pause = _game.Ui.TopModal.Root;
+            var title = pause.Q<Label>("pause-world");
+            var rule = pause.Q<Label>("pause-rule");
+            Assert.That(title.worldBound.width, Is.GreaterThan(0f));
+            Assert.That(rule.worldBound.height, Is.GreaterThan(0f));
+            Assert.That(title.text, Does.Contain("水墨").And.Contain("墨势").And.Not.Contain("田园"));
+            Assert.That(rule.text, Is.EqualTo(_game.Ui.Text.Format("world.ink.rule.desc")));
+            yield return Click(pause.Q<Button>("pause-rules"));
+            var details = string.Join("\n", _game.Ui.TopModal.Root.Query<Label>().ToList().Select(l => l.text));
+            Assert.That(details, Does.Contain(title.text).And.Contain(rule.text).And.Not.Contain("风场").And.Not.Contain("⟦"));
+            yield return Click(_game.Ui.TopModal.Root.Q<Button>("back"));
+            yield return Click(pause.Q<Button>("pause-resume"));
+            Assert.That(_game.TimeControl.IsPaused, Is.False);
+        }
+
         [UnityTest, Timeout(3600000)]
         public IEnumerator Crossing_StopSaveExit_NewSessionResume_CompletesAndSettlesOnce()
         {
@@ -290,6 +321,32 @@ namespace Shards.Tests
             yield return Click(_game.Ui.TopModal.Root.Q<Button>("archive-close"));
             yield return WaitFrames(2);
             Assert.That(_game.Ui.IsModalOpen, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator DisposeWithOpenPause_DetachesMenuSoundsBeforeClosingModals()
+        {
+            yield return StartSession(_userData);
+            yield return Click(_game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-crossing"));
+            yield return WaitUntil(() => _game.Journey.InControl, 6000, "未取得控制权。");
+            var sources = _game.Audio.GetComponentsInChildren<AudioSource>()
+                .Where(source => source.name.StartsWith("Sfx ")).ToArray();
+            void ResetSounds()
+            {
+                _game.Audio.StopAllSfx();
+                foreach (var source in sources) source.clip = null;
+            }
+
+            ResetSounds();
+            _game.SendMessage("OnApplicationFocus", false);
+            Assert.That(_game.Ui.IsModalOpen, Is.True);
+            Assert.That(sources.Count(source => source.clip?.name == "click_004"), Is.EqualTo(1));
+            // 跨帧排除同帧点击去重。保持音源可用，确保即使没有引擎告警也能检出多余播放。
+            yield return null;
+            ResetSounds();
+            _game.Journey.Dispose();
+            Assert.That(_game.Ui.IsModalOpen, Is.False);
+            Assert.That(sources.Any(source => source.clip != null), Is.False, "销毁时关页不应请求点击音。");
         }
 
         [UnityTest, Timeout(600000)]

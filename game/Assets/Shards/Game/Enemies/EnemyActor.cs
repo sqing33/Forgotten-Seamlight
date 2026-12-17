@@ -67,6 +67,7 @@ namespace Shards.Game.Enemies
         private EnemyWarning _warning;
         private EnemySilhouette _silhouette;
         private EnemyNavigator _navigator;
+        private BossVisual _bossVisual;
         private Vector3 _attackPlanarDirection;
         private Vector3 _attackAimDirection;
         private float _gapRemaining;
@@ -164,6 +165,7 @@ namespace Shards.Game.Enemies
             _subscriptions = new EffectScope(this, context.World.Bus);
             _subscriptions.Subscribe<AttackPhaseChangedEvent>(OnAttackPhaseChanged);
             InitializeTraits(stats, packId, summoner);
+            if (IsBoss) _bossVisual = GetComponentInChildren<BossVisual>();
             InitializeInk();
             Actor.AimSource = ProvideAim;
             Actor.Damaged += OnDamaged;
@@ -198,6 +200,7 @@ namespace Shards.Game.Enemies
 
             TickBehaviour(deltaTime);
             _ink?.Pose(this);
+            _bossVisual?.Pose(this, _transitionRemaining);
         }
 
         private void TickBehaviour(float deltaTime)
@@ -690,7 +693,8 @@ namespace Shards.Game.Enemies
             HealthChanged?.Invoke(this, HealthFraction);
             if (_silhouette.BodyRenderer != null)
             {
-                _silhouette.BodyRenderer.SetPropertyBlock(_flash);
+                if (_bossVisual != null) _bossVisual.SetFlash(true);
+                else _silhouette.BodyRenderer.SetPropertyBlock(_flash);
                 _flashUntil = Time.time + _context.Config.HitFlash;
             }
         }
@@ -714,6 +718,8 @@ namespace Shards.Game.Enemies
                 _silhouette.BodyCollider.enabled = false;
             }
 
+            _bossVisual?.HideBoundary();
+            if (IsBoss) _ink?.Pose(this);
             _deathPosition = transform.position;
             _deathRotation = transform.rotation;
             _deathTimer = 0f;
@@ -763,7 +769,8 @@ namespace Shards.Game.Enemies
                 _flashUntil = 0f;
                 if (_silhouette.BodyRenderer != null)
                 {
-                    if (_ink != null) _ink.RestoreInk();
+                    if (_bossVisual != null) _bossVisual.SetFlash(false);
+                    else if (_ink != null) _ink.RestoreInk();
                     else _silhouette.BodyRenderer.SetPropertyBlock(null);
                 }
             }

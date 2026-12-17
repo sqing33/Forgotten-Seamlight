@@ -1,10 +1,12 @@
+using System;
+using System.Collections.Generic;
 using Shards.Core.Enemies;
 using Shards.Game.Rendering.Style;
 using UnityEngine;
 
 namespace Shards.Game.Enemies
 {
-    /// <summary>一个敌人在场景里的轮廓:用基础几何体拼出来的身体与随身部件(design.md D11)。</summary>
+    /// <summary>一个敌人在场景里的轮廓:判定身体与可见部件(design.md D11)。</summary>
     public readonly struct EnemySilhouette
     {
         public EnemySilhouette(Collider bodyCollider, Renderer bodyRenderer, Color bodyColor, Vector3 center)
@@ -41,19 +43,32 @@ namespace Shards.Game.Enemies
         private static readonly Color ShooterMetal = new Color(0.72f, 0.76f, 0.82f);
         private static readonly Color GenericBody = new Color(0.45f, 0.30f, 0.36f);
 
+        private static readonly Dictionary<string, Func<Transform, EnemySilhouette>> _customBuilders =
+            new Dictionary<string, Func<Transform, EnemySilhouette>>(System.StringComparer.Ordinal);
+
+        /// <summary>各画风世界的剪影注册钩子:注册后 Build 优先用它生成该 id 的轮廓。</summary>
+        public static void RegisterCustomBuilder(string enemyId, Func<Transform, EnemySilhouette> builder)
+        {
+            _customBuilders[enemyId] = builder;
+        }
+
         /// <summary>按敌人 id 拼出轮廓;未知的敌人给一个普通的胶囊,尺寸按生命粗略放大。</summary>
         public static EnemySilhouette Build(EnemyDef def, Transform parent, bool elite = false)
         {
             if (elite) Crown(parent);
+            if (_customBuilders.TryGetValue(def.Id, out var customBuilder))
+            {
+                return customBuilder(parent);
+            }
             switch (def.Id)
             {
                 case "enemy.ink_shadow":
                     return Body(parent, PrimitiveType.Capsule, Vector3.up * 0.9f, new Vector3(0.84f, 0.9f, 0.84f));
                 case "enemy.boss.ink_tide":
-                    return Body(parent, PrimitiveType.Capsule, Vector3.up * 1.55f, new Vector3(1.65f, 1.55f, 1.65f), StyleSlot.BossBody);
+                    return BossVisual.Build(parent, "Inktide", 1.55f, 0.825f, 0.62f);
                 case "enemy.charger": return Charger(parent);
                 case "enemy.fluff": return Fluff(parent);
-                case "enemy.boss.scarecrow": return Scarecrow(parent);
+                case "enemy.boss.scarecrow": return BossVisual.Build(parent, "RiftHarvester", 1.6f, 0.71f, 0.74f);
                 case "enemy.chaser":
                     return BuildChaser(parent);
 

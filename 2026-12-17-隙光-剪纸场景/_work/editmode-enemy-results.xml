@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="30" result="Passed" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:31Z" duration="5.2091554">
+  <test-suite type="TestSuite" id="1000" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="665" result="Passed" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:31Z" duration="5.209155" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1645" name="Shards.Core.Tests.dll" fullname="C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-b5946a93/game/Library/ScriptAssemblies/Shards.Core.Tests.dll" runstate="Runnable" testcasecount="590" result="Passed" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:31Z" duration="5.202683" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21464" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1646" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="590" result="Passed" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:31Z" duration="5.200944" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1647" name="Core" fullname="Shards.Core" runstate="Runnable" testcasecount="590" result="Passed" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:31Z" duration="5.199027" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1648" name="Tests" fullname="Shards.Core.Tests" runstate="Runnable" testcasecount="590" result="Passed" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:31Z" duration="5.194018" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1655" name="Enemies" fullname="Shards.Core.Tests.Enemies" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:31Z" duration="5.191347" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1194" name="EnemyDataTests" fullname="Shards.Core.Tests.Enemies.EnemyDataTests" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:31Z" duration="5.190710" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1218" name="Boss召唤的敌人必须存在且不能是Boss" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.Boss召唤的敌人必须存在且不能是Boss" methodname="Boss召唤的敌人必须存在且不能是Boss" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1900130260" result="Passed" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:26Z" duration="0.227631" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1215" name="Boss裂隙稻草人有两个阶段_多种带预警的攻击_其中包含不可弹反的攻击" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.Boss裂隙稻草人有两个阶段_多种带预警的攻击_其中包含不可弹反的攻击" methodname="Boss裂隙稻草人有两个阶段_多种带预警的攻击_其中包含不可弹反的攻击" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="281484204" result="Passed" start-time="2026-12-16 21:11:26Z" end-time="2026-12-16 21:11:27Z" duration="0.077531" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1198" name="Boss阶段把预警缩短到下限以下时被启动校验拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.Boss阶段把预警缩短到下限以下时被启动校验拒绝" methodname="Boss阶段把预警缩短到下限以下时被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1800705742" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.081594" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1217" name="不符合Boss战要求的Boss数据被启动校验拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.不符合Boss战要求的Boss数据被启动校验拒绝" methodname="不符合Boss战要求的Boss数据被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="2128583604" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.449104" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1223" name="取值不合规的敌人定义被启动校验拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.取值不合规的敌人定义被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.390342" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1219" name="取值不合规的敌人定义被启动校验拒绝(&quot;health&quot;,0.0d,&quot;health&quot;)" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.取值不合规的敌人定义被启动校验拒绝(&quot;health&quot;,0.0d,&quot;health&quot;)" methodname="取值不合规的敌人定义被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="2115050265" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.094967" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1220" name="取值不合规的敌人定义被启动校验拒绝(&quot;cost&quot;,0.0d,&quot;cost&quot;)" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.取值不合规的敌人定义被启动校验拒绝(&quot;cost&quot;,0.0d,&quot;cost&quot;)" methodname="取值不合规的敌人定义被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="980708083" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.081979" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1221" name="取值不合规的敌人定义被启动校验拒绝(&quot;spawnWeight&quot;,-1.0d,&quot;spawnWeight&quot;)" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.取值不合规的敌人定义被启动校验拒绝(&quot;spawnWeight&quot;,-1.0d,&quot;spawnWeight&quot;)" methodname="取值不合规的敌人定义被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1744437607" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.097875" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1222" name="取值不合规的敌人定义被启动校验拒绝(&quot;maxPerRoom&quot;,-1.0d,&quot;maxPerRoom&quot;)" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.取值不合规的敌人定义被启动校验拒绝(&quot;maxPerRoom&quot;,-1.0d,&quot;maxPerRoom&quot;)" methodname="取值不合规的敌人定义被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1290304424" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.113208" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1211" name="场景_分裂词缀" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.场景_分裂词缀" methodname="场景_分裂词缀" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="12122340" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.002137" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1204" name="场景_原生敌人只在本世界出现" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.场景_原生敌人只在本世界出现" methodname="场景_原生敌人只在本世界出现" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="871124172" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.000273" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1212" name="场景_爆裂词缀_数据侧" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.场景_爆裂词缀_数据侧" methodname="场景_爆裂词缀_数据侧" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="291442827" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.000363" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1208" name="场景_背后弱点" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.场景_背后弱点" methodname="场景_背后弱点" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1625337380" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.002017" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1216" name="场景_进入第二阶段_阶段分界由生命比例决定" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.场景_进入第二阶段_阶段分界由生命比例决定" methodname="场景_进入第二阶段_阶段分界由生命比例决定" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="583488836" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.000157" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1205" name="场景_通用敌人跨世界出现" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.场景_通用敌人跨世界出现" methodname="场景_通用敌人跨世界出现" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1479645302" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.000439" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1213" name="护盾词缀的护盾量按生命上限的比例计算" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.护盾词缀的护盾量按生命上限的比例计算" methodname="护盾词缀的护盾量按生命上限的比例计算" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1776912075" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.000121" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1203" name="敌人与词缀的名称和说明都是简体中文文本_说明里的数字来自数据" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.敌人与词缀的名称和说明都是简体中文文本_说明里的数字来自数据" methodname="敌人与词缀的名称和说明都是简体中文文本_说明里的数字来自数据" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1070059699" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:27Z" duration="0.002637" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1224" name="敌人的出现范围_精英版本_成群提示和弱点不合规时被启动校验拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.敌人的出现范围_精英版本_成群提示和弱点不合规时被启动校验拒绝" methodname="敌人的出现范围_精英版本_成群提示和弱点不合规时被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1115262796" result="Passed" start-time="2026-12-16 21:11:27Z" end-time="2026-12-16 21:11:29Z" duration="1.095894" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1210" name="敌人的实际数值叠加动态难度的生命与伤害倍率" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.敌人的实际数值叠加动态难度的生命与伤害倍率" methodname="敌人的实际数值叠加动态难度的生命与伤害倍率" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="866786294" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:29Z" duration="0.000473" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1196" name="数据约束_每一次敌方攻击的预警时长都不低于0点4秒" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.数据约束_每一次敌方攻击的预警时长都不低于0点4秒" methodname="数据约束_每一次敌方攻击的预警时长都不低于0点4秒" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="545836656" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:29Z" duration="0.000922" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1225" name="最低预算买不起精英房间的必备内容时被启动校验拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.最低预算买不起精英房间的必备内容时被启动校验拒绝" methodname="最低预算买不起精英房间的必备内容时被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="573122674" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:29Z" duration="0.155581" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1195" name="正式数据里有五种敌人_三个词缀和一个Boss" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.正式数据里有五种敌人_三个词缀和一个Boss" methodname="正式数据里有五种敌人_三个词缀和一个Boss" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="743072796" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:29Z" duration="0.000420" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1202" name="每种敌人都有接近或保持距离的参数_带预警的攻击和出招后的间隙" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.每种敌人都有接近或保持距离的参数_带预警的攻击和出招后的间隙" methodname="每种敌人都有接近或保持距离的参数_带预警的攻击和出招后的间隙" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1714271733" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:29Z" duration="0.000560" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1201" name="没有预警或出招后没有间隙的攻击被启动校验拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.没有预警或出招后没有间隙的攻击被启动校验拒绝" methodname="没有预警或出招后没有间隙的攻击被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="742059963" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:29Z" duration="0.499889" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1206" name="第一阶段的四种敌人在三个第一阶段档位下都能出现_Boss只在田园的越肩档位" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.第一阶段的四种敌人在三个第一阶段档位下都能出现_Boss只在田园的越肩档位" methodname="第一阶段的四种敌人在三个第一阶段档位下都能出现_Boss只在田园的越肩档位" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="954951255" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:29Z" duration="0.000724" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1209" name="精英是普通敌人的强化版本_体型更大_生命和韧性更高_硬直后有免疫时间" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.精英是普通敌人的强化版本_体型更大_生命和韧性更高_硬直后有免疫时间" methodname="精英是普通敌人的强化版本_体型更大_生命和韧性更高_硬直后有免疫时间" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="923725464" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:29Z" duration="0.000947" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1207" name="絮团成群出现_生命很低_受风影响更大" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.絮团成群出现_生命很低_受风影响更大" methodname="絮团成群出现_生命很低_受风影响更大" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="386697274" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:29Z" duration="0.000281" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1214" name="词缀缺少行为类要读的数值或取值不合规时被启动校验拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.词缀缺少行为类要读的数值或取值不合规时被启动校验拒绝" methodname="词缀缺少行为类要读的数值或取值不合规时被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="256174511" result="Passed" start-time="2026-12-16 21:11:29Z" end-time="2026-12-16 21:11:31Z" duration="1.360284" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1199" name="词缀自带的攻击预警低于下限时被启动校验拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.词缀自带的攻击预警低于下限时被启动校验拒绝" methodname="词缀自带的攻击预警低于下限时被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="748911750" result="Passed" start-time="2026-12-16 21:11:31Z" end-time="2026-12-16 21:11:31Z" duration="0.210827" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1200" name="预警下限本身来自数据表_调高后原本合规的攻击被拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.预警下限本身来自数据表_调高后原本合规的攻击被拒绝" methodname="预警下限本身来自数据表_调高后原本合规的攻击被拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="1266339637" result="Passed" start-time="2026-12-16 21:11:31Z" end-time="2026-12-16 21:11:31Z" duration="0.337569" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1197" name="预警时长低于下限的敌人攻击被启动校验拒绝" fullname="Shards.Core.Tests.Enemies.EnemyDataTests.预警时长低于下限的敌人攻击被启动校验拒绝" methodname="预警时长低于下限的敌人攻击被启动校验拒绝" classname="Shards.Core.Tests.Enemies.EnemyDataTests" runstate="Runnable" seed="354746446" result="Passed" start-time="2026-12-16 21:11:31Z" end-time="2026-12-16 21:11:31Z" duration="0.281118" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

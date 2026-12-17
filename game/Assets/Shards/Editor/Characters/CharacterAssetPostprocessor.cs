@@ -10,6 +10,10 @@ namespace Shards.Editor.Characters
     /// 只处理登记在 <see cref="CharacterPacks"/> 里的目录;设置的内容取自对应的 <see cref="CharacterPackSpec"/>。
     /// 改了这里或说明里影响导入结果的内容之后,把 <see cref="Version"/> 加一,Unity 会重新导入。
     /// </summary>
+    /// <remarks>
+    /// 加了"动画来自另一个模型"的角色之后 <see cref="Version"/> 没有变:骑士的导入结果必须原样保留,已有资产不重新导入;
+    /// 新角色是第一次导入,直接按新逻辑走。
+    /// </remarks>
     public sealed class CharacterAssetPostprocessor : AssetPostprocessor
     {
         private const uint Version = 4;
@@ -51,7 +55,8 @@ namespace Shards.Editor.Characters
             importer.avatarSetup = animated ? ModelImporterAvatarSetup.CreateFromThisModel : ModelImporterAvatarSetup.NoAvatar;
             importer.motionNodeName = string.Empty;
             importer.optimizeGameObjects = false;
-            importer.importAnimation = animated;
+            // 动画来自另一个模型的角色(见 CharacterPackSpec.ClipSourcePath)只导入骨架,剪辑由生成器从那个模型复制过来。
+            importer.importAnimation = animated && !pack.HasExternalClipSource;
             importer.importConstraints = false;
             if (animated)
             {
@@ -70,7 +75,7 @@ namespace Shards.Editor.Characters
         private void OnPreprocessAnimation()
         {
             var pack = CharacterPacks.FindOwner(assetPath);
-            if (pack == null || !pack.IsCharacterModel(assetPath))
+            if (pack == null || !pack.IsCharacterModel(assetPath) || pack.HasExternalClipSource)
             {
                 return;
             }

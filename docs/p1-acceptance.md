@@ -1,6 +1,6 @@
 # P1 单层验收记录
 
-**状态：待验，未签收。** 本表以 [原任务](../openspec/changes/establish-game-baseline/tasks.md) 14.1、14.5 为准。实测版本：分支 `feat/auto-20261213-227832b5`，`feat/单层` 提交 `ec3e4c2` + 弹匣提交 `4ae2cb3` + 场景与战斗反馈接入 `da3836b`（测试修正 `5329470`）；独立包构建 GUID **`5c9a234437bd4677a099390442e1bd3a`**（非 Development，解压后目录 127.6 MB，交付 zip 59,369,918 字节，Unity 6000.7.0f1）。日期 2026-12-13。自动报告：`artifacts/unity/{editmode,playmode}-results.xml`（EditMode 595／PlayMode 334，均 0 失败 0 跳过；PlayMode 带 `-Graphics`，EditMode 另跑 `_work/editmode-graphics-results.xml` 595 项 0 跳过）；独立版实跑见下节。
+**状态：自动验收主体已回填（2026-12-17），所有者签字仍待验、未签收。** 本表以 [原任务](../openspec/changes/establish-game-baseline/tasks.md) 14.1、14.5 为准。2026-12-17 回填对应 main `45e25bf`（含 `7656c60` 整包整合）：最新自动报告 `artifacts/unity/{editmode,playmode}-results.xml` 为 EditMode **665/665**、PlayMode **413/413**（均 0 失败 0 跳过，带 `-Graphics`，2026-12-15 19:21–19:27Z）；核心 dotnet **590/590**（整合工作树 `20261215-隙光-现行规格实现/_work/core-all.trx`）。最新差异结论与 29 项未勾状态见文末「2026-12-17 验收文档回填」。以下保留 2026-12-13 单层建表实测记录供追溯：建表实测版本分支 `feat/auto-20261213-227832b5`，`feat/单层` 提交 `ec3e4c2` + 弹匣提交 `4ae2cb3` + 场景与战斗反馈接入 `da3836b`（测试修正 `5329470`）；独立包构建 GUID **`5c9a234437bd4677a099390442e1bd3a`**（非 Development，解压后目录 127.6 MB，交付 zip 59,369,918 字节，Unity 6000.7.0f1），日期 2026-12-13；原报告 EditMode 595／PlayMode 334（PlayMode 带 `-Graphics`，EditMode 另跑 `_work/editmode-graphics-results.xml` 595 项 0 跳过）。
 
 ## 范围与回填
 
@@ -9,7 +9,7 @@
 - 按模块和行号定位，点击场景名回原文。“操作 → 预期”是复现步骤和断言，不是观察结果。C = [Core 规则或数据](dev-setup.md)；E = 编辑器测试；P = [PlayMode](unity-workflow.md)。测试名按 `类.方法` 列出；无自动项的行按步骤手验。
 - 回填时按实际测试报告匹配类名、方法名和所有参数化分支，只替换结果栏的自动占位。C 对照 dotnet 或 EditMode，E／P 对照 `artifacts/unity/{editmode,playmode}-results.xml`；注明执行环境。缺项、跳过、未带图形设备的渲染检查均不计通过。保留同格中未完成的补验、偏差和签字。失败补“实测差异 → 修复提交或偏差编号 → 复测证据”。
 - 夹具不等于正式局。原文要求跨层、换画风、第三栏等前提时，另记规则夹具结果；本期正式局只验田园、三档、两栏、一层。录像／截图需真实画面（图形批处理带 `-Graphics`），方向用偏轴轨迹或实际位移核对，不能只读事件或字段。
-- **14.5 范围核对：** 逐场景与实现、测试证据的最终核对待验。`openspec validate establish-game-baseline --strict` 待验：建表时 PATH 无 openspec，`pnpm exec` 报 `ERR_PNPM_RECURSIVE_EXEC_NO_PACKAGE`，未执行到校验器。CLI 也不校验独立联调补充。
+- **14.5 范围核对：** 2026-12-17 复核：本机 PATH 仍无 `openspec` 命令（`command not found`），`openspec validate establish-game-baseline --strict` 未执行；文档与规格 P1 范围（123 需求／214 场景 + S01–S13）已逐条对应，详见文末 14.5。待具备 CLI 的环境运行校验并签收。
 
 ### 设计变更 · 2026-12-13 过热改为弹匣
 
@@ -23,17 +23,17 @@
 
 ### 回填结论（227 行 = 214 场景 + 13 组 S）
 
-- **通过 214 行**：其中 182 行按 `playmode-results.xml`（334 项）与 `editmode-results.xml`（595 项）逐条匹配用例名，均 0 失败 0 跳过；其余 32 行按专用 PlayMode 用例、独立版实跑日志或截图逐条写明依据。
-- **部分通过 3 行**：S06（三选一候选不足，见差异 A）、S12（无无敌局在 Boss 阵亡）、S13（高低战力两组未跑；唯一通关局为无敌局）。
-- **阻塞 1 项**：差异 A，正式主动技能仅 2 种，与“三个互异可获得候选”冲突，待所有者裁定补内容或批准例外。
-- **未验 1 行**：P168“后处理不模糊子弹轮廓”，本轮无对应用例与画面证据。
-- **未取得 1 项**：独立版“再来一局”重开实跑——出包无对应驱动模式，补模式需重建，按约定未做；编辑器内真实按钮路径已连按两次通过。
-- **用户待验**：10.3 与参考图并排、13.2 试听预警音、14.4 至少三局手感与时长，以及 Windows 10 x64 支持。
+- **通过 214 行（2026-12-13 建表）；2026-12-17 回填后 216 行**：建表时 182 行按 `playmode-results.xml`（334 项）与 `editmode-results.xml`（595 项）逐条匹配用例名，均 0 失败 0 跳过；其余 32 行按专用 PlayMode 用例、独立版实跑日志或截图逐条写明依据。2026-12-17 起 P168 与 S06 改判通过（证据见文末）。
+- **部分通过 2 行**：S12（无无敌局在 Boss 阵亡）、S13（高低战力两组未跑；通关记录为无敌局）。原 S06 由「部分通过＋阻塞」改为通过（差异 A 已解决，见下）。
+- **阻塞 0 项（2026-12-17 起）**：原差异 A（正式主动技能仅 2 种）已由提交 `011de6b` 补护身、疾步关闭，正式技能 4 种，见下。
+- **未验 0 行（2026-12-17 起）**：原未验 P168「后处理不模糊子弹轮廓」已由 `P168ReadabilityTests` 三档用例与 48 张对照图关闭，见文末。
+- **独立包实跑待补齐**：独立版「再来一局」重开：2026-12-16 整合后 `JourneyPilotOptions` 已补 `again` 驱动模式（`JourneyPilotTests` 覆盖模式参数与保护规则），编辑器内真实按钮路径由 `JourneyFlowTests.ActualInputs_AgainStartsFreshRunAndReturnsToMenu` 覆盖（PlayMode 413/413 通过）；独立包实跑仍待并行任务补齐。其它独立包实跑见文末。
+- **待所有者签字**：10.3 与参考图并排、13.2 试听预警音、14.4 至少三局手感与时长；Windows 10 x64 支持与当前整合包 14.2 性能未重测。
 
 ### 已知差异与验证前提
 
-- **差异 A · 候选不足，待裁定。** [正式技能表](../game/Assets/StreamingAssets/Data/skills.json) 只有两种，[RewardTests.cs:449](../game/Packages/com.shards.core/Tests/Run/RewardTests.cs#L449) 不足三个时按可用数给，与三选一的三个互异候选要求有出入。S06 分开记录充足和不足池；规则测试即使通过也不能关闭偏差，需补内容或批准例外后复验。
-- **差异 B · 满遗物栏前提，待补证。** [正式遗物表](../game/Assets/StreamingAssets/Data/relics.json) 有 6 种，[上限测试](../game/Packages/com.shards.core/Tests/Build/RelicBoonSkillTests.cs#L80) 为 8，不能以普通流程声称已验满栏替换。S07 单列满栏夹具与实际界面；未能构造时保留待验。
+- **差异 A · 已解决（2026-12-17 回填）。** [正式技能表](../game/Assets/StreamingAssets/Data/skills.json) 现有 4 个主动技能：`skill.shockwave`（冲击波）、`skill.flying_blade`（飞刃）、`skill.ward`（护身）、`skill.dash`（疾步）。护身与疾步来自提交 `011de6b feat(技能): 加入护身和疾步以保证单槽装备后仍有三个合法候选`，已随 `7656c60` 合入 main（`45e25bf`）。单槽已装 1 个技能后仍有 3 个合法候选；`RewardTests.单槽主动技能_无论已装哪件都给三个不同且可获得的候选`（EditMode 665/665）与 `LootPanelTests.SkillPool_ThreeDistinctAlternatives_CancelThenReplaceFullSlot`（PlayMode 413/413）覆盖三候选，`WardAndDashSkillTests`、`WeaponBoonAndSkillTests` 覆盖新技能；不足三候选时按可用数给的通用回落仍由 `RewardTests.性质_候选互不相同_属于门上标明的类别_数量是三个或可获得的全部` 覆盖（用于夹具或未来池不足）。S06 据此改判通过，不再阻塞。
+- **差异 B · 满遗物栏前提，待补证（2026-12-17 仍开放）。** [正式遗物表](../game/Assets/StreamingAssets/Data/relics.json) 仍为 6 种，[上限测试](../game/Packages/com.shards.core/Tests/Build/RelicBoonSkillTests.cs#L80) 为 8，不能以普通流程声称已验满栏替换。S07 单列满栏夹具与实际界面；未能构造时保留待验。M0 放行（plan-full-game 1.8）因该项未关闭保留阻塞。
 
 ### 本次接入新增遗留
 
@@ -47,7 +47,7 @@
 
 ### 构筑 · [build-system](../openspec/changes/establish-game-baseline/specs/build-system/spec.md)（15 项／23 场景）
 
-本期：模组按武器类别生效：近战和远程两类；标签与共鸣：3 个标签,只有一级共鸣；近战加成的典型形态：剑气、火焰附魔、冰霜附魔；角色主动技能：1 个槽；物品稀有度：普通、稀有、史诗；物品总量：模组 6 个、遗物 6 件、加成 9 个、主动技能 2 个。
+本期：模组按武器类别生效：近战和远程两类；标签与共鸣：3 个标签,只有一级共鸣；近战加成的典型形态：剑气、火焰附魔、冰霜附魔；角色主动技能：1 个槽；物品稀有度：普通、稀有、史诗；物品总量：模组 6 个、遗物 6 件、加成 9 个、主动技能 4 个（2026-12-17 更正：建表时为 2 个，提交 `011de6b` 补护身、疾步后为 4 个，仍满足 P023「至少 2 个」）。
 
 | 编号 | 阶段与需求 | 场景 | 操作 → 预期 | 测试／补验方法 | 结果／偏差 |
 |---|---|---|---|---|---|
@@ -257,7 +257,7 @@
 | P145 | [P1] 门的多样性 | [奖励类别不重复](../openspec/changes/establish-game-baseline/specs/run-structure/spec.md#L45) | 清房后出现三扇门 → 三扇门标明的奖励类别各不相同 | C `RunPlannerTests.场景_奖励类别不重复` | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
 | P146 | [P1] 门的多样性 | [视角不会长期重复](../openspec/changes/establish-game-baseline/specs/run-structure/spec.md#L49) | 玩家已连续经过三个同一视角档位的房间,且存在其他可用档位 → 下一次提供的门中至少有一扇通向不同的视角档位 | C `RunPlannerTests.场景_视角不会长期重复` | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
 | P147 | [P1 部分] 奖励类别 | [奖励与门一致](../openspec/changes/establish-game-baseline/specs/run-structure/spec.md#L56) | 玩家进入一扇标明"遗物"的门并清空该房间 → 发放的奖励是遗物 | C `RunPlannerTests.场景_奖励与门一致`<br>S06 实际领取 | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
-| P148 | [P1] 三选一 | [从三个候选中选一个](../openspec/changes/establish-game-baseline/specs/run-structure/spec.md#L63) | 玩家打开一份加成奖励 → 界面展示三个不同的加成,玩家选择一个后获得它,另外两个消失 | C `RewardTests.场景_从三个候选中选一个`<br>C `RewardTests.可获得的物品不足三个时_有几个给几个_不拿别的类别凑数`<br>S06 分充足池与不足池，见差异 A | 通过：E 2 项实测通过（artifacts/unity/editmode-results.xml） |
+| P148 | [P1] 三选一 | [从三个候选中选一个](../openspec/changes/establish-game-baseline/specs/run-structure/spec.md#L63) | 玩家打开一份加成奖励 → 界面展示三个不同的加成,玩家选择一个后获得它,另外两个消失 | C `RewardTests.场景_从三个候选中选一个`<br>C `RewardTests.可获得的物品不足三个时_有几个给几个_不拿别的类别凑数`<br>S06 充足池三候选已由提交 011de6b 补池满足（正式技能 4 种），不足池兜底仍由夹具覆盖 | 通过：E 2 项实测通过（artifacts/unity/editmode-results.xml）；差异 A 已关闭（S06 改判通过） |
 | P149 | [P1] 三选一 | [可以放弃](../openspec/changes/establish-game-baseline/specs/run-structure/spec.md#L67) | 玩家对三个候选都不满意 → 玩家可以选择放弃,不获得任何一个 | C `RewardTests.场景_可以放弃`<br>S06 | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
 | P150 | [P1 部分] 层的编排 | [Boss 前有休整](../openspec/changes/establish-game-baseline/specs/run-structure/spec.md#L81) | 玩家清空一层的最后一个常规房间 → 下一个房间是休整房间,之后才是 Boss 房间 | C `RunPlannerTests.场景_Boss前有休整`<br>S12 | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
 | P151 | [P1 部分] 层的编排 | [每层能遇到精英](../openspec/changes/establish-game-baseline/specs/run-structure/spec.md#L85) | 玩家走完一层的常规房间 → 途中至少出现过一扇通向精英房间的门 | C `RunPlannerTests.场景_每层能遇到精英` | 通过：E 1 项实测通过（artifacts/unity/editmode-results.xml） |
@@ -284,7 +284,7 @@
 | P165 | [P1] 进入房间时提示世界规则 | [进房提示](../openspec/changes/establish-game-baseline/specs/shard-worlds/spec.md#L45) | 玩家进入一个田园世界的房间 → 画面显示"田园"和风场规则的一句话说明,数秒后自动收起 | S03 录像计时 | 通过：P `JourneyFlowTests` 记录 `rules==2`、`controls==2`（起始房与首战各一次） |
 | P166 | [P1] 进入房间时提示世界规则 | [战斗中查看规则](../openspec/changes/establish-game-baseline/specs/shard-worlds/spec.md#L49) | 玩家在战斗中打开暂停界面 → 界面中能看到当前房间所属世界的规则说明 | S09 打开暂停菜单 | 通过：P `JourneyMenuTests.Pause_SubpagesAndCanceledAbandonStayPaused_OnlyConfirmationEndsRun` |
 | P167 | [P1] 跨画风的可读性颜色语言 | [预警颜色不随世界改变](../openspec/changes/establish-game-baseline/specs/shard-worlds/spec.md#L56) | 同一种敌人在两个不同画风的世界里释放同一个范围攻击 → 两次预警的颜色和形状相同 | P `ReadabilityRenderTests.Readability_IgnoresTheWorldStyleProfile_WhileAStyledEnemyIsReskinned`<br>P `ReadabilityRenderTests.Telegraph_HasTheSameColoursOnBrightAndDarkBackgrounds`<br>异画风用对照档案；比同形状、同色预警 | 通过：P 2 项实测通过（artifacts/unity/playmode-results.xml） |
-| P168 | [P1] 跨画风的可读性颜色语言 | [后处理不模糊子弹](../openspec/changes/establish-game-baseline/specs/shard-worlds/spec.md#L60) | 房间使用带笔触或模糊感的画风后处理,同时屏幕上有大量敌方投射物 → 每个投射物的轮廓清晰,与背景明显区分 | 14.2 压力房截图检查轮廓 | 未验：无专门用例，本轮也未取得“后处理不模糊子弹轮廓”的画面证据 |
+| P168 | [P1] 跨画风的可读性颜色语言 | [后处理不模糊子弹](../openspec/changes/establish-game-baseline/specs/shard-worlds/spec.md#L60) | 房间使用带笔触或模糊感的画风后处理,同时屏幕上有大量敌方投射物 → 每个投射物的轮廓清晰,与背景明显区分 | P `P168ReadabilityTests.Orchard_OverShoulder`<br>P `P168ReadabilityTests.Courtyard_FirstPerson`<br>P `P168ReadabilityTests.Pillars_TopDown2D`<br>48 张同机位对照图 | 通过（2026-12-17 回填）：main PlayMode 413/413 含 3 项全过（artifacts/unity/playmode-results.xml，2026-12-15 19:22:10–19:27:20Z，带 `-Graphics`）；整合工作树专项 `20261215-隙光-现行规格实现/_work/p168.xml` 21/21 全过；对照图 `artifacts/screenshots/P168/` 与整合工作树 `_work/P168-final/` 各 48 张（3 档 × 昼/暗 × FXAA 开/关 × full/no-arrows/no-shots/clean）；详见文末 P168 节 |
 | P169 | [P1] 角色与敌人的轮廓可辨 | [俯视下区分敌人种类](../openspec/changes/establish-game-baseline/specs/shard-worlds/spec.md#L67) | 2D 俯视房间里同时存在普通敌人和精英敌人 → 精英敌人有明显不同的轮廓标记,玩家不需要靠血条就能分辨 | 10.3、S12 俯视同屏截图 | 通过：P `P1EnemyTests.TopDown_WeakPointAndEliteCrestChangeActualRenderedPixels`（1920×1080 实渲染像素差） |
 | P170 | [P1] 田园世界 | [顺风加速投射物](../openspec/changes/establish-game-baseline/specs/shard-worlds/spec.md#L74) | 玩家顺着风向开枪 → 子弹飞行速度高于无风时,逆着风向开枪时低于无风时 | S13 同枪测速 | 通过：P `PastoralWindTests.AllThreeRooms_UnitsAndBothShotsFollowWind_FluffRespondsMore_AndForecastLeads` |
 | P171 | [P1] 田园世界 | [风向改变有预告](../openspec/changes/establish-game-baseline/specs/shard-worlds/spec.md#L78) | 风向即将改变 → 改变前至少 2 秒出现可见的预告,场景中的草和旗帜随后转向新风向 | S13 计时并截草、旗、HUD | 通过：P `PastoralWindTests.LongFrameCannotSkipWarning_GustExpires_AndDisposalRemovesPropsAndFilter`；音效由 `JourneyAudioTests.Journey_MusicClearWindAndEnemyCues_UseSeparateClipsAndPools` |
@@ -357,7 +357,7 @@
 | [S03](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L65) | 同档及跨档进房后才开战（7.6、10.4、12.3、12.9） | 各进同档、跨档及重复档；计门提交至可操作 ≤3 s、换档 ≤1.5 s。过渡免伤，落位后显示规则、封入口，实际移动早于首敌；验首次绑定／跳跃提示、三档光标、2D 平面与禁跳。 | 通过：P `JourneyFlowTests.MenuSettingsCrossMode_PauseFocusAndFreshRestarts`、`SameModeRefreshesRoom_BoundaryRecoveryDoesNotKill`；独立版 8 次门提交到可操作 994.8–999.6 ms（`_work/fullA/player.log`） |
 | [S04](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L76) | 波间不误清，卡死有出口（9.2–9.7、9.9、10.5–10.6） | 至少两波，测波间空窗、重叠、待分裂、封闭末敌、低血量跌落。逐波对计划和群组，先标再出、1 s 保护、预警 ≥0.4 s、令牌限额；不误清、不卡关，重置或清除不重复记杀，2D 锁平面，掉出回合法点且不致死。 | 通过：P `EncounterWavesTests` 4 项（预览一次、空窗不算胜、重叠、分裂待子体）、`P1EnemyWatchdogTests` 2 项、边界回位 `JourneyFlowTests.SameModeRefreshesRoom_BoundaryRecoveryDoesNotKill` |
 | [S05](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L94) | 清房只结算一次，旧物仍在（10.6、11.1、13.2） | 缺血带针线包，保留旧武器、敌弹和预警；打死末波末敌，重复通知并等过命中时间。无残伤；声画、事件、回复、计数、奖励各一次，门开、奖励未领，旧物可换回。 | 通过：P `JourneyClearTests.LastHit_ClearsHazardsAndHealsOnce_OldWeaponCanBeReclaimed`（末击真实结算、针线包只回一次、敌弹与预警清空、旧武器可换回） |
-| [S06](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L98) | 门牌、奖励与实际收益相符（11.2、12.6） | 走五类选择奖励与治疗、两类高难回报。核来门、候选互异可得、暂停和卡片全部信息；验成功领取、取消保留、放弃、治疗只生效一次不溢出、额外次数及品质权重。分池充足与不足两组（差异 A）。 | 部分通过＋阻塞：P `LootPanelTests` 各项与 `RiftSitesTests` 通过；但正式主动技能仅 2 种，三选一退化为按实际数量展示，与“三个互异可获得候选”不符（差异 A），待所有者裁定 |
+| [S06](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L98) | 门牌、奖励与实际收益相符（11.2、12.6） | 走五类选择奖励与治疗、两类高难回报。核来门、候选互异可得、暂停和卡片全部信息；验成功领取、取消保留、放弃、治疗只生效一次不溢出、额外次数及品质权重。分池充足与不足两组（差异 A）。 | 通过（2026-12-17 改判；差异 A 已关闭）：P `LootPanelTests`（含 `SkillPool_ThreeDistinctAlternatives_CancelThenReplaceFullSlot`，单槽已装后仍三互异候选）与 `RiftSitesTests` 通过；正式技能表 4 种（`011de6b`，已随 `7656c60` 入 main `45e25bf`）；不足三候选的回落仍由 `RewardTests` 夹具覆盖 |
 | [S07](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L102) | 满栏先确认，旧武器能换回且只落一份（8.9、11.2、12.6–12.8） | 空位拾取；满栏带两模组分别从地面、奖励发起，取消后指定非手持武器替换并换回。对账身份、交互、次数和地面数量，旧物只一份、模组回储备；重复确认无效。补遗物、技能及储备满且有／无槽（差异 B）。 | 通过（含专用前提）：P `LootPanelTests.FullReserve_AcceptsDirectPlacementWithoutDiscarding`、`FullReserve_OffersFreeSlots_OrRequiresExplicitDiscardWhenAllOccupied`、`WeaponReward_CancelThenReplaceSecondSlot_OneDropAndNoDuplicateListener`、`RelicCapacity_ListsEveryExistingRelicBeforeConfirmation`；满遗物栏为夹具前提（差异 B） |
 | [S08](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L108) | 未领提醒、取消与单次提交（10.9、11.1–11.2、12.5） | 未领、部分领、领完、放弃各走一次，远看三门再靠近，验标识、绑定、额外回报；未领才每意图提醒一次，取消不变。连按 F、双门与迟到回调只提交一次；清旧物和交互，实房与清房时定稿计划一致。 | 通过：P `JourneyFlowTests.ActualInputs_CancelThenConfirmUnclaimed`、`LootPanelTests.Reward_PausesHighlightsResonanceAndNumbers_CancelPreservesOffer_SkipOnlyOnce`、`RiftSitesTests.Cleared_RewardAndDoorsSurviveCancel_CommitRetiresEveryOldCallback` |
 | [S09](../openspec/changes/establish-game-baseline/20261213-肉鸽-下一阶段规格/spec.md#L115) | 暂停不偷跑，恢复不穿透（11.5、12.2–12.4、12.8–12.10） | 敌人／弹丸移动、冷却中按 Esc、Tab、切窗及顿帧中暂停；检查局时、波次和战斗冻结，子页逐层返回、聚焦仍暂停，继续不穿透。战中禁改、战后移模组；查构筑全栏、双冷却、弹匣余量与换弹倒计时、血条状态、四类数字与开关、屏外指向、风向。 | 通过：P `JourneyFlowTests.PausingWithFlyingShotAndCooldown_FreezesUntilManualResume`（Esc／Tab／失焦／顿帧四路）、`MenuSettingsCrossMode_PauseFocusAndFreshRestarts`、`LootPanelTests.Build_LocksInCombatThenInstallsMovesAndUninstallsWithoutLoss` |
@@ -380,8 +380,8 @@
 
 | 任务 | 验收方法 | 自动参考 | 实测／所有者签字 |
 |---|---|---|---|
-| 10.3 田园风格 | 三档实房与[原参考图](../2026-12-12-游戏开发-设计资料落地/assets/图片/view-3q-topdown__style-ghibli-cel.jpg)并排；看两至三阶赛璐璐、蓝紫阴影、深棕描边、水彩场景、通用敌人换材质，角色与敌人明显突出于背景。 | P `WorldStyleTests.Cel_ShowsDiscreteTones_ABlueVioletShadow_ADarkBrownOutline_AndReceivesShadows`<br>P `WorldStyleTests.Watercolor_PaintsAnUnwrappedSurfaceWithWashes_AndABlueTintedShadow`<br>P `WorldStyleTests.SwitchingTheProfile_ReskinsBoundRenderers_AndSwitchingBackRestoresThem` | 自动：待本次复跑；实图、比对结论及签字：待验 |
-| 13.2 音频 | 核对 [CC0 来源](third-party.md)、至少一首背景音乐。逐一触发命中、受击、技能、敌方预警、清房、界面、风向预告并核播放请求；混音中试听预警是否为独立、可辨音色。 | P `AudioServiceTests.WarningSound_IsNotCrowdedOut_WhenEverySfxSourceIsBusy`（仅查预警不被挤掉） | 自动：待本次复跑；七类接线、试听及签字：待验 |
+| 10.3 田园风格 | 三档实房与[原参考图](../2026-12-12-游戏开发-设计资料落地/assets/图片/view-3q-topdown__style-ghibli-cel.jpg)并排；看两至三阶赛璐璐、蓝紫阴影、深棕描边、水彩场景、通用敌人换材质，角色与敌人明显突出于背景。 | P `WorldStyleTests.Cel_ShowsDiscreteTones_ABlueVioletShadow_ADarkBrownOutline_AndReceivesShadows`<br>P `WorldStyleTests.Watercolor_PaintsAnUnwrappedSurfaceWithWashes_AndABlueTintedShadow`<br>P `WorldStyleTests.SwitchingTheProfile_ReskinsBoundRenderers_AndSwitchingBackRestoresThem` | 自动：通过（`WorldStyleTests` 6 项在 PlayMode 413/413；三档实拍见 `artifacts/screenshots/view-*.png` 与整合工作树 `_work/hud/`）；实图并排、比对结论及签字：待所有者 |
+| 13.2 音频 | 核对 [CC0 来源](third-party.md)、至少一首背景音乐。逐一触发命中、受击、技能、敌方预警、清房、界面、风向预告并核播放请求；混音中试听预警是否为独立、可辨音色。 | P `AudioServiceTests.WarningSound_IsNotCrowdedOut_WhenEverySfxSourceIsBusy`（仅查预警不被挤掉） | 自动：通过（`JourneyAudioTests` 3 项 + `AudioServiceTests` 4 项在 PlayMode 413/413；七类事件播放请求、独立预警音色 `error_002`/`error_003`、背景乐 `determined_pursuit_loop` 108s 循环；CC0 来源见 `docs/third-party.md`）；所有者试听与签字：待所有者 |
 
 **14.4 至少三局。** 记录每局种子、版本、结局和时长；死亡局不代替通关时长判定。每项都要有所有者结论，调参后复测。
 
@@ -394,7 +394,9 @@
 | 风场是否改变走位或攻击选择 | 待验 | 待验 | 待验 | 待签字 |
 | 通关用时是否 8–12 分钟 | 待验 | 待验 | 待验 | 待签字 |
 
-## 原未勾项对照（33 项）
+## 原未勾项对照（33 项 · 2026-12-13 建表快照）
+
+> **2026-12-17 更新：** 下表为建表时快照，结果列保持原样仅作历史对照；当前 `establish-game-baseline/tasks.md` 仍有 29 项未勾，逐条状态与依据见文末「29 项未勾任务状态（2026-12-17）」。
 
 按建表时任务快照，保留原编号与最低验证要求。联调用例只补证，不替代原任务的测试、读图、实机与所有者验收；此表不修改任务勾选。所有者确认前不归档。
 
@@ -434,17 +436,124 @@
 | [14.4](../openspec/changes/establish-game-baseline/tasks.md#L151) | 所有者的结论逐项记入验收文档,需要调的数值已在数据表中调整并复测 | 所有者签字 | 待验：缺三局记录与签字 |
 | [14.5](../openspec/changes/establish-game-baseline/tasks.md#L152) | 校验通过,验收文档与规格的 P1 范围逐条对应 | 范围核对 | 待验：CLI 未启动，实装逐条核对待补 |
 
-## 2026-12-16 整包整合与隙光样局回填（工作树 feat/auto-20261215-0b5b0eaa）
+## 2026-12-16 整包整合与隙光样局回填（已随 7656c60 合入 main 45e25bf）
 
-本节记录把存档恢复（C06）、主线叙事、商店与局内事件、设置与无障碍四个模块接入《遗忘：隙光》两层样局后的验收状态；不替代上表逐场景签字，也不构成所有者试玩、画风或音频验收。
+本节记录把存档恢复（C06）、主线叙事、商店与局内事件、设置与无障碍四个模块接入《遗忘：隙光》两层样局后的验收状态：整合提交 `c384181`、`510e5c2`、`dda5eeb` 已随 `7656c60` 合入 main `45e25bf`；不替代上表逐场景签字，也不构成所有者试玩、画风或音频验收。2026-12-17 补充 P168 证据、29 项未勾状态与独立包实跑待补项，见下节。
 
-- **自动化证据（本工作树实测）**：核心 dotnet 590/590（`20261215-隙光-现行规格实现/_work/core-all.trx`）；Unity EditMode 665/665（`artifacts/unity/editmode-results.xml`）；Unity PlayMode 带 `-Graphics` 413/413、0 失败 0 跳过（`artifacts/unity/playmode-results.xml`，2026-12-15 19:00–19:05Z，314 秒）。新增 `JourneyCrossingTests` 8 项覆盖主菜单各存档状态分支、保存退出失败重试、洗字摊购买与旁证、奖励重掷及断点持久化、首层首领处保存退出→新会话续玩→通关只结算一次。
+- **自动化证据（整合工作树实测，随后进入 main）**：核心 dotnet 590/590（整合工作树 `.worktrees/feat-auto-20261215-0b5b0eaa/20261215-隙光-现行规格实现/_work/core-all.trx`）；Unity EditMode 665/665（`artifacts/unity/editmode-results.xml`，2026-12-15 19:21:18–19:21:58Z，40.4 秒）；Unity PlayMode 带 `-Graphics` 413/413、0 失败 0 跳过（`artifacts/unity/playmode-results.xml`，2026-12-15 19:22:10–19:27:20Z，310.2 秒），含 `P168ReadabilityTests` 3 项、`PastoralHudEvidenceTests` 3 项与 `JourneyCrossingTests` 8 项全过。新增 `JourneyCrossingTests` 8 项覆盖主菜单各存档状态分支、保存退出失败重试、洗字摊购买与旁证、奖励重掷及断点持久化、首层首领处保存退出→新会话续玩→通关只结算一次。
 - **存档恢复与兼容**：`ProgressStore` 统一信封（storageVersion 2 + sha256 + payload），`JourneyController` 接入缺档、有效断点、可用备份确认恢复、损坏旧档归档恢复、未知版本拒读、存储暂不可用重试六个分支；保存失败保留原档可重试；旧档与损坏原件归档保留；`settledRuns` 去重，一局只结算一次。
 - **主线叙事**：`Data/narrative/seamlight.zh-Hans.json`（24 条独立键）接入 Start/Resume/Observe/RecordWitness/VisitCamp/ClearFight/Finish/Menu，共用非模态字幕与回看面板；旧开场与旧结局文案停用；断点携带 `StoryState`；样局只发 `SampleReturned`，不发五层大结局；洗字摊真实成交付款后才记录旁证，叙事不发奖。
 - **商店与局内事件**：`RunMarket`、`TradeVisit`、`TradePanel` 已接入；43 条 `trade.*` 键并入共享 `zh-Hans.json`（保留原分组空行格式）；路线 2.2 左门改局内币 12、2.4 右门改洗字摊 Event、2.5 三选一门含无敌人 Market 并新增两张无敌人布局；奖励重掷经 `RunState.ReplaceReward` 替换并随断点保存；币房按房间来源去重入账，交易不重放。
 - **设置与无障碍**：设置、阅读偏好与显示试用的既有提交（`b194a44`、`edd0273`、`6f32be5`）保持；新增 `SettingsEvidenceTests` 留存设置/阅读/显示三张试用截图；6.1 键鼠重绑与手柄全程仍未实现，`plan-full-game/tasks.md` 6.1 保持未勾选。
-- **独立包实跑（已做）**：`tools/unity.ps1 build` 重建 Win64 非 Development 包（产物目录 127.8 MB，构建时间 2026-12-16 03:06，工作树 HEAD `510e5c2`）。`crossing` 无敌调试模式从新档跑完两层至通关：`PASS Victory`，退出码 0，真实用时约 310 秒，进程内产出 137 张实拍；`progress.json` 中 `settledRuns` 只有一条 `cx-891535f7ad1248b8babd3797c93eed99`、`lastOutcome=Victory`、故事到达 `SampleReturned` 且已记营地迎接。证据目录：`20261215-隙光-现行规格实现/evidence-20261216/{full-crossing,user-full}`。
-- **独立包实跑（未完成）**：`crossing-stop` 断点保存→`resume` 新进程续玩实跑进行到首层 3 房后因独立包窗口失去焦点被回放驾驶器暂停，用户指示先停止测试，故该项未取得结果；`evidence-20261216/{resume-stop,resume-continue,user-resume}` 仅保留中途日志，不计通过。第二层死亡重开与首层重进仍无回放驱动模式，未实跑。
-- **未分派的截图证据**：首层 HUD 三图 `20261215-隙光-现行规格实现/_work/hud/`；水墨四房实拍 `_work/ink-views/`；设置/阅读/显示预览 `_work/settings/`；商店三图 `2026-12-16-隙光-商店与局内事件/evidence/`。
-- **未完成与未验证**：独立包续玩/死亡重开实跑（见上）；6.1 键鼠重绑与手柄；两界首领独立美术资产评估（暂沿用现有首领模型，不阻塞整合）；全部真人试玩、所有者画风/音频/时长验收与签字。技术测试不能替代上述人工验收。
-- **提交**：`c384181 feat(crossing): 把存档、叙事与商店模块整合进两层样局`、`510e5c2 test(crossing): 补样局控制器验收与界面试用证据用例`，随后是本回填文档提交；均本地提交、未推送。
+- **独立包实跑（已做）**：`tools/unity.ps1 build` 重建 Win64 非 Development 包（产物目录 127.8 MB，构建时间 2026-12-16 03:06，整合工作树 HEAD `510e5c2`）。`crossing` 无敌调试模式从新档跑完两层至通关：`PASS Victory`，退出码 0，真实用时约 310 秒（`player.log`：`Timing outcome=Victory seed=3 game=307.9801 wall=309.8379`；`Result Victory seed=3 rooms=17 kills=68 elapsed=308.0`），进程内产出 137 张实拍（含 `136-room17-results-menu.png`、`137-room17-finished.png`）；`progress.json` 中 `settledRuns` 只有一条 `cx-891535f7ad1248b8babd3797c93eed99`、`lastOutcome=Victory`、故事到达 `SampleReturned` 且已记营地迎接。证据目录（仅存在于整合工作树）：`.worktrees/feat-auto-20261215-0b5b0eaa/20261215-隙光-现行规格实现/evidence-20261216/{full-crossing,user-full}`（`full-crossing` 140 文件，`user-full` 3 文件）。
+- **独立包实跑（待独立包实跑补齐，2026-12-17 并行任务中）**：`crossing-stop` 断点保存→`resume` 新进程续玩实跑进行到首层 3 房后因独立包窗口失去焦点被回放驾驶器暂停（`JourneyPilot.cs:127` 的 `!_fixture && !Application.isFocused`），用户指示先停止测试，故该项未取得结果；`evidence-20261216/{resume-stop,resume-continue,user-resume}`（26/4/3 文件）仅保留中途日志，不计通过。第二层死亡重开与首层重进仍无回放驱动模式，未实跑。相关行（plan-full-game 3.6、2.8，plan-fragment-crossing 1.8 等）标为「待独立包实跑补齐」，本轮不推断或编造证据。
+- **截图证据位置**：P168 48 张同机位对照图 `artifacts/screenshots/P168/`（main PlayMode 413 项运行生成；整合工作树专项副本 `.worktrees/feat-auto-20261215-0b5b0eaa/20261215-隙光-现行规格实现/_work/P168-final/` 亦 48 张）；10.8/10.9/12.2–12.5 同帧 HUD 三图 `.worktrees/feat-auto-20261215-0b5b0eaa/20261215-隙光-现行规格实现/_work/hud/{shoulder-wind,first-person-damage,top-down-rifts}.png`（`PastoralHudEvidenceTests` 3 项）；弱点/精英截图 `artifacts/screenshots/P1Enemy-weakpoint-elite.png`（`P1EnemyTests.TopDown_WeakPointAndEliteCrestChangeActualRenderedPixels`）；水墨四房实拍 `_work/ink-views/`；设置/阅读/显示预览 `_work/settings/`；商店三图 `2026-12-16-隙光-商店与局内事件/evidence/`。
+- **未完成与未验证**：独立包续玩/死亡重开实跑（见上，待并行补齐）；6.1 键鼠重绑与手柄全程（未实现）；两界首领/场景组件/披风女子美术资产未接入（暂沿用现有首领模型与程序化布景，不阻塞整合）；全部真人试玩、所有者画风/音频/时长验收与签字（10.3/13.2/14.4）。技术测试不能替代上述人工验收。
+- **提交**：`c384181 feat(crossing): 把存档、叙事与商店模块整合进两层样局`、`510e5c2 test(crossing): 补样局控制器验收与界面试用证据用例`、`dda5eeb docs(p1): 回填整包整合状态、测试与独立包实跑证据`，随后 `7656c60 chore(merge): 合入两层样局整合任务全部成果` 与 `45e25bf fix(i18n): 去除合并产生的 7 个重复设置词条` 已进入 main；本次 2026-12-17 回填单独本地提交，未推送。
+
+## 2026-12-17 验收文档回填（main 45e25bf）
+
+本次只改 `docs/p1-acceptance.md`，未改产品代码、测试、构建产物、`openspec/.../tasks.md` 与 `zh-Hans.json`；任务勾选与 i18n 由整合任务处理。核对基线：main 与 origin/main 同为 `45e25bf`（含 `7656c60` 整包整合）。
+
+### 回填结论与统计
+
+- 过时内容三处已改正：技能 4 种、P168 可读性已验、整包整合结果已写入（见下）。
+- 基线 `establish-game-baseline/tasks.md` 现状 78 勾 / 29 未勾；29 项逐条状态：**已有证据待回填 22 项**（9.6–9.9、10.4–10.10、11.2、12.2–12.9、12.11、14.1）、**缺原验证证据 1 项**（11.6）、**待所有者 6 项**（10.3、13.2、14.2–14.5）。
+- `plan-full-game/tasks.md` 51 项全未勾、`plan-fragment-crossing/tasks.md` 20 项全未勾；独立包实跑相关行（plan-full-game 3.6、2.8 与 plan-fragment-crossing 1.8 等）标为「待独立包实跑补齐」，所有者项（plan-full-game 1.7、6.6 等）保持「待所有者」；M0 放行（plan-full-game 1.8）仍未放行、未达项保留阻塞。
+- 证据引用约定：`artifacts/` 位于主目录 `C:\Codes\roguelike-game\artifacts\`（被 `.gitignore` 忽略、不在本工作树副本）；带 `20261215-隙光-现行规格实现/` 前缀的证据位于整合工作树 `C:\Codes\roguelike-game\.worktrees\feat-auto-20261215-0b5b0eaa\`。
+
+### 三处过时内容更正与证据位置
+
+1. **技能表与差异 A（已关闭）。** [skills.json](../game/Assets/StreamingAssets/Data/skills.json) 现有 4 个主动技能：`skill.shockwave`、`skill.flying_blade`、`skill.ward`（护身）、`skill.dash`（疾步）；原「技能只有两种、待裁定」已过时。护身、疾步由提交 `011de6b feat(技能): 加入护身和疾步以保证单槽装备后仍有三个合法候选` 加入，已随 `7656c60` 合入 main `45e25bf`。验证：`RewardTests.单槽主动技能_无论已装哪件都给三个不同且可获得的候选`（EditMode 665/665 通过）、`LootPanelTests.SkillPool_ThreeDistinctAlternatives_CancelThenReplaceFullSlot`（PlayMode 413/413 通过）、`WardAndDashSkillTests` 与 `WeaponBoonAndSkillTests` 通过；不足三候选的通用回落仍由 `RewardTests.性质_候选互不相同_属于门上标明的类别_数量是三个或可获得的全部` 覆盖。S06 已由「部分通过＋阻塞」改判通过（S06 行已同步更新）；未改动 `tasks.md`。
+2. **P168 可读性对照（已验，关闭差异）。** 原「未验」已过时。
+   - main 实测：`artifacts/unity/playmode-results.xml` 为 413/413、0 失败 0 跳过（带 `-Graphics`，2026-12-15 19:22:10–19:27:20Z，310.2 秒），含 `P168ReadabilityTests.Orchard_OverShoulder`、`P168ReadabilityTests.Courtyard_FirstPerson`、`P168ReadabilityTests.Pillars_TopDown2D` 3 项全部通过。
+   - 整合工作树专项：`.worktrees/feat-auto-20261215-0b5b0eaa/20261215-隙光-现行规格实现/_work/p168.xml` 21/21 全过（含 3 项 P168、4 项 `CombatReadabilityTests`、14 项 `ProjectileTests`；2026-12-15 15:45:52–15:46:10Z）。
+   - 同机位对照图：`artifacts/screenshots/P168/` 48 张（main 413 项运行产出；整合工作树 `.worktrees/feat-auto-20261215-0b5b0eaa/20261215-隙光-现行规格实现/_work/P168-final/` 也有同名 48 张专项副本）。命名为 3 档（`OverTheShoulder`、`FirstPerson`、`TopDown2D`）× 昼/暗 × FXAA 关/开 × `full`/`no-arrows`/`no-shots`/`clean`。测试在 3 张正式田园房（`pastoral.ots.combat.orchard`、`pastoral.fp.combat.courtyard`、`pastoral.td2d.combat.pillars`）每档合成 24 发交叉敌弹，逐发校验弹心红橙警示色、与背景色差 ≥40、沿 16 方向轮廓边缘可分辨，并校验偏轴预警箭纹朝向（`Mathf.Abs(facing.x) > 0.5`）与后处理开关实际改变画面（改变像素 >100）的前提断言。
+3. **整包整合结果（已写入并标注合入）。** 2026-12-16 章节保留于本文件末尾前，本次已更新为「已随 `7656c60` 合入 main `45e25bf`」并修正测试时间/时长：核心 dotnet 590/590（`.worktrees/feat-auto-20261215-0b5b0eaa/20261215-隙光-现行规格实现/_work/core-all.trx`）、EditMode 665/665、PlayMode 413/413（0 失败 0 跳过）。整合提交 `c384181`（存档、叙事、商店接入）、`510e5c2`（控制器验收与界面证据用例）、`dda5eeb`（整合回填文档）；独立包 `510e5c2` 的 `crossing` 显式无敌调试局从新档打到两层通关 `PASS Victory`（退出码 0、`seed=3`、约 310 秒、137 张实拍、`settledRuns` 仅一条、`SampleReturned`），证据在 `.worktrees/feat-auto-20261215-0b5b0eaa/20261215-隙光-现行规格实现/evidence-20261216/{full-crossing,user-full}`；同工作树另有 10.8/10.9/12.2–12.5 的 `PastoralHudEvidenceTests` 3 项、设置三图 `_work/settings/` 与水墨四图 `_work/ink-views/`。
+
+### 29 项未勾任务状态（2026-12-17）
+
+状态一栏仅用三种标签：「已有证据待回填」＝原验证要求已有测试/截图/实跑证据、只差 `tasks.md` 勾选或文档登记；「缺原验证证据」＝原验证要求尚未取得；「待所有者」＝需所有者本人试听、试玩、并排确认或放行签字，不代签。
+
+| 任务 | 原验证要求（tasks.md 原文） | 状态 | 依据／缺口 |
+|---|---|---|---|
+| [9.6](../openspec/changes/establish-game-baseline/tasks.md#L100) | PlayMode 测试覆盖 enemies"背后弱点"场景,截图确认弱点标识可见 | 已有证据待回填 | `P1EnemyTests.Charger_BackHitIsStronger_AndSidestepEvadesCommittedChargeOnPlane` 断言背后弱点伤害 1.75× 且产生 `WeakPoint` 数字；`P1EnemyTests.TopDown_WeakPointAndEliteCrestChangeActualRenderedPixels` 断言 `Back weak point` 渲染像素变化 >40 并输出 `artifacts/screenshots/P1Enemy-weakpoint-elite.png`（均 PlayMode 413/413 通过） |
+| [9.7](../openspec/changes/establish-game-baseline/tasks.md#L101) | PlayMode 测试覆盖"精英词缀"的两个场景和护盾"需先打破"的行为,截图确认 2D 俯视下精英与普通敌人可一眼区分 | 已有证据待回填 | `P1EnemyTests.ShieldElite_AnnouncesStatsOnSpawn_AndAbsorbsBeforeHealthThenRenews`（护盾先吸收再伤血、8 秒后再生）、`SplitElite_ReservesTwoChildrenBeforeDefeat_WithoutRecursiveAffixes`、`ExplosiveElite_SurvivesCorpseCleanup_AndClearCancelsDelayedDamage`、`TopDown_WeakPointAndEliteCrestChangeActualRenderedPixels`（2D 俯视精英冠标 4 个渲染器像素差 >40）均通过；截图 `artifacts/screenshots/P1Enemy-weakpoint-elite.png` |
+| [9.8](../openspec/changes/establish-game-baseline/tasks.md#L102) | PlayMode 测试覆盖 enemies"Boss 战"的两个场景与 combat-core"不可弹反攻击有专门标识"的场景 | 已有证据待回填 | `P1EnemyBossTests.HalfHealth_ProtectsBothThenLocksGustToWind_PreviewsSummonsAndRetiresThemOnDeath`、`ClearDuringPhaseChange_ReleasesOnlyPhaseProtection`、`FirstPhase_AtDistance_FiresOneFanOfSevenSeeds`、`FirstPhase_CloseSweepThenSlam_HasUnparryableMarkerAndCannotBeParried`；`EnemyWarningTests.Warning_RaisesTheAudioCue_AndUnparryableAttacksCarryTheFixedMarker`（不可弹反标识）；均 PlayMode 413/413 通过 |
+| [9.9](../openspec/changes/establish-game-baseline/tasks.md#L103) | PlayMode 测试把最后一个敌人放进封闭几何体,数秒后它被重置到玩家可达位置;另一测试覆盖"2D 俯视下敌人不离开平面" | 已有证据待回填 | `P1EnemyWatchdogTests.LastEnemyInsideSolidCover_ReturnsToReachableGroundAndStaysOnPlane`、`PersistentlyPinnedEnemy_RelocatesThenRetiresOnceWithoutCountingAKill`、`TopDown2DViewTests.TopDown2D_EntitiesAndProjectilesStayOnThePlane`（PlayMode 413/413 通过） |
+| [10.3](../openspec/changes/establish-game-baseline/tasks.md#L109) | 截图与 `assets\图片\view-3q-topdown__style-ghibli-cel.jpg` 并排,由所有者确认田园特征可辨认;角色与敌人明显高于背景 | 待所有者 | 自动：`WorldStyleTests` 6 项通过（PlayMode 413/413）；三档实拍 `artifacts/screenshots/view-*.png` 与整合工作树 `_work/hud/`；缺所有者与参考图并排确认及签字 |
+| [10.4](../openspec/changes/establish-game-baseline/tasks.md#L110) | PlayMode 测试覆盖 room-system"进入房间的流程"的两个场景和 shard-worlds"进房提示"场景 | 已有证据待回填 | `ViewTransitionTests.Transition_UntilItEnds_ThePlayerTakesNoDamageAndEnemyActivationIsHeld`（先给控制权再开敌激活）、`JourneyFlowTests.ActualInputs_SixFightsRestBossVictory`（入口 `Rift Sites/Sealed seam` 封闭后才出首波；`JourneyFlowTests` 起始房与首战记录 rules/controls 提示）通过 |
+| [10.5](../openspec/changes/establish-game-baseline/tasks.md#L111) | PlayMode 测试覆盖"敌人波次"的两个场景 | 已有证据待回填 | `EncounterWavesTests.PlannedPacks_PreviewThenSpawnOnce_EmptyGapIsNotVictory`（先落点预览再出怪、波间空窗不算胜）、`Overlap_LastMemberOfPreviousWaveStillCounts`、`Split_LastDeathWaitsForBothChildren`、`Boss_BlockedAfterPreviewMustWarnAgain_ExternalClearNeverWins`（PlayMode 413/413 通过）；波次约束另有 EditMode `EncounterBuilderTests` |
+| [10.6](../openspec/changes/establish-game-baseline/tasks.md#L112) | PlayMode 测试覆盖 room-system"清房"的两个场景和"房间边界"场景 | 已有证据待回填 | `JourneyClearTests.LastHit_ClearsHazardsAndHealsOnce_OldWeaponCanBeReclaimed`（清敌弹与预警、奖励、旧武器可换回、只回一次）、`ProjectileTests.Projectiles_ClearAll_RemovesThemAll_AndThePoolReusesTheObjects`、`JourneyFlowTests.SameModeRefreshesRoom_BoundaryRecoveryDoesNotKill`（掉出回合法位且扣血不致死）、`RoomBuilderTests.FallenOrEmbeddedCharacter_NearestValidPosition_IsLegalGroundNearby` |
+| [10.7](../openspec/changes/establish-game-baseline/tasks.md#L113) | PlayMode 测试覆盖 shard-worlds"田园世界"的三个场景 | 已有证据待回填 | `PastoralWindTests.AllThreeRooms_UnitsAndBothShotsFollowWind_FluffRespondsMore_AndForecastLeads`（三房单位与双方投射物按风、絮团更大系数、预告提前量）、`PastoralWindTests.LongFrameCannotSkipWarning_GustExpires_AndDisposalRemovesPropsAndFilter`（PlayMode 413/413 通过） |
+| [10.8](../openspec/changes/establish-game-baseline/tasks.md#L114) | PlayMode 测试覆盖 enemies"絮团受风影响"场景,截图确认旗帜方向与 HUD 状态一致 | 已有证据待回填 | `PastoralWindTests`（絮团受风）与 `P1EnemyTests.Fluff_PlanKeepsThePackAndLowHealth` 通过；`PastoralHudEvidenceTests.Shoulder_FlagAndWindArrow_WithSkillCooldowns` 断言旗面顶点方向与 HUD 箭头方向 dot >0.99、箭头像素着色，截图 `20261215-隙光-现行规格实现/_work/hud/shoulder-wind.png` |
+| [10.9](../openspec/changes/establish-game-baseline/tasks.md#L115) | PlayMode 测试覆盖 run-structure"选择不可撤回"与 player-character"休整房间恢复生命"场景,截图确认门的外观 | 已有证据待回填 | `RiftSitesTests.Cleared_RewardAndDoorsSurviveCancel_CommitRetiresEveryOldCallback`（提交后旧回调失效）、`RiftSitesTests.Rest_SecondPressCannotHealAgain_BossExitRemains`（休整仅回一次 25%→75%、恢复点不可重复用）、`RiftSitesTests.TopDown_HardAndNormalRiftsHaveDistinctSilhouettesAndColoursFacingUp`、`PastoralHudEvidenceTests.TopDown_ThreeRiftsFromRoomCentre_WithFreeCursor`（三扇裂隙门从中央可分辨；截图 `_work/hud/top-down-rifts.png`） |
+| [10.10](../openspec/changes/establish-game-baseline/tasks.md#L116) | PlayMode 测试覆盖 room-system"房间类别""房间内类别不变"和 shard-worlds"碎片世界的构成"的场景 | 已有证据待回填 | `JourneyFlowTests.ActualInputs_SixFightsRestBossVictory` 断言 Boss 房转阶段前后 `PlanLayouts.Mode(plan.ViewMode)==Room.ViewMode` 且 `Rendering.Style` 引用不变；`TopDown2DViewTests.TopDown2D_CameraIsOrthographicFromAbove_FollowsThePlayer_AndStaysInsideTheRoom`、`RoomTemplateCatalogTests.EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec`、`RoomSceneryTests.Catalog_EntersEachRoomWithGameplayCamera`、`PastoralWindTests.AllThreeRooms_UnitsAndBothShotsFollowWind_FluffRespondsMore_AndForecastLeads`；类别约束由 EditMode `RunPlannerTests.性质_房间类别都在世界的可用档位清单内_模板属于房间的类别和功能类型` 覆盖 |
+| [11.2](../openspec/changes/establish-game-baseline/tasks.md#L121) | PlayMode 测试覆盖 room-system"未拾取奖励时提醒"场景和 run-structure"可以放弃"场景 | 已有证据待回填 | `JourneyFlowTests.ActualInputs_CancelThenConfirmUnclaimed`（未领走向门提醒、取消保留、确认才离开）、`LootPanelTests.Reward_PausesHighlightsResonanceAndNumbers_CancelPreservesOffer_SkipOnlyOnce`（放弃仅一次）、`RiftSitesTests.Cleared_RewardAndDoorsSurviveCancel_CommitRetiresEveryOldCallback`（PlayMode 413/413 通过） |
+| [11.6](../openspec/changes/establish-game-baseline/tasks.md#L125) | 自动游玩从主菜单到通关结算无异常,同一种子跑两次记录下的房间、门、候选序列完全相同,并按战力高低各跑一次确认普通房间的敌人配置随之变化 | 缺原验证证据 | 已有：`JourneyFlowTests.ActualInputs_SixFightsRestBossVictory`（主菜单→通关结算自动游玩，显式无敌）；独立包 `crossing` 无敌通关（`evidence-20261216/full-crossing`，seed=3，约 310s）；`twoA`/`twoB` 同种子两房 `replay.txt` 逐字相同（仅两房，非全程）。缺口：同种同选**全程两次**通关的序列对比未取得；**高低战力各跑一次**核实普通房敌人配置变化未实跑（`high`/`low` 仅 `JourneyPilotTests` 参数级校验，S13 已记「高低战力两组未跑」） |
+| [12.2](../openspec/changes/establish-game-baseline/tasks.md#L130) | PlayMode 测试覆盖 hud-and-menus"战斗 HUD 的内容"的两个场景,截图确认布局 | 已有证据待回填 | `FieldHudTests.HealthAndCooldownFollowBuild_OnlyTheGunShowsMagazine`（仅持枪显示弹匣/无限备弹/换弹键与倒计时，切剑隐藏；冷却就绪）、`PastoralHudEvidenceTests` 三档 1920×1080 同帧像素断言生命条/冷却/弹匣文本/准星与光标；截图 `_work/hud/{shoulder-wind,first-person-damage,top-down-rifts}.png` |
+| [12.3](../openspec/changes/establish-game-baseline/tasks.md#L131) | PlayMode 测试覆盖"HUD 随视角档位适配""当前房间信息"的场景,三个档位各截一张图 | 已有证据待回填 | `LookSettingsTests.Pointer_LockedWithCrosshairInShoulderAndFirstPerson_AimCursorInTopDown2D_ReleasedInUi`、`FieldHudTests.AimFollowsCameraAndPointer_WindForecastDoesNotMoveVitalsOrSkills`（世界/视角文案、风向预告、生命与技能位置不变）；`PastoralHudEvidenceTests` 三档各 1 张实拍（`_work/hud/shoulder-wind.png`、`first-person-damage.png`、`top-down-rifts.png`）并断言 `hud-view`/`hud-world` 文本与准星/光标显示 |
+| [12.4](../openspec/changes/establish-game-baseline/tasks.md#L132) | PlayMode 测试覆盖 enemies"敌人的生命显示"和 hud-and-menus"伤害数字与状态标识"的场景,截图确认四种数字样式可区分 | 已有证据待回填 | `EnemyBehaviourTests.Enemy_TakingDamage_ShowsTheHealthBar_AndFallsWhenDefeated`、`FieldHudTests.EliteIsMarkedBeforeDamage_BossHasFixedPhaseDivider_AlertTracksCancellation`、`FieldHudTests.HitsAndStacksUseCoreEvents_SettingsAndDeathClearTheirViews`（四类数字样式与状态层数）；`PastoralHudEvidenceTests.FirstPerson_TurningWind_ReloadAndFourDamageStyles` 断言 4 个 `fh-number` 分别带 normal/crit/weak/status-hit 类、4 种颜色、画面内不重叠且像素可见，截图 `_work/hud/first-person-damage.png` |
+| [12.5](../openspec/changes/establish-game-baseline/tasks.md#L133) | PlayMode 测试覆盖"门的信息标识"的两个场景,截图确认站在房间中央能分辨三扇门 | 已有证据待回填 | `FieldHudTests.ThreeDoorPlansAreReadableAtRange_ApproachShowsDetailsAndCurrentBinding`（远看标题/高难回报、靠近展开世界/档位/难度与当前绑定键）、`PastoralHudEvidenceTests.TopDown_ThreeRiftsFromRoomCentre_WithFreeCursor`（中央 3 个 `fh-door` 互不重叠、标题/高难标记像素着色；截图 `_work/hud/top-down-rifts.png`） |
+| [12.6](../openspec/changes/establish-game-baseline/tasks.md#L134) | PlayMode 测试覆盖"三选一界面"的两个场景、"文字可读性"场景和 weapons 规格"拾取前看到对比"场景 | 已有证据待回填 | `LootPanelTests.Reward_PausesHighlightsResonanceAndNumbers_CancelPreservesOffer_SkipOnlyOnce`（三选一暂停、共鸣与数值突出、取消保留/放弃一次）、`UiFoundationTests.BodyText_IsNeverSmallerThan18Pixels_At1920x1080`、`UiFoundationTests.RelicDescription_NumbersAndStatusNames_AreStyledDifferentlyFromBodyText`、`WeaponPickupTests.ApproachingADroppedWeapon_ReportsItsComparisonWithTheHeldOne`（PlayMode 413/413 通过） |
+| [12.7](../openspec/changes/establish-game-baseline/tasks.md#L135) | PlayMode 测试覆盖"替换确认"场景和 build-system"储备已满时取舍""没有空槽时替换"的场景 | 已有证据待回填 | `LootPanelTests.WeaponReward_CancelThenReplaceSecondSlot_OneDropAndNoDuplicateListener`、`FullReserve_OffersFreeSlots_OrRequiresExplicitDiscardWhenAllOccupied`、`FullReserve_RewardAndGroundSwap_RequireExplicitDiscardOrCancel`、`SkillPool_ThreeDistinctAlternatives_CancelThenReplaceFullSlot`、`RelicCapacity_ListsEveryExistingRelicBeforeConfirmation`（满遗物栏为夹具前提，差异 B 仍未关闭） |
+| [12.8](../openspec/changes/establish-game-baseline/tasks.md#L136) | PlayMode 测试覆盖 build-system"构筑面板""清房后调整模组""战斗中不能拆装"的场景 | 已有证据待回填 | `LootPanelTests.Build_LocksInCombatThenInstallsMovesAndUninstallsWithoutLoss`（打开即暂停；敌人存活时储备按钮禁用；清房后可安装、移动、卸下且无损耗）；数据侧另有 EditMode `ModTests` |
+| [12.9](../openspec/changes/establish-game-baseline/tasks.md#L137) | PlayMode 测试覆盖"暂停菜单""操作提示"和 shard-worlds"战斗中查看规则"的场景 | 已有证据待回填 | `JourneyMenuTests.Pause_SubpagesAndCanceledAbandonStayPaused_OnlyConfirmationEndsRun`（暂停菜单各子页、`world.pastoral.rule.desc` 可见、取消放弃仍暂停、确认才结束）、`JourneyMenuTests.IntroAndHints_AreNonBlocking_UseCurrentBindings_AndClearOnReturn`、`ViewTransitionTests.Transition_ControlHint_MarksTheFirstEntryOfEachModeOncePerRun`（PlayMode 413/413 通过） |
+| [12.11](../openspec/changes/establish-game-baseline/tasks.md#L139) | PlayMode 测试覆盖 hud-and-menus"从主菜单开始"场景,截图确认结算界面显示种子 | 已有证据待回填 | `JourneyMenuTests.Main_IsNotModal_SettingsReturnAndStartRemovesTitleBeforeCallback`（菜单开始/设置返回）、`JourneyMenuTests.Results_ReadSnapshotAndSeed_HideLegacyEnding_BothExitsPopFirst`（`results-seed` 含 `SeedText` 且宽度 >0，显示房间/用时/武器，再来一局）；独立包 `evidence-20261216/full-crossing/136-room17-results-menu.png` 与 `progress.log` 的 `Result Victory seed=3 rooms=17 kills=68 elapsed=308.0` 佐证结算画面 |
+| [13.2](../openspec/changes/establish-game-baseline/tasks.md#L144) | PlayMode 测试证明上述每类事件都触发了对应的播放请求,预警使用独立的音色条目;所有者试听确认预警音能与其他音效区分 | 待所有者 | 自动：`JourneyAudioTests` 3 项（命中 `chop`、受击 `impactMetal_004`、技能 `knifeSlice2`、清房 `confirmation_002`、风向预告 `cloth1`、预警独立音色 `error_002`/`error_003`、界面 `click_004`、背景乐 `determined_pursuit_loop` 108s 循环）+ `AudioServiceTests` 4 项（含预警不被挤掉）均 PlayMode 413/413 通过；背景音乐与 CC0 来源已记入 `docs/third-party.md` 与 `game/Assets/Authored/Resources/JourneyAudio/`；缺所有者试听「预警音可与其他音效区分」及签字 |
+| [14.1](../openspec/changes/establish-game-baseline/tasks.md#L148) | 没有未填结果的行,失败项都有对应的修复提交或记录在案的偏差说明 | 已有证据待回填 | 本文件 13 份规格 214 场景 + S01–S13 每行均有结果；2026-12-17 后未验 0 行、阻塞 0 项；差异 A 有修复提交 `011de6b`，S12/S13 与差异 B 已在「已知差异/偏差」记录；缺证与待所有者项在下表已逐条标注，无空结果或伪造通过；`tasks.md` 勾选待整合 |
+| [14.2](../openspec/changes/establish-game-baseline/tasks.md#L149) | 参考硬件上帧率不低于 60,换房间不超过 3 秒,数值记入验收文档 | 待所有者 | 旧单层包 `24c23e60…` 有合成压力数据（9 敌、60–61 弹、avg 0.79 ms、p99 1.33 ms、0 帧 >16.667 ms）与换房 8 次 994.8–999.6 ms 记录（见本文件性能表）；第 40 行注明旧包数据不适用于新包，整合包 `510e5c2`/main `45e25bf` **未重测**；帧率/换房结论与放行由所有者确认 |
+| [14.3](../openspec/changes/establish-game-baseline/tasks.md#L150) | 构建产物目录可整体复制后独立运行,一局能打到通关或死亡结算 | 待所有者 | 整合包 `510e5c2`（非 Development，127.8 MB，独立工作树）有 `crossing` 无敌实跑通关 `PASS Victory`（seed=3、约 310s、137 实拍）与旧包 `death`/`abandon`/`twoA`/`twoB`/`fullA`/`fullNoGod` 记录；缺口：无无敌完整一局、第二层死亡重开/首层重进需并行「独立包实跑补齐」任务证据，当前 main 尚未重新出包；最终独立运行签收待所有者 |
+| [14.4](../openspec/changes/establish-game-baseline/tasks.md#L151) | 所有者的结论逐项记入验收文档,需要调的数值已在数据表中调整并复测 | 待所有者 | 14.4 三局表全部待记/待验/待签字；用户已明确暂时不做手动测试，保持待所有者，不代签 |
+| [14.5](../openspec/changes/establish-game-baseline/tasks.md#L152) | 校验通过,验收文档与规格的 P1 范围逐条对应 | 待所有者 | 文档侧：13 份规格 123 需求／214 场景 + S01–S13 逐条对应，P168/S06/29 项已回填；校验侧：本机 PATH 无 `openspec` 命令（`command not found`；`pnpm exec` 无 package），`openspec validate establish-game-baseline --strict` **未执行**，待具备 CLI 的环境运行校验并签收 |
+
+### 独立包实跑、其它规格未勾项与所有者项
+
+以下按范围边界标注；不改 `plan-full-game/tasks.md` 与 `plan-fragment-crossing/tasks.md`，勾选交整合任务。
+
+| 规格／任务 | 状态 | 已有证据与缺口 |
+|---|---|---|
+| plan-full-game 1.3（差异 A 核对奖励） | 已有证据待回填 | `011de6b` 已补池护身/疾步，技能表 4 种，单槽已装后仍 3 个合法候选；S06 已改判通过，处理记录见上文本文件差异 A 与 S06 行 |
+| plan-full-game 1.6（补 P168 和七类音频） | 待所有者（自动已有证据） | 自动：P168 三档 + 48 张对照图、`JourneyAudioTests` 3 项 + `AudioServiceTests` 4 项已通过；试听与风格并排结论待所有者 |
+| plan-full-game 1.7（所有者至少三局） | 待所有者 | 14.4 三局手感与时长记录待所有者；用户暂不手测 |
+| plan-full-game 6.6（所有者验收完整旅程） | 待所有者 | 完整版三次不同种子熟练通关尚不具备（当前仅两层样局），未签 |
+| plan-full-game 1.8（M0 放行） | 阻塞／未放行 | 见下「1.8 M0 放行核对」；未达项保留阻塞，不勾选 |
+| plan-full-game 2.7（局号、房初快照和基础恢复） | 缺原验证证据 | `ProgressStore` 与 `CrossingCheckpoint`、`JourneyCrossingTests` 8 项已有；缺过门前后中断分别还原最后成功节点、错误配置保留原进度且不给空场的全部反例 |
+| plan-full-game 3.6（扩展保存退出） | 待独立包实跑补齐 | 控制器级 `JourneyCrossingTests.Crossing_StopSaveExit_NewSessionResume_CompletesAndSettlesOnce`、`SaveExitFailure_Unavailable_ShowsRetryAndKeepsRun_RetrySucceeds` 已通过；独立包 `resume` 实跑停在第 3 房（`evidence-20261216/resume-stop` 26 文件、`resume-continue` 4 文件）未取得；缺复活后、重掷、替换、购买、领奖、过层处逐一重启（战斗/首层首领处保存退出由并行任务补实跑） |
+| plan-full-game 3.7（存档版本说明及迁移样本） | 缺原验证证据 | 存档迁移说明文档未形成；`ProgressStoreTests`/`JourneyCrossingTests` 已覆盖主档损坏、备份恢复、旧档归档、未知版本拒读、不可写等部分，缺完整逐例迁移样本（并行存档任务在处理） |
+| plan-full-game 6.1（键鼠重绑与手柄全程） | 缺原验证证据 | 未实现（`ShardsInput.inputactions` 无 Gamepad 绑定、无键鼠重绑 UI）；`plan-full-game/tasks.md` 保持未勾选 |
+| plan-full-game 2.8（M1 放行） | 待独立包实跑补齐 | 已有 `crossing` 显式无敌两层通关（`PASS Victory`、seed=3、约 310s、137 实拍、`settledRuns` 单条）；缺**另一局第二层死亡重开**、关无敌连续通关（如放行所需）、同层跨世界与跨层继承录像/种子/路线/可读性对照/场景回收结果归档；`resume` 续玩实跑进行中 |
+| plan-full-game 1.5（同一候选包复验独立流程） | 待独立包实跑补齐 | 仅有两房 `twoA`/`twoB` 同种子一致与 `crossing` 无敌通关；缺关无敌正常通关、死亡/放弃/再来一局完整独立包组合、同种同选全程两次对比、同进度高低战力各一组实跑（`high`/`low` 仅参数级测试） |
+| plan-fragment-crossing 1.3（多层配置田园预演与过层落脚点） | 缺原验证证据 | 样局路线两张预演房与水墨落脚点已在 `CrossingRoute`/新布局接入（`CrossingRouteTests`、`CrossingLayoutTests` 通过）；缺「走 1.4 两路看风带与阵风方向、带伤/部分弹匣/原模组领取或放弃层奖后进入 2.1、前后重启不重发」逐项实测（2026-12-16 回填建议） |
+| plan-fragment-crossing 1.8（联跑两层） | 待独立包实跑补齐 | 现有仅 `crossing` 无敌两层通关与 `crossing-stop`→`resume` 首层首领续玩进行中；缺新档关无敌走全普通路、另一次选精英后二层阵亡并换路线；缺版本、种子、选择、分段用时、失败房与图形设备录像；缺战斗未清、已清、过层后各中断一次且重开新局仍可练习 |
+| plan-fragment-crossing 2.1（支路事件与可选商店） | 缺原验证证据 | `RunMarketTests`、`TradePanelTests`、`JourneyCrossingTests` 已覆盖 43 条 `trade.*` 键、五种商品、售价与去重入账、洗字摊购买/重掷/布条摊；缺现币足额/不足、满血、免费离开、取消、连按、普通/精英出口、三门已满未叠第四扇的逐项实跑（回填建议） |
+| plan-fragment-crossing 2.2（事件后奖池与恢复） | 缺原验证证据 | 额外一次重掷、候选不重复、次数与扣币只变一次、断点保存已有 `JourneyCrossingTests`；缺交叉商店购买、满储备、先取再放弃、退出重进等逐项（回填建议） |
+| plan-fragment-crossing 2.4（失败回营与再入同层） | 缺原验证证据（待裁定） | 死亡/复活/放弃后的回营结算与再入同层未实现（回填建议「本轮未实现」）；需 D06 放弃收益裁定 |
+
+#### 1.8 M0 放行核对（tasks.md 原文：同包核对原 9.6–9.9、10.3–10.10、11.1–11.6、12.2–12.9、12.11、13.2、14.1–14.5 的验证原文，关闭 S06/S12/S13/P168 及满栏差异，原签字和独立包性能证据齐备，未达项保留阻塞）
+
+- 原 9.6–9.9：4 项均「已有证据待回填」（证据见上表）。
+- 10.3–10.10：10.3「待所有者」；10.4–10.10 七项「已有证据待回填」。
+- 11.1–11.6：11.1、11.3、11.4、11.5 已通过（本文件原未勾对照表保留）；11.2「已有证据待回填」；11.6「缺原验证证据」。
+- 12.2–12.9、12.11：9 项均「已有证据待回填」。
+- 13.2：「待所有者」（自动接线与独立预警音色已通过，缺试听签字）。
+- 14.1：「已有证据待回填」（本文件已回填）；14.2–14.5：「待所有者」（14.2 当前包未重测、14.3 缺无无敌/死亡重开实跑待补齐、14.4 缺三局、14.5 CLI 未执行）。
+- 关闭项：**S06 已关闭**（`011de6b` 补池 4 技能 + `RewardTests`/`LootPanelTests` 三候选 + 本文件改判通过）；**P168 已关闭**（main 3 项 + `p168.xml` 21/21 + 48 张对照图）。
+- 未关闭项：**S12**（无无敌局在第 8 房 Boss 阵亡，仍部分通过）；**S13**（高低战力两组未跑，通关记录为无敌局，仍部分通过）；**满栏差异 B**（`relics.json` 6 件 < 上限 8，满栏为夹具前提，未关闭）。
+- 原签字与独立包性能：10.3/13.2/14.4 所有者签字未取得；14.2 性能数据为旧单层包 `24c23e60…`，当前整合包未重测；`resume`/第二层死亡重开/首层重进独立包实跑由并行任务补齐中。
+- **结论：1.8 未达，保留阻塞，不勾选；不因存在待所有者项而停止本次回填。**
+
+### 验证记录（tasks.md 自带「验证:」原文）
+
+- **14.1**（没有未填结果的行,失败项都有对应的修复提交或记录在案的偏差说明）：本文件 214 场景 + 13 组 S 每行均有结果；未验 0 行、阻塞 0 项（P168 与 S06 改判，差异 A 对应修复提交 `011de6b`）；S12、S13 与差异 B 已记录在案；29 项中仍缺证/待所有者项在本节逐条标注状态，没有空结果行或冒充通过。**文档侧满足 14.1；勾选交整合。**
+- **14.5**（校验通过,验收文档与规格的 P1 范围逐条对应）：文档侧逐条对应已完成（13 份规格、123 需求／214 场景 + S01–S13；P168 与 S06 已更新；29 项状态表已列）。校验侧：`openspec` 命令不在 PATH（`command not found`），`openspec validate establish-game-baseline --strict` 未执行；**14.5 未完全满足，保持待所有者/放行校验，不冒充通过。**
+- **1.8**（同包核对原 9.6–9.9、10.3–10.10、11.1–11.6、12.2–12.9、12.11、13.2、14.1–14.5 的验证原文，关闭 S06/S12/S13/P168 及满栏差异，原签字和独立包性能证据齐备，未达项保留阻塞）：逐项见上「1.8 M0 放行核对」；S06/P168 已关闭，S12/S13/满栏差异 B 未关闭，所有者签字与当前整合包性能/独立包实跑未齐备，**1.8 未达，阻塞。**
+
+### 证据索引
+
+- 技能表：`game/Assets/StreamingAssets/Data/skills.json`（4 项：`skill.shockwave`、`skill.flying_blade`、`skill.ward`、`skill.dash`）；提交 `011de6b` → `7656c60` → `45e25bf`。
+- 测试结果：`artifacts/unity/editmode-results.xml`（665/665，19:21:18–19:21:58Z）；`artifacts/unity/playmode-results.xml`（413/413，19:22:10–19:27:20Z，含 `P168ReadabilityTests` 3 项、`PastoralHudEvidenceTests` 3 项、`JourneyCrossingTests` 8 项）；整合工作树 `20261215-隙光-现行规格实现/_work/core-all.trx`（dotnet 590/590）、`_work/p168.xml`（21/21）。
+- 截图：`artifacts/screenshots/P168/`（48 张）；整合工作树 `20261215-隙光-现行规格实现/_work/P168-final/`（48 张）、`_work/hud/{shoulder-wind,first-person-damage,top-down-rifts}.png`（3 张）、`_work/settings/`（3 张）、`_work/ink-views/`（4 张）；`artifacts/screenshots/P1Enemy-weakpoint-elite.png`；`artifacts/screenshots/view-*.png`。
+- 独立包实跑：整合工作树 `20261215-隙光-现行规格实现/evidence-20261216/`（`full-crossing` 140 文件、`resume-stop` 26、`resume-continue` 4、`user-full` 3、`user-resume` 3）。
+- 音频与来源：`docs/third-party.md`、`game/Assets/Authored/Resources/JourneyAudio/`（CC0 音效 8 个 + 背景乐 `determined_pursuit_loop.ogg`）。
+- 规格与回填建议：`openspec/changes/establish-game-baseline/tasks.md`（29 未勾）；`openspec/changes/plan-full-game/tasks.md`（51 未勾，末尾整合进展记录）；`openspec/changes/plan-fragment-crossing/tasks.md`（20 未勾）；整合工作树 `20261215-隙光-现行规格实现/plan-fragment-crossing-回填建议.md`；主目录 `2026-12-17-隙光-下一步梳理/下一步梳理.md`。

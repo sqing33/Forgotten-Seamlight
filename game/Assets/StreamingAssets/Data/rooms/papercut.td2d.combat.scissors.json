@@ -1,0 +1,45 @@
+{
+  "id": "papercut.td2d.combat.scissors",
+  "description": "三道剪刀裁:西中东三条竖纸,折线在 x=-6 与 x=6,纸门上下错开;中条立两道纸窗棂,正好一屏多、镜头跟随。",
+  "world": "world.papercut",
+  "viewMode": "topDown2D",
+  "function": "combat",
+  "arena": { "size": [32, 20], "wallHeight": 6 },
+  "walls": [
+    { "center": [-6, -8.75], "size": [0.4, 2.5], "height": 2.4 },
+    { "center": [-6, -0.7], "size": [0.4, 8.4], "height": 2.4 },
+    { "center": [-6, 8.05], "size": [0.4, 3.9], "height": 2.4 },
+    { "center": [6, -8.25], "size": [0.4, 3.5], "height": 2.4 },
+    { "center": [6, 0.3], "size": [0.4, 8.4], "height": 2.4 },
+    { "center": [6, 8.55], "size": [0.4, 2.9], "height": 2.4 }
+  ],
+  "cover": [
+    { "center": [-11, 0], "size": [2, 2], "height": 2.4 },
+    { "center": [-12.5, 6.5], "size": [1.6, 1.6], "height": 2.2 },
+    { "center": [-12.5, -6.5], "size": [1.6, 1.6], "height": 2.2 },
+    { "center": [0, -4.5], "size": [3, 1.2], "height": 2.2 },
+    { "center": [0, 4.5], "size": [3, 1.2], "height": 2.2 },
+    { "center": [11, 0], "size": [2, 2], "height": 2.4 },
+    { "center": [12.5, 6.5], "size": [1.6, 1.6], "height": 2.2 },
+    { "center": [12.5, -6.5], "size": [1.6, 1.6], "height": 2.2 }
+  ],
+  "playerSpawn": { "position": [-13.5, 0, 0], "yaw": 90 },
+  "enemySpawns": [
+    { "position": [-9, 0, -7], "tags": ["ground"] },
+    { "position": [-9, 0, 7], "tags": ["ground"] },
+    { "position": [-3, 0, 0], "tags": ["ground"] },
+    { "position": [3, 0, -7], "tags": ["ground"] },
+    { "position": [3, 0, 7], "tags": ["ground"] },
+    { "position": [9, 0, -5], "tags": ["ground"] },
+    { "position": [13.5, 0, 0], "tags": ["ground"] },
+    { "position": [9, 0, 5.5], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [-16, 0] },
+    { "role": "exit", "position": [16, 0] },
+    { "role": "exit", "position": [0, 10] },
+    { "role": "exit", "position": [0, -10] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 0]
+}

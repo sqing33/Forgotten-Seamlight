@@ -91,6 +91,10 @@
   "relic.riposte_badge.desc": "<kw>弹反</kw>成功后下一击的伤害加成变为原来的 <num>{parryBonusScale}</num> 倍。需要用能格挡的武器(剑)弹反才会触发。",
   "relic.rime_cloak.name": "凝霜披肩",
   "relic.rime_cloak.desc": "受到伤害时,给半径 <num>{radius}</num> 米内的敌人各附加 <num>{freezeStacks}</num> 层<kw>冰冻</kw>。状态的持续伤害不会触发。",
+  "relic.last_stand.name": "背水",
+  "relic.last_stand.desc": "生命不高于生命上限的 <num>{healthThreshold:0%}</num> 时,造成的直接伤害提高 <num>{damageBonus:0%}</num>。状态的持续伤害不受影响。",
+  "relic.frost_shield.name": "霜盾",
+  "relic.frost_shield.desc": "受到的伤害降低 <num>{damageReduction:0%}</num>。",
 
   "boon.sword_wave.name": "剑气",
   "boon.sword_wave.desc": "近战武器普攻的终结段向瞄准方向发出一道飞行的斩击,飞行 <num>{waveRange}</num> 米,穿过并伤害路径上的所有敌人,造成武器基础伤害的 <num>{waveDamageScale:0%}</num>。",
@@ -241,6 +245,8 @@
   "journey.main.subtitle": "穿过裂隙，循风寻找裂源。",
   "journey.main.start": "开始游戏",
   "journey.main.exit": "退出游戏",
+  "camp.entry": "进入营地",
+  "camp.results": "返回营地",
   "journey.intro": "世界相撞，碎裂成无数房间。身为修补者，你要穿过碎片间的裂隙，找到裂源。",
   "journey.pause.title": "已暂停",
   "journey.pause.resume": "继续游戏",
@@ -434,5 +440,17 @@
   "crossing.layer": "稻草人已倒下。层奖励可选两项，穿过裂隙继续。",
   "crossing.victory": "两层样局完成",
   "crossing.ending": "墨潮退去，通往下一片世界的路仍在裂隙深处。",
-  "crossing.hud": "墨势 {count}/4　双方 +{percent}%"
+  "crossing.hud": "墨势 {count}/4　双方 +{percent}%",
+  "character.knight.name": "骑士",
+  "character.cloak-woman.name": "披风女子",
+
+  "world.papercut.name": "剪纸",
+  "world.papercut.rule.name": "分层",
+  "world.papercut.rule.desc": "场地由前、中、后几张纸景叠成:近战只能命中与攻击者同一张纸上的目标,远程可以穿层命中;沿折线上的镂空纸门进出换层。",
+  "journey.field.rule.papercut": "剪纸 · 分层:异层挥砍落空,远程穿层可中;找折线上的纸门近身。",
+  "enemy.paper_shuttle.name": "纸梭",
+  "room.papercut.shoulder.a.name": "三层折纸屏",
+  "room.papercut.shoulder.b.name": "纸鸢泽",
+  "room.papercut.top2d.a.name": "三道剪刀裁",
+  "room.papercut.top2d.b.name": "纸鸢畑"
 }

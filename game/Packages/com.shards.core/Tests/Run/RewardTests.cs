@@ -471,7 +471,7 @@ namespace Shards.Core.Tests.Run
         public void 遗物全部持有时没有可领候选()
         {
             BuildHarness run = RunFixtures.StartingBuild();
-            // 六件遗物全部带上之后,遗物奖励没有候选:这份奖励没有什么可领的。
+            // 遗物全部带上之后,遗物奖励没有候选:这份奖励没有什么可领的。
             foreach (RelicDef relic in RunFixtures.Db().Relics.Items)
             {
                 Own(run, relic.Id);

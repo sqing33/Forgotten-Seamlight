@@ -226,5 +226,55 @@
         }
       ]
     }
+  },
+  {
+    "id": "enemy.paper_shuttle",
+    "nameKey": "enemy.paper_shuttle.name",
+    "health": 55,
+    "poise": { "toughness": 18, "staggerDuration": 0.4, "staggerImmunity": 0, "recoveryDelay": 2, "recoveryPerSecond": 18 },
+    "movement": { "speed": 4.4 },
+    "attacks": [
+      {
+        "id": "slash",
+        "delivery": "melee",
+        "aim": "target",
+        "damage": 11,
+        "range": { "min": 0, "max": 2 },
+        "gap": 1.1,
+        "timeline": {
+          "windup": 0.55,
+          "active": 0.15,
+          "recovery": 0.5,
+          "shape": { "kind": "sector", "radius": 2.2, "angle": 110 },
+          "damageScale": 1,
+          "stagger": 12,
+          "knockback": 0.6,
+          "parryable": true
+        }
+      },
+      {
+        "id": "dart",
+        "delivery": "projectile",
+        "aim": "target",
+        "damage": 7,
+        "range": { "min": 3, "max": 12 },
+        "gap": 2.2,
+        "timeline": {
+          "windup": 0.7,
+          "active": 0,
+          "recovery": 0.6,
+          "shape": { "kind": "line", "length": 12, "radius": 0.15 },
+          "damageScale": 1,
+          "stagger": 5,
+          "knockback": 0,
+          "parryable": true
+        },
+        "projectile": { "speed": 13, "lifetime": 2.5, "count": 1, "spread": 0, "radius": 0.12, "windFactor": 1 }
+      }
+    ],
+    "cost": 11,
+    "spawnWeight": 1,
+    "worlds": ["world.papercut"],
+    "viewModes": ["overShoulder", "topDown2D"]
   }
 ]

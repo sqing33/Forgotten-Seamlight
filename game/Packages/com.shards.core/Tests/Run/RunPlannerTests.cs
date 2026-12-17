@@ -549,16 +549,16 @@ namespace Shards.Core.Tests.Run
         // ---------- room-system:房间类别与模板 ----------
 
         [Test]
-        public void 第一阶段的模板登记_三个房间类别各两个战斗模板_外加Boss起始休整各一个()
+        public void 第一阶段的模板登记_田园三类与剪纸两类各有两个战斗模板_外加Boss起始休整各一个()
         {
             ContentDatabase db = Db();
-            Assert.AreEqual(9, db.RoomTemplates.Count);
+            Assert.AreEqual(13, db.RoomTemplates.Count);
             LayerPlanDef layer = db.Run.FindLayer(1);
-            Assert.AreEqual(3, layer.RoomCategories.Count);
+            Assert.AreEqual(5, layer.RoomCategories.Count);
             var modes = new List<ViewMode>();
             foreach (RoomCategoryDef category in layer.RoomCategories)
             {
-                Assert.AreEqual("world.pastoral", category.World);
+                Assert.That(category.World == "world.pastoral" || category.World == "world.papercut");
                 modes.Add(category.ViewMode);
                 foreach (RoomFunction function in new[] { RoomFunction.Combat, RoomFunction.Elite, RoomFunction.Hard })
                 {
@@ -566,7 +566,11 @@ namespace Shards.Core.Tests.Run
                 }
             }
 
-            CollectionAssert.AreEquivalent(new[] { ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D }, modes);
+            CollectionAssert.AreEquivalent(new[]
+            {
+                ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D,
+                ViewMode.OverShoulder, ViewMode.TopDown2D,
+            }, modes);
 
             var shoulder = new RoomCategory("world.pastoral", ViewMode.OverShoulder);
             Assert.AreEqual(1, RoomTemplates.For(db, shoulder, RoomFunction.Start).Count);
@@ -652,7 +656,7 @@ namespace Shards.Core.Tests.Run
             for (int i = templates.Count - 1; i >= 0; i--)
             {
                 string id = (string)templates[i]["id"];
-                if (id.Contains(".first.") || id.Contains(".top2d.") || id == "room.pastoral.shoulder.b")
+                if (id.Contains(".first.") || id.Contains(".top2d.") || id.StartsWith("room.papercut.") || id == "room.pastoral.shoulder.b")
                 {
                     templates.RemoveAt(i);
                 }
@@ -660,8 +664,10 @@ namespace Shards.Core.Tests.Run
 
             JObject runJson = JObject.Parse(source.ReadText(RunConfig.FileName));
             var categories = (JArray)runJson["layers"][0]["roomCategories"];
-            categories.RemoveAt(2);
-            categories.RemoveAt(1);
+            while (categories.Count > 1)
+            {
+                categories.RemoveAt(categories.Count - 1);
+            }
             ContentLoadResult edited = ContentLoader.Load(source.Set("room_templates.json", templates.ToString()).Set(RunConfig.FileName, runJson.ToString()));
             Assert.IsTrue(edited.Ok, RunFixtures.Describe(edited));
 
@@ -763,7 +769,7 @@ namespace Shards.Core.Tests.Run
             Assert.AreEqual(3, RewardGenerator.CountEligible(harness.Build, RewardCategory.Skill));
             Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
 
-            // 六件遗物都带上之后,遗物也不再出现在门上。
+            // 遗物全部带上之后,遗物也不再出现在门上。
             foreach (RelicDef relic in Db().Relics.Items)
             {
                 Assert.IsTrue(harness.Acquire(relic.Id).Succeeded);
@@ -1125,8 +1131,10 @@ namespace Shards.Core.Tests.Run
 
         // ---------- dynamic-difficulty:高难门的回报 ----------
 
+        // 遗物扩充到八件之后,这两扇门都还留有提档的余地(可获得的遗物多于三件,且没有哪一档占满),
+        // 所以两处都是"稀有度提升"。"没有余地时改用多选一件"由  同档遗物不能提档_多取也要预留本房未领的两件  覆盖。
         [TestCase(0, HardRewardBonus.RarityUp)]
-        [TestCase(2, HardRewardBonus.ExtraPick)]
+        [TestCase(2, HardRewardBonus.RarityUp)]
         public void 种子29_高难遗物门只在尚有抽取余地时提档(int thirdDoor, HardRewardBonus bonus)
         {
             RunSim sim = RunSim.Start(29UL);
@@ -1176,10 +1184,17 @@ namespace Shards.Core.Tests.Run
             List<RoomPlan> doors = RunPlanner.PlanDoors(result.Database, sim.Run.Random, sim.Build, context);
             Assert.AreEqual(RewardCategory.Relic, doors[2].Reward);
             Assert.AreEqual(HardRewardBonus.ExtraPick, doors[2].Bonus);
-            Assert.IsTrue(sim.Harness.Acquire(result.Database.Relics.Items[0].Id).Succeeded);
-            Assert.IsTrue(RunPlanner.IsOfferable(result.Database, sim.Build, context, RewardCategory.Relic));
-            Assert.IsTrue(sim.Harness.Acquire(result.Database.Relics.Items[1].Id).Succeeded);
+            // 一件一件地拿:本房还没领的两件也要预留,直到"可获得的遗物减去预留的两件不足三件"。
+            int owned = 0;
+            while (RunPlanner.IsOfferable(result.Database, sim.Build, context, RewardCategory.Relic))
+            {
+                Assert.IsTrue(sim.Harness.Acquire(result.Database.Relics.Items[owned].Id).Succeeded);
+                owned++;
+                Assert.LessOrEqual(owned, result.Database.Relics.Count);
+            }
+
             Assert.IsFalse(RunPlanner.IsOfferable(result.Database, sim.Build, context, RewardCategory.Relic));
+            Assert.AreEqual(result.Database.Relics.Count - 4, owned, "可获得的遗物减去预留的两件不足三件时,门不再能标遗物");
         }
 
         [Test]
@@ -1511,7 +1526,7 @@ namespace Shards.Core.Tests.Run
                 var categories = (JArray)root["layers"][0]["roomCategories"];
                 categories.Add(categories[0].DeepClone());
             });
-            StringAssert.Contains("layers[0].roomCategories[3]", RunFixtures.Describe(duplicate));
+            StringAssert.Contains("layers[0].roomCategories[5]", RunFixtures.Describe(duplicate));
 
             ContentLoadResult unknownWorld = RunFixtures.LoadWithRun(root => root["layers"][0]["roomCategories"][1]["world"] = "world.nowhere");
             Assert.IsFalse(unknownWorld.Ok);

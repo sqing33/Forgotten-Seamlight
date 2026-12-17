@@ -382,9 +382,11 @@ namespace Shards.Core.Tests.Run
         {
             var run = Start();
             AdvanceTo(run, 13);
-            foreach (var relic in _content.Relics.Items.Where(r => r.Rarity >= Rarity.Rare).Take(2))
+            // 稀有以上的遗物不够三件时,精英门改发模组。扩充到八件之后要多拿几件才会出现这种情况。
+            while (RewardGenerator.Eligible(run.Build, RewardCategory.Relic).Count(r => r.Rarity >= Rarity.Rare) >= 3)
             {
-                Assert.IsTrue(run.Build.AcquireRelic(relic).Succeeded);
+                RelicDef next = _content.Relics.Items.First(r => r.Rarity >= Rarity.Rare && !run.Build.Relics.Has(r.Id));
+                Assert.IsTrue(run.Build.AcquireRelic(next).Succeeded);
             }
 
             run.CompleteRoom();

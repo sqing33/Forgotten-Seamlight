@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="10" result="Passed" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.8859096">
+  <test-suite type="TestSuite" id="1000" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="675" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.885910" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1760" name="Shards.Editor.Tests.dll" fullname="C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-bdb0c0fd/game/Library/ScriptAssemblies/Shards.Editor.Tests.dll" runstate="Runnable" testcasecount="85" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.860994" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="1688" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1761" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="85" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.860322" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1762" name="Editor" fullname="Shards.Editor" runstate="Runnable" testcasecount="85" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.860131" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1763" name="Tests" fullname="Shards.Editor.Tests" runstate="Runnable" testcasecount="85" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.859782" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1660" name="CharacterRigTests" fullname="Shards.Editor.Tests.CharacterRigTests" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.857817" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1661" name="CharacterPacks_RegisterKnightAndCloakWoman_AndPlayerStaysKnight" fullname="Shards.Editor.Tests.CharacterRigTests.CharacterPacks_RegisterKnightAndCloakWoman_AndPlayerStaysKnight" methodname="CharacterPacks_RegisterKnightAndCloakWoman_AndPlayerStaysKnight" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="139787254" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.034209" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1670" name="CloakWoman_IdlePose_HipsMatchHerLegs_AndFeetStayOnTheGround" fullname="Shards.Editor.Tests.CharacterRigTests.CloakWoman_IdlePose_HipsMatchHerLegs_AndFeetStayOnTheGround" methodname="CloakWoman_IdlePose_HipsMatchHerLegs_AndFeetStayOnTheGround" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="2063134759" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.492009" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards][Test] 披风女子:腿长比例 3.1054,待机时髋部高度 0.839 米,骑士 0.270 × k = 0.839 米;脚踝离地 0.092 米(绑定姿势 0.096 米)。
+]]></output>
+              </test-case>
+              <test-case id="1663" name="CloakWoman_ImportsSkeletonOnly_AnimationsComeFromKnight" fullname="Shards.Editor.Tests.CharacterRigTests.CloakWoman_ImportsSkeletonOnly_AnimationsComeFromKnight" methodname="CloakWoman_ImportsSkeletonOnly_AnimationsComeFromKnight" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1717634051" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.004570" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1669" name="CloakWomanRig_IsComplete" fullname="Shards.Editor.Tests.CharacterRigTests.CloakWomanRig_IsComplete" methodname="CloakWomanRig_IsComplete" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1621004025" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.007199" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1668" name="HipsParentSpaceValidation_PassesForTheSameSpace_AndThrowsWhenTheSkeletonRootIsScaled" fullname="Shards.Editor.Tests.CharacterRigTests.HipsParentSpaceValidation_PassesForTheSameSpace_AndThrowsWhenTheSkeletonRootIsScaled" methodname="HipsParentSpaceValidation_PassesForTheSameSpace_AndThrowsWhenTheSkeletonRootIsScaled" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="380692052" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.010620" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1667" name="HipsValidation_PassesForProportionalHips_AndThrowsWithTheNumbersOtherwise" fullname="Shards.Editor.Tests.CharacterRigTests.HipsValidation_PassesForProportionalHips_AndThrowsWithTheNumbersOtherwise" methodname="HipsValidation_PassesForProportionalHips_AndThrowsWithTheNumbersOtherwise" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="359685992" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.001624" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards][Test] 骑士:腿长 0.2580 米,髋部静止高度 0.2795 米(导入缩放 0.6891)。
+]]></output>
+              </test-case>
+              <test-case id="1662" name="Knight_ImportsItsOwnAnimations" fullname="Shards.Editor.Tests.CharacterRigTests.Knight_ImportsItsOwnAnimations" methodname="Knight_ImportsItsOwnAnimations" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="509280167" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.001015" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1664" name="PlayerRig_MatchesTheKnightSpec" fullname="Shards.Editor.Tests.CharacterRigTests.PlayerRig_MatchesTheKnightSpec" methodname="PlayerRig_MatchesTheKnightSpec" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1288794799" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.031005" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1665" name="RetargetedClip_KeepsOnlyHipsPosition_ScaledByTheFactor" fullname="Shards.Editor.Tests.CharacterRigTests.RetargetedClip_KeepsOnlyHipsPosition_ScaledByTheFactor" methodname="RetargetedClip_KeepsOnlyHipsPosition_ScaledByTheFactor" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1217627938" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.203599" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1666" name="RetargetedClip_OnTheModel_ScalesTheHips_AndKeepsTheModelsOwnBones" fullname="Shards.Editor.Tests.CharacterRigTests.RetargetedClip_OnTheModel_ScalesTheHips_AndKeepsTheModelsOwnBones" methodname="RetargetedClip_OnTheModel_ScalesTheHips_AndKeepsTheModelsOwnBones" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="570044682" result="Passed" start-time="2026-12-16 19:16:44Z" end-time="2026-12-16 19:16:44Z" duration="0.051090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards][Test] 改写剪辑:髋部高度 0.270 → 0.243 米(比例 0.9);源剪辑里带位置曲线的其他骨骼 50 根。
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

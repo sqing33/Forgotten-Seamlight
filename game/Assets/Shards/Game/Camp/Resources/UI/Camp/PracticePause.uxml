@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Camp.uss" />
+    <ui:VisualElement class="shards-screen shards-scrim">
+        <ui:VisualElement class="shards-panel camp-pause">
+            <ui:Label name="practice-pause-title" class="shards-title" />
+            <ui:Label name="practice-pause-body" class="shards-text camp-line" />
+            <ui:VisualElement class="shards-divider" />
+            <ui:VisualElement class="camp-buttons">
+                <ui:Button name="practice-skip" class="shards-button" />
+                <ui:Button name="practice-resume" class="shards-button shards-button--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

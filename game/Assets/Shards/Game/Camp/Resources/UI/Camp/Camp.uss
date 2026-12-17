@@ -1,0 +1,132 @@
+/* 营地模块自己的样式:只用全局主题里的变量,不在这里写颜色与字号数值。 */
+
+.camp-screen {
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 40px 56px;
+}
+
+.camp-panel {
+    width: 1010px;
+    max-width: 96%;
+    border-top-color: var(--shards-color-accent);
+}
+
+.camp-title { letter-spacing: 6px; }
+.camp-line { margin-top: 8px; }
+.camp-section { margin-top: 18px; color: var(--shards-color-accent); }
+.camp-rows { margin-top: 6px; }
+
+.camp-row {
+    flex-direction: row;
+    align-items: flex-start;
+    min-height: 36px;
+    padding: 3px 0;
+}
+
+.camp-row > .shards-text--dim {
+    width: 150px;
+    flex-shrink: 0;
+}
+
+.camp-row-value {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.camp-loadout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.camp-weapon {
+    width: 452px;
+    margin: 4px 14px 4px 0;
+}
+
+.camp-weapon-button {
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    -unity-text-align: middle-left;
+}
+
+.camp-weapon-locked {
+    color: var(--shards-color-text-disabled);
+    border-color: var(--shards-color-panel-border);
+}
+
+.camp-weapon > .shards-text {
+    margin-top: 2px;
+    white-space: normal;
+}
+
+.camp-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.camp-buttons > .shards-button {
+    min-width: 150px;
+    min-height: 54px;
+}
+
+/* 主菜单上的营地入口:右下角,与主菜单的按钮列不重叠。 */
+.camp-entry-screen {
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 40px 56px;
+}
+
+.camp-entry {
+    width: 380px;
+    border-top-color: var(--shards-color-accent);
+}
+
+.camp-entry .camp-section { margin-top: 0; }
+.camp-entry-button { width: 100%; min-height: 56px; margin: 12px 0 0; }
+
+/* 练习步骤面板:右侧居中,不压准星和左下的战斗 HUD。 */
+.camp-practice-screen {
+    justify-content: center;
+    align-items: flex-end;
+    padding-right: 36px;
+}
+
+.camp-practice {
+    width: 540px;
+    max-width: 92%;
+    border-left-color: var(--shards-color-accent);
+    border-left-width: 4px;
+}
+
+.camp-practice .camp-section { margin-top: 0; }
+.camp-steps { margin-top: 10px; }
+
+.camp-step {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 4px 0;
+}
+
+.camp-step-mark {
+    width: 34px;
+    flex-shrink: 0;
+    color: var(--shards-color-text-dim);
+}
+
+.camp-step-text {
+    flex-grow: 1;
+    flex-basis: 0;
+    color: var(--shards-color-text-dim);
+}
+
+.camp-step--current .camp-step-mark { color: var(--shards-color-accent); }
+.camp-step--current .camp-step-text { color: var(--shards-color-text); }
+.camp-step--done .camp-step-mark { color: var(--shards-color-positive); }
+.camp-step--done .camp-step-text { color: var(--shards-color-text-dim); }
+
+.camp-pause { width: 760px; }

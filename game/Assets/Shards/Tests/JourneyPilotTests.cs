@@ -38,6 +38,8 @@ namespace Shards.Tests
         [TestCase("crossing", true)]
         [TestCase("crossing-stop", true)]
         [TestCase("resume", true)]
+        [TestCase("crossing-death", true)]
+        [TestCase("first-reenter", false)]
         public void OnlyExplicitGodFlagEnablesProtection(string mode, bool god)
         {
             var options = JourneyPilotOptions.Parse(new[] { "-shardsPilot", mode, "-shardsSeed", "17",
@@ -46,6 +48,15 @@ namespace Shards.Tests
             Assert.That(options.God, Is.EqualTo(god));
             Assert.That(options.Timeout, Is.EqualTo(123));
             Assert.That(options.Directory, Is.EqualTo(Path.GetFullPath("pilot-output")));
+        }
+
+        [Test]
+        public void FocusProbeOptionParsesSecondsAndRejectsInvalidValues()
+        {
+            var options = JourneyPilotOptions.Parse(new[] { "-shardsPilot", "resume", "-shardsSeed", "3", "-shardsPilotDir", "evidence", "-shardsPilotFocusProbe", "12.5" });
+            Assert.That(options.FocusProbeAt, Is.EqualTo(12.5f));
+            Assert.Throws<ArgumentException>(() => JourneyPilotOptions.Parse(new[] { "-shardsPilot", "resume", "-shardsSeed", "3", "-shardsPilotDir", "evidence", "-shardsPilotFocusProbe", "0" }));
+            Assert.Throws<ArgumentException>(() => JourneyPilotOptions.Parse(new[] { "-shardsPilot", "resume", "-shardsSeed", "3", "-shardsPilotDir", "evidence", "-shardsPilotFocusProbe" }));
         }
 
         [Test]
@@ -63,6 +74,7 @@ namespace Shards.Tests
         [TestCase("-shardsPilot death -shardsSeed 42 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot defend -shardsSeed 3 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot again -shardsSeed 3 -shardsPilotDir evidence -shardsGod")]
+        [TestCase("-shardsPilot first-reenter -shardsSeed 3 -shardsPilotDir evidence -shardsGod")]
         [TestCase("-shardsPilot unknown -shardsSeed 42 -shardsPilotDir evidence")]
         [TestCase("-shardsPilot -shardsSeed 42 -shardsPilotDir evidence -shardsTimeout 0")]
         [TestCase("-shardsPilot -shardsSeed 42 -shardsPilotDir evidence -shardsDoors 3")]

@@ -185,5 +185,27 @@ namespace Shards.Tests
             Assert.Throws<NotSupportedException>(() => declared.CreateCameraRig());
             Assert.Throws<NotSupportedException>(() => declared.CreateAimSolver());
         }
+
+        /// <summary>退出销毁顺序：角色先于视角控制器被销毁时，Exit 必须安全停用装置，不抛空引用（独立包退出栈）。</summary>
+        [UnityTest]
+        public IEnumerator ViewModeProfile_ExitAfterSubjectDestroyed_DeactivatesWithoutThrowing()
+        {
+            SpawnPlayer(Views);
+            yield return WaitUntilGrounded();
+            Views.Enter(ViewModeId.OverTheShoulder, ArenaContext());
+            yield return WaitFrames(3);
+            Assert.That(Views.IsActive, Is.True, "前提：销毁角色前已进入越肩档位。");
+            Assert.That(Views.Rig, Is.Not.Null, "前提：档位装置已建立。");
+
+            Views.enabled = false; // 只测显式 Exit（独立包在 GameBootstrap.OnDestroy 里由 Dispose 触发）。
+            UnityEngine.Object.Destroy(Player.gameObject);
+            yield return null;
+            Assert.That(Player == null, Is.True, "前提：角色对象已被销毁。");
+
+            Assert.That(() => Views.Exit(), Throws.Nothing);
+            Assert.That(Views.IsActive, Is.False);
+            Assert.That(Views.Rig, Is.Null);
+            Assert.That(Bootstrap.Displacement.Space, Is.SameAs(FreeMovementSpace.Instance));
+        }
     }
 }
