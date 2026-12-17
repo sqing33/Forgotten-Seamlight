@@ -83,7 +83,7 @@ namespace Shards.Tests
                 Assert.That(scale.FactorFor(item.Id), Is.EqualTo(Factor), item.Id + " 应按全模板口径取 ×5,不依赖白名单");
                 templateCount++;
             }
-            Assert.That(templateCount, Is.EqualTo(44), "共享池应含 44 个模板(含木刻版画 3 张)");
+            Assert.That(templateCount, Is.EqualTo(RoomTemplateCatalogTests.ExpectedIds.Length), "共享池模板数应与房间清单一致(含木刻版画 3 张)");
             foreach (var id in WoodcutContent.CombatTemplateIds)
             {
                 Assert.That(scale.FactorFor(id), Is.EqualTo(Factor), id + " 应按 ×5 放大");
