@@ -94,6 +94,7 @@ namespace Shards.Game.Rooms
         private Material _sky;
         private Transform _pastoral;
         private GameObject _root;
+        private readonly IReadOnlyList<Vector2> _clusters;
         private bool _disposed;
 
         /// <summary>刮刀棱脊数量(按周长生成)。</summary>
@@ -108,12 +109,19 @@ namespace Shards.Game.Rooms
         /// <summary>装饰水平尺寸随房间放大比例(基础房 1,×5 房 5),与地面贴图的米制平铺对应。</summary>
         public float DecorationScale { get; private set; } = 1f;
 
+        /// <summary>复用的核心层中场掩体簇数量(基础房为 0,×5 房为核心层按面积生成的簇数)。</summary>
+        public int MidfieldClusterCount => _clusters != null ? _clusters.Count : 0;
+
+        /// <summary>摆放中场掩体簇附近的装饰件数(色块 + 棱脊),按核心层 MidfieldClusters 复用。</summary>
+        public int ClusterDecorationCount { get; private set; }
+
         public int DecorationCount => RidgeCount + DabCount + BandCount;
 
-        public ImpastoScenery(Room room, Texture grain)
+        public ImpastoScenery(Room room, Texture grain, IReadOnlyList<Vector2> midfieldClusters = null)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
             _grain = grain;
+            _clusters = midfieldClusters != null ? new List<Vector2>(midfieldClusters) : (IReadOnlyList<Vector2>)Array.Empty<Vector2>();
             _palette = Pick(room.TemplateId);
             _oldSky = RenderSettings.skybox;
             _root = new GameObject("Impasto Scenery");
@@ -258,21 +266,40 @@ namespace Shards.Game.Rooms
             var area = width * depth;
             var safeScale = scale > 0f ? scale : 1f;
             DecorationScale = safeScale;
+            ClusterDecorationCount = 0;
+
+            var clusters = _clusters ?? Array.Empty<Vector2>();
+            var baseWidth = width / safeScale;
+            var baseDepth = depth / safeScale;
+            var basePerimeter = 2f * (baseWidth + baseDepth);
+            var clusterRing = 3.0f * Mathf.Min(safeScale, 2f);
 
             var ridges = new Batch();
             var dabs = new Batch();
             var bands = new Batch();
 
-            // 1) 刮刀棱脊:数量 = 周长 / 5 米(至少 8 条,不设上限);
-            //    一半沿四面墙内侧铺(墙脚向内的距离按放大比例算),一半撒到场地内场,
-            //    这样 ×5 放大后玩家周围与中场也有棱脊,不会只剩远处墙脚一圈。
-            RidgeCount = Mathf.Max(8, Mathf.RoundToInt(perimeter / 5f));
+            // 1) 刮刀棱脊:基础数量 = 周长 / 5 米(至少 8 条),按核心层 RoomScaleDensity.PerimeterCount 换算,不设上限;
+            //    一半沿四面墙内侧铺(墙脚向内的距离按放大比例算),其中一部分复用核心层中场掩体簇中心摆在簇外沿,
+            //    其余撒到场地内场。
+            var baseRidgeCount = Mathf.Max(8, Mathf.RoundToInt(basePerimeter / 5f));
+            RidgeCount = Mathf.Max(8, RoomScaleDensity.PerimeterCount(baseRidgeCount, safeScale));
             var wallRidges = Mathf.RoundToInt(RidgeCount * 0.5f);
+            var clusterRidges = Mathf.Min(RidgeCount - wallRidges, clusters.Count * 2);
             for (var i = 0; i < RidgeCount; i++)
             {
                 float x, z;
                 bool alongX;
-                if (i < wallRidges)
+                if (i >= wallRidges && i < wallRidges + clusterRidges)
+                {
+                    var cluster = clusters[(i - wallRidges) % clusters.Count];
+                    var angle = (i - wallRidges) * 2.399963f + 0.7f;
+                    var margin = 0.6f * safeScale;
+                    x = Mathf.Clamp(cluster.x + Mathf.Cos(angle) * clusterRing, -halfX + margin, halfX - margin);
+                    z = Mathf.Clamp(cluster.y + Mathf.Sin(angle) * clusterRing, -halfZ + margin, halfZ - margin);
+                    alongX = (i & 1) == 0;
+                    ClusterDecorationCount++;
+                }
+                else if (i < wallRidges)
                 {
                     var side = NextFloat() * perimeter;
                     var inset = (0.7f + NextFloat() * 1.8f) * safeScale;
@@ -319,13 +346,31 @@ namespace Shards.Game.Rooms
                 ridges.Box(Accent(color), new Vector3(x, height * 0.5f, z), new Vector3(length, height, thick), yaw);
             }
 
-            // 2) 地面颜料色块:数量 = 面积 / 70 平方米(至少 12 块,不设上限),按种子撒满场地;尺寸按比例放大。
-            DabCount = Mathf.Max(12, Mathf.RoundToInt(area / 70f));
+            // 2) 地面颜料色块:按核心层 RoomScaleDensity.FromArea 的面积密度(每 70 平方米 1 块,至少 12 块),不设上限;
+            //    至多一半复用中场掩体簇中心摆在簇外沿,其余按种子撒满场地;尺寸按比例放大。
+            DabCount = Mathf.Max(12, RoomScaleDensity.FromArea(1f / 70f, new Vector2(width, depth)));
+            var clusterDabs = clusters.Count > 0 ? Mathf.Min(DabCount / 2, clusters.Count * 4) : 0;
             for (var i = 0; i < DabCount; i++)
             {
-                var inset = 1.2f * safeScale;
-                var x = (NextFloat() * 2f - 1f) * Mathf.Max(halfX - inset, 0.5f);
-                var z = (NextFloat() * 2f - 1f) * Mathf.Max(halfZ - inset, 0.5f);
+                float x, z;
+                if (i < clusterDabs)
+                {
+                    var cluster = clusters[(i / 4) % clusters.Count];
+                    var slot = i % 4;
+                    var angle = slot * Mathf.PI * 0.5f + (i / 4) * 0.61f;
+                    var radius = clusterRing * (1.15f + 0.35f * ((i + slot) % 3));
+                    var margin = 1.2f * safeScale;
+                    x = Mathf.Clamp(cluster.x + Mathf.Cos(angle) * radius, -halfX + margin, halfX - margin);
+                    z = Mathf.Clamp(cluster.y + Mathf.Sin(angle) * radius, -halfZ + margin, halfZ - margin);
+                    ClusterDecorationCount++;
+                }
+                else
+                {
+                    var inset = 1.2f * safeScale;
+                    x = (NextFloat() * 2f - 1f) * Mathf.Max(halfX - inset, 0.5f);
+                    z = (NextFloat() * 2f - 1f) * Mathf.Max(halfZ - inset, 0.5f);
+                }
+
                 var sizeX = (0.9f + NextFloat() * 1.7f) * safeScale;
                 var sizeZ = (0.5f + NextFloat() * 0.9f) * safeScale;
                 var yaw = NextFloat() * 360f;
@@ -333,14 +378,16 @@ namespace Shards.Game.Rooms
                 dabs.Flat(Accent(_palette.Dabs[i % _palette.Dabs.Length]), new Vector3(x, y, z), sizeX, sizeZ, yaw);
             }
 
-            // 3) 墙面笔触带:每面墙按墙长每 4 米一条(不设上限),沿墙均匀铺开;带宽随比例放大,带高最多放大到 2 倍。
+            // 3) 墙面笔触带:每面墙按基础墙长每 4 米一条,按 RoomScaleDensity.PerimeterCount 换算,不设上限;
+            //    带宽随比例放大,带高最多放大到 2 倍。
             var bandIndex = 0;
-            void WallBands(float length, Vector3 origin, Vector3 along, Vector3 inward)
+            void WallBands(float scaledLength, float baseLength, Vector3 origin, Vector3 along, Vector3 inward)
             {
-                var count = Mathf.Max(1, Mathf.RoundToInt(length / 4f));
+                var baseCount = Mathf.Max(1, Mathf.RoundToInt(baseLength / 4f));
+                var count = Mathf.Max(1, RoomScaleDensity.PerimeterCount(baseCount, safeScale));
                 for (var i = 0; i < count; i++)
                 {
-                    var slot = length / count;
+                    var slot = scaledLength / count;
                     var t = (i + 0.5f) * slot + (NextFloat() - 0.5f) * slot * 0.45f;
                     var w = (2.0f + NextFloat() * 1.6f) * safeScale;
                     var h = (0.5f + NextFloat() * 0.5f) * Mathf.Min(safeScale, 2f);
@@ -352,10 +399,10 @@ namespace Shards.Game.Rooms
                 }
             }
 
-            WallBands(width, new Vector3(-halfX, 0f, halfZ), Vector3.right, Vector3.back);
-            WallBands(width, new Vector3(-halfX, 0f, -halfZ), Vector3.right, Vector3.forward);
-            WallBands(depth, new Vector3(halfX, 0f, -halfZ), Vector3.forward, Vector3.left);
-            WallBands(depth, new Vector3(-halfX, 0f, -halfZ), Vector3.forward, Vector3.right);
+            WallBands(width, baseWidth, new Vector3(-halfX, 0f, halfZ), Vector3.right, Vector3.back);
+            WallBands(width, baseWidth, new Vector3(-halfX, 0f, -halfZ), Vector3.right, Vector3.forward);
+            WallBands(depth, baseDepth, new Vector3(halfX, 0f, -halfZ), Vector3.forward, Vector3.left);
+            WallBands(depth, baseDepth, new Vector3(-halfX, 0f, -halfZ), Vector3.forward, Vector3.right);
             BandCount = bandIndex;
 
             ridges.Flush(_root.transform, _owned, "Impasto Ridge", shadows: true);

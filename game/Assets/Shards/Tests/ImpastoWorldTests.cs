@@ -23,6 +23,8 @@ namespace Shards.Tests
     /// </summary>
     public sealed class ImpastoWorldTests : GameplayTestBase
     {
+        private const float Factor = 5f;
+
         private static readonly string[] Templates =
         {
             "impasto.ots.combat.wheat-slope",
@@ -137,7 +139,7 @@ namespace Shards.Tests
                 Assert.That(template, Is.Not.Null, id + " 应登记在主模板目录");
                 var raw = RoomTestSupport.LoadLayout(id);
                 var layout = template.Layout;
-                Assert.That(layout.ScaleFactor, Is.EqualTo(5f), id + " 应按白名单 ×5 放大");
+                Assert.That(layout.ScaleFactor, Is.EqualTo(5f), id + " 应按核心层统一口径 ×5 放大");
                 Assert.That(layout.Arena.Size.x, Is.EqualTo(raw.Arena.Size.x * 5f), id);
                 Assert.That(layout.Arena.Size.y, Is.EqualTo(raw.Arena.Size.y * 5f), id);
 
@@ -186,35 +188,45 @@ namespace Shards.Tests
 
                 var baseW = raw.Arena.Size.x;
                 var baseD = raw.Arena.Size.y;
-                var baseArea = baseW * baseD;
                 var basePerimeter = 2f * (baseW + baseD);
-                var scaledW = baseW * 5f;
-                var scaledD = baseD * 5f;
-                var scaledArea = scaledW * scaledD;
-                var scaledPerimeter = 2f * (scaledW + scaledD);
+                var scaledW = baseW * Factor;
+                var scaledD = baseD * Factor;
 
-                // 数量口径(不设上限截断):色块 = max(12, 面积 / 70);棱脊 = max(8, 周长 / 5);笔触带 = 每面墙每 4m 一条。
-                var expectedBaseDabs = Mathf.Max(12, Mathf.RoundToInt(baseArea / 70f));
-                var expectedScaledDabs = Mathf.Max(12, Mathf.RoundToInt(scaledArea / 70f));
-                var expectedBaseRidges = Mathf.Max(8, Mathf.RoundToInt(basePerimeter / 5f));
-                var expectedScaledRidges = Mathf.Max(8, Mathf.RoundToInt(scaledPerimeter / 5f));
-                var expectedBaseBands = 2 * Mathf.Max(1, Mathf.RoundToInt(baseW / 4f)) + 2 * Mathf.Max(1, Mathf.RoundToInt(baseD / 4f));
-                var expectedScaledBands = 2 * Mathf.Max(1, Mathf.RoundToInt(scaledW / 4f)) + 2 * Mathf.Max(1, Mathf.RoundToInt(scaledD / 4f));
-                Assert.That(baseWorld.DabCount, Is.EqualTo(expectedBaseDabs), "基础房色块数量 = 面积 / 70");
-                Assert.That(scaledWorld.DabCount, Is.EqualTo(expectedScaledDabs), "×5 房色块数量 = 面积 / 70(不截断)");
-                Assert.That(scaledWorld.DabCount, Is.EqualTo(Mathf.RoundToInt(baseArea * 25f / 70f)), "×5 后色块随面积 ×25");
-                Assert.That(baseWorld.RidgeCount, Is.EqualTo(expectedBaseRidges), "基础房棱脊数量 = 周长 / 5");
-                Assert.That(scaledWorld.RidgeCount, Is.EqualTo(expectedScaledRidges), "×5 房棱脊数量 = 周长 / 5(不截断)");
+                // 数量口径(核心层 RoomScaleDensity,不设硬上限):
+                // 色块 = max(12, 面积密度每 70 ㎡ 1 块);棱脊 = max(8, 周长密度 每 5m 1 条);笔触带 = 每面墙基础每 4m 一条按 PerimeterCount 换算。
+                var expectedBaseDabs = Mathf.Max(12, RoomScaleDensity.FromArea(1f / 70f, new Vector2(baseW, baseD)));
+                var expectedScaledDabs = Mathf.Max(12, RoomScaleDensity.FromArea(1f / 70f, new Vector2(scaledW, scaledD)));
+                var baseRidgeSeed = Mathf.Max(8, Mathf.RoundToInt(basePerimeter / 5f));
+                var expectedBaseRidges = Mathf.Max(8, RoomScaleDensity.PerimeterCount(baseRidgeSeed, 1f));
+                var expectedScaledRidges = Mathf.Max(8, RoomScaleDensity.PerimeterCount(baseRidgeSeed, Factor));
+                var baseWidthBands = Mathf.Max(1, RoomScaleDensity.PerimeterCount(Mathf.Max(1, Mathf.RoundToInt(baseW / 4f)), 1f));
+                var baseDepthBands = Mathf.Max(1, RoomScaleDensity.PerimeterCount(Mathf.Max(1, Mathf.RoundToInt(baseD / 4f)), 1f));
+                var scaledWidthBands = Mathf.Max(1, RoomScaleDensity.PerimeterCount(Mathf.Max(1, Mathf.RoundToInt(baseW / 4f)), Factor));
+                var scaledDepthBands = Mathf.Max(1, RoomScaleDensity.PerimeterCount(Mathf.Max(1, Mathf.RoundToInt(baseD / 4f)), Factor));
+                var expectedBaseBands = 2 * baseWidthBands + 2 * baseDepthBands;
+                var expectedScaledBands = 2 * scaledWidthBands + 2 * scaledDepthBands;
+
+                Assert.That(baseWorld.DabCount, Is.EqualTo(expectedBaseDabs), "基础房色块数量按面积密度");
+                Assert.That(scaledWorld.DabCount, Is.EqualTo(expectedScaledDabs), "×5 房色块数量按面积密度（不截断）");
+                Assert.That(scaledWorld.DabCount, Is.GreaterThan(240), "×5 房色块数量不设 240 硬上限");
+                Assert.That(baseWorld.RidgeCount, Is.EqualTo(expectedBaseRidges), "基础房棱脊数量按周长密度");
+                Assert.That(scaledWorld.RidgeCount, Is.EqualTo(expectedScaledRidges), "×5 房棱脊数量按周长密度（不截断）");
                 Assert.That(baseWorld.BandCount, Is.EqualTo(expectedBaseBands), "基础房笔触带按墙长每 4m 一条");
-                Assert.That(scaledWorld.BandCount, Is.EqualTo(expectedScaledBands), "×5 房笔触带按墙长每 4m 一条");
+                Assert.That(scaledWorld.BandCount, Is.EqualTo(expectedScaledBands), "×5 房笔触带按 PerimeterCount 换算");
                 Assert.That(baseWorld.DecorationScale, Is.EqualTo(1f), "基础房装饰尺寸比例 1");
-                Assert.That(scaledWorld.DecorationScale, Is.EqualTo(5f), "×5 房装饰尺寸随房间放大 5 倍");
-                Assert.That(scaledWorld.DecorationCount, Is.GreaterThan(baseWorld.DecorationCount * 5), "×5 后装饰总数至少成倍增加");
+                Assert.That(scaledWorld.DecorationScale, Is.EqualTo(Factor), "×5 房装饰尺寸随房间放大 5 倍");
+                Assert.That(baseWorld.MidfieldClusterCount, Is.Zero, "基础房没有核心层补的中场簇");
+                var clusterCount = template.Layout.MidfieldClusters.Count;
+                Assert.That(clusterCount, Is.GreaterThanOrEqualTo(3), "×5 战斗房应生成中场掩体簇");
+                Assert.That(scaledWorld.MidfieldClusterCount, Is.EqualTo(clusterCount), "布景应复用核心层 RoomLayout.MidfieldClusters");
+                Assert.That(baseWorld.ClusterDecorationCount, Is.Zero, "基础房不在中场簇旁摆装饰");
+                Assert.That(scaledWorld.ClusterDecorationCount, Is.GreaterThanOrEqualTo(clusterCount * 4), "×5 房应在每个中场簇旁摆色块与棱脊");
+                Assert.That(scaledWorld.DecorationCount, Is.GreaterThan(baseWorld.DecorationCount * 5), "×5 后装饰总数成倍增加");
 
                 var ground = scaledRoom.Root.Find(RoomBuilder.GroundName).GetComponentInChildren<MeshRenderer>();
                 Assert.That(ground.sharedMaterial.name, Does.StartWith("Impasto Ground"), "地面材质应换成厚涂颜料");
-                Debug.Log($"[Shards][Impasto] scenery base dabs={baseWorld.DabCount} ridges={baseWorld.RidgeCount} bands={baseWorld.BandCount} scale={baseWorld.DecorationScale} " +
-                          $"scaled dabs={scaledWorld.DabCount} ridges={scaledWorld.RidgeCount} bands={scaledWorld.BandCount} scale={scaledWorld.DecorationScale}");
+                Debug.Log($"[Shards][Impasto] scenery base dabs={baseWorld.DabCount} ridges={baseWorld.RidgeCount} bands={baseWorld.BandCount} scale={baseWorld.DecorationScale} clusters={baseWorld.MidfieldClusterCount} clusterDecor={baseWorld.ClusterDecorationCount} " +
+                          $"scaled dabs={scaledWorld.DabCount} ridges={scaledWorld.RidgeCount} bands={scaledWorld.BandCount} scale={scaledWorld.DecorationScale} clusters={scaledWorld.MidfieldClusterCount} clusterDecor={scaledWorld.ClusterDecorationCount}");
 
                 scaledWorld.Dispose();
                 baseWorld.Dispose();
@@ -245,9 +257,11 @@ namespace Shards.Tests
             Assert.That(harness.Entered, Is.True, "厚涂试玩入口应能实际进入房间");
             Assert.That(harness.TemplateIds.Count, Is.GreaterThanOrEqualTo(2), "至少有 2 个厚涂战斗房模板");
             Assert.That(harness.TemplateIds, Is.EquivalentTo(Templates), "试玩入口应遍历全部厚涂战斗房");
-            Assert.That(harness.Room.ScaleFactor, Is.EqualTo(5f), "试玩入口进入的是白名单 ×5 后的房间");
+            Assert.That(harness.Room.ScaleFactor, Is.EqualTo(5f), "试玩入口进入的是核心层统一 ×5 后的房间");
             Assert.That(harness.World, Is.Not.Null, "厚涂世界规则应挂上");
             Assert.That(harness.World.DecorationCount, Is.GreaterThan(0), "厚涂装饰应已生成");
+            Assert.That(harness.World.MidfieldClusterCount, Is.GreaterThanOrEqualTo(3), "试玩的 ×5 房间应复用核心层中场簇");
+            Assert.That(harness.World.ClusterDecorationCount, Is.GreaterThan(0), "中场簇旁应摆上厚涂装饰");
             Assert.That(RoomValidator.Validate(harness.Room, Bootstrap.Tuning.Rooms), Is.Empty, "进入的房间应通过导航校验");
             Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(harness.Room.EnemySpawns.Count), "每个出现点放出一只共享池敌人");
             var firstId = harness.TemplateId;

@@ -9,12 +9,14 @@ using UnityEngine;
 namespace Shards.Tests
 {
     /// <summary>
-    /// 油画厚涂世界(world.impasto)的数据级验收:模板登记、基础与 ×5 布局校验、白名单,
+    /// 油画厚涂世界(world.impasto)的数据级验收:模板登记、基础与 ×5 布局校验、核心层统一缩放口径,
     /// 以及"数量按面积 / 周长推导"的生成口径。不搭房间,不碰导航网格。
     /// </summary>
     public sealed class ImpastoLayoutTests
     {
         private const string WorldId = "world.impasto";
+        private const float Factor = 5f;
+        private const int MaxAddedMidfieldSpawns = 8;
 
         private static readonly string[] Expected =
         {
@@ -67,35 +69,103 @@ namespace Shards.Tests
             var issues = new List<ContentIssue>();
             var source = LayoutRoomTemplateSource.Load(RoomTestSupport.DataSource, new RoomBuildConfig(), issues);
             Assert.That(issues, Is.Empty, RoomTestSupport.Describe(issues));
+            var config = new RoomBuildConfig();
             foreach (var id in Expected)
             {
                 var raw = RoomTestSupport.LoadLayout(id);
                 var layout = ((LayoutRoomTemplate)source.Find(id)).Layout;
-                Assert.That(layout.ScaleFactor, Is.EqualTo(5f), id + " 应在白名单下按 ×5 放大");
-                Assert.That(layout.Arena.Size.x, Is.EqualTo(raw.Arena.Size.x * 5f), id);
-                Assert.That(layout.Arena.Size.y, Is.EqualTo(raw.Arena.Size.y * 5f), id);
+                Assert.That(layout.ScaleFactor, Is.EqualTo(Factor), id + " 核心层统一按 ×5 放大(无白名单)");
+                Assert.That(layout.Arena.Size.x, Is.EqualTo(raw.Arena.Size.x * Factor), id);
+                Assert.That(layout.Arena.Size.y, Is.EqualTo(raw.Arena.Size.y * Factor), id);
                 Assert.That(layout.Arena.WallHeight, Is.EqualTo(raw.Arena.WallHeight), id + " 墙高不随水平比例放大");
                 Assert.That(layout.PlayerSpawn.Position,
-                    Is.EqualTo(new Vector3(raw.PlayerSpawn.Position.x * 5f, raw.PlayerSpawn.Position.y, raw.PlayerSpawn.Position.z * 5f)), id);
-                Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), id);
-                Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count), id);
-                var scaledIssues = RoomTestSupport.ValidateLayout(layout, new RoomBuildConfig());
+                    Is.EqualTo(new Vector3(raw.PlayerSpawn.Position.x * Factor, raw.PlayerSpawn.Position.y, raw.PlayerSpawn.Position.z * Factor)), id);
+                Assert.That(layout.Doors.Select(door => door.Position), Is.EqualTo(raw.Doors.Select(door => door.Position * Factor)), id + " 门位水平坐标 ×5");
+
+                // 核心层口径:战斗房放大后按面积补中场掩体簇、补中场落点簇,原有出现点与新增点都在。
+                Assert.That(layout.Cover.Count, Is.GreaterThan(raw.Cover.Count), id + " 战斗房应按面积补掩体，数量不减少");
+                Assert.That(layout.MidfieldClusters.Count, Is.GreaterThanOrEqualTo(3), id + " 放大后中场应按面积生成若干簇");
+                foreach (var cluster in layout.MidfieldClusters)
+                {
+                    Assert.That(layout.Cover.Any(c => Vector2.Distance(c.Center, cluster) < 7f), Is.True,
+                        id + $" 中场簇 {cluster} 周围应有掩体");
+                }
+
+                // 战斗房出现点只增不减且最多补 8 个;非战斗房保持原值(本世界三张均为战斗房)。
+                Assert.That(layout.EnemySpawns.Count, Is.GreaterThanOrEqualTo(raw.EnemySpawns.Count), id + " 出现点数量不减少");
+                Assert.That(layout.EnemySpawns.Count, Is.LessThanOrEqualTo(raw.EnemySpawns.Count + MaxAddedMidfieldSpawns),
+                    id + " 战斗房最多补 8 个中场落点");
+                for (var i = 0; i < raw.EnemySpawns.Count; i++)
+                {
+                    var expected = raw.EnemySpawns[i].Position;
+                    Assert.That(layout.EnemySpawns[i].Position,
+                        Is.EqualTo(new Vector3(expected.x * Factor, expected.y, expected.z * Factor)), id + $" enemySpawns[{i}] 原落点水平坐标 ×5");
+                }
+
+                var player = new Vector2(layout.PlayerSpawn.Position.x, layout.PlayerSpawn.Position.z);
+                var maxDistance = config.Rules.EnemySpawnMaxDistanceFromPlayer;
+                for (var i = raw.EnemySpawns.Count; i < layout.EnemySpawns.Count; i++)
+                {
+                    var added = layout.EnemySpawns[i];
+                    Assert.That(added.Tags.Contains(RoomSpawnTags.Ground), Is.True, id + $" 新增 enemySpawns[{i}] 应在地面");
+                    Assert.That(added.Position.y, Is.EqualTo(0f).Within(0.001f), id + $" 新增 enemySpawns[{i}] 高度");
+                    var distance = Vector2.Distance(new Vector2(added.Position.x, added.Position.z), player);
+                    Assert.That(distance, Is.GreaterThanOrEqualTo(9f).And.LessThanOrEqualTo(maxDistance),
+                        id + $" 新增 enemySpawns[{i}] 应在玩家半场落点带内");
+                }
+
+                // 坡道坡度补偿:宽度 ×5、跑长与升高保持原值,坡度回到放大前。
+                for (var i = 0; i < raw.Ramps.Count; i++)
+                {
+                    var rawRamp = raw.Ramps[i];
+                    var ramp = layout.Ramps[i];
+                    var rawSlope = Mathf.Atan2(rawRamp.Rise, rawRamp.Size.y) * Mathf.Rad2Deg;
+                    Assert.That(ramp.SlopeDegrees, Is.EqualTo(rawSlope).Within(0.5f), id + $" ramps[{i}] 坡度应补偿回放大前");
+                    Assert.That(ramp.Size.y, Is.EqualTo(rawRamp.Size.y).Within(0.001f), id + $" ramps[{i}] 跑长不随比例放大");
+                    Assert.That(ramp.Size.x, Is.EqualTo(rawRamp.Size.x * Factor).Within(0.001f), id + $" ramps[{i}] 宽度 ×5");
+                    Assert.That(ramp.Rise, Is.EqualTo(rawRamp.Rise).Within(0.001f), id + $" ramps[{i}] 升高不变");
+                }
+
+                var scaledIssues = RoomTestSupport.ValidateLayout(layout, config);
                 Assert.That(scaledIssues, Is.Empty, id + " ×5 数据校验: " + RoomTestSupport.Describe(scaledIssues));
+
+                // 实测(只记日志,不做硬断言):核心层补的中场簇/补采样掩体离出生点多远。
+                var originCovers = layout.Cover.Take(raw.Cover.Count).ToList();
+                var addedCovers = layout.Cover.Skip(raw.Cover.Count).ToList();
+                float Nearest(IEnumerable<RoomBox> covers) =>
+                    covers.Select(c => Vector2.Distance(c.Center, player)).DefaultIfEmpty(999f).Min();
+                float NearestFront(IEnumerable<RoomBox> covers) =>
+                    covers.Where(c => c.Center.y > player.y && Mathf.Abs(c.Center.x - player.x) <= c.Center.y - player.y)
+                        .Select(c => Vector2.Distance(c.Center, player)).DefaultIfEmpty(999f).Min();
+                var nearestOrigin = Nearest(originCovers);
+                var nearestAdded = Nearest(addedCovers);
+                var nearestAll = Nearest(layout.Cover);
+                var frontOrigin = NearestFront(originCovers);
+                var frontAll = NearestFront(layout.Cover);
+                var addedWithin25 = addedCovers.Count(c => Vector2.Distance(c.Center, player) <= 25f);
+                var addedWithin40 = addedCovers.Count(c => Vector2.Distance(c.Center, player) <= 40f);
+                Debug.Log($"[Shards][Impasto] scaled-layout template={id} bounds={layout.Arena.Size.x:0}x{layout.Arena.Size.y:0} " +
+                          $"cover={raw.Cover.Count}->{layout.Cover.Count} spawns={raw.EnemySpawns.Count}->{layout.EnemySpawns.Count} " +
+                          $"clusters={layout.MidfieldClusters.Count} nearestOrigin={nearestOrigin:0.0}m nearestAdded={nearestAdded:0.0}m " +
+                          $"nearestAll={nearestAll:0.0}m frontOrigin45={frontOrigin:0.0}m frontAll45={frontAll:0.0}m " +
+                          $"addedWithin25={addedWithin25} addedWithin40={addedWithin40}");
             }
         }
 
         [Test]
-        public void ScaleWhitelist_AppliesToImpasto_AndLeavesOtherWorldsAlone()
+        public void ScaleConfig_AppliesToAllTemplates_AndFactorOneDisables()
         {
             var scale = new RoomScaleConfig();
-            Assert.That(scale.Factor, Is.EqualTo(5f));
+            Assert.That(scale.Factor, Is.EqualTo(Factor));
             foreach (var id in Expected)
             {
-                Assert.That(scale.FactorFor(id), Is.EqualTo(5f), id);
+                Assert.That(scale.FactorFor(id), Is.EqualTo(Factor), id);
             }
 
-            Assert.That(scale.FactorFor("pastoral.ots.combat.orchard"), Is.EqualTo(5f), "果园原型仍按 ×5");
-            Assert.That(scale.FactorFor("dunhuang.ots.combat.cloud-terrace"), Is.EqualTo(1f), "其他世界模板不应被本分支白名单放大");
+            // 核心层已取消白名单:比例因子 ×5 对全部模板生效,只有 Factor=1 才关闭放大。
+            Assert.That(scale.FactorFor("pastoral.ots.combat.orchard"), Is.EqualTo(Factor), "田园果园同样按 ×5");
+            Assert.That(scale.FactorFor("dunhuang.ots.combat.cloud-terrace"), Is.EqualTo(Factor), "其他世界模板同样按 ×5");
+            Assert.That(scale.FactorFor("clay.ots.combat.kiln"), Is.EqualTo(Factor), "黏土模板同样按 ×5");
             Assert.That(new RoomScaleConfig { Factor = 1f }.FactorFor(Expected[0]), Is.EqualTo(1f), "Factor=1 时关闭放大");
         }
 

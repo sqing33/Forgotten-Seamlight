@@ -1,34 +1,18 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 13644)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 27652)
-VBCSCompiler prewarm took 5.38 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 16680)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 20936)
+VBCSCompiler prewarm took 17.07 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-sqing doesn't exist
 Built from '6000.7/respin/6000.7.0f1-b7846be941b4' branch; Version is '6000.7.0f1 (ea2b73bb28cf) revision 15346547'; Using compiler version '195136248'; Build Type 'Release'
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T11:17:33.23978Z"
 OS: 'Windows 11  (10.0.28000) Professional' Language: 'zh' Physical Memory: 15635 MB
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-17T11:17:33Z
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 31948, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
-[Licensing::Module] LicensingClient has failed validation; ignoring
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.19.0+4cc3dda
-  Session Id:              0370ac623f4a45328ffed2ab4ceb5e7b
-  Correlation Id:          666a036a65833fd16963d5bf736758a2
-  External correlation Id: 6922621454220463399
-  Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T11:17:33.2770321Z"
-[Licensing::Module] Error: Access token is unavailable; failed to update
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] License group:
-  Id: 9072503325914-UnityPersXXXX
-  Product: Unity Personal
-  Type: Assigned
-  Expiration: Unlimited
-[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Licensing Background thread has ended after 0.04s
+Date: 2026-12-17T16:13:36Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 22828)
+Starting IPC server.
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-sqing, press Ctrl-C to exit.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-17T16:13:36.7752409Z"
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe
@@ -81,24 +65,45 @@ C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-f370895a/game
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
 Logging is directed to a specific file, skipping project log.
-Player connection [7060]  Target information:
+Player connection [23048]  Target information:
 
-Player connection [7060]  * "[IP] 192.168.1.101 [Port] 55506 [Flags] 2 [Guid] 258138883 [EditorId] 258138883 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [23048]  * "[IP] 192.168.1.101 [Port] 55504 [Flags] 2 [Guid] 515380210 [EditorId] 515380210 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [7060]  * "[IP] 172.30.144.1 [Port] 55506 [Flags] 2 [Guid] 258138883 [EditorId] 258138883 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [23048]  * "[IP] 172.30.144.1 [Port] 55504 [Flags] 2 [Guid] 515380210 [EditorId] 515380210 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [7060]  * "[IP] 100.84.61.86 [Port] 55506 [Flags] 2 [Guid] 258138883 [EditorId] 258138883 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [23048]  * "[IP] 100.84.61.86 [Port] 55504 [Flags] 2 [Guid] 515380210 [EditorId] 515380210 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [7060]  * "[IP] 198.18.0.1 [Port] 55506 [Flags] 2 [Guid] 258138883 [EditorId] 258138883 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [23048]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 515380210 [EditorId] 515380210 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [7060]  * "[IP] 192.168.1.6 [Port] 55506 [Flags] 2 [Guid] 258138883 [EditorId] 258138883 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [23048]  * "[IP] 192.168.1.6 [Port] 55504 [Flags] 2 [Guid] 515380210 [EditorId] 515380210 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [7060] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [7060] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [23048] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [23048] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 22828, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Package Manager] Connected to IPC stream "Upm-19756" after 0.2 seconds.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              316d566d34d2487c9dee205a6f61cd4b
+  Correlation Id:          9838c4f57ef4bb0df4a631ed92148845
+  External correlation Id: 8899880094212521980
+  Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.10s, validation: 0.11s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-17T16:13:36.9217982Z"
+[Licensing::Module] Connected to LicensingClient (PId: 22828, launch time: 0.00, total connection time: 0.25s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 9072503325914-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.25s
+[Package Manager] Connected to IPC stream "Upm-43832" after 0.2 seconds.
 [Licensing::Client] Successfully resolved entitlement details
 Library Redirect Path: Library/
 Initialising UDS system complete:
@@ -132,7 +137,7 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Managed
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56756
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56832
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
@@ -140,7 +145,7 @@ Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001108 seconds.
+Registered in 0.001509 seconds.
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 [MODES] Loading mode Default (0) for mode-current-id-Shards
@@ -149,25 +154,25 @@ Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.601 seconds
-Domain Reload Profiling: 1097ms
-	BeginReloadAssembly (99ms)
-		CreateAndSetChildDomain (8ms)
+- Finished resetting the current domain, in  0.638 seconds
+Domain Reload Profiling: 1171ms
+	BeginReloadAssembly (120ms)
+		CreateAndSetChildDomain (21ms)
 	RebuildCommonClasses (4ms)
 	RebuildNativeTypeToScriptingClass (9ms)
-	initialDomainReloadingComplete (49ms)
-	LoadAllAssembliesAndSetupDomain (335ms)
-		LoadAssemblies (89ms)
-		TypeCache.Refresh (198ms)
-			TypeCache.ScanAssembly (185ms)
+	initialDomainReloadingComplete (51ms)
+	LoadAllAssembliesAndSetupDomain (349ms)
+		LoadAssemblies (97ms)
+		TypeCache.Refresh (209ms)
+			TypeCache.ScanAssembly (193ms)
 		AnalyzeDomain (1ms)
-	FinalizeReload (601ms)
+	FinalizeReload (639ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (175ms)
-			ProcessInitializeOnLoadAttributes (46ms)
-			ProcessInitializeOnLoadMethodAttributes (113ms)
-	Serialization: 32ms
-		Read: 32ms, 3650380 bytes
+			BeforeProcessingInitializeOnLoad (173ms)
+			ProcessInitializeOnLoadAttributes (54ms)
+			ProcessInitializeOnLoadMethodAttributes (129ms)
+	Serialization: 35ms
+		Read: 35ms, 3653452 bytes
 		Write: 0ms, 0 bytes
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
@@ -248,10 +253,10 @@ Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInter
 Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-f370895a/game
 DisplayProgressbar: Compiling Scripts
-ExitCode: 0 Duration: 0s131ms
+ExitCode: 0 Duration: 0s361ms
 [646/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-*** Tundra build success (0.11 seconds), 1 items updated, 827 evaluated
-AssetDatabase: script compilation time: 0.466500s
+*** Tundra build success (0.33 seconds), 1 items updated, 827 evaluated
+AssetDatabase: script compilation time: 0.770825s
 Begin MonoManager ReloadAssembly
 Symbol file LoadedFromMemory is not a mono symbol file
 Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
@@ -291,95 +296,92 @@ Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.832 seconds
-Domain Reload Profiling: 1689ms
-	BeginReloadAssembly (318ms)
-		DisableScriptedObjects (14ms)
-		CreateAndSetChildDomain (163ms)
-	RebuildCommonClasses (6ms)
-	RebuildNativeTypeToScriptingClass (9ms)
-	initialDomainReloadingComplete (54ms)
-	LoadAllAssembliesAndSetupDomain (468ms)
-		LoadAssemblies (235ms)
-		TypeCache.Refresh (83ms)
-			TypeCache.ScanAssembly (70ms)
+- Finished resetting the current domain, in  1.297 seconds
+Domain Reload Profiling: 2262ms
+	BeginReloadAssembly (349ms)
+		DisableScriptedObjects (17ms)
+		CreateAndSetChildDomain (161ms)
+	RebuildCommonClasses (19ms)
+	RebuildNativeTypeToScriptingClass (15ms)
+	initialDomainReloadingComplete (55ms)
+	LoadAllAssembliesAndSetupDomain (526ms)
+		LoadAssemblies (273ms)
+		TypeCache.Refresh (94ms)
+			TypeCache.ScanAssembly (81ms)
 		AnalyzeDomain (38ms)
-			BuildScriptInfoCaches (34ms)
-	FinalizeReload (832ms)
+			BuildScriptInfoCaches (35ms)
+	FinalizeReload (1298ms)
 		SetupLoadedEditorAssemblies (0ms)
-			LogAssemblyErrors (3ms)
-			BeforeProcessingInitializeOnLoad (76ms)
-			ProcessInitializeOnLoadAttributes (183ms)
-			ProcessInitializeOnLoadMethodAttributes (57ms)
-			AfterProcessingInitializeOnLoad (7ms)
-			EditorAssembliesLoaded (3ms)
-		AwakeInstancesAfterBackupRestoration (18ms)
-	Serialization: 193ms
-		Read: 163ms, 9647935 bytes
-		Write: 29ms, 161607 bytes
+			BeforeProcessingInitializeOnLoad (82ms)
+			ProcessInitializeOnLoadAttributes (222ms)
+			ProcessInitializeOnLoadMethodAttributes (55ms)
+			AfterProcessingInitializeOnLoad (4ms)
+		AwakeInstancesAfterBackupRestoration (19ms)
+	Serialization: 578ms
+		Read: 541ms, 9647935 bytes
+		Write: 37ms, 161607 bytes
 Starting new worker id: 0 with log in C:/Codes/roguelike-game/.worktrees/feat-auto-20261217-f370895a/game/Logs/AssetImportWorkerHW0.log
 
-Asset Pipeline Refresh (id=8b78585787b7bf54cab1f17394fb3e3e): Total: 2.545 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=ff3b87125d873d54aa38f589d23421b0): Total: 3.853 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=38 (actual=0, local cache=38, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=1126 ms
-		Asset DB Callback time: managed=47 ms, native=7 ms
-		Scripting: domain reloads=1, domain reload time=894 ms, compile time=469 ms, other=0 ms
-		Serialization: total=203.819 ms / 9848.7 KB (read=165.597 ms / 9657.6 KB, write=38.222 ms / 191.1 KB)
-		Project Asset Count: scripts=1088, non-scripts=2168
+		Asset DB Process Time: managed=0 ms, native=2024 ms
+		Asset DB Callback time: managed=39 ms, native=8 ms
+		Scripting: domain reloads=1, domain reload time=1006 ms, compile time=773 ms, other=0 ms
+		Serialization: total=588.923 ms / 9848.4 KB (read=544.137 ms / 9657.6 KB, write=44.786 ms / 190.8 KB)
+		Project Asset Count: scripts=1088, non-scripts=2170
 		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 9.058ms
-	ApplyChangesToAssetFolders: 0.619ms
-	Scan: 72.918ms
-	Collect global state as custom dependencies: 14.098ms
-	CategorizeScriptCompilationAssets: 13.527ms
-	ProcessAssetsWithTransientArtifactChanges: 42.484ms
-	CategorizeAssets: 55.084ms
-	CompileScripts: 469.209ms
-	ImportOutOfDateAssets: 846.711ms (836.699ms without children)
-		UnloadImportedAssets: 1.365ms
-		ReloadImportedAssets: 2.218ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.549ms
-		ImportSchedulerStart: 5.831ms
-	PostProcessAllAssets: 47.529ms
-		MonoPostProcessAllAssets: 47.336ms
-			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 18.356ms
-			SyncVS.PostprocessSyncProject 9.099ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 1.446ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.359ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.611ms
-			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.511ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.328ms
-			CinemachineSettings.OnPostprocessAllAssets 0.264ms
-			DomainReloadProcessor.OnPostprocessAllAssets 0.253ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.250ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.228ms
-			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.188ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.166ms
-			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.130ms
-	UnloadStreamsBegin: 1.747ms
-	PersistCurrentRevisions: 0.263ms
-	GenerateScriptTypeHashes: 2.469ms
-	GenerateScriptTypeSerializationHashes: 5.337ms
-	Untracked: 967.832ms
+	InvokeCustomDependenciesCallbacks: 0.115ms
+	InvokePackagesCallback: 10.344ms
+	ApplyChangesToAssetFolders: 0.586ms
+	Scan: 426.026ms
+	Collect global state as custom dependencies: 16.381ms
+	CategorizeScriptCompilationAssets: 18.324ms
+	ProcessAssetsWithTransientArtifactChanges: 49.329ms
+	CategorizeAssets: 41.992ms
+	CompileScripts: 772.758ms
+	ImportOutOfDateAssets: 1310.928ms (1302.259ms without children)
+		UnloadImportedAssets: 1.075ms
+		ReloadImportedAssets: 1.716ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.472ms
+		ImportSchedulerStart: 5.365ms
+	PostProcessAllAssets: 39.616ms
+		MonoPostProcessAllAssets: 39.538ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 16.970ms
+			SyncVS.PostprocessSyncProject 8.622ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.033ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.369ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.663ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.400ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.281ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.260ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.219ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.210ms
+			CinemachineSettings.OnPostprocessAllAssets 0.192ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.163ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.144ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.127ms
+	UnloadStreamsBegin: 1.050ms
+	PersistCurrentRevisions: 0.255ms
+	GenerateScriptTypeHashes: 1.447ms
+	GenerateScriptTypeSerializationHashes: 2.587ms
+	Untracked: 1160.789ms
 
 Application.AssetDatabase Initial Refresh End
 Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
 Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
-Scanning for USB devices : 2.329ms
+Scanning for USB devices : 6.956ms
 Initializing Unity extensions:
 Unloading 71 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4662 unused Assets / (5.9 MB). Loaded Objects now: 5678.
-Memory consumption went from 356.5 MB to 350.6 MB.
-Total: 8.838500 ms (FindLiveObjects: 0.531700 ms CreateObjectMapping: 0.149300 ms MarkObjects: 5.345200 ms  DeleteObjects: 2.632400 ms)
+Unloading 4665 unused Assets / (5.9 MB). Loaded Objects now: 5681.
+Memory consumption went from 358.1 MB to 352.2 MB.
+Total: 9.346100 ms (FindLiveObjects: 0.538200 ms CreateObjectMapping: 0.144800 ms MarkObjects: 5.517300 ms  DeleteObjects: 2.774200 ms)
 
-Serialization during EditorStartup: 253.90 ms / 23341.8 KB (read 215.67 ms / 23150.8 KB, write 38.22 ms / 191.1 KB)
-	DomainReload: 225.58 ms / 13144.5 KB (read 195.71 ms / 12986.6 KB, write 29.87 ms / 157.8 KB)
+Serialization during EditorStartup: 668.26 ms / 23344.3 KB (read 623.47 ms / 23153.5 KB, write 44.79 ms / 190.8 KB)
+	DomainReload: 614.54 ms / 13147.5 KB (read 577.46 ms / 12989.6 KB, write 37.08 ms / 157.8 KB)
 Batchmode quit successfully invoked - shutting down!
-Curl error 42: Callback aborted
-Curl error 42: Callback aborted
 Worker ready: AssetImportWorkerHW0 0
 [Physics::Module] Cleanup current backend.
 [Physics::Module] Id: 0xf2b8ea05
@@ -395,15 +397,20 @@ Shut down UDS service system complete
 AcceleratorClientConnectionCallback - disconnected - :0
 Cleanup mono
 CodeReloadManager destroyed
-abort_threads: Failed aborting id: 00000000000080EC, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 00000000000083E8, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 0000000000006E64, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000001A54, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 00000000000080EC, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 0000000000008244, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 0000000000006E64, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 00000000000083E8, mono_thread_manage will ignore it
 
-debugger-agent: Unable to listen on 3584
-Exiting batchmode successfully now!
+abort_threads: Failed aborting id: 0000000000001A54, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000008244, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3664
+Shut down.
+hmode successfully now!
 VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
 [ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
