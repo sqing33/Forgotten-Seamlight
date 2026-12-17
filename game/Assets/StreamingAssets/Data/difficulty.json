@@ -8,14 +8,162 @@
     {
       "layer": 1,
       "rooms": [
-        { "expectedPower": 100, "baseBudget": 56 },
-        { "expectedPower": 102, "baseBudget": 62 },
-        { "expectedPower": 120, "baseBudget": 68 },
-        { "expectedPower": 140, "baseBudget": 74 },
-        { "expectedPower": 160, "baseBudget": 80 },
-        { "expectedPower": 180, "baseBudget": 86 }
+        {
+          "expectedPower": 100,
+          "baseBudget": 56
+        },
+        {
+          "expectedPower": 102,
+          "baseBudget": 62
+        },
+        {
+          "expectedPower": 120,
+          "baseBudget": 68
+        },
+        {
+          "expectedPower": 140,
+          "baseBudget": 74
+        },
+        {
+          "expectedPower": 160,
+          "baseBudget": 80
+        },
+        {
+          "expectedPower": 180,
+          "baseBudget": 86
+        }
       ],
-      "boss": { "expectedPower": 220 }
+      "boss": {
+        "expectedPower": 220
+      }
+    },
+    {
+      "layer": 2,
+      "rooms": [
+        {
+          "expectedPower": 220,
+          "baseBudget": 94
+        },
+        {
+          "expectedPower": 240,
+          "baseBudget": 102
+        },
+        {
+          "expectedPower": 260,
+          "baseBudget": 110
+        },
+        {
+          "expectedPower": 285,
+          "baseBudget": 118
+        },
+        {
+          "expectedPower": 310,
+          "baseBudget": 126
+        },
+        {
+          "expectedPower": 335,
+          "baseBudget": 134
+        }
+      ],
+      "boss": {
+        "expectedPower": 380
+      }
+    },
+    {
+      "layer": 3,
+      "rooms": [
+        {
+          "expectedPower": 380,
+          "baseBudget": 142
+        },
+        {
+          "expectedPower": 405,
+          "baseBudget": 152
+        },
+        {
+          "expectedPower": 430,
+          "baseBudget": 162
+        },
+        {
+          "expectedPower": 460,
+          "baseBudget": 172
+        },
+        {
+          "expectedPower": 490,
+          "baseBudget": 182
+        },
+        {
+          "expectedPower": 520,
+          "baseBudget": 192
+        }
+      ],
+      "boss": {
+        "expectedPower": 580
+      }
+    },
+    {
+      "layer": 4,
+      "rooms": [
+        {
+          "expectedPower": 580,
+          "baseBudget": 202
+        },
+        {
+          "expectedPower": 610,
+          "baseBudget": 214
+        },
+        {
+          "expectedPower": 645,
+          "baseBudget": 226
+        },
+        {
+          "expectedPower": 680,
+          "baseBudget": 238
+        },
+        {
+          "expectedPower": 720,
+          "baseBudget": 250
+        },
+        {
+          "expectedPower": 760,
+          "baseBudget": 262
+        }
+      ],
+      "boss": {
+        "expectedPower": 830
+      }
+    },
+    {
+      "layer": 5,
+      "rooms": [
+        {
+          "expectedPower": 830,
+          "baseBudget": 275
+        },
+        {
+          "expectedPower": 870,
+          "baseBudget": 289
+        },
+        {
+          "expectedPower": 910,
+          "baseBudget": 303
+        },
+        {
+          "expectedPower": 955,
+          "baseBudget": 317
+        },
+        {
+          "expectedPower": 1000,
+          "baseBudget": 331
+        },
+        {
+          "expectedPower": 1045,
+          "baseBudget": 345
+        }
+      ],
+      "boss": {
+        "expectedPower": 1150
+      }
     }
   ],
   "hardDoor": {
@@ -24,15 +172,35 @@
     "maxChance": 0.9
   },
   "powerScore": {
-    "weapon": { "common": 50, "rare": 68, "epic": 90 },
-    "mod": { "common": 15, "rare": 22, "epic": 32 },
-    "relic": { "common": 15, "rare": 22, "epic": 32 },
-    "boonLevel": { "common": 12, "rare": 18, "epic": 26 },
-    "skill": { "common": 15, "rare": 22, "epic": 32 },
+    "weapon": {
+      "common": 50,
+      "rare": 68,
+      "epic": 90
+    },
+    "mod": {
+      "common": 15,
+      "rare": 22,
+      "epic": 32
+    },
+    "relic": {
+      "common": 15,
+      "rare": 22,
+      "epic": 32
+    },
+    "boonLevel": {
+      "common": 12,
+      "rare": 18,
+      "epic": 26
+    },
+    "skill": {
+      "common": 15,
+      "rare": 22,
+      "epic": 32
+    },
     "resonanceTier": 12
   },
   "statScaling": {
-    "healthShare": 1.0,
+    "healthShare": 1,
     "damageShare": 0.5,
     "maxHealthMultiplier": 1.5,
     "maxDamageMultiplier": 1.25,
@@ -45,9 +213,24 @@
     "targetEnemiesPerWave": 4,
     "maxAffixesPerElite": 2,
     "varietyBonus": 1.5,
-    "combat": { "minElites": 0, "maxElites": 1, "eliteWeight": 0.12, "extraAffixWeight": 0.1 },
-    "elite": { "minElites": 1, "maxElites": 2, "eliteWeight": 0.25, "extraAffixWeight": 0.25 },
-    "hard": { "minElites": 1, "maxElites": 3, "eliteWeight": 0.4, "extraAffixWeight": 0.4 }
+    "combat": {
+      "minElites": 0,
+      "maxElites": 1,
+      "eliteWeight": 0.12,
+      "extraAffixWeight": 0.1
+    },
+    "elite": {
+      "minElites": 1,
+      "maxElites": 2,
+      "eliteWeight": 0.25,
+      "extraAffixWeight": 0.25
+    },
+    "hard": {
+      "minElites": 1,
+      "maxElites": 3,
+      "eliteWeight": 0.4,
+      "extraAffixWeight": 0.4
+    }
   },
   "enemyRules": {
     "minWarning": 0.4,

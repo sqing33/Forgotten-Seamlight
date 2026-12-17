@@ -99,6 +99,11 @@ namespace Shards.Core.Run
             var doors = new List<RoomPlan>();
             if (current.Function == RoomFunction.Boss)
             {
+                if (context.FullJourney && current.Layer < config.Layers.Count)
+                {
+                    doors.Add(PlanStart(content, random, current.Layer + 1, current.RoomIndex + 1, context.PlayerPower));
+                }
+
                 return doors;
             }
 
@@ -108,10 +113,36 @@ namespace Shards.Core.Run
             if (nextStep > layer.CombatRooms)
             {
                 // 最后一个战斗类房间之后是休整,休整之后是 Boss:各只有一扇门。
-                drafts = new List<DoorDraft>
+                RoomFunction nextFunction = nextStep == layer.CombatRooms + 1 ? RoomFunction.Rest : RoomFunction.Boss;
+                var gate = new DoorDraft { Function = nextFunction };
+                if (nextFunction == RoomFunction.Boss && context.FullJourney && current.Layer < config.Layers.Count && layer.BossReward != null)
                 {
-                    new DoorDraft { Function = nextStep == layer.CombatRooms + 1 ? RoomFunction.Rest : RoomFunction.Boss },
-                };
+                    gate.Reward = layer.BossReward.Category;
+                    gate.Bonus = layer.BossReward.Bonus;
+                    if (gate.Reward != RewardCategory.None && !IsOfferable(content, build, context, gate.Reward))
+                    {
+                        // 配置的首领奖励类别被领空时，退到同类价值(保留多选/提档)的其余可兑现三选一类别。
+                        RewardCategory fallback = RewardCategory.None;
+                        for (int i = 0; i < RewardCategories.All.Length; i++)
+                        {
+                            RewardCategory category = RewardCategories.All[i];
+                            if (RewardCategories.IsChoice(category) && IsOfferable(content, build, context, category))
+                            {
+                                fallback = category;
+                                break;
+                            }
+                        }
+
+                        if (fallback == RewardCategory.None)
+                        {
+                            throw new InvalidOperationException("第 " + layer.Layer + " 层首领奖励没有任何可兑现的三选一类别。");
+                        }
+
+                        gate.Reward = fallback;
+                    }
+                }
+
+                drafts = new List<DoorDraft> { gate };
             }
             else if (nextStep == 1)
             {
@@ -185,9 +216,10 @@ namespace Shards.Core.Run
             bool canHard = CategoriesFor(content, layer, RoomFunction.Hard).Count > 0;
             bool needElite = nextStep == layer.CombatRooms && !context.EliteDoorOffered && canElite;
 
-            // 高难门:战力高于下一个位置的预期战力时按概率出现,占用最少门数之外的名额。
+            // 高难门:战力高于下一个位置的预期战力时按概率出现,占用最少门数之外的名额。固定难度不生成高难门。
             float expected = DifficultyCalculator.ExpectedPower(difficulty, RoomPosition.Combat(layer.Layer, nextStep));
-            bool hard = stream.Chance(DifficultyCalculator.HardDoorChance(difficulty, context.PlayerPower, expected));
+            bool hardRoll = stream.Chance(DifficultyCalculator.HardDoorChance(difficulty, context.PlayerPower, expected));
+            bool hard = hardRoll && !context.FixedDifficulty;
             int count = rules.MinDoors;
             for (int i = rules.MinDoors; i < rules.MaxDoors; i++)
             {
@@ -359,7 +391,19 @@ namespace Shards.Core.Run
         {
             RoomPlan current = context.Current;
             int roomIndex = current.RoomIndex + 1;
-            RoomCategory category = PickCategory(content, context, layer, nextStep, draft.Function, usedCategories, stream);
+            string bossId = null;
+            RoomCategory category;
+            if (draft.Function == RoomFunction.Boss && layer.BossCandidates != null && layer.BossCandidates.Count > 0)
+            {
+                BossCandidateDef candidate = PickBossCandidate(content, context, layer, usedCategories, stream);
+                category = candidate.ToCategory();
+                bossId = candidate.Enemy;
+            }
+            else
+            {
+                category = PickCategory(content, context, layer, nextStep, draft.Function, usedCategories, stream);
+            }
+
             string template = PickTemplate(content, category, draft.Function, current.TemplateId, usedTemplates,
                 random.CreateStream(SeedPurposes.Template, roomIndex, doorIndex));
 
@@ -376,12 +420,52 @@ namespace Shards.Core.Run
                     Function = draft.Function,
                     WorldId = category.WorldId,
                     ViewMode = category.ViewMode,
+                    BossId = bossId,
+                    FixedDifficulty = context.FixedDifficulty,
                 };
                 encounter = EncounterPlanner.Plan(content, request, random.CreateStream(SeedPurposes.Enemies, roomIndex, doorIndex));
             }
 
             return new RoomPlan(layer.Layer, nextStep, roomIndex, doorIndex, draft.Function, category, template, draft.Reward, draft.Bonus,
                 context.PlayerPower, expected, encounter, random.DeriveSeed(SeedPurposes.Room, roomIndex, doorIndex));
+        }
+
+        /// <summary>为 Boss 门从本层显式配置的首领候选里按同一视角连续上限挑选。</summary>
+        private static BossCandidateDef PickBossCandidate(ContentDatabase content, DoorContext context, LayerPlanDef layer, List<RoomCategory> usedCategories, Rng stream)
+        {
+            var candidates = new List<BossCandidateDef>();
+            for (int i = 0; i < layer.BossCandidates.Count; i++)
+            {
+                BossCandidateDef candidate = layer.BossCandidates[i];
+                if (candidate != null && RoomTemplates.Any(content, candidate.ToCategory(), RoomFunction.Boss))
+                {
+                    candidates.Add(candidate);
+                }
+            }
+
+            if (candidates.Count == 0)
+            {
+                throw new InvalidOperationException("第 " + layer.Layer + " 层配置的首领候选都没有可用的 Boss 模板。");
+            }
+
+            int limit = content.Run.Doors.MaxViewModeStreak;
+            var allowed = new List<BossCandidateDef>();
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                bool ok = context.FullJourney
+                    ? IsPlacementFeasible(content, context, layer, layer.CombatRooms + 2, candidates[i].ViewMode)
+                    : StreakIfChosen(content, context, layer, layer.CombatRooms + 2, candidates[i].ViewMode) <= limit;
+                if (ok) allowed.Add(candidates[i]);
+            }
+
+            if (allowed.Count == 0) allowed = candidates;
+            var fresh = new List<BossCandidateDef>();
+            for (int i = 0; i < allowed.Count; i++)
+            {
+                if (!usedCategories.Contains(allowed[i].ToCategory())) fresh.Add(allowed[i]);
+            }
+
+            return stream.Pick(fresh.Count > 0 ? fresh : allowed);
         }
 
         /// <summary>
@@ -401,10 +485,10 @@ namespace Shards.Core.Run
             var allowed = new List<RoomCategory>();
             for (int i = 0; i < candidates.Count; i++)
             {
-                if (StreakIfChosen(content, context, layer, nextStep, candidates[i].ViewMode) <= limit)
-                {
-                    allowed.Add(candidates[i]);
-                }
+                bool ok = context.FullJourney
+                    ? IsPlacementFeasible(content, context, layer, nextStep, candidates[i].ViewMode)
+                    : StreakIfChosen(content, context, layer, nextStep, candidates[i].ViewMode) <= limit;
+                if (ok) allowed.Add(candidates[i]);
             }
 
             if (allowed.Count == 0)
@@ -449,6 +533,97 @@ namespace Shards.Core.Run
             }
 
             return streak;
+        }
+
+        /// <summary>
+        /// 完整旅程的视角连续可行性:从给定房间(已放入 mode)起,后面各常规位可选异档、休整/Boss/下一层起点
+        /// 可能强制同档,检查是否仍存在一条全路线不超过上限的选择序列。用记忆化避免多层重复展开。
+        /// </summary>
+        private static bool IsPlacementFeasible(ContentDatabase content, DoorContext context, LayerPlanDef layer, int step, ViewMode mode)
+        {
+            int limit = content.Run.Doors.MaxViewModeStreak;
+            int streak = context.Current.ViewMode == mode ? Math.Max(1, context.ViewModeStreak) : 0;
+            streak++;
+            if (streak > limit) return false;
+            var memo = new Dictionary<long, bool>();
+            return FeasibleTail(content, context.FullJourney, layer.Layer, step, mode, streak, limit, memo);
+        }
+
+        private static bool FeasibleTail(ContentDatabase content, bool fullJourney, int layerNumber, int step, ViewMode mode, int streak, int limit, Dictionary<long, bool> memo)
+        {
+            long key = (((long)layerNumber * 16 + step) * 8 + (int)mode) * 8 + streak;
+            if (memo.TryGetValue(key, out bool cached)) return cached;
+            LayerPlanDef layer = content.Run.FindLayer(layerNumber);
+            if (layer == null) return true;
+            int nextStep;
+            List<RoomCategory> choices;
+            int nextLayerNumber = layerNumber;
+            if (step == layer.CombatRooms + 2)
+            {
+                // 已到本层 Boss:完整旅程进入下一层起点,否则路线结束。
+                if (!fullJourney || layerNumber >= content.Run.Layers.Count)
+                {
+                    memo[key] = true;
+                    return true;
+                }
+
+                nextLayerNumber = layerNumber + 1;
+                LayerPlanDef nextLayer = content.Run.FindLayer(nextLayerNumber);
+                if (nextLayer == null)
+                {
+                    memo[key] = true;
+                    return true;
+                }
+
+                nextStep = 0;
+                choices = CategoriesFor(content, nextLayer, RoomFunction.Start);
+            }
+            else
+            {
+                nextStep = step + 1;
+                if (nextStep <= layer.CombatRooms)
+                {
+                    choices = new List<RoomCategory>();
+                    foreach (RoomFunction function in new[] { RoomFunction.Combat, RoomFunction.Elite, RoomFunction.Hard })
+                    {
+                        foreach (RoomCategory category in CategoriesFor(content, layer, function))
+                        {
+                            if (!choices.Contains(category)) choices.Add(category);
+                        }
+                    }
+                }
+                else
+                {
+                    RoomFunction function = nextStep == layer.CombatRooms + 1 ? RoomFunction.Rest : RoomFunction.Boss;
+                    choices = CategoriesFor(content, layer, function);
+                }
+            }
+
+            if (choices.Count == 0)
+            {
+                memo[key] = true;
+                return true;
+            }
+
+            var modes = new List<ViewMode>();
+            for (int i = 0; i < choices.Count; i++)
+            {
+                if (!modes.Contains(choices[i].ViewMode)) modes.Add(choices[i].ViewMode);
+            }
+
+            for (int i = 0; i < modes.Count; i++)
+            {
+                ViewMode nextMode = modes[i];
+                int nextStreak = nextMode == mode ? streak + 1 : 1;
+                if (nextStreak <= limit && FeasibleTail(content, fullJourney, nextLayerNumber, nextStep, nextMode, nextStreak, limit, memo))
+                {
+                    memo[key] = true;
+                    return true;
+                }
+            }
+
+            memo[key] = false;
+            return false;
         }
 
         /// <summary>

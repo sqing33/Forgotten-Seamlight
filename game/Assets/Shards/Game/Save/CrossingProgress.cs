@@ -352,9 +352,10 @@ namespace Shards.Game.Save
 
         private static bool StructurallyValid(CrossingCheckpoint checkpoint)
         {
-            if (!checkpoint.IsCrossing || string.IsNullOrWhiteSpace(checkpoint.RunId)) return false;
-            if (checkpoint.RoomIndex < 0 || checkpoint.RoomIndex >= 18 || checkpoint.Phase == RunPhase.Ended) return false;
-            if (checkpoint.History == null || checkpoint.History.Count == 0 || checkpoint.History.Count > 18) return false;
+            if (checkpoint.IsCrossing == checkpoint.IsFullJourney || string.IsNullOrWhiteSpace(checkpoint.RunId)) return false;
+            int maxRooms = checkpoint.IsCrossing ? 18 : CrossingCheckpoint.MaxFullJourneyRooms;
+            if (checkpoint.RoomIndex < 0 || checkpoint.RoomIndex >= maxRooms || checkpoint.Phase == RunPhase.Ended) return false;
+            if (checkpoint.History == null || checkpoint.History.Count == 0 || checkpoint.History.Count > maxRooms) return false;
             if (checkpoint.History[checkpoint.History.Count - 1].RoomIndex != checkpoint.RoomIndex) return false;
             if (checkpoint.Doors == null || checkpoint.DoorHistory == null || checkpoint.Build == null) return false;
             if (checkpoint.Build.Weapons == null || checkpoint.Build.Weapons.Count != 2) return false;

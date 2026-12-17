@@ -170,6 +170,12 @@ namespace Shards.Game.Boot
             if (_boot.Flow.Current == FlowStateId.MainMenu)
             {
                 if (_options.Mode == "exit") Click("main-exit");
+                else if (_options.IsJourneyMode)
+                {
+                    if (!_returning) Journey.StartFullJourney();
+                    else if (Ready("main-start") != null) Complete(true, _run.Outcome.ToString());
+                    return;
+                }
                 else if (!_returning) Click(MainButton());
                 else if (Ready(MainButton()) != null
                     || (_options.Mode == "resume" && Ready("main-start") != null)) Complete(true, _run.Outcome.ToString());
@@ -194,6 +200,9 @@ namespace Shards.Game.Boot
                 if (_options.Mode == "crossing-death"
                     && (!_run.IsCrossing || _run.CurrentRoom.Layer != 2 || _run.History.Count < 10))
                     throw new InvalidOperationException($"Crossing death incomplete: crossing={_run.IsCrossing} rooms={_run.History.Count} layer={_run.CurrentRoom.Layer}");
+                if (_options.IsJourneyMode
+                    && (!_run.IsFullJourney || _run.Outcome != RunOutcome.Victory || _run.CurrentRoom.Layer != _run.TotalLayers || _run.CurrentRoom.Function != Shards.Core.Difficulty.RoomFunction.Boss))
+                    throw new InvalidOperationException($"Journey incomplete: full={_run.IsFullJourney} outcome={_run.Outcome} rooms={_run.History.Count} layer={_run.CurrentRoom.Layer}/{_run.TotalLayers}");
                 if (!_resultsShot)
                 {
                     _resultsShot = true;

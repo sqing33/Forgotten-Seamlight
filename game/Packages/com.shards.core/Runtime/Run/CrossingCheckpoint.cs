@@ -11,14 +11,20 @@ using Shards.Core.Weapons;
 
 namespace Shards.Core.Run
 {
-    /// <summary>两层样局的纯规则断点。它只描述规则状态，不负责文件或 Unity 生命周期。</summary>
+    /// <summary>两层样局与五层完整旅程的纯规则断点。它只描述规则状态，不负责文件或 Unity 生命周期。</summary>
     [JsonObject(MemberSerialization.OptIn)]
     public sealed class CrossingCheckpoint
     {
+        /// <summary>完整旅程按 route.maxLayers(5) 与每层最多 7 常规位算出的房间总数上限。</summary>
+        public const int MaxFullJourneyRooms = 50;
+
         [JsonProperty(Required = Required.Always)] public string RunId { get; private set; }
         [JsonProperty(Required = Required.Always)] public ulong Seed { get; private set; }
         [JsonProperty(Required = Required.Always)] public int RoomIndex { get; private set; }
         [JsonProperty(Required = Required.Always)] public bool IsCrossing { get; private set; }
+        // 以下两项为可选扩展：旧样局断点缺少时按 false 读取，不拒载。
+        [JsonProperty] public bool IsFullJourney { get; private set; }
+        [JsonProperty] public bool FixedDifficulty { get; private set; }
         [JsonProperty(Required = Required.Always)] public RunPhase Phase { get; private set; }
         [JsonProperty(Required = Required.Always)] public RunOutcome Outcome { get; private set; }
         [JsonProperty(Required = Required.Always)] public List<RoomPlan> History { get; private set; }
@@ -40,18 +46,20 @@ namespace Shards.Core.Run
         {
             if (run == null) throw new ArgumentNullException(nameof(run));
             if (string.IsNullOrWhiteSpace(runId)) throw new ArgumentException("局号不能为空。", nameof(runId));
-            if (!run.IsCrossing) throw new InvalidOperationException("CrossingCheckpoint 只能捕获两层样局。");
-            if (run.IsEnded) throw new InvalidOperationException("已结束的样局不能捕获继续战斗的断点。");
+            if (!run.UsesCheckpoint) throw new InvalidOperationException("CrossingCheckpoint 只能捕获两层样局或五层完整旅程。");
+            if (run.IsEnded) throw new InvalidOperationException("已结束的局不能捕获继续战斗的断点。");
             if (run.CurrentRoom == null) throw new InvalidOperationException("当前房间尚未建立。");
-            if (run.Build.Weapons.Count != 2 || run.Build.Weapons.DroppedInRoom.Count != 0)
-                throw new InvalidOperationException("两层样局必须保持两把固定武器，不能带有掉落武器。");
+            if (run.Build.Weapons.Count != 2)
+                throw new InvalidOperationException("续玩断点必须保持两把固定武器。");
 
             var checkpoint = new CrossingCheckpoint
             {
                 RunId = runId,
                 Seed = run.Seed,
                 RoomIndex = run.CurrentRoom.RoomIndex,
-                IsCrossing = true,
+                IsCrossing = run.IsCrossing,
+                IsFullJourney = run.IsFullJourney,
+                FixedDifficulty = run.FixedDifficulty,
                 Phase = run.Phase,
                 Outcome = run.Outcome,
                 History = new List<RoomPlan>(run.History),
@@ -80,6 +88,8 @@ namespace Shards.Core.Run
                 Seed = Seed,
                 RoomIndex = RoomIndex,
                 IsCrossing = IsCrossing,
+                IsFullJourney = IsFullJourney,
+                FixedDifficulty = FixedDifficulty,
                 Phase = Phase,
                 Outcome = Outcome,
                 History = History == null ? null : new List<RoomPlan>(History),
@@ -101,7 +111,9 @@ namespace Shards.Core.Run
         public RunState Restore(ContentDatabase content, PlayerBuild freshBuild)
         {
             ValidateEnvelope(content, freshBuild);
-            RunState run = RunState.StartCrossing(content, Seed, freshBuild);
+            RunState run = IsFullJourney
+                ? RunState.StartJourney(content, Seed, freshBuild, FixedDifficulty)
+                : RunState.StartCrossing(content, Seed, freshBuild);
             RestoreBuild(content, freshBuild);
             RewardOffer reward = RestoreReward(content, freshBuild, Reward);
             var history = History ?? throw new InvalidOperationException("快照缺少房间历史。");
@@ -130,18 +142,40 @@ namespace Shards.Core.Run
         {
             if (content == null) throw new ArgumentNullException(nameof(content));
             if (freshBuild == null) throw new ArgumentNullException(nameof(freshBuild));
-            if (!IsCrossing) throw new InvalidOperationException("这不是两层样局快照。");
-            if (Phase == RunPhase.Ended) throw new InvalidOperationException("已结束的样局没有可恢复的战斗断点。");
+            if (IsCrossing == IsFullJourney) throw new InvalidOperationException("快照必须且只能是两层样局或五层完整旅程。");
+            if (Phase == RunPhase.Ended) throw new InvalidOperationException("已结束的局没有可恢复的战斗断点。");
             if (string.IsNullOrEmpty(RunId)) throw new InvalidOperationException("快照缺少局号。");
-            if (History == null || History.Count == 0 || History.Count > 18) throw new InvalidOperationException("快照房间历史不完整。");
             if (Doors == null || DoorHistory == null) throw new InvalidOperationException("快照路线不完整。");
             if (Build == null) throw new InvalidOperationException("快照缺少构筑。");
             if (!ReferenceEquals(freshBuild.Content, content)) throw new ArgumentException("新构筑使用的内容数据不是恢复内容。", nameof(freshBuild));
             if (content.Run == null || content.Run.Rewards == null || content.Build == null || content.Difficulty == null)
                 throw new InvalidOperationException("恢复需要完整的 run、build 和 difficulty 配置。");
-            RunState.ValidateCrossing(content);
-            if (RoomIndex < 0 || RoomIndex >= 18) throw new InvalidOperationException("快照房间索引超出两层样局范围。");
+            int maxRooms;
+            if (IsCrossing)
+            {
+                RunState.ValidateCrossing(content);
+                maxRooms = 18;
+            }
+            else
+            {
+                if (content.Run.Layers == null || content.Run.Layers.Count < 2)
+                    throw new InvalidOperationException("完整旅程恢复需要至少两层的 run.json 编排。");
+                maxRooms = RunState.TotalRoomsFor(content.Run);
+                if (maxRooms <= 0 || maxRooms > MaxFullJourneyRooms) maxRooms = MaxFullJourneyRooms;
+            }
+
+            if (History == null || History.Count == 0 || History.Count > maxRooms) throw new InvalidOperationException("快照房间历史不完整。");
+            if (RoomIndex < 0 || RoomIndex >= maxRooms) throw new InvalidOperationException("快照房间索引超出路线范围。");
             if (History[History.Count - 1].RoomIndex != RoomIndex) throw new InvalidOperationException("快照当前房间与历史不一致。");
+            if (IsFullJourney)
+            {
+                int layers = content.Run.Layers.Count;
+                RoomPlan current = History[History.Count - 1];
+                if (current.Layer < 1 || current.Layer > layers)
+                    throw new InvalidOperationException("快照所在层超出 run.json 的层数范围。");
+                if (RoomIndex != History.Count - 1)
+                    throw new InvalidOperationException("五层完整旅程的房间索引必须与历史连续一致。");
+            }
         }
 
         private void RestoreBuild(ContentDatabase content, PlayerBuild build)
@@ -152,9 +186,15 @@ namespace Shards.Core.Run
             for (int i = 0; i < Build.Weapons.Count; i++)
             {
                 WeaponSnapshot snapshot = Build.Weapons[i];
+                if (snapshot == null) throw new InvalidOperationException("快照武器条目缺失。");
+                WeaponDef weaponDef = content.Weapons.Get(snapshot.DefId);
                 WeaponInstance weapon = build.Weapons.Slots[i];
                 if (weapon == null || weapon.Def.Id != snapshot.DefId || weapon.Quality != snapshot.Quality)
-                    throw new InvalidOperationException("快照武器与当前样局开局武器不一致。");
+                {
+                    weapon = build.Weapons.Create(weaponDef, snapshot.Quality);
+                    build.Weapons.RestoreSlot(i, weapon);
+                }
+
                 if (snapshot.Mods == null || snapshot.Mods.Count != weapon.ModSlotCount)
                     throw new InvalidOperationException("武器模组槽快照与内容配置不一致。");
                 for (int slot = 0; slot < snapshot.Mods.Count; slot++)

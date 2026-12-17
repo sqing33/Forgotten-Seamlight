@@ -185,11 +185,12 @@ namespace Shards.Tests
             Assert.That(blueprint["viewModes"].Select(token => (string)token), Is.EqualTo(new[] { "overShoulder" }));
 
             var run = ReadJson("run.json");
-            var categories = ((JArray)run["layers"][0]["roomCategories"])
+            var categories = ((JArray)run["layers"])
+                .SelectMany(layer => (JArray)layer["roomCategories"])
                 .Select(entry => (World: (string)entry["world"], ViewMode: (string)entry["viewMode"]))
                 .ToList();
-            Assert.That(categories, Contains.Item((BlueprintContent.WorldId, "overShoulder")),
-                "首层房间类别应包含 world.blueprint × overShoulder,普通局才能抽到蓝图房");
+            Assert.That(categories.Any(c => c.World == BlueprintContent.WorldId && c.ViewMode == "overShoulder"), Is.False,
+                "蓝图制图按 D01 属于发售后储备世界,不进入首发五层路线池");
 
             var zh = (JObject)ReadJson("localization/zh-Hans.json");
             var keys = new[]

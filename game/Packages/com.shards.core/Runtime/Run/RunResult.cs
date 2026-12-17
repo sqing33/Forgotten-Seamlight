@@ -95,6 +95,12 @@ namespace Shards.Core.Run
         /// <summary>到达的层,从 1 起。</summary>
         public int Layer { get; private set; }
 
+        /// <summary>是否固定难度模式(无高难门、实敌=基准);结算按此标记模式。</summary>
+        public bool FixedDifficulty { get; private set; }
+
+        /// <summary>本局总层数:原型 1、样局 2、完整旅程取路线配置。</summary>
+        public int TotalLayers { get; private set; }
+
         /// <summary>到达的房间数:进过的房间里不算起始房间。在第 4 个房间死亡时是 4。</summary>
         public int RoomsReached { get; private set; }
 
@@ -185,6 +191,8 @@ namespace Shards.Core.Run
                 Outcome = run.Outcome,
                 Seed = run.Seed,
                 Layer = run.CurrentRoom.Layer,
+                FixedDifficulty = run.FixedDifficulty,
+                TotalLayers = run.TotalLayers,
                 RoomsReached = run.RoomsReached,
                 RoomsCleared = run.RoomsCleared,
                 LastRoom = run.CurrentRoom,

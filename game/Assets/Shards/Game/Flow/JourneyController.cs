@@ -420,7 +420,8 @@ namespace Shards.Game.Flow
         /// <summary>恢复前先核对样局内容与断点房间布局均可解析；缺配置时保留原进度，不进入空场景。</summary>
         bool CanResumeCheckpoint(CrossingCheckpoint checkpoint)
         {
-            if (checkpoint == null || !_boot.CrossingAvailable) return false;
+            if (checkpoint == null) return false;
+            if (!checkpoint.IsFullJourney && !_boot.CrossingAvailable) return false;
             if (checkpoint.History == null || checkpoint.History.Count == 0) return false;
             try
             {
@@ -483,7 +484,14 @@ namespace Shards.Game.Flow
             if (Player && _boot.Ui.IsModalOpen) Player.Weapons.SetPrimaryHeld(false);
         }
 
-        void Start(bool crossing)
+        /// <summary>进入五层完整旅程(数据驱动路线与五层断点)。营地/主菜单入口接线归后续整合。</summary>
+        public void StartFullJourney(bool fixedDifficulty = false)
+        {
+            _menus.CloseMain();
+            Start(false, true, fixedDifficulty);
+        }
+
+        void Start(bool crossing, bool fullJourney = false, bool fixedDifficulty = false)
         {
             if (_disposed || !_boot.Flow.CanTransition(FlowStateId.RunIntro)) return;
             _boot.Flow.TransitionTo(FlowStateId.RunIntro);
@@ -493,7 +501,8 @@ namespace Shards.Game.Flow
                 _boot.Ui.CloseAllModals();
                 _menus.HideStory();
                 _boot.TimeControl.ResetRun();
-                if (_started || crossing) _boot.RenewCombat(crossing);
+                // 完整旅程使用主内容库(crossing=false);两层样局使用样局内容库。
+                if (_started || crossing || fullJourney) _boot.RenewCombat(crossing);
                 // 练习不占用启动种子:第一次正式局仍然用 -shardsSeed 指定的种子。
                 var seed = !_formalStarted && _boot.Options.Seed.HasValue ? unchecked((ulong)_boot.Options.Seed.Value)
                     : unchecked((ulong)(Guid.NewGuid().GetHashCode() & int.MaxValue));
@@ -506,9 +515,10 @@ namespace Shards.Game.Flow
                     Config = _boot.Tuning.Player, Combat = _boot.Combat, Displacement = _boot.Displacement,
                     Input = _boot.Input, Interactions = _boot.Interactions, View = _boot.Views,
                 }, Vector3.zero, 0f);
-                Run = crossing ? RunState.StartCrossing(_boot.Combat.Content, seed, Player.Build)
+                Run = fullJourney ? RunState.StartJourney(_boot.Combat.Content, seed, Player.Build, fixedDifficulty)
+                    : crossing ? RunState.StartCrossing(_boot.Combat.Content, seed, Player.Build)
                     : RunState.Start(_boot.Combat.Content, seed, Player.Build);
-                _runId = (crossing ? "cx-" : "pr-") + Guid.NewGuid().ToString("N");
+                _runId = (fullJourney ? "fj-" : crossing ? "cx-" : "pr-") + Guid.NewGuid().ToString("N");
                 _checkpoint = null;
                 _savedState = null;
                 _pendingSettlement = false;
@@ -522,7 +532,7 @@ namespace Shards.Game.Flow
                     catch (Exception error) { Debug.LogWarning($"[Shards] 叙事开局失败: {error.Message}"); }
                 }
                 AttachRun(crossing);
-                if (crossing) SaveCheckpoint();
+                if (Run.UsesCheckpoint) SaveCheckpoint();
                 else PersistStory();
                 ObserveStory();
                 Enter(_boot.Layouts.Resolve(Run.CurrentRoom));
@@ -533,7 +543,8 @@ namespace Shards.Game.Flow
         void Resume()
         {
             if (_disposed) return;
-            if (!_boot.Flow.CanTransition(FlowStateId.RunIntro) || !_boot.CrossingAvailable)
+            if (!_boot.Flow.CanTransition(FlowStateId.RunIntro)
+                || (!_boot.CrossingAvailable && _save.Document?.Checkpoint?.IsFullJourney != true))
             {
                 ShowMainMenu(T("journey.save.unavailable"));
                 return;
@@ -562,7 +573,7 @@ namespace Shards.Game.Flow
                 _boot.Ui.CloseAllModals();
                 _menus.HideStory();
                 _boot.TimeControl.ResetRun();
-                _boot.RenewCombat(true);
+                _boot.RenewCombat(checkpoint.IsFullJourney ? false : true);
                 _started = true;
                 _formalStarted = true;
                 _boot.Transitions.BeginRun();
@@ -624,6 +635,7 @@ namespace Shards.Game.Flow
             if (offer != null && !offer.IsResolved && offer.Category == RewardCategory.Mod) return true;
             var room = Run.CurrentRoom;
             if (Run.IsCrossing) return room.Layer < 2 || (room.Layer == 2 && room.Step < 6);
+            if (Run.IsFullJourney) return room.Function != Function.Boss || room.Layer < Run.TotalLayers;
             return room.Layer == 1 && room.Step < 6;
         }
 
@@ -646,7 +658,7 @@ namespace Shards.Game.Flow
                 var stream = Run.Random.CreateStream("redraw", Run.CurrentRoom.RoomIndex, seq);
                 if (!_market.TryRedrawMods(operationId, offer, stream, out var next)) return false;
                 if (!Run.ReplaceReward(next)) throw new InvalidOperationException("新奖励未能安装。");
-                if (Run.IsCrossing) SaveCheckpoint();
+                if (Run.UsesCheckpoint) SaveCheckpoint();
                 else PersistStory();
                 Debug.Log($"[Shards] Redraw room={Run.CurrentRoom.RoomIndex} seq={seq} pool=" +
                     string.Join(",", next.Candidates.Select(c => c.Def.Id)));
@@ -689,7 +701,7 @@ namespace Shards.Game.Flow
                     _pendingSettlement = settled != ProgressWrite.Saved;
                     return;
                 }
-                if (!Run.IsCrossing)
+                if (!Run.UsesCheckpoint)
                 {
                     _save.Save(null, state);
                     return;
@@ -871,7 +883,7 @@ namespace Shards.Game.Flow
         void SaveCheckpoint()
         {
             // 练习与正式进度隔离:练习期间不写断点。
-            if (_inPractice || Run == null || !Run.IsCrossing || Run.IsEnded) return;
+            if (_inPractice || Run == null || !Run.UsesCheckpoint || Run.IsEnded) return;
             string key = StateKey();
             try
             {
@@ -896,7 +908,7 @@ namespace Shards.Game.Flow
 
         void SaveIfStateChanged()
         {
-            if (_inPractice || Run == null || !Run.IsCrossing || Run.IsEnded || Run.Phase != RunPhase.RoomCleared) return;
+            if (_inPractice || Run == null || !Run.UsesCheckpoint || Run.IsEnded || Run.Phase != RunPhase.RoomCleared) return;
             if (StateKey() == _savedState) return;
             SaveCheckpoint();
         }
@@ -1013,7 +1025,7 @@ namespace Shards.Game.Flow
                         _sites.RemoveRest();
                         _menus.Banner(_boot.Localizer.Get("journey.field.rest") + $" +{healed:0.#}", 2f);
                         Debug.Log($"[Shards] Rest healed={healed} hp={Player.Health}");
-                        if (Run.IsCrossing) SaveCheckpoint();
+                        if (Run.UsesCheckpoint) SaveCheckpoint();
                         else PersistStory();
                     });
                 }
@@ -1080,7 +1092,7 @@ namespace Shards.Game.Flow
             if (recorded) PersistStory();
             if (Live)
             {
-                if (Run.IsCrossing) SaveCheckpoint();
+                if (Run.UsesCheckpoint) SaveCheckpoint();
                 else PersistStory();
             }
             if (recorded)
@@ -1231,7 +1243,7 @@ namespace Shards.Game.Flow
         {
             var run = Run;
             _menus.Pause(_loot.OpenBuild, () => { if (Live && run == Run) run.Abandon(); },
-                Run?.IsCrossing == true ? SaveExit : null,
+                Run?.UsesCheckpoint == true ? SaveExit : null,
                 _story != null ? ShowStoryArchive : null);
         }
 
@@ -1243,7 +1255,7 @@ namespace Shards.Game.Flow
 
         void SaveExit()
         {
-            if (!Live || Run == null || !Run.IsCrossing) return;
+            if (!Live || Run == null || !Run.UsesCheckpoint) return;
             try
             {
                 string story = _story?.ExportState();
@@ -1501,8 +1513,11 @@ namespace Shards.Game.Flow
             Debug.Log($"[Shards] Result {Run.Outcome} seed={Run.Seed} rooms={Run.RoomsReached} kills={Run.Kills} elapsed={Run.ElapsedSeconds:0.0}");
             Retire();
             _boot.Flow.TransitionTo(FlowStateId.Results);
-            _menus.ShowResult(result, () => Start(Run.IsCrossing), Menu, Run.IsCrossing,
-                Run.IsCrossing && CanUseCamp() ? ToCamp : null);
+            bool crossingMode = Run.IsCrossing;
+            bool fullJourney = Run.IsFullJourney;
+            bool fixedDifficulty = Run.FixedDifficulty;
+            _menus.ShowResult(result, () => { if (fullJourney) StartFullJourney(fixedDifficulty); else Start(crossingMode); }, Menu, crossingMode,
+                crossingMode && CanUseCamp() ? ToCamp : null);
             ResultShown?.Invoke(result);
             PresentStoryCues();
         }

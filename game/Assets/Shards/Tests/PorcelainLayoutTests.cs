@@ -101,10 +101,10 @@ namespace Shards.Tests
                 Assert.That(bindings.ContainsKey(catalogId), Is.True, catalogId + " 应有 PlanLayouts 绑定");
                 Assert.That(bindings[catalogId], Is.EqualTo(layoutId));
             }
-            // 层 1 的 roomCategories 里要有青花瓷越肩类别,游戏里才进得去
-            var layer = content.Run.FindLayer(1);
-            Assert.That(layer.RoomCategories.Any(c => c.World == "world.porcelain" && c.ViewMode == Shards.Core.Difficulty.ViewMode.OverShoulder), Is.True,
-                "run.json 层 1 应包含 world.porcelain × overShoulder");
+            // 青花瓷按 D01 属于发售后储备世界,不进入首发五层路线池。
+            Assert.That(content.Run.Layers.SelectMany(layer => layer.RoomCategories)
+                .Any(c => c.World == "world.porcelain" && c.ViewMode == Shards.Core.Difficulty.ViewMode.OverShoulder), Is.False,
+                "run.json 不应把储备世界 world.porcelain 放入首发五层路线");
         }
 
         [Test]

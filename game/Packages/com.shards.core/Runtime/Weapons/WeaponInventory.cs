@@ -527,6 +527,29 @@ namespace Shards.Core.Weapons
             weapon.OnCarried(slot);
         }
 
+        /// <summary>断点恢复:把某个栏位替换成快照里的武器,旧对象不计入房间掉落。</summary>
+        internal void RestoreSlot(int slot, WeaponInstance weapon)
+        {
+            if (slot < 0 || slot >= _slots.Count)
+            {
+                throw new InvalidOperationException("存档中的武器栏位无效。");
+            }
+
+            if (weapon == null)
+            {
+                throw new ArgumentNullException(nameof(weapon));
+            }
+
+            WeaponInstance old = _slots[slot];
+            if (old != null && !ReferenceEquals(old, weapon))
+            {
+                old.OnDiscarded();
+                _dropped.Remove(old);
+            }
+
+            Place(weapon, slot);
+        }
+
         internal void RestoreHeld(int index)
         {
             if (index < 0 || index >= _slots.Count || _slots[index] == null)
