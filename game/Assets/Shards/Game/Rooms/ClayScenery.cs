@@ -71,6 +71,7 @@ namespace Shards.Game.Rooms
         private Color _oldAmbientGround;
         private Material _groundTemplate;
         private readonly Material _lumpMaterial;
+        private readonly ClayDressing _dressing;
         private readonly GameObject _root;
         private bool _disposed;
 
@@ -82,7 +83,7 @@ namespace Shards.Game.Rooms
             public float Target;
         }
 
-        public ClayScenery(Room room, ClayWorld owner)
+        public ClayScenery(Room room, ClayWorld owner, RoomLayout layout = null, ulong layoutSeed = 0UL)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
             _owner = owner ?? throw new ArgumentNullException(nameof(owner));
@@ -90,10 +91,10 @@ namespace Shards.Game.Rooms
             _root.transform.SetParent(room.PropRoot, false);
             _root.transform.position = room.Bounds.center - Vector3.up * room.Bounds.extents.y;
 
-            var seed = StableSeed(room.TemplateId);
-            var coil = ClayTextures.Coil(seed);
+            var textureSeed = StableSeed(room.TemplateId);
+            var coil = ClayTextures.Coil(textureSeed);
             _owned.Add(coil);
-            var speckle = ClayTextures.Speckle(seed + 1);
+            var speckle = ClayTextures.Speckle(textureSeed + 1);
             _owned.Add(speckle);
 
             var groundNode = room.Root.Find(RoomBuilder.GroundName);
@@ -126,6 +127,15 @@ namespace Shards.Game.Rooms
                     mound.ApplyTransform();
                 }
             }
+
+            // 泥陶布景:按面积/周长生成、复用核心层中场簇;件数与单件尺度随房间比例走。
+            var unit = Mathf.Sqrt(Mathf.Max(1f, tiling));
+            _dressing = new ClayDressing(room, layout, layoutSeed, unit, coil, speckle,
+                (name, color, texture, tiles) => Clay(name, color, texture, tiles), _owned, _root.transform);
+            Debug.Log($"[Shards][Clay] scenery {room.TemplateId} scale={room.ScaleFactor} unit={unit:0.00} " +
+                $"bounds={room.Bounds.size.x:0}x{room.Bounds.size.z:0} mounds={_mounds.Count} props={_dressing.DecorationCount} " +
+                $"clusters={(layout != null ? layout.MidfieldClusters.Count : 0)} used={_dressing.MidfieldClustersUsed} " +
+                $"clusterProps={_dressing.MidfieldPropCount} batches={_dressing.BatchCount}");
 
             _owner.DeformationChanged += OnDeformationChanged;
 
@@ -161,6 +171,24 @@ namespace Shards.Game.Rooms
             RenderSettings.ambientGroundColor = ClayAmbientGround;
             RenderSettings.fog = false;
         }
+
+        /// <summary>本房间按面积/周长生成的泥陶布景件数(不含泥团场)。</summary>
+        public int DecorationCount => _dressing != null ? _dressing.DecorationCount : 0;
+
+        /// <summary>每件泥陶布景的世界落点。</summary>
+        public IReadOnlyList<Vector3> Decorations => _dressing != null ? _dressing.Decorations : Array.Empty<Vector3>();
+
+        /// <summary>泥陶布景合并后的渲染批次数。</summary>
+        public int BatchCount => _dressing != null ? _dressing.BatchCount : 0;
+
+        /// <summary>复用的核心层中场掩体簇数量。</summary>
+        public int MidfieldClustersUsed => _dressing != null ? _dressing.MidfieldClustersUsed : 0;
+
+        /// <summary>摆在中场掩体簇旁的装饰件数。</summary>
+        public int MidfieldPropCount => _dressing != null ? _dressing.MidfieldPropCount : 0;
+
+        /// <summary>泥团场里实际长出的泥团数量。</summary>
+        public int MoundCount => _mounds.Count;
 
         /// <summary>黏土镜头的清屏方式:透视画天空盒,背景色兜底。</summary>
         public static void ConfigureCamera(Camera camera)

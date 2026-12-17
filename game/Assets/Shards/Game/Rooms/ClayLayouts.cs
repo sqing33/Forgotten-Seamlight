@@ -80,6 +80,41 @@ namespace Shards.Game.Rooms
             return RoomTemplateSources.Create(templates);
         }
 
+        /// <summary>磁盘上的未放大布局:共享 Data/rooms 与包内 Clay/rooms 两边按 id 查找,不应用比例缩放。测试与放大前实拍对照用。</summary>
+        public static RoomLayout RawLayout(string id)
+        {
+            if (string.IsNullOrEmpty(id)) throw new ArgumentNullException(nameof(id));
+            var issues = new List<ContentIssue>();
+            var shared = new DirectoryContentSource(Path.Combine(Application.streamingAssetsPath, "Data"));
+            var file = RoomLayoutFiles.FileOf(id);
+            RoomLayout layout = null;
+            if (shared.Exists(file))
+            {
+                layout = RoomLayoutReader.Read(id, shared.ReadText(file), issues);
+            }
+            else
+            {
+                var exclusive = new DirectoryContentSource(Path.Combine(Application.streamingAssetsPath, "Clay"));
+                if (exclusive.Exists(file))
+                {
+                    layout = RoomLayoutReader.Read(id, exclusive.ReadText(file), issues);
+                }
+            }
+
+            if (layout == null)
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.MissingFile, file, id, null,
+                    $"找不到黏土房间模板 {id} 的磁盘布局。"));
+            }
+
+            if (issues.Count > 0)
+            {
+                throw new ContentValidationException(issues);
+            }
+
+            return layout;
+        }
+
         /// <summary>清掉缓存(测试换目录时用)。</summary>
         public static void ResetCache()
         {

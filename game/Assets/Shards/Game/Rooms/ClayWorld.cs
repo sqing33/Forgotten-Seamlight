@@ -48,14 +48,14 @@ namespace Shards.Game.Rooms
         /// <summary>任一单位(玩家或敌人)的形变层数变化;黏土场景据此拍泥团。</summary>
         public event Action<CombatUnit, int> DeformationChanged;
 
-        public ClayWorld(GameBootstrap boot, Room room)
+        public ClayWorld(GameBootstrap boot, Room room, RoomLayout layout = null, ulong seed = 0UL)
         {
             if (boot == null) throw new ArgumentNullException(nameof(boot));
             if (room == null) throw new ArgumentNullException(nameof(room));
             _player = boot.Combat.Player.Unit;
             _bus = boot.Combat.Bus;
             _boot = boot;
-            _scenery = new ClayScenery(room, this);
+            _scenery = new ClayScenery(room, this, layout, seed);
             _bus.Subscribe<DamageStageEvent>(ApplyDeform, this);
             _bus.Subscribe<AfterHitEvent>(OnHit, this);
             _boot.Enemies.Spawned += OnEnemySpawned;
@@ -63,6 +63,30 @@ namespace Shards.Game.Rooms
 
         /// <summary>玩家当前的形变层数。</summary>
         public int PlayerStacks => _playerStacks;
+
+        /// <summary>本房间按面积/周长生成的泥陶布景件数(不含泥团场)。</summary>
+        public int DecorationCount => _scenery != null ? _scenery.DecorationCount : 0;
+
+        /// <summary>每件泥陶布景的世界落点(定向用例核对玩家周围与中场簇旁有没有布景)。</summary>
+        public IReadOnlyList<Vector3> Decorations => _scenery != null ? _scenery.Decorations : Array.Empty<Vector3>();
+
+        /// <summary>泥陶布景合并后的渲染批次数。</summary>
+        public int BatchCount => _scenery != null ? _scenery.BatchCount : 0;
+
+        /// <summary>本房间复用的核心层中场掩体簇数量。</summary>
+        public int MidfieldClustersUsed => _scenery != null ? _scenery.MidfieldClustersUsed : 0;
+
+        /// <summary>摆在中场掩体簇旁的装饰件数。</summary>
+        public int MidfieldPropCount => _scenery != null ? _scenery.MidfieldPropCount : 0;
+
+        /// <summary>泥团场里实际长出的泥团数量。</summary>
+        public int MoundCount => _scenery != null ? _scenery.MoundCount : 0;
+
+        /// <summary>黏土镜头的清屏方式:透视画天空盒,背景色兜底。</summary>
+        public static void ConfigureCamera(Camera camera) => ClayScenery.ConfigureCamera(camera);
+
+        /// <summary>黏土镜头镜头外兜底色。</summary>
+        public static Color Background => ClayScenery.Background;
 
         /// <summary>给定单位当前的形变层数;玩家传玩家单位,敌人传其战斗单位。</summary>
         public int StacksOf(CombatUnit unit)

@@ -810,7 +810,7 @@ namespace Shards.Game.Flow
                     }
                     else if (plan.WorldId == "world.clay")
                     {
-                        _clay = new ClayWorld(_boot, Room);
+                        _clay = new ClayWorld(_boot, Room, (template as LayoutRoomTemplate)?.Layout, plan.Seed);
                     }
                     else if (plan.WorldId == "world.dunhuang")
                     {

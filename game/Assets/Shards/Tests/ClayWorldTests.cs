@@ -31,10 +31,13 @@ namespace Shards.Tests
             // 受击保护会让同帧连击被吸收;形变测试要数清每一击,把它关掉让伤害确定。
             Player.Unit.HurtProtectionDuration = 0f;
             var template = ClayLayouts.Resolve(templateId);
+            var layout = (template as LayoutRoomTemplate)?.Layout;
+            // 房间原点按放大后的场地宽度错开,不写死固定世界坐标。
+            var origin = Vector3.right * ((layout != null ? layout.Arena.Size.x : 40f) + 40f);
             return template.Build(new RoomBuildContext
             {
                 Config = Bootstrap.Tuning.Rooms,
-                Origin = Vector3.right * 200f,
+                Origin = origin,
                 Style = slot => Bootstrap.Rendering.Style.GetMaterial(StyleSlot.Ground),
             });
         }
@@ -217,7 +220,9 @@ namespace Shards.Tests
                 $"进房后 W 键应当让角色移动(位移 {moved.magnitude:F3}m,起点 {start},终点 {demo.Player.Position})");
 
             // 规则生效:对同一泥团连续命中叠形变,伤害随层数上涨。
-            var lump = Bootstrap.Enemies.Spawn("enemy.clay_lump", demo.Player.Position + Vector3.right * 5f).Unit;
+            // 原 1:1 模板里泥团出现在玩家右侧 5 m;×5 房间按房间比例换算到相对同一位置。
+            var lump = Bootstrap.Enemies.Spawn("enemy.clay_lump",
+                demo.Player.Position + Vector3.right * (5f * Mathf.Max(1f, demo.Room.ScaleFactor))).Unit;
             Assert.That(lump, Is.Not.Null, "泥团敌人应当能生成");
             lump.HurtProtectionDuration = 0f;
             demo.Player.Unit.Stats.SetBase(StatIds.CritChance, 0f);

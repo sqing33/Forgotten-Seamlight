@@ -87,7 +87,7 @@ namespace Shards.Game.Boot
                 _player.Weapons.Give("weapon.iron_blade");
                 _player.Weapons.Give("weapon.rifle");
 
-                _world = new ClayWorld(_boot, _room);
+                _world = new ClayWorld(_boot, _room, (template as LayoutRoomTemplate)?.Layout);
                 _boot.Enemies.BindRoom(_room);
                 var spawns = _room.EnemySpawns;
                 var count = Mathf.Min(4, spawns.Count);
