@@ -65,7 +65,7 @@ namespace Shards.Game.Rooms
                 _near = Wash("Near Ink", Mist, Ink);
                 var brush = Wash("Brush Tip", Ink, Ink);
                 var stamp = Wash("Cinnabar", Seal, Seal);
-                var mural = new Mural(room.Bounds.extents);
+                var mural = new Mural(room.Bounds.extents, room.ScaleFactor > 0f ? room.ScaleFactor : 1f);
                 DressCrossing(room, mural, path, paper, brush, stamp);
                 DressInkKit(room, RoomKit.Wash(_root.transform, _owned));
                 mural.Ridges(0.65f, 0.02f, 7f);
@@ -101,7 +101,7 @@ namespace Shards.Game.Rooms
         private void DressCrossing(Room room, Mural mural, Material path, Material paper, Material brush, Material stamp)
         {
             // 各取一段平岸，避开坡脚和门口。滩面是纸上的薄染，不向水面投射贴花。
-            var bank = BankPosition(room.TemplateId);
+            var bank = BankPosition(room.TemplateId, room.ScaleFactor);
             if (bank == Vector3.zero) return;
             mural.Shallows(bank);
             AddMesh("Shallows", mural, path);
@@ -160,7 +160,7 @@ namespace Shards.Game.Rooms
             }
 
             // 地面仍是一整块。只在原有滩纹上铺浅浮雕，最高点低于贴地预警的 3 cm。
-            var bank = BankPosition(room.TemplateId);
+            var bank = BankPosition(room.TemplateId, room.ScaleFactor);
             if (bank != Vector3.zero)
             {
                 bank += new Vector3(0, 0.007f, 1.6f);
@@ -187,14 +187,19 @@ namespace Shards.Game.Rooms
             }
         }
 
-        private static Vector3 BankPosition(string id) => id switch
+        private static Vector3 BankPosition(string id, float scale)
         {
-            "ink.ots.combat.bay" => new Vector3(-3, 0, -8),
-            "ink.ots.combat.bridge" => new Vector3(0, 0, -5),
-            "ink.fp.combat.gallery" => new Vector3(0, 0, -11),
-            "ink.fp.combat.ferry" => new Vector3(0, 0, -6),
-            _ => Vector3.zero,
-        };
+            var factor = scale > 0f ? scale : 1f;
+            var raw = id switch
+            {
+                "ink.ots.combat.bay" => new Vector3(-3, 0, -8),
+                "ink.ots.combat.bridge" => new Vector3(0, 0, -5),
+                "ink.fp.combat.gallery" => new Vector3(0, 0, -11),
+                "ink.fp.combat.ferry" => new Vector3(0, 0, -6),
+                _ => Vector3.zero,
+            };
+            return new Vector3(raw.x * factor, raw.y, raw.z * factor);
+        }
 
         private void Replace(Room room, string group, Material material)
         {
@@ -245,10 +250,15 @@ namespace Shards.Game.Rooms
         private sealed class Mural
         {
             private readonly Vector3 _half;
+            private readonly float _scale;
             private readonly List<Vector3> _vertices = new List<Vector3>();
             private readonly List<int> _indices = new List<int>();
 
-            public Mural(Vector3 half) => _half = half;
+            public Mural(Vector3 half, float scale = 1f)
+            {
+                _half = half;
+                _scale = scale > 0f ? scale : 1f;
+            }
 
             // 滩面与留白均低于足印和危险线。两端收尖，横向断纹区别于进攻方向。
             public void Shallows(Vector3 bank)
@@ -256,8 +266,8 @@ namespace Shards.Game.Rooms
                 for (var i = 0; i <= 64; i++)
                 {
                     var t = i / 64f;
-                    var p = bank + new Vector3(16f * t - 8f, 0.003f, 0.34f * Mathf.Sin(12f * t));
-                    var spread = Vector3.forward * (Mathf.Sin(Mathf.PI * t) * (0.96f + 0.2f * Mathf.Sin(31f * t)));
+                    var p = bank + new Vector3((16f * t - 8f) * _scale, 0.003f, 0.34f * Mathf.Sin(12f * t) * _scale);
+                    var spread = Vector3.forward * (Mathf.Sin(Mathf.PI * t) * (0.96f + 0.2f * Mathf.Sin(31f * t)) * _scale);
                     Pair(p + spread, p - spread, i == 0);
                 }
             }
@@ -266,11 +276,11 @@ namespace Shards.Game.Rooms
             {
                 for (var i = 0; i < 9; i++)
                 {
-                    var x = (i - 4) * 1.32f;
-                    var p = bank + new Vector3(x, 0.005f, 0.34f * Mathf.Sin(6f + 0.75f * x) + (i % 3 - 1) * 0.27f);
-                    Pair(p - Vector3.right * 0.54f, p - Vector3.right * 0.54f, true);
-                    Pair(p + Vector3.forward * 0.06f, p - Vector3.forward * 0.035f, false);
-                    Pair(p + Vector3.right * 0.98f, p + Vector3.right * 0.98f, false);
+                    var x = (i - 4) * 1.32f * _scale;
+                    var p = bank + new Vector3(x, 0.005f, (0.34f * Mathf.Sin(6f + 0.75f * x) + (i % 3 - 1) * 0.27f) * _scale);
+                    Pair(p - Vector3.right * (0.54f * _scale), p - Vector3.right * (0.54f * _scale), true);
+                    Pair(p + Vector3.forward * (0.06f * _scale), p - Vector3.forward * (0.035f * _scale), false);
+                    Pair(p + Vector3.right * (0.98f * _scale), p + Vector3.right * (0.98f * _scale), false);
                 }
             }
 
