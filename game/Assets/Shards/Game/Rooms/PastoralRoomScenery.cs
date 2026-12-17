@@ -48,6 +48,38 @@ namespace Shards.Game.Rooms
             _mesh.Flush(layer);
             _kit = RoomKit.Harvest(layer, _owned);
             HarvestBeds();
+            MidfieldDressing();
+        }
+
+        // 复用核心层按面积生成的中场簇中心：在簇旁空地上补矮草与花点，放大后中场不再只有空地面。
+        private void MidfieldDressing()
+        {
+            int index = 0;
+            var offsets = new[]
+            {
+                new Vector2(2.9f, 0f), new Vector2(-2.9f, 0f),
+                new Vector2(0f, 2.9f), new Vector2(0f, -2.9f),
+            };
+            foreach (var cluster in _room.MidfieldClusters)
+            {
+                foreach (var offset in offsets)
+                {
+                    var point = cluster + offset;
+                    if (Mathf.Abs(point.x) > HalfX - 1f || Mathf.Abs(point.y) > HalfZ - 1f) continue;
+                    if (RoomGeometry.SupportHeight(_room, point, 0f) > 0.02f) continue;
+                    var blocked = false;
+                    foreach (var box in _room.Cover)
+                        if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < 1.2f) { blocked = true; break; }
+                    if (blocked) continue;
+                    foreach (var box in _room.Walls)
+                        if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < 1.2f) { blocked = true; break; }
+                    if (blocked) continue;
+                    var at = V(point.x, 0.02f, point.y);
+                    _kit.Place(_plan ? "Sheaf" : "Sward" + (1 + index % 3), at, 25f * (index % 4), _plan ? 0.8f : 0.82f);
+                    _kit.Place("Daisies", at + V(0.45f, 0f, 0.25f), 30f, 0.72f);
+                    index++;
+                }
+            }
         }
 
         private void Box(Paint color, float x, float y, float z, float w, float h, float d, float roll = 0f) =>
@@ -318,6 +350,12 @@ namespace Shards.Game.Rooms
         // 路石分段绕过固定掩体,最后几米与门槛衔接。高度低于贴地预警的 3 cm。
         private void Trail(float x, float z, float endX, float endZ)
         {
+            // 模板里的路石坐标按未放大的场地书写；房间水平放大后跟着同一比例走，路才不会缩在原点附近。
+            var factor = _room.ScaleFactor > 0f ? _room.ScaleFactor : 1f;
+            x *= factor;
+            z *= factor;
+            endX *= factor;
+            endZ *= factor;
             var a = V(x, 0, z);
             var delta = V(endX, 0, endZ)-a;
             float yaw = Mathf.Atan2(delta.x, delta.z)*Mathf.Rad2Deg;
@@ -357,10 +395,12 @@ namespace Shards.Game.Rooms
                 case "pastoral.ots.boss.threshing-floor":
                     Trail(0,-19,0,-11);
                     Trail(0,12,0,19);
-                    for (int i = 0; i < 64; i++)
+                    var ring = 10f * (_room.ScaleFactor > 0f ? _room.ScaleFactor : 1f);
+                    var segments = Mathf.Max(64, Mathf.RoundToInt(64 * (_room.ScaleFactor > 0f ? _room.ScaleFactor : 1f)));
+                    for (int i = 0; i < segments; i++)
                     {
-                        var angle = Quaternion.Euler(0, 360f*i/64, 0);
-                        _mesh.Paving(i%4 == 0 ? Reed : Earth, angle*V(0,0.01f,10), 0.87f, 1.38f, 360f*i/64);
+                        var angle = Quaternion.Euler(0, 360f*i/segments, 0);
+                        _mesh.Paving(i%4 == 0 ? Reed : Earth, angle*V(0,0.01f,ring), 0.87f, 1.38f, 360f*i/segments);
                     }
                     break;
                 case "pastoral.fp.combat.courtyard":

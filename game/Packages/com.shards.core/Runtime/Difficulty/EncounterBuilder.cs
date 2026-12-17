@@ -270,7 +270,7 @@ namespace Shards.Core.Difficulty
                     }
                 }
 
-                while (_totalCount < _encounter.MinEnemies)
+                while (_totalCount < _encounter.MinEnemies && _totalCount < _encounter.EffectiveMaxEnemies)
                 {
                     float reserve = Math.Max(0, _encounter.MinEnemies - _totalCount - 1) * _cheapestAdd;
                     float available = Remaining - reserve;
@@ -689,6 +689,17 @@ namespace Shards.Core.Difficulty
                 if (newSize > 0)
                 {
                     _sizes.Add(newSize);
+                }
+
+                int total = 0;
+                for (int i = 0; i < _sizes.Count; i++)
+                {
+                    total += _sizes[i];
+                }
+
+                if (total > _encounter.EffectiveMaxEnemies)
+                {
+                    return false;
                 }
 
                 return TryPack(_sizes, _encounter.MaxWaves, _encounter.MaxEnemiesPerWave, false, null);
