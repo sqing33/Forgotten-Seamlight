@@ -174,7 +174,11 @@ namespace Shards.Tests
             {
                 var room = BuildDunhuangRoom(template.Id, originX);
                 Assert.That(room.PlayerSpawn, Is.Not.Null, template.Id + " 应有玩家出生点");
-                Assert.That(room.EnemySpawns.Count, Is.GreaterThan(0), template.Id + " 应有敌人出现点");
+                if (template.Function is RoomFunction.Combat or RoomFunction.Boss)
+                {
+                    Assert.That(room.EnemySpawns.Count, Is.GreaterThan(0), template.Id + " 战斗/首领房应有敌人出现点");
+                }
+
                 Assert.That(room.Exits.Count, Is.GreaterThan(0), template.Id + " 应有出口");
                 room.Dispose();
                 originX += 100f;
