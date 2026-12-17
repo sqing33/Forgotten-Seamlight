@@ -1,0 +1,105 @@
+# 田园世界 ×5 定向指标汇总
+
+来源日志：
+- 2026-12-18-隙光-田园比例化/验证/田园定向-13.log
+- 2026-12-18-隙光-田园比例化/验证/共享缩放覆盖-10.log
+
+## 一、田园全部模板 ×5 构建/校验/进入与清房/首领（PastoralScaleTests）
+
+[Shards][Pastoral][Journey] transition_seconds=42.92 rooms=2 to=room.papercut.top2d.a world=world.papercut
+[Shards][Pastoral][Journey] transition_seconds=30.97 rooms=3 to=room.pastoral.shoulder.b world=world.pastoral
+[Shards][Pastoral][Journey] enter world=world.pastoral template=pastoral.ots.combat.orchard bounds=180x140 build_ms=73.4 enemies=28 waves=5
+[Shards][Pastoral][Journey] cleared world=world.pastoral template=pastoral.ots.combat.orchard clear_seconds=76.15 roomsCleared=3
+[Shards][Pastoral][Journey] transition_seconds=28.08 rooms=4 to=room.blueprint.combat.c world=world.blueprint
+[Shards][Pastoral][Journey] route=world.woodcut/woodcut.ots.combat.barn -> world.papercut/papercut.td2d.combat.scissors -> world.pastoral/pastoral.ots.combat.orchard -> world.blueprint/blueprint.ots.combat.rack-aisle pastoral_entered=True pastoral_cleared=True transitioned=True pilot_finished=False
+[Shards][Pastoral][Scale] template=pastoral.fp.combat.courtyard world=world.pastoral view=FirstPerson function=Combat bounds=160x160 cover=10->57 clusters=12 spawns=10->18 doors=4 total_ms=51.7 geometry_ms=39.8 navmesh_ms=11.8 issues=0
+[Shards][Pastoral][Scale] template=pastoral.fp.combat.lanes world=world.pastoral view=FirstPerson function=Combat bounds=150x170 cover=6->50 clusters=13 spawns=9->17 doors=4 total_ms=51.7 geometry_ms=41.6 navmesh_ms=10.2 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.boss.threshing-floor world=world.pastoral view=OverTheShoulder function=Boss bounds=240x220 cover=6->6 clusters=0 spawns=8->8 doors=2 total_ms=54.3 geometry_ms=37.3 navmesh_ms=17.0 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.combat.orchard world=world.pastoral view=OverTheShoulder function=Combat bounds=180x140 cover=8->54 clusters=12 spawns=9->17 doors=4 total_ms=42.9 geometry_ms=30.8 navmesh_ms=12.1 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.combat.terrace world=world.pastoral view=OverTheShoulder function=Combat bounds=200x130 cover=7->54 clusters=13 spawns=9->17 doors=4 total_ms=53.9 geometry_ms=43.2 navmesh_ms=10.7 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.rest.well world=world.pastoral view=OverTheShoulder function=Rest bounds=120x100 cover=4->4 clusters=0 spawns=0->0 doors=2 total_ms=26.4 geometry_ms=16.7 navmesh_ms=9.6 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.start.meadow world=world.pastoral view=OverTheShoulder function=Start bounds=110x100 cover=3->3 clusters=0 spawns=0->0 doors=2 total_ms=25.6 geometry_ms=17.7 navmesh_ms=7.9 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.combat.hedges world=world.pastoral view=TopDown2D function=Combat bounds=150x90 cover=3->15 clusters=4 spawns=10->18 doors=4 total_ms=46.5 geometry_ms=38.7 navmesh_ms=7.8 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.combat.pillars world=world.pastoral view=TopDown2D function=Combat bounds=200x130 cover=9->41 clusters=11 spawns=10->18 doors=4 total_ms=52.6 geometry_ms=41.8 navmesh_ms=10.7 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.rest.well world=world.pastoral view=TopDown2D function=Rest bounds=120x90 cover=4->4 clusters=0 spawns=0->0 doors=2 total_ms=25.1 geometry_ms=18.6 navmesh_ms=6.5 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.shop.market world=world.pastoral view=TopDown2D function=Shop bounds=140x90 cover=4->4 clusters=0 spawns=0->0 doors=3 total_ms=34.7 geometry_ms=27.2 navmesh_ms=7.5 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.start.yard world=world.pastoral view=TopDown2D function=Start bounds=140x80 cover=8->8 clusters=0 spawns=0->0 doors=2 total_ms=32.1 geometry_ms=25.8 navmesh_ms=6.4 issues=0
+[Shards][Pastoral][Clear] template=pastoral.fp.combat.courtyard world=world.pastoral view=FirstPerson bounds=160x160 enemies=25 waves=5 spawned=25 killed=25 complete=True
+[Shards][Pastoral][Clear] template=pastoral.fp.combat.lanes world=world.pastoral view=FirstPerson bounds=150x170 enemies=25 waves=5 spawned=25 killed=25 complete=True
+[Shards][Pastoral][Clear] template=pastoral.ots.combat.orchard world=world.pastoral view=OverTheShoulder bounds=180x140 enemies=25 waves=5 spawned=25 killed=25 complete=True
+[Shards][Pastoral][Clear] template=pastoral.ots.combat.terrace world=world.pastoral view=OverTheShoulder bounds=200x130 enemies=24 waves=4 spawned=24 killed=24 complete=True
+[Shards][Pastoral][Clear] template=pastoral.td2d.combat.hedges world=world.pastoral view=TopDown2D bounds=150x90 enemies=25 waves=5 spawned=25 killed=25 complete=True
+[Shards][Pastoral][Clear] template=pastoral.td2d.combat.pillars world=world.pastoral view=TopDown2D bounds=200x130 enemies=24 waves=4 spawned=24 killed=24 complete=True
+[Shards][Pastoral][Clear] template=pastoral.ots.boss.threshing-floor world=world.pastoral view=OverTheShoulder bounds=240x220 boss=enemy.boss.scarecrow cover=6 spawns=8 cleared=True
+[Shards][Pastoral][Scenery] template=pastoral.ots.combat.orchard scale=5 bounds=180x140 verts x1=56660 x5=330586 grass x1=2520 x5=61560 kit x1=50 x5=408 daisies x1=6 x5=108 clusters=12 wash_scale x1=12 x5=12
+[Shards][Pastoral][Scenery] template=pastoral.td2d.combat.hedges scale=5 bounds=150x90 verts x1=70610 x5=389532 grass x1=1080 x5=24660 kit x1=6 x5=76 daisies x1=0 x5=23 clusters=4 wash_scale x1=12 x5=12
+[Shards][Pastoral][Scenery] template=pastoral.ots.rest.well scale=5 bounds=120x100 verts x1=40130 x5=198808 grass x1=1260 x5=30780 kit x1=29 x5=65 daisies x1=3 x5=3 clusters=0 wash_scale x1=12 x5=12
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-courtyard-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-courtyard-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-courtyard-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-courtyard-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.fp.combat.courtyard scale=5 bounds=(160.00, 5.00, 160.00) covers=57 clusters=12 spawns=18 doors=4
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-hedges-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-hedges-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-hedges-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-hedges-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.td2d.combat.hedges scale=5 bounds=(150.00, 4.00, 90.00) covers=15 clusters=4 spawns=18 doors=4
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-lanes-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-lanes-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-lanes-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-lanes-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.fp.combat.lanes scale=5 bounds=(150.00, 5.00, 170.00) covers=50 clusters=13 spawns=17 doors=4
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-meadow-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-meadow-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-meadow-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-meadow-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.start.meadow scale=5 bounds=(110.00, 5.00, 100.00) covers=3 clusters=0 spawns=0 doors=2
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-orchard-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-orchard-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-orchard-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-orchard-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.combat.orchard scale=5 bounds=(180.00, 6.00, 140.00) covers=54 clusters=12 spawns=17 doors=4
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-pillars-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-pillars-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-pillars-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-pillars-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.td2d.combat.pillars scale=5 bounds=(200.00, 4.00, 130.00) covers=41 clusters=11 spawns=18 doors=4
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-terrace-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-terrace-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-terrace-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-terrace-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.combat.terrace scale=5 bounds=(200.00, 6.00, 130.00) covers=54 clusters=13 spawns=17 doors=4
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-threshing-floor-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-threshing-floor-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-threshing-floor-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-threshing-floor-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.boss.threshing-floor scale=5 bounds=(240.00, 8.00, 220.00) covers=6 clusters=0 spawns=8 doors=2
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-well-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-well-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-well-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-well-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.rest.well scale=5 bounds=(120.00, 5.00, 100.00) covers=4 clusters=0 spawns=0 doors=2
+
+## 二、共享缩放覆盖测试里的田园模板（RoomScalePrototypeTests / RoomScaleCoverageTests）
+
+[Shards][RoomScale][Boss] boss_templates=4
+[Shards][RoomScale][Boss] template=pastoral.ots.boss.threshing-floor world=world.pastoral view=OverTheShoulder bounds=240x220 boss=enemy.boss.scarecrow phases=1 cover=6 spawns=8 cleared=True
+[Shards][RoomScale][Lifecycle] combat_templates=72
+[Shards][RoomScale][Lifecycle] template=pastoral.fp.combat.courtyard world=world.pastoral view=FirstPerson bounds=160x160 enemies=25 waves=5 spawned=25 killed=25 clear_ms=47 complete=True
+[Shards][RoomScale][Lifecycle] template=pastoral.fp.combat.lanes world=world.pastoral view=FirstPerson bounds=150x170 enemies=25 waves=5 spawned=25 killed=25 clear_ms=23 complete=True
+[Shards][RoomScale][Lifecycle] template=pastoral.ots.combat.orchard world=world.pastoral view=OverTheShoulder bounds=180x140 enemies=25 waves=5 spawned=25 killed=25 clear_ms=35 complete=True
+[Shards][RoomScale][Lifecycle] template=pastoral.ots.combat.terrace world=world.pastoral view=OverTheShoulder bounds=200x130 enemies=24 waves=4 spawned=24 killed=24 clear_ms=22 complete=True
+[Shards][RoomScale][Lifecycle] template=pastoral.td2d.combat.hedges world=world.pastoral view=TopDown2D bounds=150x90 enemies=25 waves=5 spawned=25 killed=25 clear_ms=25 complete=True
+[Shards][RoomScale][Lifecycle] template=pastoral.td2d.combat.pillars world=world.pastoral view=TopDown2D bounds=200x130 enemies=24 waves=4 spawned=24 killed=24 clear_ms=21 complete=True
+[Shards][RoomScale][RealRun] transition_seconds=29.97 rooms=3 to=room.pastoral.shoulder.b world=world.pastoral
+[Shards][RoomScale][RealRun] enter world=world.pastoral template=pastoral.ots.combat.orchard bounds=180x140 build_ms=55.5 enemies=28 waves=5
+[Shards][RoomScale][Nav] template=pastoral.ots.start.meadow world=world.pastoral bounds=110x100 issues=0 total_ms=28.6
+[Shards][RoomScale][Nav] template=pastoral.ots.combat.orchard world=world.pastoral bounds=180x140 issues=0 total_ms=39.1
+[Shards][RoomScale][Nav] template=pastoral.ots.combat.terrace world=world.pastoral bounds=200x130 issues=0 total_ms=51.8
+[Shards][RoomScale][Nav] template=pastoral.fp.combat.lanes world=world.pastoral bounds=150x170 issues=0 total_ms=47.0
+[Shards][RoomScale][Nav] template=pastoral.fp.combat.courtyard world=world.pastoral bounds=160x160 issues=0 total_ms=52.4
+[Shards][RoomScale][Nav] template=pastoral.td2d.combat.hedges world=world.pastoral bounds=150x90 issues=0 total_ms=33.8
+[Shards][RoomScale][Nav] template=pastoral.td2d.combat.pillars world=world.pastoral bounds=200x130 issues=0 total_ms=61.1
+[Shards][RoomScale][Nav] template=pastoral.ots.rest.well world=world.pastoral bounds=120x100 issues=0 total_ms=25.2
+[Shards][RoomScale][Nav] template=pastoral.ots.boss.threshing-floor world=world.pastoral bounds=240x220 issues=0 total_ms=48.5
+

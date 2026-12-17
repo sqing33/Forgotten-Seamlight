@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 19:20:18Z" end-time="2026-12-17 19:21:04Z" duration="45.4152209">
+  <test-suite type="TestSuite" id="1876" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="730" result="Passed" start-time="2026-12-17 19:20:18Z" end-time="2026-12-17 19:21:04Z" duration="45.415221" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1877" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="730" result="Passed" start-time="2026-12-17 19:20:18Z" end-time="2026-12-17 19:21:04Z" duration="45.407355" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7052" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2747" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="730" result="Passed" start-time="2026-12-17 19:20:18Z" end-time="2026-12-17 19:21:04Z" duration="45.388097" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2748" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="730" result="Passed" start-time="2026-12-17 19:20:18Z" end-time="2026-12-17 19:21:04Z" duration="45.384695" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2308" name="PastoralJourneyTests" fullname="Shards.Tests.PastoralJourneyTests" classname="Shards.Tests.PastoralJourneyTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-17 19:20:18Z" end-time="2026-12-17 19:20:39Z" duration="20.926612" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2309" name="RealJourney_ClearsPastoralCombatRoom_AndTransitionsToNextRoom" fullname="Shards.Tests.PastoralJourneyTests.RealJourney_ClearsPastoralCombatRoom_AndTransitionsToNextRoom" methodname="RealJourney_ClearsPastoralCombatRoom_AndTransitionsToNextRoom" classname="Shards.Tests.PastoralJourneyTests" runstate="Runnable" seed="754517770" result="Passed" start-time="2026-12-17 19:20:18Z" end-time="2026-12-17 19:20:39Z" duration="20.909461" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=4 input=full god=True
+[Shards] Run seed=4
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=926A856960C74730 layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.woodcut×OverShoulder room.woodcut.combat.c reward=Relic power=100 seed=3B5532C650BA71B3 [Combat budget=224 cost=240 hp×0.933333 dmg×0.966667 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=338.5
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.6994 pause=0.0000 travel=1.0167 wall=1.7161
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.woodcut×OverShoulder room.woodcut.combat.c reward=Relic power=100 seed=3B5532C650BA71B3 [Combat budget=224 cost=240 hp×0.933333 dmg×0.966667 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=woodcut.ots.combat.barn
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=99.7
+[Shards] Encounter room.woodcut.combat.c -> woodcut.ots.combat.barn seed=3B5532C650BA71B3 wave=1/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-35.00, 0.00, -70.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-7.76, 0.00, -44.40) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(4.27, 0.00, -46.73) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(7.51, 0.00, -52.61) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(5.34, 0.00, -57.66)
+[Shards] Encounter room.woodcut.combat.c -> woodcut.ots.combat.barn seed=3B5532C650BA71B3 wave=2/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(4.27, 0.00, -46.73) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(7.51, 0.00, -52.61) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(5.34, 0.00, -57.66) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-17.06, 0.00, -50.89) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(24.78, 0.00, -54.23)
+[Shards] Encounter room.woodcut.combat.c -> woodcut.ots.combat.barn seed=3B5532C650BA71B3 wave=3/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(5.34, 0.00, -57.66) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(24.78, 0.00, -54.23) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(25.31, 0.00, -71.56) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-45.00, 0.00, -25.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(42.50, 0.00, -12.50)
+[Shards] Encounter room.woodcut.combat.c -> woodcut.ots.combat.barn seed=3B5532C650BA71B3 wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(16.02, 0.00, -51.93) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(5.34, 0.00, -57.66) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-17.06, 0.00, -50.89) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(24.78, 0.00, -54.23) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(25.31, 0.00, -71.56) | enemy.chaser pack=-1 elite=False affixes=[] hp=56 hpScale=0.933333337 dmgScale=0.9666667 at=(-45.00, 0.00, -25.00)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.sewing_kit:Common,relic.frost_heart:Rare,relic.tailwind_charm:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.papercut×TopDown2D room.papercut.top2d.a reward=Boon power=100 seed=95D7C0AD89CF0601 [Combat budget=245.0824 cost=245 hp×1.000336 dmg×1.000168 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.paper_shuttle, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.watercolor×OverShoulder room.watercolor.combat.c reward=Heal power=100 seed=43393642ED97DAAD [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Door 2: #2/2 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Mod power=100 seed=4FF65E5376AADB8F [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.charger, enemy.chaser, enemy.charger, enemy.chaser, enemy.chaser | enemy.charger, enemy.shooter, enemy.shooter, enemy.chaser, enemy.shooter | enemy.shooter, enemy.charger, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.shooter, enemy.shooter, enemy.chaser, enemy.shooter, enemy.shooter]
+[Shards] Timing room=1 layout=room.woodcut.combat.c fight=3.3621 choice=0.0220 transition=0.0907 pause=0.0000 travel=1.8761 wall=5.3509
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.papercut×TopDown2D room.papercut.top2d.a reward=Boon power=100 seed=95D7C0AD89CF0601 [Combat budget=245.0824 cost=245 hp×1.000336 dmg×1.000168 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.paper_shuttle, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser] layout=papercut.td2d.combat.scissors
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=TopDown2D hp=100 door_ms=101.0
+[Shards][Pastoral][Journey] transition_seconds=42.92 rooms=2 to=room.papercut.top2d.a world=world.papercut
+[Shards] Encounter room.papercut.top2d.a -> papercut.td2d.combat.scissors seed=95D7C0AD89CF0601 wave=1/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-36.71, 0.00, 2.98) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-36.96, 0.00, -2.37) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-42.82, 0.00, 3.76) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-43.03, 0.00, -2.97) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-34.13, 0.00, -12.45) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-39.85, 0.00, -8.90)
+[Shards] Encounter room.papercut.top2d.a -> papercut.td2d.combat.scissors seed=95D7C0AD89CF0601 wave=2/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-43.03, 0.00, -2.97) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-39.85, 0.00, -8.90) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-48.55, 0.00, 17.80) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-45.00, 0.00, -35.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-45.00, 0.00, 35.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-15.00, 0.00, 0.00)
+[Shards] Encounter room.papercut.top2d.a -> papercut.td2d.combat.scissors seed=95D7C0AD89CF0601 wave=3/4 | enemy.paper_shuttle pack=-1 elite=False affixes=[] hp=55.01849 hpScale=1.00033617 dmgScale=1.00016809 at=(-36.96, 0.00, -2.37) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.0134468 hpScale=1.00033617 dmgScale=1.00016809 at=(-42.82, 0.00, 3.76) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-43.03, 0.00, -2.97) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-34.13, 0.00, -12.45) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-39.85, 0.00, -8.90) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-39.27, 0.00, 9.48)
+[Shards] Encounter room.papercut.top2d.a -> papercut.td2d.combat.scissors seed=95D7C0AD89CF0601 wave=4/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=40.0134468 hpScale=1.00033617 dmgScale=1.00016809 at=(-42.82, 0.00, 3.76) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-43.03, 0.00, -2.97) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-34.13, 0.00, -12.45) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-39.85, 0.00, -8.90) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-39.27, 0.00, 9.48) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.0201721 hpScale=1.00033617 dmgScale=1.00016809 at=(-48.55, 0.00, 17.80)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.special_mastery:Common,boon.skill_cooldown:Common,boon.active_cooldown:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #3/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Mod power=115 seed=1B9B26B3117E1BCF [Combat budget=265.2 cost=262 hp×1.012214 dmg×1.006107 | enemy.chaser, enemy.chaser, enemy.charger, enemy.shooter, enemy.shooter | enemy.shooter, enemy.charger, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.charger, enemy.charger, enemy.chaser, enemy.shooter, enemy.shooter | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter, enemy.shooter, enemy.chaser]
+[Shards] Door 1: #3/1 L1 Combat world.papercut×OverShoulder room.papercut.shoulder.b reward=Skill power=115 seed=12519593AD850A28 [Combat budget=265.2 cost=265 hp×1.000755 dmg×1.000377 | enemy.chaser, enemy.paper_shuttle, enemy.paper_shuttle, enemy.chaser, enemy.paper_shuttle, enemy.chaser | enemy.charger, enemy.shooter, enemy.paper_shuttle, enemy.paper_shuttle, enemy.chaser, enemy.chaser | enemy.shooter, enemy.paper_shuttle, enemy.paper_shuttle, enemy.chaser, enemy.paper_shuttle, enemy.chaser | enemy.chaser, enemy.charger, enemy.chaser, enemy.paper_shuttle, enemy.chaser, enemy.chaser]
+[Shards] Timing room=2 layout=room.papercut.top2d.a fight=3.5997 choice=0.0164 transition=0.0837 pause=0.0000 travel=1.4165 wall=5.1163
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #3/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Mod power=115 seed=1B9B26B3117E1BCF [Combat budget=265.2 cost=262 hp×1.012214 dmg×1.006107 | enemy.chaser, enemy.chaser, enemy.charger, enemy.shooter, enemy.shooter | enemy.shooter, enemy.charger, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.charger, enemy.charger, enemy.chaser, enemy.shooter, enemy.shooter | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter, enemy.shooter, enemy.chaser] layout=pastoral.ots.combat.orchard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=3 mode=OverTheShoulder hp=100 door_ms=244.1
+[Shards][Pastoral][Journey] transition_seconds=30.97 rooms=3 to=room.pastoral.shoulder.b world=world.pastoral
+[Shards][Pastoral][Journey] enter world=world.pastoral template=pastoral.ots.combat.orchard bounds=180x140 build_ms=73.4 enemies=28 waves=5
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=1B9B26B3117E1BCF wave=1/5 | enemy.chaser pack=-1 elite=False affixes=[] hp=60.73283 hpScale=1.01221383 dmgScale=1.00610685 at=(-4.17, 0.00, -33.62) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.73283 hpScale=1.01221383 dmgScale=1.00610685 at=(3.32, 0.00, -33.97) | enemy.charger pack=-1 elite=False affixes=[] hp=91.09924 hpScale=1.01221383 dmgScale=1.00610685 at=(8.87, 0.00, -28.92) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.4885521 hpScale=1.01221383 dmgScale=1.00610685 at=(-17.72, 0.00, -28.91) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.4885521 hpScale=1.01221383 dmgScale=1.00610685 at=(17.72, 0.00, -20.59)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=1B9B26B3117E1BCF wave=2/5 | enemy.shooter pack=-1 elite=False affixes=[] hp=40.4885521 hpScale=1.01221383 dmgScale=1.00610685 at=(-4.17, 0.00, -33.62) | enemy.charger pack=-1 elite=False affixes=[] hp=91.09924 hpScale=1.01221383 dmgScale=1.00610685 at=(3.32, 0.00, -33.97) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.73283 hpScale=1.01221383 dmgScale=1.00610685 at=(8.87, 0.00, -28.92) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.73283 hpScale=1.01221383 dmgScale=1.00610685 at=(-17.72, 0.00, -28.91) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.73283 hpScale=1.01221383 dmgScale=1.00610685 at=(17.72, 0.00, -20.59) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.73283 hpScale=1.01221383 dmgScale=1.00610685 at=(17.42, 0.00, -30.01)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=1B9B26B3117E1BCF wave=3/5 | enemy.fluff pack=0 elite=False affixes=[] hp=12.1465664 hpScale=1.01221383 dmgScale=1.00610685 at=(3.32, 0.00, -33.97) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1465664 hpScale=1.01221383 dmgScale=1.00610685 at=(4.62, 0.00, -33.97) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1465664 hpScale=1.01221383 dmgScale=1.00610685 at=(2.02, 0.00, -33.97) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1465664 hpScale=1.01221383 dmgScale=1.00610685 at=(3.32, 0.00, -32.67) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1465664 hpScale=1.01221383 dmgScale=1.00610685 at=(3.32, 0.00, -35.27) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.73283 hpScale=1.01221383 dmgScale=1.00610685 at=(8.87, 0.00, -28.92)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=1B9B26B3117E1BCF wave=4/5 | enemy.charger pack=-1 elite=False affixes=[] hp=91.09924 hpScale=1.01221383 dmgScale=1.00610685 at=(8.87, 0.00, -28.92) | enemy.charger pack=-1 elite=False affixes=[] hp=91.09924 hpScale=1.01221383 dmgScale=1.00610685 at=(17.42, 0.00, -30.01) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.73283 hpScale=1.01221383 dmgScale=1.00610685 at=(12.46, 0.00, -38.02) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.4885521 hpScale=1.01221383 dmgScale=1.00610685 at=(4.16, 0.00, -42.47) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.4885521 hpScale=1.01221383 dmgScale=1.00610685 at=(-70.00, 0.00, 50.00)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=1B9B26B3117E1BCF wave=5/5 | enemy.fluff pack=1 elite=False affixes=[] hp=12.1465664 hpScale=1.01221383 dmgScale=1.00610685 at=(8.87, 0.00, -28.92) | enemy.fluff pack=1 elite=False affixes=[] hp=12.1465664 hpScale=1.01221383 dmgScale=1.00610685 at=(10.17, 0.00, -28.92) | enemy.fluff pack=1 elite=False affixes=[] hp=12.1465664 hpScale=1.01221383 dmgScale=1.00610685 at=(7.57, 0.00, -28.92) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.4885521 hpScale=1.01221383 dmgScale=1.00610685 at=(12.46, 0.00, -38.02) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.4885521 hpScale=1.01221383 dmgScale=1.00610685 at=(4.16, 0.00, -42.47) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.73283 hpScale=1.01221383 dmgScale=1.00610685 at=(-70.00, 0.00, 50.00)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.split:Rare,mod.lightweight:Common,mod.overload:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #4/0 L1 Combat world.blueprint×OverShoulder room.blueprint.combat.c reward=Boon power=127 seed=B5136D4CD362D5F7 [Combat budget=279.5086 cost=278 hp×1.005427 dmg×1.002713 | enemy.shooter, enemy.charger, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.charger, enemy.charger, enemy.charger, enemy.chaser, enemy.chaser | enemy.chaser, enemy.shooter, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.charger, enemy.shooter, enemy.chaser, enemy.chaser]
+[Shards] Door 1: #4/1 L1 Elite world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Skill power=127 seed=794C77DE2A7DD6F2 [Elite budget=279.5086 cost=278 hp×1.005427 dmg×1.002713 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.chaser, enemy.shooter, enemy.shooter, enemy.chaser, enemy.chaser | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter[elite affix.explosive], enemy.shooter, enemy.charger, enemy.chaser, enemy.shooter | enemy.charger, enemy.charger, enemy.charger, enemy.charger, enemy.shooter]
+[Shards][Pastoral][Journey] cleared world=world.pastoral template=pastoral.ots.combat.orchard clear_seconds=76.15 roomsCleared=3
+[Shards] Timing room=3 layout=room.pastoral.shoulder.b fight=4.4394 choice=0.0239 transition=0.1423 pause=0.0000 travel=1.2328 wall=5.8384
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #4/0 L1 Combat world.blueprint×OverShoulder room.blueprint.combat.c reward=Boon power=127 seed=B5136D4CD362D5F7 [Combat budget=279.5086 cost=278 hp×1.005427 dmg×1.002713 | enemy.shooter, enemy.charger, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.charger, enemy.charger, enemy.charger, enemy.chaser, enemy.chaser | enemy.chaser, enemy.shooter, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.charger, enemy.shooter, enemy.chaser, enemy.chaser] layout=blueprint.ots.combat.rack-aisle
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=4 mode=OverTheShoulder hp=100 door_ms=94.8
+[Shards][Pastoral][Journey] transition_seconds=28.08 rooms=4 to=room.blueprint.combat.c world=world.blueprint
+[Shards][Pastoral][Journey] route=world.woodcut/woodcut.ots.combat.barn -> world.papercut/papercut.td2d.combat.scissors -> world.pastoral/pastoral.ots.combat.orchard -> world.blueprint/blueprint.ots.combat.rack-aisle pastoral_entered=True pastoral_cleared=True transitioned=True pilot_finished=False
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2310" name="PastoralScaleTests" fullname="Shards.Tests.PastoralScaleTests" classname="Shards.Tests.PastoralScaleTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-17 19:20:39Z" end-time="2026-12-17 19:20:45Z" duration="5.383573" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2311" name="AllPastoralTemplates_AtFactorFive_BuildValidateEnter_AndRespectCoverGate" fullname="Shards.Tests.PastoralScaleTests.AllPastoralTemplates_AtFactorFive_BuildValidateEnter_AndRespectCoverGate" methodname="AllPastoralTemplates_AtFactorFive_BuildValidateEnter_AndRespectCoverGate" classname="Shards.Tests.PastoralScaleTests" runstate="Runnable" seed="129155589" result="Passed" start-time="2026-12-17 19:20:39Z" end-time="2026-12-17 19:20:41Z" duration="1.812335" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Scale] template=pastoral.fp.combat.courtyard world=world.pastoral view=FirstPerson function=Combat bounds=160x160 cover=10->57 clusters=12 spawns=10->18 doors=4 total_ms=51.7 geometry_ms=39.8 navmesh_ms=11.8 issues=0
+[Shards][Pastoral][Scale] template=pastoral.fp.combat.lanes world=world.pastoral view=FirstPerson function=Combat bounds=150x170 cover=6->50 clusters=13 spawns=9->17 doors=4 total_ms=51.7 geometry_ms=41.6 navmesh_ms=10.2 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.boss.threshing-floor world=world.pastoral view=OverTheShoulder function=Boss bounds=240x220 cover=6->6 clusters=0 spawns=8->8 doors=2 total_ms=54.3 geometry_ms=37.3 navmesh_ms=17.0 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.combat.orchard world=world.pastoral view=OverTheShoulder function=Combat bounds=180x140 cover=8->54 clusters=12 spawns=9->17 doors=4 total_ms=42.9 geometry_ms=30.8 navmesh_ms=12.1 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.combat.terrace world=world.pastoral view=OverTheShoulder function=Combat bounds=200x130 cover=7->54 clusters=13 spawns=9->17 doors=4 total_ms=53.9 geometry_ms=43.2 navmesh_ms=10.7 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.rest.well world=world.pastoral view=OverTheShoulder function=Rest bounds=120x100 cover=4->4 clusters=0 spawns=0->0 doors=2 total_ms=26.4 geometry_ms=16.7 navmesh_ms=9.6 issues=0
+[Shards][Pastoral][Scale] template=pastoral.ots.start.meadow world=world.pastoral view=OverTheShoulder function=Start bounds=110x100 cover=3->3 clusters=0 spawns=0->0 doors=2 total_ms=25.6 geometry_ms=17.7 navmesh_ms=7.9 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.combat.hedges world=world.pastoral view=TopDown2D function=Combat bounds=150x90 cover=3->15 clusters=4 spawns=10->18 doors=4 total_ms=46.5 geometry_ms=38.7 navmesh_ms=7.8 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.combat.pillars world=world.pastoral view=TopDown2D function=Combat bounds=200x130 cover=9->41 clusters=11 spawns=10->18 doors=4 total_ms=52.6 geometry_ms=41.8 navmesh_ms=10.7 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.rest.well world=world.pastoral view=TopDown2D function=Rest bounds=120x90 cover=4->4 clusters=0 spawns=0->0 doors=2 total_ms=25.1 geometry_ms=18.6 navmesh_ms=6.5 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.shop.market world=world.pastoral view=TopDown2D function=Shop bounds=140x90 cover=4->4 clusters=0 spawns=0->0 doors=3 total_ms=34.7 geometry_ms=27.2 navmesh_ms=7.5 issues=0
+[Shards][Pastoral][Scale] template=pastoral.td2d.start.yard world=world.pastoral view=TopDown2D function=Start bounds=140x80 cover=8->8 clusters=0 spawns=0->0 doors=2 total_ms=32.1 geometry_ms=25.8 navmesh_ms=6.4 issues=0
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2312" name="CombatAndBossTemplates_AtFactorFive_ClearEncounters" fullname="Shards.Tests.PastoralScaleTests.CombatAndBossTemplates_AtFactorFive_ClearEncounters" methodname="CombatAndBossTemplates_AtFactorFive_ClearEncounters" classname="Shards.Tests.PastoralScaleTests" runstate="Runnable" seed="83597935" result="Passed" start-time="2026-12-17 19:20:41Z" end-time="2026-12-17 19:20:43Z" duration="2.032874" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Encounter pastoral.fp.combat.courtyard -> pastoral.fp.combat.courtyard seed=FFFFFFFFD16C12DA wave=1/5 | enemy.shooter pack=-1 elite=False affixes=[] hp=41.48148 hpScale=1.037037 dmgScale=1.01851845 at=(92.24, 0.00, -34.40) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(109.83, 0.00, -34.95) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.48148 hpScale=1.037037 dmgScale=1.01851845 at=(95.23, 0.00, -40.51) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(103.79, 0.00, -40.91) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(114.24, 0.00, -45.54)
+[Shards] Encounter pastoral.fp.combat.courtyard -> pastoral.fp.combat.courtyard seed=FFFFFFFFD16C12DA wave=2/5 | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(109.83, 0.00, -34.95) | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(111.13, 0.00, -34.95) | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(108.53, 0.00, -34.95) | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(109.83, 0.00, -33.65) | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(109.83, 0.00, -36.25)
+[Shards] Encounter pastoral.fp.combat.courtyard -> pastoral.fp.combat.courtyard seed=FFFFFFFFD16C12DA wave=3/5 | enemy.charger pack=-1 elite=False affixes=[] hp=93.33333 hpScale=1.037037 dmgScale=1.01851845 at=(95.23, 0.00, -40.51) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.48148 hpScale=1.037037 dmgScale=1.01851845 at=(103.79, 0.00, -40.91) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.48148 hpScale=1.037037 dmgScale=1.01851845 at=(114.24, 0.00, -45.54) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(79.75, 0.00, -35.12) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(119.91, 0.00, -36.39)
+[Shards] Encounter pastoral.fp.combat.courtyard -> pastoral.fp.combat.courtyard seed=FFFFFFFFD16C12DA wave=4/5 | enemy.fluff pack=1 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(103.79, 0.00, -40.91) | enemy.fluff pack=1 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(105.09, 0.00, -40.91) | enemy.fluff pack=1 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(102.49, 0.00, -40.91) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.48148 hpScale=1.037037 dmgScale=1.01851845 at=(114.24, 0.00, -45.54) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(79.75, 0.00, -35.12)
+[Shards] Encounter pastoral.fp.combat.courtyard -> pastoral.fp.combat.courtyard seed=FFFFFFFFD16C12DA wave=5/5 | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(114.24, 0.00, -45.54) | enemy.charger pack=-1 elite=False affixes=[] hp=93.33333 hpScale=1.037037 dmgScale=1.01851845 at=(79.75, 0.00, -35.12) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(119.91, 0.00, -36.39) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(84.84, 0.00, -44.61) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(35.00, 0.00, 65.00)
+[Shards][Pastoral][Clear] template=pastoral.fp.combat.courtyard world=world.pastoral view=FirstPerson bounds=160x160 enemies=25 waves=5 spawned=25 killed=25 complete=True
+[Shards] Encounter pastoral.fp.combat.lanes -> pastoral.fp.combat.lanes seed=0000000041D0DC46 wave=1/5 | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(92.24, 0.00, -39.40) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(93.54, 0.00, -39.40) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(90.94, 0.00, -39.40) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(92.24, 0.00, -38.10) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(92.24, 0.00, -40.70)
+[Shards] Encounter pastoral.fp.combat.lanes -> pastoral.fp.combat.lanes seed=0000000041D0DC46 wave=2/5 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(109.50, 0.00, -37.10) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(104.45, 0.00, -51.61) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(113.35, 0.00, -46.84) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(85.79, 0.00, -45.97) | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(118.67, 0.00, -38.26)
+[Shards] Encounter pastoral.fp.combat.lanes -> pastoral.fp.combat.lanes seed=0000000041D0DC46 wave=3/5 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(104.45, 0.00, -51.61) | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(113.35, 0.00, -46.84) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(85.79, 0.00, -45.97) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(118.67, 0.00, -38.26) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(94.36, 0.00, -51.29)
+[Shards] Encounter pastoral.fp.combat.lanes -> pastoral.fp.combat.lanes seed=0000000041D0DC46 wave=4/5 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(113.35, 0.00, -46.84) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(85.79, 0.00, -45.97) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(118.67, 0.00, -38.26) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(94.36, 0.00, -51.29) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(76.73, 0.00, -47.72)
+[Shards] Encounter pastoral.fp.combat.lanes -> pastoral.fp.combat.lanes seed=0000000041D0DC46 wave=5/5 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(85.79, 0.00, -45.97) | enemy.fluff pack=1 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(118.67, 0.00, -38.26) | enemy.fluff pack=1 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(119.97, 0.00, -38.26) | enemy.fluff pack=1 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(117.37, 0.00, -38.26) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(94.36, 0.00, -51.29)
+[Shards][Pastoral][Clear] template=pastoral.fp.combat.lanes world=world.pastoral view=FirstPerson bounds=150x170 enemies=25 waves=5 spawned=25 killed=25 complete=True
+[Shards] Encounter pastoral.ots.combat.orchard -> pastoral.ots.combat.orchard seed=FFFFFFFF8A2377B2 wave=1/5 | enemy.charger pack=-1 elite=False affixes=[] hp=91.63636 hpScale=1.0181818 dmgScale=1.0090909 at=(95.83, 0.00, -33.62) | enemy.chaser pack=-1 elite=False affixes=[] hp=61.0909081 hpScale=1.0181818 dmgScale=1.0090909 at=(103.32, 0.00, -33.97) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.727272 hpScale=1.0181818 dmgScale=1.0090909 at=(108.87, 0.00, -28.92) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.727272 hpScale=1.0181818 dmgScale=1.0090909 at=(82.28, 0.00, -28.91) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.727272 hpScale=1.0181818 dmgScale=1.0090909 at=(117.72, 0.00, -20.59)
+[Shards] Encounter pastoral.ots.combat.orchard -> pastoral.ots.combat.orchard seed=FFFFFFFF8A2377B2 wave=2/5 | enemy.chaser pack=-1 elite=False affixes=[] hp=61.0909081 hpScale=1.0181818 dmgScale=1.0090909 at=(103.32, 0.00, -33.97) | enemy.chaser pack=-1 elite=False affixes=[] hp=61.0909081 hpScale=1.0181818 dmgScale=1.0090909 at=(108.87, 0.00, -28.92) | enemy.fluff pack=1 elite=False affixes=[] hp=12.2181816 hpScale=1.0181818 dmgScale=1.0090909 at=(82.28, 0.00, -28.91) | enemy.fluff pack=1 elite=False affixes=[] hp=12.2181816 hpScale=1.0181818 dmgScale=1.0090909 at=(83.58, 0.00, -28.91) | enemy.fluff pack=1 elite=False affixes=[] hp=12.2181816 hpScale=1.0181818 dmgScale=1.0090909 at=(80.98, 0.00, -28.91)
+[Shards] Encounter pastoral.ots.combat.orchard -> pastoral.ots.combat.orchard seed=FFFFFFFF8A2377B2 wave=3/5 | enemy.fluff pack=0 elite=False affixes=[] hp=12.2181816 hpScale=1.0181818 dmgScale=1.0090909 at=(108.87, 0.00, -28.92) | enemy.fluff pack=0 elite=False affixes=[] hp=12.2181816 hpScale=1.0181818 dmgScale=1.0090909 at=(110.17, 0.00, -28.92) | enemy.fluff pack=0 elite=False affixes=[] hp=12.2181816 hpScale=1.0181818 dmgScale=1.0090909 at=(107.57, 0.00, -28.92) | enemy.fluff pack=0 elite=False affixes=[] hp=12.2181816 hpScale=1.0181818 dmgScale=1.0090909 at=(108.87, 0.00, -27.62) | enemy.fluff pack=0 elite=False affixes=[] hp=12.2181816 hpScale=1.0181818 dmgScale=1.0090909 at=(108.87, 0.00, -30.22)
+[Shards] Encounter pastoral.ots.combat.orchard -> pastoral.ots.combat.orchard seed=FFFFFFFF8A2377B2 wave=4/5 | enemy.charger pack=-1 elite=False affixes=[] hp=91.63636 hpScale=1.0181818 dmgScale=1.0090909 at=(82.28, 0.00, -28.91) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.727272 hpScale=1.0181818 dmgScale=1.0090909 at=(117.72, 0.00, -20.59) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.727272 hpScale=1.0181818 dmgScale=1.0090909 at=(117.42, 0.00, -30.01) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.727272 hpScale=1.0181818 dmgScale=1.0090909 at=(112.46, 0.00, -38.02) | enemy.chaser pack=-1 elite=False affixes=[] hp=61.0909081 hpScale=1.0181818 dmgScale=1.0090909 at=(104.16, 0.00, -42.47)
+[Shards] Encounter pastoral.ots.combat.orchard -> pastoral.ots.combat.orchard seed=FFFFFFFF8A2377B2 wave=5/5 | enemy.chaser pack=-1 elite=False affixes=[] hp=61.0909081 hpScale=1.0181818 dmgScale=1.0090909 at=(117.72, 0.00, -20.59) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.727272 hpScale=1.0181818 dmgScale=1.0090909 at=(117.42, 0.00, -30.01) | enemy.chaser pack=-1 elite=False affixes=[] hp=61.0909081 hpScale=1.0181818 dmgScale=1.0090909 at=(112.46, 0.00, -38.02) | enemy.chaser pack=-1 elite=False affixes=[] hp=61.0909081 hpScale=1.0181818 dmgScale=1.0090909 at=(104.16, 0.00, -42.47) | enemy.chaser pack=-1 elite=False affixes=[] hp=61.0909081 hpScale=1.0181818 dmgScale=1.0090909 at=(30.00, 0.00, 50.00)
+[Shards][Pastoral][Clear] template=pastoral.ots.combat.orchard world=world.pastoral view=OverTheShoulder bounds=180x140 enemies=25 waves=5 spawned=25 killed=25 complete=True
+[Shards] Encounter pastoral.ots.combat.terrace -> pastoral.ots.combat.terrace seed=000000000F344A2F wave=1/4 | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(92.28, 0.00, -19.59) | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(93.58, 0.00, -19.59) | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(90.98, 0.00, -19.59) | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(92.28, 0.00, -18.29) | enemy.fluff pack=0 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(92.28, 0.00, -20.89) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(108.56, 0.00, -20.54)
+[Shards] Encounter pastoral.ots.combat.terrace -> pastoral.ots.combat.terrace seed=000000000F344A2F wave=2/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=41.48148 hpScale=1.037037 dmgScale=1.01851845 at=(108.56, 0.00, -20.54) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(91.44, 0.00, -26.71) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(108.23, 0.00, -27.50) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.48148 hpScale=1.037037 dmgScale=1.01851845 at=(103.08, 0.00, -32.19) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.48148 hpScale=1.037037 dmgScale=1.01851845 at=(96.13, 0.00, -31.86) | enemy.charger pack=-1 elite=False affixes=[] hp=93.33333 hpScale=1.037037 dmgScale=1.01851845 at=(116.18, 0.00, -28.51)
+[Shards] Encounter pastoral.ots.combat.terrace -> pastoral.ots.combat.terrace seed=000000000F344A2F wave=3/4 | enemy.charger pack=-1 elite=False affixes=[] hp=93.33333 hpScale=1.037037 dmgScale=1.01851845 at=(91.44, 0.00, -26.71) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(108.23, 0.00, -27.50) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(103.08, 0.00, -32.19) | enemy.fluff pack=1 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(96.13, 0.00, -31.86) | enemy.fluff pack=1 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(97.43, 0.00, -31.86) | enemy.fluff pack=1 elite=False affixes=[] hp=12.4444447 hpScale=1.037037 dmgScale=1.01851845 at=(94.83, 0.00, -31.86)
+[Shards] Encounter pastoral.ots.combat.terrace -> pastoral.ots.combat.terrace seed=000000000F344A2F wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(108.23, 0.00, -27.50) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(103.08, 0.00, -32.19) | enemy.charger pack=-1 elite=False affixes=[] hp=93.33333 hpScale=1.037037 dmgScale=1.01851845 at=(96.13, 0.00, -31.86) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.48148 hpScale=1.037037 dmgScale=1.01851845 at=(116.18, 0.00, -28.51) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.22222 hpScale=1.037037 dmgScale=1.01851845 at=(116.45, 0.00, -19.77) | enemy.charger pack=-1 elite=False affixes=[] hp=93.33333 hpScale=1.037037 dmgScale=1.01851845 at=(10.00, 0.00, -45.00)
+[Shards][Pastoral][Clear] template=pastoral.ots.combat.terrace world=world.pastoral view=OverTheShoulder bounds=200x130 enemies=24 waves=4 spawned=24 killed=24 complete=True
+[Shards] Encounter pastoral.td2d.combat.hedges -> pastoral.td2d.combat.hedges seed=0000000060F7EEC9 wave=1/5 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(45.00, 0.00, 37.50) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(45.00, 0.00, -37.50) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(66.17, 0.00, 2.68) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(65.95, 0.00, -2.13) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(74.56, 0.00, 5.70)
+[Shards] Encounter pastoral.td2d.combat.hedges -> pastoral.td2d.combat.hedges seed=0000000060F7EEC9 wave=2/5 | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(45.00, 0.00, -37.50) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(66.17, 0.00, 2.68) | enemy.fluff pack=1 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(65.95, 0.00, -2.13) | enemy.fluff pack=1 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(67.25, 0.00, -2.13) | enemy.fluff pack=1 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(64.65, 0.00, -2.13)
+[Shards] Encounter pastoral.td2d.combat.hedges -> pastoral.td2d.combat.hedges seed=0000000060F7EEC9 wave=3/5 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(66.17, 0.00, 2.68) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(65.95, 0.00, -2.13) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(74.56, 0.00, 5.70) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(60.67, 0.00, 3.38) | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(63.35, 0.00, -8.01)
+[Shards] Encounter pastoral.td2d.combat.hedges -> pastoral.td2d.combat.hedges seed=0000000060F7EEC9 wave=4/5 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(65.95, 0.00, -2.13) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(74.56, 0.00, 5.70) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(60.67, 0.00, 3.38) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(63.35, 0.00, -8.01) | enemy.charger pack=-1 elite=False affixes=[] hp=90 hpScale=1 dmgScale=1 at=(60.48, 0.00, -2.67)
+[Shards] Encounter pastoral.td2d.combat.hedges -> pastoral.td2d.combat.hedges seed=0000000060F7EEC9 wave=5/5 | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(74.56, 0.00, 5.70) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(75.86, 0.00, 5.70) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(73.26, 0.00, 5.70) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(74.56, 0.00, 7.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(74.56, 0.00, 4.40)
+[Shards][Pastoral][Clear] template=pastoral.td2d.combat.hedges world=world.pastoral view=TopDown2D bounds=150x90 enemies=25 waves=5 spawned=25 killed=25 complete=True
+[Shards] Encounter pastoral.td2d.combat.pillars -> pastoral.td2d.combat.pillars seed=FFFFFFFFBBDEDD80 wave=1/4 | enemy.fluff pack=0 elite=False affixes=[] hp=11.8938055 hpScale=0.991150439 dmgScale=0.9955752 at=(92.28, 0.00, -19.59) | enemy.fluff pack=0 elite=False affixes=[] hp=11.8938055 hpScale=0.991150439 dmgScale=0.9955752 at=(93.58, 0.00, -19.59) | enemy.fluff pack=0 elite=False affixes=[] hp=11.8938055 hpScale=0.991150439 dmgScale=0.9955752 at=(90.98, 0.00, -19.59) | enemy.fluff pack=0 elite=False affixes=[] hp=11.8938055 hpScale=0.991150439 dmgScale=0.9955752 at=(92.28, 0.00, -18.29) | enemy.fluff pack=0 elite=False affixes=[] hp=11.8938055 hpScale=0.991150439 dmgScale=0.9955752 at=(92.28, 0.00, -20.89) | enemy.charger pack=-1 elite=False affixes=[] hp=89.20354 hpScale=0.991150439 dmgScale=0.9955752 at=(103.87, 0.00, -15.39)
+[Shards] Encounter pastoral.td2d.combat.pillars -> pastoral.td2d.combat.pillars seed=FFFFFFFFBBDEDD80 wave=2/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=39.64602 hpScale=0.991150439 dmgScale=0.9955752 at=(103.87, 0.00, -15.39) | enemy.shooter pack=-1 elite=False affixes=[] hp=39.64602 hpScale=0.991150439 dmgScale=0.9955752 at=(96.92, 0.00, -15.06) | enemy.shooter pack=-1 elite=False affixes=[] hp=39.64602 hpScale=0.991150439 dmgScale=0.9955752 at=(108.56, 0.00, -20.54) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.4690247 hpScale=0.991150439 dmgScale=0.9955752 at=(91.44, 0.00, -26.71) | enemy.charger pack=-1 elite=False affixes=[] hp=89.20354 hpScale=0.991150439 dmgScale=0.9955752 at=(108.23, 0.00, -27.50) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.4690247 hpScale=0.991150439 dmgScale=0.9955752 at=(103.08, 0.00, -32.19)
+[Shards] Encounter pastoral.td2d.combat.pillars -> pastoral.td2d.combat.pillars seed=FFFFFFFFBBDEDD80 wave=3/4 | enemy.shooter pack=-1 elite=False affixes=[] hp=39.64602 hpScale=0.991150439 dmgScale=0.9955752 at=(96.92, 0.00, -15.06) | enemy.charger pack=-1 elite=False affixes=[] hp=89.20354 hpScale=0.991150439 dmgScale=0.9955752 at=(108.56, 0.00, -20.54) | enemy.shooter pack=-1 elite=False affixes=[] hp=39.64602 hpScale=0.991150439 dmgScale=0.9955752 at=(91.44, 0.00, -26.71) | enemy.charger pack=-1 elite=False affixes=[] hp=89.20354 hpScale=0.991150439 dmgScale=0.9955752 at=(108.23, 0.00, -27.50) | enemy.shooter pack=-1 elite=False affixes=[] hp=39.64602 hpScale=0.991150439 dmgScale=0.9955752 at=(103.08, 0.00, -32.19) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.4690247 hpScale=0.991150439 dmgScale=0.9955752 at=(96.13, 0.00, -31.86)
+[Shards] Encounter pastoral.td2d.combat.pillars -> pastoral.td2d.combat.pillars seed=FFFFFFFFBBDEDD80 wave=4/4 | enemy.fluff pack=1 elite=False affixes=[] hp=11.8938055 hpScale=0.991150439 dmgScale=0.9955752 at=(108.56, 0.00, -20.54) | enemy.fluff pack=1 elite=False affixes=[] hp=11.8938055 hpScale=0.991150439 dmgScale=0.9955752 at=(109.86, 0.00, -20.54) | enemy.fluff pack=1 elite=False affixes=[] hp=11.8938055 hpScale=0.991150439 dmgScale=0.9955752 at=(107.26, 0.00, -20.54) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.4690247 hpScale=0.991150439 dmgScale=0.9955752 at=(91.44, 0.00, -26.71) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.4690247 hpScale=0.991150439 dmgScale=0.9955752 at=(108.23, 0.00, -27.50) | enemy.charger pack=-1 elite=False affixes=[] hp=89.20354 hpScale=0.991150439 dmgScale=0.9955752 at=(103.08, 0.00, -32.19)
+[Shards][Pastoral][Clear] template=pastoral.td2d.combat.pillars world=world.pastoral view=TopDown2D bounds=200x130 enemies=24 waves=4 spawned=24 killed=24 complete=True
+[Shards] Encounter pastoral.ots.boss.threshing-floor -> pastoral.ots.boss.threshing-floor seed=000000001CD165E1 wave=1/1 | enemy.boss.scarecrow pack=-1 elite=False affixes=[] hp=1254.54541 hpScale=0.8363636 dmgScale=0.9181818 at=(1000.00, 0.00, 30.00)
+[Shards][Pastoral][Clear] template=pastoral.ots.boss.threshing-floor world=world.pastoral view=OverTheShoulder bounds=240x220 boss=enemy.boss.scarecrow cover=6 spawns=8 cleared=True
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2313" name="Scenery_GrowsByAreaAndPerimeter_AndGroundWashStaysWorldSpace" fullname="Shards.Tests.PastoralScaleTests.Scenery_GrowsByAreaAndPerimeter_AndGroundWashStaysWorldSpace" methodname="Scenery_GrowsByAreaAndPerimeter_AndGroundWashStaysWorldSpace" classname="Shards.Tests.PastoralScaleTests" runstate="Runnable" seed="652712245" result="Passed" start-time="2026-12-17 19:20:43Z" end-time="2026-12-17 19:20:45Z" duration="1.536269" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Scenery] template=pastoral.ots.combat.orchard scale=5 bounds=180x140 verts x1=56660 x5=330586 grass x1=2520 x5=61560 kit x1=50 x5=408 daisies x1=6 x5=108 clusters=12 wash_scale x1=12 x5=12
+[Shards][Pastoral][Scenery] template=pastoral.td2d.combat.hedges scale=5 bounds=150x90 verts x1=70610 x5=389532 grass x1=1080 x5=24660 kit x1=6 x5=76 daisies x1=0 x5=23 clusters=4 wash_scale x1=12 x5=12
+[Shards][Pastoral][Scenery] template=pastoral.ots.rest.well scale=5 bounds=120x100 verts x1=40130 x5=198808 grass x1=1260 x5=30780 kit x1=29 x5=65 daisies x1=3 x5=3 clusters=0 wash_scale x1=12 x5=12
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2314" name="PastoralSceneShotTests" fullname="Shards.Tests.PastoralSceneShotTests" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-17 19:20:45Z" end-time="2026-12-17 19:21:04Z" duration="19.063373" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2318" name="Courtyard_BeforeAfterOverviewsAndGameplay" fullname="Shards.Tests.PastoralSceneShotTests.Courtyard_BeforeAfterOverviewsAndGameplay" methodname="Courtyard_BeforeAfterOverviewsAndGameplay" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" seed="241831145" result="Passed" start-time="2026-12-17 19:20:45Z" end-time="2026-12-17 19:20:47Z" duration="2.383982" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-courtyard-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-courtyard-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-courtyard-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-courtyard-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.fp.combat.courtyard scale=5 bounds=(160.00, 5.00, 160.00) covers=57 clusters=12 spawns=18 doors=4
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2319" name="Hedges_BeforeAfterOverviewsAndGameplay" fullname="Shards.Tests.PastoralSceneShotTests.Hedges_BeforeAfterOverviewsAndGameplay" methodname="Hedges_BeforeAfterOverviewsAndGameplay" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" seed="645255609" result="Passed" start-time="2026-12-17 19:20:47Z" end-time="2026-12-17 19:20:50Z" duration="2.881884" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-hedges-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-hedges-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-hedges-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-hedges-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.td2d.combat.hedges scale=5 bounds=(150.00, 4.00, 90.00) covers=15 clusters=4 spawns=18 doors=4
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2317" name="Lanes_BeforeAfterOverviewsAndGameplay" fullname="Shards.Tests.PastoralSceneShotTests.Lanes_BeforeAfterOverviewsAndGameplay" methodname="Lanes_BeforeAfterOverviewsAndGameplay" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" seed="1284060184" result="Passed" start-time="2026-12-17 19:20:50Z" end-time="2026-12-17 19:20:52Z" duration="2.011015" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-lanes-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-lanes-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-lanes-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-lanes-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.fp.combat.lanes scale=5 bounds=(150.00, 5.00, 170.00) covers=50 clusters=13 spawns=17 doors=4
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2321" name="Meadow_BeforeAfterOverviewsAndGameplay" fullname="Shards.Tests.PastoralSceneShotTests.Meadow_BeforeAfterOverviewsAndGameplay" methodname="Meadow_BeforeAfterOverviewsAndGameplay" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" seed="1756209065" result="Passed" start-time="2026-12-17 19:20:52Z" end-time="2026-12-17 19:20:54Z" duration="1.943452" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-meadow-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-meadow-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-meadow-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-meadow-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.start.meadow scale=5 bounds=(110.00, 5.00, 100.00) covers=3 clusters=0 spawns=0 doors=2
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2315" name="Orchard_BeforeAfterOverviewsAndGameplay" fullname="Shards.Tests.PastoralSceneShotTests.Orchard_BeforeAfterOverviewsAndGameplay" methodname="Orchard_BeforeAfterOverviewsAndGameplay" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" seed="1021922546" result="Passed" start-time="2026-12-17 19:20:54Z" end-time="2026-12-17 19:20:56Z" duration="1.949282" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-orchard-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-orchard-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-orchard-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-orchard-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.combat.orchard scale=5 bounds=(180.00, 6.00, 140.00) covers=54 clusters=12 spawns=17 doors=4
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2320" name="Pillars_BeforeAfterOverviewsAndGameplay" fullname="Shards.Tests.PastoralSceneShotTests.Pillars_BeforeAfterOverviewsAndGameplay" methodname="Pillars_BeforeAfterOverviewsAndGameplay" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" seed="1644582724" result="Passed" start-time="2026-12-17 19:20:56Z" end-time="2026-12-17 19:20:58Z" duration="1.935088" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-pillars-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-pillars-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-pillars-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-pillars-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.td2d.combat.pillars scale=5 bounds=(200.00, 4.00, 130.00) covers=41 clusters=11 spawns=18 doors=4
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2316" name="Terrace_BeforeAfterOverviewsAndGameplay" fullname="Shards.Tests.PastoralSceneShotTests.Terrace_BeforeAfterOverviewsAndGameplay" methodname="Terrace_BeforeAfterOverviewsAndGameplay" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" seed="316648773" result="Passed" start-time="2026-12-17 19:20:58Z" end-time="2026-12-17 19:21:00Z" duration="1.979743" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-terrace-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-terrace-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-terrace-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-terrace-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.combat.terrace scale=5 bounds=(200.00, 6.00, 130.00) covers=54 clusters=13 spawns=17 doors=4
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2323" name="ThreshingFloor_BeforeAfterOverviewsAndGameplay" fullname="Shards.Tests.PastoralSceneShotTests.ThreshingFloor_BeforeAfterOverviewsAndGameplay" methodname="ThreshingFloor_BeforeAfterOverviewsAndGameplay" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" seed="889685937" result="Passed" start-time="2026-12-17 19:21:00Z" end-time="2026-12-17 19:21:02Z" duration="2.009383" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-threshing-floor-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-threshing-floor-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-threshing-floor-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-threshing-floor-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.boss.threshing-floor scale=5 bounds=(240.00, 8.00, 220.00) covers=6 clusters=0 spawns=8 doors=2
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2322" name="Well_BeforeAfterOverviewsAndGameplay" fullname="Shards.Tests.PastoralSceneShotTests.Well_BeforeAfterOverviewsAndGameplay" methodname="Well_BeforeAfterOverviewsAndGameplay" classname="Shards.Tests.PastoralSceneShotTests" runstate="Runnable" seed="707455739" result="Passed" start-time="2026-12-17 19:21:02Z" end-time="2026-12-17 19:21:04Z" duration="1.962945" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-well-overview-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-well-gameplay-1x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-well-overview-5x.png
+[Shards][Pastoral][Shot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\Pastoral\pastoral-well-gameplay-5x.png
+[Shards][Pastoral][Shot] template=pastoral.ots.rest.well scale=5 bounds=(120.00, 5.00, 100.00) covers=4 clusters=0 spawns=0 doors=2
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
