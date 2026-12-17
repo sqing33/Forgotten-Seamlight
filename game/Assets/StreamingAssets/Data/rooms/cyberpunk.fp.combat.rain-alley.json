@@ -1,0 +1,56 @@
+{
+  // 雨夜巷战:南北向主巷,东西楼排错位开口形成 S 形纵深;两处楼内闸门串起捷径,
+  // 东侧两部消防梯(平台+坡道)提供高点,西侧小雨棚可跳上。
+  "id": "cyberpunk.fp.combat.rain-alley",
+  "description": "雨夜巷战:错位楼排夹出 S 形纵深巷,双闸门捷径与东侧消防梯高点。",
+  "world": "world.cyberpunk",
+  "viewMode": "firstPerson",
+  "function": "combat",
+  "arena": { "size": [26, 40], "wallHeight": 8 },
+  "walls": [
+    { "center": [-8, -9], "size": [1.2, 14], "height": 8 },
+    { "center": [-8, 9], "size": [1.2, 14], "height": 8 },
+    { "center": [8, -12], "size": [1.2, 10], "height": 8 },
+    { "center": [8, 1], "size": [1.2, 8], "height": 8 },
+    { "center": [8, 13.5], "size": [1.2, 9], "height": 8 }
+  ],
+  "cover": [
+    { "center": [0, -10], "size": [1.8, 1.8], "height": 1.4 },
+    { "center": [-2.5, 2], "size": [2, 1.4], "height": 1.3 },
+    { "center": [2.5, 8], "size": [1.6, 1.6], "height": 1.5 },
+    { "center": [-3.5, -15], "size": [2.6, 1.5], "height": 1.5 },
+    { "center": [3.5, -3], "size": [1.2, 2], "height": 2.4 },
+    { "center": [1, 14], "size": [1.8, 1.8], "height": 1.3 }
+  ],
+  "platforms": [
+    { "center": [6.4, -10.5], "size": [2, 5], "height": 2.0 },
+    { "center": [6.4, 11.5], "size": [2, 5], "height": 2.0 },
+    { "center": [-6.5, 7], "size": [1.6, 4], "height": 1.0 }
+  ],
+  "ramps": [
+    { "center": [6.4, -15.3], "size": [2, 4.6], "rise": 2.0, "yaw": 0 },
+    { "center": [6.4, 16.3], "size": [2, 4.6], "rise": 2.0, "yaw": 180 }
+  ],
+  "playerSpawn": { "position": [0, 0, -17.5], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [0, 0, -8], "tags": ["ground"] },
+    { "position": [3, 0, 4], "tags": ["ground"] },
+    { "position": [-3, 0, 12], "tags": ["ground"] },
+    { "position": [4.5, 0, -12], "tags": ["ground"] },
+    { "position": [-4.5, 0, -6], "tags": ["ground"] },
+    { "position": [0, 0, 17.5], "tags": ["ground"] },
+    { "position": [5, 0, 6.5], "tags": ["ground"] },
+    { "position": [-5.5, 0, -12], "tags": ["ground"] },
+    { "position": [0, 0, -1], "tags": ["ground"] },
+    { "position": [6.4, 2.0, -10.5], "tags": ["elevated"] },
+    { "position": [6.4, 2.0, 11.5], "tags": ["elevated"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -20] },
+    { "role": "exit", "position": [0, 20] },
+    { "role": "exit", "position": [13, 10] },
+    { "role": "exit", "position": [-13, -4] }
+  ],
+  "props": {},
+  "rewardSpot": [0, 0, 10]
+}

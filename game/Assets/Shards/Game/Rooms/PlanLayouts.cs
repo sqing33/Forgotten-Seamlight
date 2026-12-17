@@ -30,6 +30,10 @@ namespace Shards.Game.Rooms
             ["room.pixel.top2d.a"] = "pixel.td2d.combat.bitworks",
             ["room.pixel.top2d.b"] = "pixel.td2d.combat.spires",
             ["room.pixel.rest"] = "pixel.td2d.rest.recharge",
+            ["room.cyberpunk.ots.a"] = "cyberpunk.ots.combat.neon-market",
+            ["room.cyberpunk.ots.b"] = "cyberpunk.ots.combat.data-vault",
+            ["room.cyberpunk.fp.a"] = "cyberpunk.fp.combat.rain-alley",
+            ["room.cyberpunk.fp.b"] = "cyberpunk.fp.combat.megastore",
         };
 
         readonly Dictionary<string, IRoomTemplate> _templates = new Dictionary<string, IRoomTemplate>();

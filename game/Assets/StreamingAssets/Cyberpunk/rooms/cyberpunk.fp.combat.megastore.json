@@ -1,0 +1,59 @@
+{
+  // 巨型商城中庭:中央圆台(四向坡道)制高点,南北两条高架步道(各两端坡道)可被步道闸门拦腰切断,
+  // 四角立柱与摊位群构成掩体网;东西向主轴线引导交火。
+  "id": "cyberpunk.fp.combat.megastore",
+  "description": "商城中庭:中央圆台+南北高架步道(闸门可切断),立柱与摊位掩体网。",
+  "world": "world.cyberpunk",
+  "viewMode": "firstPerson",
+  "function": "combat",
+  "arena": { "size": [36, 28], "wallHeight": 7 },
+  "walls": [],
+  "cover": [
+    { "center": [-7, 5], "size": [3, 2], "height": 1.8 },
+    { "center": [7, -5], "size": [3, 2], "height": 1.8 },
+    { "center": [7, 5], "size": [2, 3], "height": 2.0 },
+    { "center": [-7, -5], "size": [2, 3], "height": 2.0 },
+    { "center": [-12.5, 4.5], "size": [1.6, 1.6], "height": 5 },
+    { "center": [12.5, 4.5], "size": [1.6, 1.6], "height": 5 },
+    { "center": [-12.5, -4.5], "size": [1.6, 1.6], "height": 5 },
+    { "center": [12.5, -4.5], "size": [1.6, 1.6], "height": 5 }
+  ],
+  "platforms": [
+    { "center": [0, 0], "size": [7, 7], "height": 1.5 },
+    { "center": [0, 10.5], "size": [12, 3], "height": 2.2 },
+    { "center": [0, -10.5], "size": [12, 3], "height": 2.2 }
+  ],
+  "ramps": [
+    { "center": [-8, 10.5], "size": [3, 4], "rise": 2.2, "yaw": 90 },
+    { "center": [8, 10.5], "size": [3, 4], "rise": 2.2, "yaw": 270 },
+    { "center": [-8, -10.5], "size": [3, 4], "rise": 2.2, "yaw": 90 },
+    { "center": [8, -10.5], "size": [3, 4], "rise": 2.2, "yaw": 270 },
+    { "center": [0, -5.5], "size": [3, 4], "rise": 1.5, "yaw": 0 },
+    { "center": [0, 5.5], "size": [3, 4], "rise": 1.5, "yaw": 180 },
+    { "center": [5.5, 0], "size": [3, 4], "rise": 1.5, "yaw": 270 },
+    { "center": [-5.5, 0], "size": [3, 4], "rise": 1.5, "yaw": 90 }
+  ],
+  "playerSpawn": { "position": [-15, 0, 0], "yaw": 90 },
+  "enemySpawns": [
+    { "position": [10, 0, 8], "tags": ["ground"] },
+    { "position": [-10, 0, -8], "tags": ["ground"] },
+    { "position": [15, 0, 3], "tags": ["ground"] },
+    { "position": [-15, 0, -9], "tags": ["ground"] },
+    { "position": [3.5, 0, 6.5], "tags": ["ground"] },
+    { "position": [-3.5, 0, -6.5], "tags": ["ground"] },
+    { "position": [-10, 0, 8], "tags": ["ground"] },
+    { "position": [10, 0, -8], "tags": ["ground"] },
+    { "position": [0, 1.5, 0], "tags": ["elevated"] },
+    { "position": [-3, 2.2, 10.5], "tags": ["elevated"] },
+    { "position": [3, 2.2, -10.5], "tags": ["elevated"] },
+    { "position": [3, 2.2, 10.5], "tags": ["elevated"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [-18, 0] },
+    { "role": "exit", "position": [12, 14] },
+    { "role": "exit", "position": [18, 0] },
+    { "role": "exit", "position": [-12, -14] }
+  ],
+  "props": {},
+  "rewardSpot": [4, 0, 4.5]
+}

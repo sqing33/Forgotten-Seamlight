@@ -48,6 +48,7 @@ namespace Shards.Game.Flow
         PaperCutWorld _paperCut;
         PixelWorld _pixel;
         PixelScenery _pixelScenery;
+        CyberpunkWorld _cyberpunk;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -747,6 +748,8 @@ namespace Shards.Game.Flow
                 try
                 {
                     ReleaseRoom();
+                    if (plan.WorldId == "world.cyberpunk")
+                        _boot.Rendering.Style.SetProfile(CyberpunkStyles.Profile);
                     Room = template.Build(new RoomBuildContext
                     {
                         Config = _boot.Tuning.Rooms, Parent = _boot.transform, Style = ResolveStyle,
@@ -766,6 +769,11 @@ namespace Shards.Game.Flow
                     {
                         _pixelScenery = new PixelScenery(Room, PixelWorld.GridSize);
                         _pixel = new PixelWorld(_boot, Player);
+                    }
+                    else if (plan.WorldId == "world.cyberpunk")
+                    {
+                        CyberpunkContent.EnsureWasp(_boot.Combat.Content);
+                        _cyberpunk = new CyberpunkWorld(_boot, Room, (template as LayoutRoomTemplate)?.Layout, plan.Seed);
                     }
                     else
                     {
@@ -859,7 +867,9 @@ namespace Shards.Game.Flow
                 ? "journey.field.rule.papercut"
                 : plan.WorldId == "world.pixel"
                     ? "journey.field.rule.pixel"
-                    : _ink == null ? "journey.field.rule" : "crossing.ink");
+                    : plan.WorldId == "world.cyberpunk"
+                        ? "journey.field.rule.cyberpunk"
+                        : _ink == null ? "journey.field.rule" : "crossing.ink");
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
             _menus.Banner(rule, 3.5f);
@@ -1205,6 +1215,7 @@ namespace Shards.Game.Flow
                 _wind?.Tick(dt);
                 _ink?.Tick(dt);
                 _paperCut?.Tick(dt);
+                _cyberpunk?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
                 if (Live)
@@ -1250,6 +1261,8 @@ namespace Shards.Game.Flow
             _pixel = null;
             _pixelScenery?.Dispose();
             _pixelScenery = null;
+            _cyberpunk?.Dispose();
+            _cyberpunk = null;
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;
