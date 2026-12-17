@@ -1,0 +1,44 @@
+0.021 room=-1 version=0.1.0 build=db7408f060594dd2b0c16dd4fcf7a008 unity=6000.7.0f1 mode=first-reenter fixedStep=False seed=3 god=False timeout=110 resolution=1024x576
+0.120 room=-1 flow=MainMenu focus=True input=Ui click= wave= alive=0 pos= hp= shots=0 enemy=
+0.124 room=-1 click main-crossing at=(247.50, 278.50)
+0.369 room=-1 image=001-room-1-main-crossing.png
+0.648 room=0 first-reenter new run seed=3 room=0 layer=1 power=100 held=0 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods= relics= boons= skills=
+1.426 room=0 enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow view=OverTheShoulder hp=100 power=100 held=0 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods= relics= boons= skills=
+1.480 room=0 image=002-room0-entry.png
+1.516 room=0 moved (0.00, 0.00, -30.00) -> (0.00, 0.04, -29.64)
+3.133 room=0 flow=DoorChoice focus=True input=Gameplay click=main-crossing wave= alive=0 pos=(-0.06, 0.04, -21.88) hp=100 shots=0 enemy=
+6.149 room=0 flow=DoorChoice focus=True input=Gameplay click=main-crossing wave= alive=0 pos=(-0.17, 0.04, -7.40) hp=100 shots=0 enemy=
+9.150 room=0 flow=DoorChoice focus=True input=Gameplay click=main-crossing wave= alive=0 pos=(-0.28, 0.04, 7.00) hp=100 shots=0 enemy=
+12.150 room=0 flow=DoorChoice focus=True input=Gameplay click=main-crossing wave= alive=0 pos=(-0.39, 0.04, 22.31) hp=100 shots=0 enemy=
+15.166 room=0 flow=DoorChoice focus=True input=Gameplay click=main-crossing wave= alive=0 pos=(-0.53, 0.04, 40.38) hp=100 shots=0 enemy=
+16.367 room=0 F interact.rift.enter door=0 hp=100 power=100 held=0 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods= relics= boons= skills=
+16.406 room=0 image=003-room0-door-0.png
+17.410 room=1 enter #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.hedges view=TopDown2D hp=100 power=100 held=0 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods= relics= boons= skills=
+17.410 room=1 preview wave=0
+17.456 room=1 image=004-room1-preview-0.png
+17.483 room=1 moved (-62.50, 0.00, 0.00) -> (-62.22, 0.00, 0.00)
+18.183 room=1 flow=RoomWaves focus=True input=Gameplay click=main-crossing wave=0 alive=0 pos=(-62.06, 0.00, 0.00) hp=100 shots=0 enemy=
+18.223 room=1 spawn wave=0 id=enemy.fluff pack=0 elite=False affixes= hp=12 damageScale=1 at=(-55.00, 0.00, 37.50)
+18.223 room=1 spawn wave=0 id=enemy.fluff pack=0 elite=False affixes= hp=12 damageScale=1 at=(-53.70, 0.00, 37.50)
+18.223 room=1 spawn wave=0 id=enemy.fluff pack=0 elite=False affixes= hp=12 damageScale=1 at=(-56.30, 0.00, 37.50)
+18.264 room=1 image=005-room1-spawn-0.png
+18.517 room=1 swapped weapon.rifle
+18.534 room=1 dodge game=18.450 hp=100 phase=0
+19.169 room=1 skill weapon.rifle
+19.833 room=1 first shot
+20.053 room=1 dealt=12 action=WeaponSkill target=enemy.fluff#3 remaining=0
+20.098 room=1 image=006-room1-hit.png
+20.500 room=1 dealt=9 action=Normal target=enemy.fluff#1 remaining=3
+20.616 room=1 dealt=3 action=Normal target=enemy.fluff#1 remaining=0
+20.766 room=1 dealt=6 action=Normal target=enemy.fluff#2 remaining=6
+20.900 room=1 dealt=6 action=Normal target=enemy.fluff#2 remaining=0
+20.915 room=1 clear hp=100 shots=9 power=100 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods= relics= boons= skills=
+20.960 room=1 image=007-room1-clear.png
+21.183 room=1 flow=DoorChoice focus=True input=Gameplay click=main-crossing wave= alive=0 pos=(-55.21, 0.00, 4.82) hp=100 shots=9 enemy=enemy.fluff
+22.583 room=1 F interact.reward.claim door=-1 hp=100 power=100 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods= relics= boons= skills=
+22.625 room=1 image=008-room1-spot.png
+22.647 room=1 click loot-pick-0 at=(200.50, 97.00)
+22.677 room=1 image=009-room1-loot-pick-0.png
+22.717 room=1 taken=0 skip=False heal=False loot-pick-0 power=118 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods= relics= boons=boon.frost_enchant:1 skills=
+22.717 room=1 PASS first-reenter layer=1 room=1 seed=3 power=118 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods= relics= boons=boon.frost_enchant:1 skills=
+22.757 room=1 image=010-room1-finished.png
