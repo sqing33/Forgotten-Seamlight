@@ -1,0 +1,47 @@
+{
+  "id": "ukiyo.ots.combat.tideterminate",
+  "description": "潮坪台地。西侧大 terrace 两条坡道可上，东侧小台地一条坡道；中场是浪的通道，东西两列礁石排成掩体线。东南进，北与东出。",
+  "world": "world.ukiyo",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": { "size": [40, 32], "wallHeight": 6 },
+  "cover": [
+    { "center": [4, -8], "size": [2, 6], "height": 2.2 },
+    { "center": [8, -1], "size": [5, 2], "height": 2.0 },
+    { "center": [2, 5], "size": [2, 5], "height": 2.4 },
+    { "center": [6, 10], "size": [3, 2], "height": 1.8, "yaw": 15 },
+    { "center": [-3, -6], "size": [3, 2], "height": 2.0, "yaw": -10 },
+    { "center": [-2, 9], "size": [2.5, 2.5], "height": 2.2 },
+    { "center": [16, -4], "size": [2.5, 2.5], "height": 2.0, "yaw": 20 }
+  ],
+  "platforms": [
+    { "center": [-13, 1], "size": [10, 16], "height": 1.6 },
+    { "center": [13, 8], "size": [8, 8], "height": 1.5 }
+  ],
+  "ramps": [
+    { "center": [-13, -9.4], "size": [4, 4.8], "rise": 1.6, "yaw": 0 },
+    { "center": [-5.6, 1], "size": [4, 4.8], "rise": 1.6, "yaw": 270 },
+    { "center": [13, 2], "size": [4, 4], "rise": 1.5, "yaw": 0 }
+  ],
+  "playerSpawn": { "position": [15, 0, -12], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [-13, 1.6, 3], "tags": ["elevated"] },
+    { "position": [-16, 1.6, -4], "tags": ["elevated"] },
+    { "position": [13, 1.5, 8], "tags": ["elevated"] },
+    { "position": [-2, 0, -12], "tags": ["ground"] },
+    { "position": [0, 0, 2], "tags": ["ground"] },
+    { "position": [6, 0, -12], "tags": ["ground"] },
+    { "position": [10, 0, 2], "tags": ["ground"] },
+    { "position": [-4, 0, 13], "tags": ["ground"] },
+    { "position": [18.5, 0, 13], "tags": ["ground"] },
+    { "position": [-16, 0, -13], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [10, -16] },
+    { "role": "exit", "position": [-8, 16] },
+    { "role": "exit", "position": [4, 16] },
+    { "role": "exit", "position": [20, 2] }
+  ],
+  "props": {},
+  "rewardSpot": [2, 0, -4]
+}
