@@ -139,7 +139,9 @@ namespace Shards.Game.Rooms
             // 滩面退潮泡沫:沿围墙内侧撒一圈白纸色圆斑,提示浪扫过的痕迹。
             var discs = new List<Vector3>();
             var indices = new List<int>();
-            for (var i = 0; i < 14; i++)
+            // 退潮泡沫沿周长分布：房间水平放大后按周长比例补足数量，密度不下降。
+            var foamCount = Mathf.Max(14, RoomScaleDensity.PerimeterCount(14, room.ScaleFactor));
+            for (var i = 0; i < foamCount; i++)
             {
                 var edge = random.NextInt(4);
                 var along = random.NextFloat() - 0.5f;
