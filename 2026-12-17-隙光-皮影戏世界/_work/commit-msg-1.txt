@@ -1,0 +1,8 @@
+feat(shadowplay): 新增皮影戏世界与三个 ×5 放大战斗房模板
+
+- 登记 world.shadowplay、zh-Hans 键、room_templates 与 rooms/index，并补 run.json 房间类别使其可被旅程抽到
+- 新增戏台前后台(40×30)、灯影长廊(46×24)、道具库房(36×32)三个越肩战斗房模板，按基础尺寸书写并加入 RoomScaleConfig 白名单做 ×5 验证
+- 新增 ShadowPlayWorld/ShadowPlayScenery：暖色幕布背光、镂空剪影、灯笼光晕与借光规则(光晕内伤害 +20%)，灯笼与装饰按周长/面积生成
+- 定向用例 7/7 通过(世界登记与横幅、×5 校验与建房、借光规则、暂停/规则页文案、三个模板真实旅程进房清房换房)
+
+模型：deepseek-v4.1-flash ｜ 工具：MiniMax Code

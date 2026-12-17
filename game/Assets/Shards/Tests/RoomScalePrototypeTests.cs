@@ -2,6 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using Shards.Core.Build;
+using Shards.Core.Combat;
+using Shards.Core.Data;
+using Shards.Core.Randomness;
 using Shards.Core.Run;
 using Shards.Game.Boot;
 using Shards.Game.Input;
@@ -53,9 +57,11 @@ namespace Shards.Tests
             {
                 var layout = ((LayoutRoomTemplate)item).Layout;
                 var raw = RoomTestSupport.LoadLayout(item.Id);
-                if (item.Id == Orchard)
+                var scale = item.Id == Orchard ? Factor : Bootstrap.Tuning.Rooms.Scale.FactorFor(item.Id);
+                if (scale > 1f)
                 {
-                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor));
+                    Assert.That(layout.ScaleFactor, Is.EqualTo(scale), item.Id + " 在放大白名单内时按同一比例缩放。");
+                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * scale));
                     Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count));
                     Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count));
                     continue;
@@ -143,8 +149,10 @@ namespace Shards.Tests
         [UnityTest, Timeout(180000)]
         public IEnumerator ScaledOrchard_RealJourney_FirstRoomEntersClearsAndTransitions()
         {
-            // 种子 4 的首个战斗门就是果园（在正式旅程里走真实进门、波次、清房与下一扇门的过渡）。
-            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "4", "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsFixedStep", "-shardsGod" });
+            // 按 JourneyPilot 的默认选门策略筛一个首个战斗门通向果园的种子（房间类别池增减后种子会漂移，不再写死 4）。
+            var seed = FindOrchardSeed();
+            Assert.That(seed, Is.GreaterThan(0), "在 400 个种子里应能筛到首个战斗门通向果园的局。");
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", seed.ToString(), "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsFixedStep", "-shardsGod" });
             var pilot = Bootstrap.GetComponent<JourneyPilot>();
             var game = Bootstrap.Journey;
             Assert.That(pilot, Is.Not.Null);
@@ -184,6 +192,33 @@ namespace Shards.Tests
             Assert.That(game.Room.TemplateId, Is.Not.EqualTo(Orchard));
             Debug.Log($"[Shards][RoomScale] real-flow orchard scale={Factor} clear_game_seconds={clearedAt - enteredAt:0.00} " +
                       $"transition_game_seconds={Time.time - clearedAt:0.00} next={game.Room.TemplateId}");
+        }
+
+        private int FindOrchardSeed()
+        {
+            var content = Bootstrap.Combat.Content;
+            var context = new CombatContext(content, CoreBehaviors.CreateRegistry(), new Rng(1UL), null);
+            PlayerBuild Fresh() => new PlayerBuild(context, context.CreatePlayer("orchard-seed-scan", 100f));
+            for (ulong seed = 1; seed <= 400; seed++)
+            {
+                var run = RunState.Start(content, seed, Fresh());
+                if (run.Phase == RunPhase.InRoom) run.CompleteRoom();
+                var doors = run.Doors;
+                if (doors == null || doors.Count == 0) continue;
+                var pick = -1;
+                for (var i = 0; i < doors.Count; i++)
+                {
+                    if (doors[i].Function != Shards.Core.Difficulty.RoomFunction.Combat) continue;
+                    pick = i;
+                    if (doors[i].Reward != RewardCategory.Heal) break;
+                }
+
+                if (pick < 0) continue;
+                var door = doors[pick];
+                if (door.WorldId == "world.pastoral" && door.TemplateId == "room.pastoral.shoulder.b") return (int)seed;
+            }
+
+            return -1;
         }
 
         private Room Build(IRoomTemplate template)
