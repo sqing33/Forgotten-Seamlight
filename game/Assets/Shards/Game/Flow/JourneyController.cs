@@ -55,6 +55,7 @@ namespace Shards.Game.Flow
         ClayWorld _clay;
         DunhuangWorld _dunhuang;
         StainedGlassWorld _glass;
+        ImpastoWorld _impasto;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -800,6 +801,10 @@ namespace Shards.Game.Flow
                     {
                         _dunhuang = new DunhuangWorld(_boot, Room, Player);
                     }
+                    else if (plan.WorldId == "world.impasto")
+                    {
+                        _impasto = new ImpastoWorld(_boot, Room);
+                    }
                     else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
                     else
                     {
@@ -1268,6 +1273,7 @@ namespace Shards.Game.Flow
                 _comic?.Tick(dt);
                 _clay?.Tick(dt);
                 _dunhuang?.Tick(dt);
+                _impasto?.Tick(dt);
                 _glass?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
@@ -1332,6 +1338,8 @@ namespace Shards.Game.Flow
             _clay = null;
             _dunhuang?.Dispose();
             _dunhuang = null;
+            _impasto?.Dispose();
+            _impasto = null;
             _glass?.Dispose();
             _glass = null;
             if (_wind != null)

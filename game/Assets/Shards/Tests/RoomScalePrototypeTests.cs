@@ -53,7 +53,7 @@ namespace Shards.Tests
             {
                 var layout = ((LayoutRoomTemplate)item).Layout;
                 var raw = RoomTestSupport.LoadLayout(item.Id);
-                if (item.Id == Orchard)
+                if (item.Id == Orchard || item.Id.StartsWith("impasto."))
                 {
                     Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor));
                     Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count));
