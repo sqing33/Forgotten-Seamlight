@@ -187,6 +187,8 @@ namespace Shards.Tests
             Assert.That(papercut, Is.EqualTo(loc.Get("journey.field.rule.papercut")));
             Assert.That(papercut, Is.Not.EqualTo(pastoral), "剪纸档不应落回田园那句");
 
+            Assert.That(Bootstrap.Combat.Content.Worlds.Get("world.not_registered").Id, Is.EqualTo("world.pastoral"),
+                "worlds 表对缺失 id 应回退田园而不是抛异常");
             var dunhuang = JourneyController.ResolveRuleText(loc, "world.dunhuang", false, 1);
             Assert.That(dunhuang, Is.EqualTo(loc.Get("journey.field.rule")),
                 "新增世界缺规则键时应回退场域规则而不是显示键名");

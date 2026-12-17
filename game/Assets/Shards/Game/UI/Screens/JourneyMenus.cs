@@ -107,7 +107,7 @@ namespace Shards.Game.UI.Screens
             var page = Push(new Page("JourneyPause"));
             _pause = page;
             // 同一层可能跨世界，暂停页和规则页共用当前房间的世界定义。
-            var world = SafeWorld(_boot.Journey?.Run?.CurrentRoom?.WorldId ?? "world.pastoral");
+            var world = _boot.Combat.Content.Worlds.Get(_boot.Journey?.Run?.CurrentRoom?.WorldId ?? "world.pastoral");
             Ui.Text.Set(page.Root.Q<Label>("pause-world"), "journey.world", WorldNames(world));
             Ui.Text.Set(page.Root.Q<Label>("pause-rule"), world.RuleDescKey);
             page.Click("pause-resume", page.Close);
@@ -254,8 +254,6 @@ namespace Shards.Game.UI.Screens
 
         private void Settings() => Push(new SettingsScreen(_boot.Settings, _boot.SettingsService));
 
-        // 世界名与规则取自传入的世界编号(当前局房间的世界);未传时退回田园。
-        // 键走 worlds 表的 nameKey/ruleNameKey/ruleDescKey,与正式数据表同一组键。
         private LocArgs WorldNames(WorldDef world) => new LocArgs
         {
             { "world", _boot.Localizer.Get(world.NameKey) },
@@ -443,11 +441,5 @@ namespace Shards.Game.UI.Screens
             }
         }
 
-        // worlds 表对缺失 id 抛 KeyNotFoundException:未登记的世界回退田园再取表。
-        private WorldDef SafeWorld(string worldId)
-        {
-            var worlds = _boot.Combat.Content.Worlds;
-            return worlds.Contains(worldId) ? worlds.Get(worldId) : worlds.Get("world.pastoral");
-        }
     }
 }

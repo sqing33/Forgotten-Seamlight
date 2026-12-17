@@ -47,7 +47,7 @@ namespace Shards.Core.Data
     }
 
     /// <summary>一张内容表。文件内容是定义对象的 JSON 数组。</summary>
-    public sealed class ContentTable<T> : IContentTable where T : ContentDef
+    public class ContentTable<T> : IContentTable where T : ContentDef
     {
         private readonly List<T> _items = new List<T>();
         private readonly Dictionary<string, T> _byId = new Dictionary<string, T>(StringComparer.Ordinal);
@@ -94,8 +94,8 @@ namespace Shards.Core.Data
             return _byId.TryGetValue(id, out def);
         }
 
-        /// <summary>按 id 取定义;不存在时抛出带表名的异常。</summary>
-        public T Get(string id)
+        /// <summary>按 id 取定义;不存在时抛出带表名的异常。子类可覆写做回退。</summary>
+        public virtual T Get(string id)
         {
             T def;
             if (!TryGet(id, out def))

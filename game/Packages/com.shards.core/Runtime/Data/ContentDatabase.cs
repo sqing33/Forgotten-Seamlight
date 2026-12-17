@@ -31,7 +31,7 @@ namespace Shards.Core.Data
             Weapons = Register(new ContentTable<WeaponDef>(ContentTables.Weapons, "weapons.json"));
 
             // 碎片世界与房间模板(任务 4.5)
-            Worlds = Register(new ContentTable<WorldDef>(ContentTables.Worlds, "worlds.json"));
+            Worlds = Register(new WorldTableWithFallback(ContentTables.Worlds, "worlds.json"));
             RoomTemplates = Register(new ContentTable<RoomTemplateDef>(ContentTables.RoomTemplates, "room_templates.json"));
         }
 

@@ -193,4 +193,19 @@ namespace Shards.Core.Run
             return false;
         }
     }
+
+    /// <summary>带兜底的世界表:未登记 id 回退田园世界定义,而不是抛 KeyNotFoundException。</summary>
+    public sealed class WorldTableWithFallback : ContentTable<WorldDef>
+    {
+        public const string FallbackId = "world.pastoral";
+
+        public WorldTableWithFallback(string name, string fileName) : base(name, fileName)
+        {
+        }
+
+        public override WorldDef Get(string id)
+        {
+            return Contains(id) ? base.Get(id) : base.Get(FallbackId);
+        }
+    }
 }
