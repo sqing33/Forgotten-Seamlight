@@ -51,7 +51,7 @@ namespace Shards.Core.Tests.Enemies
         }
 
         [Test]
-        public void 正式数据里有五种敌人_三个词缀和一个Boss()
+        public void 正式数据里有全部常规敌人和一个Boss_三个词缀不变()
         {
             var regular = new List<string>();
             var bosses = new List<string>();
@@ -60,7 +60,13 @@ namespace Shards.Core.Tests.Enemies
                 (def.IsBoss ? bosses : regular).Add(def.Id);
             }
 
-            CollectionAssert.AreEquivalent(new[] { Chaser, Shooter, Charger, Fluff, "enemy.paper_shuttle" }, regular);
+            CollectionAssert.AreEquivalent(new[]
+            {
+                Chaser, Shooter, Charger, Fluff, "enemy.paper_shuttle",
+                "enemy.pixel_gridhopper", "enemy.overload_wasp",
+                "enemy.ukiyo.reefback", "enemy.ukiyo.crestlet",
+                "enemy.comic_heavypunch", "enemy.comic_halftone",
+            }, regular);
             CollectionAssert.AreEquivalent(new[] { Scarecrow }, bosses);
 
             var affixes = new List<string>();
@@ -112,8 +118,8 @@ namespace Shards.Core.Tests.Enemies
                 }
             }
 
-            // 4 种敌人各 1 种攻击,纸梭 2 种攻击,Boss 4 种攻击加两个阶段的 3 + 4 次引用,爆裂的爆炸。
-            Assert.AreEqual(4 + 2 + 4 + 7 + 1, checkedAttacks);
+            // 基础 4 种各 1 种攻击,纸梭 2、格跳虫 1、过载蜂 2、浮世绘 3、美漫 3,Boss 4 种攻击加两个阶段的 3 + 4 次引用,爆裂的爆炸。
+            Assert.AreEqual(4 + 2 + 1 + 2 + 3 + 3 + 4 + 7 + 1, checkedAttacks);
         }
 
         [Test]

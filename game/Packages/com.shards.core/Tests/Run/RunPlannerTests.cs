@@ -389,7 +389,7 @@ namespace Shards.Core.Tests.Run
                 Assert.IsFalse(rest.HasEnemies);
                 Assert.IsNull(rest.Encounter);
                 Assert.AreEqual(RewardCategory.None, rest.Reward);
-                Assert.AreEqual("room.pastoral.rest", rest.TemplateId);
+                Assert.That(Db().RoomTemplates.Get(rest.TemplateId).Supports(RoomFunction.Rest), Is.True, rest.TemplateId);
 
                 // ……休整房间没有敌人,进门后就可以继续;之后才是 Boss 房间。
                 run.EnterDoor(0);
@@ -549,16 +549,16 @@ namespace Shards.Core.Tests.Run
         // ---------- room-system:房间类别与模板 ----------
 
         [Test]
-        public void 第一阶段的模板登记_田园三类与剪纸两类各有两个战斗模板_外加Boss起始休整各一个()
+        public void 第一阶段的模板登记_所有房间类别都有至少两个战斗模板且模板属于对应类别()
         {
             ContentDatabase db = Db();
-            Assert.AreEqual(13, db.RoomTemplates.Count);
+            Assert.AreEqual(31, db.RoomTemplates.Count);
             LayerPlanDef layer = db.Run.FindLayer(1);
-            Assert.AreEqual(5, layer.RoomCategories.Count);
+            Assert.AreEqual(12, layer.RoomCategories.Count);
             var modes = new List<ViewMode>();
             foreach (RoomCategoryDef category in layer.RoomCategories)
             {
-                Assert.That(category.World == "world.pastoral" || category.World == "world.papercut");
+                Assert.That(db.Worlds.Contains(category.World), Is.True, category.World);
                 modes.Add(category.ViewMode);
                 foreach (RoomFunction function in new[] { RoomFunction.Combat, RoomFunction.Elite, RoomFunction.Hard })
                 {
@@ -570,6 +570,10 @@ namespace Shards.Core.Tests.Run
             {
                 ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D,
                 ViewMode.OverShoulder, ViewMode.TopDown2D,
+                ViewMode.TopDown2D,
+                ViewMode.OverShoulder, ViewMode.FirstPerson,
+                ViewMode.OverShoulder,
+                ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D,
             }, modes);
 
             var shoulder = new RoomCategory("world.pastoral", ViewMode.OverShoulder);
@@ -1521,12 +1525,14 @@ namespace Shards.Core.Tests.Run
             StringAssert.Contains("layers", RunFixtures.Describe(noLayers));
             Assert.IsFalse(noLayers.Ok);
 
+            string duplicateField = null;
             ContentLoadResult duplicate = RunFixtures.LoadWithRun(root =>
             {
                 var categories = (JArray)root["layers"][0]["roomCategories"];
+                duplicateField = "layers[0].roomCategories[" + categories.Count + "]";
                 categories.Add(categories[0].DeepClone());
             });
-            StringAssert.Contains("layers[0].roomCategories[5]", RunFixtures.Describe(duplicate));
+            StringAssert.Contains(duplicateField, RunFixtures.Describe(duplicate));
 
             ContentLoadResult unknownWorld = RunFixtures.LoadWithRun(root => root["layers"][0]["roomCategories"][1]["world"] = "world.nowhere");
             Assert.IsFalse(unknownWorld.Ok);
@@ -1572,7 +1578,17 @@ namespace Shards.Core.Tests.Run
             // 把第一人称的模板和房间类别也去掉之后数据合法,一局里不会生成该世界的第一人称房间。
             InMemoryContentSource source = EncounterTestData.FullSource();
             JArray worldsJson = JArray.Parse(source.ReadText("worlds.json"));
-            ((JArray)worldsJson[0]["viewModes"]).RemoveAt(0);
+            foreach (JToken world in worldsJson)
+            {
+                var modes = (JArray)world["viewModes"];
+                for (int i = modes.Count - 1; i >= 0; i--)
+                {
+                    if ((string)modes[i] == "firstPerson")
+                    {
+                        modes.RemoveAt(i);
+                    }
+                }
+            }
             Assert.AreEqual("overShoulder", (string)worldsJson[0]["viewModes"][0]);
             JArray templates = JArray.Parse(source.ReadText("room_templates.json"));
             for (int i = templates.Count - 1; i >= 0; i--)
@@ -1584,7 +1600,14 @@ namespace Shards.Core.Tests.Run
             }
 
             JObject runJson = JObject.Parse(source.ReadText(RunConfig.FileName));
-            ((JArray)runJson["layers"][0]["roomCategories"]).RemoveAt(1);
+            var runCategories = (JArray)runJson["layers"][0]["roomCategories"];
+            for (int i = runCategories.Count - 1; i >= 0; i--)
+            {
+                if ((string)runCategories[i]["viewMode"] == "firstPerson")
+                {
+                    runCategories.RemoveAt(i);
+                }
+            }
             ContentLoadResult without = ContentLoader.Load(source.Set("worlds.json", worldsJson.ToString())
                 .Set("room_templates.json", templates.ToString()).Set(RunConfig.FileName, runJson.ToString()));
             Assert.IsTrue(without.Ok, RunFixtures.Describe(without));
@@ -1608,7 +1631,12 @@ namespace Shards.Core.Tests.Run
             {
                 for (int i = templates.Count - 1; i >= 0; i--)
                 {
-                    if ((string)templates[i]["id"] == "room.pastoral.rest")
+                    bool hasRest = false;
+                    foreach (JToken function in (JArray)templates[i]["functions"])
+                    {
+                        hasRest |= (string)function == "rest";
+                    }
+                    if (hasRest)
                     {
                         templates.RemoveAt(i);
                     }
