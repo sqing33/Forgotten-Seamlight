@@ -73,14 +73,23 @@ namespace Shards.Tests
             Bootstrap.Enemies.BindRoom(room);
             var comic = new ComicWorld(Bootstrap, room);
 
-            // 玩家真的站进房间:出生点与朝向都用房间给的,机位由 Views.Enter 按档位接管。
-            var player = SpawnPlayer(Views, room.PlayerSpawn, room.PlayerSpawnYaw);
+            // 玩家真的站进房间,机位由 Views.Enter 按档位接管。俯视正交范围保持基线 9（一屏约 32×18 米），
+            // 放大后的房间从西侧出生点看不到中央出现点：把玩家放到中央出现点南侧 6 米，敌人与拟声字才落在同一屏。
+            var playerPosition = room.PlayerSpawn;
+            if (layout.ViewMode == Shards.Game.Views.ViewModeId.TopDown2D)
+            {
+                var centerSpawn = room.EnemySpawns
+                    .OrderBy(spawn => Vector3.Distance(spawn.Position, room.Bounds.center)).First();
+                playerPosition = new Vector3(centerSpawn.Position.x, room.PlayerSpawn.y, centerSpawn.Position.z - 6f);
+            }
+
+            var player = SpawnPlayer(Views, playerPosition, room.PlayerSpawnYaw);
             Player.Unit.Stats.SetBase(StatIds.CritChance, 1f);
             Bootstrap.Views.Enter(layout.ViewMode, room.CreateViewContext(player));
 
             // 三位重拳怪站上离玩家最近的出现点(字与预警才进得了机位);第一位挨一记暴击并摆一条扇形预警。
             var spawns = room.EnemySpawns
-                .OrderBy(spawn => Vector3.Distance(spawn.Position, room.PlayerSpawn))
+                .OrderBy(spawn => Vector3.Distance(spawn.Position, playerPosition))
                 .ToList();
             EnemyActor victim = null;
             for (var i = 0; i < 3 && i < spawns.Count; i++)
