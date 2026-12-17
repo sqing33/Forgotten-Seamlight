@@ -53,11 +53,12 @@ namespace Shards.Tests
             {
                 var layout = ((LayoutRoomTemplate)item).Layout;
                 var raw = RoomTestSupport.LoadLayout(item.Id);
-                if (item.Id == Orchard)
+                var factor = Bootstrap.Tuning.Rooms.Scale.FactorFor(item.Id);
+                if (factor > 1f)
                 {
-                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor));
-                    Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count));
-                    Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count));
+                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * factor), item.Id);
+                    Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), item.Id);
+                    Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count), item.Id);
                     continue;
                 }
 
@@ -143,8 +144,9 @@ namespace Shards.Tests
         [UnityTest, Timeout(180000)]
         public IEnumerator ScaledOrchard_RealJourney_FirstRoomEntersClearsAndTransitions()
         {
-            // 种子 4 的首个战斗门就是果园（在正式旅程里走真实进门、波次、清房与下一扇门的过渡）。
-            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "4", "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsFixedStep", "-shardsGod" });
+            // 种子 35 的首个战斗门就是果园（在正式旅程里走真实进门、波次、清房与下一扇门的过渡）。
+            // 原先用种子 4;蓝图制图世界加入首层房间类别后抽取序列改变,按同样条件重新探到种子 35。
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "35", "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsFixedStep", "-shardsGod" });
             var pilot = Bootstrap.GetComponent<JourneyPilot>();
             var game = Bootstrap.Journey;
             Assert.That(pilot, Is.Not.Null);

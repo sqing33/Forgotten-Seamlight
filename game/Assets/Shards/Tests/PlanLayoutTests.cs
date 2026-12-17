@@ -106,7 +106,7 @@ namespace Shards.Tests
         public IEnumerator AllRegisteredPlansHaveLayouts()
         {
             var plans = Bootstrap.Combat.Content.RoomTemplates.Items;
-            Assert.That(plans.Count, Is.EqualTo(41));
+            Assert.That(plans.Count, Is.EqualTo(44));
             var ids = new HashSet<string>();
             foreach (var p in plans)
             {

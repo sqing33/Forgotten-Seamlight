@@ -55,6 +55,7 @@ namespace Shards.Game.Flow
         ClayWorld _clay;
         DunhuangWorld _dunhuang;
         StainedGlassWorld _glass;
+        BlueprintWorld _blueprint;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -756,6 +757,8 @@ namespace Shards.Game.Flow
                     ReleaseRoom();
                     if (plan.WorldId == "world.cyberpunk")
                         _boot.Rendering.Style.SetProfile(CyberpunkStyles.Profile);
+                    else if (plan.WorldId == "world.blueprint")
+                        _boot.Rendering.Style.SetProfile(BlueprintStyles.Profile);
                     Room = template.Build(new RoomBuildContext
                     {
                         Config = _boot.Tuning.Rooms, Parent = _boot.transform, Style = ResolveStyle,
@@ -801,6 +804,10 @@ namespace Shards.Game.Flow
                         _dunhuang = new DunhuangWorld(_boot, Room, Player);
                     }
                     else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
+                    else if (plan.WorldId == "world.blueprint")
+                    {
+                        _blueprint = new BlueprintWorld(_boot, Room, (template as LayoutRoomTemplate)?.Layout, plan.Seed);
+                    }
                     else
                     {
                         _wind = new PastoralWind(_boot, Room, plan.Seed);
@@ -1334,6 +1341,12 @@ namespace Shards.Game.Flow
             _dunhuang = null;
             _glass?.Dispose();
             _glass = null;
+            if (_blueprint != null)
+            {
+                _blueprint.Dispose();
+                _blueprint = null;
+                _boot.Rendering.Style.SetProfile(WorldStyles.CreatePastoral());
+            }
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;

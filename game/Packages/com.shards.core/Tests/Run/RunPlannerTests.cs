@@ -564,9 +564,9 @@ namespace Shards.Core.Tests.Run
         public void 第一阶段的模板登记_所有房间类别都有至少两个战斗模板且模板属于对应类别()
         {
             ContentDatabase db = Db();
-            Assert.AreEqual(41, db.RoomTemplates.Count);
+            Assert.AreEqual(44, db.RoomTemplates.Count);
             LayerPlanDef layer = db.Run.FindLayer(1);
-            Assert.AreEqual(15, layer.RoomCategories.Count);
+            Assert.AreEqual(16, layer.RoomCategories.Count);
             var modes = new List<ViewMode>();
             foreach (RoomCategoryDef category in layer.RoomCategories)
             {
@@ -587,6 +587,7 @@ namespace Shards.Core.Tests.Run
                 ViewMode.OverShoulder,
                 ViewMode.OverShoulder, ViewMode.FirstPerson, ViewMode.TopDown2D,
                 ViewMode.OverShoulder, ViewMode.FirstPerson,
+                ViewMode.OverShoulder,
                 ViewMode.OverShoulder,
             }, modes);
 
