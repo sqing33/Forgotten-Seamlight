@@ -64,7 +64,9 @@ namespace Shards.Tests
             };
             var pieces = new System.Collections.Generic.HashSet<string>();
             int doors = 0, spawns = 0, rooms = 0;
-            foreach (var template in Bootstrap.RoomTemplates.Templates.Concat(crossing.Select(CrossingLayouts.Resolve)))
+            // 共享目录里只有田园模板走田园布景组件；其他画风自带专属布景，不在本用例范围。
+            foreach (var template in Bootstrap.RoomTemplates.Templates.Where(t => t.World == "world.pastoral")
+                         .Concat(crossing.Select(CrossingLayouts.Resolve)))
             {
                 using var room = Build(template);
                 using var ink = room.World == "world.ink" ? new InkWorld(Bootstrap, room) : null;

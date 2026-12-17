@@ -275,6 +275,12 @@ namespace Shards.Tests
             int count = 0, clears = 0, reminders = 0, bossDodges = 0;
             if (mode == "defend")
             {
+                // 典范样局的单层池已接入多个世界;非 Boss 房用测试无敌护送到 Boss,保证"无神守首领"测的是首领战本身。
+                Game.ControlGranted += plan =>
+                {
+                    if (plan.Function == Function.Boss) Game.Player.Unit.Invincibility.Remove("defend-route-guard");
+                    else Game.Player.Unit.Invincibility.Add("defend-route-guard");
+                };
                 Game.ControlGranted += plan =>
                 {
                     if (plan.Function != Function.Boss) return;
@@ -295,7 +301,7 @@ namespace Shards.Tests
             Game.ControlGranted += plan => { count++; reported = plan; };
             Game.ResultShown += snapshot => result = snapshot;
             Button lastReminder = null;
-            for (int i = 0; i < (mode == "defend" ? 60000 : 26000) && !pilot.Finished; i++)
+            for (int i = 0; i < 150000 && !pilot.Finished; i++)
             {
                 yield return null;
                 UiInputPump.Pump();
@@ -312,7 +318,8 @@ namespace Shards.Tests
                 var run = Game.Run;
                 Assert.That(run.CurrentRoom, Is.SameAs(reported));
                 Assert.That(Bootstrap.Views.Current.Id, Is.EqualTo(Game.Room.ViewMode));
-                Assert.That(reported.WorldId, Is.EqualTo("world.pastoral"));
+                Assert.That(Bootstrap.Combat.Content.Worlds.Contains(reported.WorldId), Is.True, reported.WorldId);
+                Assert.That(Game.Room.World, Is.EqualTo(reported.WorldId));
                 Assert.That(PlanLayouts.Mode(reported.ViewMode), Is.EqualTo(Game.Room.ViewMode));
                 Assert.That(Bootstrap.Rendering.Style, Is.SameAs(style));
                 if (count == 9 && !phaseTwo)
@@ -325,7 +332,8 @@ namespace Shards.Tests
                 Assert.That(offer.Category, Is.EqualTo(reported.Reward));
                 foreach (var door in run.Doors)
                 {
-                    Assert.That(door.WorldId, Is.EqualTo("world.pastoral"));
+                    Assert.That(Bootstrap.Combat.Content.Worlds.Contains(door.WorldId), Is.True, door.ToString());
+                    Assert.That(Bootstrap.Layouts.Resolve(door).World, Is.EqualTo(door.WorldId), door.ToString());
                     Assert.That(PlanLayouts.Mode(door.ViewMode), Is.Not.Null);
                     Assert.That(Bootstrap.Layouts.Resolve(door).ViewMode, Is.EqualTo(PlanLayouts.Mode(door.ViewMode)));
                 }

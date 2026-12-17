@@ -81,7 +81,7 @@ namespace Shards.Tests
             {
                 var tablePath = Path.Combine(directory, LocalizationTable.FilePath(LocalizationTable.SimplifiedChinese));
                 var json = File.ReadAllText(tablePath);
-                var changed = json.Replace("\"rarity.epic\": \"史诗\"", "\"rarity.epic\": \"" + edited + "\"");
+                var changed = json.Replace("\"rarity.epic\":\"史诗\"", "\"rarity.epic\":\"" + edited + "\"");
                 Assert.That(changed, Is.Not.EqualTo(json), "前提:文本表里有 rarity.epic 这一条。");
                 File.WriteAllText(tablePath, changed);
 

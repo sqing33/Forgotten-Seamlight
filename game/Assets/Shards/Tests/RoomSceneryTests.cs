@@ -44,6 +44,8 @@ namespace Shards.Tests
             bool checkedWarning = false;
             foreach (var template in Bootstrap.RoomTemplates.Templates)
             {
+                // 共享目录新增的画风使用各自的布景系统；这里只核对走田园布景组件的模板。
+                if (template.World != "world.pastoral") continue;
                 using var room = template.Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms, Style = Surface });
                 var layer = room.Root.Find(RoomBuilder.SceneryName);
                 Assert.That(layer, Is.Not.Null, template.Id);

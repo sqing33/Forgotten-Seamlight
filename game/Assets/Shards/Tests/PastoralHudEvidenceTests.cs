@@ -92,7 +92,8 @@ namespace Shards.Tests
             }
             else if (overhead)
             {
-                var context = new DoorContext { Current = run.EnterDoor(0), PlayerPower = 300f };
+                // 用起始房间已生成的门作为“已清房间”的局面生成下一批门,避免 EnterDoor 改写 run.CurrentRoom 的世界。
+                var context = new DoorContext { Current = run.Doors[0], PlayerPower = 300f };
                 var plans = Enumerable.Range(1, 128)
                     .Select(seed => RunPlanner.PlanDoors(run.Content, new RunRandom((ulong)seed), player.Build, context))
                     .First(batch => batch.Count == 3 && batch.Any(p => p.Tier == DifficultyTier.Hard));

@@ -20,21 +20,43 @@ namespace Shards.Tests
         /// <summary>模板 id 的完整清单(房间流程的模板登记表要按它对照;id 本身只写在 rooms/index.json 里)。</summary>
         public static readonly string[] ExpectedIds =
         {
-            "pastoral.ots.start.meadow",
+            "comic.fp.combat.grandstreet",
+            "comic.fp.combat.printworks",
+            "comic.ots.combat.newsstand",
+            "comic.ots.combat.rooftop",
+            "comic.ots.rest.darkroom",
+            "comic.td2d.combat.halftone",
+            "comic.td2d.combat.panels",
+            "cyberpunk.fp.combat.megastore",
+            "cyberpunk.fp.combat.rain-alley",
+            "cyberpunk.ots.combat.data-vault",
+            "cyberpunk.ots.combat.neon-market",
+            "papercut.ots.combat.foldgate",
+            "papercut.ots.combat.kitemarsh",
+            "papercut.td2d.combat.kitefield",
+            "papercut.td2d.combat.scissors",
+            "pastoral.fp.combat.courtyard",
+            "pastoral.fp.combat.lanes",
+            "pastoral.ots.boss.threshing-floor",
             "pastoral.ots.combat.orchard",
             "pastoral.ots.combat.terrace",
-            "pastoral.fp.combat.lanes",
-            "pastoral.fp.combat.courtyard",
+            "pastoral.ots.rest.well",
+            "pastoral.ots.start.meadow",
             "pastoral.td2d.combat.hedges",
             "pastoral.td2d.combat.pillars",
-            "pastoral.ots.rest.well",
-            "pastoral.ots.boss.threshing-floor",
+            "pixel.td2d.combat.bitworks",
+            "pixel.td2d.combat.spires",
+            "pixel.td2d.rest.recharge",
+            "ukiyo.ots.combat.harbor",
+            "ukiyo.ots.combat.reefshore",
+            "ukiyo.ots.combat.tideterminate",
+            "ukiyo.ots.rest.teahouse",
         };
 
         private RoomBuildConfig Config => Bootstrap.Tuning.Rooms;
 
         [UnityTest]
-        public System.Collections.IEnumerator TemplateIndex_ListsExactlyTheNinePhaseOneTemplates()
+        public System.Collections.IEnumerator TemplateIndex_ListsExactlyTheRegisteredTemplates()
         {
             var source = RoomTestSupport.DataSource;
             var issues = new List<ContentIssue>();
@@ -58,22 +80,23 @@ namespace Shards.Tests
             Assert.That(source.Templates.Select(template => template.Id).OrderBy(id => id), Is.EqualTo(ExpectedIds.OrderBy(id => id)));
 
             // 田园 × 越肩、× 第一人称、× 2D 俯视各 2 个战斗模板;Boss、起始、休整各 1 个。
-            var combat = source.Templates.Where(template => template.Function == RoomFunction.Combat).ToList();
+            var pastoral = source.Templates.Where(template => template.World == "world.pastoral").ToList();
+            var combat = pastoral.Where(template => template.Function == RoomFunction.Combat).ToList();
             foreach (var mode in new[] { ViewModeId.OverTheShoulder, ViewModeId.FirstPerson, ViewModeId.TopDown2D })
             {
                 Assert.That(
-                    combat.Count(template => template.World == "world.pastoral" && template.ViewMode == mode), Is.EqualTo(2),
+                    combat.Count(template => template.ViewMode == mode), Is.EqualTo(2),
                     Quote(mode) + " 应当有两个战斗模板。");
             }
 
             foreach (var function in new[] { RoomFunction.Boss, RoomFunction.Start, RoomFunction.Rest })
             {
-                var matches = source.Templates.Where(template => template.Function == function).ToList();
+                var matches = pastoral.Where(template => template.Function == function).ToList();
                 Assert.That(matches, Has.Count.EqualTo(1), $"功能类型 {RoomLayoutReader.EnumName(function)} 应当恰好有一个模板。");
                 Assert.That(matches[0].ViewMode, Is.EqualTo(ViewModeId.OverTheShoulder), $"{function} 模板按设计是越肩房间。");
             }
 
-            foreach (var template in source.Templates)
+            foreach (var template in pastoral)
             {
                 Assert.That(template.World, Is.EqualTo("world.pastoral"));
             }
@@ -172,11 +195,14 @@ namespace Shards.Tests
             foreach (var category in categories)
             {
                 var layouts = category.Select(template => ((LayoutRoomTemplate)template).Layout).ToList();
-                Assert.That(layouts, Has.Count.EqualTo(2), $"{category.Key} 应当有两个战斗模板。");
+                Assert.That(layouts, Has.Count.GreaterThanOrEqualTo(2), $"{category.Key} 应当至少有两个战斗模板。");
 
-                var first = RoomSignature(layouts[0]);
-                var second = RoomSignature(layouts[1]);
-                Assert.That(first, Is.Not.EqualTo(second), $"{category.Key} 的两个战斗模板布局太相似:同样的场地、门位与障碍数量,重复进入分不出来。");
+                var signatures = new HashSet<string>();
+                foreach (var layout in layouts)
+                {
+                    Assert.That(signatures.Add(RoomSignature(layout)), Is.True,
+                        $"{category.Key} 的战斗模板布局太相似:同样的场地、门位与障碍数量,重复进入分不出来。");
+                }
             }
 
             yield return null;
