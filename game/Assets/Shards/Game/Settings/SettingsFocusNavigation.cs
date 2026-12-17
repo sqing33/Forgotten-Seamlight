@@ -44,11 +44,15 @@ namespace Shards.Game.Settings
         private readonly Dictionary<VisualElement, bool> _originalFocusable = new Dictionary<VisualElement, bool>();
         private readonly Dictionary<VisualElement, BaseStyle> _originalStyles = new Dictionary<VisualElement, BaseStyle>();
         private Target _active;
+        private VisualElement _suspendedFocus;
         private Vector2Int _lastDirection;
         private float _nextRepeatTime;
         private bool _highContrast;
 
         public VisualElement FocusedElement => _active != null ? _active.Focused : null;
+
+        /// <summary>为真时不响应方向键、确认与返回(键位设置等待玩家按键期间用)。</summary>
+        public bool Suspended { get; set; }
 
         public static SettingsFocusNavigation For(UiRoot ui)
         {
@@ -133,6 +137,28 @@ namespace Shards.Game.Settings
 
         private void Update()
         {
+            if (Suspended)
+            {
+                // 等待按键期间先收起焦点框,免得看起来像是在另一项上改键;恢复后框回到原来那一项。
+                if (_active != null && _active.Focused != null)
+                {
+                    SetFocusVisual(_active.Focused, false);
+                    _suspendedFocus = _active.Focused;
+                }
+
+                return;
+            }
+
+            if (_suspendedFocus != null)
+            {
+                if (_active != null && _active.Focused == _suspendedFocus)
+                {
+                    SetFocusVisual(_suspendedFocus, true);
+                }
+
+                _suspendedFocus = null;
+            }
+
             var active = ResolveActive();
             if (active != _active)
             {

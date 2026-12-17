@@ -51,6 +51,11 @@
                 <ui:Label text="loc:settings.accessibility.title" class="shards-row__label" />
                 <ui:Button name="accessibility" text="loc:settings.accessibility.title" class="shards-button" />
             </ui:VisualElement>
+            <!-- 键位设置入口(任务 6.1 的键鼠部分):文字由代码按本地化键填入,没有输入实例时整行隐藏。 -->
+            <ui:VisualElement name="rebind-row" class="shards-row">
+                <ui:Label name="rebind-label" class="shards-row__label" />
+                <ui:Button name="rebind" class="shards-button" />
+            </ui:VisualElement>
             <ui:VisualElement class="shards-divider" />
 
             <ui:Label text="loc:settings.section.display" class="shards-heading" />

@@ -8,6 +8,7 @@ using Shards.Game.Boot;
 using Shards.Game.Input;
 using Shards.Game.Progress;
 using Shards.Game.Views;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Shards.Game.UI.Screens
@@ -22,11 +23,25 @@ namespace Shards.Game.UI.Screens
         private Page _main;
         private Page _pause;
         private Page _leave;
+        private ViewModeId? _hintMode;
+        private bool _hintFirst;
         private UiRoot Ui => _boot.Ui;
 
         public JourneyMenus(GameBootstrap boot)
         {
             _boot = boot ?? throw new ArgumentNullException(nameof(boot));
+            InputSystem.onActionChange += OnBindingsChanged;
+        }
+
+        /// <summary>键位被重绑后,还在画面上的教学提示换成新按键名。</summary>
+        private void OnBindingsChanged(object action, InputActionChange change)
+        {
+            if (change != InputActionChange.BoundControlsChanged || !_hintMode.HasValue)
+            {
+                return;
+            }
+
+            _notices.UpdateText("journey-hint", ModeHint(ViewModeCatalog.Get(_hintMode.Value), _hintFirst));
         }
 
         public void ShowMain(Action start, Action crossing = null, Action resume = null, string notice = null,
@@ -325,7 +340,7 @@ namespace Shards.Game.UI.Screens
             {
                 { "prev", input.GetBindingDisplayName(input.PreviousWeapon) },
                 { "next", input.GetBindingDisplayName(input.NextWeapon) },
-                { "slots", string.Join(_boot.Localizer.Get("journey.separator"), input.WeaponSlots.Select(input.GetBindingDisplayName)) },
+                { "slots", string.Join(_boot.Localizer.Get("journey.separator"), input.WeaponSlots.Select(slot => input.GetBindingDisplayName(slot))) },
             }));
             page.Line(Ui.Text.Format("journey.controls.menus", new LocArgs
             {
@@ -379,8 +394,13 @@ namespace Shards.Game.UI.Screens
         public void Intro(bool crossing = false) => Ui.Show(_notices, UiLayer.Hud).ShowLine(
             "journey-intro", Ui.Text.Format(crossing ? "crossing.intro" : "journey.intro"), 6f);
 
-        public void Hint(ViewModeId mode, bool first) => Ui.Show(_notices, UiLayer.Hud).ShowLine(
-            "journey-hint", ModeHint(ViewModeCatalog.Get(mode), first), first ? 6f : 3f);
+        public void Hint(ViewModeId mode, bool first)
+        {
+            _hintMode = mode;
+            _hintFirst = first;
+            Ui.Show(_notices, UiLayer.Hud).ShowLine(
+                "journey-hint", ModeHint(ViewModeCatalog.Get(mode), first), first ? 6f : 3f);
+        }
 
         private T Push<T>(T page) where T : UiScreen
         {
@@ -409,7 +429,11 @@ namespace Shards.Game.UI.Screens
             }
         }
 
-        public void Dispose() => ClearPages();
+        public void Dispose()
+        {
+            InputSystem.onActionChange -= OnBindingsChanged;
+            ClearPages();
+        }
 
         private sealed class Page : UiScreen
         {

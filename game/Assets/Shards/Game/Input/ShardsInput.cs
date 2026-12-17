@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Shards.Core.Localization;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -65,6 +67,12 @@ namespace Shards.Game.Input
 
         /// <summary>动作表切换后触发,参数是新的模式。</summary>
         public event Action<InputMode> ModeChanged;
+
+        /// <summary>
+        /// 按键名的本地化查表(鼠标键、空格、方向键在提示里显示中文名)。由界面服务接上;
+        /// 没有接上或文本表里没有对应文字时,按键名用输入系统给的英文短名。
+        /// </summary>
+        public Localizer Localizer { get; set; }
 
         public InputMode Mode { get; private set; }
 
@@ -158,7 +166,64 @@ namespace Shards.Game.Input
                 throw new ArgumentNullException(nameof(action));
             }
 
+            var bindings = action.bindings;
+            if (bindings.Count == 1)
+            {
+                return GetBindingDisplayName(action, 0);
+            }
+
+            if (bindings.Count > 1 && bindings[0].isComposite)
+            {
+                // 复合绑定(移动):按 上/左/下/右 列出各部件当前的按键,改了任一方向提示跟着变。
+                var parts = new List<string>();
+                foreach (var part in new[] { "up", "left", "down", "right" })
+                {
+                    for (var i = 1; i < bindings.Count; i++)
+                    {
+                        if (bindings[i].isPartOfComposite && string.Equals(bindings[i].name, part, StringComparison.OrdinalIgnoreCase))
+                        {
+                            parts.Add(GetBindingDisplayName(action, i));
+                        }
+                    }
+                }
+
+                if (parts.Count > 0)
+                {
+                    return string.Join("/", parts);
+                }
+            }
+
             return action.GetBindingDisplayString();
+        }
+
+        /// <summary>一个动作的第 <paramref name="bindingIndex"/> 条绑定当前绑定的按键名(复合绑定的部件也按它取)。</summary>
+        public string GetBindingDisplayName(InputAction action, int bindingIndex)
+        {
+            if (action == null)
+            {
+                throw new ArgumentNullException(nameof(action));
+            }
+
+            return Localize(action.GetBindingDisplayString(bindingIndex), action.bindings[bindingIndex].effectivePath);
+        }
+
+        /// <summary>一条按键路径的显示名(规则与绑定显示名相同);新键还没落到绑定上时用,例如冲突提示里的按键名。</summary>
+        public string GetPathDisplayName(string path)
+        {
+            return Localize(
+                InputControlPath.ToHumanReadableString(path,
+                    InputControlPath.HumanReadableStringOptions.OmitDevice | InputControlPath.HumanReadableStringOptions.UseShortNames),
+                path);
+        }
+
+        private string Localize(string fallback, string path)
+        {
+            if (Localizer != null && InputKeyNames.TryGetLocalizationKey(path, out var key) && Localizer.HasKey(key))
+            {
+                return Localizer.Get(key);
+            }
+
+            return fallback;
         }
 
         public void Dispose()

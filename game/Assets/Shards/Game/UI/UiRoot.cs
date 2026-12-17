@@ -244,6 +244,8 @@ namespace Shards.Game.UI
         private void Initialize(Localizer localizer, ShardsInput input, TimeController time, Camera camera)
         {
             _input = input ?? throw new ArgumentNullException(nameof(input));
+            // 操作提示里的按键名(鼠标键、空格、方向键)跟着界面用的文本表走。
+            _input.Localizer = localizer ?? throw new ArgumentNullException(nameof(localizer));
             _time = time ?? throw new ArgumentNullException(nameof(time));
             _camera = camera != null ? camera : throw new ArgumentNullException(nameof(camera));
             Text = new UiText(localizer);

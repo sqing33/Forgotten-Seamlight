@@ -1,5 +1,6 @@
 using System;
 using Shards.Game.Boot;
+using Shards.Game.Input;
 using Shards.Game.UI;
 using UnityEngine;
 
@@ -22,8 +23,10 @@ namespace Shards.Game.Settings
         private bool _dirty;
         private float _saveCountdown;
         private bool _readingDirty;
+        private bool _bindingsDirty;
         private bool _settingsFailed;
         private bool _readingFailed;
+        private bool _bindingsFailed;
         private DisplayMode _beforePreview;
         private double _deadline;
         private double _settleBy;
@@ -34,8 +37,14 @@ namespace Shards.Game.Settings
         public const int PreviewSeconds = 15;
         private const double SettleSeconds = 3;
         public ReadingPreferences Reading { get; private set; }
+
+        /// <summary>
+        /// 键鼠键位(任务 6.1 的键鼠部分):启动时读键位文件并落到输入绑定上,之后任何改动都存盘。
+        /// 启动对象先建输入再建本服务,所以这里直接从父物体上的启动对象取输入实例;没有输入实例时为空,设置界面不显示键位入口。
+        /// </summary>
+        public KeyBindings KeyBindings { get; private set; }
         public SettingsLoadStatus ReadingLoadStatus { get; private set; }
-        public bool SaveFailed => _settingsFailed || _readingFailed;
+        public bool SaveFailed => _settingsFailed || _readingFailed || _bindingsFailed;
         public bool DisplayFailed { get; private set; }
         public DisplayMode? PreviewMode { get; private set; }
         public bool CanConfirm => PreviewMode.HasValue && RemainingSeconds > 0 && Matches(PreviewMode.Value);
@@ -49,7 +58,7 @@ namespace Shards.Game.Settings
         public SettingsLoadStatus LoadStatus { get; private set; }
 
         /// <summary>有还没写盘的改动。</summary>
-        public bool HasUnsavedChanges => _dirty || _readingDirty;
+        public bool HasUnsavedChanges => _dirty || _readingDirty || _bindingsDirty;
 
         // 试用只发给窗口。即便自动保存、强退或进程异常,settings.json 也只含已确认的模式。
         public void PreviewDisplayMode(DisplayMode mode)
@@ -192,6 +201,11 @@ namespace Shards.Game.Settings
                 _readingDirty = false;
                 _readingFailed = !Reading.Save();
             }
+            if (_bindingsDirty || _bindingsFailed)
+            {
+                _bindingsDirty = false;
+                _bindingsFailed = KeyBindings != null && !KeyBindings.Save();
+            }
             StatusChanged?.Invoke();
         }
 
@@ -208,6 +222,15 @@ namespace Shards.Game.Settings
             Reading = new ReadingPreferences(userDataDirectory);
             ReadingLoadStatus = Reading.Load();
             Reading.Changed += OnReadingChanged;
+
+            var bootstrap = transform.parent != null ? transform.parent.GetComponent<GameBootstrap>() : null;
+            var input = bootstrap != null ? bootstrap.Input : null;
+            if (input != null)
+            {
+                KeyBindings = new KeyBindings(input, userDataDirectory, message => Debug.LogWarning("[Shards][Settings] " + message));
+                KeyBindings.Load();
+                KeyBindings.Changed += OnKeyBindingsChanged;
+            }
 
             _appliedVSync = settings.VSync;
             _display.SetVSync(_appliedVSync);
@@ -236,6 +259,12 @@ namespace Shards.Game.Settings
         private void OnReadingChanged()
         {
             _readingDirty = true;
+            _saveCountdown = _settings.Config.SaveDelaySeconds;
+        }
+
+        private void OnKeyBindingsChanged()
+        {
+            _bindingsDirty = true;
             _saveCountdown = _settings.Config.SaveDelaySeconds;
         }
 
@@ -305,6 +334,7 @@ namespace Shards.Game.Settings
                 CancelPreview();
                 _settings.Changed -= OnSettingsChanged;
                 if (Reading != null) Reading.Changed -= OnReadingChanged;
+                if (KeyBindings != null) KeyBindings.Changed -= OnKeyBindingsChanged;
                 Flush();
             }
         }

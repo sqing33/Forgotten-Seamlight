@@ -1,6 +1,7 @@
 using System;
 using Shards.Game.Player;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Shards.Game.Interaction
 {
@@ -54,6 +55,20 @@ namespace Shards.Game.Interaction
             _character = character;
             _registry = registry;
             _config = config;
+            InputSystem.onActionChange += OnBindingsChanged;
+        }
+
+        private void OnDestroy() => InputSystem.onActionChange -= OnBindingsChanged;
+
+        /// <summary>交互键被重绑后,当前提示里的按键名跟着换成新键(目标没变,不重新发出提示事件)。</summary>
+        private void OnBindingsChanged(object action, InputActionChange change)
+        {
+            if (change != InputActionChange.BoundControlsChanged || Current == null || _character == null)
+            {
+                return;
+            }
+
+            CurrentPrompt = new InteractionPrompt(Current, Current.PromptKey, _character.Input.GetBindingDisplayName(_character.Input.Interact));
         }
 
         private void Update()

@@ -67,6 +67,26 @@ namespace Shards.Game.UI.Screens
             }
         }
 
+        /// <summary>只换一条还在显示时段内的提示的文字,不改变它的出场与收起时间(按键重绑后刷新提示里的按键名)。</summary>
+        public void UpdateText(string name, string text)
+        {
+            if (_lines == null)
+            {
+                return;
+            }
+
+            foreach (var line in _lines)
+            {
+                if (line.Label.name != name || line.End <= _clock)
+                {
+                    continue;
+                }
+
+                line.Label.text = text;
+                return;
+            }
+        }
+
         private void Tick()
         {
             var now = Time.unscaledTime;
