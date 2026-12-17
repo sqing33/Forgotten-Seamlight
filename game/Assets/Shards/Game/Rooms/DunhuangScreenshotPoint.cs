@@ -23,19 +23,23 @@ namespace Shards.Game.Rooms
         private readonly string _templateId;
         private readonly string _shotId;
         private readonly bool _cloudSeats;
+        private readonly bool _entry;
 
-        public DunhuangScreenshotPoint(string templateId, string shotId, bool cloudSeats = false)
+        public DunhuangScreenshotPoint(string templateId, string shotId, bool cloudSeats = false, bool entry = false)
         {
             _templateId = templateId;
             _shotId = shotId;
             _cloudSeats = cloudSeats;
+            _entry = entry;
         }
 
         public string Id => _shotId;
 
         public string Description => _cloudSeats
             ? $"敦煌 {_templateId}:起跳云座与飘带的低角度近景。"
-            : $"敦煌 {_templateId}:真实越肩视角(玩家、起手预警、敦煌天空)。";
+            : _entry
+                ? $"敦煌 {_templateId}:入口侧越肩视角(入口标记入画、起手预警不被角色挡、敦煌天空)。"
+                : $"敦煌 {_templateId}:真实越肩视角(玩家、起手预警、敦煌天空)。";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -49,6 +53,7 @@ namespace Shards.Game.Rooms
         {
             ScreenshotPoints.Register(new DunhuangScreenshotPoint(templateId, "dunhuang." + shortName));
             ScreenshotPoints.Register(new DunhuangScreenshotPoint(templateId, "dunhuang." + shortName + ".cloudseats", cloudSeats: true));
+            ScreenshotPoints.Register(new DunhuangScreenshotPoint(templateId, "dunhuang." + shortName + ".entry", entry: true));
         }
 
         public IEnumerator Setup(ScreenshotContext context)
@@ -99,11 +104,16 @@ namespace Shards.Game.Rooms
 
             if (!_cloudSeats)
             {
-                boot.Views.Enter(ViewModeId.OverTheShoulder, room.CreateViewContext(player));
-                // 主视角站到出口门内 8m 的净视线位,朝门站,让出入口标记(朱砂金梁/石青白梁)入画。
+                // 入口侧机位不挂越肩 rig(rig 每帧夺回相机),相机在循环里手动吊;主视角照挂。
+                if (!_entry)
+                {
+                    boot.Views.Enter(ViewModeId.OverTheShoulder, room.CreateViewContext(player));
+                }
+
+                // 主视角站到门内 18m 净视线位朝门站;入口侧机位再沿门侧横移 2.2m,让起手预警不被角色挡。
                 foreach (var door in room.Doors)
                 {
-                    if (door.Role == RoomDoorRole.Entry)
+                    if (_entry ? door.Role != RoomDoorRole.Entry : door.Role == RoomDoorRole.Entry)
                     {
                         continue;
                     }
@@ -112,11 +122,28 @@ namespace Shards.Game.Rooms
                     inward.y = 0f;
                     if (inward.sqrMagnitude < 0.01f)
                     {
-                        continue;
+                        // 个别门位的 Inward 没填,用房间中心推一个朝内方向,机位不致退回出生点。
+                        inward = room.Bounds.center - door.Position;
+                        inward.y = 0f;
+                        if (inward.sqrMagnitude < 0.01f)
+                        {
+                            continue;
+                        }
                     }
 
                     inward.Normalize();
-                    player.Teleport(door.Position + inward * 18f + Vector3.up * 0.1f);
+                    var stand = door.Position + inward * 18f + Vector3.up * 0.1f;
+                    if (_entry)
+                    {
+                        // 入口侧机位:相机悬在门内 14m 侧移 2.2m 处直对入口标记中心,
+                        // 角色退到相机背后,起手预警不被角色挡;入口柱梁稳定入画。
+                        var side = Vector3.Cross(inward, Vector3.up).normalized;
+                        var camPos = door.Position + inward * 14f + side * 2.2f + Vector3.up * 3.2f;
+                        camera.transform.SetPositionAndRotation(camPos, Quaternion.LookRotation(door.Position + Vector3.up * 2.2f - camPos));
+                        stand += side * 2.2f;
+                    }
+
+                    player.Teleport(stand);
                     player.SnapFacing(-inward);
                     break;
                 }

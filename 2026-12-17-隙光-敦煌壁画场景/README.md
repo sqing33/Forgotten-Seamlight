@@ -9,7 +9,10 @@ Remove 回退 / f307d74 横幅与菜单回退 / fe12293 RoomExit 断言。第三
 不变与 pause-rule 按世界覆写 / 167a543 出现点断言限战斗与首领房。第四轮返工：839757f 四档横幅
 与 main 骨架同构 / cb978c4 门位标记静态化 / b456916 四档横幅与门标记物体用例 / dfe01e4 worlds 表缺 id
 回退子类 / b383292 主视角朝出口门位 / 3ca1e5a 主视角站门内 8m 净视线位 / 7ab1878 净视线位 18m 墙顶
-  让位天空 / 本说明随 docs 提交入库
+  让位天空 / 第五轮返工（本轮核验意见）：剪纸档 HasKey 真阳性修剪与新增世界正向用例 / 核心回退子类
+  撤回、容错只放菜单取值行（Contains 守卫，与彩窗分支同写法）/ 未登记世界暂停页与规则页用例 /
+  入口侧实拍 .entry（门内 18m 横移 2.2m 让预警不被角色挡）/ 本说明行号、接线顺序与可见性收口 /
+  本说明随本轮提交入库
   (含提交后复跑的结果 xml)。更早提交：
 ae21b6d(data) / 93b38da(rooms) / 8857aaa(tests) / 0f0b8b2(docs) / 9acef53(第一轮 docs) /
 faf4e73(第二轮 docs)。
@@ -33,10 +36,12 @@ W20 允许集 SHBP 中当前仅 OverTheShoulder 已实现，故只开 overShould
 ## 本轮定向验证（未跑全量回归，按事项约定留给合并后整合）
 
 - tools/unity.ps1 compile：退出码 0。
-- PlayMode 定向（-testFilter Dunhuang -assemblyNames Shards.Tests）：13/13 通过，
-  结果存 验证/playmode-results-dunhuang-13of13.xml（该 xml 在第四轮全部代码提交 839757f / cb978c4 /
-  b456916 / dfe01e4 / b383292 之后复跑，用例 start-time 晚于全部代码提交；此前几轮 xml 曾早于代码提交，已修正）。
-  用例覆盖：
+- PlayMode 定向（-testFilter Dunhuang -assemblyNames Shards.Tests）：15 用例，14 通过 + 1 Inconclusive
+  （剪纸档键在测试环境 zh-Hans 缺失，按约定独立用例记 Inconclusive 而非恒真假通过；真环境由 HasKey
+  正向用例与真实文案断言覆盖），结果存 验证/playmode-results-dunhuang-15of15.xml（该 xml 在第五轮
+  全部源码改动之后复跑，用例 start-time 晚于最后源码改动；此前几轮 xml 曾早于代码提交，已修正）。
+  用例覆盖：未登记世界暂停页/规则页不抛且显示田园规则、剪纸档独立用例（缺键 Inconclusive）、
+  水墨规则名 HasKey 正向，以及：
   包内 ≥2 张 OTS 战斗图、六张图数据级校验、三图结构签名互异、飘带灵定义与 worlds.json 键、
   跳跃抬高与滑翔封顶下落、玩家/滑翔飘带灵空中加成与离房还原、离房无场景残留（装饰/天空/事件订阅/敌人定义）、
   六张图实建 + RoomValidator 空 + 出生点/出现点/出口断言、试玩入口实进房 + 8 出现点全出怪 + 收尾清空、
@@ -53,18 +58,26 @@ W20 允许集 SHBP 中当前仅 OverTheShoulder 已实现，故只开 overShould
 - 模拟输入实测怪癖（用例写法依据）：按键状态事件只活一帧（每 10 帧重发保持按住）；双键对角会零移动
   （故走位用单键脉冲自校准）；逐帧写 Mouse.position 会杀死移动；ViewModeController.Exit 发
   ModeChanged(null)，用例内不换视角档。
-- 实拍：tools/unity.ps1 screenshot -Shot dunhuang.<map>[.cloudseats] -Seed 7，共 6 张 1920×1080；
+- 实拍：tools/unity.ps1 screenshot -Shot dunhuang.<map>[.cloudseats|.entry] -Seed 7，共 9 张 1920×1080；
   截图链与试玩入口共用 BuildDoorMarkers，出入口标记（入口朱砂金梁 / 出口石青白梁）入画；主视角把
-  玩家传送到出口门内 18m 净视线位朝门站，掩体不挡柱梁、6 米高墙顶让位天空入画；仅三张主视角含玩家
-  与起手预警，三张 cloudseats 近景不含：
-  3 张主视角走真实越肩视角（Views.Enter + 玩家 + DunhuangWorld 接管；DunhuangWorld 把主相机 clearFlags
+  玩家传送到出口门内 18m 净视线位朝门站，入口侧机位同样站入口门内 18m 并沿门侧横移 2.2m，让起手
+  预警不被角色挡；掩体不挡柱梁、6 米高墙顶让位天空入画。逐张出入口可见性：3 张主视角出口柱梁入画、
+  入口在相机背后不入画；3 张 .entry 入口柱梁入画、出口在相机背后不入画；3 张 cloudseats 近景出入口
+  均不入画。三张主视角含玩家与起手预警；三张 .entry 相机直对入口标记、角色在相机背后不挡预警，
+  预警从侧旁入画；三张 cloudseats 近景不含玩家与预警：
+  主视角与 .entry 走真实越肩视角（Views.Enter + 玩家 + DunhuangWorld 接管；DunhuangWorld 把主相机 clearFlags
   切 Skybox 让敦煌天空盒入画、离房还原，等一只飘带灵起手带入画）；3 张 cloudseats 为最高平台顶向心
   7.5m、抬 3.2m 的低角度近景：画面主体是飘带灵与壁画墙面，云座是前景点缀（绿色平台上的平面螺旋线
   加橙色圆盘贴花）。亮度实测（Rec601，_work/luma.txt，脚本直读交付目录）：主视角 mean 130.6 / 137.2 /
   140.9，顶部条带 topMean 158.7–170.6（SolidColor 清屏色亮度仅约 19，证实天空入画）；近景 mean
-  134.1–146.2、topMean 200.0–200.5；>128 亮度像素占比 55%–75%。中间态披露：8m 净视线位一轮主视角
-  顶条带 135.4–163.1 为墙顶未让位天空，18m 定稿后天空复入画。
-- 复跑命令：pwsh tools/unity.ps1 playmode -Assembly Shards.Tests -TestFilter Dunhuang；
+  134.1–146.2、topMean 200.0–200.5；入口侧三张 mean 137.2 / 138.0 / 144.8、topMean 195.0–195.6
+  （天空同样入画）；>128 亮度像素占比 55%–75%。
+  中间态披露：8m 净视线位一轮主视角顶条带 135.4–163.1 为墙顶未让位天空，18m 定稿后天空复入画。
+- 复跑命令：bash 2026-12-17-隙光-敦煌壁画场景/_work/_work_chain.sh（链：compile → Unity -batchmode
+  -runTests -testPlatform PlayMode -testFilter Dunhuang -assemblyNames Shards.Tests，xml 与日志落
+  artifacts/unity/）；单步等价：Unity.exe -batchmode -projectPath <root>/game -logFile
+  artifacts/unity/playmodeNN.log -runTests -testPlatform PlayMode -testResults
+  artifacts/unity/playmode-results.xml -testFilter Dunhuang -assemblyNames Shards.Tests；
   截图 pwsh tools/unity.ps1 screenshot -Shot dunhuang.niche-court -Seed 7（其余 id 同理）；亮度统计
   pwsh 2026-12-17-隙光-敦煌壁画场景/_work/luma-run.ps1 直读交付目录 实拍/（luma.ps1 亦接受 -Paths 单图），
   不必回 artifacts/screenshots 取数。
@@ -75,7 +88,11 @@ W20 允许集 SHBP 中当前仅 OverTheShoulder 已实现，故只开 overShould
 
 本分支已落（共享数据根保持干净，敦煌目录自包含于 StreamingAssets/Dunhuang/）：DunhuangWorld 切相机
 Skybox 并离房还原；GrantControl 按 plan.WorldId 取规则键（田园保持原文案、缺键退旧兜底）；JourneyMenus
-SafeWorld 对缺失 id 回退田园。整合仍需落以下六处（共享数据根与入口，均给文本）：
+取值行（ResolveCurrentWorld）以 Contains 守卫对缺失 id 回退田园，与彩窗分支同写法，Pause 保持 main 的
+4 参签名。整合仍需落以下六处（共享数据根与入口，均给文本）。接线顺序（必须按此先后落）：先补第 6 条
+zh-Hans 键，再第 5 条 enemies.json，再第 1 条目录登记（worlds / room_templates / rooms index /
+PlanLayouts.Bindings），再第 2 条 JourneyController 接线，再第 3 条 GameBootstrap 敌人装载，最后
+第 4 条 run.json 类别（与第 2 条同进同出）：
 
 1. 目录登记（共享数据根成套）：StreamingAssets/Dunhuang/rooms/ 五张布局拷入 Data/rooms/
    （start.gate-hall / rest.niche-hermitage / combat.niche-court / combat.ribbon-corridor /
@@ -91,13 +108,15 @@ SafeWorld 对缺失 id 回退田园。整合仍需落以下六处（共享数据
    行号注记：与 main 合并后各锚点行号会漂移，落文本前按方法名重定位；JourneyMenus.Pause 保持 main 的
    4 参签名与 WorldDef 形参形态，缺 id 回退由 worlds 表的 WorldTableWithFallback 子类承担
    （本分支已落核心），UXML 的 pause-rule 静态 loc 只是默认值、由代码按当前世界覆写。
-2. JourneyController.cs 世界实例接线（按方法名重定位，括注为本分支当前行号）：
-   - 世界实例创建在 `Enter(IRoomTemplate)` 内（本分支约 479 行的 `if (plan.WorldId == "world.ink")` 处）；
+2. JourneyController.cs 世界实例接线（按方法名重定位，不带行号）：
+   - 世界实例创建在 `Enter(IRoomTemplate)` 内（`if (plan.WorldId == "world.ink")` 分支处）；
      main 上是 ink / papercut / else 三分支，敦煌的 `else if` 必须插在 papercut 分支之后：
      `_dunhuang = new DunhuangWorld(_boot, Room, Player);`，字段 `private DunhuangWorld _dunhuang;`
-   - `internal void Tick(float dt)`（本分支约 883 行）：`_dunhuang?.Tick(dt);`
-   - `void ReleaseRoom()`（本分支约 922 行）：`_dunhuang?.Dispose(); _dunhuang = null;`
-   - `GrantControl` 的规则横幅四档已在本分支落地（`ResolveRuleText`），整合无需再动。
+   - `internal void Tick(float dt)`：`_dunhuang?.Tick(dt);`
+   - `void ReleaseRoom()`：`_dunhuang?.Dispose(); _dunhuang = null;`
+   - `GrantControl` 的规则横幅四档已在本分支落地（`ResolveRuleText`），整合无需再动。其中
+     GrantControl 开头先算一遍 `rule` 的三行 main 形态表达式为合并兼容保留的死代码：随后立即被
+     同源 `ResolveRuleText` 覆盖，不影响行为；整合若清理，直接删那三行即可。
 3. GameBootstrap.cs（content = GameContent.Load(dataDirectory); 之后）敌人装载：
    ```csharp
    var dunhuangIssues = Rooms.DunhuangContent.LoadEnemiesInto(content.Database);

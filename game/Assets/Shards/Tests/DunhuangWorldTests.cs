@@ -8,11 +8,13 @@ using Shards.Game.Enemies;
 using Shards.Game.Flow;
 using Shards.Game.Input;
 using Shards.Game.Rooms;
+using Shards.Game.UI.Screens;
 using Shards.Game.Views;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace Shards.Tests
 {
@@ -183,16 +185,69 @@ namespace Shards.Tests
             Assert.That(JourneyController.ResolveRuleText(loc, "world.ink", true, 3), Does.StartWith(ink + "\n"),
                 "水墨 Step 3 应追加 crossing 句");
 
-            var papercut = JourneyController.ResolveRuleText(loc, "world.papercut", false, 1);
-            Assert.That(papercut, Is.EqualTo(loc.Get("journey.field.rule.papercut")));
-            Assert.That(papercut, Is.Not.EqualTo(pastoral), "剪纸档不应落回田园那句");
+            Assert.That(loc.HasKey("world.ink.rule.name"), Is.True, "水墨规则名键应命中(新增世界正向用例)");
+            var inkName = JourneyController.ResolveRuleText(loc, "world.ink", false, 1);
+            Assert.That(inkName, Is.EqualTo(loc.Get("world.ink.rule.name")), "新增世界路径应取 WorldId+.rule.name 的真实文案");
+            Assert.That(inkName, Does.Not.Contain("⟦"), "新增世界正向用例应解析成真实文案而不是占位符");
 
-            Assert.That(Bootstrap.Combat.Content.Worlds.Get("world.not_registered").Id, Is.EqualTo("world.pastoral"),
-                "worlds 表对缺失 id 应回退田园而不是抛异常");
+            Assert.That(Bootstrap.Combat.Content.Worlds.Contains("world.not_registered"), Is.False,
+                "worlds 表不应含未登记 id,回退由菜单取值行的 Contains 守卫承担");
             var dunhuang = JourneyController.ResolveRuleText(loc, "world.dunhuang", false, 1);
             Assert.That(dunhuang, Is.EqualTo(loc.Get("journey.field.rule")),
                 "新增世界缺规则键时应回退场域规则而不是显示键名");
+            Assert.That(dunhuang, Does.Not.Contain("⟦"), "缺键回退也不应显示键名占位");
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator RuleBanner_PapercutTier_HitsKeyOrIsInconclusiveWhenMissing()
+        {
+            var loc = Bootstrap.Localizer;
+            if (!loc.HasKey("journey.field.rule.papercut"))
+            {
+                Assert.Inconclusive("测试环境 zh-Hans 缺剪纸规则键,此时 EqualTo(loc.Get(key)) 两侧同取占位符恒真;");
+            }
+
+            var pastoral = JourneyController.ResolveRuleText(loc, "world.pastoral", false, 1);
+            var papercut = JourneyController.ResolveRuleText(loc, "world.papercut", false, 1);
+            Assert.That(papercut, Is.EqualTo(loc.Get("journey.field.rule.papercut")));
+            Assert.That(papercut, Does.Not.Contain("⟦"), "剪纸档应解析成真实文案而不是键名占位");
+            Assert.That(papercut, Is.Not.EqualTo(pastoral), "剪纸档不应落回田园那句");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Pause_And_Rules_WithUnregisteredWorld_FallBackToPastoralWithoutThrowing()
+        {
+            using var menus = new JourneyMenus(Bootstrap);
+            var world = menus.ResolveCurrentWorld("world.not_registered");
+            Assert.That(world.Id, Is.EqualTo("world.pastoral"), "worlds 表未命中应回退田园而不是抛异常");
+
+            menus.Pause(() => { }, () => { });
+            for (var i = 0; i < 3; i++) yield return null;
+            var modal = Bootstrap.Ui.TopModal;
+            Assert.That(modal, Is.Not.Null, "开暂停页不应抛异常");
+            Assert.That(modal.Root.Q<Label>("pause-world").text,
+                Does.Contain(Bootstrap.Localizer.Get("world.pastoral.name")), "暂停页应显示田园世界而不是未登记键");
+
+            var rulesButton = modal.Root.Q<Button>("pause-rules");
+            Assert.That(rulesButton, Is.Not.Null, "暂停页应有 pause-rules 按钮");
+            var center = rulesButton.worldBound.center * (Screen.height / Bootstrap.Ui.PanelSize.y);
+            Set(Mouse.position, new Vector2(center.x, Screen.height - center.y));
+            yield return null;
+            UiInputPump.Pump();
+            Press(Mouse.leftButton);
+            yield return null;
+            UiInputPump.Pump();
+            Release(Mouse.leftButton);
+            yield return null;
+            UiInputPump.Pump();
+            for (var i = 0; i < 3; i++) yield return null;
+            var rules = Bootstrap.Ui.TopModal;
+            Assert.That(rules, Is.Not.Null, "开规则页不应抛异常");
+            var text = string.Join("\n", rules.Root.Query<Label>().ToList().Select(l => l.text));
+            Assert.That(text, Does.Contain(Bootstrap.Localizer.Get("world.pastoral.name")), "规则页应显示田园世界");
+            Assert.That(text, Does.Not.Contain("not_registered"), "未登记键不得出现在页面上");
         }
 
         [UnityTest]
