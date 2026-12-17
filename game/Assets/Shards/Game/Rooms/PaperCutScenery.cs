@@ -47,6 +47,7 @@ namespace Shards.Game.Rooms
         private readonly Material _sky;
         private readonly Material _oldSky = RenderSettings.skybox;
         private int _sheetCount;
+        private int _scatterCount;
 
         public PaperCutScenery(Room room, Texture grain)
         {
@@ -85,11 +86,13 @@ namespace Shards.Game.Rooms
                 Replace(RoomBuilder.PlatformsName, stage);
                 Replace(RoomBuilder.RampsName, stage);
 
-                var plan = PaperCutLayouts.For(room.TemplateId);
+                var roomScale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+                var plan = PaperCutLayouts.For(room.TemplateId, roomScale);
                 BuildSheets(plan);
                 BuildFoldRidges();
-                BuildGates(plan);
-                BuildSkyline(plan);
+                BuildGates(plan, roomScale);
+                BuildSkyline(plan, roomScale);
+                BuildPaperScatter(plan, roomScale);
 
                 _sky = new Material(ShardsShaders.WatercolorSky) { name = "Paper Cut Sky" };
                 _owned.Add(_sky);
@@ -110,6 +113,9 @@ namespace Shards.Game.Rooms
 
         /// <summary>铺好的纸面数量(测试用)。</summary>
         public int SheetCount => _sheetCount;
+
+        /// <summary>按面积铺出的地面剪纸碎屑数量(测试用)。</summary>
+        public int ScatterCount => _scatterCount;
 
         public Transform Root => _root.transform;
 
@@ -241,7 +247,7 @@ namespace Shards.Game.Rooms
         }
 
         // 纸门:通道两侧的立柱、双横梁与悬挂的菱形剪纸,标记可换层的镂空口子。
-        private void BuildGates(PaperCutLayerPlan plan)
+        private void BuildGates(PaperCutLayerPlan plan, float roomScale)
         {
             if (plan.Passages.Count == 0)
             {
@@ -250,6 +256,7 @@ namespace Shards.Game.Rooms
 
             var gateInk = Paper("Gate Ink", GateInk, Color.Lerp(GateInk, ShadowInk, 0.35f), 0.08f, 0f);
             var gateGold = Paper("Gate Gold", GateGold, Color.Lerp(GateGold, FoldInk, 0.2f), 0.05f, 0f);
+            var scale = roomScale > 0f ? roomScale : 1f;
 
             foreach (var passage in plan.Passages)
             {
@@ -258,22 +265,24 @@ namespace Shards.Game.Rooms
                 gate.transform.localPosition = new Vector3(passage.Position.x, 0f, passage.Position.y);
                 gate.transform.localRotation = Quaternion.Euler(0f, passage.Yaw, 0f);
 
-                var half = passage.Width * 0.5f + 0.18f;
-                Cut(gate.transform, "Post L", new Vector3(-half, 1.3f, 0f), new Vector3(0.22f, 2.6f, 0.22f), Quaternion.identity, gateInk);
-                Cut(gate.transform, "Post R", new Vector3(half, 1.3f, 0f), new Vector3(0.22f, 2.6f, 0.22f), Quaternion.identity, gateInk);
-                Cut(gate.transform, "Lintel", new Vector3(0f, 2.72f, 0f), new Vector3(passage.Width + 0.9f, 0.26f, 0.4f), Quaternion.identity, gateInk);
-                Cut(gate.transform, "Lintel Low", new Vector3(0f, 2.36f, 0f), new Vector3(passage.Width + 0.4f, 0.16f, 0.3f), Quaternion.identity, gateInk);
-                Cut(gate.transform, "Charm", new Vector3(0f, 1.95f, 0f), new Vector3(0.34f, 0.34f, 0.08f), Quaternion.Euler(0f, 0f, 45f), gateGold);
+                // 通道宽已按房间比例换算，门架立柱与横梁同样按角色尺度 ×scale，保持与纸门缺口同高同宽。
+                var half = passage.Width * 0.5f + 0.18f * scale;
+                Cut(gate.transform, "Post L", new Vector3(-half, 1.3f * scale, 0f), new Vector3(0.22f, 2.6f, 0.22f) * scale, Quaternion.identity, gateInk);
+                Cut(gate.transform, "Post R", new Vector3(half, 1.3f * scale, 0f), new Vector3(0.22f, 2.6f, 0.22f) * scale, Quaternion.identity, gateInk);
+                Cut(gate.transform, "Lintel", new Vector3(0f, 2.72f * scale, 0f), new Vector3(passage.Width + 0.9f * scale, 0.26f * scale, 0.4f * scale), Quaternion.identity, gateInk);
+                Cut(gate.transform, "Lintel Low", new Vector3(0f, 2.36f * scale, 0f), new Vector3(passage.Width + 0.4f * scale, 0.16f * scale, 0.3f * scale), Quaternion.identity, gateInk);
+                Cut(gate.transform, "Charm", new Vector3(0f, 1.95f * scale, 0f), new Vector3(0.34f, 0.34f, 0.08f) * scale, Quaternion.Euler(0f, 0f, 45f), gateGold);
             }
         }
 
         // 围墙外三圈剪纸天际线:近圈深、远圈浅,每块剪纸背后压一张更大的深色影板(层间投影)。
-        private void BuildSkyline(PaperCutLayerPlan plan)
+        private void BuildSkyline(PaperCutLayerPlan plan, float roomScale)
         {
             var seed = PaperCutLayouts.SeedOf(_room.TemplateId);
             var halfX = _room.Bounds.extents.x;
             var halfZ = _room.Bounds.extents.z;
             var skyHorizon = new Color32(246, 228, 190, 255);
+            var scale = roomScale > 0f ? roomScale : 1f;
 
             for (var ring = 0; ring < 3; ring++)
             {
@@ -295,8 +304,14 @@ namespace Shards.Game.Rooms
                     var halfAlong = alongX ? halfX : halfZ;
                     var sign = side % 2 == 0 ? 1f : -1f;
                     var yaw = side == 0 ? 180f : side == 1 ? 0f : side == 2 ? 270f : 90f;
-                    for (var step = -halfAlong; step <= halfAlong; step += spacing)
+                    // 每侧剪纸块数按周长换算（基准块数 ×scale，不设上限），放大后密度不降。
+                    var rawHalf = halfAlong / scale;
+                    var baseCount = Mathf.Max(1, Mathf.FloorToInt(rawHalf * 2f / spacing) + 1);
+                    var count = Mathf.Max(1, RoomScaleDensity.PerimeterCount(baseCount, scale));
+                    for (var index = 0; index < count; index++)
                     {
+                        var t = count == 1 ? 0.5f : index / (float)(count - 1);
+                        var step = -halfAlong + t * 2f * halfAlong;
                         var jitter = (rng.NextFloat(-0.3f, 0.3f)) * spacing;
                         var along = Mathf.Clamp(step + jitter, -halfAlong - 1f, halfAlong + 1f);
                         var outward = offset + rng.NextFloat(0f, 2f);
@@ -327,6 +342,71 @@ namespace Shards.Game.Rooms
                     }
                 }
             }
+        }
+
+        // 地面剪纸碎屑:按面积密度铺在场内（基准 6 片 ×scale²，不设上限），让放大后的场地不显空。
+        private void BuildPaperScatter(PaperCutLayerPlan plan, float roomScale)
+        {
+            var scale = roomScale > 0f ? roomScale : 1f;
+            var count = RoomScaleDensity.AreaCount(6, scale);
+            if (count <= 0)
+            {
+                return;
+            }
+
+            var halfX = _room.Bounds.extents.x;
+            var halfZ = _room.Bounds.extents.z;
+            var rng = new Rng(unchecked(PaperCutLayouts.SeedOf(_room.TemplateId + ":scatter")));
+            var vertices = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var indices = new List<int>();
+            for (var i = 0; i < count; i++)
+            {
+                var x = rng.NextFloat(-halfX + 2.5f, halfX - 2.5f);
+                var z = rng.NextFloat(-halfZ + 2.5f, halfZ - 2.5f);
+                var layer = Mathf.Clamp(plan.LayerAtLocal(new Vector2(x, z)), 0, PaperCutLayouts.LayerColors.Length - 1);
+                var y = 0.024f + layer * 0.008f;
+                var width = rng.NextFloat(0.45f, 1.15f);
+                var depth = width * rng.NextFloat(0.55f, 0.95f);
+                var angle = rng.NextFloat(0f, Mathf.PI * 2f);
+                var cos = Mathf.Cos(angle);
+                var sin = Mathf.Sin(angle);
+                var start = vertices.Count;
+                void Corner(float sx, float sz, float u, float v)
+                {
+                    var lx = sx * width * 0.5f;
+                    var lz = sz * depth * 0.5f;
+                    vertices.Add(new Vector3(x + lx * cos - lz * sin, y, z + lx * sin + lz * cos));
+                    normals.Add(Vector3.up);
+                    uvs.Add(new Vector2(u, v));
+                }
+
+                Corner(-1f, -1f, 0f, 0f);
+                Corner(1f, -1f, 1f, 0f);
+                Corner(1f, 1f, 1f, 1f);
+                Corner(-1f, 1f, 0f, 1f);
+                indices.Add(start); indices.Add(start + 3); indices.Add(start + 2);
+                indices.Add(start); indices.Add(start + 2); indices.Add(start + 1);
+                indices.Add(start); indices.Add(start + 2); indices.Add(start + 3);
+                indices.Add(start); indices.Add(start + 1); indices.Add(start + 2);
+                _scatterCount++;
+            }
+
+            var scatter = Element("Paper Scraps", Vector3.zero, 0f);
+            var mesh = new Mesh { name = "Paper Scraps" };
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uvs);
+            mesh.SetIndices(indices.ToArray(), MeshTopology.Triangles, 0);
+            mesh.RecalculateBounds();
+            _owned.Add(mesh);
+            scatter.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var material = Paper("Paper Ground Scraps", ScrapPaper, Color.Lerp(ScrapPaper, FoldInk, 0.14f), 0.06f, 0f);
+            var renderer = scatter.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = true;
         }
 
         private GameObject Element(string name, Vector3 position, float yaw)

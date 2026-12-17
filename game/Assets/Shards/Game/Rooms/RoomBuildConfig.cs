@@ -89,6 +89,12 @@ namespace Shards.Game.Rooms
         /// <summary>敌人出现点与玩家出生点的最小水平距离:敌人不会出现在玩家身上。</summary>
         public float EnemySpawnMinDistanceFromPlayer = 6f;
 
+        /// <summary>
+        /// 优先选取敌人出现点时允许离玩家出生点的最大水平距离（米）。
+        /// 大房间（面积放大后）仍把波次落在玩家半场，避免 180 米场地上跨场追击；房间本身比这个距离还小时所有点都可用。
+        /// </summary>
+        public float EnemySpawnMaxDistanceFromPlayer = 40f;
+
         /// <summary>门位离场地拐角的最小距离。</summary>
         public float DoorCornerMargin = 2.5f;
 

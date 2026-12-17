@@ -1,4 +1,5 @@
 using Shards.Game.Combat;
+using Shards.Game.Rooms;
 using Shards.Game.Views;
 using UnityEngine;
 
@@ -43,7 +44,9 @@ namespace Shards.Game.Enemies
             var stuck = approaching && ((_last - position).sqrMagnitude < 0.01f || _enemy.Navigator.PathFailed);
             _last = position;
             // 在非法位置等待重放时不允许直线降级移动穿墙,也不允许从墙内攻击。
-            _isolated = Blocked(position) || !room.IsReachable(anchor, position);
+            // 导航与碰撞检查用脚下支撑面的位置：悬浮敌人（如敦煌飘带灵）的视觉高度高于网格，不能因此被误判为孤立。
+            var grounded = GroundPoint(room, position);
+            _isolated = Blocked(grounded) || !room.IsReachable(anchor, grounded);
             var invalid = outside || stuck || _isolated;
             _failed = invalid ? _failed + _elapsed : 0f;
             _elapsed = 0f;
@@ -53,13 +56,27 @@ namespace Shards.Game.Enemies
             _failed = 0f;
             if (++_resets <= 3)
             {
-                var nearest = room.NearestValidPosition(position);
-                if ((nearest - position).sqrMagnitude > 0.25f && TryPlace(anchor, nearest)) return true;
+                var nearest = room.NearestValidPosition(grounded);
+                if ((nearest - grounded).sqrMagnitude > 0.25f && TryPlace(anchor, nearest)) return true;
                 foreach (var spot in room.EnemySpawns)
-                    if ((spot.Position - position).sqrMagnitude > 1f && TryPlace(anchor, spot.Position)) return true;
+                    if ((spot.Position - grounded).sqrMagnitude > 1f && TryPlace(anchor, spot.Position)) return true;
             }
+
             _enemy.RemoveWithoutKill();
             return true;
+        }
+
+        /// <summary>从敌人当前位置向下找到脚下支撑面；找不到时退回房间地面高度，供导航网格检查使用。</summary>
+        private static Vector3 GroundPoint(Room room, Vector3 position)
+        {
+            var origin = position + Vector3.up * 0.25f;
+            if (Physics.Raycast(origin, Vector3.down, out var hit, 8f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                && room.Owns(hit.collider))
+            {
+                return hit.point;
+            }
+
+            return new Vector3(position.x, room.FloorHeight, position.z);
         }
 
         private bool TryPlace(Vector3 anchor, Vector3 point)

@@ -75,15 +75,23 @@ namespace Shards.Tests
             }
         }
 
+        // 模板里写死的战术坐标按未放大场地书写；房间放大后按 room.ScaleFactor 换算到同一相对位置。
+        private static Vector3 P(Room room, float x, float y, float z)
+        {
+            var s = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            return new Vector3(x * s, y, z * s);
+        }
+
         [Test]
         public void Bay_WestCoverBlocksSightButLeavesAnOuterRetreat()
         {
             using var room = Build("ink.ots.combat.bay");
+            var scale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
             Assert.That(room.EnemySpawns[0].Position.z, Is.Positive);
             Assert.That(room.EnemySpawns[1].HasTag(RoomSpawnTags.Elevated), Is.True);
-            Assert.That(room.EnemySpawns.All(s => s.Position.x > -8.5f), Is.True);
-            Assert.That(Physics.Linecast(new Vector3(-6, 1.6f, -5), new Vector3(-6, 1.6f, 7)), Is.True);
-            AssertClearPath(room, new Vector3(-12, 0, -6), new Vector3(-12, 0, 8));
+            Assert.That(room.EnemySpawns.All(s => s.Position.x > -8.5f * scale), Is.True);
+            Assert.That(Physics.Linecast(P(room, -6, 1.6f, -5), P(room, -6, 1.6f, 7)), Is.True);
+            AssertClearPath(room, P(room, -12, 0, -6), P(room, -12, 0, 8));
             AssertClearPath(room, room.PlayerSpawn, room.EnemySpawns[0].Position);
         }
 
@@ -94,12 +102,12 @@ namespace Shards.Tests
             Assert.That(room.EnemySpawns[0].Position.y, Is.GreaterThan(room.PlayerSpawn.y));
             Assert.That(room.EnemySpawns[1].HasTag(RoomSpawnTags.Ground), Is.True);
             Assert.That(Physics.Linecast(room.PlayerSpawn + Vector3.up, room.RewardSpot + Vector3.up), Is.True);
-            AssertClearPath(room, new Vector3(-12, 0, 9), new Vector3(14, 0, 9));
-            AssertClearPath(room, new Vector3(-12, 0, -12), new Vector3(14, 0, -12));
+            AssertClearPath(room, P(room, -12, 0, 9), P(room, 14, 0, 9));
+            AssertClearPath(room, P(room, -12, 0, -12), P(room, 14, 0, -12));
             var fallen = new Vector3(0, room.FallPlaneHeight - 1, 0);
             Assert.That(room.IsOutOfBounds(fallen), Is.True);
             var recovered = room.NearestValidPosition(fallen);
-            Assert.That(recovered.magnitude, Is.LessThan(5f));
+            Assert.That(recovered.magnitude, Is.LessThan(5f * room.ScaleFactor));
             Assert.That(room.IsReachable(recovered, room.PlayerSpawn), Is.True);
         }
 
@@ -119,8 +127,8 @@ namespace Shards.Tests
             if (id == "ink.fp.combat.gallery")
             {
                 Assert.That(room.EnemySpawns[1].HasTag(RoomSpawnTags.Elevated), Is.True);
-                AssertClearPath(room, new Vector3(10, 0, -8), new Vector3(10, 0, 16));
-                Assert.That(Physics.Linecast(new Vector3(-4, 1.6f, -11), new Vector3(-4, 1.6f, -5)), Is.True);
+                AssertClearPath(room, P(room, 10, 0, -8), P(room, 10, 0, 16));
+                Assert.That(Physics.Linecast(P(room, -4, 1.6f, -11), P(room, -4, 1.6f, -5)), Is.True);
                 return;
             }
 
@@ -138,7 +146,8 @@ namespace Shards.Tests
             foreach (var wing in wings)
             {
                 var x = wing.Position.x;
-                AssertClearPath(room, new Vector3(x, 0, -13), new Vector3(x, 0, 13));
+                var z = 13f * (room.ScaleFactor > 0f ? room.ScaleFactor : 1f);
+                AssertClearPath(room, new Vector3(x, 0, -z), new Vector3(x, 0, z));
                 Assert.That(room.IsReachable(wing.Position, room.RewardSpot), Is.True);
                 if (room.Function == RoomFunction.Boss)
                 {

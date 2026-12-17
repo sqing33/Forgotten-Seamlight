@@ -37,7 +37,7 @@ namespace Shards.Game.Rooms
         {
             _boot = boot ?? throw new ArgumentNullException(nameof(boot));
             _room = room ?? throw new ArgumentNullException(nameof(room));
-            _plan = PaperCutLayouts.For(room.TemplateId);
+            _plan = PaperCutLayouts.For(room.TemplateId, room.ScaleFactor);
             _scenery = new PaperCutScenery(room, boot.Rendering.PaperNoise);
             _bus = boot.Combat.Bus;
             _bus.Subscribe<BeforeHitEvent>(OnBeforeHit, this);
@@ -50,6 +50,9 @@ namespace Shards.Game.Rooms
 
         /// <summary>铺好的纸面数量(测试与布景核对用)。</summary>
         public int SheetCount => _scenery != null ? _scenery.SheetCount : 0;
+
+        /// <summary>铺在地面上的剪纸碎屑数量（按房间面积换算的布景密度）。</summary>
+        public int ScatterCount => _scenery != null ? _scenery.ScatterCount : 0;
 
         /// <summary>被分层规则拦下的异层近战命中次数。</summary>
         public int CrossLayerCancels { get; private set; }

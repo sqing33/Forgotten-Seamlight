@@ -20,7 +20,7 @@ namespace Shards.Game.Boot
     /// 它搭出模板房间、应用木刻风格档案与按面积/周长生成的布景、生成玩家(步枪)与共享敌人,
     /// 并按模板档位进入视角(越肩)。再带 <c>-shardsWoodcutShot &lt;目录&gt;</c> 时,
     /// 依次截"入口视角、场中、布局总览"三张图后退出;不带截图参数就是可以走动、开枪的活场景。
-    /// 缩放沿用启动参数 <c>-shardsRoomScale</c> 与 <see cref="RoomScaleConfig"/> 白名单。
+    /// 缩放沿用启动参数 <c>-shardsRoomScale</c> 与核心层 <see cref="RoomScaleConfig"/> 的全模板比例。
     /// </summary>
     [DefaultExecutionOrder(1200)]
     public sealed class WoodcutPlaytest : MonoBehaviour

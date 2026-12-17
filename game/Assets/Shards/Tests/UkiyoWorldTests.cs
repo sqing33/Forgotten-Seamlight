@@ -211,7 +211,12 @@ namespace Shards.Tests
         }
 
         /// <summary>把模板布局坐标换算成房间世界坐标(房间建在 origin 偏移上)。</summary>
-        private static Vector3 Local(Room room, float x, float y, float z) => room.Origin + new Vector3(x, y, z);
+        private static Vector3 Local(Room room, float x, float y, float z)
+        {
+            // 模板坐标按未放大场地书写；房间按比例放大后，水平坐标跟同一比例走，高度保持角色/地形尺度。
+            var s = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            return room.Origin + new Vector3(x * s, y, z * s);
+        }
 
         private static int CountChildren(Transform root)
         {

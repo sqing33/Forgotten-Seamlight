@@ -182,6 +182,12 @@ namespace Shards.Game.Boot
                 }
             }
 
+            // 面积比例大于 1 时按 24–32 只/房、最多 5 波的口径改写运行期难度配置（磁盘上的核心数据表不变，单波上限仍为 7）。
+            if (Tuning.Rooms.Scale.FactorFor("room") > 1.01f)
+            {
+                Rooms.RoomScaleEncounters.Apply(content.Database.Difficulty, Tuning.Rooms.Scale.FactorFor("room"));
+            }
+
             // 房间模板与其余内容数据一样在启动时读出并校验(design.md D4、D12)。
             try
             {

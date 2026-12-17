@@ -8,7 +8,7 @@ namespace Shards.Game.Rooms
 {
     /// <summary>
     /// 木刻版画世界的布局入口:模板来自共享 Data/rooms(世界 world.woodcut),运行时只读共享目录。
-    /// 与 <see cref="UkiyoLayouts"/> 同一做法;比例因子由传入的 <see cref="RoomBuildConfig"/> 决定(未列入白名单时为 1)。
+    /// 与 <see cref="UkiyoLayouts"/> 同一做法;比例因子由传入的 <see cref="RoomBuildConfig"/> 决定(核心层全模板统一放大,比例设为 1 时保持 1:1)。
     /// </summary>
     public static class WoodcutLayouts
     {
@@ -21,7 +21,7 @@ namespace Shards.Game.Rooms
         /// <summary>默认共享数据目录。</summary>
         public static string DefaultDirectory => Path.Combine(Application.streamingAssetsPath, DataFolderName);
 
-        /// <summary>读取共享目录并筛出木刻版画模板;每次按传入的配置(含缩放白名单)重新校验。</summary>
+        /// <summary>读取共享目录并筛出木刻版画模板;每次按传入的配置(含缩放比例)重新校验。</summary>
         public static IRoomTemplateSource LoadSource(RoomBuildConfig config = null, string directory = null)
         {
             directory ??= DefaultDirectory;

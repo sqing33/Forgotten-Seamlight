@@ -8,7 +8,21 @@ using Object = UnityEngine.Object;
 
 namespace Shards.Game.Rooms
 {
-    /// <summary>样房的宣纸、层峦和朱印。仅接管房间几何，战斗提示、门和角色不参与染色。</summary>
+    /// <summary>水墨布景对掩体尺寸的分类规则（按角色尺度判断，房间缩放时阈值同比换算）。</summary>
+    public static class InkSceneryRules
+    {
+        /// <summary>原尺寸模板里“大方砚”掩体的最小水平边长（米，角色尺度）。</summary>
+        public const float InkwellMinWidth = 4f;
+
+        /// <summary>这块掩体是否走大方砚/墨池装饰分支；缩放后的掩体要用同一角色尺度阈值判断。</summary>
+        public static bool UsesInkwell(float width, float roomScale)
+        {
+            var factor = roomScale > 0f ? roomScale : 1f;
+            return width >= InkwellMinWidth * factor;
+        }
+    }
+
+    /// <summary>样房的宣纸、层峦和朱印。仅接管房间几何,战斗提示、门和角色不参与染色。</summary>
     internal sealed class InkScenery : IDisposable
     {
         private static readonly Color Paper = new Color32(244, 236, 212, 255);
@@ -65,7 +79,7 @@ namespace Shards.Game.Rooms
                 _near = Wash("Near Ink", Mist, Ink);
                 var brush = Wash("Brush Tip", Ink, Ink);
                 var stamp = Wash("Cinnabar", Seal, Seal);
-                var mural = new Mural(room.Bounds.extents);
+                var mural = new Mural(room.Bounds.extents, room.ScaleFactor > 0f ? room.ScaleFactor : 1f);
                 DressCrossing(room, mural, path, paper, brush, stamp);
                 DressInkKit(room, RoomKit.Wash(_root.transform, _owned));
                 mural.Ridges(0.65f, 0.02f, 7f);
@@ -101,24 +115,25 @@ namespace Shards.Game.Rooms
         private void DressCrossing(Room room, Mural mural, Material path, Material paper, Material brush, Material stamp)
         {
             // 各取一段平岸，避开坡脚和门口。滩面是纸上的薄染，不向水面投射贴花。
-            var bank = BankPosition(room.TemplateId);
+            var bank = BankPosition(room.TemplateId, room.ScaleFactor);
             if (bank == Vector3.zero) return;
             mural.Shallows(bank);
             AddMesh("Shallows", mural, path);
 
             var bridge = room.TemplateId == "ink.ots.combat.bridge";
+            var scale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
             var toLocal = _root.transform.worldToLocalMatrix;
             foreach (Transform block in room.Root.Find(RoomBuilder.CoverName))
             {
                 var surface = toLocal * block.localToWorldMatrix;
-                if (block.localScale.x >= 4f) mural.Inkwell(surface);
+                if (InkSceneryRules.UsesInkwell(block.localScale.x, scale)) mural.Inkwell(surface);
                 else mural.Bands(surface, bridge);
             }
             AddMesh("Stone Carving", mural, brush);
             if (!bridge)
             {
                 foreach (Transform block in room.Root.Find(RoomBuilder.CoverName))
-                    if (block.localScale.x < 4f) mural.SealStone(toLocal * block.localToWorldMatrix);
+                    if (!InkSceneryRules.UsesInkwell(block.localScale.x, scale)) mural.SealStone(toLocal * block.localToWorldMatrix);
                 AddMesh("Stone Seals", mural, stamp);
             }
             foreach (Transform ramp in room.Root.Find(RoomBuilder.RampsName))
@@ -130,11 +145,12 @@ namespace Shards.Game.Rooms
         private static void DressInkKit(Room room, RoomKit kit)
         {
             // 保留模板原有遮挡轮廓。把印石做成贴在实心方柱上的浅浮雕，避免旗尾横穿通道。
+            var roomScale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
             foreach (Transform block in room.Root.Find(RoomBuilder.CoverName))
             {
                 var size = block.localScale;
                 var center = block.localPosition;
-                if (size.x >= 4)
+                if (InkSceneryRules.UsesInkwell(size.x, roomScale))
                 {
                     var rim = center + Vector3.up * (size.y * 0.5f);
                     var scale = new Vector3(1.44f, 0.68f, 1.48f);
@@ -160,7 +176,7 @@ namespace Shards.Game.Rooms
             }
 
             // 地面仍是一整块。只在原有滩纹上铺浅浮雕，最高点低于贴地预警的 3 cm。
-            var bank = BankPosition(room.TemplateId);
+            var bank = BankPosition(room.TemplateId, room.ScaleFactor);
             if (bank != Vector3.zero)
             {
                 bank += new Vector3(0, 0.007f, 1.6f);
@@ -187,14 +203,19 @@ namespace Shards.Game.Rooms
             }
         }
 
-        private static Vector3 BankPosition(string id) => id switch
+        private static Vector3 BankPosition(string id, float scale)
         {
-            "ink.ots.combat.bay" => new Vector3(-3, 0, -8),
-            "ink.ots.combat.bridge" => new Vector3(0, 0, -5),
-            "ink.fp.combat.gallery" => new Vector3(0, 0, -11),
-            "ink.fp.combat.ferry" => new Vector3(0, 0, -6),
-            _ => Vector3.zero,
-        };
+            var factor = scale > 0f ? scale : 1f;
+            var raw = id switch
+            {
+                "ink.ots.combat.bay" => new Vector3(-3, 0, -8),
+                "ink.ots.combat.bridge" => new Vector3(0, 0, -5),
+                "ink.fp.combat.gallery" => new Vector3(0, 0, -11),
+                "ink.fp.combat.ferry" => new Vector3(0, 0, -6),
+                _ => Vector3.zero,
+            };
+            return new Vector3(raw.x * factor, raw.y, raw.z * factor);
+        }
 
         private void Replace(Room room, string group, Material material)
         {
@@ -245,10 +266,15 @@ namespace Shards.Game.Rooms
         private sealed class Mural
         {
             private readonly Vector3 _half;
+            private readonly float _scale;
             private readonly List<Vector3> _vertices = new List<Vector3>();
             private readonly List<int> _indices = new List<int>();
 
-            public Mural(Vector3 half) => _half = half;
+            public Mural(Vector3 half, float scale = 1f)
+            {
+                _half = half;
+                _scale = scale > 0f ? scale : 1f;
+            }
 
             // 滩面与留白均低于足印和危险线。两端收尖，横向断纹区别于进攻方向。
             public void Shallows(Vector3 bank)
@@ -256,8 +282,8 @@ namespace Shards.Game.Rooms
                 for (var i = 0; i <= 64; i++)
                 {
                     var t = i / 64f;
-                    var p = bank + new Vector3(16f * t - 8f, 0.003f, 0.34f * Mathf.Sin(12f * t));
-                    var spread = Vector3.forward * (Mathf.Sin(Mathf.PI * t) * (0.96f + 0.2f * Mathf.Sin(31f * t)));
+                    var p = bank + new Vector3((16f * t - 8f) * _scale, 0.003f, 0.34f * Mathf.Sin(12f * t) * _scale);
+                    var spread = Vector3.forward * (Mathf.Sin(Mathf.PI * t) * (0.96f + 0.2f * Mathf.Sin(31f * t)) * _scale);
                     Pair(p + spread, p - spread, i == 0);
                 }
             }
@@ -266,11 +292,11 @@ namespace Shards.Game.Rooms
             {
                 for (var i = 0; i < 9; i++)
                 {
-                    var x = (i - 4) * 1.32f;
-                    var p = bank + new Vector3(x, 0.005f, 0.34f * Mathf.Sin(6f + 0.75f * x) + (i % 3 - 1) * 0.27f);
-                    Pair(p - Vector3.right * 0.54f, p - Vector3.right * 0.54f, true);
-                    Pair(p + Vector3.forward * 0.06f, p - Vector3.forward * 0.035f, false);
-                    Pair(p + Vector3.right * 0.98f, p + Vector3.right * 0.98f, false);
+                    var x = (i - 4) * 1.32f * _scale;
+                    var p = bank + new Vector3(x, 0.005f, (0.34f * Mathf.Sin(6f + 0.75f * x) + (i % 3 - 1) * 0.27f) * _scale);
+                    Pair(p - Vector3.right * (0.54f * _scale), p - Vector3.right * (0.54f * _scale), true);
+                    Pair(p + Vector3.forward * (0.06f * _scale), p - Vector3.forward * (0.035f * _scale), false);
+                    Pair(p + Vector3.right * (0.98f * _scale), p + Vector3.right * (0.98f * _scale), false);
                 }
             }
 

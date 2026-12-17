@@ -49,6 +49,7 @@ namespace Shards.Game.Rooms
             _slots.Clear();
             var enemies = wave.Enemies;
             var anchors = _room.EnemySpawns;
+            var order = AnchorOrder();
             var next = waveIndex;
             while (_slots.Count < enemies.Count)
             {
@@ -60,10 +61,10 @@ namespace Shards.Game.Rooms
 
                 var boss = _room.Function == RoomFunction.Boss;
                 var radius = boss ? _rules.BossClearanceRadius : _rules.ClearanceRadius * member.Resolve(_boot.Combat.Content).SizeScale;
-                for (var a = 0; a < anchors.Count; a++)
+                for (var a = 0; a < order.Count; a++)
                 {
-                    var index = (next + a) % anchors.Count;
-                    var anchor = anchors[index];
+                    var positionInOrder = (next % order.Count + a) % order.Count;
+                    var anchor = anchors[order[positionInOrder]];
                     if (boss != anchor.HasTag(RoomSpawnTags.Boss)) continue;
 
                     var count = member.PackId < 0 ? 1 : Offsets.Length;
@@ -76,7 +77,7 @@ namespace Shards.Game.Rooms
 
                     if (_slots.Count == end)
                     {
-                        next = index + 1;
+                        next = positionInOrder + 1;
                         break;
                     }
 
@@ -88,6 +89,49 @@ namespace Shards.Game.Rooms
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// 出现点的轮转顺序：普通房间优先用离玩家不超过上限(默认 40 米)的锚点，房间太大时只把波次落在玩家半场，
+        /// 显著缩短跨场追击；没有这样的锚点或 Boss 房间时退回全部锚点。
+        /// </summary>
+        private List<int> AnchorOrder()
+        {
+            var all = new List<int>();
+            var anchors = _room.EnemySpawns;
+            var player = _boot.Combat.Player.Position;
+            var near = new List<int>();
+            for (var i = 0; i < anchors.Count; i++)
+            {
+                all.Add(i);
+                if (_room.Function == RoomFunction.Boss || anchors[i].HasTag(RoomSpawnTags.Boss))
+                {
+                    continue;
+                }
+
+                var offset = anchors[i].Position - player;
+                offset.y = 0f;
+                if (offset.sqrMagnitude <= _rules.EnemySpawnMaxDistanceFromPlayer * _rules.EnemySpawnMaxDistanceFromPlayer)
+                {
+                    near.Add(i);
+                }
+            }
+
+            // 近处锚点优先；近处都被占用时仍可退到全部锚点，避免大房间里因锚点筛选反而卡住波次。
+            if (near.Count == 0 || near.Count == all.Count)
+            {
+                return all;
+            }
+
+            foreach (var index in all)
+            {
+                if (!near.Contains(index))
+                {
+                    near.Add(index);
+                }
+            }
+
+            return near;
         }
 
         public bool StillFree()

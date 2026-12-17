@@ -43,10 +43,10 @@ namespace Shards.Tests
             Assert.That(string.IsNullOrWhiteSpace(text), Is.False, key + " 不应为空");
         }
 
-        // ---- 登记、中文键与白名单 ----
+        // ---- 登记、中文键与全模板缩放 ----
 
         [UnityTest]
-        public IEnumerator World_RegisteredInWorlds_WithCompleteChineseKeys_AndWhitelistedTemplates()
+        public IEnumerator World_RegisteredInWorlds_WithCompleteChineseKeys_AndEveryTemplateScaled()
         {
             var world = Bootstrap.Combat.Content.Worlds.Get(WoodcutContent.WorldId);
             Assert.That(world, Is.Not.Null, "world.woodcut 应已登记进 worlds.json");
@@ -74,15 +74,22 @@ namespace Shards.Tests
             Assert.That(layer.RoomCategories.Any(c => c.World == WoodcutContent.WorldId && c.ViewMode == CoreViewMode.OverShoulder),
                 Is.True, "run.json 第 1 层应登记 world.woodcut × overShoulder 类别");
 
-            // 本分支白名单:三张木刻战斗房与既有果园按 ×5 放大;未列入的模板保持 1:1。
+            // 核心层已取消白名单:所有房间模板统一按 Factor 放大,木刻三张战斗房不再需要单独列入。
             var scale = Bootstrap.Tuning.Rooms.Scale;
+            Assert.That(scale.Factor, Is.EqualTo(Factor));
+            var templateCount = 0;
+            foreach (var item in Bootstrap.RoomTemplates.Templates)
+            {
+                Assert.That(scale.FactorFor(item.Id), Is.EqualTo(Factor), item.Id + " 应按全模板口径取 ×5,不依赖白名单");
+                templateCount++;
+            }
+            Assert.That(templateCount, Is.EqualTo(44), "共享池应含 44 个模板(含木刻版画 3 张)");
             foreach (var id in WoodcutContent.CombatTemplateIds)
             {
-                Assert.That(scale.FactorFor(id), Is.EqualTo(Factor), id + " 应列入白名单并取 ×5");
+                Assert.That(scale.FactorFor(id), Is.EqualTo(Factor), id + " 应按 ×5 放大");
             }
-            Assert.That(scale.FactorFor("pastoral.ots.combat.orchard"), Is.EqualTo(Factor), "既有果园白名单不受影响");
-            Assert.That(scale.FactorFor("ukiyo.ots.combat.harbor"), Is.EqualTo(1f), "未列入的模板应保持 1:1");
-            Assert.That(scale.FactorFor("dunhuang.ots.combat.niche-court"), Is.EqualTo(1f), "未列入的模板应保持 1:1");
+            Assert.That(new RoomScaleConfig { Factor = 1f }.FactorFor(WoodcutContent.ClearingId), Is.EqualTo(1f),
+                "比例设为 1 时应退化为 1:1(-shardsRoomScale 1 / 基准对照)");
 
             // 模板池:三张木刻战斗房 + 计划登记 + 绑定。
             var combatIds = WoodcutLayouts.CombatTemplateIds();
@@ -138,9 +145,15 @@ namespace Shards.Tests
                 Assert.That(layout.Arena.Size, Is.EqualTo(expectedSizes[id]), id + " 放大后的场地尺寸");
                 Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor), id + " 放大后尺寸应为基础尺寸 ×5");
                 Assert.That(layout.Arena.WallHeight, Is.EqualTo(raw.Arena.WallHeight), id + " 只放长宽,墙高不变");
-                Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), id);
+                // 核心层口径:战斗房出现点不减少、最多按中场落点簇补 8 个;按面积补掩体并生成中场簇。
+                Assert.That(layout.EnemySpawns.Count, Is.InRange(raw.EnemySpawns.Count, raw.EnemySpawns.Count + 8),
+                    id + " 战斗房出现点不减少,最多补 8 个中场落点");
                 Assert.That(layout.EnemySpawns.Count, Is.GreaterThanOrEqualTo(8),
                     id + " 出现点要够每房 24–32 只分 4–5 波使用");
+                Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count),
+                    id + " 战斗房应按面积补掩体,数量不减少");
+                Assert.That(layout.MidfieldClusters.Count, Is.GreaterThanOrEqualTo(3),
+                    id + " 放大后中场应按面积生成若干掩体簇");
                 Assert.That(layout.Doors.Count(d => d.Role == RoomDoorRole.Exit), Is.EqualTo(3), id + " 战斗房要有 3 个出口");
                 Assert.That(layout.Doors.Count(d => d.Role == RoomDoorRole.Entry), Is.EqualTo(1), id + " 恰好 1 个入口");
 
@@ -219,7 +232,11 @@ namespace Shards.Tests
                         Assert.That(world.Scenery.RoomTheme, Is.EqualTo(WoodcutScenery.ThemeOf(id)), id);
                         Assert.That(world.Scenery.GeneratedCount, Is.GreaterThan(80), id + ": 布景应实际生成");
                         Assert.That(world.Scenery.SealCount, Is.EqualTo(room.EnemySpawns.Count + 1),
-                            id + ": 每个敌人落点与奖励点都应有朱红印");
+                            id + ": 每个敌人落点(含核心层补的中场落点)与奖励点都应有朱红印");
+                        Assert.That(world.Scenery.MidfieldClusterCount, Is.EqualTo(template.Layout.MidfieldClusters.Count),
+                            id + ": 布景应复用核心层生成的中场掩体簇中心");
+                        Assert.That(world.Scenery.MidfieldClusterCount, Is.GreaterThanOrEqualTo(3), id);
+                        Assert.That(world.Scenery.MidfieldDressingCount, Is.GreaterThan(0), id + ": 中场簇旁应摆放本世界散件");
 
                         // 进入越肩视角:放大房间的裁剪面按同一比例 ×5。
                         GameInput.SetMode(InputMode.Gameplay);
@@ -313,9 +330,15 @@ namespace Shards.Tests
             {
                 var scaledTemplate = (LayoutRoomTemplate)Bootstrap.RoomTemplates.Find(id);
                 var baseTemplate = (LayoutRoomTemplate)WoodcutLayouts.Resolve(id, baseConfig);
+                var raw = RoomTestSupport.LoadLayout(id);
                 Assert.That(baseTemplate.Layout.ScaleFactor, Is.EqualTo(1f), id + ": 基准配置应为 1:1");
                 Assert.That(scaledTemplate.Layout.ScaleFactor, Is.EqualTo(Factor), id);
                 Assert.That(scaledTemplate.Layout.Arena.Size, Is.EqualTo(baseTemplate.Layout.Arena.Size * Factor), id);
+                Assert.That(scaledTemplate.Layout.EnemySpawns.Count, Is.InRange(raw.EnemySpawns.Count, raw.EnemySpawns.Count + 8),
+                    id + ": 战斗房出现点不减少,最多补 8 个中场落点");
+                Assert.That(scaledTemplate.Layout.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count),
+                    id + ": 战斗房应按面积补掩体");
+                Assert.That(baseTemplate.Layout.MidfieldClusters.Count, Is.Zero, id + ": ×1 基准不应生成中场簇");
 
                 var baseArea = baseTemplate.Layout.Arena.Size.x * baseTemplate.Layout.Arena.Size.y;
                 var scaledArea = scaledTemplate.Layout.Arena.Size.x * scaledTemplate.Layout.Arena.Size.y;
@@ -349,9 +372,16 @@ namespace Shards.Tests
                     var s = scaledWorld.Scenery;
 
                     Assert.That(s.RoomTheme, Is.EqualTo(b.RoomTheme), id);
+                    Assert.That(b.SealCount, Is.EqualTo(baseRoom.EnemySpawns.Count + 1),
+                        id + ": ×1 基准的朱红印 = 每个出现点一枚 + 奖励点一枚");
                     Assert.That(s.SealCount, Is.EqualTo(scaledRoom.EnemySpawns.Count + 1),
-                        id + ": 朱红印 = 每个敌人落点一枚 + 奖励点一枚");
-                    Assert.That(s.SealCount, Is.EqualTo(b.SealCount), id + ": 印花数量只跟落点数走");
+                        id + ": 朱红印 = 每个敌人落点(含核心层补的中场落点)一枚 + 奖励点一枚");
+                    Assert.That(s.SealCount, Is.GreaterThanOrEqualTo(b.SealCount), id + ": 印花数量只跟落点数走");
+                    Assert.That(s.MidfieldClusterCount, Is.EqualTo(scaledTemplate.Layout.MidfieldClusters.Count),
+                        id + ": 布景应复用核心层中场掩体簇中心");
+                    Assert.That(s.MidfieldClusterCount, Is.GreaterThanOrEqualTo(3), id + ": 放大后应复用若干中场簇");
+                    Assert.That(b.MidfieldClusterCount, Is.Zero, id + ": ×1 基准没有中场簇可复用");
+                    Assert.That(s.MidfieldDressingCount, Is.GreaterThan(0), id + ": 中场簇旁应摆放本世界散件");
 
                     // 没有截断上限:按面积/周长推导的数量在 ×5 时应跟着放大(面积 ×25、周长 ×5)。
                     Assert.That(s.KnifeStrokeCount, Is.GreaterThanOrEqualTo(b.KnifeStrokeCount * 20),

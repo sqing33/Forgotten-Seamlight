@@ -66,6 +66,32 @@ namespace Shards.Tests
         public IEnumerator Bay_OverShoulderAtWall() => Compare("ink.ots.combat.bay", ViewModeId.OverTheShoulder,
             new Vector3(-4.8f, 0, -13.8f));
 
+        [UnityTest]
+        public IEnumerator Bay_OverShoulderPullsInAtSouthWall()
+        {
+            RenderProbe.RequireGraphics();
+            Camera.aspect = RenderProbe.Width / (float)RenderProbe.Height;
+            GameInput.SetMode(InputMode.Gameplay);
+            Bootstrap.Rendering.Style.ApplyEnvironment(Camera);
+            using var room = Build("ink.ots.combat.bay");
+            var factor = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            // 站在缩放后南墙内沿 2 米处面向房间：理想越肩机位会落到墙外，镜头装置必须被南墙挡住并拉近。
+            var position = new Vector3(-4.8f * factor, 0f, -room.Bounds.extents.z + 2f);
+            var spawn = room.EnemySpawns[0].Position;
+            var yaw = Quaternion.LookRotation(spawn - position).eulerAngles.y;
+            SpawnPlayer(Views, position, yaw);
+            Views.Enter(room.ViewMode, room.CreateViewContext(Player));
+            Views.SetLook(yaw, 15f);
+            yield return WaitUntilGrounded();
+            yield return WaitFrames(CameraSettleFrames);
+            var rig = (OverShoulderRig)Views.Rig;
+            var wall = room.Root.Find(RoomBuilder.PerimeterName + "/South").GetComponent<Collider>();
+            Assert.That(rig.IdealCameraPosition().z, Is.LessThan(wall.bounds.max.z));
+            Assert.That(rig.Follow.CurrentObstacle, Is.SameAs(wall));
+            Assert.That(Camera.transform.position.z, Is.GreaterThan(wall.bounds.max.z));
+            Views.Exit();
+        }
+
         private IEnumerator Compare(string id, ViewModeId mode, Vector3 position)
         {
             RenderProbe.RequireGraphics();
@@ -77,6 +103,19 @@ namespace Shards.Tests
             using var room = Build(id);
             Assert.That(room.ViewMode, Is.EqualTo(mode));
             Assert.That(room.World, Is.EqualTo("world.ink"));
+            var factor = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            if (id == "ink.ots.combat.bay")
+            {
+                // 砚湾：站在放大后的浅滩南侧，保持与原模板相同的角色尺度相对位置（浅滩中心 + 原始偏移），
+                // 墨影起手的预警线仍横跨浅滩；贴墙镜头行为另由 Bay_OverShoulderPullsInAtSouthWall 验证。
+                var bankCenter = new Vector3(-3f * factor, 0f, -8f * factor);
+                position = bankCenter + new Vector3(-1.8f, position.y, -5.8f);
+            }
+            else
+            {
+                // 低岸：站在缩放后的浅滩南侧，横向错开 14 米，保留偏离世界 Z 轴的斜向起手。
+                position = new Vector3(-14f, position.y, -6f * factor - 4f);
+            }
             var spawn = room.EnemySpawns[0].Position;
             var yaw = Quaternion.LookRotation(spawn - position).eulerAngles.y;
             SpawnPlayer(Views, position, yaw);
@@ -91,7 +130,9 @@ namespace Shards.Tests
             {
                 var shadow = Bootstrap.Enemies.Spawn(Shadow, spawn);
                 Assert.That(shadow.Navigator.UsesNavMesh, Is.True);
-                for (var i = 0; i < 360 && shadow.CurrentWarning == null; i++) yield return null;
+                // 放大后墨影从更远的刷怪点接近，等待预算按房间比例换算。
+                var warningDeadline = Time.time + 15f * Mathf.Max(1f, room.ScaleFactor);
+                while (shadow.CurrentWarning == null && Time.time < warningDeadline) yield return null;
                 var warning = shadow.CurrentWarning;
                 Assert.That(warning, Is.Not.Null, "墨影必须从本房刷怪点接近并实际起手");
                 Assert.That(warning.Shape, Is.EqualTo(EnemyWarningShape.Line));
@@ -107,14 +148,6 @@ namespace Shards.Tests
                 Assert.That(bank.bounds.max.y, Is.LessThan(room.FloorHeight + ReadabilityKit.GroundLift));
                 if (mode == ViewModeId.FirstPerson)
                     Assert.That(Vector3.Distance(Camera.transform.position, Player.EyePosition), Is.LessThan(0.001f));
-                else
-                {
-                    var rig = (OverShoulderRig)Views.Rig;
-                    var wall = room.Root.Find(RoomBuilder.PerimeterName + "/South").GetComponent<Collider>();
-                    Assert.That(rig.IdealCameraPosition().z, Is.LessThan(wall.bounds.max.z));
-                    Assert.That(rig.Follow.CurrentObstacle, Is.SameAs(wall));
-                    Assert.That(Camera.transform.position.z, Is.GreaterThan(wall.bounds.max.z));
-                }
 
                 // 只推进装饰的墨势消退，真实起手和两条边界须保持可见。
                 var target = CreateEnemyUnit();
@@ -207,11 +240,14 @@ namespace Shards.Tests
                 var point = Vector3.Lerp(points[segment], points[segment + 1], t - segment);
                 var v = on.Camera.WorldToViewportPoint(point);
                 if (v.z <= on.Camera.nearClipPlane || v.x <= 0 || v.x >= 1 || v.y <= 0 || v.y >= 1) continue;
+                // 浅滩网格随房间 ×5：以浅滩包围盒中心为基准、按同样相对比例取经过浅滩中心的一段。
+                var onBank = Mathf.Abs(point.z - bank.center.z) < bank.size.z * 0.3f
+                    && Mathf.Abs(point.x - bank.center.x) < bank.size.x * 0.25f;
                 var p = on.PixelOf(point);
                 var color = on.At(p.x, p.y);
                 if (RenderProbe.MaxChannelDifference(color, off.At(p.x, p.y)) < 40) continue;
                 if (!RenderProbe.Near(color, palette.Core, 75) && !RenderProbe.Near(color, palette.Fill, 75)) continue;
-                if (visible.Add(p) && Mathf.Abs(point.z - bank.center.z) < 0.35f && Mathf.Abs(point.x - bank.center.x) < 3f)
+                if (visible.Add(p) && onBank)
                     crossing++;
             }
             Debug.Log($"[Ink] {label} visible={visible.Count} bank={crossing}");

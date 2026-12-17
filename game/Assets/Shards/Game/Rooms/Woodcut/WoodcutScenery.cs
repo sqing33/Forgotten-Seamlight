@@ -68,6 +68,12 @@ namespace Shards.Game.Rooms
         /// <summary>两处涉水浅滩上的踏石数量(按放大后的河宽足额生成,不设上限)。</summary>
         public int SteppingStoneCount { get; private set; }
 
+        /// <summary>复用的核心层中场掩体簇数量(×1 基准没有中场簇,为 0)。</summary>
+        public int MidfieldClusterCount { get; private set; }
+
+        /// <summary>沿中场簇中心摆放的装饰件数量。</summary>
+        public int MidfieldDressingCount { get; private set; }
+
         public WoodcutScenery(Room room, RoomLayout layout, Texture grain)
         {
             _room = room ?? throw new ArgumentNullException(nameof(room));
@@ -142,6 +148,7 @@ namespace Shards.Game.Rooms
             }
 
             PlaceInteriorProps(halfX, halfZ, area);
+            PlaceMidfieldDressing(halfX, halfZ);
         }
 
         // ---- 朱红印:敌人落点 + 清房奖励点 ----
@@ -195,7 +202,7 @@ namespace Shards.Game.Rooms
         private void PlaceGroundStrokes(float halfX, float halfZ, float area)
         {
             var ink = Flat("ink", InkColor);
-            var count = Mathf.Max(12, Mathf.RoundToInt(area / 20f));
+            var count = Mathf.Max(12, RoomScaleDensity.FromArea(1f / 20f, new Vector2(halfX * 2f, halfZ * 2f)));
             for (var i = 0; i < count; i++)
             {
                 var p = RandomInside(halfX, halfZ, 1.2f);
@@ -212,7 +219,7 @@ namespace Shards.Game.Rooms
         {
             var ink = Flat("ink", InkColor);
             // 草丛只是一丛一丛的点缀,不能铺满场地:密度取每 35 平方米一丛,叶宽与株高保持人眼尺度。
-            var count = Mathf.Max(8, Mathf.RoundToInt(area / 35f));
+            var count = Mathf.Max(8, RoomScaleDensity.FromArea(1f / 35f, new Vector2(halfX * 2f, halfZ * 2f)));
             for (var i = 0; i < count; i++)
             {
                 var p = RandomInside(halfX, halfZ, 1.2f);
@@ -242,7 +249,7 @@ namespace Shards.Game.Rooms
         {
             var ink = Flat("ink", InkColor);
 
-            var trees = Mathf.Max(8, Mathf.RoundToInt(perimeter / 9f));
+            var trees = ScaledPerimeterCount(perimeter, 9f, 8);
             for (var i = 0; i < trees; i++)
             {
                 var t = (i + NextRange(0.15f, 0.85f)) / trees * 4f;
@@ -252,7 +259,7 @@ namespace Shards.Game.Rooms
                 GeneratedCount++;
             }
 
-            var bushes = Mathf.Max(6, Mathf.RoundToInt(perimeter / 7f));
+            var bushes = ScaledPerimeterCount(perimeter, 7f, 6);
             for (var i = 0; i < bushes; i++)
             {
                 var t = (i + NextRange(0.1f, 0.9f)) / bushes * 4f;
@@ -290,8 +297,7 @@ namespace Shards.Game.Rooms
             var channelWidth = Mathf.Max(right - left, 1f);
 
             // 波纹:按放大后的河道面积生成,留白水面上刻短折线。
-            var channelArea = channelWidth * (halfZ * 2f);
-            var waves = Mathf.Max(12, Mathf.RoundToInt(channelArea / 22f));
+            var waves = Mathf.Max(12, RoomScaleDensity.FromArea(1f / 22f, new Vector2(channelWidth, halfZ * 2f)));
             for (var i = 0; i < waves; i++)
             {
                 var z = NextRange(-halfZ + 1.2f * _scale, halfZ - 1.2f * _scale);
@@ -324,7 +330,7 @@ namespace Shards.Game.Rooms
             }
 
             // 河岸芦苇:沿两岸按放大后的河长生成,浅滩口留空。
-            var reedsPerSide = Mathf.Max(4, Mathf.RoundToInt(halfZ * 2f / 4.2f));
+            var reedsPerSide = ScaledPerimeterCount(halfZ * 2f, 4.2f, 4);
             for (var side = 0; side < 2; side++)
             {
                 var edgeX = side == 0 ? left + 0.5f * _scale : right - 0.5f * _scale;
@@ -339,7 +345,7 @@ namespace Shards.Game.Rooms
             }
 
             // 院外石脊:沿周长摆墨黑石块剪影。
-            var boulders = Mathf.Max(6, Mathf.RoundToInt(perimeter / 11f));
+            var boulders = ScaledPerimeterCount(perimeter, 11f, 6);
             for (var i = 0; i < boulders; i++)
             {
                 var t = (i + NextRange(0.15f, 0.85f)) / boulders * 4f;
@@ -454,7 +460,7 @@ namespace Shards.Game.Rooms
             }
 
             // 院外剪影:谷仓筒与草垛沿周长交替。
-            var silhouettes = Mathf.Max(5, Mathf.RoundToInt(perimeter / 22f));
+            var silhouettes = ScaledPerimeterCount(perimeter, 22f, 5);
             for (var i = 0; i < silhouettes; i++)
             {
                 var t = (i + NextRange(0.2f, 0.8f)) / silhouettes * 4f;
@@ -542,7 +548,7 @@ namespace Shards.Game.Rooms
         private void PlaceInteriorProps(float halfX, float halfZ, float area)
         {
             var ink = Flat("ink", InkColor);
-            var count = Mathf.Max(3, Mathf.RoundToInt(area / 420f));
+            var count = Mathf.Max(3, RoomScaleDensity.FromArea(1f / 420f, new Vector2(halfX * 2f, halfZ * 2f)));
             if (RoomTheme == Theme.Creek)
             {
                 var (left, right) = CreekChannel(halfX, halfZ);
@@ -567,6 +573,42 @@ namespace Shards.Game.Rooms
                 DrawInteriorProp(new Vector3(p.x, 0f, p.y), ink, i);
                 InteriorPropCount++;
                 GeneratedCount++;
+            }
+        }
+
+        // ---- 复用核心层的中场掩体簇:在簇旁空地补本世界的散件,放大后中场不再只是空地面 ----
+
+        private void PlaceMidfieldDressing(float halfX, float halfZ)
+        {
+            if (_layout == null) return;
+            var ink = Flat("ink", InkColor);
+            var offsets = new[]
+            {
+                new Vector2(2.9f, 0f), new Vector2(-2.9f, 0f),
+                new Vector2(0f, 2.9f), new Vector2(0f, -2.9f),
+            };
+            var index = 0;
+            foreach (var cluster in _layout.MidfieldClusters)
+            {
+                MidfieldClusterCount++;
+                foreach (var offset in offsets)
+                {
+                    var point = cluster + offset;
+                    if (Mathf.Abs(point.x) > halfX - 1f || Mathf.Abs(point.y) > halfZ - 1f) continue;
+                    if (RoomGeometry.SupportHeight(_layout, point, 0f) > 0.02f) continue;
+                    if (NearSeal(point.x, point.y, 1.6f)) continue;
+                    var blocked = false;
+                    foreach (var box in _layout.Cover)
+                        if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < 1.2f) { blocked = true; break; }
+                    if (blocked) continue;
+                    foreach (var box in _layout.Walls)
+                        if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < 1.2f) { blocked = true; break; }
+                    if (blocked) continue;
+                    DrawInteriorProp(new Vector3(point.x, 0f, point.y), ink, index++);
+                    InteriorPropCount++;
+                    MidfieldDressingCount++;
+                    GeneratedCount++;
+                }
             }
         }
 
@@ -619,6 +661,14 @@ namespace Shards.Game.Rooms
         }
 
         // ---- 工具 ----
+
+        /// <summary>按放大后的周长推算件数:先折回 ×1 基准件数,再用核心层无上限的 PerimeterCount 放大。</summary>
+        private int ScaledPerimeterCount(float scaledSpan, float spacing, int minimum)
+        {
+            var baseSpan = scaledSpan / Mathf.Max(_scale, 1f);
+            var baseCount = Mathf.Max(minimum, Mathf.RoundToInt(baseSpan / spacing));
+            return Mathf.Max(minimum, RoomScaleDensity.PerimeterCount(baseCount, _scale));
+        }
 
         private static int SeedOf(string templateId)
         {
