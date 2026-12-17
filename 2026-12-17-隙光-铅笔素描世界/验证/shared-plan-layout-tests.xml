@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 16:26:22Z" end-time="2026-12-17 16:26:28Z" duration="6.6176523">
+  <test-suite type="TestSuite" id="1745" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="622" result="Passed" start-time="2026-12-17 16:26:22Z" end-time="2026-12-17 16:26:28Z" duration="6.617652" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1746" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="622" result="Passed" start-time="2026-12-17 16:26:22Z" end-time="2026-12-17 16:26:28Z" duration="6.607495" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25244" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2485" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="622" result="Passed" start-time="2026-12-17 16:26:22Z" end-time="2026-12-17 16:26:28Z" duration="6.598760" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2486" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="622" result="Passed" start-time="2026-12-17 16:26:22Z" end-time="2026-12-17 16:26:28Z" duration="6.596757" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2141" name="PlanLayoutTests" fullname="Shards.Tests.PlanLayoutTests" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 16:26:22Z" end-time="2026-12-17 16:26:28Z" duration="6.588455" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2145" name="AllRegisteredPlansHaveLayouts" fullname="Shards.Tests.PlanLayoutTests.AllRegisteredPlansHaveLayouts" methodname="AllRegisteredPlansHaveLayouts" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="966809208" result="Passed" start-time="2026-12-17 16:26:22Z" end-time="2026-12-17 16:26:25Z" duration="2.898768" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2143" name="BindCrossing_RegistersGlassRooms_FromPackageRoot" fullname="Shards.Tests.PlanLayoutTests.BindCrossing_RegistersGlassRooms_FromPackageRoot" methodname="BindCrossing_RegistersGlassRooms_FromPackageRoot" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="841687671" result="Passed" start-time="2026-12-17 16:26:25Z" end-time="2026-12-17 16:26:25Z" duration="0.791005" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2144" name="CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone" fullname="Shards.Tests.PlanLayoutTests.CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone" methodname="CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="1526544358" result="Passed" start-time="2026-12-17 16:26:25Z" end-time="2026-12-17 16:26:26Z" duration="0.870605" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2146" name="MissingDuplicateWrongModeOrWrongFunctionRejectsStartup" fullname="Shards.Tests.PlanLayoutTests.MissingDuplicateWrongModeOrWrongFunctionRejectsStartup" methodname="MissingDuplicateWrongModeOrWrongFunctionRejectsStartup" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="1292855603" result="Passed" start-time="2026-12-17 16:26:26Z" end-time="2026-12-17 16:26:27Z" duration="0.805291" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2142" name="MissingGlassEntries_KeepsBaselineCrossingComposition" fullname="Shards.Tests.PlanLayoutTests.MissingGlassEntries_KeepsBaselineCrossingComposition" methodname="MissingGlassEntries_KeepsBaselineCrossingComposition" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="1042909315" result="Passed" start-time="2026-12-17 16:26:27Z" end-time="2026-12-17 16:26:28Z" duration="1.213019" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

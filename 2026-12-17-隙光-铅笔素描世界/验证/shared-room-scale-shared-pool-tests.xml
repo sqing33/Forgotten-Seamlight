@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 16:26:54Z" end-time="2026-12-17 16:26:57Z" duration="2.8754526">
+  <test-suite type="TestSuite" id="1745" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="622" result="Passed" start-time="2026-12-17 16:26:54Z" end-time="2026-12-17 16:26:57Z" duration="2.875453" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1746" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="622" result="Passed" start-time="2026-12-17 16:26:54Z" end-time="2026-12-17 16:26:57Z" duration="2.868072" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31616" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2485" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="622" result="Passed" start-time="2026-12-17 16:26:54Z" end-time="2026-12-17 16:26:57Z" duration="2.856787" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2486" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="622" result="Passed" start-time="2026-12-17 16:26:54Z" end-time="2026-12-17 16:26:57Z" duration="2.854012" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2267" name="RoomScalePrototypeTests" fullname="Shards.Tests.RoomScalePrototypeTests" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-17 16:26:54Z" end-time="2026-12-17 16:26:57Z" duration="2.845042" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2272" name="ScaledRooms_SharedPool_BuildAndPassNavigationValidation_ForEveryTemplate" fullname="Shards.Tests.RoomScalePrototypeTests.ScaledRooms_SharedPool_BuildAndPassNavigationValidation_ForEveryTemplate" methodname="ScaledRooms_SharedPool_BuildAndPassNavigationValidation_ForEveryTemplate" classname="Shards.Tests.RoomScalePrototypeTests" runstate="Runnable" seed="468781507" result="Passed" start-time="2026-12-17 16:26:54Z" end-time="2026-12-17 16:26:57Z" duration="2.835809" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][RoomScale][Nav] template=pastoral.ots.start.meadow world=world.pastoral bounds=110x100 issues=0 total_ms=61.4
+[Shards][RoomScale][Nav] template=pastoral.ots.combat.orchard world=world.pastoral bounds=180x140 issues=0 total_ms=50.3
+[Shards][RoomScale][Nav] template=pastoral.ots.combat.terrace world=world.pastoral bounds=200x130 issues=0 total_ms=54.3
+[Shards][RoomScale][Nav] template=pastoral.fp.combat.lanes world=world.pastoral bounds=150x170 issues=0 total_ms=55.7
+[Shards][RoomScale][Nav] template=pastoral.fp.combat.courtyard world=world.pastoral bounds=160x160 issues=0 total_ms=42.0
+[Shards][RoomScale][Nav] template=pastoral.td2d.combat.hedges world=world.pastoral bounds=150x90 issues=0 total_ms=48.9
+[Shards][RoomScale][Nav] template=pastoral.td2d.combat.pillars world=world.pastoral bounds=200x130 issues=0 total_ms=52.5
+[Shards][RoomScale][Nav] template=pastoral.ots.rest.well world=world.pastoral bounds=120x100 issues=0 total_ms=29.0
+[Shards][RoomScale][Nav] template=pastoral.ots.boss.threshing-floor world=world.pastoral bounds=240x220 issues=0 total_ms=60.3
+[Shards][RoomScale][Nav] template=papercut.ots.combat.foldgate world=world.papercut bounds=180x150 issues=0 total_ms=13.8
+[Shards][RoomScale][Nav] template=papercut.ots.combat.kitemarsh world=world.papercut bounds=190x160 issues=0 total_ms=13.9
+[Shards][RoomScale][Nav] template=papercut.td2d.combat.scissors world=world.papercut bounds=160x100 issues=0 total_ms=9.8
+[Shards][RoomScale][Nav] template=papercut.td2d.combat.kitefield world=world.papercut bounds=210x140 issues=0 total_ms=11.5
+[Shards][RoomScale][Nav] template=pixel.td2d.combat.bitworks world=world.pixel bounds=150x90 issues=0 total_ms=8.1
+[Shards][RoomScale][Nav] template=pixel.td2d.combat.spires world=world.pixel bounds=120x120 issues=0 total_ms=8.6
+[Shards][RoomScale][Nav] template=pixel.td2d.rest.recharge world=world.pixel bounds=90x70 issues=0 total_ms=6.2
+[Shards][RoomScale][Nav] template=cyberpunk.ots.combat.neon-market world=world.cyberpunk bounds=190x150 issues=0 total_ms=13.2
+[Shards][RoomScale][Nav] template=cyberpunk.ots.combat.data-vault world=world.cyberpunk bounds=170x170 issues=0 total_ms=12.6
+[Shards][RoomScale][Nav] template=cyberpunk.fp.combat.rain-alley world=world.cyberpunk bounds=130x200 issues=0 total_ms=11.7
+[Shards][RoomScale][Nav] template=cyberpunk.fp.combat.megastore world=world.cyberpunk bounds=180x140 issues=0 total_ms=11.7
+[Shards][RoomScale][Nav] template=ukiyo.ots.combat.reefshore world=world.ukiyo bounds=180x150 issues=0 total_ms=13.3
+[Shards][RoomScale][Nav] template=ukiyo.ots.combat.tideterminate world=world.ukiyo bounds=200x160 issues=0 total_ms=14.1
+[Shards][RoomScale][Nav] template=ukiyo.ots.combat.harbor world=world.ukiyo bounds=170x170 issues=0 total_ms=12.5
+[Shards][RoomScale][Nav] template=ukiyo.ots.rest.teahouse world=world.ukiyo bounds=110x100 issues=0 total_ms=10.3
+[Shards][RoomScale][Nav] template=comic.ots.combat.newsstand world=world.comic bounds=150x140 issues=0 total_ms=11.1
+[Shards][RoomScale][Nav] template=comic.ots.combat.rooftop world=world.comic bounds=160x150 issues=0 total_ms=16.0
+[Shards][RoomScale][Nav] template=comic.fp.combat.grandstreet world=world.comic bounds=150x170 issues=0 total_ms=12.3
+[Shards][RoomScale][Nav] template=comic.fp.combat.printworks world=world.comic bounds=150x150 issues=0 total_ms=12.1
+[Shards][RoomScale][Nav] template=comic.td2d.combat.panels world=world.comic bounds=150x90 issues=0 total_ms=7.8
+[Shards][RoomScale][Nav] template=comic.td2d.combat.halftone world=world.comic bounds=160x100 issues=0 total_ms=10.1
+[Shards][RoomScale][Nav] template=comic.ots.rest.darkroom world=world.comic bounds=100x90 issues=0 total_ms=8.9
+[Shards][RoomScale][Nav] template=clay.ots.combat.kiln world=world.clay bounds=150x140 issues=0 total_ms=54.0
+[Shards][RoomScale][Nav] template=clay.ots.combat.press world=world.clay bounds=150x140 issues=0 total_ms=42.1
+[Shards][RoomScale][Nav] template=clay.fp.combat.workshop world=world.clay bounds=130x130 issues=0 total_ms=40.4
+[Shards][RoomScale][Nav] template=clay.fp.combat.shelf world=world.clay bounds=130x140 issues=0 total_ms=39.9
+[Shards][RoomScale][Nav] template=clay.ots.rest.soften world=world.clay bounds=120x90 issues=0 total_ms=25.6
+[Shards][RoomScale][Nav] template=dunhuang.ots.start.gate-hall world=world.dunhuang bounds=150x120 issues=0 total_ms=9.4
+[Shards][RoomScale][Nav] template=dunhuang.ots.rest.niche-hermitage world=world.dunhuang bounds=140x120 issues=0 total_ms=9.0
+[Shards][RoomScale][Nav] template=dunhuang.ots.combat.niche-court world=world.dunhuang bounds=190x160 issues=0 total_ms=17.1
+[Shards][RoomScale][Nav] template=dunhuang.ots.combat.ribbon-corridor world=world.dunhuang bounds=210x130 issues=0 total_ms=13.4
+[Shards][RoomScale][Nav] template=dunhuang.ots.combat.cloud-terrace world=world.dunhuang bounds=180x150 issues=0 total_ms=12.3
+[Shards][RoomScale][Nav] template=sketch.ots.combat.classroom world=world.sketch bounds=230x90 issues=0 total_ms=10.7
+[Shards][RoomScale][Nav] template=sketch.ots.combat.rooftop world=world.sketch bounds=180x150 issues=0 total_ms=13.1
+[Shards][RoomScale][Nav] template=sketch.ots.combat.bleachers world=world.sketch bounds=220x170 issues=0 total_ms=19.9
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

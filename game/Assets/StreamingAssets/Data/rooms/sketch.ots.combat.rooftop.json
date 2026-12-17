@@ -1,0 +1,301 @@
+{
+  "id": "sketch.ots.combat.rooftop",
+  "description": "天台:西北角是带南侧坡道的水箱高台,场中横竖两条通风管与空调机组作掩体,东北是 0.9 米机座,西南是楼梯间。",
+  "world": "world.sketch",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": {
+    "size": [
+      36,
+      30
+    ],
+    "wallHeight": 6
+  },
+  "walls": [
+    {
+      "center": [
+        -10,
+        -11
+      ],
+      "size": [
+        8,
+        4
+      ],
+      "height": 4
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        0.5,
+        8
+      ],
+      "size": [
+        9,
+        1.6
+      ],
+      "height": 1.8
+    },
+    {
+      "center": [
+        9,
+        -3
+      ],
+      "size": [
+        1.6,
+        10
+      ],
+      "height": 1.8
+    },
+    {
+      "center": [
+        -15,
+        -4
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        -15,
+        2
+      ],
+      "size": [
+        2,
+        3
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        2,
+        -8
+      ],
+      "size": [
+        2.5,
+        2.5
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -4,
+        -4
+      ],
+      "size": [
+        1.8,
+        1.8
+      ],
+      "height": 1.2
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        -9,
+        7
+      ],
+      "size": [
+        8,
+        8
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        12,
+        9
+      ],
+      "size": [
+        6,
+        6
+      ],
+      "height": 0.9
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        -9,
+        0.5
+      ],
+      "size": [
+        3.2,
+        5
+      ],
+      "rise": 2.6,
+      "yaw": 0
+    },
+    {
+      "center": [
+        7.75,
+        9
+      ],
+      "size": [
+        3,
+        2.5
+      ],
+      "rise": 0.9,
+      "yaw": 90
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      2,
+      0,
+      -13.2
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        -14,
+        0,
+        7
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        2
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -4,
+        0,
+        -7
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        14,
+        0,
+        -12
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        14,
+        0,
+        3
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        12
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        5,
+        0,
+        -4
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -15,
+        0,
+        10
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -11,
+        2.6,
+        7
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -7,
+        2.6,
+        9
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        12,
+        0.9,
+        9
+      ],
+      "tags": [
+        "elevated"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        2,
+        -15
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        18,
+        6
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        18,
+        -6
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        -12,
+        15
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    0,
+    0,
+    0
+  ]
+}
