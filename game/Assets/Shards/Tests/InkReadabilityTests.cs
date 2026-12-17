@@ -58,13 +58,25 @@ namespace Shards.Tests
             }
         }
 
-        [UnityTest]
-        public IEnumerator Ferry_FirstPersonLowBank() => Compare("ink.fp.combat.ferry", ViewModeId.FirstPerson,
-            new Vector3(-2.5f, 0, -10f));
+        // 浅滩中心按模板原始相对位置（原场地半宽/半深的比例）计算，×1 与 ×5 都落在同一相对位置。
+        private static Vector3 BankCenter(Room room, string id)
+        {
+            var half = room.Bounds.extents;
+            return id switch
+            {
+                "ink.ots.combat.bay" => new Vector3(-3f / 16f * half.x, 0f, -8f / 15f * half.z),
+                "ink.ots.combat.bridge" => new Vector3(0f, 0f, -5f / 15f * half.z),
+                "ink.fp.combat.gallery" => new Vector3(0f, 0f, -11f / 19f * half.z),
+                "ink.fp.combat.ferry" => new Vector3(0f, 0f, -6f / 17f * half.z),
+                _ => Vector3.zero,
+            };
+        }
 
         [UnityTest]
-        public IEnumerator Bay_OverShoulderAtWall() => Compare("ink.ots.combat.bay", ViewModeId.OverTheShoulder,
-            new Vector3(-4.8f, 0, -13.8f));
+        public IEnumerator Ferry_FirstPersonLowBank() => Compare("ink.fp.combat.ferry", ViewModeId.FirstPerson);
+
+        [UnityTest]
+        public IEnumerator Bay_OverShoulderAtWall() => Compare("ink.ots.combat.bay", ViewModeId.OverTheShoulder);
 
         [UnityTest]
         public IEnumerator Bay_OverShoulderPullsInAtSouthWall()
@@ -74,9 +86,8 @@ namespace Shards.Tests
             GameInput.SetMode(InputMode.Gameplay);
             Bootstrap.Rendering.Style.ApplyEnvironment(Camera);
             using var room = Build("ink.ots.combat.bay");
-            var factor = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
-            // 站在缩放后南墙内沿 2 米处面向房间：理想越肩机位会落到墙外，镜头装置必须被南墙挡住并拉近。
-            var position = new Vector3(-4.8f * factor, 0f, -room.Bounds.extents.z + 2f);
+            // 站在缩放后南墙内沿 2 米处（横向 -4.8/16 场地半宽）面向房间：理想越肩机位会落到墙外，镜头装置必须被南墙挡住并拉近。
+            var position = new Vector3(-0.3f * room.Bounds.extents.x, 0f, -room.Bounds.extents.z + 2f);
             var spawn = room.EnemySpawns[0].Position;
             var yaw = Quaternion.LookRotation(spawn - position).eulerAngles.y;
             SpawnPlayer(Views, position, yaw);
@@ -92,7 +103,7 @@ namespace Shards.Tests
             Views.Exit();
         }
 
-        private IEnumerator Compare(string id, ViewModeId mode, Vector3 position)
+        private IEnumerator Compare(string id, ViewModeId mode)
         {
             RenderProbe.RequireGraphics();
             Camera.aspect = RenderProbe.Width / (float)RenderProbe.Height;
@@ -103,19 +114,14 @@ namespace Shards.Tests
             using var room = Build(id);
             Assert.That(room.ViewMode, Is.EqualTo(mode));
             Assert.That(room.World, Is.EqualTo("world.ink"));
-            var factor = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
-            if (id == "ink.ots.combat.bay")
-            {
-                // 砚湾：站在放大后的浅滩南侧，保持与原模板相同的角色尺度相对位置（浅滩中心 + 原始偏移），
-                // 墨影起手的预警线仍横跨浅滩；贴墙镜头行为另由 Bay_OverShoulderPullsInAtSouthWall 验证。
-                var bankCenter = new Vector3(-3f * factor, 0f, -8f * factor);
-                position = bankCenter + new Vector3(-1.8f, position.y, -5.8f);
-            }
-            else
-            {
+            // 站位都相对缩放后的浅滩中心按角色尺度偏移，不写死放大的世界坐标；像素采样窗口按浅滩包围盒比例取。
+            var bankCenter = BankCenter(room, id);
+            var position = id == "ink.ots.combat.bay"
+                // 砚湾：站在放大后的浅滩南侧（浅滩中心 + 原始角色尺度偏移），墨影起手的预警线仍横跨浅滩；
+                // 贴墙镜头行为另由 Bay_OverShoulderPullsInAtSouthWall 验证。
+                ? bankCenter + new Vector3(-1.8f, room.FloorHeight, -5.8f)
                 // 低岸：站在缩放后的浅滩南侧，横向错开 14 米，保留偏离世界 Z 轴的斜向起手。
-                position = new Vector3(-14f, position.y, -6f * factor - 4f);
-            }
+                : bankCenter + new Vector3(-14f, room.FloorHeight, -4f);
             var spawn = room.EnemySpawns[0].Position;
             var yaw = Quaternion.LookRotation(spawn - position).eulerAngles.y;
             SpawnPlayer(Views, position, yaw);
@@ -240,7 +246,8 @@ namespace Shards.Tests
                 var point = Vector3.Lerp(points[segment], points[segment + 1], t - segment);
                 var v = on.Camera.WorldToViewportPoint(point);
                 if (v.z <= on.Camera.nearClipPlane || v.x <= 0 || v.x >= 1 || v.y <= 0 || v.y >= 1) continue;
-                // 浅滩网格随房间 ×5：以浅滩包围盒中心为基准、按同样相对比例取经过浅滩中心的一段。
+                // 浅滩网格随房间 ×5：以浅滩包围盒中心为基准、按同样相对比例取经过浅滩中心的一段（不写死世界坐标窗口）。
+                // 像素下限是 1080p 下预警线的可读性阈值，房间放大不缩小屏幕上的预警线，因此保持原值。
                 var onBank = Mathf.Abs(point.z - bank.center.z) < bank.size.z * 0.3f
                     && Mathf.Abs(point.x - bank.center.x) < bank.size.x * 0.25f;
                 var p = on.PixelOf(point);

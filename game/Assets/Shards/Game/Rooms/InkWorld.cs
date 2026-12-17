@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Shards.Core.Combat;
 using Shards.Core.Events;
 using Shards.Core.Stats;
@@ -26,12 +27,41 @@ namespace Shards.Game.Rooms
         {
             _player = boot.Combat.Player.Unit;
             _bus = boot.Combat.Bus;
-            _scenery = new InkScenery(room, boot.Rendering.PaperNoise, Limit);
+            _scenery = new InkScenery(room, boot.Rendering.PaperNoise, Limit, MidfieldClusters(boot, room));
             _bus.Subscribe<DamageStageEvent>(ApplyInk, this);
             _bus.Subscribe<AfterHitEvent>(OnHit, this);
         }
 
         public int Stacks { get; private set; }
+
+        /// <summary>按面积生成的地面墨渍件数；×5 房间由 RoomScaleDensity.AreaCount 换算，不设上限。</summary>
+        public int WashCount => _scenery.WashCount;
+
+        /// <summary>按周长生成的沿岸墨痕件数；×5 房间由 RoomScaleDensity.PerimeterCount 换算。</summary>
+        public int ShoreInkCount => _scenery.ShoreInkCount;
+
+        /// <summary>复用核心层中场掩体簇中心铺下的墨渍件数（未放大房间为 0）。</summary>
+        public int MidfieldWashCount => _scenery.MidfieldWashCount;
+
+        public IReadOnlyList<Vector3> WashCenters => _scenery.WashCenters;
+
+        public IReadOnlyList<Vector3> ShoreCenters => _scenery.ShoreCenters;
+
+        /// <summary>只对缩放后的水墨战斗房复用核心层中场簇；其他房间或模板不可解析时返回空。</summary>
+        private static IReadOnlyList<Vector2> MidfieldClusters(GameBootstrap boot, Room room)
+        {
+            if (room == null || room.ScaleFactor <= 1.01f || room.World != "world.ink") return null;
+            try
+            {
+                IRoomTemplate template = boot != null && boot.RoomTemplates != null ? boot.RoomTemplates.Find(room.TemplateId) : null;
+                template ??= CrossingLayouts.Resolve(room.TemplateId);
+                return (template as LayoutRoomTemplate)?.Layout?.MidfieldClusters;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
 
         public void Tick(float dt)
         {

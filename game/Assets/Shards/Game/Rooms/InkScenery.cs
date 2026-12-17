@@ -14,12 +14,29 @@ namespace Shards.Game.Rooms
         /// <summary>原尺寸模板里“大方砚”掩体的最小水平边长（米，角色尺度）。</summary>
         public const float InkwellMinWidth = 4f;
 
+        /// <summary>地面宣纸洗色的世界空间尺度（米 / 次噪声平铺，角色尺度）；水彩着色器按世界空间取样，不随房间放大而改。</summary>
+        public const float GroundWashMeters = 9f;
+
+        /// <summary>原尺寸房间里的地面墨渍基准数量（按面积 ×scale² 换算）。</summary>
+        public const int BaseWashPatches = 7;
+
+        /// <summary>原尺寸房间里的沿岸墨痕基准数量（按周长 ×scale 换算）。</summary>
+        public const int BaseShoreInk = 6;
+
         /// <summary>这块掩体是否走大方砚/墨池装饰分支；缩放后的掩体要用同一角色尺度阈值判断。</summary>
         public static bool UsesInkwell(float width, float roomScale)
         {
             var factor = roomScale > 0f ? roomScale : 1f;
             return width >= InkwellMinWidth * factor;
         }
+
+        /// <summary>地面墨渍按面积生成（×5 房间为 7×25=175 处），不设数量上限。</summary>
+        public static int WashPatchCount(float roomScale) =>
+            RoomScaleDensity.AreaCount(BaseWashPatches, roomScale);
+
+        /// <summary>沿岸墨痕按周长生成（×5 房间为 6×5=30 处），不设数量上限。</summary>
+        public static int ShoreInkCount(float roomScale) =>
+            RoomScaleDensity.PerimeterCount(BaseShoreInk, roomScale);
     }
 
     /// <summary>样房的宣纸、层峦和朱印。仅接管房间几何,战斗提示、门和角色不参与染色。</summary>
@@ -39,7 +56,14 @@ namespace Shards.Game.Rooms
         private readonly Material _near;
         private readonly MeshRenderer[] _strokes;
 
-        public InkScenery(Room room, Texture grain, int limit)
+        /// <summary>地面墨渍与沿岸墨痕的生成件数（按面积 / 周长换算，供定向用例核对）。</summary>
+        public int WashCount { get; private set; }
+        public int ShoreInkCount { get; private set; }
+        public int MidfieldWashCount { get; private set; }
+        public List<Vector3> WashCenters { get; } = new List<Vector3>();
+        public List<Vector3> ShoreCenters { get; } = new List<Vector3>();
+
+        public InkScenery(Room room, Texture grain, int limit, IReadOnlyList<Vector2> midfieldClusters = null)
         {
             _root.transform.SetParent(room.PropRoot, false);
             _root.transform.position = room.Bounds.center - Vector3.up * room.Bounds.extents.y;
@@ -59,6 +83,8 @@ namespace Shards.Game.Rooms
                     {
                         BaseColor = pigment, WashColor = wash, PaperColor = Paper, PaperGrain = 0.17f,
                         PaperShow = 0.06f, ShadowTint = new Color(0.76f, 0.79f, 0.8f), DistanceWash = 0f,
+                        // 地面纹样按世界空间三向投影取样：9 米一周期在 ×1 与 ×5 房间里都是同一世界尺度，放大后不变粗。
+                        WashScale = InkSceneryRules.GroundWashMeters,
                     };
                     var material = recipe.CreateMaterial(grain);
                     material.name = name;
@@ -79,8 +105,10 @@ namespace Shards.Game.Rooms
                 _near = Wash("Near Ink", Mist, Ink);
                 var brush = Wash("Brush Tip", Ink, Ink);
                 var stamp = Wash("Cinnabar", Seal, Seal);
+                var edge = Wash("Edge Ink", Color.Lerp(Mist, Ink, 0.42f), Color.Lerp(Mist, Ink, 0.55f));
                 var mural = new Mural(room.Bounds.extents, room.ScaleFactor > 0f ? room.ScaleFactor : 1f);
                 DressCrossing(room, mural, path, paper, brush, stamp);
+                DressGroundWash(room, mural, path, edge, midfieldClusters);
                 DressInkKit(room, RoomKit.Wash(_root.transform, _owned));
                 mural.Ridges(0.65f, 0.02f, 7f);
                 AddMesh("Mist Peaks", mural, path);
@@ -140,6 +168,94 @@ namespace Shards.Game.Rooms
                 mural.Slope(toLocal * ramp.localToWorldMatrix);
             mural.Ripples(bank);
             AddMesh("Dry Brush", mural, paper);
+        }
+
+        /// <summary>
+        /// 地面与沿岸的大型水墨布景：墨渍按面积（RoomScaleDensity.AreaCount，不设上限）铺满场地，
+        /// 沿岸墨痕按周长（RoomScaleDensity.PerimeterCount）贴着围墙布置；都低于贴地预警的 3 cm 且不产生碰撞。
+        /// 放大后的战斗房优先复用核心层的中场掩体簇中心各铺一处墨渍，保证簇旁有本世界布景。
+        /// </summary>
+        private void DressGroundWash(Room room, Mural mural, Material path, Material edge, IReadOnlyList<Vector2> midfieldClusters)
+        {
+            var scale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+            var half = room.Bounds.extents;
+            var rootPosition = _root.transform.position;
+            var random = new System.Random(unchecked((int)SeedOf(room.TemplateId)));
+            var targetWashes = InkSceneryRules.WashPatchCount(scale);
+            var washPlaced = 0;
+            var patchIndex = 0;
+            if (midfieldClusters != null && targetWashes > 0)
+            {
+                foreach (var cluster in midfieldClusters)
+                {
+                    if (washPlaced >= targetWashes) break;
+                    var jitter = new Vector2(((float)random.NextDouble() - 0.5f) * 1.2f, ((float)random.NextDouble() - 0.5f) * 1.2f);
+                    var point = cluster + jitter;
+                    if (Mathf.Abs(point.x) > half.x - 2.5f || Mathf.Abs(point.y) > half.z - 2.5f) point = cluster;
+                    var center = new Vector3(point.x, 0f, point.y);
+                    var radius = 1.5f + (float)random.NextDouble() * 0.8f;
+                    mural.WashPatch(center, radius, radius * (0.62f + (float)random.NextDouble() * 0.18f),
+                        (float)random.NextDouble() * 180f, 0.0025f + (patchIndex % 3) * 0.0004f, patchIndex * 0.37f);
+                    WashCenters.Add(rootPosition + center);
+                    washPlaced++;
+                    MidfieldWashCount++;
+                    patchIndex++;
+                }
+            }
+            var margin = 2.5f;
+            var attempts = 0;
+            while (washPlaced < targetWashes && attempts < targetWashes * 30)
+            {
+                attempts++;
+                var center = new Vector3(
+                    ((float)random.NextDouble() * 2f - 1f) * Mathf.Max(1f, half.x - margin),
+                    0f,
+                    ((float)random.NextDouble() * 2f - 1f) * Mathf.Max(1f, half.z - margin));
+                var radius = 0.7f + (float)random.NextDouble() * 1.0f;
+                mural.WashPatch(center, radius, radius * (0.48f + (float)random.NextDouble() * 0.26f),
+                    (float)random.NextDouble() * 180f, 0.0016f + (patchIndex % 3) * 0.0004f, patchIndex * 0.37f);
+                WashCenters.Add(rootPosition + center);
+                washPlaced++;
+                patchIndex++;
+            }
+            WashCount = washPlaced;
+            if (washPlaced > 0) AddMesh("Ink Washes", mural, path);
+
+            // 沿岸墨痕：沿四面围墙内侧等距分布并按周长换算数量，方向与所在墙平行。
+            var shoreCount = InkSceneryRules.ShoreInkCount(scale);
+            for (var i = 0; i < shoreCount; i++)
+            {
+                var side = i % 4;
+                var slot = i / 4;
+                var perSide = (shoreCount - side + 3) / 4;
+                var f = perSide > 0 ? (slot + 0.5f) / perSide : 0.5f;
+                f = Mathf.Clamp01(f + ((float)random.NextDouble() - 0.5f) * 0.25f / Mathf.Max(1, perSide));
+                var inset = 1.4f + (float)random.NextDouble() * 1.0f;
+                var innerX = Mathf.Max(1f, half.x - inset);
+                var innerZ = Mathf.Max(1f, half.z - inset);
+                Vector3 center;
+                float yaw;
+                if (side == 0) { center = new Vector3(Mathf.Lerp(-innerX, innerX, f), 0f, -innerZ); yaw = 0f; }
+                else if (side == 1) { center = new Vector3(Mathf.Lerp(-innerX, innerX, f), 0f, innerZ); yaw = 0f; }
+                else if (side == 2) { center = new Vector3(-innerX, 0f, Mathf.Lerp(-innerZ, innerZ, f)); yaw = 90f; }
+                else { center = new Vector3(innerX, 0f, Mathf.Lerp(-innerZ, innerZ, f)); yaw = 90f; }
+                var length = 1.2f + (float)random.NextDouble() * 0.9f;
+                mural.WashPatch(center, length, 0.34f + (float)random.NextDouble() * 0.18f, yaw,
+                    0.0032f + (i % 2) * 0.0004f, i * 0.61f);
+                ShoreCenters.Add(rootPosition + center);
+            }
+            ShoreInkCount = shoreCount;
+            if (shoreCount > 0) AddMesh("Shore Ink", mural, edge);
+        }
+
+        private static uint SeedOf(string text)
+        {
+            unchecked
+            {
+                var hash = 2166136261u;
+                foreach (var c in text ?? string.Empty) hash = (hash ^ c) * 16777619u;
+                return hash;
+            }
         }
 
         private static void DressInkKit(Room room, RoomKit kit)
@@ -274,6 +390,39 @@ namespace Shards.Game.Rooms
             {
                 _half = half;
                 _scale = scale > 0f ? scale : 1f;
+            }
+
+            /// <summary>地面墨渍 / 沿岸墨痕：不规则椭圆薄染，顶点朝上，低于贴地预警与角色足印的净空。</summary>
+            public void WashPatch(Vector3 center, float radiusX, float radiusZ, float yaw, float y, float phase)
+            {
+                const int segments = 12;
+                var rotation = Quaternion.Euler(0f, yaw, 0f);
+                var hub = _vertices.Count;
+                _vertices.Add(center + Vector3.up * y);
+                for (var i = 0; i < segments; i++)
+                {
+                    var angle = i * 2f * Mathf.PI / segments;
+                    var wobble = 0.82f + 0.18f * Mathf.Sin(angle * 3f + phase);
+                    var local = new Vector3(Mathf.Cos(angle) * radiusX * wobble, 0f, Mathf.Sin(angle) * radiusZ * wobble);
+                    _vertices.Add(center + rotation * local + Vector3.up * y);
+                }
+                for (var i = 0; i < segments; i++)
+                {
+                    UpTriangle(hub, hub + 1 + i, hub + 1 + (i + 1) % segments);
+                }
+            }
+
+            private void UpTriangle(int a, int b, int c)
+            {
+                var normal = Vector3.Cross(_vertices[b] - _vertices[a], _vertices[c] - _vertices[a]);
+                if (normal.y >= 0f)
+                {
+                    _indices.Add(a); _indices.Add(b); _indices.Add(c);
+                }
+                else
+                {
+                    _indices.Add(a); _indices.Add(c); _indices.Add(b);
+                }
             }
 
             // 滩面与留白均低于足印和危险线。两端收尖，横向断纹区别于进攻方向。

@@ -1,0 +1,23 @@
+[Shards][InkJourney] template=ink.fp.boss.pool scale=5 cover=4 clusters=0 spawns=6 outcome=Victory fight_game_seconds=46.93 issues=0
+[Shards][InkJourney] template=ink.ots.combat.bay scale=5 cover=42 clusters=9 spawns=16 entered_room=11 next=room.pastoral.shoulder.b clear_game_seconds=4.43 transition_game_seconds=24.65 issues=0
+[Shards][InkJourney] template=ink.ots.event.inkstall scale=5 cover=4 clusters=0 spawns=0 entered_room=14 next=ink.ots.combat.bay leave_game_seconds=28.50 issues=0
+[Shards][InkScale][Clear] template=ink.fp.boss.pool function=Boss bounds=200x200 enemies=1 waves=1 spawned=1 killed=1 clear_ms=7 complete=True
+[Shards][InkScale][Clear] template=ink.fp.combat.ferry function=Combat bounds=180x170 enemies=24 waves=4 spawned=24 killed=24 clear_ms=16 complete=True
+[Shards][InkScale][Clear] template=ink.fp.combat.gallery function=Combat bounds=140x190 enemies=24 waves=4 spawned=24 killed=24 clear_ms=17 complete=True
+[Shards][InkScale][Clear] template=ink.ots.combat.bay function=Combat bounds=160x150 enemies=24 waves=4 spawned=24 killed=24 clear_ms=17 complete=True
+[Shards][InkScale][Clear] template=ink.ots.combat.bridge function=Combat bounds=180x150 enemies=24 waves=4 spawned=24 killed=24 clear_ms=16 complete=True
+[Shards][InkScale][Room] template=ink.fp.boss.pool world=world.ink view=FirstPerson function=Boss bounds=200x200 cover=4->4 spawns=6->6 clusters=0 doors=2 issues=0
+[Shards][InkScale][Room] template=ink.fp.combat.ferry world=world.ink view=FirstPerson function=Combat bounds=180x170 cover=4->60 spawns=8->16 clusters=15 doors=4 issues=0
+[Shards][InkScale][Room] template=ink.fp.combat.gallery world=world.ink view=FirstPerson function=Combat bounds=140x190 cover=7->55 spawns=8->16 clusters=14 doors=4 issues=0
+[Shards][InkScale][Room] template=ink.ots.combat.bay world=world.ink view=OverTheShoulder function=Combat bounds=160x150 cover=3->42 spawns=8->16 clusters=9 doors=4 issues=0
+[Shards][InkScale][Room] template=ink.ots.combat.bridge world=world.ink view=OverTheShoulder function=Combat bounds=180x150 cover=3->46 spawns=8->16 clusters=13 doors=4 issues=0
+[Shards][InkScale][Room] template=ink.ots.event.inkstall world=world.ink view=OverTheShoulder function=Event bounds=160x120 cover=4->4 spawns=0->0 clusters=0 doors=4 issues=0
+[Shards][InkScale][Room] template=pastoral.td2d.rest.well world=world.pastoral view=TopDown2D function=Rest bounds=120x90 cover=4->4 spawns=0->0 clusters=0 doors=2 issues=0
+[Shards][InkScale][Room] template=pastoral.td2d.shop.market world=world.pastoral view=TopDown2D function=Shop bounds=140x90 cover=4->4 spawns=0->0 clusters=0 doors=3 issues=0
+[Shards][InkScale][Room] template=pastoral.td2d.start.yard world=world.pastoral view=TopDown2D function=Start bounds=140x80 cover=8->8 spawns=0->0 clusters=0 doors=2 issues=0
+[Shards][InkScale][Scenery] template=ink.fp.boss.pool function=Boss scale=5 washes x1=7 x5=175 shore x1=6 x5=30 clusters=0 cluster_wash=0 nearest=10.3m within40=16 wash_verts=2275 shore_verts=390 ground_wash_meters=9
+[Shards][InkScale][Scenery] template=ink.fp.combat.ferry function=Combat scale=5 washes x1=7 x5=175 shore x1=6 x5=30 clusters=15 cluster_wash=15 nearest=8.0m within40=24 wash_verts=2275 shore_verts=390 ground_wash_meters=9
+[Shards][InkScale][Scenery] template=ink.fp.combat.gallery function=Combat scale=5 washes x1=7 x5=175 shore x1=6 x5=30 clusters=14 cluster_wash=14 nearest=2.0m within40=28 wash_verts=2275 shore_verts=390 ground_wash_meters=9
+[Shards][InkScale][Scenery] template=ink.ots.combat.bay function=Combat scale=5 washes x1=7 x5=175 shore x1=6 x5=30 clusters=9 cluster_wash=9 nearest=4.6m within40=18 wash_verts=2275 shore_verts=390 ground_wash_meters=9
+[Shards][InkScale][Scenery] template=ink.ots.combat.bridge function=Combat scale=5 washes x1=7 x5=175 shore x1=6 x5=30 clusters=13 cluster_wash=13 nearest=2.8m within40=41 wash_verts=2275 shore_verts=390 ground_wash_meters=9
+[Shards][InkScale][Scenery] template=ink.ots.event.inkstall function=Event scale=5 washes x1=7 x5=175 shore x1=6 x5=30 clusters=0 cluster_wash=0 nearest=3.1m within40=39 wash_verts=2275 shore_verts=390 ground_wash_meters=9
