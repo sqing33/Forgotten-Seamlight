@@ -55,7 +55,7 @@ namespace Shards.Game.Rooms
         public IReadOnlyList<StainedGlassBeamSegment> Segments => _segments;
         public int MirrorCount => _fixture.Mirrors.Count;
         public bool IsDisposed => _disposed;
-        internal StainedGlassScenery Scenery => _scenery;
+        public StainedGlassScenery Scenery => _scenery;
 
         public StainedGlassWorld(GameBootstrap boot, Room room, ulong seed)
             : this(boot, room, seed, StainedGlassLayouts.FixtureOf(room.TemplateId))
@@ -160,7 +160,10 @@ namespace Shards.Game.Rooms
             }
 
             var half = _room.Bounds.extents;
-            _segments.AddRange(StainedGlassLightPath.Solve(_fixture.Emitters, _fixture.Mirrors, obstacles, half.x, half.z, _fixture.BeamHeight));
+            // 光路最长行程按房间水平比例换算：放大 ×5 后从窗到对面墙的单段就可能超过 200 米，不能沿用未放大的 260 米上限。
+            var scale = _room.ScaleFactor > 0f ? _room.ScaleFactor : 1f;
+            _segments.AddRange(StainedGlassLightPath.Solve(_fixture.Emitters, _fixture.Mirrors, obstacles, half.x, half.z, _fixture.BeamHeight,
+                StainedGlassLightPath.MaxLength * scale));
             _scenery.ShowBeams(_segments, _fixture.BeamHeight);
         }
 

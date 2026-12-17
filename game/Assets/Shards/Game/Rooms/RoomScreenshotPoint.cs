@@ -177,6 +177,7 @@ namespace Shards.Game.Rooms
             var bootstrap = context.Bootstrap;
             var config = bootstrap.Tuning.Rooms;
             var template = bootstrap.RoomTemplates.Find(_templateId)
+                ?? StainedGlassLayouts.Source.Find(_templateId)
                 ?? throw new InvalidOperationException($"模板来源里没有 {_templateId}。");
 
             var room = template.Build(new RoomBuildContext { Config = config });

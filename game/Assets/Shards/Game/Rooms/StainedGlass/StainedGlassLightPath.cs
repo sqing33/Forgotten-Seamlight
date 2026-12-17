@@ -81,8 +81,12 @@ namespace Shards.Game.Rooms
             IReadOnlyList<StainedGlassEmitterDef> emitters,
             IReadOnlyList<StainedGlassMirrorDef> mirrors,
             IReadOnlyList<StainedGlassObstacle> obstacles,
-            float halfX, float halfZ, float beamHeight)
+            float halfX, float halfZ, float beamHeight, float maxLength = MaxLength)
         {
+            if (!(maxLength > 0f))
+            {
+                maxLength = MaxLength;
+            }
             var segments = new List<StainedGlassBeamSegment>();
             if (emitters == null)
             {
@@ -169,9 +173,9 @@ namespace Shards.Game.Rooms
                         }
                     }
 
-                    if (bestKind == 0 || traveled + bestT > MaxLength)
+                    if (bestKind == 0 || traveled + bestT > maxLength)
                     {
-                        var reach = bestKind == 0 ? Mathf.Max(0f, MaxLength - traveled) : bestT;
+                        var reach = bestKind == 0 ? Mathf.Max(0f, maxLength - traveled) : bestT;
                         segments.Add(new StainedGlassBeamSegment(origin, origin + direction * reach, emitter.Color, emitterIndex));
                         break;
                     }

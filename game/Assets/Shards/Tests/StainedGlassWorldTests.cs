@@ -49,10 +49,12 @@ namespace Shards.Tests
 
         private static Vector2 FindDarkPoint(StainedGlassWorld world)
         {
-            var half = StainedGlassLayouts.LayoutOf(LayoutId).Arena.Size * 0.5f - Vector2.one * 2f;
-            for (var x = -half.x; x <= half.x; x += 2f)
+            var layout = StainedGlassLayouts.LayoutOf(LayoutId);
+            var half = layout.Arena.Size * 0.45f;
+            var step = Mathf.Max(1.5f, Mathf.Min(half.x, half.y) / 35f);
+            for (var x = -half.x; x <= half.x; x += step)
             {
-                for (var z = -half.y; z <= half.y; z += 2f)
+                for (var z = -half.y; z <= half.y; z += step)
                 {
                     if (!world.IsIlluminated(new Vector3(x, 1f, z)))
                     {
@@ -176,12 +178,15 @@ namespace Shards.Tests
         [UnityTest]
         public IEnumerator InjectedFixture_DrivesBeamGeometry()
         {
+            var layout = StainedGlassLayouts.LayoutOf("glass.td2d.combat.lattice");
+            var half = layout.Arena.Size.x * 0.5f;
+            var emitterX = -half * 0.5f;
             var fixture = new StainedGlassFixture
             {
                 Layout = "glass.td2d.combat.lattice",
                 BeamHeight = 1.3f,
             };
-            fixture.Emitters.Add(new StainedGlassEmitterDef { From = new Vector2(-10f, 0f), Direction = Vector2.right, Color = Color.red });
+            fixture.Emitters.Add(new StainedGlassEmitterDef { From = new Vector2(emitterX, 0f), Direction = Vector2.right, Color = Color.red });
             fixture.Mirrors.Add(new StainedGlassMirrorDef { Position = new Vector2(0f, 0f), YawDegrees = 45f });
             StainedGlassLayouts.InjectFixture("glass.td2d.combat.lattice", fixture);
             try
@@ -195,7 +200,10 @@ namespace Shards.Tests
                 });
                 using var world = new StainedGlassWorld(Bootstrap, room, 7);
                 Assert.That(world.Segments.Count, Is.GreaterThan(0), "注入的发射器必须产出光段");
-                Assert.That(world.Segments[0].From.x, Is.EqualTo(-10f).Within(0.4f), "光段起点必须贴着注入夹具的窗(含 EmitterInset 内偏移)");
+                // 独立基准:内缩量写死字面量 0.35 m,不引用产品常量,避免期望值与被测公式同源而恒真。
+                const float ExpectedEmitterInset = 0.35f;
+                Assert.That(world.Segments[0].From.x, Is.EqualTo(emitterX + ExpectedEmitterInset).Within(0.05f),
+                    "光段起点必须贴着注入夹具的窗(含独立基准的 0.35 m 内缩)");
                 Assert.That(world.Segments[0].From.y, Is.EqualTo(0f).Within(0.01f));
                 Assert.That(world.MirrorCount, Is.EqualTo(1), "注入夹具的棱镜数量生效");
                 Assert.That(world.MirrorPosition(0).x, Is.EqualTo(0f).Within(0.01f), "注入夹具的棱镜位置生效");
@@ -242,6 +250,10 @@ namespace Shards.Tests
     public sealed class StainedGlassReadabilityTests : GameplayTestBase
     {
         private Camera Camera => Bootstrap.MainCamera;
+
+        // 可辨像素阈值按整帧像素数给比例,不绑定固定分辨率下的绝对像素窗口。
+        private const float PlayerMinFrameFraction = 800f / (1920f * 1080f);
+        private const float WarningMinFrameFraction = 400f / (1920f * 1080f);
 
         // 只用待测房间的地形和导航,不叠加 TestArena。
         protected override IEnumerator OnSceneReady() { yield break; }
@@ -382,8 +394,9 @@ namespace Shards.Tests
                 }
 
                 Assert.That(sentinel.State, Is.EqualTo(EnemyState.Windup));
-                Check("玩家手臂/武器", playerRenderers, 800);
-                Check("贴地预警", warningRenderers, 400);
+                var framePixels = RenderProbe.Width * RenderProbe.Height;
+                Check("玩家手臂/武器", playerRenderers, Mathf.Max(1, Mathf.RoundToInt(framePixels * PlayerMinFrameFraction)));
+                Check("贴地预警", warningRenderers, Mathf.Max(1, Mathf.RoundToInt(framePixels * WarningMinFrameFraction)));
             }
             finally
             {
