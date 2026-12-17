@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.IO;
+using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -36,7 +37,10 @@ namespace Shards.Game.Settings
         public const int FormatVersion = 1;
 
         private const string TempSuffix = ".tmp";
+        private const string LegacyMarker = ".legacy.";
+        private const string DamagedMarker = ".damaged.";
         private bool _hasLoaded;
+        private string _archiveMarker;
 
         public SettingsStore(string filePath)
         {
@@ -86,6 +90,7 @@ namespace Shards.Game.Settings
         {
             _hasLoaded = true;
             IsReadOnly = false;
+            _archiveMarker = null;
             root = null;
             try
             {
@@ -103,12 +108,14 @@ namespace Shards.Game.Settings
             }
             catch (JsonException exception)
             {
+                _archiveMarker = DamagedMarker;
                 Log?.Invoke($"设置文件 {FilePath} 不是合法的 JSON:{exception.Message}。改用默认设置。");
                 return SettingsLoadStatus.Corrupt;
             }
 
             if (root == null)
             {
+                _archiveMarker = DamagedMarker;
                 Log?.Invoke($"设置文件 {FilePath} 内容不是一个 JSON 对象。改用默认设置。");
                 return SettingsLoadStatus.Corrupt;
             }
@@ -119,6 +126,12 @@ namespace Shards.Game.Settings
                 IsReadOnly = true;
                 Log?.Invoke($"设置文件 {FilePath} 版本不兼容,保留原件,本次修改不会写盘。");
                 return SettingsLoadStatus.UnsupportedVersion;
+            }
+
+            // 缺失版本号或更早版本的设置先按旧档读取，写盘升级前保留原始字节。
+            if (version == null || (int)version < supportedVersion)
+            {
+                _archiveMarker = LegacyMarker;
             }
 
             return SettingsLoadStatus.Loaded;
@@ -157,6 +170,11 @@ namespace Shards.Game.Settings
                     Directory.CreateDirectory(directory);
                 }
 
+                if (_archiveMarker != null && File.Exists(FilePath))
+                {
+                    ArchiveOriginal(_archiveMarker);
+                }
+
                 var bytes = new UTF8Encoding(false).GetBytes(data.ToString(Formatting.Indented) + "\n");
                 using (var stream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None))
                 {
@@ -173,6 +191,7 @@ namespace Shards.Game.Settings
                     File.Move(tempPath, FilePath);
                 }
 
+                _archiveMarker = null;
                 return true;
             }
             catch (Exception exception) when (IsFileError(exception))
@@ -283,6 +302,51 @@ namespace Shards.Game.Settings
                 default:
                     mode = default;
                     return false;
+            }
+        }
+
+        /// <summary>写新档前按内容哈希归档旧版或损坏的原件；归档写不成时拒绝替换主文件。</summary>
+        private void ArchiveOriginal(string marker)
+        {
+            var original = File.ReadAllBytes(FilePath);
+            string digest;
+            using (var sha = SHA256.Create())
+            {
+                digest = Convert.ToBase64String(sha.ComputeHash(original));
+            }
+
+            var archive = FilePath + marker + digest.Replace('/', '_').Replace('+', '-').TrimEnd('=');
+            if (File.Exists(archive))
+            {
+                string existing;
+                using (var sha = SHA256.Create())
+                {
+                    existing = Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(archive)));
+                }
+
+                if (existing != digest)
+                {
+                    throw new IOException("Archive mismatch");
+                }
+
+                return;
+            }
+
+            var staged = archive + TempSuffix;
+            try
+            {
+                using (var stream = new FileStream(staged, FileMode.Create, FileAccess.Write, FileShare.None))
+                {
+                    stream.Write(original, 0, original.Length);
+                    stream.Flush(true);
+                }
+
+                File.Move(staged, archive);
+            }
+            catch (Exception exception) when (IsFileError(exception))
+            {
+                TryDelete(staged);
+                throw;
             }
         }
 

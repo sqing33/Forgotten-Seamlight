@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -40,6 +41,7 @@ namespace Shards.Tests
         private string _userData;
         private GameBootstrap _game;
         private FileStream _gate;
+        private string _deniedDirectory;
 
         protected override IEnumerator OnSceneReady()
         {
@@ -55,6 +57,11 @@ namespace Shards.Tests
             _gate?.Dispose();
             _gate = null;
             _game = null;
+            if (_deniedDirectory != null)
+            {
+                try { RestoreDirectoryWrite(_deniedDirectory); } catch { }
+                _deniedDirectory = null;
+            }
             try
             {
                 if (_userData != null && Directory.Exists(_userData)) Directory.Delete(_userData, true);
@@ -207,6 +214,31 @@ namespace Shards.Tests
                 CopyDirectory(directory, Path.Combine(target, name));
             }
         }
+
+        private static void RunIcacls(string arguments)
+        {
+            var info = new ProcessStartInfo("icacls.exe", arguments)
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+            };
+            using (var process = Process.Start(info))
+            {
+                Assert.That(process, Is.Not.Null, "无法启动 icacls。");
+                string output = process.StandardOutput.ReadToEnd();
+                string error = process.StandardError.ReadToEnd();
+                process.WaitForExit();
+                Assert.That(process.ExitCode, Is.EqualTo(0), "icacls 失败: " + arguments + "\n" + output + error);
+            }
+        }
+
+        private static void DenyDirectoryWrite(string directory) =>
+            RunIcacls("\"" + directory + "\" /deny \"" + Environment.UserDomainName + "\\" + Environment.UserName + ":(W)\"");
+
+        private static void RestoreDirectoryWrite(string directory) =>
+            RunIcacls("\"" + directory + "\" /remove:d \"" + Environment.UserDomainName + "\\" + Environment.UserName + "\"");
 
         private static void AssertMainMenuVisible(GameBootstrap game, bool startEnabled, bool continueVisible, bool crossingVisible,
             string noticeContains = null)
@@ -471,6 +503,164 @@ namespace Shards.Tests
             yield return Click(_game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-continue"));
             yield return WaitPilotReady(6000, "继续游戏未成功恢复。");
             AssertRoomVisible(Access, 0, RunPhase.RoomCleared, "暂存件不得覆盖成功节点");
+            Assert.That(_game.Ui.TopModal, Is.Null);
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator FirstWriteInterrupted_PartialTempIgnoredThenFirstSaveCreatesProgress()
+        {
+            string dir = SubDir("first-write-interrupted");
+            Directory.CreateDirectory(dir);
+            string tmp = ProgressPath(dir) + ".tmp";
+            byte[] partial = Utf8.GetBytes("{\"storageVersion\":2,\"sha256\":\"future\",\"payload\":\"{\\\"schema\\\":1");
+            File.WriteAllBytes(tmp, partial);
+
+            yield return StartSession(dir);
+            Assert.That(_game.Journey.Run, Is.Null);
+            Assert.That(File.Exists(ProgressPath(dir)), Is.False, "首次写入中断不得被视为存在进度。");
+            Assert.That(File.Exists(ProgressPath(dir) + ".bak"), Is.False);
+            AssertMainMenuVisible(_game, true, false, true);
+            Assert.That(_game.Ui.GetLayer(UiLayer.Hud).Q<Label>("main-notice").style.display.value, Is.EqualTo(DisplayStyle.None), "首次写入中断不应显示损坏提示。");
+            CollectionAssert.AreEqual(partial, File.ReadAllBytes(tmp), "启动读取不得改写中断留下的暂存件。");
+
+            yield return StartCrossing();
+            Assert.That(File.Exists(ProgressPath(dir)), Is.True, "从缺档开始新局后应成功写入主档。");
+            Assert.That(File.Exists(tmp), Is.False, "成功提交后暂存件被移动，不留半截。");
+            Assert.That((int)ReadPayload(dir)["checkpoint"]["RoomIndex"], Is.EqualTo(0));
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ReadOnlyDirectory_LegacyUpgradeRejectedWithNoticeAndRetryAfterRestore()
+        {
+            string dir = SubDir("readonly-dir");
+            Directory.CreateDirectory(dir);
+            string file = ProgressPath(dir);
+            File.WriteAllText(file, LegacyProgress("cx-readonly"), Utf8);
+            byte[] before = File.ReadAllBytes(file);
+            DenyDirectoryWrite(dir);
+            _deniedDirectory = dir;
+            try
+            {
+                yield return StartSession(dir);
+                Assert.That(_game.Journey.Run, Is.Null);
+                Assert.That(_game.Ui.TopModal, Is.Null);
+                AssertMainMenuVisible(_game, false, true, false, Loc("journey.save.unavailable"));
+                var retry = _game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-continue");
+                Assert.That(retry.enabledSelf, Is.True);
+                Assert.That(retry.text, Is.EqualTo(Loc("journey.save.retry")));
+                CollectionAssert.AreEqual(before, File.ReadAllBytes(file), "只读目录升级失败不得改写旧档原件。");
+            }
+            finally
+            {
+                RestoreDirectoryWrite(dir);
+                _deniedDirectory = null;
+            }
+
+            Assert.That(Directory.GetFiles(dir).Select(Path.GetFileName).Any(n => n.StartsWith("progress.json.v1.", StringComparison.Ordinal)), Is.False,
+                "升级失败不得留下半成品归档。");
+            yield return Click(_game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-continue"));
+            yield return WaitUntil(() => _game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-start")?.enabledSelf == true, 240, "恢复写权限后重试升级未成功。");
+            AssertMainMenuVisible(_game, true, false, true);
+            Assert.That((int)ReadEnvelope(dir)["storageVersion"], Is.EqualTo(2));
+            Assert.That(ReadPayload(dir)["profile"]["settledRuns"].Select(t => (string)t), Does.Contain("cx-readonly"));
+            string archive = Directory.GetFiles(dir).Select(Path.GetFileName).Single(n => n.StartsWith("progress.json.v1.", StringComparison.Ordinal));
+            CollectionAssert.AreEqual(before, File.ReadAllBytes(Path.Combine(dir, archive)), "升级成功后旧档原始字节归档保留。");
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator BusinessValidationFailedPrimary_RequiresConfirmAndArchivesDamage()
+        {
+            string dir = SubDir("business-damaged");
+            Directory.CreateDirectory(dir);
+            string validPayload = "{\"schema\":1,\"profile\":{\"settledRuns\":[\"cx-business-backup\"],\"lastOutcome\":\"Victory\",\"storyState\":null},\"checkpoint\":null}";
+            string invalidPayload = "{\"schema\":1,\"profile\":{\"settledRuns\":\"broken\"},\"checkpoint\":null}";
+            byte[] badMain = Utf8.GetBytes(Envelope(invalidPayload));
+            byte[] backup = Utf8.GetBytes(Envelope(validPayload));
+            File.WriteAllBytes(ProgressPath(dir), badMain);
+            File.WriteAllBytes(ProgressPath(dir) + ".bak", backup);
+
+            yield return StartSession(dir);
+            Assert.That(_game.Journey.Run, Is.Null);
+            Assert.That(_game.Ui.TopModal, Is.Null);
+            AssertMainMenuVisible(_game, false, true, false, Loc("journey.save.backup"));
+            Assert.That(_game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-continue").text, Is.EqualTo(Loc("journey.save.restore")));
+            CollectionAssert.AreEqual(badMain, File.ReadAllBytes(ProgressPath(dir)), "确认前不得改写损坏主档。");
+            CollectionAssert.AreEqual(backup, File.ReadAllBytes(ProgressPath(dir) + ".bak"), "确认前不得改写备份。");
+
+            yield return Click(_game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-continue"));
+            yield return WaitUntil(() => _game.Ui.TopModal?.Root?.Q<Button>("recovery-yes") != null, 240, "未打开备份恢复确认。");
+            Assert.That(_game.Ui.TopModal.Root.Query<Label>().ToList().Select(l => l.text), Does.Contain(Loc("journey.save.backup")));
+            CollectionAssert.AreEqual(badMain, File.ReadAllBytes(ProgressPath(dir)), "进入确认对话框仍不得改写损坏主档。");
+            yield return Click(_game.Ui.TopModal.Root.Q<Button>("recovery-yes"));
+            yield return WaitUntil(() => !_game.Ui.IsModalOpen && _game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-start")?.enabledSelf == true, 240, "确认恢复后未回到可用主菜单。");
+            AssertMainMenuVisible(_game, true, false, true, noticeContains: Loc("journey.save.restored"));
+            Assert.That(ReadPayload(dir)["profile"]["settledRuns"].Select(t => (string)t), Does.Contain("cx-business-backup"));
+            CollectionAssert.AreEqual(backup, File.ReadAllBytes(ProgressPath(dir) + ".bak"), "备份原件必须保留。");
+            string damaged = Directory.GetFiles(dir).Select(Path.GetFileName).Single(n => n.StartsWith("progress.json.damaged.", StringComparison.Ordinal));
+            CollectionAssert.AreEqual(badMain, File.ReadAllBytes(Path.Combine(dir, damaged)), "业务校验失败的损坏主档原件归档保留。");
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator FutureBusinessSchemaEnvelope_ShowsFutureNoticeAndIsNeverOverwritten()
+        {
+            string dir = SubDir("future-schema");
+            Directory.CreateDirectory(dir);
+            string payload = "{\"schema\":2,\"profile\":{\"settledRuns\":[\"cx-future-schema\"],\"lastOutcome\":\"Victory\",\"storyState\":null},\"checkpoint\":null}";
+            byte[] future = Utf8.GetBytes(Envelope(payload));
+            File.WriteAllBytes(ProgressPath(dir), future);
+
+            yield return StartSession(dir);
+            Assert.That(_game.Journey.Run, Is.Null);
+            Assert.That(_game.Ui.TopModal, Is.Null);
+            AssertMainMenuVisible(_game, false, false, false, Loc("journey.save.future"));
+            CollectionAssert.AreEqual(future, File.ReadAllBytes(ProgressPath(dir)), "未来业务版本原件不得被改写。");
+            Assert.That(Directory.GetFiles(dir).Select(Path.GetFileName), Is.EqualTo(new[] { CrossingProgress.FileName }),
+                "未来业务版本不得被归档、替换或另建空档。");
+        }
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator LegacyProgressWithCheckpoint_MigratesAndContinuesSameRun()
+        {
+            string dir = SubDir("legacy-checkpoint");
+            yield return StartSession(dir);
+            yield return StartCrossing();
+            yield return CrossDoorToRoom(1);
+            Assert.That(_game.Journey.Run.CurrentRoom.RoomIndex, Is.EqualTo(1));
+            ulong seed = _game.Journey.Run.Seed;
+            JObject payload = ReadPayload(dir);
+            Assert.That((int)payload["checkpoint"]["RoomIndex"], Is.EqualTo(1), "前提：样局已写入房间 1 的断点。");
+
+            var legacy = (JObject)payload.DeepClone();
+            legacy.Remove("schema");
+            legacy["version"] = 1;
+            string legacyJson = legacy.ToString(Newtonsoft.Json.Formatting.None);
+            byte[] legacyBytes = Utf8.GetBytes(legacyJson);
+
+            UnityEngine.Object.Destroy(_game.gameObject);
+            yield return null;
+            _game = null;
+            foreach (string leftover in Directory.GetFiles(dir))
+            {
+                if (!leftover.EndsWith("progress.json", StringComparison.Ordinal)) File.Delete(leftover);
+            }
+            File.WriteAllBytes(ProgressPath(dir), legacyBytes);
+
+            yield return StartSession(dir);
+            Assert.That(_game.Journey.Run, Is.Null);
+            Assert.That(_game.Ui.TopModal, Is.Null);
+            AssertMainMenuVisible(_game, false, true, false);
+            Assert.That(_game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-continue").text, Is.EqualTo(Loc("journey.main.continue")));
+            Assert.That((int)ReadEnvelope(dir)["storageVersion"], Is.EqualTo(2), "旧进度带断点时应升级到当前信封。");
+            Assert.That((string)ReadEnvelope(dir)["payload"], Is.EqualTo(legacyJson), "升级保留旧档载荷逐字一致（进度、装备与种子）。");
+            string archive = Directory.GetFiles(dir).Select(Path.GetFileName).Single(n => n.StartsWith("progress.json.v1.", StringComparison.Ordinal));
+            CollectionAssert.AreEqual(legacyBytes, File.ReadAllBytes(Path.Combine(dir, archive)), "旧进度原始字节应归档保留。");
+
+            yield return Click(_game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-continue"));
+            yield return WaitPilotReady(6000, "旧档升级后未成功续玩。");
+            AssertRoomVisible(Access, 1, RunPhase.InRoom, "旧档升级后续玩");
+            Assert.That(_game.Journey.Run.Seed, Is.EqualTo(seed), "旧档迁移后种子保持一致。");
+            Assert.That(_game.Journey.Run.Build.Weapons, Is.Not.Null, "旧档迁移后构筑装备仍可用。");
+            Assert.That(_game.Journey.Run.IsCrossing, Is.True);
             Assert.That(_game.Ui.TopModal, Is.Null);
         }
     }

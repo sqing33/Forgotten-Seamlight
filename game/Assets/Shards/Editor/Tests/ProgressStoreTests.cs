@@ -1,10 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using Shards.Core.Run;
 using Shards.Game.Progress;
+using Shards.Game.Save;
 
 namespace Shards.Editor.Tests
 {
@@ -61,6 +66,49 @@ namespace Shards.Editor.Tests
         }
 
         private string ArchivePath(string id) => Path.Combine(_dir, id);
+
+        private static string Envelope(string payload)
+        {
+            string sha;
+            using (var hash = SHA256.Create())
+            {
+                sha = Convert.ToBase64String(hash.ComputeHash(Utf8.GetBytes(payload)));
+            }
+
+            return new JObject
+            {
+                ["storageVersion"] = ProgressStore.StorageVersion,
+                ["sha256"] = sha,
+                ["payload"] = payload,
+            }.ToString(Newtonsoft.Json.Formatting.None);
+        }
+
+        private static string CurrentUser => Environment.UserDomainName + "\\" + Environment.UserName;
+
+        private static void RunIcacls(string arguments)
+        {
+            var info = new ProcessStartInfo("icacls.exe", arguments)
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+            };
+            using (var process = Process.Start(info))
+            {
+                Assert.That(process, Is.Not.Null, "无法启动 icacls。");
+                string output = process.StandardOutput.ReadToEnd();
+                string error = process.StandardError.ReadToEnd();
+                process.WaitForExit();
+                Assert.That(process.ExitCode, Is.EqualTo(0), "icacls 失败: " + arguments + "\n" + output + error);
+            }
+        }
+
+        private static void DenyDirectoryWrite(string directory) =>
+            RunIcacls("\"" + directory + "\" /deny \"" + CurrentUser + ":(W)\"");
+
+        private static void RestoreDirectoryWrite(string directory) =>
+            RunIcacls("\"" + directory + "\" /remove:d \"" + CurrentUser + "\"");
 
         private void AssertMainAndBackup(byte[] main, byte[] backup)
         {
@@ -419,6 +467,140 @@ namespace Shards.Editor.Tests
             var future = Open().Load();
             Assert.That(Open().RestoreArchive(ref future, "any"), Is.EqualTo(ProgressWrite.Blocked));
             CollectionAssert.AreEqual(Utf8Bytes(FutureEnvelope), File.ReadAllBytes(Main));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void FirstWriteInterrupted_DoesNotCreateProgressOrPromoteTemp(bool complete)
+        {
+            var bytes = Utf8.GetBytes(Envelope(Ended));
+            using (var file = new FileStream(Main + ".tmp", FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                file.Write(bytes, 0, complete ? bytes.Length : bytes.Length / 2);
+                file.Flush(true);
+            }
+            var temp = File.ReadAllBytes(Main + ".tmp");
+            var store = Open();
+            var loaded = store.Load();
+            Assert.That(loaded.Status, Is.EqualTo(ProgressStatus.Missing), "首次写入中断留下的暂存件不得被当成进度。");
+            Assert.That(File.Exists(Main), Is.False);
+            Assert.That(File.Exists(Backup), Is.False);
+            CollectionAssert.AreEqual(temp, File.ReadAllBytes(Main + ".tmp"), "读取不得改写中断现场。");
+
+            Assert.That(store.Save(ref loaded, Before), Is.EqualTo(ProgressWrite.Saved));
+            Assert.That(Open().Load().Json, Is.EqualTo(Before));
+            Assert.That(File.Exists(Main + ".tmp"), Is.False, "成功提交后暂存件被移动为完整主档。");
+        }
+
+        [Test]
+        public void ReadOnlyDirectoryRejectsWritesAndRecoversAfterPermissionRestored()
+        {
+            var current = WritePair();
+            var main = File.ReadAllBytes(Main);
+            var backup = File.ReadAllBytes(Backup);
+            DenyDirectoryWrite(_dir);
+            try
+            {
+                Assert.That(Open().Save(ref current, Ended), Is.EqualTo(ProgressWrite.Unavailable), "只读目录/权限拒绝必须拒写。");
+                AssertMainAndBackup(main, backup);
+                Assert.That(Open().Load().Json, Is.EqualTo(After), "只读目录下的读取不受影响。");
+            }
+            finally
+            {
+                RestoreDirectoryWrite(_dir);
+            }
+            AssertMainAndBackup(main, backup);
+            Assert.That(Open().Save(ref current, Ended), Is.EqualTo(ProgressWrite.Saved));
+            Assert.That(Open().Load().Json, Is.EqualTo(Ended));
+        }
+
+        [Test]
+        public void ReadOnlyDirectoryRejectsFirstWriteWithoutLeavingProgressFiles()
+        {
+            DenyDirectoryWrite(_dir);
+            var store = Open();
+            var missing = store.Load();
+            try
+            {
+                Assert.That(missing.Status, Is.EqualTo(ProgressStatus.Missing));
+                Assert.That(store.Save(ref missing, Before), Is.EqualTo(ProgressWrite.Unavailable));
+            }
+            finally
+            {
+                RestoreDirectoryWrite(_dir);
+            }
+            Assert.That(File.Exists(Main), Is.False);
+            Assert.That(File.Exists(Backup), Is.False);
+            Assert.That(Directory.GetFiles(_dir, Path.GetFileName(Main) + "*").Length, Is.EqualTo(0), "拒写不得留下主档、备份或暂存件。");
+        }
+
+        [Test]
+        public void BusinessValidationFailedPrimary_ExposesBackupAndRestoresAfterConfirm()
+        {
+            var progress = new CrossingProgress(Main);
+            Assert.That(progress.Open().Status, Is.EqualTo(ProgressStatus.Missing));
+            Assert.That(progress.SaveSettled("cx-1", RunOutcome.Victory), Is.EqualTo(ProgressWrite.Saved));
+            Assert.That(progress.SaveSettled("cx-2", RunOutcome.Death), Is.EqualTo(ProgressWrite.Saved));
+            var backup = File.ReadAllBytes(Backup);
+            var badMain = Utf8Bytes(Envelope("{\"schema\":1,\"profile\":{\"settledRuns\":\"broken\"},\"checkpoint\":null}"));
+            File.WriteAllBytes(Main, badMain);
+
+            var reopened = new CrossingProgress(Main);
+            var read = reopened.Open();
+            Assert.That(read.Status, Is.EqualTo(ProgressStatus.Backup), "信封哈希有效但业务校验失败的主档应判损坏并暴露备份。");
+            Assert.That(read.Json, Is.Not.Null);
+            Assert.That(reopened.Document, Is.Null, "仅查看备份不产生已生效文档。");
+            Assert.That(reopened.Save(null), Is.EqualTo(ProgressWrite.Blocked), "未确认前不得直接写入。");
+            CollectionAssert.AreEqual(badMain, File.ReadAllBytes(Main));
+            CollectionAssert.AreEqual(backup, File.ReadAllBytes(Backup));
+
+            Assert.That(reopened.Restore(), Is.EqualTo(ProgressWrite.Saved));
+            var recovered = new CrossingProgress(Main);
+            Assert.That(recovered.Open().Status, Is.EqualTo(ProgressStatus.Ready));
+            Assert.That(recovered.Document.Profile.SettledRuns, Does.Contain("cx-1"));
+            Assert.That(recovered.Document.Profile.SettledRuns, Does.Not.Contain("cx-2"), "恢复的是最近一份完整备份。");
+            CollectionAssert.AreEqual(backup, File.ReadAllBytes(Backup), "备份原件保持不动。");
+            string damaged = Directory.GetFiles(_dir, Path.GetFileName(Main) + DamagedMarker + "*").Single();
+            CollectionAssert.AreEqual(badMain, File.ReadAllBytes(damaged), "业务校验失败的损坏主档原件归档保留。");
+        }
+
+        [Test]
+        public void BothDamagedWithoutArchive_RejectsAllWritesAndKeepsOriginals()
+        {
+            var badMain = Utf8Bytes("{ broken");
+            var badBackup = Utf8Bytes("not json");
+            File.WriteAllBytes(Main, badMain);
+            File.WriteAllBytes(Backup, badBackup);
+            var store = Open();
+            var current = store.Load();
+            Assert.That(current.Status, Is.EqualTo(ProgressStatus.Damaged));
+            Assert.That(store.Save(ref current, Before), Is.EqualTo(ProgressWrite.Blocked));
+            Assert.That(store.Restore(ref current), Is.EqualTo(ProgressWrite.Blocked));
+            Assert.That(store.RestoreArchive(ref current, "anything"), Is.EqualTo(ProgressWrite.Invalid));
+            Assert.That(store.ListArchives(), Is.Empty);
+            AssertMainAndBackup(badMain, badBackup);
+            Assert.That(Directory.GetFiles(_dir).Select(Path.GetFileName).OrderBy(n => n),
+                Is.EqualTo(new[] { "progress.json", "progress.json.bak" }), "主备均坏且无归档时不得偷偷归档、新建或改名。");
+        }
+
+        [Test]
+        public void FutureBusinessSchemaEnvelope_IsIncompatibleAndNeverOverwritten()
+        {
+            var futurePayload = "{\"schema\":2,\"profile\":{\"settledRuns\":[\"cx-future\"],\"lastOutcome\":\"Victory\",\"storyState\":null},\"checkpoint\":null}";
+            var knownPayload = "{\"schema\":1,\"profile\":{\"settledRuns\":[\"cx-known\"],\"lastOutcome\":\"Victory\",\"storyState\":null},\"checkpoint\":null}";
+            var futureMain = Utf8Bytes(Envelope(futurePayload));
+            var knownBackup = Utf8Bytes(Envelope(knownPayload));
+            File.WriteAllBytes(Main, futureMain);
+            File.WriteAllBytes(Backup, knownBackup);
+            var progress = new CrossingProgress(Main);
+            var read = progress.Open();
+            Assert.That(read.Status, Is.EqualTo(ProgressStatus.Incompatible), "信封版本相同、业务 schema 更新必须判不兼容。");
+            Assert.That(read.Json, Is.Null, "未来业务版本不得交给业务解析器。");
+            Assert.That(progress.Save(null), Is.EqualTo(ProgressWrite.Blocked));
+            Assert.That(progress.Restore(), Is.EqualTo(ProgressWrite.Blocked));
+            Assert.That(progress.RestoreArchive("any"), Is.EqualTo(ProgressWrite.Blocked));
+            AssertMainAndBackup(futureMain, knownBackup);
+            Assert.That(progress.ListArchives(), Is.Empty);
         }
     }
 }
