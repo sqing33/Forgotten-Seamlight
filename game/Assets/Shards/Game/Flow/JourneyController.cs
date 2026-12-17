@@ -55,6 +55,7 @@ namespace Shards.Game.Flow
         ClayWorld _clay;
         DunhuangWorld _dunhuang;
         StainedGlassWorld _glass;
+        SketchWorld _sketch;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -801,6 +802,10 @@ namespace Shards.Game.Flow
                         _dunhuang = new DunhuangWorld(_boot, Room, Player);
                     }
                     else if (plan.WorldId == "world.stainedglass") _glass = new StainedGlassWorld(_boot, Room, plan.Seed);
+                    else if (plan.WorldId == "world.sketch")
+                    {
+                        _sketch = new SketchWorld(_boot, Room, Player, (template as LayoutRoomTemplate)?.Layout);
+                    }
                     else
                     {
                         _wind = new PastoralWind(_boot, Room, plan.Seed);
@@ -1269,6 +1274,7 @@ namespace Shards.Game.Flow
                 _clay?.Tick(dt);
                 _dunhuang?.Tick(dt);
                 _glass?.Tick(dt);
+                _sketch?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
                 if (Live)
@@ -1334,6 +1340,8 @@ namespace Shards.Game.Flow
             _dunhuang = null;
             _glass?.Dispose();
             _glass = null;
+            _sketch?.Dispose();
+            _sketch = null;
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;

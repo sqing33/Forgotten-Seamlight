@@ -1,0 +1,346 @@
+{
+  "id": "sketch.ots.combat.bleachers",
+  "description": "操场看台:北侧三级阶梯看台(每级 0.9 米,西端坡道),南半场是带跨栏掩体的跑道;西南是跳高垫,东南是器材室。",
+  "world": "world.sketch",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": {
+    "size": [
+      44,
+      34
+    ],
+    "wallHeight": 6
+  },
+  "walls": [
+    {
+      "center": [
+        16,
+        -10
+      ],
+      "size": [
+        6,
+        4
+      ],
+      "height": 3.5
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        -8,
+        -4
+      ],
+      "size": [
+        3,
+        0.5
+      ],
+      "height": 1.1
+    },
+    {
+      "center": [
+        4,
+        -7
+      ],
+      "size": [
+        3,
+        0.5
+      ],
+      "height": 1.1
+    },
+    {
+      "center": [
+        10,
+        2
+      ],
+      "size": [
+        0.5,
+        3
+      ],
+      "height": 1.1
+    },
+    {
+      "center": [
+        -12,
+        -14
+      ],
+      "size": [
+        3,
+        0.5
+      ],
+      "height": 1.1
+    },
+    {
+      "center": [
+        0,
+        6
+      ],
+      "size": [
+        2.4,
+        1.2
+      ],
+      "height": 1.4
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        0,
+        10
+      ],
+      "size": [
+        36,
+        3
+      ],
+      "height": 0.9
+    },
+    {
+      "center": [
+        0,
+        12.75
+      ],
+      "size": [
+        36,
+        2.5
+      ],
+      "height": 1.8
+    },
+    {
+      "center": [
+        0,
+        15.25
+      ],
+      "size": [
+        36,
+        2.5
+      ],
+      "height": 2.7
+    },
+    {
+      "center": [
+        -16,
+        -10
+      ],
+      "size": [
+        5,
+        4
+      ],
+      "height": 0.6
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        -15,
+        7.25
+      ],
+      "size": [
+        3,
+        2.5
+      ],
+      "rise": 0.9,
+      "yaw": 0
+    },
+    {
+      "center": [
+        -14,
+        10.25
+      ],
+      "size": [
+        3,
+        2.5
+      ],
+      "rise": 0.9,
+      "base": 0.9,
+      "yaw": 0
+    },
+    {
+      "center": [
+        -14,
+        13
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "rise": 0.9,
+      "base": 1.8,
+      "yaw": 0
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      0,
+      0,
+      -15.2
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        -8,
+        0.9,
+        10
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        10,
+        0.9,
+        10
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        0,
+        1.8,
+        12.75
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -12,
+        2.7,
+        15.25
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        12,
+        2.7,
+        15.25
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -16,
+        0.6,
+        -10
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -10,
+        0,
+        2
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        10,
+        0,
+        -2
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -6,
+        0,
+        -12
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        8,
+        0,
+        -13
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -14,
+        0,
+        -6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        14,
+        0,
+        5
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        0,
+        -17
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        22,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        -22,
+        -6
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        22,
+        8
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    0,
+    0,
+    -6
+  ]
+}

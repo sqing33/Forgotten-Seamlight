@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 11:14:59Z" end-time="2026-12-17 11:15:03Z" duration="4.6248802">
+  <test-suite type="TestSuite" id="1733" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="611" result="Passed" start-time="2026-12-17 11:14:59Z" end-time="2026-12-17 11:15:03Z" duration="4.624880" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1734" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="611" result="Passed" start-time="2026-12-17 11:14:59Z" end-time="2026-12-17 11:15:03Z" duration="4.617614" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25028" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2461" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="611" result="Passed" start-time="2026-12-17 11:14:59Z" end-time="2026-12-17 11:15:03Z" duration="4.604059" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2462" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="611" result="Passed" start-time="2026-12-17 11:14:59Z" end-time="2026-12-17 11:15:03Z" duration="4.601615" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2311" name="SketchJourneyTests" fullname="Shards.Tests.SketchJourneyTests" classname="Shards.Tests.SketchJourneyTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-17 11:14:59Z" end-time="2026-12-17 11:15:03Z" duration="4.594079" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2312" name="RealJourney_SketchRoom_EntersClearsAndTransitions" fullname="Shards.Tests.SketchJourneyTests.RealJourney_SketchRoom_EntersClearsAndTransitions" methodname="RealJourney_SketchRoom_EntersClearsAndTransitions" classname="Shards.Tests.SketchJourneyTests" runstate="Runnable" seed="1067761829" result="Passed" start-time="2026-12-17 11:14:59Z" end-time="2026-12-17 11:15:03Z" duration="4.585975" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Sketch] real journey seed=17 probe_first_rooms=1:room.comic.td2d.a, 2:room.pastoral.shoulder.a, 3:room.comic.fp.b, 4:room.papercut.top2d.b, 5:room.pastoral.top2d.b
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=17 input=full god=True
+[Shards] Run seed=17
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.dunhuang×OverShoulder room.dunhuang.start reward=None power=100 seed=35FCDFF4009F346E layout=dunhuang.ots.start.gate-hall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.sketch×OverShoulder room.sketch.combat.a reward=Boon power=100 seed=F96ADDEA82CAFFD9 [Combat budget=56 cost=48 hp×1.166667 dmg×1.083333 | enemy.chaser, enemy.charger, enemy.shooter, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=262.1
+[Shards] Timing room=0 layout=room.dunhuang.start fight=0.0000 choice=0.0000 transition=0.4084 pause=0.0000 travel=0.1816 wall=0.5900
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.sketch×OverShoulder room.sketch.combat.a reward=Boon power=100 seed=F96ADDEA82CAFFD9 [Combat budget=56 cost=48 hp×1.166667 dmg×1.083333 | enemy.chaser, enemy.charger, enemy.shooter, enemy.chaser] layout=sketch.ots.combat.classroom
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=114.5
+[Shards] Encounter room.sketch.combat.a -> sketch.ots.combat.classroom seed=F96ADDEA82CAFFD9 wave=1/1 | enemy.chaser pack=-1 elite=False affixes=[] hp=70 hpScale=1.16666663 dmgScale=1.08333325 at=(-92.50, 0.00, 38.75) | enemy.charger pack=-1 elite=False affixes=[] hp=105 hpScale=1.16666663 dmgScale=1.08333325 at=(-31.25, 0.00, 38.75) | enemy.shooter pack=-1 elite=False affixes=[] hp=46.6666641 hpScale=1.16666663 dmgScale=1.08333325 at=(28.75, 0.00, 38.75) | enemy.chaser pack=-1 elite=False affixes=[] hp=70 hpScale=1.16666663 dmgScale=1.08333325 at=(91.25, 0.00, 38.75)
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.frost_enchant:Rare,boon.fire_enchant:Rare,boon.dodge_recovery:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=100 seed=704D57F2C518044C [Combat budget=61.27059 cost=61 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser[elite affix.shield] | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Door 1: #2/1 L1 Combat world.comic×OverShoulder room.comic.ots.b reward=Mod power=100 seed=7D88F460812F47CD [Combat budget=61.27059 cost=60 hp×1.021176 dmg×1.010588 | enemy.comic_heavypunch, enemy.comic_halftone, enemy.comic_heavypunch | enemy.chaser, enemy.chaser, enemy.comic_halftone]
+[Shards] Door 2: #2/2 L1 Combat world.ukiyo×OverShoulder room.ukiyo.shoulder.a reward=Skill power=100 seed=B7429B50B88E838B [Combat budget=61.27059 cost=60 hp×1.021176 dmg×1.010588 | enemy.ukiyo.crestlet, enemy.shooter, enemy.ukiyo.crestlet, enemy.shooter[elite affix.shield]]
+[Shards] Timing room=1 layout=room.sketch.combat.a fight=1.2613 choice=0.0216 transition=0.1062 pause=0.0000 travel=1.2039 wall=2.5930
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=100 seed=704D57F2C518044C [Combat budget=61.27059 cost=61 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.chaser, enemy.chaser[elite affix.shield] | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.pillars
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=TopDown2D hp=100 door_ms=78.5
+[Shards][Sketch] real-flow template=sketch.ots.combat.classroom scale=8092220805655037004 clear_game_seconds=27.37 transition_game_seconds=33.55 next=pastoral.td2d.combat.pillars
+[Shards] Flow: RoomWaves -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

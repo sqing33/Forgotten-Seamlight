@@ -1,0 +1,375 @@
+{
+  "id": "sketch.ots.combat.classroom",
+  "description": "旧教学楼走廊:一条东西向长廊,两侧是带教室门缺口的隔墙与教室凹间;东端是带西侧坡道的讲台,讲台两侧留出高台射击位。",
+  "world": "world.sketch",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": {
+    "size": [
+      46,
+      18
+    ],
+    "wallHeight": 6
+  },
+  "walls": [
+    {
+      "center": [
+        -18.5,
+        6
+      ],
+      "size": [
+        9,
+        1
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        -6.25,
+        6
+      ],
+      "size": [
+        8.5,
+        1
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        5.75,
+        6
+      ],
+      "size": [
+        8.5,
+        1
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        18.25,
+        6
+      ],
+      "size": [
+        9.5,
+        1
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        -18.75,
+        -6
+      ],
+      "size": [
+        8.5,
+        1
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        -6.75,
+        -6
+      ],
+      "size": [
+        8.5,
+        1
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        5.25,
+        -6
+      ],
+      "size": [
+        8.5,
+        1
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        18,
+        -6
+      ],
+      "size": [
+        10,
+        1
+      ],
+      "height": 4
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        -12,
+        4.6
+      ],
+      "size": [
+        4,
+        1
+      ],
+      "height": 2.2
+    },
+    {
+      "center": [
+        -0.5,
+        4.6
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "height": 2.2
+    },
+    {
+      "center": [
+        4,
+        4.5
+      ],
+      "size": [
+        3.5,
+        1
+      ],
+      "height": 2.2
+    },
+    {
+      "center": [
+        -4,
+        2
+      ],
+      "size": [
+        3,
+        1.4
+      ],
+      "height": 1.2
+    },
+    {
+      "center": [
+        -4,
+        -2
+      ],
+      "size": [
+        3,
+        1.4
+      ],
+      "height": 1.2
+    },
+    {
+      "center": [
+        4,
+        -4.5
+      ],
+      "size": [
+        3.5,
+        1
+      ],
+      "height": 2.2
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        16,
+        0
+      ],
+      "size": [
+        7,
+        8
+      ],
+      "height": 1.2
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        10.5,
+        0
+      ],
+      "size": [
+        3.5,
+        4
+      ],
+      "rise": 1.2,
+      "yaw": 90
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      -21.2,
+      0,
+      0
+    ],
+    "yaw": 90
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        -18.5,
+        0,
+        7.75
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -6.25,
+        0,
+        7.75
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        5.75,
+        0,
+        7.75
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        18.25,
+        0,
+        7.75
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -18.75,
+        0,
+        -7.75
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -6.75,
+        0,
+        -7.75
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        5.25,
+        0,
+        -7.75
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        18,
+        0,
+        -7.75
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -8,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        2,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        16,
+        1.2,
+        -2.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        16,
+        1.2,
+        2.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -23,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        23,
+        4.5
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        23,
+        -4.5
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        -12.25,
+        9
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    6.5,
+    0,
+    -3.5
+  ]
+}

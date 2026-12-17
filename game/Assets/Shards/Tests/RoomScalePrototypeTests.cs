@@ -53,11 +53,13 @@ namespace Shards.Tests
             {
                 var layout = ((LayoutRoomTemplate)item).Layout;
                 var raw = RoomTestSupport.LoadLayout(item.Id);
-                if (item.Id == Orchard)
+                var expectedFactor = Bootstrap.Tuning.Rooms.Scale.FactorFor(item.Id);
+                if (expectedFactor != 1f)
                 {
-                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * Factor));
-                    Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count));
-                    Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count));
+                    Assert.That(layout.ScaleFactor, Is.EqualTo(expectedFactor), item.Id);
+                    Assert.That(layout.Arena.Size, Is.EqualTo(raw.Arena.Size * expectedFactor), item.Id);
+                    Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), item.Id);
+                    Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count), item.Id);
                     continue;
                 }
 
