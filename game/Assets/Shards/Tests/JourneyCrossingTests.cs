@@ -505,8 +505,6 @@ namespace Shards.Tests
         [UnityTest, Timeout(3600000)]
         public IEnumerator GlassRoute_JourneyController_EntersGlassRoomAndCompletesRoomRule()
         {
-            CrossingRoute.GlassRoomsEnabled = true;
-            try
             {
                 string dir = SubDir("glass-route");
                 yield return StartSession(dir);
@@ -531,10 +529,6 @@ namespace Shards.Tests
                 Assert.That(_game.Ui.Text.Localizer.HasKey("world.stainedglass.rule.name"), Is.True);
                 Assert.That(UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
                     .Any(t => t.name == "Stained Glass Scenery"), Is.True, "玻璃布景未挂载。");
-            }
-            finally
-            {
-                CrossingRoute.GlassRoomsEnabled = false;
             }
         }
 

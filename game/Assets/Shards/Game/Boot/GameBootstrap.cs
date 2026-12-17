@@ -147,7 +147,7 @@ namespace Shards.Game.Boot
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
-            Shards.Core.Run.CrossingRoute.GlassRoomsEnabled = Options.GlassRoute;
+            Shards.Core.Run.RunState.GlassRoomsEnabled = Options.GlassRoute;
 
             // 先读内容数据:校验不通过就什么都不创建(design.md D4)。
             ContentLoadResult content;
@@ -180,9 +180,11 @@ namespace Shards.Game.Boot
             {
                 var extra = GameContent.LoadCrossing(dataDirectory);
                 var folder = System.IO.Path.Combine(dataDirectory, "..", "Crossing");
+                _crossing = extra;
+                // 玻璃条目先注入样局库,BindCrossing 的条件校验与房间登记才能命中。
+                Rooms.StainedGlassContent.EnsureInstalled(this);
                 Layouts.BindCrossing(extra.Database, Rooms.LayoutRoomTemplateSource.LoadOrThrow(
                     new DirectoryContentSource(folder), Tuning.Rooms));
-                _crossing = extra;
             }
             catch (Exception problem)
             {
@@ -249,7 +251,7 @@ namespace Shards.Game.Boot
         {
             if (Journey?.Run != null || Flow.Current != FlowStateId.MainMenu) throw new InvalidOperationException();
             Options = LaunchOptions.Parse(args);
-            Shards.Core.Run.CrossingRoute.GlassRoomsEnabled = Options.GlassRoute;
+            Shards.Core.Run.RunState.GlassRoomsEnabled = Options.GlassRoute;
             var options = JourneyPilotOptions.Parse(args);
             if (options != null) gameObject.AddComponent<JourneyPilot>().BeginTest(this, options);
         }

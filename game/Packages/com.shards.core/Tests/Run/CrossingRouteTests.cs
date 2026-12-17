@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Shards.Core.Build;
 using Shards.Core.Data;
@@ -12,7 +14,7 @@ namespace Shards.Core.Tests.Run
     public class CrossingRouteTests
     {
         [TearDown]
-        public void ResetGlassRoute() => CrossingRoute.GlassRoomsEnabled = false;
+        public void ResetGlassRoute() => RunState.GlassRoomsEnabled = false;
 
         private ContentDatabase _content;
 
@@ -23,6 +25,15 @@ namespace Shards.Core.Tests.Run
             _content = ContentLoader.Load(source).ThrowIfInvalid().Database;
             var issues = new List<ContentIssue>();
             _content.Enemies.Load(ContentJson.Parse(source.ReadText("crossing/enemies.json")), ContentJson.CreateSerializer(), issues);
+            // 玻璃世界的世界定义与棱镜哨兵在专属根 StreamingAssets/StainedGlass/data（与 StainedGlassContent 注入同口径）；
+            // 先世界后敌人合并进同一样库，样局严格校验与编成才看得到哨兵。
+            var glassData = Path.Combine(Directory.GetParent(TestData.DataDirectory)!.FullName, "StainedGlass", "data");
+            var worldPath = Path.Combine(glassData, "worlds.json");
+            if (File.Exists(worldPath))
+                _content.Worlds.Load((JArray)ContentJson.Parse(File.ReadAllText(worldPath)), ContentJson.CreateSerializer(), issues);
+            var enemyPath = Path.Combine(glassData, "enemies.json");
+            if (File.Exists(enemyPath))
+                _content.Enemies.Load((JArray)ContentJson.Parse(File.ReadAllText(enemyPath)), ContentJson.CreateSerializer(), issues);
             Assert.IsEmpty(issues);
         }
 
@@ -62,7 +73,7 @@ namespace Shards.Core.Tests.Run
             var seen = new HashSet<string>();
             for (int mask = 0; mask < 1 << 12; mask++)
             {
-                CrossingRoute.GlassRoomsEnabled = (mask & (1 << 11)) != 0;
+                RunState.GlassRoomsEnabled = (mask & (1 << 11)) != 0;
                 var run = Start();
                 int bit = 0;
                 bool eventChosen = false;
@@ -145,7 +156,7 @@ namespace Shards.Core.Tests.Run
                     if (index == 17) break;
                     bool fork = room.Step >= 1 && room.Step <= 5;
                     bool shopTier = run.Doors.Any(d => d.Function == RoomFunction.Shop);
-                    bool tripleNext = shopTier || (CrossingRoute.GlassRoomsEnabled && room.Layer == 2 && room.Step == 1);
+                    bool tripleNext = shopTier || (RunState.GlassRoomsEnabled && room.Layer == 2 && room.Step == 1);
                     Assert.AreEqual(tripleNext ? 3 : fork ? 2 : 1, run.Doors.Count);
                     if (shopTier)
                     {

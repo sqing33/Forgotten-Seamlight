@@ -868,7 +868,18 @@ namespace Shards.Game.Flow
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var rule = ResolveRuleText(plan.WorldId, plan.Step);
+            var rule = _boot.Localizer.Get(plan.WorldId == "world.papercut"
+                ? "journey.field.rule.papercut"
+                : _ink == null ? "journey.field.rule" : "crossing.ink");
+            if (_ink != null && (plan.Step == 3 || plan.Step == 6))
+                rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
+            // 新增世界分支:按 WorldId 取规则键、缺键回退旧文案;玻璃追加句只在此处。
+            if (plan.WorldId != "world.pastoral" && plan.WorldId != "world.ink" && plan.WorldId != "world.papercut")
+            {
+                var ruleKey = plan.WorldId + ".rule.name";
+                if (_boot.Localizer.HasKey(ruleKey)) rule = _boot.Localizer.Get(ruleKey);
+                if (plan.WorldId == "world.stainedglass") rule += "\n" + _boot.Localizer.Get("crossing.glass");
+            }
             _menus.Banner(rule, 3.5f);
             RuleShown?.Invoke(plan);
             _boot.Flow.TransitionTo(FlowStateId.RoomSealEntrance);

@@ -158,7 +158,7 @@ namespace Shards.Game.Rooms
                     ? Mathf.Clamp(_fixture.Emitters[segment.EmitterIndex].Width, 0.2f, 1.5f)
                     : BeamWidth;
                 var glow = GlowMaterial(segment.Color);
-                AddMeshObject("Light Ribbon", BuildRibbon(segment.From, segment.To, beamHeight, width, 0.9f, 0.7f), glow);
+                AddMeshObject("Light Ribbon", BuildRibbon(segment.From, segment.To, beamHeight + 0.85f, width, 0.9f, 0.7f), glow);
                 AddMeshObject("Light Pool", BuildPool(segment.From, segment.To, PoolWidth), glow);
             }
         }
@@ -464,7 +464,8 @@ namespace Shards.Game.Rooms
         /// <summary>灯楼布局在臂端加自发光灯柱与中央光环、臂端地面光斑，抬第一人称档的基准亮度。</summary>
         private void BuildLanternTowers()
         {
-            if (_room.TemplateId != "glass.fp.combat.lantern") return;
+            if (_room.TemplateId == "glass.fp.combat.lantern")
+            {
             var warm = new Color(1f, 0.62f, 0.25f);
             var cool = new Color(0.42f, 0.58f, 0.85f);
             var floor = new Color(0.62f, 0.76f, 0.95f);
@@ -504,6 +505,26 @@ namespace Shards.Game.Rooms
                      })
             {
                 Box("Font Light Ring", _root.transform, new Vector3(0.6f, 0.24f, 0.6f), rim, Quaternion.identity, GlowMaterial(cool));
+            }
+            }
+            // 唱诗席:玫瑰窗大洗光 + 东西两窗洗光 + 中殿地面光斑,抬第一人称基准亮度。
+            if (_room.TemplateId == "glass.fp.combat.choir")
+            {
+                var floor = new Color(0.62f, 0.76f, 0.95f);
+                var violet = new Color(0.85f, 0.5f, 1f);
+                var ruby = new Color(1f, 0.45f, 0.4f);
+                var azure = new Color(0.45f, 0.7f, 1f);
+                Box("Rose Wash", _root.transform, new Vector3(8f, 4f, 0.2f), new Vector3(0f, 2.1f, 10.2f), Quaternion.identity, GlowMaterial(violet));
+                Box("Wash Ruby", _root.transform, new Vector3(0.2f, 3f, 6f), new Vector3(-12.9f, 1.9f, -2f), Quaternion.identity, GlowMaterial(ruby));
+                Box("Wash Azure", _root.transform, new Vector3(0.2f, 3f, 6f), new Vector3(12.9f, 1.9f, 9f), Quaternion.identity, GlowMaterial(azure));
+                foreach (var patch in new[]
+                         {
+                             new Vector3(0f, 0.03f, 6f), new Vector3(0f, 0.03f, -2f), new Vector3(0f, 0.03f, 0f),
+                             new Vector3(-6f, 0.03f, 4f), new Vector3(6f, 0.03f, 4f),
+                         })
+                {
+                    Box("Nave Glow", _root.transform, new Vector3(4f, 0.04f, 4f), patch, Quaternion.identity, GlowMaterial(floor));
+                }
             }
         }
 

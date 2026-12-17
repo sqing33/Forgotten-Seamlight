@@ -16,27 +16,33 @@ namespace Shards.Game.Rooms
     {
         private const string WorldFile = "worlds.json";
         private const string EnemyFile = "enemies.json";
-        private static ContentDatabase _injected;
+        private static readonly HashSet<ContentDatabase> _injected = new HashSet<ContentDatabase>();
 
-        /// <summary>把专属条目注入内容库;重复调用安全。</summary>
+        /// <summary>把专属条目注入主库与样局库( whichever 可用);重复调用安全。</summary>
         public static void EnsureInstalled(GameBootstrap boot)
         {
-            var database = boot?.ContentDatabase;
-            if (database == null || ReferenceEquals(database, _injected))
+            if (boot == null)
             {
                 return;
             }
 
-            _injected = database;
             var source = new DirectoryContentSource(Path.Combine(Application.streamingAssetsPath, StainedGlassLayouts.Folder, "data"));
-            if (source.Exists(WorldFile))
+            foreach (var database in new[] { boot.ContentDatabase, boot.CrossingContent })
             {
-                Inject(database.Worlds, source, WorldFile);
-            }
+                if (database == null || !_injected.Add(database))
+                {
+                    continue;
+                }
 
-            if (source.Exists(EnemyFile))
-            {
-                Inject(database.Enemies, source, EnemyFile);
+                if (source.Exists(WorldFile))
+                {
+                    Inject(database.Worlds, source, WorldFile);
+                }
+
+                if (source.Exists(EnemyFile))
+                {
+                    Inject(database.Enemies, source, EnemyFile);
+                }
             }
         }
 

@@ -18,11 +18,11 @@ namespace Shards.Tests
     {
         private const string LayoutId = "glass.ots.combat.rose-nave";
 
-        private Room BuildGlassRoom()
+        private Room BuildGlassRoom(string layoutId = LayoutId)
         {
             SpawnPlayer();
             DisablePlayerCrits();
-            return StainedGlassLayouts.Resolve(LayoutId).Build(new RoomBuildContext
+            return StainedGlassLayouts.Resolve(layoutId).Build(new RoomBuildContext
             {
                 Config = Bootstrap.Tuning.Rooms,
                 Origin = Vector3.right * 100f,
@@ -93,6 +93,22 @@ namespace Shards.Tests
             var darkLoss = Strike(Player.Unit, dark, 20f).HealthLost;
             Assert.That(litLoss, Is.EqualTo(20f).Within(0.01f), "前提:光中目标吃全额");
             Assert.That(darkLoss, Is.EqualTo(11f).Within(0.01f), "暗处承伤 ×0.55");
+            yield break;
+        }
+
+        /// <summary>第二张战斗布局(lattice)同样执行暗×0.55/光全额的规则实跑。</summary>
+        [UnityTest]
+        public IEnumerator DarkTarget_SecondCombatLayout_RoseNaveAndLattice()
+        {
+            using var room = BuildGlassRoom("glass.td2d.combat.lattice");
+            Bootstrap.Enemies.BindRoom(room);
+            using var world = new StainedGlassWorld(Bootstrap, room, 7);
+            Assert.That(world.Segments.Count, Is.GreaterThan(0), "前提:lattice 有光路");
+            var first = world.Segments[0];
+            var lit = AttachUnit("lit", (first.From + first.To) * 0.5f);
+            var dark = AttachUnit("dark", FindDarkPoint(world));
+            Assert.That(Strike(Player.Unit, lit, 20f).HealthLost, Is.EqualTo(20f).Within(0.01f), "光中目标吃全额");
+            Assert.That(Strike(Player.Unit, dark, 20f).HealthLost, Is.EqualTo(11f).Within(0.01f), "暗处承伤 ×0.55");
             yield break;
         }
 
@@ -192,9 +208,14 @@ namespace Shards.Tests
         public IEnumerator Dispose_UnsubscribesRulesAndClearsBeams()
         {
             using var room = BuildGlassRoom();
+            var originals = room.Root.GetComponentsInChildren<MeshRenderer>().ToDictionary(r => r, r => r.sharedMaterial);
             var world = new StainedGlassWorld(Bootstrap, room, 7);
             var dark = AttachUnit("dark-left", FindDarkPoint(world));
             world.Dispose();
+            foreach (var pair in originals)
+            {
+                Assert.That(pair.Key.sharedMaterial, Is.SameAs(pair.Value), "离房后原始材质必须还原");
+            }
             var loss = Strike(Player.Unit, dark, 20f).HealthLost;
             Assert.That(loss, Is.EqualTo(20f).Within(0.01f), "离房后暗处减伤不得残留");
             var fired = 0;

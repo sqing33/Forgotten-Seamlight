@@ -14,7 +14,7 @@ namespace Shards.Tests
     /// 彩色玻璃六张战斗布局的目录验收:数据校验、每个启用视角两张战术不同的图、
     /// 2D 档单一水平面、3D 档有够得着的高低差,以及光路夹具与布局几何自洽。
     /// </summary>
-    public sealed class StainedGlassLayoutTests
+    public sealed class StainedGlassLayoutTests : GameplayTestBase
     {
         public static readonly IEnumerable<string> AllIds = new[]
         {
@@ -126,10 +126,10 @@ namespace Shards.Tests
             {
                 using var room = StainedGlassLayouts.Resolve(id).Build(new RoomBuildContext
                 {
-                    Config = new RoomBuildConfig(),
+                    Config = TestScenes.FindBootstrap().Tuning.Rooms,
                     Style = slot => BootstrapLikeMaterial(),
                 });
-                var issues = RoomValidator.Validate(room, new RoomBuildConfig());
+                var issues = RoomValidator.Validate(room, TestScenes.FindBootstrap().Tuning.Rooms);
                 Assert.That(issues, Is.Empty, RoomTestSupport.Describe(issues) + " @" + id);
                 yield return null;
             }

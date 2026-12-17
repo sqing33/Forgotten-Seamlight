@@ -113,16 +113,23 @@ namespace Shards.Game.Rooms
             Check("ink.fp.combat.gallery", "world.ink", ViewMode.FirstPerson, RoomFunction.Combat);
             Check("ink.fp.combat.ferry", "world.ink", ViewMode.FirstPerson, RoomFunction.Combat);
             Check("ink.fp.boss.pool", "world.ink", ViewMode.FirstPerson, RoomFunction.Boss);
+            // 与 CrossingRoute 同口径:玻璃条目存在才校验,缺条目时基线样局照常打开。
+            if (content.Worlds.Contains("world.stainedglass"))
+            {
             Check("glass.ots.combat.rose-nave", "world.stainedglass", ViewMode.OverShoulder, RoomFunction.Combat);
             Check("glass.ots.combat.triforium", "world.stainedglass", ViewMode.OverShoulder, RoomFunction.Combat);
             Check("glass.fp.combat.choir", "world.stainedglass", ViewMode.FirstPerson, RoomFunction.Combat);
             Check("glass.fp.combat.lantern", "world.stainedglass", ViewMode.FirstPerson, RoomFunction.Combat);
             Check("glass.td2d.combat.lattice", "world.stainedglass", ViewMode.TopDown2D, RoomFunction.Combat);
             Check("glass.td2d.combat.fountain", "world.stainedglass", ViewMode.TopDown2D, RoomFunction.Combat);
+            }
             _crossing = checkedRooms;
         }
 
         Dictionary<string, IRoomTemplate> _crossing = new Dictionary<string, IRoomTemplate>();
+
+        /// <summary>已登记的样局房间表,供合并前组成一致性断言。</summary>
+        public IReadOnlyDictionary<string, IRoomTemplate> CrossingRooms => _crossing;
 
         public IRoomTemplate Resolve(RoomPlan plan)
         {

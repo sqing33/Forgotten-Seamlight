@@ -25,6 +25,9 @@ namespace Shards.Game.Boot
 
         private const int ShotOneFrame = 150;
         private const int ShotTwoFrame = 330;
+        private const int ShotEntryFrame = 200;
+        private const int ShotRestoreFacingFrame = 205;
+        private const int ShotRestoredFrame = 365;
         private const int QuitFrame = 380;
 
         private static bool _installed;
@@ -35,6 +38,7 @@ namespace Shards.Game.Boot
         private PlayerCharacter _player;
         private string _shots;
         private int _frames;
+        private Quaternion _savedFacing;
         private int _rotatedMirror = -1;
 
         /// <summary>挑当前有光路经过的棱镜(光束端点落在镜面上),保证转镜截图能看到改向。</summary>
@@ -198,6 +202,22 @@ namespace Shards.Game.Boot
             if (_frames == ShotOneFrame)
             {
                 ScreenCapture.CaptureScreenshot(Path.Combine(_shots, "01-lightpath.png"));
+            }
+            else if (_frames == ShotEntryFrame)
+            {
+                _savedFacing = _player.transform.rotation;
+                _player.SnapFacing(-_player.transform.forward);
+                ScreenCapture.CaptureScreenshot(Path.Combine(_shots, "03-entry.png"));
+            }
+            else if (_frames == ShotRestoreFacingFrame)
+            {
+                _player.transform.rotation = _savedFacing;
+            }
+            else if (_frames == ShotRestoredFrame)
+            {
+                _world?.Dispose();
+                _world = null;
+                ScreenCapture.CaptureScreenshot(Path.Combine(_shots, "04-restored.png"));
             }
             else if (_frames == ShotTwoFrame)
             {

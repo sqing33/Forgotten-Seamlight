@@ -9,12 +9,9 @@ using Shards.Core.Randomness;
 namespace Shards.Core.Run
 {
     /// <summary>两层样局。保留教学顺序和左右门的收益，只在获准的双图之间换布局。</summary>
-    public static class CrossingRoute
+    internal static class CrossingRoute
     {
         internal const int LastLayer = 2;
-
-        /// <summary>玻璃房开关:默认关闭保持田园→水墨基线组成;开启后六个登记房位换为彩色玻璃房。</summary>
-        public static bool GlassRoomsEnabled;
         internal const string Ink = "world.ink";
         internal const string Glass = "world.stainedglass";
         private const string Pastoral = "world.pastoral";
@@ -185,14 +182,14 @@ namespace Shards.Core.Run
                 case (1, 7): Add(Rest, RewardCategory.None, RoomFunction.Rest); break;
                 case (1, 8): Add(Boss, RewardCategory.Boon, RoomFunction.Boss); break;
                 case (2, 0): Add(Cloth, RewardCategory.None, RoomFunction.Start); break;
-                case (2, 1): Add(GlassRoomsEnabled ? RoseNave : Bay, RewardCategory.Mod); break;
+                case (2, 1): Add(RunState.GlassRoomsEnabled ? RoseNave : Bay, RewardCategory.Mod); break;
                 case (2, 2):
                     Add(Hay, RewardCategory.None);
-                    Add(GlassRoomsEnabled ? Lattice : Yard, RewardCategory.Heal);
-                    if (GlassRoomsEnabled) Add(Fountain, RewardCategory.None);
+                    Add(RunState.GlassRoomsEnabled ? Lattice : Yard, RewardCategory.Heal);
+                    if (RunState.GlassRoomsEnabled) Add(Fountain, RewardCategory.None);
                     break;
                 case (2, 3):
-                    Add(GlassRoomsEnabled ? Choir : Gallery, RewardCategory.Relic);
+                    Add(RunState.GlassRoomsEnabled ? Choir : Gallery, RewardCategory.Relic);
                     Add(Ferry, RewardCategory.Boon);
                     break;
                 case (2, 4):
@@ -201,12 +198,12 @@ namespace Shards.Core.Run
                     else Add(Lane, RewardCategory.Heal);
                     break;
                 case (2, 5):
-                    Add(GlassRoomsEnabled ? Triforium : Bay, RewardCategory.Boon);
+                    Add(RunState.GlassRoomsEnabled ? Triforium : Bay, RewardCategory.Boon);
                     Add(Bay, RewardCategory.Relic, RoomFunction.Elite);
                     Add(Market, RewardCategory.None, RoomFunction.Shop);
                     break;
                 case (2, 6):
-                    Add(GlassRoomsEnabled ? Lantern : Ferry, RewardCategory.Heal);
+                    Add(RunState.GlassRoomsEnabled ? Lantern : Ferry, RewardCategory.Heal);
                     Add(Gallery, RewardCategory.Mod);
                     break;
                 case (2, 7): Add(Well, RewardCategory.None, RoomFunction.Rest); break;
