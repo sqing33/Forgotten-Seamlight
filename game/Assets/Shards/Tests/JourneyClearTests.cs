@@ -126,9 +126,13 @@ namespace Shards.Tests
             EnemyWarning warning = null;
             Projectile shot = null;
             ProjectileEndReason? shotEnd = null;
+            var shotClearedInFlight = false;
             Bootstrap.Projectiles.Despawned += (projectile, reason) =>
             {
-                if (projectile == shot) shotEnd = reason;
+                if (projectile != shot) return;
+                shotEnd = reason;
+                // 回收的对象可能马上被同帧玩家子弹复用，这里记录回收瞬间的状态而不是事后看池对象。
+                shotClearedInFlight = !projectile.IsFlying;
             };
             int clears = 0, heals = 0, rewards = 0;
             UnitHealedEvent recovery = null;
@@ -162,9 +166,10 @@ namespace Shards.Tests
             var offer = run.Reward;
             Assert.That(offer, Is.Not.Null);
             Assert.That(shotEnd, Is.EqualTo(ProjectileEndReason.Cleared));
-            Assert.That(shot.IsFlying, Is.False);
+            Assert.That(shotClearedInFlight, Is.True);
             Assert.That(warning.IsFinished, Is.True);
-            Assert.That(Bootstrap.Projectiles.Active, Is.Empty);
+            // 清房收回敌方残留投射物；玩家同一帧射出的子弹按设计可以继续飞。
+            Assert.That(Bootstrap.Projectiles.Active.Where(p => p.Faction != Faction.Player), Is.Empty);
             Assert.That(Bootstrap.Enemies.Warnings.Active, Is.Empty);
             Assert.That(Bootstrap.Enemies.PendingEffects, Is.Zero);
             Assert.That(Bootstrap.Ui.Root.Q<Label>("journey-banner").text, Is.EqualTo(Bootstrap.Localizer.Get("journey.field.clear")));
