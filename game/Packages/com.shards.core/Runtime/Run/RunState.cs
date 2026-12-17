@@ -189,6 +189,9 @@ namespace Shards.Core.Run
             return StartCore(content, random, build, false);
         }
 
+        /// <summary>玻璃房路由开关:游戏层按命令行/选项写入,路由与测试读写;默认关保持基线组成。</summary>
+        public static bool GlassRoomsEnabled;
+
         public static void ValidateCrossing(ContentDatabase content) => CrossingRoute.Validate(content);
 
         /// <summary>用独立样局内容开始田园、水墨两层旅程。构筑须使用同一份内容。</summary>

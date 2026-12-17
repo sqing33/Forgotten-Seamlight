@@ -141,9 +141,13 @@ namespace Shards.Game.Boot
         internal bool CrossingAvailable => _crossing != null;
         internal ContentDatabase CrossingContent => _crossing?.Database;
 
+        /// <summary>主内容库;专属内容注入(如彩色玻璃)与只读查询都走这里。</summary>
+        internal ContentDatabase ContentDatabase => _content?.Database;
+
         private void Awake()
         {
             Options = LaunchOptions.FromCommandLine();
+            Shards.Core.Run.RunState.GlassRoomsEnabled = Options.GlassRoute;
 
             // 先读内容数据:校验不通过就什么都不创建(design.md D4)。
             ContentLoadResult content;
@@ -180,9 +184,11 @@ namespace Shards.Game.Boot
             {
                 var extra = GameContent.LoadCrossing(dataDirectory);
                 var folder = System.IO.Path.Combine(dataDirectory, "..", "Crossing");
+                _crossing = extra;
+                // 玻璃条目先注入样局库,BindCrossing 的条件校验与房间登记才能命中。
+                Rooms.StainedGlassContent.EnsureInstalled(this);
                 Layouts.BindCrossing(extra.Database, Rooms.LayoutRoomTemplateSource.LoadOrThrow(
                     new DirectoryContentSource(folder), Tuning.Rooms));
-                _crossing = extra;
             }
             catch (Exception problem)
             {
@@ -191,6 +197,8 @@ namespace Shards.Game.Boot
 
             TimeControl = new TimeController();
             _content = content;
+            // 彩色玻璃世界定义先于任何 plan 生成注入主内容库，避免"先进房才注入"的循环依赖。
+            Rooms.StainedGlassContent.EnsureInstalled(this);
             Combat = CreateCombat(content);
             AttackDebug = Combat.gameObject.AddComponent<AttackDebugOverlay>();
             AttackDebug.Initialize(Combat, Tuning.AttackDebug);
@@ -256,6 +264,7 @@ namespace Shards.Game.Boot
         {
             if (Journey?.Run != null || Flow.Current != FlowStateId.MainMenu) throw new InvalidOperationException();
             Options = LaunchOptions.Parse(args);
+            Shards.Core.Run.RunState.GlassRoomsEnabled = Options.GlassRoute;
             var options = JourneyPilotOptions.Parse(args);
             if (options != null) gameObject.AddComponent<JourneyPilot>().BeginTest(this, options);
         }

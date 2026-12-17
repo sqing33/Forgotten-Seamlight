@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Shards.Core.Build;
 using Shards.Core.Data;
@@ -11,6 +13,9 @@ namespace Shards.Core.Tests.Run
 {
     public class CrossingRouteTests
     {
+        [TearDown]
+        public void ResetGlassRoute() => RunState.GlassRoomsEnabled = false;
+
         private ContentDatabase _content;
 
         [OneTimeSetUp]
@@ -20,6 +25,15 @@ namespace Shards.Core.Tests.Run
             _content = ContentLoader.Load(source).ThrowIfInvalid().Database;
             var issues = new List<ContentIssue>();
             _content.Enemies.Load(ContentJson.Parse(source.ReadText("crossing/enemies.json")), ContentJson.CreateSerializer(), issues);
+            // 玻璃世界的世界定义与棱镜哨兵在专属根 StreamingAssets/StainedGlass/data（与 StainedGlassContent 注入同口径）；
+            // 先世界后敌人合并进同一样库，样局严格校验与编成才看得到哨兵。
+            var glassData = Path.Combine(Directory.GetParent(TestData.DataDirectory)!.FullName, "StainedGlass", "data");
+            var worldPath = Path.Combine(glassData, "worlds.json");
+            if (File.Exists(worldPath))
+                _content.Worlds.Load((JArray)ContentJson.Parse(File.ReadAllText(worldPath)), ContentJson.CreateSerializer(), issues);
+            var enemyPath = Path.Combine(glassData, "enemies.json");
+            if (File.Exists(enemyPath))
+                _content.Enemies.Load((JArray)ContentJson.Parse(File.ReadAllText(enemyPath)), ContentJson.CreateSerializer(), issues);
             Assert.IsEmpty(issues);
         }
 
@@ -57,8 +71,9 @@ namespace Shards.Core.Tests.Run
         public void AllTenForks_KeepPracticeRoomsAndDeliverEveryPromisedReward()
         {
             var seen = new HashSet<string>();
-            for (int mask = 0; mask < 1 << 11; mask++)
+            for (int mask = 0; mask < 1 << 12; mask++)
             {
+                RunState.GlassRoomsEnabled = (mask & (1 << 11)) != 0;
                 var run = Start();
                 int bit = 0;
                 bool eventChosen = false;
@@ -86,15 +101,25 @@ namespace Shards.Core.Tests.Run
                     Assert.AreEqual(expectedFunction, room.Function == RoomFunction.Elite ? RoomFunction.Combat : room.Function);
                     bool inkRoom = index == 10 || index == 12 || index == 13 || index == 15 || index == 17 ||
                         (index == 14 && room.Function != RoomFunction.Shop);
-                    Assert.AreEqual(inkRoom ? "world.ink" : "world.pastoral", room.WorldId);
-                    if (room.WorldId == "world.ink")
+                    if (room.WorldId == "world.stainedglass")
                     {
-                        Assert.AreEqual(index == 10 || index == 13 || index == 14 ? ViewMode.OverShoulder : ViewMode.FirstPerson, room.ViewMode);
+                        // 玻璃房只出现在已登记的 Alternate 换门位(第二层 step 1-6),视角随模板档位。
+                        Assert.IsTrue(index >= 10 && index <= 15, $"玻璃房出现在未登记换门位 {index}");
+                        Assert.AreEqual(index == 11 || index == 13 ? ViewMode.TopDown2D :
+                            index == 10 || index == 14 ? ViewMode.OverShoulder : ViewMode.FirstPerson, room.ViewMode);
                     }
                     else
                     {
-                        Assert.AreEqual(index == 13, room.ViewMode == ViewMode.FirstPerson);
-                        Assert.Contains(room.ViewMode, new[] { ViewMode.TopDown2D, ViewMode.OverShoulder, ViewMode.FirstPerson });
+                        Assert.AreEqual(inkRoom ? "world.ink" : "world.pastoral", room.WorldId);
+                        if (room.WorldId == "world.ink")
+                        {
+                            Assert.AreEqual(index == 10 || index == 13 || index == 14 ? ViewMode.OverShoulder : ViewMode.FirstPerson, room.ViewMode);
+                        }
+                        else
+                        {
+                            Assert.AreEqual(index == 13, room.ViewMode == ViewMode.FirstPerson);
+                            Assert.Contains(room.ViewMode, new[] { ViewMode.TopDown2D, ViewMode.OverShoulder, ViewMode.FirstPerson });
+                        }
                     }
                     if (index == 14 && room.Function == RoomFunction.Shop)
                     {
@@ -130,8 +155,9 @@ namespace Shards.Core.Tests.Run
 
                     if (index == 17) break;
                     bool fork = room.Step >= 1 && room.Step <= 5;
-                    bool shopTier = run.Doors.Count == 3;
-                    Assert.AreEqual(shopTier ? 3 : fork ? 2 : 1, run.Doors.Count);
+                    bool shopTier = run.Doors.Any(d => d.Function == RoomFunction.Shop);
+                    bool tripleNext = shopTier || (RunState.GlassRoomsEnabled && room.Layer == 2 && room.Step == 1);
+                    Assert.AreEqual(tripleNext ? 3 : fork ? 2 : 1, run.Doors.Count);
                     if (shopTier)
                     {
                         Assert.AreEqual(13, index);
@@ -218,7 +244,7 @@ namespace Shards.Core.Tests.Run
                 CollectionAssert.Contains(first[0].Affixes, "affix.shield");
             }
 
-            if (room.RoomIndex == 4 || room.RoomIndex == 12 || room.RoomIndex == 15)
+            if ((room.RoomIndex == 4 || room.RoomIndex == 12 || room.RoomIndex == 15) && room.WorldId != "world.stainedglass")
             {
                 Assert.AreEqual(RoomFunction.Combat, room.Function);
                 Assert.AreEqual(1, first.Count);
@@ -226,7 +252,11 @@ namespace Shards.Core.Tests.Run
                 Assert.AreEqual(room.Layer == 1 ? ViewMode.OverShoulder : ViewMode.FirstPerson, room.ViewMode);
             }
 
-            if (room.RoomIndex == 10)
+            if (room.RoomIndex == 10 && room.WorldId == "world.stainedglass")
+            {
+                Assert.IsTrue(first.Any(e => e.EnemyId == "enemy.prism_sentinel"), "玻璃房波次应含棱镜哨兵。");
+            }
+            else if (room.RoomIndex == 10)
             {
                 Assert.AreEqual(2, plan.EnemyCount);
                 Assert.AreEqual(2, plan.Waves.Count);
@@ -236,7 +266,9 @@ namespace Shards.Core.Tests.Run
             else if (room.Layer == 2 && room.IsCombatType)
             {
                 Assert.GreaterOrEqual(plan.EnemyCount, 3);
-                Assert.Greater(plan.Budget, run.History[10].Encounter.Budget);
+                // 预算递增是水墨脚本编成的基线语义;玻璃房走通用编成,只断言规模。
+                if (room.WorldId != "world.stainedglass" && run.History[10].WorldId != "world.stainedglass")
+                    Assert.Greater(plan.Budget, run.History[10].Encounter.Budget);
             }
 
             if (room.Function == RoomFunction.Boss)

@@ -1,0 +1,38 @@
+{
+  "id": "glass.td2d.combat.fountain",
+  "description": "殉道堂八角泉庭。八面彩窗墙板围出八角内庭,中央是泉座;四扇窗把光投在墙板斜面上,环外的棱镜能把光扫过环外走廊,奖励摆在北廊,八角内庭留给交汇的光路。",
+  "world": "world.stainedglass",
+  "viewMode": "topDown2D",
+  "function": "combat",
+  "arena": { "size": [28, 28], "wallHeight": 4 },
+  "cover": [
+    { "center": [0, 10], "size": [5.6, 1.5], "height": 2.5 },
+    { "center": [0, -10], "size": [5.6, 1.5], "height": 2.5 },
+    { "center": [10, 0], "size": [1.5, 5.6], "height": 2.5 },
+    { "center": [-10, 0], "size": [1.5, 5.6], "height": 2.5 },
+    { "center": [6.75, 6.75], "size": [1.5, 7.6], "height": 2.5, "yaw": 135 },
+    { "center": [-6.75, 6.75], "size": [1.5, 7.6], "height": 2.5, "yaw": 225 },
+    { "center": [6.75, -6.75], "size": [1.5, 7.6], "height": 2.5, "yaw": 225 },
+    { "center": [-6.75, -6.75], "size": [1.5, 7.6], "height": 2.5, "yaw": 135 },
+    { "center": [0, 0], "size": [3, 3], "height": 2.5 }
+  ],
+  "playerSpawn": { "position": [0, 0, -12], "yaw": 0 },
+  "enemySpawns": [
+    { "position": [8, 0, 8], "tags": ["ground"] },
+    { "position": [-8, 0, 8], "tags": ["ground"] },
+    { "position": [8, 0, -8], "tags": ["ground"] },
+    { "position": [-8, 0, -8], "tags": ["ground"] },
+    { "position": [12, 0, 0], "tags": ["ground"] },
+    { "position": [-12, 0, 0], "tags": ["ground"] },
+    { "position": [7, 0, -11], "tags": ["ground"] },
+    { "position": [-7, 0, 11], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [0, -14] },
+    { "role": "exit", "position": [-14, 6] },
+    { "role": "exit", "position": [14, 6] },
+    { "role": "exit", "position": [0, 14] }
+  ],
+  "props": {},
+  "rewardSpot": [6, 0, 10.5]
+}

@@ -15,7 +15,9 @@ namespace Shards.Game.Rooms
             _templates ??= LayoutRoomTemplateSource.LoadOrThrow(
                 new DirectoryContentSource(Path.Combine(Application.streamingAssetsPath, "Crossing")),
                 new RoomBuildConfig());
-            return _templates.Find(id) ?? throw new InvalidOperationException($"未找到样局房间模板 {id}。");
+            // 玻璃六图只在包内专属根,共享 Crossing/rooms 不携带副本;与 BindCrossing 同口径回退到专属源。
+            return _templates.Find(id) ?? StainedGlassLayouts.Source.Find(id)
+                ?? throw new InvalidOperationException($"未找到样局房间模板 {id}。");
         }
     }
 }

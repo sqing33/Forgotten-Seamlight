@@ -14,6 +14,7 @@ namespace Shards.Game.Boot
         public const string ScreenshotDirectoryArgument = "-shardsScreenshotDir";
         public const string DataDirectoryArgument = "-shardsDataDir";
         public const string DebugAttacksArgument = "-shardsDebugAttacks";
+        public const string GlassRouteArgument = "-shardsGlassRoute";
         public const string UserDataDirectoryArgument = "-shardsUserDataDir";
 
         /// <summary>命令行指定的随机种子;未指定时为空。</summary>
@@ -30,6 +31,9 @@ namespace Shards.Game.Boot
 
         /// <summary>启动时就打开判定调试显示(design.md D8)。</summary>
         public bool DebugAttacks { get; private set; }
+
+        /// <summary>命令行开启玻璃房路由(-shardsGlassRoute);默认关闭,两层样局保持田园→水墨基线组成。</summary>
+        public bool GlassRoute { get; private set; }
 
         /// <summary>用户数据目录(设置文件所在的位置);未指定时用系统给这个程序的用户数据目录。</summary>
         public string UserDataDirectory { get; private set; }
@@ -52,6 +56,7 @@ namespace Shards.Game.Boot
                 ScreenshotDirectory = GetValue(arguments, ScreenshotDirectoryArgument),
                 DataDirectory = GetValue(arguments, DataDirectoryArgument),
                 DebugAttacks = HasFlag(arguments, DebugAttacksArgument),
+                GlassRoute = HasFlag(arguments, GlassRouteArgument),
                 UserDataDirectory = GetValue(arguments, UserDataDirectoryArgument),
                 HasWindowArguments = HasFlag(arguments, "-screen-fullscreen") || HasFlag(arguments, "-screen-width")
                                      || HasFlag(arguments, "-screen-height") || HasFlag(arguments, "-window-mode"),

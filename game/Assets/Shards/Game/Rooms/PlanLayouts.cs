@@ -124,11 +124,12 @@ namespace Shards.Game.Rooms
         {
             RunState.ValidateCrossing(content);
             var checkedRooms = new Dictionary<string, IRoomTemplate>();
-            void Check(string id, string world, ViewMode view, RoomFunction kind)
+            void Check(string id, string world, ViewMode view, RoomFunction kind, IRoomTemplateSource catalog = null)
             {
                 int minExits = kind == RoomFunction.Combat ? 2 : kind == RoomFunction.Event ? 3 : kind == RoomFunction.Shop ? 2 : 1;
                 bool noEnemies = kind is RoomFunction.Shop or RoomFunction.Event;
-                if (!(source.Find(id) is LayoutRoomTemplate room) || room.World != world ||
+                var from = catalog ?? source;
+                if (!(from.Find(id) is LayoutRoomTemplate room) || room.World != world ||
                     room.ViewMode != Mode(view) || room.Function != kind || !content.Worlds.Get(world).Allows(view) ||
                     room.Layout.Doors.Count(d => d.Role == RoomDoorRole.Exit) < minExits ||
                     (kind is RoomFunction.Combat or RoomFunction.Boss && room.Layout.EnemySpawns.Count == 0) ||
@@ -145,10 +146,25 @@ namespace Shards.Game.Rooms
             Check("ink.fp.combat.gallery", "world.ink", ViewMode.FirstPerson, RoomFunction.Combat);
             Check("ink.fp.combat.ferry", "world.ink", ViewMode.FirstPerson, RoomFunction.Combat);
             Check("ink.fp.boss.pool", "world.ink", ViewMode.FirstPerson, RoomFunction.Boss);
+            // 与 CrossingRoute 同口径:玻璃条目存在才校验,缺条目时基线样局照常打开。
+            // 玻璃六图只放包内专属根(StreamingAssets/StainedGlass/rooms),共享 Crossing/rooms 不携带副本。
+            if (content.Worlds.Contains("world.stainedglass"))
+            {
+                var glass = StainedGlassLayouts.Source;
+                Check("glass.ots.combat.rose-nave", "world.stainedglass", ViewMode.OverShoulder, RoomFunction.Combat, glass);
+                Check("glass.ots.combat.triforium", "world.stainedglass", ViewMode.OverShoulder, RoomFunction.Combat, glass);
+                Check("glass.fp.combat.choir", "world.stainedglass", ViewMode.FirstPerson, RoomFunction.Combat, glass);
+                Check("glass.fp.combat.lantern", "world.stainedglass", ViewMode.FirstPerson, RoomFunction.Combat, glass);
+                Check("glass.td2d.combat.lattice", "world.stainedglass", ViewMode.TopDown2D, RoomFunction.Combat, glass);
+                Check("glass.td2d.combat.fountain", "world.stainedglass", ViewMode.TopDown2D, RoomFunction.Combat, glass);
+            }
             _crossing = checkedRooms;
         }
 
         Dictionary<string, IRoomTemplate> _crossing = new Dictionary<string, IRoomTemplate>();
+
+        /// <summary>已登记的样局房间表,供合并前组成一致性断言。</summary>
+        public IReadOnlyDictionary<string, IRoomTemplate> CrossingRooms => _crossing;
 
         public IRoomTemplate Resolve(RoomPlan plan)
         {

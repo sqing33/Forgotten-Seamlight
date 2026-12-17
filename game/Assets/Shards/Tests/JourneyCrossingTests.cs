@@ -5,8 +5,13 @@ using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using Shards.Core.Build;
+using Shards.Core.Combat;
+using Shards.Core.Data;
+using Shards.Core.Difficulty;
 using Shards.Core.Localization;
 using Shards.Core.Narrative;
+using Shards.Core.Randomness;
 using Shards.Core.Run;
 using Shards.Game.Boot;
 using Shards.Game.Flow;
@@ -34,6 +39,20 @@ namespace Shards.Tests
         }
 
         private static Dictionary<string, string> _storyTable;
+
+        /// <summary>
+        /// 共享 zh-Hans.json 的六条玻璃键由整合会话并入 main(见 README §4);本分支不携带整表副本。
+        /// 测试在内存文本表里补上这六条的最终键值,让玻璃横幅/规则取值走生产路径。
+        /// </summary>
+        private static readonly Dictionary<string, string> GlassLocalization = new Dictionary<string, string>
+        {
+            ["crossing.glass"] = "彩色玻璃　·　暗处减伤，光中恢复。转动棱镜改写光路，哨兵会抢着转。",
+            ["world.stainedglass.name"] = "彩色玻璃",
+            ["world.stainedglass.rule.name"] = "光路",
+            ["world.stainedglass.rule.desc"] = "光束照不到的暗处里,你与棱镜哨兵受到的伤害降低 45%;回到光里即恢复全额。房间里的棱镜可以被你和哨兵转动,每转一次,光路就改写一次。",
+            ["world.stainedglass.mirror.prompt"] = "转动棱镜",
+            ["enemy.prism_sentinel.name"] = "棱镜哨兵",
+        };
 
         private string _userData;
         private GameBootstrap _game;
@@ -86,6 +105,8 @@ namespace Shards.Tests
             var entries = new Dictionary<string, string>();
             foreach (var property in JObject.Parse(File.ReadAllText(tablePath)).Properties())
                 entries[property.Name] = (string)property.Value;
+            foreach (var pair in GlassLocalization)
+                if (!entries.ContainsKey(pair.Key)) entries[pair.Key] = pair.Value;
             _game.Ui.Text.Localizer.SetLanguage(new LocalizationTable(LocalizationTable.SimplifiedChinese, entries));
             _game.Ui.Text.Refresh();
         }
@@ -199,6 +220,8 @@ namespace Shards.Tests
             yield return WaitUntil(() => _game.Journey.Run?.CurrentRoom?.RoomIndex == 10 && _game.Journey.InControl,
                 150000, "未进入第 10 房。", pump: true);
             Assert.That(_game.Journey.Run.CurrentRoom.WorldId, Is.EqualTo("world.ink"));
+            Assert.That(_game.Ui.GetLayer(UiLayer.Hud).Q<Label>("journey-banner").text,
+                Is.EqualTo(_game.Ui.Text.Localizer.Get("crossing.ink")), "生产 GrantControl 的水墨横幅保持旧文案。");
             Assert.That(_game.Ui.IsModalOpen, Is.False);
             pilot.enabled = false;
             BindTestDevices();
@@ -533,6 +556,142 @@ namespace Shards.Tests
             JObject payload = ReadPayload(dir);
             Assert.That(payload["profile"]["settledRuns"].Select(t => (string)t), Does.Contain("cx-retry"));
             Assert.That(payload["checkpoint"].Type, Is.EqualTo(JTokenType.Null));
+        }
+
+        /// <summary>
+        /// 四档横幅走生产路径:进样局起始房后读真实 HUD 横幅标签(GrantControl 写入),等于
+        /// WorldRuleBanner(当前房计划);再用真实 RoomPlan(pastoral/ink/papercut/stainedglass)与缺键未知世界
+        /// 逐个核对这同一个生产方法。既有三档文案一字不变,新世界取规则键,玻璃追加 crossing.glass。
+        /// </summary>
+        [UnityTest, Timeout(3600000)]
+        public IEnumerator RuleBanner_FourWorlds_ResolveToFullSentences()
+        {
+            yield return StartSession(SubDir("rule-banner"));
+            var loc = _game.Ui.Text.Localizer;
+            foreach (var key in new[] { "journey.field.rule", "crossing.ink", "crossing.line", "crossing.retrace",
+                "journey.field.rule.papercut", "world.stainedglass.rule.name", "crossing.glass" })
+                Assert.That(loc.HasKey(key), Is.True, "键缺失会让横幅退化为键名: " + key);
+
+            // 生产路径:点样局入口进入起始房,GrantControl 真的把规则写到 HUD 的 journey-banner 上。
+            var hud = _game.Ui.GetLayer(UiLayer.Hud);
+            yield return Click(hud.Q<Button>("main-crossing"));
+            yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.InControl, 6000, "样局未进入起始房间。");
+            var journey = _game.Journey;
+            var starting = journey.Run.CurrentRoom;
+            var banner = hud.Q<Label>("journey-banner");
+            Assert.That(banner, Is.Not.Null, "生产 GrantControl 应写出规则横幅。");
+            Assert.That(banner.text, Is.EqualTo(journey.WorldRuleBanner(starting)));
+            Assert.That(banner.text, Is.EqualTo(loc.Get("journey.field.rule")), "田园起始房横幅保持旧文案。");
+
+            // 样局库此时含田园/水墨/剪纸/彩色玻璃(EnsureInstalled 注入);直接用真实 RoomPlan 走 WorldRuleBanner。
+            var content = _game.Combat.Content;
+            Assert.That(content.Worlds.Contains("world.ink"), Is.True);
+            Assert.That(content.Worlds.Contains("world.papercut"), Is.True);
+            Assert.That(content.Worlds.Contains("world.stainedglass"), Is.True);
+            var context = new CombatContext(content, CoreBehaviors.CreateRegistry(), new Rng(1UL), null);
+            PlayerBuild Fresh() => new PlayerBuild(context, context.CreatePlayer("rule-banner", 100f));
+
+            RunState.GlassRoomsEnabled = false;
+            try
+            {
+                var inkRun = RunState.StartCrossing(content, 3UL, Fresh());
+                AdvanceTo(inkRun, 10);
+                Assert.That(inkRun.CurrentRoom.WorldId, Is.EqualTo("world.ink"));
+                Assert.That(inkRun.CurrentRoom.Step, Is.EqualTo(1));
+                Assert.That(journey.WorldRuleBanner(inkRun.CurrentRoom), Is.EqualTo(loc.Get("crossing.ink")));
+                AdvanceTo(inkRun, 12);
+                Assert.That(inkRun.CurrentRoom.WorldId, Is.EqualTo("world.ink"));
+                Assert.That(inkRun.CurrentRoom.Step, Is.EqualTo(3));
+                Assert.That(journey.WorldRuleBanner(inkRun.CurrentRoom),
+                    Is.EqualTo(loc.Get("crossing.ink") + "\n" + loc.Get("crossing.line")));
+
+                RunState.GlassRoomsEnabled = true;
+                var glassRun = RunState.StartCrossing(content, 3UL, Fresh());
+                AdvanceTo(glassRun, 10);
+                Assert.That(glassRun.CurrentRoom.WorldId, Is.EqualTo("world.stainedglass"));
+                Assert.That(journey.WorldRuleBanner(glassRun.CurrentRoom),
+                    Is.EqualTo(loc.Get("world.stainedglass.rule.name") + "\n" + loc.Get("crossing.glass")));
+            }
+            finally
+            {
+                RunState.GlassRoomsEnabled = false;
+            }
+
+            RoomPlan papercutPlan = null;
+            for (ulong seed = 1; seed <= 200 && papercutPlan == null; seed++)
+            {
+                var run = RunState.Start(content, seed, Fresh());
+                foreach (var door in run.Doors)
+                {
+                    if (door.WorldId == "world.papercut")
+                    {
+                        papercutPlan = door;
+                        break;
+                    }
+                }
+            }
+            Assert.That(papercutPlan, Is.Not.Null, "常规局应能生成剪纸房计划。");
+            Assert.That(journey.WorldRuleBanner(papercutPlan), Is.EqualTo(loc.Get("journey.field.rule.papercut")));
+
+            var unknown = RulePlan("world.dunhuang", 1);
+            Assert.That(journey.WorldRuleBanner(unknown), Is.EqualTo(loc.Get("journey.field.rule")),
+                "缺键的未知世界应回退旧文案,不显示键名。");
+            Assert.That(journey.WorldRuleBanner(unknown), Does.Not.Contain("⟦"));
+        }
+
+        private static void AdvanceTo(RunState run, int index)
+        {
+            while (run.CurrentRoom.RoomIndex < index)
+            {
+                if (run.Phase == RunPhase.InRoom) run.CompleteRoom();
+                run.EnterDoor(0);
+            }
+        }
+
+        /// <summary>用 RoomPlan 的 JSON 构造器造一个缺键未知世界的计划,验证 WorldRuleBanner 的空键回退。</summary>
+        private static RoomPlan RulePlan(string worldId, int step)
+        {
+            var ctor = typeof(RoomPlan).GetConstructors(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .Single(c => c.GetParameters().Length == 13);
+            return (RoomPlan)ctor.Invoke(new object[]
+            {
+                1, step, 1, 0, Shards.Core.Difficulty.RoomFunction.Combat, new RoomCategory(worldId, ViewMode.OverShoulder), "test." + worldId,
+                RewardCategory.None, HardRewardBonus.None, 1f, 1f, null, 1UL,
+            });
+        }
+
+        /// <summary>开关开启后,回放驾驶沿基线门序走到第二层第一战斗位,经 JourneyController 实际进入玻璃房并完成房间规则。</summary>
+        [UnityTest, Timeout(3600000)]
+        public IEnumerator GlassRoute_JourneyController_EntersGlassRoomAndCompletesRoomRule()
+        {
+            {
+                string dir = SubDir("glass-route");
+                yield return StartSession(dir);
+                _game.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "crossing", "-shardsPilotDir", "unused",
+                    "-shardsGod", "-shardsGlassRoute", "-shardsDoors", "0,0,0,0,0,0,0,0,0,0", "-shardsTimeout", "3600" });
+                var pilot = _game.GetComponent<JourneyPilot>();
+                Assert.That(pilot, Is.Not.Null, "未创建回放驾驶器。");
+                int frames = 0;
+                while (frames++ < 150000 && !pilot.Finished
+                    && !(_game.Journey.Run != null && _game.Journey.Run.CurrentRoom.RoomIndex == 10 && _game.Journey.InControl))
+                {
+                    yield return null;
+                    UiInputPump.Pump();
+                }
+                Assert.That(pilot.Finished, Is.False, "Pilot 提前结束: " + pilot.Diagnostic);
+                var run = _game.Journey.Run;
+                Assert.That(run != null && run.CurrentRoom.RoomIndex == 10 && _game.Journey.InControl, Is.True,
+                    "未到达玻璃房。 " + pilot.Diagnostic);
+                Assert.That(run.CurrentRoom.WorldId, Is.EqualTo("world.stainedglass"));
+                Assert.That(run.CurrentRoom.TemplateId, Is.EqualTo("glass.ots.combat.rose-nave"));
+                // 房间规则完成:生产 GrantControl 写出的横幅是规则键 + crossing.glass,且玻璃布景真实挂载。
+                var loc = _game.Ui.Text.Localizer;
+                Assert.That(loc.HasKey("world.stainedglass.rule.name"), Is.True);
+                Assert.That(_game.Ui.GetLayer(UiLayer.Hud).Q<Label>("journey-banner").text,
+                    Is.EqualTo(loc.Get("world.stainedglass.rule.name") + "\n" + loc.Get("crossing.glass")));
+                Assert.That(UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                    .Any(t => t.name == "Stained Glass Scenery"), Is.True, "玻璃布景未挂载。");
+            }
         }
 
         [UnityTest, Timeout(3600000)]

@@ -13,6 +13,7 @@ namespace Shards.Core.Run
     {
         internal const int LastLayer = 2;
         internal const string Ink = "world.ink";
+        internal const string Glass = "world.stainedglass";
         private const string Pastoral = "world.pastoral";
         private const string Start = "room.pastoral.start";
         private const string Hill = "room.pastoral.shoulder.a";
@@ -31,6 +32,12 @@ namespace Shards.Core.Run
         private const string Pool = "ink.fp.boss.pool";
         private const string Market = "pastoral.td2d.shop.market";
         private const string Stall = "ink.ots.event.inkstall";
+        private const string RoseNave = "glass.ots.combat.rose-nave";
+        private const string Triforium = "glass.ots.combat.triforium";
+        private const string Choir = "glass.fp.combat.choir";
+        private const string Lantern = "glass.fp.combat.lantern";
+        private const string Lattice = "glass.td2d.combat.lattice";
+        private const string Fountain = "glass.td2d.combat.fountain";
 
         // 在发开局武器之前检查核心目录。新增的七张实图由游戏层的样局目录单独解析。
         internal static void Validate(ContentDatabase content)
@@ -53,6 +60,19 @@ namespace Shards.Core.Run
             Require(Lane, ViewMode.FirstPerson, RoomFunction.Combat);
             Require(Rest, ViewMode.OverShoulder, RoomFunction.Rest);
             Require(Boss, ViewMode.OverShoulder, RoomFunction.Boss);
+            // 玻璃世界存在时严格校验三视角与哨兵;世界缺失由 BindCrossing 的房间登记 fail-fast 兜底。
+            if (content.Worlds.Contains(Glass))
+            {
+                var glass = content.Worlds.Get(Glass);
+                if (!glass.Allows(ViewMode.OverShoulder) || !glass.Allows(ViewMode.FirstPerson) || !glass.Allows(ViewMode.TopDown2D))
+                    throw new InvalidOperationException("样局世界表缺少 world.stainedglass 的三视角授权。");
+                if (!content.Enemies.Contains("enemy.prism_sentinel"))
+                    throw new InvalidOperationException("样局敌人表缺少棱镜哨兵定义。");
+                var sentinel = content.Enemies.Get("enemy.prism_sentinel");
+                if (!sentinel.AppearsIn(Glass, ViewMode.OverShoulder) || !sentinel.AppearsIn(Glass, ViewMode.FirstPerson)
+                    || !sentinel.AppearsIn(Glass, ViewMode.TopDown2D))
+                    throw new InvalidOperationException("棱镜哨兵缺少彩色玻璃三视角的出现配置。");
+            }
             CrossingEncounters.Validate(content);
 
             // 最多领取 3 + 2 + 3 个加成。即使先升满最便宜的几项，最后一次仍须有三项可选。
@@ -90,6 +110,9 @@ namespace Shards.Core.Run
                     Cloth or Well or Market => new RoomCategory(Pastoral, ViewMode.TopDown2D),
                     Bay or Bridge or Stall => new RoomCategory(Ink, ViewMode.OverShoulder),
                     Gallery or Ferry or Pool => new RoomCategory(Ink, ViewMode.FirstPerson),
+                    RoseNave or Triforium => new RoomCategory(Glass, ViewMode.OverShoulder),
+                    Choir or Lantern => new RoomCategory(Glass, ViewMode.FirstPerson),
+                    Lattice or Fountain => new RoomCategory(Glass, ViewMode.TopDown2D),
                     _ => content.RoomTemplates.Get(id).Category,
                 };
                 var bonus = HardRewardBonus.None;
@@ -159,13 +182,14 @@ namespace Shards.Core.Run
                 case (1, 7): Add(Rest, RewardCategory.None, RoomFunction.Rest); break;
                 case (1, 8): Add(Boss, RewardCategory.Boon, RoomFunction.Boss); break;
                 case (2, 0): Add(Cloth, RewardCategory.None, RoomFunction.Start); break;
-                case (2, 1): Add(Bay, RewardCategory.Mod); break;
+                case (2, 1): Add(RunState.GlassRoomsEnabled ? RoseNave : Bay, RewardCategory.Mod); break;
                 case (2, 2):
                     Add(Hay, RewardCategory.None);
-                    Add(Yard, RewardCategory.Heal);
+                    Add(RunState.GlassRoomsEnabled ? Lattice : Yard, RewardCategory.Heal);
+                    if (RunState.GlassRoomsEnabled) Add(Fountain, RewardCategory.None);
                     break;
                 case (2, 3):
-                    Add(Gallery, RewardCategory.Relic);
+                    Add(RunState.GlassRoomsEnabled ? Choir : Gallery, RewardCategory.Relic);
                     Add(Ferry, RewardCategory.Boon);
                     break;
                 case (2, 4):
@@ -174,12 +198,12 @@ namespace Shards.Core.Run
                     else Add(Lane, RewardCategory.Heal);
                     break;
                 case (2, 5):
-                    Add(Bay, RewardCategory.Boon);
+                    Add(RunState.GlassRoomsEnabled ? Triforium : Bay, RewardCategory.Boon);
                     Add(Bay, RewardCategory.Relic, RoomFunction.Elite);
                     Add(Market, RewardCategory.None, RoomFunction.Shop);
                     break;
                 case (2, 6):
-                    Add(Ferry, RewardCategory.Heal);
+                    Add(RunState.GlassRoomsEnabled ? Lantern : Ferry, RewardCategory.Heal);
                     Add(Gallery, RewardCategory.Mod);
                     break;
                 case (2, 7): Add(Well, RewardCategory.None, RoomFunction.Rest); break;

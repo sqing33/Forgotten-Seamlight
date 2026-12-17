@@ -1,0 +1,16 @@
+{
+  "layout": "glass.fp.combat.lantern",
+  "beamHeight": 1.6,
+  "emitters": [
+    { "position": [0, 1.6, -13.6], "direction": [0, 0, 1], "color": "ruby" },
+    { "position": [0, 1.6, 13.6], "direction": [0, 0, -1], "color": "azure" },
+    { "position": [-13.6, 1.6, 0], "direction": [1, 0, 0], "color": "emerald" },
+    { "position": [13.6, 1.6, 0], "direction": [-1, 0, 0], "color": "amber" }
+  ],
+  "mirrors": [
+    { "position": [0, -7], "yaw": 45 },
+    { "position": [0, 7], "yaw": 135 },
+    { "position": [-7, 0], "yaw": 45 },
+    { "position": [7, 0], "yaw": 135 }
+  ]
+}

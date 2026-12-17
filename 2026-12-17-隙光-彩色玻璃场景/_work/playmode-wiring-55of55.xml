@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="55" result="Passed" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 00:07:13Z" end-time="2026-12-17 00:08:14Z" duration="60.6041429">
+  <test-suite type="TestSuite" id="1534" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="445" result="Passed" start-time="2026-12-17 00:07:13Z" end-time="2026-12-17 00:08:14Z" duration="60.604143" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1535" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="445" result="Passed" start-time="2026-12-17 00:07:13Z" end-time="2026-12-17 00:08:14Z" duration="60.599228" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14708" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2063" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="445" result="Passed" start-time="2026-12-17 00:07:13Z" end-time="2026-12-17 00:08:14Z" duration="60.595006" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2064" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="445" result="Passed" start-time="2026-12-17 00:07:13Z" end-time="2026-12-17 00:08:14Z" duration="60.594151" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1580" name="CrossingLayoutTests" fullname="Shards.Tests.CrossingLayoutTests" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-17 00:07:13Z" end-time="2026-12-17 00:07:22Z" duration="8.741252" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1595" name="Bay_WestCoverBlocksSightButLeavesAnOuterRetreat" fullname="Shards.Tests.CrossingLayoutTests.Bay_WestCoverBlocksSightButLeavesAnOuterRetreat" methodname="Bay_WestCoverBlocksSightButLeavesAnOuterRetreat" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1972154728" result="Passed" start-time="2026-12-17 00:07:13Z" end-time="2026-12-17 00:07:14Z" duration="1.038040" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1596" name="Bridge_CentralBreakForcesADetourAndRecoversNearby" fullname="Shards.Tests.CrossingLayoutTests.Bridge_CentralBreakForcesADetourAndRecoversNearby" methodname="Bridge_CentralBreakForcesADetourAndRecoversNearby" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1864412204" result="Passed" start-time="2026-12-17 00:07:14Z" end-time="2026-12-17 00:07:15Z" duration="0.518111" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1594" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-17 00:07:15Z" end-time="2026-12-17 00:07:21Z" duration="5.877328" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1581" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;pastoral.td2d.start.yard&quot;,TopDown2D,Start)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;pastoral.td2d.start.yard&quot;,TopDown2D,Start)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="405957837" result="Passed" start-time="2026-12-17 00:07:15Z" end-time="2026-12-17 00:07:15Z" duration="0.505263" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1582" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;pastoral.td2d.rest.well&quot;,TopDown2D,Rest)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;pastoral.td2d.rest.well&quot;,TopDown2D,Rest)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1629361494" result="Passed" start-time="2026-12-17 00:07:15Z" end-time="2026-12-17 00:07:16Z" duration="0.496144" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1583" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.ots.combat.bay&quot;,OverTheShoulder,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.ots.combat.bay&quot;,OverTheShoulder,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="999514276" result="Passed" start-time="2026-12-17 00:07:16Z" end-time="2026-12-17 00:07:16Z" duration="0.488572" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1584" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.ots.combat.bridge&quot;,OverTheShoulder,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.ots.combat.bridge&quot;,OverTheShoulder,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="733650234" result="Passed" start-time="2026-12-17 00:07:16Z" end-time="2026-12-17 00:07:17Z" duration="0.429281" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1585" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.combat.gallery&quot;,FirstPerson,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.combat.gallery&quot;,FirstPerson,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="171514812" result="Passed" start-time="2026-12-17 00:07:17Z" end-time="2026-12-17 00:07:17Z" duration="0.418070" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1586" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.combat.ferry&quot;,FirstPerson,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.combat.ferry&quot;,FirstPerson,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="412017935" result="Passed" start-time="2026-12-17 00:07:17Z" end-time="2026-12-17 00:07:18Z" duration="0.434677" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1587" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.boss.pool&quot;,FirstPerson,Boss)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;ink.fp.boss.pool&quot;,FirstPerson,Boss)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1350825480" result="Passed" start-time="2026-12-17 00:07:18Z" end-time="2026-12-17 00:07:18Z" duration="0.438638" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1588" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.ots.combat.rose-nave&quot;,OverTheShoulder,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.ots.combat.rose-nave&quot;,OverTheShoulder,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1227418159" result="Passed" start-time="2026-12-17 00:07:18Z" end-time="2026-12-17 00:07:19Z" duration="0.431895" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1589" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.ots.combat.triforium&quot;,OverTheShoulder,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.ots.combat.triforium&quot;,OverTheShoulder,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1357075734" result="Passed" start-time="2026-12-17 00:07:19Z" end-time="2026-12-17 00:07:19Z" duration="0.442122" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1590" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.fp.combat.choir&quot;,FirstPerson,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.fp.combat.choir&quot;,FirstPerson,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="560631112" result="Passed" start-time="2026-12-17 00:07:19Z" end-time="2026-12-17 00:07:19Z" duration="0.454727" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1591" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.fp.combat.lantern&quot;,FirstPerson,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.fp.combat.lantern&quot;,FirstPerson,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1192953711" result="Passed" start-time="2026-12-17 00:07:19Z" end-time="2026-12-17 00:07:20Z" duration="0.443945" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1592" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.td2d.combat.lattice&quot;,TopDown2D,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.td2d.combat.lattice&quot;,TopDown2D,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1092669861" result="Passed" start-time="2026-12-17 00:07:20Z" end-time="2026-12-17 00:07:20Z" duration="0.440650" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1593" name="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.td2d.combat.fountain&quot;,TopDown2D,Combat)" fullname="Shards.Tests.CrossingLayoutTests.BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(&quot;glass.td2d.combat.fountain&quot;,TopDown2D,Combat)" methodname="BuildsOutsideP1_AndSupportsRoomEntryAndSpawns" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1301557419" result="Passed" start-time="2026-12-17 00:07:20Z" end-time="2026-12-17 00:07:21Z" duration="0.439194" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1600" name="FirstPerson_SeesOpeningTargetAndCanSidestep" fullname="Shards.Tests.CrossingLayoutTests.FirstPerson_SeesOpeningTargetAndCanSidestep" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-17 00:07:21Z" end-time="2026-12-17 00:07:22Z" duration="1.299975" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1597" name="FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.combat.gallery&quot;)" fullname="Shards.Tests.CrossingLayoutTests.FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.combat.gallery&quot;)" methodname="FirstPerson_SeesOpeningTargetAndCanSidestep" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="114506155" result="Passed" start-time="2026-12-17 00:07:21Z" end-time="2026-12-17 00:07:21Z" duration="0.433431" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1598" name="FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.combat.ferry&quot;)" fullname="Shards.Tests.CrossingLayoutTests.FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.combat.ferry&quot;)" methodname="FirstPerson_SeesOpeningTargetAndCanSidestep" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="917643958" result="Passed" start-time="2026-12-17 00:07:21Z" end-time="2026-12-17 00:07:22Z" duration="0.433173" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="1599" name="FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.boss.pool&quot;)" fullname="Shards.Tests.CrossingLayoutTests.FirstPerson_SeesOpeningTargetAndCanSidestep(&quot;ink.fp.boss.pool&quot;)" methodname="FirstPerson_SeesOpeningTargetAndCanSidestep" classname="Shards.Tests.CrossingLayoutTests" runstate="Runnable" seed="1835249590" result="Passed" start-time="2026-12-17 00:07:22Z" end-time="2026-12-17 00:07:22Z" duration="0.432658" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1691" name="JourneyCrossingTests" fullname="Shards.Tests.JourneyCrossingTests" classname="Shards.Tests.JourneyCrossingTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-17 00:07:22Z" end-time="2026-12-17 00:08:10Z" duration="47.455092" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1695" name="Backup_RequiresConfirm_RestoresOnceAndKeepsOriginals" fullname="Shards.Tests.JourneyCrossingTests.Backup_RequiresConfirm_RestoresOnceAndKeepsOriginals" methodname="Backup_RequiresConfirm_RestoresOnceAndKeepsOriginals" classname="Shards.Tests.JourneyCrossingTests" runstate="Runnable" seed="385867313" result="Passed" start-time="2026-12-17 00:07:22Z" end-time="2026-12-17 00:07:23Z" duration="0.901596" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1699" name="Crossing_CoinStallTradeWitnessAndRedraw_PersistThroughController" fullname="Shards.Tests.JourneyCrossingTests.Crossing_CoinStallTradeWitnessAndRedraw_PersistThroughController" methodname="Crossing_CoinStallTradeWitnessAndRedraw_PersistThroughController" classname="Shards.Tests.JourneyCrossingTests" runstate="Runnable" seed="1363183445" result="Passed" start-time="2026-12-17 00:07:23Z" end-time="2026-12-17 00:07:40Z" duration="17.370611" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="3600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=crossing god=True
+[Shards] Run seed=3
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=164.4
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.3060 pause=0.0000 travel=0.1263 wall=0.4323
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=54.8
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=7050CD87E18999CA wave=1/1 | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(13.00, 0.00, 7.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(14.30, 0.00, 7.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(11.70, 0.00, 7.00)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=1 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.frost_enchant:Rare,boon.special_mastery:Common,boon.skill_cooldown:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Mod power=100 seed=77C293407538174F [Combat budget=31.62353 cost=32 hp×0.988235 dmg×0.994118 | enemy.shooter, enemy.chaser | enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Heal power=100 seed=4FDA3A3C1A1BB108 [Combat budget=29.64706 cost=30 hp×0.988235 dmg×0.994118 | enemy.chaser, enemy.chaser | enemy.chaser]
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=1 phase=RoomCleared picks=1
+[Shards] Timing room=1 layout=room.pastoral.top2d.a fight=0.2573 choice=0.0261 transition=0.0465 pause=0.0000 travel=0.5753 wall=0.9051
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Mod power=100 seed=77C293407538174F [Combat budget=31.62353 cost=32 hp×0.988235 dmg×0.994118 | enemy.shooter, enemy.chaser | enemy.chaser] layout=pastoral.ots.combat.terrace
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=55.7
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=77C293407538174F wave=1/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=39.52941 hpScale=0.9882353 dmgScale=0.9941176 at=(-18.00, 0.00, -9.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.294117 hpScale=0.9882353 dmgScale=0.9941176 at=(18.00, 0.00, -9.00)
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=77C293407538174F wave=2/2 | enemy.chaser pack=-1 elite=False affixes=[] hp=59.294117 hpScale=0.9882353 dmgScale=0.9941176 at=(18.00, 0.00, -9.00)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=2 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.split:Rare,mod.lightweight:Common,mod.pierce:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #3/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=118 seed=7552ABC1F00B6E5E [Combat budget=47.52 cost=48 hp×0.99 dmg×0.995 | enemy.charger, enemy.chaser | enemy.shooter, enemy.chaser]
+[Shards] Door 1: #3/1 L1 Elite world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Relic+RarityUp power=118 seed=62D61C1CA58C4932 [Elite budget=75.24 cost=76 hp×0.99 dmg×0.995 | enemy.charger[elite affix.shield], enemy.chaser | enemy.shooter, enemy.chaser]
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=2 phase=RoomCleared picks=1
+[Shards] Timing room=2 layout=room.pastoral.shoulder.a fight=0.3008 choice=0.0243 transition=0.0417 pause=0.0000 travel=0.5276 wall=0.8944
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #3/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=118 seed=7552ABC1F00B6E5E [Combat budget=47.52 cost=48 hp×0.99 dmg×0.995 | enemy.charger, enemy.chaser | enemy.shooter, enemy.chaser] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=3 mode=TopDown2D hp=100 door_ms=54.8
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=7552ABC1F00B6E5E wave=1/2 | enemy.charger pack=-1 elite=False affixes=[] hp=89.1 hpScale=0.99 dmgScale=0.995 at=(13.00, 0.00, 7.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.4 hpScale=0.99 dmgScale=0.995 at=(13.00, 0.00, -7.00)
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=7552ABC1F00B6E5E wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=39.6 hpScale=0.99 dmgScale=0.995 at=(13.00, 0.00, -7.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.4 hpScale=0.99 dmgScale=0.995 at=(5.00, 0.00, 7.50)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=3 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.frost_enchant:Rare,boon.max_health:Common,boon.fire_enchant:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #4/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Heal power=140 seed=B481D6DE66FF4672 [Combat budget=44 cost=44 hp×1 dmg×1 | enemy.shooter | enemy.chaser, enemy.shooter, enemy.chaser]
+[Shards] Door 1: #4/1 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Mod power=140 seed=FB778C19C90FB9C2 [Combat budget=44 cost=44 hp×1 dmg×1 | enemy.shooter | enemy.chaser, enemy.shooter, enemy.chaser]
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=3 phase=RoomCleared picks=1
+[Shards] Timing room=3 layout=room.pastoral.top2d.a fight=0.6084 choice=0.0225 transition=0.0466 pause=0.0000 travel=0.4894 wall=1.1669
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #4/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Heal power=140 seed=B481D6DE66FF4672 [Combat budget=44 cost=44 hp×1 dmg×1 | enemy.shooter | enemy.chaser, enemy.shooter, enemy.chaser] layout=pastoral.ots.combat.terrace
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=4 mode=OverTheShoulder hp=100 door_ms=61.3
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=B481D6DE66FF4672 wave=1/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-18.00, 0.00, -9.00)
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=B481D6DE66FF4672 wave=2/2 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(18.00, 0.00, -9.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-18.00, 0.00, 5.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(18.00, 0.00, 5.00)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=4 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Heal picks=0 candidates=
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #5/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=158 seed=21349956F73E97F8 [Combat budget=79.4 cost=79 hp×1.005063 dmg×1.002532 | enemy.charger, enemy.charger, enemy.chaser | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.shooter, enemy.chaser]
+[Shards] Door 1: #5/1 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Boon power=158 seed=11861CBD9B1F7A52 [Combat budget=79.4 cost=78 hp×1.017949 dmg×1.008974 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter | enemy.charger, enemy.chaser, enemy.charger]
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=4 phase=RoomCleared picks=0
+[Shards] Timing room=4 layout=room.pastoral.shoulder.a fight=0.3992 choice=0.0000 transition=0.0509 pause=0.0000 travel=0.4805 wall=0.9306
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #5/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=158 seed=21349956F73E97F8 [Combat budget=79.4 cost=79 hp×1.005063 dmg×1.002532 | enemy.charger, enemy.charger, enemy.chaser | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.shooter, enemy.chaser] layout=pastoral.td2d.combat.pillars
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=5 mode=TopDown2D hp=100 door_ms=72.6
+[Shards] Encounter room.pastoral.top2d.b -> pastoral.td2d.combat.pillars seed=21349956F73E97F8 wave=1/3 | enemy.charger pack=-1 elite=False affixes=[] hp=90.4556961 hpScale=1.0050633 dmgScale=1.00253165 at=(-17.00, 0.00, 10.00) | enemy.charger pack=-1 elite=False affixes=[] hp=90.4556961 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, 10.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.3038 hpScale=1.0050633 dmgScale=1.00253165 at=(-17.00, 0.00, -9.00)
+[Shards] Encounter room.pastoral.top2d.b -> pastoral.td2d.combat.pillars seed=21349956F73E97F8 wave=2/3 | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, 10.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(18.30, 0.00, 10.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(15.70, 0.00, 10.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, 11.30) | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, 8.70)
+[Shards] Encounter room.pastoral.top2d.b -> pastoral.td2d.combat.pillars seed=21349956F73E97F8 wave=3/3 | enemy.shooter pack=-1 elite=False affixes=[] hp=40.20253 hpScale=1.0050633 dmgScale=1.00253165 at=(-17.00, 0.00, -9.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.3038 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, -9.00)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=5 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.frost_heart:Rare,relic.tailwind_charm:Common,relic.riposte_badge:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #6/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Mod power=158 seed=BFF0A366874E701F [Combat budget=70.42667 cost=76 hp×0.926667 dmg×0.963333 | enemy.charger, enemy.chaser, enemy.shooter | enemy.shooter, enemy.chaser, enemy.charger]
+[Shards] Door 1: #6/1 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Heal power=158 seed=3F8C0CF91C405419 [Combat budget=70.42667 cost=76 hp×0.926667 dmg×0.963333 | enemy.charger, enemy.chaser, enemy.shooter | enemy.shooter, enemy.chaser, enemy.charger]
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=5 phase=RoomCleared picks=1
+[Shards] Timing room=5 layout=room.pastoral.top2d.b fight=0.9019 choice=0.0344 transition=0.0557 pause=0.0000 travel=0.4895 wall=1.4816
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #6/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Mod power=158 seed=BFF0A366874E701F [Combat budget=70.42667 cost=76 hp×0.926667 dmg×0.963333 | enemy.charger, enemy.chaser, enemy.shooter | enemy.shooter, enemy.chaser, enemy.charger] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=6 mode=TopDown2D hp=100 door_ms=79.0
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=BFF0A366874E701F wave=1/2 | enemy.charger pack=-1 elite=False affixes=[] hp=83.4 hpScale=0.9266667 dmgScale=0.963333368 at=(13.00, 0.00, 7.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=55.6000023 hpScale=0.9266667 dmgScale=0.963333368 at=(13.00, 0.00, -7.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=37.0666656 hpScale=0.9266667 dmgScale=0.963333368 at=(5.00, 0.00, 7.50)
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=BFF0A366874E701F wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=37.0666656 hpScale=0.9266667 dmgScale=0.963333368 at=(13.00, 0.00, -7.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=55.6000023 hpScale=0.9266667 dmgScale=0.963333368 at=(5.00, 0.00, 7.50) | enemy.charger pack=-1 elite=False affixes=[] hp=83.4 hpScale=0.9266667 dmgScale=0.963333368 at=(5.00, 0.00, -7.50)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=6 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.overload:Epic,mod.split:Rare,mod.lightweight:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #7/0 L1 Rest world.pastoral×OverShoulder room.pastoral.rest reward=None power=180 seed=1525EC619C926C26
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=6 phase=RoomCleared picks=1
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=7 phase=RoomCleared picks=-1
+[Shards] Timing room=6 layout=room.pastoral.top2d.a fight=0.7272 choice=0.0408 transition=0.0550 pause=0.0000 travel=0.4321 wall=1.2552
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #7/0 L1 Rest world.pastoral×OverShoulder room.pastoral.rest reward=None power=180 seed=1525EC619C926C26 layout=pastoral.ots.rest.well
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=7 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> Rest
+[Shards] Door 0: #8/0 L1 Boss world.pastoral×OverShoulder room.pastoral.boss reward=Boon+ExtraPick power=212 seed=2E413630B98E8415 [Boss budget=0 cost=0 hp×0.989091 dmg×0.994546 | enemy.boss.scarecrow]
+[Shards] Control room=7 mode=OverTheShoulder hp=100 door_ms=81.3
+[Shards] Rest healed=0 hp=100
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=7 phase=RoomCleared picks=-1
+[Shards] Timing room=7 layout=room.pastoral.rest fight=0.0000 choice=0.0000 transition=0.0591 pause=0.0000 travel=0.8403 wall=0.8995
+[Shards] Flow: Rest -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #8/0 L1 Boss world.pastoral×OverShoulder room.pastoral.boss reward=Boon+ExtraPick power=212 seed=2E413630B98E8415 [Boss budget=0 cost=0 hp×0.989091 dmg×0.994546 | enemy.boss.scarecrow] layout=pastoral.ots.boss.threshing-floor
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> Boss
+[Shards] Control room=8 mode=OverTheShoulder hp=100 door_ms=83.5
+[Shards] Encounter room.pastoral.boss -> pastoral.ots.boss.threshing-floor seed=2E413630B98E8415 wave=1/1 | enemy.boss.scarecrow pack=-1 elite=False affixes=[] hp=1483.63635 hpScale=0.9890909 dmgScale=0.99454546 at=(0.00, 0.00, 6.00)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=8 phase=RoomCleared picks=0
+[Shards] Flow: Boss -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=2 candidates=boon.sword_wave:Epic,boon.skill_cooldown:Common,boon.frost_enchant:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=212 seed=53D1DD9D416EE84A
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=8 phase=RoomCleared picks=1
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=8 phase=RoomCleared picks=2
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=9 phase=RoomCleared picks=-1
+[Shards] Timing room=8 layout=room.pastoral.boss fight=2.6081 choice=0.2955 transition=0.0621 pause=0.0000 travel=0.2412 wall=3.2069
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=212 seed=53D1DD9D416EE84A layout=pastoral.td2d.start.yard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=9 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #10/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Mod power=250 seed=0D3E56B23C506979 [Combat budget=15 cost=20 hp×0.75 dmg×0.875 | enemy.ink_shadow | enemy.chaser]
+[Shards] Control room=9 mode=TopDown2D hp=100 door_ms=77.2
+[Shards] Timing room=9 layout=pastoral.td2d.start.yard fight=0.0000 choice=0.0000 transition=0.0605 pause=0.0000 travel=0.3966 wall=0.4571
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #10/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Mod power=250 seed=0D3E56B23C506979 [Combat budget=15 cost=20 hp×0.75 dmg×0.875 | enemy.ink_shadow | enemy.chaser] layout=ink.ots.combat.bay
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=10 mode=OverTheShoulder hp=100 door_ms=84.9
+[Shards] Encounter ink.ots.combat.bay -> ink.ots.combat.bay seed=0D3E56B23C506979 wave=1/2 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=52.5 hpScale=0.75 dmgScale=0.875 at=(0.00, 0.00, 8.00)
+[Shards] Encounter ink.ots.combat.bay -> ink.ots.combat.bay seed=0D3E56B23C506979 wave=2/2 | enemy.chaser pack=-1 elite=False affixes=[] hp=45 hpScale=0.75 dmgScale=0.875 at=(11.00, 1.50, 5.00)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=10 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.pierce:Common,mod.lightweight:Common,mod.ember_core:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #11/0 L2 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=None power=250 seed=DC6DB1B8E563EB1E [Combat budget=98.96217 cost=98 hp×1.009818 dmg×1.004909 | enemy.charger, enemy.charger, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Door 1: #11/1 L2 Combat world.stainedglass×TopDown2D glass.td2d.combat.lattice reward=Heal power=250 seed=3258DC0D0D49580A [Combat budget=98.96217 cost=96 hp×1.030856 dmg×1.015428 | enemy.prism_sentinel, enemy.shooter, enemy.prism_sentinel, enemy.shooter | enemy.chaser, enemy.charger, enemy.shooter, enemy.chaser]
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=10 phase=RoomCleared picks=1
+[Shards] Timing room=10 layout=ink.ots.combat.bay fight=0.2206 choice=0.0389 transition=0.0613 pause=0.0000 travel=0.5843 wall=0.9050
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #11/0 L2 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=None power=250 seed=DC6DB1B8E563EB1E [Combat budget=98.96217 cost=98 hp×1.009818 dmg×1.004909 | enemy.charger, enemy.charger, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1 | enemy.chaser, enemy.chaser, enemy.chaser, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.ots.combat.orchard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=11 mode=OverTheShoulder hp=100 door_ms=95.2
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=DC6DB1B8E563EB1E wave=1/3 | enemy.charger pack=-1 elite=False affixes=[] hp=90.88363 hpScale=1.00981808 dmgScale=1.004909 at=(-14.00, 0.00, 10.00) | enemy.charger pack=-1 elite=False affixes=[] hp=90.88363 hpScale=1.00981808 dmgScale=1.004909 at=(14.00, 0.00, 10.00) | enemy.fluff pack=1 elite=False affixes=[] hp=12.1178169 hpScale=1.00981808 dmgScale=1.004909 at=(-14.00, 0.00, -2.00) | enemy.fluff pack=1 elite=False affixes=[] hp=12.1178169 hpScale=1.00981808 dmgScale=1.004909 at=(-12.70, 0.00, -2.00) | enemy.fluff pack=1 elite=False affixes=[] hp=12.1178169 hpScale=1.00981808 dmgScale=1.004909 at=(-15.30, 0.00, -2.00)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=DC6DB1B8E563EB1E wave=2/3 | enemy.chaser pack=-1 elite=False affixes=[] hp=60.5890846 hpScale=1.00981808 dmgScale=1.004909 at=(14.00, 0.00, 10.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.5890846 hpScale=1.00981808 dmgScale=1.004909 at=(-14.00, 0.00, -2.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.5890846 hpScale=1.00981808 dmgScale=1.004909 at=(14.00, 0.00, -2.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.3927231 hpScale=1.00981808 dmgScale=1.004909 at=(0.00, 0.00, 9.00)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=DC6DB1B8E563EB1E wave=3/3 | enemy.fluff pack=0 elite=False affixes=[] hp=12.1178169 hpScale=1.00981808 dmgScale=1.004909 at=(-14.00, 0.00, -2.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1178169 hpScale=1.00981808 dmgScale=1.004909 at=(-12.70, 0.00, -2.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1178169 hpScale=1.00981808 dmgScale=1.004909 at=(-15.30, 0.00, -2.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1178169 hpScale=1.00981808 dmgScale=1.004909 at=(-14.00, 0.00, -0.70) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1178169 hpScale=1.00981808 dmgScale=1.004909 at=(-14.00, 0.00, -3.30)
+[Shards] Coin +12 source=coin:L2-r11-d0 total=12
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=11 phase=RoomCleared picks=-1
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #12/0 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Relic power=277 seed=DD236F7D14A3C88A [Combat budget=34.96 cost=32 hp×1.0925 dmg×1.04625 | enemy.ink_shadow | enemy.shooter, enemy.chaser]
+[Shards] Door 1: #12/1 L2 Combat world.ink×FirstPerson ink.fp.combat.ferry reward=Boon power=277 seed=DBCF61F4B7646335 [Combat budget=34.96 cost=32 hp×1.0925 dmg×1.04625 | enemy.ink_shadow | enemy.shooter, enemy.chaser]
+[Shards] Timing room=11 layout=room.pastoral.shoulder.b fight=1.2439 choice=0.0000 transition=0.0670 pause=0.0000 travel=0.1357 wall=1.4466
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #12/0 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Relic power=277 seed=DD236F7D14A3C88A [Combat budget=34.96 cost=32 hp×1.0925 dmg×1.04625 | enemy.ink_shadow | enemy.shooter, enemy.chaser] layout=ink.fp.combat.gallery
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=12 mode=FirstPerson hp=100 door_ms=105.4
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=DD236F7D14A3C88A wave=1/2 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=76.475 hpScale=1.0925 dmgScale=1.04625 at=(0.00, 0.00, 2.00)
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=DD236F7D14A3C88A wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=43.6999969 hpScale=1.0925 dmgScale=1.04625 at=(10.00, 1.50, 5.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=65.5499954 hpScale=1.0925 dmgScale=1.04625 at=(-9.00, 0.00, 6.00)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=12 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.sewing_kit:Common,relic.tailwind_charm:Common,relic.rime_cloak:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #13/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bridge reward=Mod power=277 seed=85E0C65DC2878AAB [Combat budget=49.88308 cost=48 hp×1.039231 dmg×1.019615 | enemy.shooter, enemy.chaser | enemy.charger, enemy.chaser]
+[Shards] Door 1: #13/1 L2 Event world.ink×OverShoulder ink.ots.event.inkstall reward=None power=277 seed=22F43C28987D0D6A
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=12 phase=RoomCleared picks=1
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=13 phase=RoomCleared picks=-1
+[Shards] Timing room=12 layout=ink.fp.combat.gallery fight=0.3070 choice=0.0406 transition=0.0772 pause=0.0000 travel=0.4990 wall=0.9237
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #13/1 L2 Event world.ink×OverShoulder ink.ots.event.inkstall reward=None power=277 seed=22F43C28987D0D6A layout=ink.ots.event.inkstall
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=13 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #14/0 L2 Combat world.stainedglass×OverShoulder glass.ots.combat.triforium reward=Boon power=292 seed=C3E05E1276519754 [Combat budget=112.8286 cost=110 hp×1.025714 dmg×1.012857 | enemy.prism_sentinel, enemy.charger, enemy.shooter | enemy.chaser, enemy.shooter, enemy.chaser | enemy.chaser, enemy.charger, enemy.prism_sentinel]
+[Shards] Door 1: #14/1 L2 Elite world.ink×OverShoulder ink.ots.combat.bay reward=Relic+RarityUp power=292 seed=7035B54D3A25602C [Elite budget=57.44 cost=56 hp×1.025714 dmg×1.012857 | enemy.shooter[elite affix.shield], enemy.ink_shadow | enemy.chaser]
+[Shards] Door 2: #14/2 L2 Shop world.pastoral×TopDown2D pastoral.td2d.shop.market reward=None power=292 seed=94EE41D9A4220B0F
+[Shards] Control room=13 mode=OverTheShoulder hp=100 door_ms=96.1
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=13 phase=RoomCleared picks=-1
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=13 phase=RoomCleared picks=-1
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=13 phase=RoomCleared picks=-1
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=13 phase=RoomCleared picks=-1
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=14 phase=RoomCleared picks=-1
+[Shards] Timing room=13 layout=ink.ots.event.inkstall fight=0.0000 choice=0.0000 transition=0.0714 pause=0.1626 travel=0.2241 wall=0.4580
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #14/2 L2 Shop world.pastoral×TopDown2D pastoral.td2d.shop.market reward=None power=292 seed=94EE41D9A4220B0F layout=pastoral.td2d.shop.market
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=14 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #15/0 L2 Combat world.ink×FirstPerson ink.fp.combat.ferry reward=Heal power=292 seed=BC2107444DCF9FEB [Combat budget=47.232 cost=48 hp×0.984 dmg×0.992 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser]
+[Shards] Door 1: #15/1 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Mod power=292 seed=34E977F162271055 [Combat budget=47.232 cost=48 hp×0.984 dmg×0.992 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser]
+[Shards] Control room=14 mode=TopDown2D hp=100 door_ms=112.5
+[Shards] Timing room=14 layout=pastoral.td2d.shop.market fight=0.0000 choice=0.0000 transition=0.0731 pause=0.0000 travel=0.3697 wall=0.4428
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #15/1 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Mod power=292 seed=34E977F162271055 [Combat budget=47.232 cost=48 hp×0.984 dmg×0.992 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser] layout=ink.fp.combat.gallery
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=15 mode=FirstPerson hp=100 door_ms=100.2
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=34E977F162271055 wave=1/2 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=68.8800049 hpScale=0.984 dmgScale=0.992 at=(0.00, 0.00, 2.00)
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=34E977F162271055 wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=39.36 hpScale=0.984 dmgScale=0.992 at=(10.00, 1.50, 5.00) | enemy.charger pack=-1 elite=False affixes=[] hp=88.5600052 hpScale=0.984 dmgScale=0.992 at=(-9.00, 0.00, 6.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.04 hpScale=0.984 dmgScale=0.992 at=(0.00, 0.00, 9.00)
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=15 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.lightweight:Common,mod.ember_core:Rare,mod.overload:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #16/0 L2 Rest world.pastoral×TopDown2D pastoral.td2d.rest.well reward=None power=292 seed=B7174D880D04B7F7
+[Shards] Save run=cx-e5840de5d72c4c088ee498d3f0ef042c room=15 phase=RoomCleared picks=0
+[Shards] Redraw room=15 seq=0 pool=mod.pierce,mod.frost_pattern,mod.split
+Can not play a disabled audio source
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="1692" name="Crossing_StopSaveExit_NewSessionResume_CompletesAndSettlesOnce" fullname="Shards.Tests.JourneyCrossingTests.Crossing_StopSaveExit_NewSessionResume_CompletesAndSettlesOnce" methodname="Crossing_StopSaveExit_NewSessionResume_CompletesAndSettlesOnce" classname="Shards.Tests.JourneyCrossingTests" runstate="Runnable" seed="552975530" result="Passed" start-time="2026-12-17 00:07:40Z" end-time="2026-12-17 00:08:05Z" duration="24.282612" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="3600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=crossing-stop god=True
+[Shards] Run seed=3
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=56.1
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.1803 pause=0.0000 travel=0.0918 wall=0.2721
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=46.6
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=7050CD87E18999CA wave=1/1 | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(13.00, 0.00, 7.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(14.30, 0.00, 7.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12 hpScale=1 dmgScale=1 at=(11.70, 0.00, 7.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=1 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.frost_enchant:Rare,boon.special_mastery:Common,boon.skill_cooldown:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Mod power=100 seed=77C293407538174F [Combat budget=31.62353 cost=32 hp×0.988235 dmg×0.994118 | enemy.shooter, enemy.chaser | enemy.chaser]
+[Shards] Door 1: #2/1 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Heal power=100 seed=4FDA3A3C1A1BB108 [Combat budget=29.64706 cost=30 hp×0.988235 dmg×0.994118 | enemy.chaser, enemy.chaser | enemy.chaser]
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=1 phase=RoomCleared picks=1
+[Shards] Timing room=1 layout=room.pastoral.top2d.a fight=0.1926 choice=0.0222 transition=0.0422 pause=0.0000 travel=0.6449 wall=0.9020
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #2/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Mod power=100 seed=77C293407538174F [Combat budget=31.62353 cost=32 hp×0.988235 dmg×0.994118 | enemy.shooter, enemy.chaser | enemy.chaser] layout=pastoral.ots.combat.terrace
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=2 mode=OverTheShoulder hp=100 door_ms=54.3
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=77C293407538174F wave=1/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=39.52941 hpScale=0.9882353 dmgScale=0.9941176 at=(-18.00, 0.00, -9.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.294117 hpScale=0.9882353 dmgScale=0.9941176 at=(18.00, 0.00, -9.00)
+[Shards] Encounter room.pastoral.shoulder.a -> pastoral.ots.combat.terrace seed=77C293407538174F wave=2/2 | enemy.chaser pack=-1 elite=False affixes=[] hp=59.294117 hpScale=0.9882353 dmgScale=0.9941176 at=(18.00, 0.00, -9.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=2 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.split:Rare,mod.lightweight:Common,mod.pierce:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #3/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=118 seed=7552ABC1F00B6E5E [Combat budget=47.52 cost=48 hp×0.99 dmg×0.995 | enemy.charger, enemy.chaser | enemy.shooter, enemy.chaser]
+[Shards] Door 1: #3/1 L1 Elite world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Relic+RarityUp power=118 seed=62D61C1CA58C4932 [Elite budget=75.24 cost=76 hp×0.99 dmg×0.995 | enemy.charger[elite affix.shield], enemy.chaser | enemy.shooter, enemy.chaser]
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=2 phase=RoomCleared picks=1
+[Shards] Timing room=2 layout=room.pastoral.shoulder.a fight=0.3060 choice=0.0235 transition=0.0481 pause=0.0000 travel=0.5313 wall=0.9089
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #3/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=118 seed=7552ABC1F00B6E5E [Combat budget=47.52 cost=48 hp×0.99 dmg×0.995 | enemy.charger, enemy.chaser | enemy.shooter, enemy.chaser] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=3 mode=TopDown2D hp=100 door_ms=61.3
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=7552ABC1F00B6E5E wave=1/2 | enemy.charger pack=-1 elite=False affixes=[] hp=89.1 hpScale=0.99 dmgScale=0.995 at=(13.00, 0.00, 7.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.4 hpScale=0.99 dmgScale=0.995 at=(13.00, 0.00, -7.00)
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=7552ABC1F00B6E5E wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=39.6 hpScale=0.99 dmgScale=0.995 at=(13.00, 0.00, -7.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=59.4 hpScale=0.99 dmgScale=0.995 at=(5.00, 0.00, 7.50)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=3 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.frost_enchant:Rare,boon.max_health:Common,boon.fire_enchant:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #4/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Heal power=140 seed=B481D6DE66FF4672 [Combat budget=44 cost=44 hp×1 dmg×1 | enemy.shooter | enemy.chaser, enemy.shooter, enemy.chaser]
+[Shards] Door 1: #4/1 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Mod power=140 seed=FB778C19C90FB9C2 [Combat budget=44 cost=44 hp×1 dmg×1 | enemy.shooter | enemy.chaser, enemy.shooter, enemy.chaser]
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=3 phase=RoomCleared picks=1
+[Shards] Timing room=3 layout=room.pastoral.top2d.a fight=0.6021 choice=0.0267 transition=0.0464 pause=0.0000 travel=0.4864 wall=1.1617
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #4/1 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Mod power=140 seed=FB778C19C90FB9C2 [Combat budget=44 cost=44 hp×1 dmg×1 | enemy.shooter | enemy.chaser, enemy.shooter, enemy.chaser] layout=pastoral.ots.combat.orchard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=4 mode=OverTheShoulder hp=100 door_ms=66.4
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=FB778C19C90FB9C2 wave=1/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-14.00, 0.00, 10.00)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=FB778C19C90FB9C2 wave=2/2 | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(14.00, 0.00, 10.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=40 hpScale=1 dmgScale=1 at=(-14.00, 0.00, -2.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60 hpScale=1 dmgScale=1 at=(14.00, 0.00, -2.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=4 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.pierce:Common,mod.lightweight:Common,mod.overload:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #5/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=158 seed=21349956F73E97F8 [Combat budget=79.4 cost=79 hp×1.005063 dmg×1.002532 | enemy.charger, enemy.charger, enemy.chaser | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.shooter, enemy.chaser]
+[Shards] Door 1: #5/1 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=158 seed=11861CBD9B1F7A52 [Combat budget=79.4 cost=78 hp×1.017949 dmg×1.008974 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter | enemy.charger, enemy.chaser, enemy.charger]
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=4 phase=RoomCleared picks=1
+[Shards] Timing room=4 layout=room.pastoral.shoulder.b fight=0.5261 choice=0.0313 transition=0.0533 pause=0.0000 travel=0.4974 wall=1.1081
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #5/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Relic power=158 seed=21349956F73E97F8 [Combat budget=79.4 cost=79 hp×1.005063 dmg×1.002532 | enemy.charger, enemy.charger, enemy.chaser | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.shooter, enemy.chaser] layout=pastoral.td2d.combat.pillars
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=5 mode=TopDown2D hp=100 door_ms=87.6
+[Shards] Encounter room.pastoral.top2d.b -> pastoral.td2d.combat.pillars seed=21349956F73E97F8 wave=1/3 | enemy.charger pack=-1 elite=False affixes=[] hp=90.4556961 hpScale=1.0050633 dmgScale=1.00253165 at=(-17.00, 0.00, 10.00) | enemy.charger pack=-1 elite=False affixes=[] hp=90.4556961 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, 10.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.3038 hpScale=1.0050633 dmgScale=1.00253165 at=(-17.00, 0.00, -9.00)
+[Shards] Encounter room.pastoral.top2d.b -> pastoral.td2d.combat.pillars seed=21349956F73E97F8 wave=2/3 | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, 10.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(18.30, 0.00, 10.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(15.70, 0.00, 10.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, 11.30) | enemy.fluff pack=0 elite=False affixes=[] hp=12.06076 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, 8.70)
+[Shards] Encounter room.pastoral.top2d.b -> pastoral.td2d.combat.pillars seed=21349956F73E97F8 wave=3/3 | enemy.shooter pack=-1 elite=False affixes=[] hp=40.20253 hpScale=1.0050633 dmgScale=1.00253165 at=(-17.00, 0.00, -9.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.3038 hpScale=1.0050633 dmgScale=1.00253165 at=(17.00, 0.00, -9.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=5 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.frost_heart:Rare,relic.tailwind_charm:Common,relic.riposte_badge:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #6/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Mod power=185 seed=BFF0A366874E701F [Combat budget=77.26666 cost=76 hp×1.016667 dmg×1.008333 | enemy.charger, enemy.chaser, enemy.shooter | enemy.shooter, enemy.chaser, enemy.charger]
+[Shards] Door 1: #6/1 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Heal power=185 seed=3F8C0CF91C405419 [Combat budget=77.26666 cost=76 hp×1.016667 dmg×1.008333 | enemy.charger, enemy.chaser, enemy.shooter | enemy.shooter, enemy.chaser, enemy.charger]
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=5 phase=RoomCleared picks=1
+[Shards] Timing room=5 layout=room.pastoral.top2d.b fight=0.8016 choice=0.0333 transition=0.0580 pause=0.0000 travel=0.4580 wall=1.3510
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #6/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Mod power=185 seed=BFF0A366874E701F [Combat budget=77.26666 cost=76 hp×1.016667 dmg×1.008333 | enemy.charger, enemy.chaser, enemy.shooter | enemy.shooter, enemy.chaser, enemy.charger] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=6 mode=TopDown2D hp=100 door_ms=77.1
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=BFF0A366874E701F wave=1/2 | enemy.charger pack=-1 elite=False affixes=[] hp=91.5 hpScale=1.01666665 dmgScale=1.00833333 at=(13.00, 0.00, 7.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=61 hpScale=1.01666665 dmgScale=1.00833333 at=(13.00, 0.00, -7.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.6666641 hpScale=1.01666665 dmgScale=1.00833333 at=(5.00, 0.00, 7.50)
+[Shards] Encounter room.pastoral.top2d.a -> pastoral.td2d.combat.hedges seed=BFF0A366874E701F wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=40.6666641 hpScale=1.01666665 dmgScale=1.00833333 at=(13.00, 0.00, -7.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=61 hpScale=1.01666665 dmgScale=1.00833333 at=(5.00, 0.00, 7.50) | enemy.charger pack=-1 elite=False affixes=[] hp=91.5 hpScale=1.01666665 dmgScale=1.00833333 at=(5.00, 0.00, -7.50)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=6 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.overload:Epic,mod.split:Rare,mod.lightweight:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #7/0 L1 Rest world.pastoral×OverShoulder room.pastoral.rest reward=None power=207 seed=1525EC619C926C26
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=6 phase=RoomCleared picks=1
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=7 phase=RoomCleared picks=-1
+[Shards] Timing room=6 layout=room.pastoral.top2d.a fight=0.8195 choice=0.0318 transition=0.0554 pause=0.0000 travel=0.4506 wall=1.3573
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #7/0 L1 Rest world.pastoral×OverShoulder room.pastoral.rest reward=None power=207 seed=1525EC619C926C26 layout=pastoral.ots.rest.well
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=7 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> Rest
+[Shards] Door 0: #8/0 L1 Boss world.pastoral×OverShoulder room.pastoral.boss reward=Boon+ExtraPick power=239 seed=2E413630B98E8415 [Boss budget=0 cost=0 hp×1.025909 dmg×1.012954 | enemy.boss.scarecrow]
+[Shards] Control room=7 mode=OverTheShoulder hp=100 door_ms=79.4
+[Shards] Rest healed=0 hp=100
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=7 phase=RoomCleared picks=-1
+[Shards] Timing room=7 layout=room.pastoral.rest fight=0.0000 choice=0.0000 transition=0.0564 pause=0.0000 travel=0.8423 wall=0.8988
+[Shards] Flow: Rest -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #8/0 L1 Boss world.pastoral×OverShoulder room.pastoral.boss reward=Boon+ExtraPick power=239 seed=2E413630B98E8415 [Boss budget=0 cost=0 hp×1.025909 dmg×1.012954 | enemy.boss.scarecrow] layout=pastoral.ots.boss.threshing-floor
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> Boss
+[Shards] Control room=8 mode=OverTheShoulder hp=100 door_ms=79.7
+[Shards] Encounter room.pastoral.boss -> pastoral.ots.boss.threshing-floor seed=2E413630B98E8415 wave=1/1 | enemy.boss.scarecrow pack=-1 elite=False affixes=[] hp=1538.86365 hpScale=1.02590907 dmgScale=1.01295447 at=(0.00, 0.00, 6.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=8 phase=RoomCleared picks=0
+[Shards] Flow: Boss -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=2 candidates=boon.sword_wave:Epic,boon.skill_cooldown:Common,boon.frost_enchant:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=239 seed=53D1DD9D416EE84A
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=8 phase=RoomCleared picks=1
+[Shards] SaveExit run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=8 phase=RoomCleared
+[Shards] Flow: DoorChoice -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=cx-97eaaa48cca540cba7fa4f4b22dce756 seed=3 room=#8/0 L1 Boss world.pastoral×OverShoulder room.pastoral.boss reward=Boon+ExtraPick power=239 seed=2E413630B98E8415 [Boss budget=0 cost=0 hp×1.025909 dmg×1.012954 | enemy.boss.scarecrow] phase=RoomCleared
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=resume god=True
+[Shards] Run seed=3
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=8 phase=RoomCleared picks=1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #8/0 L1 Boss world.pastoral×OverShoulder room.pastoral.boss reward=Boon+ExtraPick power=239 seed=2E413630B98E8415 [Boss budget=0 cost=0 hp×1.025909 dmg×1.012954 | enemy.boss.scarecrow] layout=pastoral.ots.boss.threshing-floor
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=8 phase=RoomCleared picks=1
+[Shards] Flow: RoomSealEntrance -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=2 candidates=boon.sword_wave:Epic,boon.skill_cooldown:Common,boon.frost_enchant:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=239 seed=53D1DD9D416EE84A
+[Shards] Control room=8 mode=OverTheShoulder hp=100 door_ms=87.6
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=8 phase=RoomCleared picks=2
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=9 phase=RoomCleared picks=-1
+[Shards] Timing room=8 layout=room.pastoral.boss fight=0.0000 choice=0.1497 transition=0.0889 pause=0.0000 travel=0.3732 wall=0.6118
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=239 seed=53D1DD9D416EE84A layout=pastoral.td2d.start.yard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=9 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #10/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Mod power=277 seed=0D3E56B23C506979 [Combat budget=15 cost=20 hp×0.75 dmg×0.875 | enemy.ink_shadow | enemy.chaser]
+[Shards] Control room=9 mode=TopDown2D hp=100 door_ms=84.6
+[Shards] Timing room=9 layout=pastoral.td2d.start.yard fight=0.0000 choice=0.0000 transition=0.0574 pause=0.0000 travel=0.3899 wall=0.4473
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #10/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Mod power=277 seed=0D3E56B23C506979 [Combat budget=15 cost=20 hp×0.75 dmg×0.875 | enemy.ink_shadow | enemy.chaser] layout=ink.ots.combat.bay
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=10 mode=OverTheShoulder hp=100 door_ms=80.9
+[Shards] Encounter ink.ots.combat.bay -> ink.ots.combat.bay seed=0D3E56B23C506979 wave=1/2 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=52.5 hpScale=0.75 dmgScale=0.875 at=(0.00, 0.00, 8.00)
+[Shards] Encounter ink.ots.combat.bay -> ink.ots.combat.bay seed=0D3E56B23C506979 wave=2/2 | enemy.chaser pack=-1 elite=False affixes=[] hp=45 hpScale=0.75 dmgScale=0.875 at=(11.00, 1.50, 5.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=10 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.pierce:Common,mod.lightweight:Common,mod.ember_core:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #11/0 L2 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=None power=277 seed=DC6DB1B8E563EB1E [Combat budget=105.6757 cost=101 hp×1.046294 dmg×1.023147 | enemy.chaser, enemy.chaser, enemy.shooter, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.chaser, enemy.charger, enemy.charger]
+[Shards] Door 1: #11/1 L2 Combat world.stainedglass×TopDown2D glass.td2d.combat.lattice reward=Heal power=277 seed=3258DC0D0D49580A [Combat budget=105.6757 cost=96 hp×1.100788 dmg×1.050394 | enemy.prism_sentinel, enemy.shooter, enemy.prism_sentinel, enemy.shooter | enemy.chaser, enemy.charger, enemy.shooter, enemy.chaser]
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=10 phase=RoomCleared picks=1
+[Shards] Timing room=10 layout=ink.ots.combat.bay fight=0.3825 choice=0.1724 transition=0.0566 pause=0.0000 travel=0.3644 wall=0.9760
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #11/0 L2 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=None power=277 seed=DC6DB1B8E563EB1E [Combat budget=105.6757 cost=101 hp×1.046294 dmg×1.023147 | enemy.chaser, enemy.chaser, enemy.shooter, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.chaser, enemy.charger, enemy.charger] layout=pastoral.ots.combat.orchard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=11 mode=OverTheShoulder hp=100 door_ms=101.9
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=DC6DB1B8E563EB1E wave=1/3 | enemy.chaser pack=-1 elite=False affixes=[] hp=62.77763 hpScale=1.04629385 dmgScale=1.02314687 at=(-14.00, 0.00, 10.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.77763 hpScale=1.04629385 dmgScale=1.02314687 at=(14.00, 0.00, 10.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.8517532 hpScale=1.04629385 dmgScale=1.02314687 at=(-14.00, 0.00, -2.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.8517532 hpScale=1.04629385 dmgScale=1.02314687 at=(14.00, 0.00, -2.00)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=DC6DB1B8E563EB1E wave=2/3 | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(14.00, 0.00, 10.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(15.30, 0.00, 10.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(12.70, 0.00, 10.00) | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(14.00, 0.00, 11.30) | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(14.00, 0.00, 8.70)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=DC6DB1B8E563EB1E wave=3/3 | enemy.chaser pack=-1 elite=False affixes=[] hp=62.77763 hpScale=1.04629385 dmgScale=1.02314687 at=(-14.00, 0.00, -2.00) | enemy.charger pack=-1 elite=False affixes=[] hp=94.16645 hpScale=1.04629385 dmgScale=1.02314687 at=(14.00, 0.00, -2.00) | enemy.charger pack=-1 elite=False affixes=[] hp=94.16645 hpScale=1.04629385 dmgScale=1.02314687 at=(0.00, 0.00, 9.00)
+[Shards] Coin +12 source=coin:L2-r11-d0 total=12
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=11 phase=RoomCleared picks=-1
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #12/0 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Relic power=292 seed=DD236F7D14A3C88A [Combat budget=36.16 cost=32 hp×1.13 dmg×1.065 | enemy.ink_shadow | enemy.shooter, enemy.chaser]
+[Shards] Door 1: #12/1 L2 Combat world.ink×FirstPerson ink.fp.combat.ferry reward=Boon power=292 seed=DBCF61F4B7646335 [Combat budget=36.16 cost=32 hp×1.13 dmg×1.065 | enemy.ink_shadow | enemy.shooter, enemy.chaser]
+[Shards] Timing room=11 layout=room.pastoral.shoulder.b fight=1.1095 choice=0.0000 transition=0.0695 pause=0.0000 travel=0.1595 wall=1.3385
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #12/0 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Relic power=292 seed=DD236F7D14A3C88A [Combat budget=36.16 cost=32 hp×1.13 dmg×1.065 | enemy.ink_shadow | enemy.shooter, enemy.chaser] layout=ink.fp.combat.gallery
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=12 mode=FirstPerson hp=100 door_ms=92.0
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=DD236F7D14A3C88A wave=1/2 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=79.1 hpScale=1.13 dmgScale=1.065 at=(0.00, 0.00, 2.00)
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=DD236F7D14A3C88A wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=45.2 hpScale=1.13 dmgScale=1.065 at=(10.00, 1.50, 5.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=67.8 hpScale=1.13 dmgScale=1.065 at=(-9.00, 0.00, 6.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=12 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.sewing_kit:Common,relic.tailwind_charm:Common,relic.rime_cloak:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #13/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bridge reward=Mod power=292 seed=85E0C65DC2878AAB [Combat budget=51.54461 cost=48 hp×1.073846 dmg×1.036923 | enemy.shooter, enemy.chaser | enemy.charger, enemy.chaser]
+[Shards] Door 1: #13/1 L2 Event world.ink×OverShoulder ink.ots.event.inkstall reward=None power=292 seed=22F43C28987D0D6A
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=12 phase=RoomCleared picks=1
+[Shards] Timing room=12 layout=ink.fp.combat.gallery fight=0.3084 choice=0.0495 transition=0.0624 pause=0.0000 travel=0.4938 wall=0.9141
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #13/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bridge reward=Mod power=292 seed=85E0C65DC2878AAB [Combat budget=51.54461 cost=48 hp×1.073846 dmg×1.036923 | enemy.shooter, enemy.chaser | enemy.charger, enemy.chaser] layout=ink.ots.combat.bridge
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=13 mode=OverTheShoulder hp=100 door_ms=102.6
+[Shards] Encounter ink.ots.combat.bridge -> ink.ots.combat.bridge seed=85E0C65DC2878AAB wave=1/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=42.9538422 hpScale=1.0738461 dmgScale=1.036923 at=(0.00, 2.00, 9.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=64.43076 hpScale=1.0738461 dmgScale=1.036923 at=(5.00, 0.00, -4.00)
+[Shards] Encounter ink.ots.combat.bridge -> ink.ots.combat.bridge seed=85E0C65DC2878AAB wave=2/2 | enemy.charger pack=-1 elite=False affixes=[] hp=96.64615 hpScale=1.0738461 dmgScale=1.036923 at=(5.00, 0.00, -4.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=64.43076 hpScale=1.0738461 dmgScale=1.036923 at=(10.00, 0.00, -8.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=13 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.split:Rare,mod.pierce:Common,mod.lightweight:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #14/0 L2 Combat world.stainedglass×OverShoulder glass.ots.combat.triforium reward=Boon power=307 seed=C3E05E1276519754 [Combat budget=116.3643 cost=110 hp×1.057857 dmg×1.028929 | enemy.prism_sentinel, enemy.charger, enemy.shooter | enemy.chaser, enemy.shooter, enemy.chaser | enemy.chaser, enemy.charger, enemy.prism_sentinel]
+[Shards] Door 1: #14/1 L2 Elite world.ink×OverShoulder ink.ots.combat.bay reward=Relic+RarityUp power=307 seed=7035B54D3A25602C [Elite budget=59.24 cost=56 hp×1.057857 dmg×1.028929 | enemy.shooter[elite affix.shield], enemy.ink_shadow | enemy.chaser]
+[Shards] Door 2: #14/2 L2 Shop world.pastoral×TopDown2D pastoral.td2d.shop.market reward=None power=307 seed=94EE41D9A4220B0F
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=13 phase=RoomCleared picks=0
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=13 phase=RoomCleared picks=1
+[Shards] Timing room=13 layout=ink.ots.combat.bridge fight=0.4632 choice=0.3273 transition=0.0637 pause=0.0000 travel=0.2307 wall=1.0849
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #14/0 L2 Combat world.stainedglass×OverShoulder glass.ots.combat.triforium reward=Boon power=307 seed=C3E05E1276519754 [Combat budget=116.3643 cost=110 hp×1.057857 dmg×1.028929 | enemy.prism_sentinel, enemy.charger, enemy.shooter | enemy.chaser, enemy.shooter, enemy.chaser | enemy.chaser, enemy.charger, enemy.prism_sentinel] layout=glass.ots.combat.triforium
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=14 mode=OverTheShoulder hp=100 door_ms=120.2
+[Shards] Encounter glass.ots.combat.triforium -> glass.ots.combat.triforium seed=C3E05E1276519754 wave=1/3 | enemy.prism_sentinel pack=-1 elite=False affixes=[] hp=89.91786 hpScale=1.05785716 dmgScale=1.02892852 at=(0.00, 1.00, 0.00) | enemy.charger pack=-1 elite=False affixes=[] hp=95.2071457 hpScale=1.05785716 dmgScale=1.02892852 at=(-13.00, 0.00, 13.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=42.3142853 hpScale=1.05785716 dmgScale=1.02892852 at=(13.00, 0.00, 13.00)
+[Shards] Encounter glass.ots.combat.triforium -> glass.ots.combat.triforium seed=C3E05E1276519754 wave=2/3 | enemy.chaser pack=-1 elite=False affixes=[] hp=63.4714279 hpScale=1.05785716 dmgScale=1.02892852 at=(-13.00, 0.00, 13.00) | enemy.shooter pack=-1 elite=False affixes=[] hp=42.3142853 hpScale=1.05785716 dmgScale=1.02892852 at=(13.00, 0.00, 13.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=63.4714279 hpScale=1.05785716 dmgScale=1.02892852 at=(-13.00, 0.00, -13.00)
+[Shards] Encounter glass.ots.combat.triforium -> glass.ots.combat.triforium seed=C3E05E1276519754 wave=3/3 | enemy.chaser pack=-1 elite=False affixes=[] hp=63.4714279 hpScale=1.05785716 dmgScale=1.02892852 at=(13.00, 0.00, 13.00) | enemy.charger pack=-1 elite=False affixes=[] hp=95.2071457 hpScale=1.05785716 dmgScale=1.02892852 at=(-13.00, 0.00, -13.00) | enemy.prism_sentinel pack=-1 elite=False affixes=[] hp=89.91786 hpScale=1.05785716 dmgScale=1.02892852 at=(13.00, 0.00, -13.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=14 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.dodge_recovery:Common,boon.frost_enchant:Rare,boon.fire_enchant:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #15/0 L2 Combat world.ink×FirstPerson ink.fp.combat.ferry reward=Heal power=329 seed=BC2107444DCF9FEB [Combat budget=50.784 cost=48 hp×1.058 dmg×1.029 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser]
+[Shards] Door 1: #15/1 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Mod power=329 seed=34E977F162271055 [Combat budget=50.784 cost=48 hp×1.058 dmg×1.029 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser]
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=14 phase=RoomCleared picks=1
+[Shards] Timing room=14 layout=glass.ots.combat.triforium fight=1.9897 choice=0.0482 transition=0.0839 pause=0.0000 travel=0.6009 wall=2.7227
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #15/1 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Mod power=329 seed=34E977F162271055 [Combat budget=50.784 cost=48 hp×1.058 dmg×1.029 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser] layout=ink.fp.combat.gallery
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=15 mode=FirstPerson hp=100 door_ms=121.1
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=34E977F162271055 wave=1/2 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=74.06 hpScale=1.058 dmgScale=1.029 at=(0.00, 0.00, 2.00)
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=34E977F162271055 wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=42.32 hpScale=1.058 dmgScale=1.029 at=(10.00, 1.50, 5.00) | enemy.charger pack=-1 elite=False affixes=[] hp=95.21999 hpScale=1.058 dmgScale=1.029 at=(-9.00, 0.00, 6.00) | enemy.chaser pack=-1 elite=False affixes=[] hp=63.48 hpScale=1.058 dmgScale=1.029 at=(0.00, 0.00, 9.00)
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=15 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.lightweight:Common,mod.ember_core:Rare,mod.overload:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #16/0 L2 Rest world.pastoral×TopDown2D pastoral.td2d.rest.well reward=None power=341 seed=B7174D880D04B7F7
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=15 phase=RoomCleared picks=0
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=15 phase=RoomCleared picks=1
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=16 phase=RoomCleared picks=-1
+[Shards] Timing room=15 layout=ink.fp.combat.gallery fight=0.5768 choice=0.3295 transition=0.0719 pause=0.0000 travel=0.2271 wall=1.2052
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #16/0 L2 Rest world.pastoral×TopDown2D pastoral.td2d.rest.well reward=None power=341 seed=B7174D880D04B7F7 layout=pastoral.td2d.rest.well
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=16 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> Rest
+[Shards] Door 0: #17/0 L2 Boss world.ink×FirstPerson ink.fp.boss.pool reward=None power=368 seed=C014543446DCF3BB [Boss budget=0 cost=0 hp×1.024706 dmg×1.012353 | enemy.boss.ink_tide]
+[Shards] Control room=16 mode=TopDown2D hp=100 door_ms=110.3
+[Shards] Rest healed=0 hp=100
+[Shards] Save run=cx-97eaaa48cca540cba7fa4f4b22dce756 room=16 phase=RoomCleared picks=-1
+[Shards] Timing room=16 layout=pastoral.td2d.rest.well fight=0.0000 choice=0.0000 transition=0.0683 pause=0.0000 travel=0.8366 wall=0.9049
+[Shards] Flow: Rest -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #17/0 L2 Boss world.ink×FirstPerson ink.fp.boss.pool reward=None power=368 seed=C014543446DCF3BB [Boss budget=0 cost=0 hp×1.024706 dmg×1.012353 | enemy.boss.ink_tide] layout=ink.fp.boss.pool
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> Boss
+[Shards] Control room=17 mode=FirstPerson hp=100 door_ms=121.5
+[Shards] Encounter ink.fp.boss.pool -> ink.fp.boss.pool seed=C014543446DCF3BB wave=1/1 | enemy.boss.ink_tide pack=-1 elite=False affixes=[] hp=1639.52942 hpScale=1.02470589 dmgScale=1.012353 at=(0.00, 0.00, 3.00)
+[Shards] Timing room=17 layout=ink.fp.boss.pool fight=1.3643 choice=0.0000 transition=0.0754 pause=0.0000 travel=0.0000 wall=1.4397
+[Shards] Timing outcome=Victory seed=3 game=560.8572 wall=11.6452 hp=100.00
+[Shards] Result Victory seed=3 rooms=17 kills=82 elapsed=560.9
+[Shards] Flow: Boss -> Results
+[Shards] Flow: Results -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1696" name="DamagedWithLegacyArchive_RestoresSelectedArchive" fullname="Shards.Tests.JourneyCrossingTests.DamagedWithLegacyArchive_RestoresSelectedArchive" methodname="DamagedWithLegacyArchive_RestoresSelectedArchive" classname="Shards.Tests.JourneyCrossingTests" runstate="Runnable" seed="840080627" result="Passed" start-time="2026-12-17 00:08:05Z" end-time="2026-12-17 00:08:05Z" duration="0.837597" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1697" name="Incompatible_LeavesFutureFileUntouchedAndHidesContinue" fullname="Shards.Tests.JourneyCrossingTests.Incompatible_LeavesFutureFileUntouchedAndHidesContinue" methodname="Incompatible_LeavesFutureFileUntouchedAndHidesContinue" classname="Shards.Tests.JourneyCrossingTests" runstate="Runnable" seed="1814961368" result="Passed" start-time="2026-12-17 00:08:05Z" end-time="2026-12-17 00:08:06Z" duration="0.908843" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1694" name="Missing_EnablesNewRunOnly" fullname="Shards.Tests.JourneyCrossingTests.Missing_EnablesNewRunOnly" methodname="Missing_EnablesNewRunOnly" classname="Shards.Tests.JourneyCrossingTests" runstate="Runnable" seed="2066700469" result="Passed" start-time="2026-12-17 00:08:06Z" end-time="2026-12-17 00:08:07Z" duration="0.993953" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1693" name="SaveExitFailure_Unavailable_ShowsRetryAndKeepsRun_RetrySucceeds" fullname="Shards.Tests.JourneyCrossingTests.SaveExitFailure_Unavailable_ShowsRetryAndKeepsRun_RetrySucceeds" methodname="SaveExitFailure_Unavailable_ShowsRetryAndKeepsRun_RetrySucceeds" classname="Shards.Tests.JourneyCrossingTests" runstate="Runnable" seed="1216411463" result="Passed" start-time="2026-12-17 00:08:07Z" end-time="2026-12-17 00:08:09Z" duration="1.262163" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-33c74e0c3cb9425b8461eff0a9e2550b room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-33c74e0c3cb9425b8461eff0a9e2550b room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-33c74e0c3cb9425b8461eff0a9e2550b room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=56.6
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.1817 pause=0.0000 travel=0.0098 wall=0.1915
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=43.5
+[Shards] SaveExit run=cx-33c74e0c3cb9425b8461eff0a9e2550b room=1 phase=InRoom
+[Shards] Flow: RoomWaves -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1698" name="Unavailable_RetryReopensUpgradesLegacyOnce" fullname="Shards.Tests.JourneyCrossingTests.Unavailable_RetryReopensUpgradesLegacyOnce" methodname="Unavailable_RetryReopensUpgradesLegacyOnce" classname="Shards.Tests.JourneyCrossingTests" runstate="Runnable" seed="1134397193" result="Passed" start-time="2026-12-17 00:08:09Z" end-time="2026-12-17 00:08:10Z" duration="0.894914" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1793" name="PlanLayoutTests" fullname="Shards.Tests.PlanLayoutTests" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-17 00:08:10Z" end-time="2026-12-17 00:08:11Z" duration="1.609493" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1795" name="AllRegisteredPlansHaveLayouts" fullname="Shards.Tests.PlanLayoutTests.AllRegisteredPlansHaveLayouts" methodname="AllRegisteredPlansHaveLayouts" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="1499602300" result="Passed" start-time="2026-12-17 00:08:10Z" end-time="2026-12-17 00:08:10Z" duration="0.569929" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1794" name="CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone" fullname="Shards.Tests.PlanLayoutTests.CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone" methodname="CrossingPreflight_RejectsMissingRoomBeforeOfferingEntryAndLeavesSingleLayerAlone" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="53094020" result="Passed" start-time="2026-12-17 00:08:10Z" end-time="2026-12-17 00:08:11Z" duration="0.567682" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1796" name="MissingDuplicateWrongModeOrWrongFunctionRejectsStartup" fullname="Shards.Tests.PlanLayoutTests.MissingDuplicateWrongModeOrWrongFunctionRejectsStartup" methodname="MissingDuplicateWrongModeOrWrongFunctionRejectsStartup" classname="Shards.Tests.PlanLayoutTests" runstate="Runnable" seed="202240444" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.470999" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1935" name="StainedGlassLayoutTests" fullname="Shards.Tests.StainedGlassLayoutTests" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.025275" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1950" name="EveryLayout_Builds_AndPassesRoomValidator" fullname="Shards.Tests.StainedGlassLayoutTests.EveryLayout_Builds_AndPassesRoomValidator" methodname="EveryLayout_Builds_AndPassesRoomValidator" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="1964587631" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.016808" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1951" name="FixtureDirections_KeepHorizontalComponents" fullname="Shards.Tests.StainedGlassLayoutTests.FixtureDirections_KeepHorizontalComponents" methodname="FixtureDirections_KeepHorizontalComponents" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="970677643" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.001058" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1949" name="FixturesStayInsideArena_AndKeepClearOfGeometry" fullname="Shards.Tests.StainedGlassLayoutTests.FixturesStayInsideArena_AndKeepClearOfGeometry" methodname="FixturesStayInsideArena_AndKeepClearOfGeometry" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="275017407" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.002002" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1940" name="PairsPerViewMode_AreTacticallyDifferent" fullname="Shards.Tests.StainedGlassLayoutTests.PairsPerViewMode_AreTacticallyDifferent" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.002129" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1937" name="PairsPerViewMode_AreTacticallyDifferent(OverTheShoulder,&quot;glass.ots.combat.rose-nave&quot;,&quot;glass.ots.combat.triforium&quot;)" fullname="Shards.Tests.StainedGlassLayoutTests.PairsPerViewMode_AreTacticallyDifferent(OverTheShoulder,&quot;glass.ots.combat.rose-nave&quot;,&quot;glass.ots.combat.triforium&quot;)" methodname="PairsPerViewMode_AreTacticallyDifferent" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="272219615" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.001257" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1938" name="PairsPerViewMode_AreTacticallyDifferent(FirstPerson,&quot;glass.fp.combat.choir&quot;,&quot;glass.fp.combat.lantern&quot;)" fullname="Shards.Tests.StainedGlassLayoutTests.PairsPerViewMode_AreTacticallyDifferent(FirstPerson,&quot;glass.fp.combat.choir&quot;,&quot;glass.fp.combat.lantern&quot;)" methodname="PairsPerViewMode_AreTacticallyDifferent" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="332536758" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000115" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1939" name="PairsPerViewMode_AreTacticallyDifferent(TopDown2D,&quot;glass.td2d.combat.lattice&quot;,&quot;glass.td2d.combat.fountain&quot;)" fullname="Shards.Tests.StainedGlassLayoutTests.PairsPerViewMode_AreTacticallyDifferent(TopDown2D,&quot;glass.td2d.combat.lattice&quot;,&quot;glass.td2d.combat.fountain&quot;)" methodname="PairsPerViewMode_AreTacticallyDifferent" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="1407560340" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1936" name="SixCombatLayouts_LoadAndValidate" fullname="Shards.Tests.StainedGlassLayoutTests.SixCombatLayouts_LoadAndValidate" methodname="SixCombatLayouts_LoadAndValidate" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="1084310199" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000846" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1945" name="ThreeDLayouts_HavePlatformAndCover" fullname="Shards.Tests.StainedGlassLayoutTests.ThreeDLayouts_HavePlatformAndCover" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000777" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1941" name="ThreeDLayouts_HavePlatformAndCover(&quot;glass.ots.combat.rose-nave&quot;)" fullname="Shards.Tests.StainedGlassLayoutTests.ThreeDLayouts_HavePlatformAndCover(&quot;glass.ots.combat.rose-nave&quot;)" methodname="ThreeDLayouts_HavePlatformAndCover" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="1562492547" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000278" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1942" name="ThreeDLayouts_HavePlatformAndCover(&quot;glass.ots.combat.triforium&quot;)" fullname="Shards.Tests.StainedGlassLayoutTests.ThreeDLayouts_HavePlatformAndCover(&quot;glass.ots.combat.triforium&quot;)" methodname="ThreeDLayouts_HavePlatformAndCover" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="1925310785" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000042" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1943" name="ThreeDLayouts_HavePlatformAndCover(&quot;glass.fp.combat.choir&quot;)" fullname="Shards.Tests.StainedGlassLayoutTests.ThreeDLayouts_HavePlatformAndCover(&quot;glass.fp.combat.choir&quot;)" methodname="ThreeDLayouts_HavePlatformAndCover" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="701224964" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000028" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1944" name="ThreeDLayouts_HavePlatformAndCover(&quot;glass.fp.combat.lantern&quot;)" fullname="Shards.Tests.StainedGlassLayoutTests.ThreeDLayouts_HavePlatformAndCover(&quot;glass.fp.combat.lantern&quot;)" methodname="ThreeDLayouts_HavePlatformAndCover" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="14843099" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000025" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1948" name="TopDown2DLayouts_AreSinglePlane" fullname="Shards.Tests.StainedGlassLayoutTests.TopDown2DLayouts_AreSinglePlane" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000607" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1946" name="TopDown2DLayouts_AreSinglePlane(&quot;glass.td2d.combat.lattice&quot;)" fullname="Shards.Tests.StainedGlassLayoutTests.TopDown2DLayouts_AreSinglePlane(&quot;glass.td2d.combat.lattice&quot;)" methodname="TopDown2DLayouts_AreSinglePlane" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="173301226" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000275" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1947" name="TopDown2DLayouts_AreSinglePlane(&quot;glass.td2d.combat.fountain&quot;)" fullname="Shards.Tests.StainedGlassLayoutTests.TopDown2DLayouts_AreSinglePlane(&quot;glass.td2d.combat.fountain&quot;)" methodname="TopDown2DLayouts_AreSinglePlane" classname="Shards.Tests.StainedGlassLayoutTests" runstate="Runnable" seed="1551029871" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000043" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1952" name="StainedGlassLightPathTests" fullname="Shards.Tests.StainedGlassLightPathTests" classname="Shards.Tests.StainedGlassLightPathTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.003196" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1954" name="BlockedByCoverBox_BehindMirrorIsNotReached" fullname="Shards.Tests.StainedGlassLightPathTests.BlockedByCoverBox_BehindMirrorIsNotReached" methodname="BlockedByCoverBox_BehindMirrorIsNotReached" classname="Shards.Tests.StainedGlassLightPathTests" runstate="Runnable" seed="679058883" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.001075" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1956" name="GrazingIncidence_PassesThroughMirror" fullname="Shards.Tests.StainedGlassLightPathTests.GrazingIncidence_PassesThroughMirror" methodname="GrazingIncidence_PassesThroughMirror" classname="Shards.Tests.StainedGlassLightPathTests" runstate="Runnable" seed="1033028223" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000224" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1958" name="IlluminatedQuery_UsesSegmentExtent" fullname="Shards.Tests.StainedGlassLightPathTests.IlluminatedQuery_UsesSegmentExtent" methodname="IlluminatedQuery_UsesSegmentExtent" classname="Shards.Tests.StainedGlassLightPathTests" runstate="Runnable" seed="386145728" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000247" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1959" name="MirrorNormal_IsPerpendicularToSurfaceDirection" fullname="Shards.Tests.StainedGlassLightPathTests.MirrorNormal_IsPerpendicularToSurfaceDirection" methodname="MirrorNormal_IsPerpendicularToSurfaceDirection" classname="Shards.Tests.StainedGlassLightPathTests" runstate="Runnable" seed="2005909288" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000181" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1957" name="PingPongMirrors_TerminateAtMaxBounces" fullname="Shards.Tests.StainedGlassLightPathTests.PingPongMirrors_TerminateAtMaxBounces" methodname="PingPongMirrors_TerminateAtMaxBounces" classname="Shards.Tests.StainedGlassLightPathTests" runstate="Runnable" seed="974386914" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000200" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1955" name="PlatformLowerThanBeam_DoesNotBlock_HigherOneDoes" fullname="Shards.Tests.StainedGlassLightPathTests.PlatformLowerThanBeam_DoesNotBlock_HigherOneDoes" methodname="PlatformLowerThanBeam_DoesNotBlock_HigherOneDoes" classname="Shards.Tests.StainedGlassLightPathTests" runstate="Runnable" seed="732020465" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000276" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1953" name="ReflectsOffMirrorAtFortyFiveDegrees" fullname="Shards.Tests.StainedGlassLightPathTests.ReflectsOffMirrorAtFortyFiveDegrees" methodname="ReflectsOffMirrorAtFortyFiveDegrees" classname="Shards.Tests.StainedGlassLightPathTests" runstate="Runnable" seed="1020581810" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:11Z" duration="0.000252" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1960" name="StainedGlassWorldTests" fullname="Shards.Tests.StainedGlassWorldTests" classname="Shards.Tests.StainedGlassWorldTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:14Z" duration="2.751901" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1961" name="DarkTarget_TakesReducedDamage_LitTarget_Full" fullname="Shards.Tests.StainedGlassWorldTests.DarkTarget_TakesReducedDamage_LitTarget_Full" methodname="DarkTarget_TakesReducedDamage_LitTarget_Full" classname="Shards.Tests.StainedGlassWorldTests" runstate="Runnable" seed="765063009" result="Passed" start-time="2026-12-17 00:08:11Z" end-time="2026-12-17 00:08:12Z" duration="0.471415" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1966" name="Dispose_UnsubscribesRulesAndClearsBeams" fullname="Shards.Tests.StainedGlassWorldTests.Dispose_UnsubscribesRulesAndClearsBeams" methodname="Dispose_UnsubscribesRulesAndClearsBeams" classname="Shards.Tests.StainedGlassWorldTests" runstate="Runnable" seed="1721910624" result="Passed" start-time="2026-12-17 00:08:12Z" end-time="2026-12-17 00:08:12Z" duration="0.458023" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1965" name="InjectedFixture_DrivesBeamGeometry" fullname="Shards.Tests.StainedGlassWorldTests.InjectedFixture_DrivesBeamGeometry" methodname="InjectedFixture_DrivesBeamGeometry" classname="Shards.Tests.StainedGlassWorldTests" runstate="Runnable" seed="1219712306" result="Passed" start-time="2026-12-17 00:08:12Z" end-time="2026-12-17 00:08:13Z" duration="0.460953" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1964" name="InteractKeyPath_RotatesExactlyOneMirror" fullname="Shards.Tests.StainedGlassWorldTests.InteractKeyPath_RotatesExactlyOneMirror" methodname="InteractKeyPath_RotatesExactlyOneMirror" classname="Shards.Tests.StainedGlassWorldTests" runstate="Runnable" seed="187297374" result="Passed" start-time="2026-12-17 00:08:13Z" end-time="2026-12-17 00:08:13Z" duration="0.456789" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1963" name="RotateLitMirror_RewritesSegmentsAndFiresEvent" fullname="Shards.Tests.StainedGlassWorldTests.RotateLitMirror_RewritesSegmentsAndFiresEvent" methodname="RotateLitMirror_RewritesSegmentsAndFiresEvent" classname="Shards.Tests.StainedGlassWorldTests" runstate="Runnable" seed="2322930" result="Passed" start-time="2026-12-17 00:08:13Z" end-time="2026-12-17 00:08:13Z" duration="0.453865" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1962" name="SentinelNearMirror_GrabTurnsIt" fullname="Shards.Tests.StainedGlassWorldTests.SentinelNearMirror_GrabTurnsIt" methodname="SentinelNearMirror_GrabTurnsIt" classname="Shards.Tests.StainedGlassWorldTests" runstate="Runnable" seed="1137372445" result="Passed" start-time="2026-12-17 00:08:13Z" end-time="2026-12-17 00:08:14Z" duration="0.449498" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

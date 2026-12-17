@@ -23,13 +23,19 @@ namespace Shards.Tests
         [TestCase("ink.fp.combat.gallery", ViewModeId.FirstPerson, RoomFunction.Combat)]
         [TestCase("ink.fp.combat.ferry", ViewModeId.FirstPerson, RoomFunction.Combat)]
         [TestCase("ink.fp.boss.pool", ViewModeId.FirstPerson, RoomFunction.Boss)]
+        [TestCase("glass.ots.combat.rose-nave", ViewModeId.OverTheShoulder, RoomFunction.Combat)]
+        [TestCase("glass.ots.combat.triforium", ViewModeId.OverTheShoulder, RoomFunction.Combat)]
+        [TestCase("glass.fp.combat.choir", ViewModeId.FirstPerson, RoomFunction.Combat)]
+        [TestCase("glass.fp.combat.lantern", ViewModeId.FirstPerson, RoomFunction.Combat)]
+        [TestCase("glass.td2d.combat.lattice", ViewModeId.TopDown2D, RoomFunction.Combat)]
+        [TestCase("glass.td2d.combat.fountain", ViewModeId.TopDown2D, RoomFunction.Combat)]
         public void BuildsOutsideP1_AndSupportsRoomEntryAndSpawns(string id, ViewModeId mode, RoomFunction function)
         {
             Assert.That(Bootstrap.RoomTemplates.Templates.Count, Is.EqualTo(41));
             Assert.That(Bootstrap.RoomTemplates.Find(id), Is.Null);
             using var room = Build(id);
             Assert.That(room.TemplateId, Is.EqualTo(id));
-            Assert.That(room.World, Is.EqualTo(mode == ViewModeId.TopDown2D ? "world.pastoral" : "world.ink"));
+            Assert.That(room.World, Is.EqualTo(id.StartsWith("glass.") ? "world.stainedglass" : mode == ViewModeId.TopDown2D ? "world.pastoral" : "world.ink"));
             Assert.That(room.Function, Is.EqualTo(function));
             Assert.That(room.Exits.Count, Is.EqualTo(function == RoomFunction.Combat ? 3 : 1));
             var issues = RoomValidator.Validate(room, Bootstrap.Tuning.Rooms);
@@ -42,7 +48,7 @@ namespace Shards.Tests
             using var sites = new RiftSites(Bootstrap, room);
             sites.SealEntrance();
             if (function == RoomFunction.Rest) sites.AddRest(() => { });
-            if (mode == ViewModeId.TopDown2D)
+            if (mode == ViewModeId.TopDown2D && function != RoomFunction.Combat)
             {
                 Assert.That(room.EnemySpawns, Is.Empty);
                 Assert.That(room.WindFlags, Is.Not.Empty);
@@ -100,6 +106,7 @@ namespace Shards.Tests
         [TestCase("ink.fp.combat.gallery")]
         [TestCase("ink.fp.combat.ferry")]
         [TestCase("ink.fp.boss.pool")]
+        [TestCase("glass.fp.combat.lantern")]
         public void FirstPerson_SeesOpeningTargetAndCanSidestep(string id)
         {
             using var room = Build(id);
@@ -114,6 +121,14 @@ namespace Shards.Tests
                 Assert.That(room.EnemySpawns[1].HasTag(RoomSpawnTags.Elevated), Is.True);
                 AssertClearPath(room, new Vector3(10, 0, -8), new Vector3(10, 0, 16));
                 Assert.That(Physics.Linecast(new Vector3(-4, 1.6f, -11), new Vector3(-4, 1.6f, -5)), Is.True);
+                return;
+            }
+
+            if (id == "glass.fp.combat.lantern")
+            {
+                // 灯楼是十字回廊:中央圣水台高台 + 四臂地面位,没有水墨/剪纸式双翼楼。
+                Assert.That(room.EnemySpawns.Any(s => s.HasTag(RoomSpawnTags.Elevated)), Is.True);
+                Assert.That(room.IsReachable(room.PlayerSpawn, room.EnemySpawns[0].Position), Is.True, "灯楼中央高台应可达");
                 return;
             }
 
