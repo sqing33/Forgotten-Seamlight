@@ -29,6 +29,36 @@ namespace Shards.Tests
     public sealed class ComicScaleTests : GameplayTestBase
     {
         private const float Factor = 5f;
+
+        // 独立期望口径：只用核心层 RoomScaleDensity 与本测试自带基准常量推导，不调用产品侧
+        // ComicWorld.Expected* / ComicScenery 的期望公式，避免被测公式自证。
+        private const int PanelBasePerSide = 2;
+        private const int CaptionBasePerSide = 1;
+        private const int PrintPatchMinimum = 6;
+        private const int InkLineMinimum = 8;
+        private const int FrameMinimum = 3;
+        private const float PrintPatchAreaStep = 100f;
+        private const float InkLineAreaStep = 120f;
+        private const float FrameAreaStep = 300f;
+
+        private static int IndependentPanels(float scale) =>
+            4 * Mathf.Max(1, RoomScaleDensity.PerimeterCount(PanelBasePerSide, scale));
+
+        private static int IndependentBlotches(float scale) =>
+            Mathf.Max(2, RoomScaleDensity.AreaCount(2, scale));
+
+        private static int IndependentPrintPatches(Vector2 size) =>
+            Mathf.Max(PrintPatchMinimum, RoomScaleDensity.FromArea(1f / PrintPatchAreaStep, size));
+
+        private static int IndependentInkLines(Vector2 size) =>
+            Mathf.Max(InkLineMinimum, RoomScaleDensity.FromArea(1f / InkLineAreaStep, size));
+
+        private static int IndependentFrames(Vector2 size) =>
+            Mathf.Max(FrameMinimum, RoomScaleDensity.FromArea(1f / FrameAreaStep, size));
+
+        private static int IndependentCaptionBoxes(float scale) =>
+            4 * Mathf.Max(1, RoomScaleDensity.PerimeterCount(CaptionBasePerSide, scale));
+
         private readonly List<Room> _rooms = new List<Room>();
 
         [TearDown]
@@ -123,12 +153,12 @@ namespace Shards.Tests
                 {
                     var size = new Vector2(room.Bounds.size.x, room.Bounds.size.z);
                     var scale = room.ScaleFactor;
-                    Assert.That(comic.PanelCount, Is.EqualTo(ComicWorld.ExpectedPanels(scale)), template.Id + " 背景画格板应按周长生成。");
-                    Assert.That(comic.BlotchCount, Is.EqualTo(ComicWorld.ExpectedBlotches(scale)), template.Id + " 地面印渍应按面积生成。");
-                    Assert.That(comic.PrintPatchCount, Is.EqualTo(ComicWorld.ExpectedPrintPatches(size.x, size.y)), template.Id + " 半调色块应按面积生成。");
-                    Assert.That(comic.InkLineCount, Is.EqualTo(ComicWorld.ExpectedInkLines(size.x, size.y)), template.Id + " 地面墨线应按面积生成。");
-                    Assert.That(comic.FrameCount, Is.EqualTo(ComicWorld.ExpectedFrames(size.x, size.y)), template.Id + " 地面分格框应按面积生成。");
-                    Assert.That(comic.CaptionBoxCount, Is.EqualTo(ComicWorld.ExpectedCaptionBoxes(scale)), template.Id + " 标题框应按周长生成。");
+                    Assert.That(comic.PanelCount, Is.EqualTo(IndependentPanels(scale)), template.Id + " 背景画格板应按周长生成。");
+                    Assert.That(comic.BlotchCount, Is.EqualTo(IndependentBlotches(scale)), template.Id + " 地面印渍应按面积生成。");
+                    Assert.That(comic.PrintPatchCount, Is.EqualTo(IndependentPrintPatches(size)), template.Id + " 半调色块应按面积生成。");
+                    Assert.That(comic.InkLineCount, Is.EqualTo(IndependentInkLines(size)), template.Id + " 地面墨线应按面积生成。");
+                    Assert.That(comic.FrameCount, Is.EqualTo(IndependentFrames(size)), template.Id + " 地面分格框应按面积生成。");
+                    Assert.That(comic.CaptionBoxCount, Is.EqualTo(IndependentCaptionBoxes(scale)), template.Id + " 标题框应按周长生成。");
                     if (layout.Function == RoomFunction.Combat)
                     {
                         Assert.That(comic.MidfieldClusterCount, Is.EqualTo(layout.MidfieldClusters.Count), template.Id + " 应复用核心层全部中场簇。");
@@ -199,12 +229,12 @@ namespace Shards.Tests
                 x1Captions = x1.CaptionBoxCount;
                 x1Blotches = x1.BlotchCount;
                 x1Decals = x1.GroundDecalCount;
-                Assert.That(x1Panels, Is.EqualTo(ComicWorld.ExpectedPanels(1f)), "×1 背景画格按基准周长。");
-                Assert.That(x1Blotches, Is.EqualTo(ComicWorld.ExpectedBlotches(1f)), "×1 地面印渍按基准面积。");
-                Assert.That(x1Patches, Is.EqualTo(ComicWorld.ExpectedPrintPatches(x1Size.x, x1Size.y)), "×1 色块按基准面积。");
-                Assert.That(x1Lines, Is.EqualTo(ComicWorld.ExpectedInkLines(x1Size.x, x1Size.y)), "×1 墨线按基准面积。");
-                Assert.That(x1Frames, Is.EqualTo(ComicWorld.ExpectedFrames(x1Size.x, x1Size.y)), "×1 分格框按基准面积。");
-                Assert.That(x1Captions, Is.EqualTo(ComicWorld.ExpectedCaptionBoxes(1f)), "×1 标题框按基准周长。");
+                Assert.That(x1Panels, Is.EqualTo(IndependentPanels(1f)), "×1 背景画格按基准周长。");
+                Assert.That(x1Blotches, Is.EqualTo(IndependentBlotches(1f)), "×1 地面印渍按基准面积。");
+                Assert.That(x1Patches, Is.EqualTo(IndependentPrintPatches(x1Size)), "×1 色块按基准面积。");
+                Assert.That(x1Lines, Is.EqualTo(IndependentInkLines(x1Size)), "×1 墨线按基准面积。");
+                Assert.That(x1Frames, Is.EqualTo(IndependentFrames(x1Size)), "×1 分格框按基准面积。");
+                Assert.That(x1Captions, Is.EqualTo(IndependentCaptionBoxes(1f)), "×1 标题框按基准周长。");
                 Assert.That(x1.MidfieldClusterCount, Is.Zero, "×1 房间核心层不生成中场簇。");
                 var x1Ground = x1Room.Root.Find(RoomBuilder.GroundName).GetComponentInChildren<MeshRenderer>().sharedMaterial;
                 x1DotScale = x1Ground.GetFloat("_DotScale");

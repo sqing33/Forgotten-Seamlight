@@ -108,8 +108,12 @@ namespace Shards.Tests
                     if (child.name.StartsWith("Blotch ")) blotches++;
                 }
 
-                Assert.That(panels, Is.EqualTo(ComicWorld.ExpectedPanels(5f)), "背景画格按周长生成：每侧 2×5 块。");
-                Assert.That(blotches, Is.EqualTo(ComicWorld.ExpectedBlotches(5f)),
+                // 独立期望口径：核心层 RoomScaleDensity + 测试自带基准常量，不调用产品侧期望公式。
+                const float scale = 5f;
+                var expectedPanels = 4 * RoomScaleDensity.PerimeterCount(2, scale);
+                var expectedBlotches = Mathf.Max(2, RoomScaleDensity.AreaCount(2, scale));
+                Assert.That(panels, Is.EqualTo(expectedPanels), "背景画格按周长生成：每侧 2×5 块，共 40 块。");
+                Assert.That(blotches, Is.EqualTo(expectedBlotches),
                     "地面印渍按面积生成：2×5² = 50 块。");
             }
 

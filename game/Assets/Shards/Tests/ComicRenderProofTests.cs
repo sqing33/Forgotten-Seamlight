@@ -22,8 +22,9 @@ namespace Shards.Tests
     /// </summary>
     public sealed class ComicRenderProofTests : GameplayTestBase
     {
+        // 本轮产物只写在本任务自己的交付目录，不再改写其他任务目录里的旧实拍。
         private static string RenderDirectory =>
-            Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "2026-12-17-隙光-美漫场景", "renders"));
+            Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "2026-12-18-隙光-美漫世界-面积25", "实拍", "render-proof"));
 
         [UnityTest]
         public IEnumerator OverTheShoulderNewsstand_RendersPanelsLettersAndBoxers()
