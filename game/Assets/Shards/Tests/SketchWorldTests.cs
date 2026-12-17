@@ -68,29 +68,47 @@ namespace Shards.Tests
                 Assert.That(template, Is.Not.Null, "模板池里要有 " + id);
                 var layout = template.Layout;
                 Assert.That(layout.ScaleFactor, Is.EqualTo(SketchLayoutTests.Factor), id + " 应已按 ×5 放大");
+                var raw = RoomTestSupport.LoadLayout(id);
+
+                // 核心层口径:×5 战斗房已按面积补掩体、中场簇与最多 8 个中场落点,门位不变。
+                Assert.That(layout.Cover.Count, Is.GreaterThan(raw.Cover.Count), id + " 核心层应按面积补掩体");
+                Assert.That(layout.MidfieldClusters.Count, Is.GreaterThanOrEqualTo(3), id + " 核心层应生成中场簇");
+                Assert.That(layout.EnemySpawns.Count, Is.GreaterThan(raw.EnemySpawns.Count), id + " 核心层应补中场落点");
+                Assert.That(layout.EnemySpawns.Count, Is.LessThanOrEqualTo(raw.EnemySpawns.Count + 8), id + " 战斗房最多补 8 个中场落点");
+                Assert.That(layout.Doors.Count, Is.EqualTo(raw.Doors.Count), id + " 门数不变");
+
                 var room = Build(layout, originX);
                 using (var world = new SketchWorld(Bootstrap, room, Player, layout))
                 {
                     var issues = RoomValidator.Validate(room, Bootstrap.Tuning.Rooms);
                     Assert.That(issues, Is.Empty, $"{id}(×5 搭好+布景): " + RoomTestSupport.Describe(issues));
 
-                    // 布景、掩体簇与装饰按面积/周长生成:放大后不设上限截断,且出生点周围就有掩体与布景
+                    // 布景数量走无上限的 RoomScaleDensity,并复用核心层中场簇做素描点缀。
                     var width = layout.Arena.Size.x;
                     var depth = layout.Arena.Size.y;
-                    Assert.That(world.CoverClusterCount, Is.EqualTo(SketchWorld.ExpectedCoverClusters(width, depth)),
-                        id + " 掩体簇数应等于按面积+周长算出的值,×5 不应被上限截断");
+                    var scale = layout.ScaleFactor;
+                    Assert.That(world.CoverClusterCount, Is.EqualTo(SketchWorld.ExpectedCoverClusters(width, depth, scale)),
+                        id + " 掩体簇数应等于 RoomScaleDensity 按面积+周长算出的值,×5 不应被上限截断");
+                    Assert.That(world.MidfieldClusterCount, Is.EqualTo(layout.MidfieldClusters.Count),
+                        id + " 应复用核心层全部中场簇");
+                    Assert.That(world.MidfieldDressingCount, Is.GreaterThanOrEqualTo(world.MidfieldClusterCount),
+                        id + " 每处核心层中场簇都应摆上素描点缀");
                     Assert.That(world.ScribbleCount, Is.EqualTo(SketchWorld.ExpectedScribbles(width, depth)),
-                        id + " 地面涂鸦数应等于按面积算出的值,×5 不应被上限截断");
-                    Assert.That(world.GroundDecalCount, Is.GreaterThanOrEqualTo(world.ScribbleCount), id + " 地面涂鸦数应含模板点缀");
+                        id + " 地面涂鸦数应等于 RoomScaleDensity 按面积算出的值,×5 不应被上限截断");
+                    Assert.That(world.GroundDecalCount, Is.GreaterThanOrEqualTo(world.ScribbleCount + world.MidfieldClusterCount),
+                        id + " 地面贴花应含随机涂鸦、模板点缀与中场簇记号");
                     Assert.That(world.DecorationCount, Is.EqualTo(SketchWorld.ExpectedDecorations(width, depth)),
-                        id + " 点缀物数应等于按面积算出的值,×5 不应被上限截断");
-                    Assert.That(world.HatchedBoxCount, Is.GreaterThanOrEqualTo(5), id + " 盒体下应有排线阴影片");
+                        id + " 点缀物数应等于 RoomScaleDensity 按面积算出的值,×5 不应被上限截断");
+                    Assert.That(world.HatchedBoxCount, Is.GreaterThanOrEqualTo(layout.Cover.Count),
+                        id + " 核心层补的掩体也都应铺上排线阴影片");
                     var nearestCover = world.NearestCoverDistance(room.PlayerSpawn);
                     var coversIn40 = world.CoverClustersWithin(room.PlayerSpawn, 40f);
                     var nearestScenery = world.NearestSceneryDistance(room.PlayerSpawn);
                     var sceneryIn40 = world.SceneryWithin(room.PlayerSpawn, 40f);
-                    Debug.Log($"[Shards][Sketch] scenery template={id} scale={layout.ScaleFactor} clusters={world.CoverClusterCount} " +
-                              $"scribbles={world.ScribbleCount} decals={world.GroundDecalCount} decor={world.DecorationCount} " +
+                    Debug.Log($"[Shards][Sketch] scenery template={id} scale={scale} covers={layout.Cover.Count} spawns={layout.EnemySpawns.Count} " +
+                              $"midfield={world.MidfieldClusterCount} midfield_dress={world.MidfieldDressingCount} " +
+                              $"clusters={world.CoverClusterCount} scribbles={world.ScribbleCount} decals={world.GroundDecalCount} " +
+                              $"decor={world.DecorationCount} hatched={world.HatchedBoxCount} " +
                               $"nearest_cover={nearestCover:0.0}m cover_within_40m={coversIn40} " +
                               $"nearest_scenery={nearestScenery:0.0}m scenery_within_40m={sceneryIn40}");
                     Assert.That(nearestCover, Is.LessThanOrEqualTo(25f), id + " 玩家出生点周围 25 米内应有掩体簇");
@@ -138,8 +156,15 @@ namespace Shards.Tests
                 var world = new SketchWorld(Bootstrap, room, Player, raw);
                 var issues = RoomValidator.Validate(room, Bootstrap.Tuning.Rooms);
                 Assert.That(issues, Is.Empty, $"{id}(未放大): " + RoomTestSupport.Describe(issues));
-                Assert.That(world.CoverClusterCount, Is.EqualTo(SketchWorld.ExpectedCoverClusters(raw.Arena.Size.x, raw.Arena.Size.y)),
-                    id + " 未放大房掩体簇也应等于按面积+周长算出的值");
+                Assert.That(raw.MidfieldClusters.Count, Is.Zero, id + " 未放大房没有核心层中场簇");
+                Assert.That(world.MidfieldClusterCount, Is.Zero, id + " 未放大房没有中场簇点缀");
+                Assert.That(world.MidfieldDressingCount, Is.Zero, id + " 未放大房没有中场簇点缀物");
+                Assert.That(world.CoverClusterCount, Is.EqualTo(SketchWorld.ExpectedCoverClusters(raw.Arena.Size.x, raw.Arena.Size.y, raw.ScaleFactor)),
+                    id + " 未放大房掩体簇也应等于 RoomScaleDensity 按面积+周长算出的值");
+                Assert.That(world.ScribbleCount, Is.EqualTo(SketchWorld.ExpectedScribbles(raw.Arena.Size.x, raw.Arena.Size.y)),
+                    id + " 未放大房涂鸦数也应等于 RoomScaleDensity 按面积算出的值");
+                Assert.That(world.DecorationCount, Is.EqualTo(SketchWorld.ExpectedDecorations(raw.Arena.Size.x, raw.Arena.Size.y)),
+                    id + " 未放大房点缀物数也应等于 RoomScaleDensity 按面积算出的值");
                 Assert.That(world.CoverClusterCount, Is.GreaterThanOrEqualTo(4), id + " 未放大房也应有掩体簇");
                 Assert.That(world.CoverClusterCount, Is.LessThan(12), id + " 未放大房面积小,掩体簇应明显少于 ×5 房");
                 var ground = room.Root.Find(RoomBuilder.GroundName).GetComponentInChildren<MeshRenderer>();
@@ -368,7 +393,7 @@ namespace Shards.Tests
             Assert.That(pilot.Finished, Is.False, pilot.Diagnostic ?? "素描房换房超时");
             Assert.That(journey.Run.RoomsReached, Is.GreaterThanOrEqualTo(2), "清房后应能通过出口换到下一间房");
             Assert.That(journey.Room.TemplateId, Is.Not.EqualTo(layoutId), "下一间房应是另一张模板");
-            Debug.Log($"[Shards][Sketch] real-flow template={layoutId} scale={journey.Run.CurrentRoom.Seed} clear_game_seconds={clearedAt - enteredAt:0.00} " +
+            Debug.Log($"[Shards][Sketch] real-flow template={layoutId} run_seed={journey.Run.CurrentRoom.Seed} clear_game_seconds={clearedAt - enteredAt:0.00} " +
                       $"transition_game_seconds={Time.time - clearedAt:0.00} next={journey.Room.TemplateId}");
         }
 

@@ -110,6 +110,7 @@ namespace Shards.Tests
                     if (layout.Function == RoomFunction.Combat)
                     {
                         Assert.That(layout.EnemySpawns.Count, Is.GreaterThanOrEqualTo(raw.EnemySpawns.Count), item.Id + " 的出现点数量不减少。");
+                        Assert.That(layout.EnemySpawns.Count, Is.LessThanOrEqualTo(raw.EnemySpawns.Count + 8), item.Id + " 战斗房最多补 8 个中场落点。");
                     }
                     for (var i = 0; i < raw.EnemySpawns.Count; i++)
                     {
@@ -216,7 +217,7 @@ namespace Shards.Tests
         {
             // 共享池全部模板在 ×5 下逐个真实搭建并跑导航校验：不只验证数据字段，也不只抽样果园。
             var templates = Bootstrap.RoomTemplates.Templates.ToList();
-            Assert.That(templates.Count, Is.EqualTo(41), "共享池应有 41 个模板，逐个纳入导航断言。");
+            Assert.That(templates.Count, Is.EqualTo(RoomTemplateCatalogTests.ExpectedIds.Length), "共享池模板数应与目录清单一致，逐个纳入导航断言。");
             var checkedTemplates = 0;
             foreach (var template in templates)
             {
@@ -242,7 +243,7 @@ namespace Shards.Tests
                 yield return null;
             }
 
-            Assert.That(checkedTemplates, Is.EqualTo(41), "共享池 41 个模板都应完成构建与导航校验。");
+            Assert.That(checkedTemplates, Is.EqualTo(templates.Count), "共享池全部模板都应完成构建与导航校验。");
         }
 
         [UnityTest]

@@ -17,16 +17,16 @@ namespace Shards.Game.Rooms
     {
         public const string RootName = "Sketch Scenery";
 
-        /// <summary>按面积生成的掩体簇:每多少平方米一处;不设上限,×5 放大后按面积线性增加,不做截断。</summary>
+        /// <summary>按面积生成的掩体簇:每多少平方米一处;经 <see cref="RoomScaleDensity"/> 换算,不设上限。</summary>
         public const float ClusterCellArea = 520f;
 
-        /// <summary>按周长生成的掩体簇:每多少米周长一处;不设上限。</summary>
-        public const float ClusterPerimeterStep = 42f;
+        /// <summary>周长方向掩体簇基准数:每 1 倍房间比例 4 处,经 RoomScaleDensity.PerimeterCount 换算(×5 时 20 处),不设上限。</summary>
+        public const int BasePerimeterClusters = 4;
 
-        /// <summary>按面积生成的地面涂鸦:每多少平方米一处;不设上限。</summary>
+        /// <summary>按面积生成的地面涂鸦:每多少平方米一处;经 <see cref="RoomScaleDensity"/> 换算,不设上限。</summary>
         public const float DecalAreaStep = 130f;
 
-        /// <summary>按面积生成的点缀物(纸团、铅笔头):每多少平方米一个;不设上限。</summary>
+        /// <summary>按面积生成的点缀物(纸团、铅笔头):每多少平方米一个;经 <see cref="RoomScaleDensity"/> 换算,不设上限。</summary>
         public const float DecorAreaStep = 210f;
 
         public const int MinAreaClusters = 4;
@@ -80,25 +80,31 @@ namespace Shards.Game.Rooms
             }
         }
 
-        /// <summary>按面积该生成多少处掩体簇(只有下限,不截断)。</summary>
+        /// <summary>按面积该生成多少处掩体簇:走 RoomScaleDensity.FromArea,只有下限、不截断。</summary>
         public static int ExpectedAreaClusters(float arenaWidth, float arenaDepth) =>
-            Mathf.Max(MinAreaClusters, Mathf.RoundToInt(arenaWidth * arenaDepth / ClusterCellArea));
+            Mathf.Max(MinAreaClusters, RoomScaleDensity.FromArea(1f / ClusterCellArea, new Vector2(arenaWidth, arenaDepth)));
 
-        /// <summary>按周长该生成多少处掩体簇(只有下限,不截断)。</summary>
-        public static int ExpectedPerimeterClusters(float arenaWidth, float arenaDepth) =>
-            Mathf.Max(MinPerimeterClusters, Mathf.RoundToInt(2f * (arenaWidth + arenaDepth) / ClusterPerimeterStep));
+        /// <summary>按周长该生成多少处掩体簇:走 RoomScaleDensity.PerimeterCount,只有下限、不截断。</summary>
+        public static int ExpectedPerimeterClusters(float roomScale) =>
+            Mathf.Max(MinPerimeterClusters, RoomScaleDensity.PerimeterCount(BasePerimeterClusters, roomScale));
 
-        /// <summary>按面积该生成多少处随机地面涂鸦(不含模板固定点缀;只有下限,不截断)。</summary>
-        public static int ExpectedScribbles(float area) =>
-            Mathf.Max(MinScribbles, Mathf.RoundToInt(area / DecalAreaStep));
+        /// <summary>按面积该生成多少处随机地面涂鸦(不含模板点缀与中场簇记号):走 RoomScaleDensity.FromArea,不截断。</summary>
+        public static int ExpectedScribbles(float arenaWidth, float arenaDepth) =>
+            Mathf.Max(MinScribbles, RoomScaleDensity.FromArea(1f / DecalAreaStep, new Vector2(arenaWidth, arenaDepth)));
 
-        /// <summary>按面积该生成多少个点缀物(纸团、铅笔头;只有下限,不截断)。</summary>
-        public static int ExpectedDecorations(float area) =>
-            Mathf.Max(MinDecorations, Mathf.RoundToInt(area / DecorAreaStep));
+        /// <summary>按面积该生成多少个点缀物(纸团、铅笔头):走 RoomScaleDensity.FromArea,只有下限、不截断。</summary>
+        public static int ExpectedDecorations(float arenaWidth, float arenaDepth) =>
+            Mathf.Max(MinDecorations, RoomScaleDensity.FromArea(1f / DecorAreaStep, new Vector2(arenaWidth, arenaDepth)));
 
         public int CoverClusterCount { get; private set; }
 
-        /// <summary>随机散的涂鸦数量(不含教室门口垫、看台分道线这类模板固定点缀)。</summary>
+        /// <summary>复用的核心层中场簇数量(layout.MidfieldClusters),这些簇中心都已铺上素描点缀。</summary>
+        public int MidfieldClusterCount { get; private set; }
+
+        /// <summary>围绕核心层中场簇摆放的装饰物数量(纸团、铅笔头)。</summary>
+        public int MidfieldDressingCount { get; private set; }
+
+        /// <summary>随机散的涂鸦数量(不含教室门口垫、看台分道线这类模板固定点缀与中场簇记号)。</summary>
         public int ScribbleCount { get; private set; }
 
         public int GroundDecalCount { get; private set; }
@@ -182,21 +188,19 @@ namespace Shards.Game.Rooms
             _traceShadow = Trace("HatchShadow", SketchTextures.Hatch(31), TraceShadow);
             _traceRing = Trace("Ring", SketchTextures.Ring(7), TraceInk);
 
-            var area = _layout != null ? _layout.Arena.Size.x * _layout.Arena.Size.y : 0f;
-            var perimeter = _layout != null ? 2f * (_layout.Arena.Size.x + _layout.Arena.Size.y) : 0f;
-
             if (_layout != null)
             {
                 DressBoxes();
                 DressTemplateAccents();
                 ScatterClusters();
-                ScatterScribbles(area);
-                ScatterProps(area);
+                DressMidfieldClusters();
+                ScatterScribbles(_layout.Arena.Size.x, _layout.Arena.Size.y);
+                ScatterProps(_layout.Arena.Size.x, _layout.Arena.Size.y);
                 BakeNavigation();
             }
             else
             {
-                ScatterProps(Mathf.Max(0f, _room.Bounds.size.x * _room.Bounds.size.z * 0.25f));
+                ScatterProps(_room.Bounds.size.x * 0.5f, _room.Bounds.size.z * 0.5f);
             }
         }
 
@@ -313,8 +317,9 @@ namespace Shards.Game.Rooms
             var placed = new List<Vector2>();
             var width = _layout.Arena.Size.x;
             var depth = _layout.Arena.Size.y;
+            var scale = _layout.ScaleFactor > 0f ? _layout.ScaleFactor : 1f;
             var areaClusters = ExpectedAreaClusters(width, depth);
-            var perimeterClusters = ExpectedPerimeterClusters(width, depth);
+            var perimeterClusters = ExpectedPerimeterClusters(scale);
             var total = areaClusters + perimeterClusters;
 
             // 面积簇铺在抖动网格上(每格一处),保证中场与玩家出生点附近也有掩体,而不是纯随机撒点留下大片空场;
@@ -435,6 +440,9 @@ namespace Shards.Game.Rooms
                 if (DistanceToFootprint(point, box.Center, box.Size, box.Yaw) < 2.3f) return false;
             foreach (var ramp in _layout.Ramps)
                 if (DistanceToFootprint(point, ramp.Center, ramp.Size, ramp.Yaw) < 2.3f) return false;
+            // 核心层按面积补的中场簇已有自己的掩体环,本世界的掩体簇与它错开,避免叠在一起。
+            foreach (var cluster in _layout.MidfieldClusters)
+                if (Vector2.Distance(point, cluster) < 6f) return false;
             foreach (var other in placed)
                 if (Vector2.Distance(point, other) < 3.1f) return false;
             return true;
@@ -469,10 +477,49 @@ namespace Shards.Game.Rooms
             CoverClusterCount++;
         }
 
-        private void ScatterScribbles(float area)
+        /// <summary>
+        /// 复用核心层按面积生成的中场簇中心(<see cref="RoomLayout.MidfieldClusters"/>):簇中心铺排线记号,
+        /// 簇旁摆纸团与铅笔头,放大后中场不再只有掩体而没有本画风的布景。
+        /// </summary>
+        private void DressMidfieldClusters()
         {
-            var count = ExpectedScribbles(area);
+            if (_layout == null) return;
             var half = _layout.Arena.Size * 0.5f;
+            var offsets = new[]
+            {
+                new Vector2(2.2f, 0f), new Vector2(-2.2f, 0f), new Vector2(0f, 2.2f), new Vector2(0f, -2.2f),
+                new Vector2(1.7f, 1.7f), new Vector2(-1.7f, -1.7f), new Vector2(1.7f, -1.7f), new Vector2(-1.7f, 1.7f),
+            };
+            var index = 0;
+            foreach (var cluster in _layout.MidfieldClusters)
+            {
+                var size = 2.0f + (float)_rng.NextDouble() * 0.8f;
+                AddQuad("Sketch Midfield Mark", new Vector3(cluster.x, 0.011f + GroundDecalCount % 4 * 0.001f, cluster.y),
+                    (float)_rng.NextDouble() * 360f, size, size, _traceHatch, 1.8f);
+                GroundDecalCount++;
+                MidfieldClusterCount++;
+
+                var placedHere = 0;
+                var start = _rng.Next(offsets.Length);
+                for (var i = 0; i < offsets.Length && placedHere < 2; i++)
+                {
+                    var point = cluster + offsets[(start + i) % offsets.Length];
+                    if (Mathf.Abs(point.x) > half.x - 1.8f || Mathf.Abs(point.y) > half.y - 1.8f) continue;
+                    if (!ClearForDecor(point)) continue;
+                    SpawnDecorProp(point, placedHere % 2 == 0);
+                    _sceneryPoints.Add(point);
+                    MidfieldDressingCount++;
+                    placedHere++;
+                }
+
+                index++;
+            }
+        }
+
+        private void ScatterScribbles(float arenaWidth, float arenaDepth)
+        {
+            var count = ExpectedScribbles(arenaWidth, arenaDepth);
+            var half = new Vector2(arenaWidth, arenaDepth) * 0.5f;
             for (var i = 0; i < count; i++)
             {
                 if (half.x <= 1.6f || half.y <= 1.6f) continue;
@@ -494,9 +541,9 @@ namespace Shards.Game.Rooms
             }
         }
 
-        private void ScatterProps(float area)
+        private void ScatterProps(float arenaWidth, float arenaDepth)
         {
-            var count = ExpectedDecorations(area);
+            var count = ExpectedDecorations(arenaWidth, arenaDepth);
             var half = _layout != null ? _layout.Arena.Size * 0.5f : new Vector2(0f, 0f);
             var margin = 1.8f;
             for (var i = 0; i < count; i++)
@@ -517,35 +564,39 @@ namespace Shards.Game.Rooms
                         z = ((float)_rng.NextDouble() * 2f - 1f) * (_room.Bounds.extents.z - 1f);
                     }
 
-                    if (i % 2 == 0)
-                    {
-                        var size = 0.3f + (float)_rng.NextDouble() * 0.22f;
-                        var wad = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                        wad.name = "Sketch Paper Wad";
-                        wad.transform.SetParent(_root, false);
-                        wad.transform.localPosition = new Vector3(x, size * 0.5f, z);
-                        wad.transform.localRotation = Quaternion.Euler((float)_rng.NextDouble() * 40f - 20f, (float)_rng.NextDouble() * 360f, 0f);
-                        wad.transform.localScale = Vector3.one * size;
-                        wad.GetComponent<MeshRenderer>().sharedMaterial = _paperDecor;
-                        StripCollider(wad);
-                    }
-                    else
-                    {
-                        var length = 1.2f + (float)_rng.NextDouble() * 0.8f;
-                        var stub = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                        stub.name = "Sketch Pencil Stub";
-                        stub.transform.SetParent(_root, false);
-                        stub.transform.localPosition = new Vector3(x, 0.07f, z);
-                        stub.transform.localRotation = Quaternion.Euler(0f, (float)_rng.NextDouble() * 360f, 0f);
-                        stub.transform.localScale = new Vector3(length, 0.13f, 0.13f);
-                        stub.GetComponent<MeshRenderer>().sharedMaterial = _cover;
-                        StripCollider(stub);
-                    }
-
+                    SpawnDecorProp(new Vector2(x, z), i % 2 == 0);
                     DecorationCount++;
                     if (_layout != null) _sceneryPoints.Add(new Vector2(x, z));
                     break;
                 }
+            }
+        }
+
+        private void SpawnDecorProp(Vector2 point, bool paperWad)
+        {
+            if (paperWad)
+            {
+                var size = 0.3f + (float)_rng.NextDouble() * 0.22f;
+                var wad = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                wad.name = "Sketch Paper Wad";
+                wad.transform.SetParent(_root, false);
+                wad.transform.localPosition = new Vector3(point.x, size * 0.5f, point.y);
+                wad.transform.localRotation = Quaternion.Euler((float)_rng.NextDouble() * 40f - 20f, (float)_rng.NextDouble() * 360f, 0f);
+                wad.transform.localScale = Vector3.one * size;
+                wad.GetComponent<MeshRenderer>().sharedMaterial = _paperDecor;
+                StripCollider(wad);
+            }
+            else
+            {
+                var length = 1.2f + (float)_rng.NextDouble() * 0.8f;
+                var stub = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                stub.name = "Sketch Pencil Stub";
+                stub.transform.SetParent(_root, false);
+                stub.transform.localPosition = new Vector3(point.x, 0.07f, point.y);
+                stub.transform.localRotation = Quaternion.Euler(0f, (float)_rng.NextDouble() * 360f, 0f);
+                stub.transform.localScale = new Vector3(length, 0.13f, 0.13f);
+                stub.GetComponent<MeshRenderer>().sharedMaterial = _cover;
+                StripCollider(stub);
             }
         }
 

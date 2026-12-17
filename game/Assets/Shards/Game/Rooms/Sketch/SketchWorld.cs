@@ -87,6 +87,12 @@ namespace Shards.Game.Rooms
 
         public int CoverClusterCount => _scenery.CoverClusterCount;
 
+        /// <summary>复用的核心层中场簇数量(这些簇中心都铺了素描点缀)。</summary>
+        public int MidfieldClusterCount => _scenery.MidfieldClusterCount;
+
+        /// <summary>围绕核心层中场簇摆放的装饰物数量(纸团、铅笔头)。</summary>
+        public int MidfieldDressingCount => _scenery.MidfieldDressingCount;
+
         /// <summary>随机散的地面涂鸦数(不含模板固定的门口垫、分道线等)。</summary>
         public int ScribbleCount => _scenery.ScribbleCount;
 
@@ -96,15 +102,15 @@ namespace Shards.Game.Rooms
 
         public int HatchedBoxCount => _scenery.HatchedBoxCount;
 
-        /// <summary>按面积与周长算出的掩体簇总数(只有下限,不设上限截断)。</summary>
-        public static int ExpectedCoverClusters(float arenaWidth, float arenaDepth) =>
-            SketchScenery.ExpectedAreaClusters(arenaWidth, arenaDepth) + SketchScenery.ExpectedPerimeterClusters(arenaWidth, arenaDepth);
+        /// <summary>按面积(RoomScaleDensity.FromArea)与周长(RoomScaleDensity.PerimeterCount)算出的掩体簇总数,只有下限、不截断。</summary>
+        public static int ExpectedCoverClusters(float arenaWidth, float arenaDepth, float roomScale) =>
+            SketchScenery.ExpectedAreaClusters(arenaWidth, arenaDepth) + SketchScenery.ExpectedPerimeterClusters(roomScale);
 
         public static int ExpectedScribbles(float arenaWidth, float arenaDepth) =>
-            SketchScenery.ExpectedScribbles(arenaWidth * arenaDepth);
+            SketchScenery.ExpectedScribbles(arenaWidth, arenaDepth);
 
         public static int ExpectedDecorations(float arenaWidth, float arenaDepth) =>
-            SketchScenery.ExpectedDecorations(arenaWidth * arenaDepth);
+            SketchScenery.ExpectedDecorations(arenaWidth, arenaDepth);
 
         /// <summary>离给定世界坐标最近的掩体簇水平距离(米);没有掩体簇时为无穷大。</summary>
         public float NearestCoverDistance(Vector3 worldPosition) => _scenery.NearestCoverDistance(worldPosition);

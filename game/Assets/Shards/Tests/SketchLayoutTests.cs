@@ -91,10 +91,10 @@ namespace Shards.Tests
         [Test]
         public void ScaledLayouts_PassDataValidation_AndScaleOnlyHorizontalGeometry()
         {
-            // 默认配置:Factor=5,白名单在本分支含本世界三张战斗房。
+            // 核心层口径:白名单已取消,所有模板统一按 FactorFor 放大;战斗房按面积补掩体与中场簇、补最多 8 个中场落点。
             var config = new RoomBuildConfig();
             Assert.That(config.Scale.Factor, Is.EqualTo(Factor));
-            foreach (var id in LayoutIds) Assert.That(config.Scale.FactorFor(id), Is.EqualTo(Factor), id + " 应在分支白名单里");
+            foreach (var id in LayoutIds) Assert.That(config.Scale.FactorFor(id), Is.EqualTo(Factor), id + " 应与全部模板一样按 ×5 放大");
 
             var issues = new List<ContentIssue>();
             var loaded = LayoutRoomTemplateSource.Load(RoomTestSupport.DataSource, config, issues);
@@ -110,24 +110,45 @@ namespace Shards.Tests
                 Assert.That(scaled.PlayerSpawn.Position.x, Is.EqualTo(raw.PlayerSpawn.Position.x * Factor).Within(0.001f), id);
                 Assert.That(scaled.PlayerSpawn.Position.z, Is.EqualTo(raw.PlayerSpawn.Position.z * Factor).Within(0.001f), id);
                 Assert.That(scaled.PlayerSpawn.Position.y, Is.EqualTo(0f), id);
-                Assert.That(scaled.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), id);
+
+                // 门位:数量不变,位置与朝向落在放大后的边界上。
                 Assert.That(scaled.Doors.Count, Is.EqualTo(raw.Doors.Count), id);
-                Assert.That(scaled.Doors.Single(d => d.Role == RoomDoorRole.Entry).Position,
-                    Is.EqualTo(raw.Doors.Single(d => d.Role == RoomDoorRole.Entry).Position * Factor), id + " 门位落在放大后的边界上");
-                Assert.That(scaled.Cover.Select(c => c.Height), Is.EqualTo(raw.Cover.Select(c => c.Height)), id + " 掩体高度不应放大");
-                for (var i = 0; i < raw.Cover.Count; i++)
-                    Assert.That(scaled.Cover[i].Size, Is.EqualTo(raw.Cover[i].Size * Factor), id);
-                for (var i = 0; i < raw.Ramps.Count; i++)
+                for (var i = 0; i < raw.Doors.Count; i++)
                 {
-                    Assert.That(scaled.Ramps[i].Rise, Is.EqualTo(raw.Ramps[i].Rise).Within(0.001f), id + " 坡高不应放大");
-                    Assert.That(scaled.Ramps[i].Size, Is.EqualTo(raw.Ramps[i].Size * Factor), id);
+                    Assert.That(scaled.Doors[i].Position, Is.EqualTo(raw.Doors[i].Position * Factor), id + $" door[{i}]");
+                    Assert.That(scaled.Doors[i].Role, Is.EqualTo(raw.Doors[i].Role), id + $" door[{i}]");
                 }
 
+                // 出现点:原出现点水平坐标 ×5、高度不变;战斗房按核心层口径另补最多 8 个中场落点,原落点不减少。
+                Assert.That(scaled.EnemySpawns.Count, Is.GreaterThanOrEqualTo(raw.EnemySpawns.Count), id + " 原出现点不应减少");
+                Assert.That(scaled.EnemySpawns.Count, Is.LessThanOrEqualTo(raw.EnemySpawns.Count + 8), id + " 战斗房最多补 8 个中场落点");
+                Assert.That(scaled.EnemySpawns.Count, Is.GreaterThan(raw.EnemySpawns.Count), id + " ×5 战斗房应按核心层口径补中场落点");
                 for (var i = 0; i < raw.EnemySpawns.Count; i++)
                 {
                     Assert.That(scaled.EnemySpawns[i].Position.y, Is.EqualTo(raw.EnemySpawns[i].Position.y).Within(0.001f), id + " 出现点高度保持原样");
                     Assert.That(scaled.EnemySpawns[i].Position.x, Is.EqualTo(raw.EnemySpawns[i].Position.x * Factor).Within(0.001f), id);
                     Assert.That(scaled.EnemySpawns[i].Position.z, Is.EqualTo(raw.EnemySpawns[i].Position.z * Factor).Within(0.001f), id);
+                }
+
+                // 掩体:原掩体高度不放大、平面尺寸 ×5;战斗房另按面积补中场掩体与中场簇。
+                Assert.That(scaled.Cover.Count, Is.GreaterThan(raw.Cover.Count), id + " ×5 战斗房应按面积补掩体");
+                for (var i = 0; i < raw.Cover.Count; i++)
+                {
+                    Assert.That(scaled.Cover[i].Height, Is.EqualTo(raw.Cover[i].Height), id + $" cover[{i}] 高度不应放大");
+                    Assert.That(scaled.Cover[i].Size, Is.EqualTo(raw.Cover[i].Size * Factor), id + $" cover[{i}] 平面尺寸应 ×5");
+                }
+                Assert.That(scaled.MidfieldClusters.Count, Is.GreaterThanOrEqualTo(3), id + " 战斗房应按面积生成中场簇");
+                foreach (var cluster in scaled.MidfieldClusters)
+                    Assert.That(scaled.Cover.Any(c => Vector2.Distance(c.Center, cluster) < 7f), Is.True, id + $" 中场簇 {cluster} 周围应有掩体");
+
+                // 坡道:核心层做坡度补偿——宽度 ×5,跑长与坡高不变,坡度回到放大前。
+                for (var i = 0; i < raw.Ramps.Count; i++)
+                {
+                    var rawSlope = Mathf.Atan2(raw.Ramps[i].Rise, raw.Ramps[i].Size.y) * Mathf.Rad2Deg;
+                    Assert.That(scaled.Ramps[i].SlopeDegrees, Is.EqualTo(rawSlope).Within(0.5f), id + $" ramps[{i}] 坡度应补偿回放大前");
+                    Assert.That(scaled.Ramps[i].Size.x, Is.EqualTo(raw.Ramps[i].Size.x * Factor).Within(0.001f), id + $" ramps[{i}] 宽度应 ×5");
+                    Assert.That(scaled.Ramps[i].Size.y, Is.EqualTo(raw.Ramps[i].Size.y).Within(0.001f), id + $" ramps[{i}] 跑长不放大");
+                    Assert.That(scaled.Ramps[i].Rise, Is.EqualTo(raw.Ramps[i].Rise).Within(0.001f), id + $" ramps[{i}] 坡高不变");
                 }
             }
         }
