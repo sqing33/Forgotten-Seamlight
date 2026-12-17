@@ -35,6 +35,8 @@ namespace Shards.Game.Rooms
         private readonly float _halfX;
         private readonly float _halfZ;
         private readonly float _wallHeight;
+        private readonly float _perimeterScale;
+        private readonly float _areaScale;
         private Material _metal;
         private Material _panel;
         private Material _rain;
@@ -57,6 +59,9 @@ namespace Shards.Game.Rooms
                 _wallHeight = room.Bounds.max.y - room.FloorHeight;
             }
 
+            var roomScale = room.ScaleFactor > 1f ? room.ScaleFactor : 1f;
+            _perimeterScale = roomScale;
+            _areaScale = roomScale * roomScale; // 与 RoomScaleDensity 一致：面积数量按 scale² 换算，不设截断上限。
             _root = new GameObject("Cyberpunk Scenery");
             _root.transform.SetParent(room.PropRoot, false);
             _root.transform.position = room.Origin;
@@ -171,7 +176,8 @@ namespace Shards.Game.Rooms
                 var alongX = wall.Size.x >= wall.Size.y;
                 var length = (alongX ? wall.Size.x : wall.Size.y) * 0.72f;
                 var thickness = (alongX ? wall.Size.y : wall.Size.x) * 0.5f + 0.08f;
-                var strips = 1 + _rng.NextInt(2);
+                // 墙面灯条沿墙长按周长比例增加。
+                var strips = Mathf.Max(1, Mathf.RoundToInt((1 + _rng.NextInt(2)) * _perimeterScale));
                 for (var i = 0; i < strips; i++)
                 {
                     var side = i == 0 ? 1f : -1f;
@@ -204,10 +210,10 @@ namespace Shards.Game.Rooms
                 Block("Joint", new Vector3(x, conduitY, -_halfZ + 0.3f), Quaternion.identity, Vector3.one * 0.26f, Glow(NeonPalette[_rng.NextInt(NeonPalette.Length)], 0.7f));
             }
 
-            // 竖招牌:每面墙 2 块,避开门口。
+            // 竖招牌:每面墙按边长比例增加(原尺寸房间 2 块),避开门口。
             for (var side = 0; side < 4; side++)
             {
-                var blades = 2;
+                var blades = Mathf.Max(2, Mathf.RoundToInt(2 * _perimeterScale));
                 for (var i = 0; i < blades; i++)
                 {
                     Vector3 position;
@@ -258,7 +264,8 @@ namespace Shards.Game.Rooms
 
         private void BuildHoloAds()
         {
-            var count = 2 + _rng.NextInt(2);
+            // 场地内装饰按面积放大数量，放大后的街面不空旷。
+            var count = Mathf.Max(1, Mathf.RoundToInt((2 + _rng.NextInt(2)) * _areaScale));
             for (var i = 0; i < count; i++)
             {
                 if (!TrySampleOpen(1.2f, out var local)) continue;
@@ -272,7 +279,7 @@ namespace Shards.Game.Rooms
 
         private void BuildPuddles()
         {
-            var count = 5 + _rng.NextInt(4);
+            var count = Mathf.Max(1, Mathf.RoundToInt((5 + _rng.NextInt(4)) * _areaScale));
             for (var i = 0; i < count; i++)
             {
                 if (!TrySampleOpen(0.4f, out var local)) continue;
@@ -284,7 +291,8 @@ namespace Shards.Game.Rooms
 
         private void BuildVendingMachines()
         {
-            var count = 3 + _rng.NextInt(2);
+            // 售货亭沿墙分布，按周长比例增加。
+            var count = Mathf.Max(1, Mathf.RoundToInt((3 + _rng.NextInt(2)) * _perimeterScale));
             for (var i = 0; i < count; i++)
             {
                 var side = _rng.NextInt(4);

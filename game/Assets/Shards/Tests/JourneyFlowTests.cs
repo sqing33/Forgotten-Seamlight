@@ -57,7 +57,9 @@ namespace Shards.Tests
             var plan = run.Doors.Single();
             var old = Game.Room;
             Press(Keyboard.wKey);
-            for (int i = 0; i < 300 && Game.Player.Interactor.Current == null; i++) yield return null;
+            // 房间面积 ×25 后走到首门的距离也 ×5；等待帧数按当前房间比例换算，不再写死 300 帧。
+            var walkFrames = Mathf.CeilToInt(300 * Mathf.Max(1f, Game.Room.ScaleFactor));
+            for (int i = 0; i < walkFrames && Game.Player.Interactor.Current == null; i++) yield return null;
             Release(Keyboard.wKey);
             var site = Game.Player.Interactor.Current as RiftSites.Site;
             Assert.That(site?.Plan, Is.SameAs(plan));

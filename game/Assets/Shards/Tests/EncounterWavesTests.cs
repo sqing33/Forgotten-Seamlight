@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using Shards.Core.Combat;
 using Shards.Core.Randomness;
@@ -80,14 +82,73 @@ namespace Shards.Tests
             Assert.That(actor.IsDead, Is.True);
         }
 
-        private static bool TwoWaves(RoomPlan plan) => plan.Encounter.Waves.Count == 2 && plan.Encounter.EliteCount == 0
+        private static bool TwoWaves(RoomPlan plan) => plan.Encounter.Waves.Count >= 2 && plan.Encounter.EliteCount == 0
             && plan.Encounter.Waves[0].Enemies.Count >= 2;
+
+        // 运行期难度被面积 ×25 口径调到 4–5 波后，正式计划里不再自然出现两波编组；
+        // 这里用两份单人的两波编组单独覆盖“波间空档不是清房”的原场景（核心编组构造器为 internal，用反射按公开属性组）。
+        [UnityTest]
+        public IEnumerator TwoWaveEncounter_EmptyGapStillNotVictory()
+        {
+            var template = (LayoutRoomTemplate)Bootstrap.RoomTemplates.Templates.First(t => t.Function == RoomFunction.Combat);
+            _room = template.Build(new RoomBuildContext { Config = Bootstrap.Tuning.Rooms });
+            Combat.Player.transform.position = _room.PlayerSpawn;
+            Director.BindRoom(_room);
+            var enemyCtor = typeof(Shards.Core.Difficulty.EncounterEnemy)
+                .GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic).Single(c => c.GetParameters().Length == 6);
+            var waveCtor = typeof(Shards.Core.Difficulty.EncounterWave)
+                .GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic).Single(c => c.GetParameters().Length == 1);
+            var encounterCtor = typeof(Shards.Core.Difficulty.EncounterPlan)
+                .GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic).Single(c => c.GetParameters().Length == 7);
+            Shards.Core.Difficulty.EncounterEnemy Enemy(string id) =>
+                (Shards.Core.Difficulty.EncounterEnemy)enemyCtor.Invoke(new object[] { id, false, new string[0], 1f, 1f, -1 });
+            Shards.Core.Difficulty.EncounterWave Wave(string id) =>
+                (Shards.Core.Difficulty.EncounterWave)waveCtor.Invoke(new object[]
+                {
+                    new List<Shards.Core.Difficulty.EncounterEnemy> { Enemy(id) },
+                });
+            var encounter = (Shards.Core.Difficulty.EncounterPlan)encounterCtor.Invoke(new object[]
+            {
+                Function.Combat, 10f, 10f, 10f, 1f, 1f,
+                new List<Shards.Core.Difficulty.EncounterWave> { Wave("enemy.chaser"), Wave("enemy.chaser") },
+            });
+            var coreView = template.ViewMode switch
+            {
+                Shards.Game.Views.ViewModeId.OverTheShoulder => Shards.Core.Difficulty.ViewMode.OverShoulder,
+                Shards.Game.Views.ViewModeId.FirstPerson => Shards.Core.Difficulty.ViewMode.FirstPerson,
+                _ => Shards.Core.Difficulty.ViewMode.TopDown2D,
+            };
+            var planCtor = typeof(RoomPlan).GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic)
+                .Single(c => c.GetParameters().Length == 13);
+            var plan = (RoomPlan)planCtor.Invoke(new object[]
+            {
+                1, 1, 1, 0, Function.Combat, new RoomCategory(template.Layout.World, coreView), template.Id,
+                RewardCategory.None, HardRewardBonus.None, 100f, 100f, encounter, 7UL,
+            });
+            _waves = new EncounterWaves(Bootstrap, _room, plan);
+            _waves.Tick(FrameSeconds);
+            _waves.Tick(1f);
+            Assert.That(_waves.WaveIndex, Is.EqualTo(0));
+            Assert.That(Living.Length, Is.EqualTo(1));
+            Defeat(Living[0]);
+            _waves.Tick(FrameSeconds);
+            Assert.That(_waves.Complete, Is.False, "第一波清空后的波间空档不是清房。");
+            Assert.That(_waves.WaveIndex, Is.EqualTo(1), "空档后开始预告第二波。");
+            _waves.Tick(1f);
+            Assert.That(Living.Length, Is.EqualTo(1));
+            Defeat(Living[0]);
+            _waves.Tick(FrameSeconds);
+            Assert.That(_waves.Complete, Is.True, "第二波也清空后才算清房。");
+            Assert.That(Director.Enemies.Count, Is.EqualTo(2));
+            yield return null;
+        }
 
         [UnityTest]
         public IEnumerator PlannedPacks_PreviewThenSpawnOnce_EmptyGapIsNotVictory()
         {
             var plan = Enter(p => TwoWaves(p) && p.Encounter.Waves.Any(w => w.Enemies.Any(e => e.PackId >= 0)));
-            Assert.That(plan.Encounter.Waves.Count, Is.EqualTo(2));
+            Assert.That(plan.Encounter.Waves.Count, Is.InRange(4, 5), "面积 ×25 后每房应按 24–32 只分 4–5 波编组。");
+            Assert.That(plan.Encounter.EnemyCount, Is.InRange(24, 32));
             _waves.Tick(0f);
             Assert.That(Marks, Is.Empty);
             Assert.That(_waves.Complete, Is.False);
@@ -173,7 +234,14 @@ namespace Shards.Tests
                 survivor.Tick(FrameSeconds);
             }
             Assert.That(survivor.WasRemoved, Is.True);
+            // 放大后房间有 4–5 波；补完后续各波，确认最后以全灭收尾。
             _waves.Tick(FrameSeconds);
+            for (var guard = 0; guard < 10 && !_waves.Complete; guard++)
+            {
+                _waves.Tick(1f);
+                foreach (var enemy in Living) Defeat(enemy);
+                _waves.Tick(FrameSeconds);
+            }
             Assert.That(_waves.Complete, Is.True);
             yield return null;
         }

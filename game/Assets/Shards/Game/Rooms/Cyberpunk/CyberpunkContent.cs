@@ -90,6 +90,36 @@ namespace Shards.Game.Rooms
             return specs;
         }
 
+        /// <summary>
+        /// 机关布置按房间水平比例缩放：电闸 / 炮塔位置与闸门面板宽度跟场地一起放大，高度、朝向和角色尺度的机关本体不变。
+        /// 返回新列表，不改传入的原始规格。
+        /// </summary>
+        public static List<CyberDeviceSpec> ScaleDeviceSpecs(List<CyberDeviceSpec> specs, float factor)
+        {
+            var scaled = new List<CyberDeviceSpec>();
+            if (specs == null)
+            {
+                return scaled;
+            }
+
+            var use = factor > 0f && !Mathf.Approximately(factor, 1f) ? factor : 1f;
+            foreach (var spec in specs)
+            {
+                scaled.Add(new CyberDeviceSpec
+                {
+                    Kind = spec.Kind,
+                    Zone = spec.Zone,
+                    Position = new Vector3(spec.Position.x * use, spec.Position.y, spec.Position.z * use),
+                    Yaw = spec.Yaw,
+                    Size = spec.Size * use,
+                    Height = spec.Height,
+                    Faction = spec.Faction,
+                });
+            }
+
+            return scaled;
+        }
+
         private static void ReadArray(JObject entry, string property, string kind, List<CyberDeviceSpec> specs)
         {
             if (!(entry[property] is JArray list)) return;
