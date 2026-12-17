@@ -80,16 +80,52 @@ namespace Shards.Tests
             layout.Walls.Concat(layout.Cover).Concat(layout.Platforms)
                 .Select(box => $"{box.Center.x:0.##},{box.Center.y:0.##}:{box.Size.x:0.##}x{box.Size.y:0.##}x{box.Height:0.##}"));
 
+        [Test]
+        public void ScaledLayouts_AllTemplates_CombatGetMidfieldClusters_NonCombatKeepRawCover()
+        {
+            var ids = ClayLayouts.Source.Templates.Select(template => template.Id).ToList();
+            Assert.That(ids.Count, Is.EqualTo(7), "黏土世界应有 4 张战斗 + 休整 + 起始 + 首领共 7 张模板");
+            foreach (var template in ClayLayouts.Source.Templates)
+            {
+                var raw = ClayLayouts.RawLayout(template.Id);
+                var layout = ClayLayouts.Layout(template.Id);
+                Assert.That(raw.ScaleFactor, Is.EqualTo(1f), template.Id + ": 磁盘布局是未放大的基础尺寸");
+                Assert.That(layout.ScaleFactor, Is.EqualTo(5f), template.Id + ": 应按核心层统一比例 ×5 放大");
+                Assert.That(layout.Arena.Size.x, Is.EqualTo(raw.Arena.Size.x * 5f).Within(0.01f), template.Id + ": 长 ×5");
+                Assert.That(layout.Arena.Size.y, Is.EqualTo(raw.Arena.Size.y * 5f).Within(0.01f), template.Id + ": 宽 ×5");
+                Assert.That(layout.Arena.WallHeight, Is.EqualTo(raw.Arena.WallHeight), template.Id + ": 墙高不随水平比例放大");
+                var exits = layout.Doors.Count(door => door.Role == RoomDoorRole.Exit);
+                Assert.That(exits, Is.EqualTo(raw.Doors.Count(door => door.Role == RoomDoorRole.Exit)), template.Id + ": 门位数量保持不变");
+                if (layout.Function == RoomFunction.Combat)
+                {
+                    Assert.That(layout.MidfieldClusters.Count, Is.GreaterThan(0), template.Id + ": 战斗房应由核心层按面积生成中场掩体簇");
+                    Assert.That(layout.Cover.Count, Is.GreaterThanOrEqualTo(raw.Cover.Count), template.Id + ": 战斗房掩体只增不减");
+                    Assert.That(layout.EnemySpawns.Count, Is.InRange(raw.EnemySpawns.Count, raw.EnemySpawns.Count + 8),
+                        template.Id + ": 战斗房出现点最多追加 8 个中场落点");
+                }
+                else
+                {
+                    Assert.That(layout.MidfieldClusters.Count, Is.Zero, template.Id + ": 非战斗房(起始/休整/首领)不应被加掩体簇");
+                    Assert.That(layout.Cover.Count, Is.EqualTo(raw.Cover.Count), template.Id + ": 非战斗房掩体保持原模板数量");
+                    Assert.That(layout.EnemySpawns.Count, Is.EqualTo(raw.EnemySpawns.Count), template.Id + ": 非战斗房出现点保持原模板数量");
+                }
+            }
+        }
+
         [UnityTest]
         public IEnumerator EveryTemplate_Builds_Validates_AndMoundsKeepPassagesClear()
         {
             var config = Bootstrap.Tuning.Rooms;
-            var index = 0;
+            // 房间原点按各模板放大后的实际宽度依次错开,不写死固定间距(×5 后单间宽 120–190 m)。
+            var cursorX = 100f;
             foreach (var template in ClayLayouts.Source.Templates)
             {
-                index++;
-                var origin = Vector3.right * (100f + index * 80f);
                 var layout = ClayLayouts.Layout(template.Id);
+                var layoutIssues = RoomTestSupport.ValidateLayout(layout, config);
+                Assert.That(layoutIssues, Is.Empty,
+                    template.Id + " ×5 布局数据校验失败:\n  " + RoomTestSupport.Describe(layoutIssues));
+                var origin = Vector3.right * cursorX;
+                cursorX += layout.Arena.Size.x + 40f;
                 using (var room = template.Build(new RoomBuildContext
                 {
                     Config = config,
