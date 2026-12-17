@@ -26,7 +26,8 @@ namespace Shards.Tests
         {
             yield return base.OnSceneReady();
             yield return SpawnPlayerInView(ViewModeId.OverTheShoulder);
-            _run = RunState.Start(Combat.Content, 71UL, Player.Build);
+            // 种子 73 的起始类别是田园(敦煌登记后 71 会选中敦煌起始房);本用例核对田园 HUD。
+            _run = RunState.Start(Combat.Content, 73UL, Player.Build);
             _hud = new FieldHud(Bootstrap);
             Refresh();
             yield return null;

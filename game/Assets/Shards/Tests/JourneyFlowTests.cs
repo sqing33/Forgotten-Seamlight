@@ -204,7 +204,7 @@ namespace Shards.Tests
         [UnityTest]
         public IEnumerator SameModeRefreshesRoom_BoundaryRecoveryDoesNotKill()
         {
-            yield return StartGame("2");
+            yield return StartGame("3");
             var mode = Game.Room.ViewMode;
             yield return FirstDoor();
             Assert.That(Game.Room.ViewMode, Is.EqualTo(mode));
@@ -271,7 +271,7 @@ namespace Shards.Tests
         IEnumerator Replay(string mode)
         {
             Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", mode, "-shardsPilotDir", "unused",
-                "-shardsFixedStep", "-shardsDoors", "0,0", "-shardsReroute", mode == "defend" ? "-windowed" : "-shardsGod" });
+                "-shardsFixedStep", "-shardsDoors", "0,0,0,0,0", "-shardsReroute", mode == "defend" ? "-windowed" : "-shardsGod" });
             var pilot = Bootstrap.GetComponent<JourneyPilot>();
             int count = 0, clears = 0, reminders = 0, bossDodges = 0;
             if (mode == "defend")

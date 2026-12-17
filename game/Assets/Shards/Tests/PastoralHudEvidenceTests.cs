@@ -69,7 +69,8 @@ namespace Shards.Tests
             Bootstrap.Views.Enter(room.ViewMode, room.CreateViewContext(player));
             if (overhead) Set(Mouse.position, new Vector2(Screen.width * 0.35f, Screen.height * 0.65f));
             else Bootstrap.Views.SetLook(first ? -15f : 32f, first ? 4f : 7f);
-            var run = RunState.Start(Bootstrap.Combat.Content, 71UL, player.Build);
+            // 种子 73 的起始类别是田园,配合固定的田园房模板生成田园 HUD 证据。
+            var run = RunState.Start(Bootstrap.Combat.Content, 73UL, player.Build);
             using var sites = new RiftSites(Bootstrap, room);
             sites.SealEntrance();
             using var wind = new PastoralWind(Bootstrap, room, 5UL);
