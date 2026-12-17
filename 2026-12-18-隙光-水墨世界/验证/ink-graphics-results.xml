@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 19:20:49Z" end-time="2026-12-17 19:21:15Z" duration="26.3779183">
+  <test-suite type="TestSuite" id="1875" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="729" result="Passed" start-time="2026-12-17 19:20:49Z" end-time="2026-12-17 19:21:15Z" duration="26.377918" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1876" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="729" result="Passed" start-time="2026-12-17 19:20:49Z" end-time="2026-12-17 19:21:15Z" duration="26.371977" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16364" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2745" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="729" result="Passed" start-time="2026-12-17 19:20:49Z" end-time="2026-12-17 19:21:15Z" duration="26.292379" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2746" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="729" result="Passed" start-time="2026-12-17 19:20:49Z" end-time="2026-12-17 19:21:15Z" duration="26.291550" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1897" name="BossRoomRenderTests" fullname="Shards.Tests.BossRoomRenderTests" classname="Shards.Tests.BossRoomRenderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-17 19:20:49Z" end-time="2026-12-17 19:20:56Z" duration="7.372554" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1899" name="Ink_FirstPerson_StrokeAndRetrace" fullname="Shards.Tests.BossRoomRenderTests.Ink_FirstPerson_StrokeAndRetrace" methodname="Ink_FirstPerson_StrokeAndRetrace" classname="Shards.Tests.BossRoomRenderTests" runstate="Runnable" seed="501748001" result="Passed" start-time="2026-12-17 19:20:49Z" end-time="2026-12-17 19:20:56Z" duration="7.363890" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Boss] boss-ink-fp-phase1-stroke 首领 visible=90327
+[Boss] boss-ink-fp-phase1-stroke 玩家或手持 visible=99921
+[Boss] boss-ink-fp-phase1-stroke 地面预警 visible=132724
+[Boss] boss-ink-fp-phase1-stroke 实体半径 visible=1196
+[Boss] boss-ink-fp-phase1-stroke 不可弹反标记 visible=3229
+[Boss] boss-ink-fp-phase1-stroke 笔划边线0 visible=6011
+[Boss] boss-ink-fp-phase1-stroke 笔划边线1 visible=8061
+[Boss] boss-ink-fp-phase1-stroke 受击闪白 visible=62613
+[Boss] boss-ink-fp-phase2-retrace 首领 visible=88554
+[Boss] boss-ink-fp-phase2-retrace 阶段展开件 visible=12555
+[Boss] boss-ink-fp-phase2-retrace 玩家或手持 visible=99929
+[Boss] boss-ink-fp-phase2-retrace 地面预警 visible=135800
+[Boss] boss-ink-fp-phase2-retrace 实体半径 visible=1013
+[Boss] boss-ink-fp-phase2-retrace 不可弹反标记 visible=2679
+[Boss] boss-ink-fp-phase2-retrace 笔划边线0 visible=6189
+[Boss] boss-ink-fp-phase2-retrace 笔划边线1 visible=8246
+[Boss] boss-ink-fp-phase2-retrace-dark 首领 visible=54069
+[Boss] boss-ink-fp-phase2-retrace-dark 阶段展开件 visible=10196
+[Boss] boss-ink-fp-phase2-retrace-dark 玩家或手持 visible=79369
+[Boss] boss-ink-fp-phase2-retrace-dark 地面预警 visible=148530
+[Boss] boss-ink-fp-phase2-retrace-dark 实体半径 visible=1093
+[Boss] boss-ink-fp-phase2-retrace-dark 不可弹反标记 visible=2679
+[Boss] boss-ink-fp-phase2-retrace-dark 笔划边线0 visible=6827
+[Boss] boss-ink-fp-phase2-retrace-dark 笔划边线1 visible=8946
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2135" name="InkReadabilityTests" fullname="Shards.Tests.InkReadabilityTests" classname="Shards.Tests.InkReadabilityTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 19:20:56Z" end-time="2026-12-17 19:21:03Z" duration="7.035962" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2138" name="Bay_OverShoulderAtWall" fullname="Shards.Tests.InkReadabilityTests.Bay_OverShoulderAtWall" methodname="Bay_OverShoulderAtWall" classname="Shards.Tests.InkReadabilityTests" runstate="Runnable" seed="117259386" result="Passed" start-time="2026-12-17 19:20:56Z" end-time="2026-12-17 19:20:59Z" duration="2.316343" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Ink] ink.ots.combat.bay side=-0.5499996 visible=68 bank=52
+[Ink] ink.ots.combat.bay side=0.5500004 visible=48 bank=42
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2139" name="Bay_OverShoulderPullsInAtSouthWall" fullname="Shards.Tests.InkReadabilityTests.Bay_OverShoulderPullsInAtSouthWall" methodname="Bay_OverShoulderPullsInAtSouthWall" classname="Shards.Tests.InkReadabilityTests" runstate="Runnable" seed="1225800204" result="Passed" start-time="2026-12-17 19:20:59Z" end-time="2026-12-17 19:21:00Z" duration="1.259796" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2137" name="Ferry_FirstPersonLowBank" fullname="Shards.Tests.InkReadabilityTests.Ferry_FirstPersonLowBank" methodname="Ferry_FirstPersonLowBank" classname="Shards.Tests.InkReadabilityTests" runstate="Runnable" seed="774489084" result="Passed" start-time="2026-12-17 19:21:00Z" end-time="2026-12-17 19:21:02Z" duration="2.149535" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Ink] ink.fp.combat.ferry side=-0.5499997 visible=49 bank=39
+[Ink] ink.fp.combat.ferry side=0.5500001 visible=57 bank=45
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2136" name="FourRooms_KeepCollidersAndReleasePaintAndMeshes" fullname="Shards.Tests.InkReadabilityTests.FourRooms_KeepCollidersAndReleasePaintAndMeshes" methodname="FourRooms_KeepCollidersAndReleasePaintAndMeshes" classname="Shards.Tests.InkReadabilityTests" runstate="Runnable" seed="1178256558" result="Passed" start-time="2026-12-17 19:21:02Z" end-time="2026-12-17 19:21:03Z" duration="1.307883" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2144" name="InkSceneShotTests" fullname="Shards.Tests.InkSceneShotTests" classname="Shards.Tests.InkSceneShotTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-17 19:21:03Z" end-time="2026-12-17 19:21:15Z" duration="11.872076" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2145" name="Bay_BeforeAndAfterScaling" fullname="Shards.Tests.InkSceneShotTests.Bay_BeforeAndAfterScaling" methodname="Bay_BeforeAndAfterScaling" classname="Shards.Tests.InkSceneShotTests" runstate="Runnable" seed="1721943462" result="Passed" start-time="2026-12-17 19:21:03Z" end-time="2026-12-17 19:21:05Z" duration="1.994069" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="180000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-bay-x1-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-bay-x1-overview.png
+[Shards][InkShot] template=ink.ots.combat.bay scale=1 bounds=32x30 washes=7 shore=6 spawns=8 tag=x1
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-bay-x5-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-bay-x5-overview.png
+[Shards][InkShot] template=ink.ots.combat.bay scale=5 bounds=160x150 washes=175 shore=30 spawns=16 tag=x5
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2146" name="Bridge_BeforeAndAfterScaling" fullname="Shards.Tests.InkSceneShotTests.Bridge_BeforeAndAfterScaling" methodname="Bridge_BeforeAndAfterScaling" classname="Shards.Tests.InkSceneShotTests" runstate="Runnable" seed="1990124671" result="Passed" start-time="2026-12-17 19:21:05Z" end-time="2026-12-17 19:21:08Z" duration="2.131034" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="180000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-bridge-x1-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-bridge-x1-overview.png
+[Shards][InkShot] template=ink.ots.combat.bridge scale=1 bounds=36x30 washes=7 shore=6 spawns=8 tag=x1
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-bridge-x5-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-bridge-x5-overview.png
+[Shards][InkShot] template=ink.ots.combat.bridge scale=5 bounds=180x150 washes=175 shore=30 spawns=16 tag=x5
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2148" name="Ferry_BeforeAndAfterScaling" fullname="Shards.Tests.InkSceneShotTests.Ferry_BeforeAndAfterScaling" methodname="Ferry_BeforeAndAfterScaling" classname="Shards.Tests.InkSceneShotTests" runstate="Runnable" seed="847435375" result="Passed" start-time="2026-12-17 19:21:08Z" end-time="2026-12-17 19:21:09Z" duration="1.905231" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="180000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-ferry-x1-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-ferry-x1-overview.png
+[Shards][InkShot] template=ink.fp.combat.ferry scale=1 bounds=36x34 washes=7 shore=6 spawns=8 tag=x1
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-ferry-x5-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-ferry-x5-overview.png
+[Shards][InkShot] template=ink.fp.combat.ferry scale=5 bounds=180x170 washes=175 shore=30 spawns=16 tag=x5
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2147" name="Gallery_BeforeAndAfterScaling" fullname="Shards.Tests.InkSceneShotTests.Gallery_BeforeAndAfterScaling" methodname="Gallery_BeforeAndAfterScaling" classname="Shards.Tests.InkSceneShotTests" runstate="Runnable" seed="2141441372" result="Passed" start-time="2026-12-17 19:21:09Z" end-time="2026-12-17 19:21:12Z" duration="2.053677" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="180000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-gallery-x1-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-gallery-x1-overview.png
+[Shards][InkShot] template=ink.fp.combat.gallery scale=1 bounds=28x38 washes=7 shore=6 spawns=8 tag=x1
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-gallery-x5-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-gallery-x5-overview.png
+[Shards][InkShot] template=ink.fp.combat.gallery scale=5 bounds=140x190 washes=175 shore=30 spawns=16 tag=x5
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2150" name="Inkstall_BeforeAndAfterScaling" fullname="Shards.Tests.InkSceneShotTests.Inkstall_BeforeAndAfterScaling" methodname="Inkstall_BeforeAndAfterScaling" classname="Shards.Tests.InkSceneShotTests" runstate="Runnable" seed="1648343496" result="Passed" start-time="2026-12-17 19:21:12Z" end-time="2026-12-17 19:21:13Z" duration="1.903801" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="180000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-inkstall-x1-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-inkstall-x1-overview.png
+[Shards][InkShot] template=ink.ots.event.inkstall scale=1 bounds=32x24 washes=7 shore=6 spawns=0 tag=x1
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-inkstall-x5-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-inkstall-x5-overview.png
+[Shards][InkShot] template=ink.ots.event.inkstall scale=5 bounds=160x120 washes=175 shore=30 spawns=0 tag=x5
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2149" name="Pool_BeforeAndAfterScaling" fullname="Shards.Tests.InkSceneShotTests.Pool_BeforeAndAfterScaling" methodname="Pool_BeforeAndAfterScaling" classname="Shards.Tests.InkSceneShotTests" runstate="Runnable" seed="1328067466" result="Passed" start-time="2026-12-17 19:21:13Z" end-time="2026-12-17 19:21:15Z" duration="1.879220" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="180000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-pool-x1-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-pool-x1-overview.png
+[Shards][InkShot] template=ink.fp.boss.pool scale=1 bounds=40x40 washes=7 shore=6 spawns=6 tag=x1
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-pool-x5-gameplay.png
+[Shards][InkShot] saved=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-dd238bda\artifacts\screenshots\Ink\ink-pool-x5-overview.png
+[Shards][InkShot] template=ink.fp.boss.pool scale=5 bounds=200x200 washes=175 shore=30 spawns=6 tag=x5
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
