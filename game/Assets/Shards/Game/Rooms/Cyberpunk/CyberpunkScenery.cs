@@ -23,8 +23,6 @@ namespace Shards.Game.Rooms
             new Color(0.35f, 1f, 0.55f),
         };
 
-        private const int RainDrops = 90;
-
         private readonly Room _room;
         private readonly Rng _rng;
         private readonly GameObject _root;
@@ -35,8 +33,7 @@ namespace Shards.Game.Rooms
         private readonly float _halfX;
         private readonly float _halfZ;
         private readonly float _wallHeight;
-        private readonly float _perimeterScale;
-        private readonly float _areaScale;
+        private readonly float _scale;
         private Material _metal;
         private Material _panel;
         private Material _rain;
@@ -59,9 +56,7 @@ namespace Shards.Game.Rooms
                 _wallHeight = room.Bounds.max.y - room.FloorHeight;
             }
 
-            var roomScale = room.ScaleFactor > 1f ? room.ScaleFactor : 1f;
-            _perimeterScale = roomScale;
-            _areaScale = roomScale * roomScale; // 与 RoomScaleDensity 一致：面积数量按 scale² 换算，不设截断上限。
+            _scale = room.ScaleFactor > 1f ? room.ScaleFactor : 1f;
             _root = new GameObject("Cyberpunk Scenery");
             _root.transform.SetParent(room.PropRoot, false);
             _root.transform.position = room.Origin;
@@ -174,22 +169,28 @@ namespace Shards.Game.Rooms
             {
                 var rotation = Quaternion.Euler(0f, wall.Yaw, 0f);
                 var alongX = wall.Size.x >= wall.Size.y;
-                var length = (alongX ? wall.Size.x : wall.Size.y) * 0.72f;
+                var wallLength = alongX ? wall.Size.x : wall.Size.y;
                 var thickness = (alongX ? wall.Size.y : wall.Size.x) * 0.5f + 0.08f;
-                // 墙面灯条沿墙长按周长比例增加。
-                var strips = Mathf.Max(1, Mathf.RoundToInt((1 + _rng.NextInt(2)) * _perimeterScale));
-                for (var i = 0; i < strips; i++)
+                // 墙面灯条沿墙长按周长比例分段铺在两面墙上：×5 后随墙长增加段数，不再把整面长条叠在一起。
+                var segments = Mathf.Max(1, RoomScaleDensity.PerimeterCount(1 + _rng.NextInt(2), _scale));
+                var spacing = wallLength / segments;
+                var length = spacing * 0.72f;
+                for (var face = 0; face < 2; face++)
                 {
-                    var side = i == 0 ? 1f : -1f;
-                    var offset = alongX
-                        ? rotation * new Vector3(0f, 0f, thickness * side)
-                        : rotation * new Vector3(thickness * side, 0f, 0f);
-                    var height = 1.5f + _rng.NextFloat(0f, Mathf.Max(0.5f, Mathf.Min(wall.Height, 5.5f) - 2.2f));
-                    var position = new Vector3(wall.Center.x, height, wall.Center.y) + offset;
-                    var scale = alongX
-                        ? new Vector3(length, 0.13f, 0.09f)
-                        : new Vector3(0.09f, 0.13f, length);
-                    Block("Neon Strip", position, rotation, scale, Glow(NeonPalette[_rng.NextInt(NeonPalette.Length)], 0.95f));
+                    var side = face == 0 ? 1f : -1f;
+                    for (var i = 0; i < segments; i++)
+                    {
+                        var along = -wallLength * 0.5f + spacing * (i + 0.5f);
+                        var offset = alongX
+                            ? rotation * new Vector3(along, 0f, thickness * side)
+                            : rotation * new Vector3(thickness * side, 0f, along);
+                        var height = 1.5f + _rng.NextFloat(0f, Mathf.Max(0.5f, Mathf.Min(wall.Height, 5.5f) - 2.2f));
+                        var position = new Vector3(wall.Center.x, height, wall.Center.y) + offset;
+                        var scale = alongX
+                            ? new Vector3(length, 0.13f, 0.09f)
+                            : new Vector3(0.09f, 0.13f, length);
+                        Block("Neon Strip", position, rotation, scale, Glow(NeonPalette[_rng.NextInt(NeonPalette.Length)], 0.95f));
+                    }
                 }
             }
         }
@@ -213,7 +214,7 @@ namespace Shards.Game.Rooms
             // 竖招牌:每面墙按边长比例增加(原尺寸房间 2 块),避开门口。
             for (var side = 0; side < 4; side++)
             {
-                var blades = Mathf.Max(2, Mathf.RoundToInt(2 * _perimeterScale));
+                var blades = Mathf.Max(2, RoomScaleDensity.PerimeterCount(2, _scale));
                 for (var i = 0; i < blades; i++)
                 {
                     Vector3 position;
@@ -265,7 +266,7 @@ namespace Shards.Game.Rooms
         private void BuildHoloAds()
         {
             // 场地内装饰按面积放大数量，放大后的街面不空旷。
-            var count = Mathf.Max(1, Mathf.RoundToInt((2 + _rng.NextInt(2)) * _areaScale));
+            var count = Mathf.Max(1, RoomScaleDensity.AreaCount(2 + _rng.NextInt(2), _scale));
             for (var i = 0; i < count; i++)
             {
                 if (!TrySampleOpen(1.2f, out var local)) continue;
@@ -279,7 +280,7 @@ namespace Shards.Game.Rooms
 
         private void BuildPuddles()
         {
-            var count = Mathf.Max(1, Mathf.RoundToInt((5 + _rng.NextInt(4)) * _areaScale));
+            var count = Mathf.Max(1, RoomScaleDensity.AreaCount(5 + _rng.NextInt(4), _scale));
             for (var i = 0; i < count; i++)
             {
                 if (!TrySampleOpen(0.4f, out var local)) continue;
@@ -292,7 +293,7 @@ namespace Shards.Game.Rooms
         private void BuildVendingMachines()
         {
             // 售货亭沿墙分布，按周长比例增加。
-            var count = Mathf.Max(1, Mathf.RoundToInt((3 + _rng.NextInt(2)) * _perimeterScale));
+            var count = Mathf.Max(1, RoomScaleDensity.PerimeterCount(3 + _rng.NextInt(2), _scale));
             for (var i = 0; i < count; i++)
             {
                 var side = _rng.NextInt(4);
@@ -300,7 +301,8 @@ namespace Shards.Game.Rooms
                 var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 go.name = "Vending";
                 go.transform.SetParent(_root.transform, false);
-                go.transform.SetPositionAndRotation(position + rotation * Vector3.forward * 0.42f + Vector3.up * 0.95f, rotation);
+                go.transform.localPosition = position + rotation * Vector3.forward * 0.42f + Vector3.up * 0.95f;
+                go.transform.localRotation = rotation;
                 go.transform.localScale = new Vector3(0.95f, 1.9f, 0.72f);
                 var bodyCollider = go.GetComponent<Collider>();
                 if (bodyCollider != null) Object.Destroy(bodyCollider);
@@ -363,7 +365,8 @@ namespace Shards.Game.Rooms
             var go = new GameObject("Rain");
             go.transform.SetParent(_root.transform, false);
             var rain = go.AddComponent<RainLayer>();
-            rain.Initialize(_room, _halfX, _halfZ, _wallHeight, _rng, _RainMaterial());
+            var drops = Mathf.Max(1, RoomScaleDensity.AreaCount(CyberpunkContent.RainDropsAtBase, _scale));
+            rain.Initialize(_room, _halfX, _halfZ, _wallHeight, _rng, _RainMaterial(), drops);
         }
 
         private Material _RainMaterial()
@@ -418,7 +421,8 @@ namespace Shards.Game.Rooms
             var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             go.name = name;
             go.transform.SetParent(_root.transform, false);
-            go.transform.SetPositionAndRotation(position, rotation);
+            go.transform.localPosition = position;
+            go.transform.localRotation = rotation;
             go.transform.localScale = scale;
             var renderer = go.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
@@ -473,23 +477,26 @@ namespace Shards.Game.Rooms
     /// <summary>雨幕:房间体积内循环下落的细光条。</summary>
     internal sealed class RainLayer : MonoBehaviour
     {
-        private const int Drops = 90;
-
-        private readonly float[] _speeds = new float[Drops];
-        private readonly float[] _drifts = new float[Drops];
-        private Transform[] _parts = new Transform[Drops];
+        private float[] _speeds;
+        private float[] _drifts;
+        private Transform[] _parts;
+        private int _drops;
         private float _halfX;
         private float _halfZ;
         private float _top;
         private float _originY;
 
-        public void Initialize(Room room, float halfX, float halfZ, float wallHeight, Rng rng, Material material)
+        public void Initialize(Room room, float halfX, float halfZ, float wallHeight, Rng rng, Material material, int drops = CyberpunkContent.RainDropsAtBase)
         {
+            _drops = Mathf.Max(1, drops);
+            _speeds = new float[_drops];
+            _drifts = new float[_drops];
+            _parts = new Transform[_drops];
             _halfX = Mathf.Max(2f, halfX - 1f);
             _halfZ = Mathf.Max(2f, halfZ - 1f);
             _top = Mathf.Max(3f, wallHeight - 0.5f);
             _originY = room.Origin.y;
-            for (var i = 0; i < Drops; i++)
+            for (var i = 0; i < _drops; i++)
             {
                 var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 go.name = "Drop " + i;
@@ -515,7 +522,7 @@ namespace Shards.Game.Rooms
         {
             var delta = Time.deltaTime;
             if (delta <= 0f) return;
-            for (var i = 0; i < Drops; i++)
+            for (var i = 0; i < _drops; i++)
             {
                 var part = _parts[i];
                 if (part == null) continue;

@@ -1,0 +1,8 @@
+test(cyberpunk): 密度与地面断言改用独立锚点并校正交付说明
+
+- CyberpunkScaleTests 的布景密度期望改为测试内固定倍数/件数锚点（×5 面积 25、周长 5），地面洗色尺度改为测试常量 9 m，中部占比 ≥20% 与出生点 20 m 内改为固定阈值，不再读取产品换算函数与产品常量
+- 交付说明中部布景占比按实测改为 26.5%–33.9%（neon-market 33.9%）
+- 截图证据口径改为与日志一致：12 张批量脚本 OK code=0，neon-market 4 张为独立单次调用仅有逐张 saved/distinctColors/uniform 行
+- 重跑赛博定向用例 17/17 通过并更新结果 XML 与摘要时间
+
+模型：deepseek-v4.1-flash ｜ 工具：MiniMax Code

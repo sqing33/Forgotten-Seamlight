@@ -10,6 +10,9 @@ namespace Shards.Game.Rendering.Style
     /// </summary>
     public static class CyberpunkStyles
     {
+        /// <summary>地面世界空间噪声每多少米重复一次;固定以米计,不随房间 ×5 拉粗。</summary>
+        public const float GroundWashMetres = 9f;
+
         private static WorldStyleProfile _profile;
 
         /// <summary>缓存的档案实例(材质按档案缓存,反复 Create 会浪费材质)。</summary>
@@ -36,8 +39,9 @@ namespace Shards.Game.Rendering.Style
                 SunShadowStrength = 0.55f,
                 DistanceWashColor = new Color(0.05f, 0.045f, 0.10f),
                 DistanceWashAmount = 0.85f,
-                DistanceWashStart = 22f,
-                DistanceWashEnd = 95f,
+                // ×5 房间对角线约 240 米（原 38×30 房间约 48 米）：洗色距离同步放大，入口望向北墙仍有层次，不整片糊掉。
+                DistanceWashStart = 45f,
+                DistanceWashEnd = 320f,
             };
 
             var slots = new Dictionary<StyleSlot, StyleMaterialRecipe>
@@ -67,6 +71,7 @@ namespace Shards.Game.Rendering.Style
         {
             BaseColor = baseColor,
             WashColor = wash,
+            WashScale = GroundWashMetres,
             ColorVariation = 0.3f,
             WashStrength = 0.22f,
             BloomStrength = bloom,
