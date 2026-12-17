@@ -1,8 +1,11 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using Shards.Core.Combat;
 using Shards.Game.Boot;
 using Shards.Game.Enemies;
+using Shards.Game.Flow;
 using Shards.Game.Input;
 using Shards.Game.Rooms;
 using Shards.Game.Views;
@@ -167,13 +170,94 @@ namespace Shards.Tests
         }
 
         [UnityTest]
+        public IEnumerator RuleBanner_ResolvesRealTextPerWorldTier()
+        {
+            var loc = Bootstrap.Localizer;
+            var pastoral = JourneyController.ResolveRuleText(loc, "world.pastoral", false, 1);
+            Assert.That(pastoral, Is.EqualTo(loc.Get("journey.field.rule")));
+            Assert.That(pastoral, Is.Not.EqualTo("journey.field.rule"), "田园档应解析成真实文案而不是键名");
+
+            var ink = JourneyController.ResolveRuleText(loc, "world.ink", true, 1);
+            Assert.That(ink, Is.EqualTo(loc.Get("crossing.ink")));
+            Assert.That(ink, Is.Not.EqualTo("crossing.ink"), "水墨档应解析成真实文案而不是键名");
+            Assert.That(JourneyController.ResolveRuleText(loc, "world.ink", true, 3), Does.StartWith(ink + "\n"),
+                "水墨 Step 3 应追加 crossing 句");
+
+            var papercut = JourneyController.ResolveRuleText(loc, "world.papercut", false, 1);
+            Assert.That(papercut, Is.EqualTo(loc.Get("journey.field.rule.papercut")));
+            Assert.That(papercut, Is.Not.EqualTo(pastoral), "剪纸档不应落回田园那句");
+
+            var dunhuang = JourneyController.ResolveRuleText(loc, "world.dunhuang", false, 1);
+            Assert.That(dunhuang, Is.EqualTo(loc.Get("journey.field.rule")),
+                "新增世界缺规则键时应回退场域规则而不是显示键名");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator DoorMarkers_ExistOrientedAndColorDistinctFromWalls()
+        {
+            DunhuangContent.LoadEnemiesInto(Bootstrap.Combat.Content);
+            using var room = BuildDunhuangRoom();
+            var materials = new List<Material>();
+            var markers = DunhuangPlaytest.BuildDoorMarkers(room, materials);
+            yield return null;
+
+            Assert.That(markers.Count, Is.EqualTo(room.Doors.Count * 3), "每个门位应有一对柱加一根梁");
+            var wallColors = new List<Color>();
+            foreach (var renderer in room.Root.GetComponentsInChildren<Renderer>())
+            {
+                if (renderer != null && !renderer.gameObject.name.StartsWith("Dunhuang Door"))
+                {
+                    wallColors.Add(renderer.sharedMaterial.color);
+                }
+            }
+
+            foreach (var door in room.Doors)
+            {
+                var posts = markers.Where(m => m.name == "Dunhuang Door Post"
+                    && Vector3.Distance(m.transform.position, door.Position) < 3f).ToList();
+                Assert.That(posts.Count, Is.EqualTo(2), door.Role + " 门位应有两根柱");
+                foreach (var post in posts)
+                {
+                    Assert.That(Vector3.Dot(post.transform.forward, door.Inward.normalized), Is.GreaterThan(0.99f),
+                        "标记朝向应朝门内");
+                    var color = post.GetComponent<Renderer>().sharedMaterial.color;
+                    foreach (var wall in wallColors)
+                    {
+                        Assert.That(ColorDistance(color, wall), Is.GreaterThan(0.15f),
+                            "门标记颜色应与墙可区分");
+                    }
+                }
+            }
+
+            foreach (var marker in markers)
+            {
+                if (marker != null) Object.Destroy(marker);
+            }
+
+            foreach (var material in materials)
+            {
+                if (material != null) Object.Destroy(material);
+            }
+
+            room.Dispose();
+            yield return null;
+        }
+
+        private static float ColorDistance(Color a, Color b) => Mathf.Sqrt(
+            (a.r - b.r) * (a.r - b.r) + (a.g - b.g) * (a.g - b.g) + (a.b - b.b) * (a.b - b.b));
+
+        [UnityTest]
         public IEnumerator EveryPackTemplate_BuildsAndValidates()
         {
             var originX = 400f;
             foreach (var template in DunhuangLayouts.Source.Templates)
             {
                 var room = BuildDunhuangRoom(template.Id, originX);
-                Assert.That(room.PlayerSpawn, Is.Not.Null, template.Id + " 应有玩家出生点");
+                Assert.That(room.Bounds.Contains(room.PlayerSpawn), Is.True, template.Id + " 出生点应在房间范围内");
+                Assert.That(UnityEngine.AI.NavMesh.SamplePosition(room.PlayerSpawn, out var spawnNav, 3f, UnityEngine.AI.NavMesh.AllAreas), Is.True, template.Id + " 出生点应落在导航网格上");
+                Assert.That(spawnNav.distance, Is.LessThan(1.5f), template.Id + " 出生点应贴近导航面");
+                Assert.That(UnityEngine.Physics.OverlapSphere(room.PlayerSpawn + Vector3.up * 1f, 0.45f).Length, Is.EqualTo(0), template.Id + " 出生点不应与碰撞体重叠");
                 if (template.Function is RoomFunction.Combat or RoomFunction.Boss)
                 {
                     Assert.That(room.EnemySpawns.Count, Is.GreaterThan(0), template.Id + " 战斗/首领房应有敌人出现点");
