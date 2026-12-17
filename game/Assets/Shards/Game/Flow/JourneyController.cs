@@ -790,7 +790,7 @@ namespace Shards.Game.Flow
                     else if (plan.WorldId == "world.papercut") _paperCut = new PaperCutWorld(_boot, Room);
                     else if (plan.WorldId == "world.pixel")
                     {
-                        _pixelScenery = new PixelScenery(Room, PixelWorld.GridSize);
+                        _pixelScenery = new PixelScenery(Room, PixelWorld.GridSize, (template as LayoutRoomTemplate)?.Layout);
                         _pixel = new PixelWorld(_boot, Player);
                     }
                     else if (plan.WorldId == "world.cyberpunk")

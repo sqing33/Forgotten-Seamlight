@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using Shards.Core.Data;
 using Shards.Game.Combat;
 using Shards.Game.Input;
@@ -22,6 +23,14 @@ namespace Shards.Game.Boot
     {
         public const string Argument = "-shardsPixelPlaytest";
         public const string DefaultLayout = "pixel.td2d.combat.bitworks";
+
+        /// <summary>像素世界全部房间模板的换房顺序（构建/进入/清房/换房实跑用）。</summary>
+        public static readonly string[] RoomOrder =
+        {
+            "pixel.td2d.combat.bitworks",
+            "pixel.td2d.combat.spires",
+            "pixel.td2d.rest.recharge",
+        };
         private const int MaxWaves = 3;
         private const string HopperId = "enemy.pixel_gridhopper";
         private const string ShooterId = "enemy.shooter";
@@ -38,6 +47,7 @@ namespace Shards.Game.Boot
         private bool _cleared;
         private bool _buildFailed;
         private double _waveStartedAt;
+        private float _doorCooldown;
 
         public Room Room => _room;
         public PixelWorld World => _world;
@@ -46,6 +56,14 @@ namespace Shards.Game.Boot
         public bool Cleared => _cleared;
         public bool ControlGranted => _controlGranted;
         public string LayoutId => _layoutId;
+
+        /// <summary>为真时，清房（或无出怪点的休整房）后走到出口会换到下一张像素模板；默认关闭，保持单图试玩语义。</summary>
+        public bool RoomLoop { get; set; }
+
+        /// <summary>当前像素布景（定向用例核对按面积/周长生成的布景密度与地格格距）。</summary>
+        public PixelScenery Scenery => _scenery;
+
+        public int DecorationCount => _scenery != null ? _scenery.DecorationCount : 0;
 
         // 像素数据目录:-shardsDataDir 指过就用它,否则用 StreamingAssets/Data。
         public string DataDirectory => !string.IsNullOrEmpty(BootOptionsDirectory)
@@ -127,13 +145,14 @@ namespace Shards.Game.Boot
                     var next = _room.CreateViewContext(_player);
                     context.RoomBounds = next.RoomBounds;
                     context.FloorHeight = next.FloorHeight;
+                    context.RoomScale = next.RoomScale;
                     _player.Teleport(_room.PlayerSpawn);
                     _player.SnapFacing(Quaternion.Euler(0f, _room.PlayerSpawnYaw, 0f) * Vector3.forward);
                     _boot.Enemies.BindRoom(_room);
                     _hasSpawns = _room.EnemySpawns.Count > 0;
-                    _scenery = new PixelScenery(_room, PixelWorld.GridSize);
+                    _scenery = new PixelScenery(_room, PixelWorld.GridSize, (template as LayoutRoomTemplate)?.Layout);
                     _world = new PixelWorld(_boot, _player);
-                    Debug.Log($"[Shards][PixelPlaytest] 进入 {layoutId} room={_room.TemplateId}");
+                    Debug.Log($"[Shards][PixelPlaytest] 进入 {layoutId} room={_room.TemplateId} scale={_room.ScaleFactor:0.##} bounds={_room.Bounds.size.x:0}x{_room.Bounds.size.z:0} spawns={_room.EnemySpawns.Count} decorations={_scenery.DecorationCount}");
                 }
                 catch (Exception error)
                 {
@@ -148,6 +167,7 @@ namespace Shards.Game.Boot
                 _player.Interactor.enabled = true;
                 _boot.Input.SetMode(InputMode.Gameplay);
                 _controlGranted = true;
+                _doorCooldown = 0.5f;
                 if (_hasSpawns) SpawnWave(1);
                 else Debug.Log("[Shards][PixelPlaytest] 休息房无出怪点:不进波次、不报通关。");
             });
@@ -166,7 +186,8 @@ namespace Shards.Game.Boot
         {
             _wave = wave;
             _waveStartedAt = Time.realtimeSinceStartupAsDouble;
-            var spawns = _room.EnemySpawns;
+            // 不写死出现点顺序：按离玩家由近到远放怪，放大 ×5 后也落在中场/近场落点上。
+            var spawns = _room.EnemySpawns.OrderBy(s => (s.Position - _player.Position).sqrMagnitude).ToList();
             var shooters = wave == 1 ? 0 : wave == 2 ? 2 : 3;
             var hoppers = wave == 1 ? 4 : wave == 2 ? 5 : 6;
             var index = 0;
@@ -184,7 +205,25 @@ namespace Shards.Game.Boot
 
         private void Update()
         {
-            if (!_controlGranted || _cleared || !_hasSpawns || _boot == null || _room == null) return;
+            if (!_controlGranted || _boot == null || _room == null || _room.IsDisposed) return;
+            if (_doorCooldown > 0f) _doorCooldown -= Time.deltaTime;
+            if (RoomLoop && _doorCooldown <= 0f && (_cleared || !_hasSpawns) && _player != null)
+            {
+                foreach (var exit in _room.Exits)
+                {
+                    if ((_player.Position - exit.StandPosition).sqrMagnitude < 1.5f * 1.5f)
+                    {
+                        var next = NextLayout(_layoutId);
+                        TearDown();
+                        Begin(_boot, next);
+                        return;
+                    }
+                }
+
+                if (!_hasSpawns) return;
+            }
+
+            if (_cleared || !_hasSpawns) return;
             // AliveCount 是导演器的官方口径:已死(IsDead)与已销毁的都不算;
             // WasRemoved 只在离房清理(RemoveWithoutKill)时置位,自然死亡的敌人不会置位。
             var alive = _boot.Enemies.AliveCount;
@@ -197,6 +236,12 @@ namespace Shards.Game.Boot
                 _cleared = true;
                 Debug.Log("[Shards][PixelPlaytest] CLEARED:三波格跳虫全部击破。");
             }
+        }
+
+        private static string NextLayout(string current)
+        {
+            var index = Array.IndexOf(RoomOrder, current);
+            return RoomOrder[(index + 1 + RoomOrder.Length) % RoomOrder.Length];
         }
 
         /// <summary>离房清理:撤销规则修正、销毁布景、清敌清弹、拆房间与玩家。不残留场景状态。</summary>
@@ -227,6 +272,7 @@ namespace Shards.Game.Boot
             _hasSpawns = false;
             _wave = 0;
             _buildFailed = false;
+            _doorCooldown = 0f;
         }
 
         private void OnDestroy() => TearDown();
