@@ -65,6 +65,9 @@ namespace Shards.Game.Rooms
         /// <summary>院中散落的低矮散件(树桩、石块、草垛、料箱等)数量。</summary>
         public int InteriorPropCount { get; private set; }
 
+        /// <summary>两处涉水浅滩上的踏石数量(按放大后的河宽足额生成,不设上限)。</summary>
+        public int SteppingStoneCount { get; private set; }
+
         public WoodcutScenery(Room room, RoomLayout layout, Texture grain)
         {
             _room = room ?? throw new ArgumentNullException(nameof(room));
@@ -305,7 +308,8 @@ namespace Shards.Game.Rooms
             {
                 var gapMid = (gap.x + gap.y) * 0.5f;
                 var gapLength = gap.y - gap.x;
-                var across = Mathf.Clamp(Mathf.RoundToInt(channelWidth / 2.4f), 3, 14);
+                // 按放大后的河宽足额铺满,不设数量上限(×5 河宽约 34 m → 每处约 14 颗)。
+                var across = Mathf.Max(3, Mathf.RoundToInt(channelWidth / 2.4f));
                 for (var i = 0; i < across; i++)
                 {
                     var fx = Mathf.Lerp(left + 1.3f * _scale, right - 1.3f * _scale, (i + 0.5f) / across);
@@ -314,6 +318,7 @@ namespace Shards.Game.Rooms
                     var yaw = NextRange(0f, 60f);
                     _paint.GroundOctagon(new Vector3(fx, 0.045f, fz), radius, yaw, ink);
                     _paint.GroundOctagon(new Vector3(fx, 0.055f, fz), radius * 0.68f, yaw, paper);
+                    SteppingStoneCount++;
                     GeneratedCount++;
                 }
             }

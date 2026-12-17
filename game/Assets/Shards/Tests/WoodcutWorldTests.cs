@@ -374,6 +374,19 @@ namespace Shards.Tests
                     Assert.That(scaledTuftDensity, Is.EqualTo(baseTuftDensity).Within(baseTuftDensity * 0.18f),
                         id + ": 草丛面密度不应在 ×5 后变稀");
 
+                    if (id == WoodcutContent.CreekId)
+                    {
+                        // 浅滩踏石按放大后的河宽足额铺满,不设上限截断。
+                        var walls = scaledTemplate.Layout.Walls;
+                        var left = walls.Where(w => w.Center.x < 0f).Max(w => w.Center.x + w.Size.x * 0.5f);
+                        var right = walls.Where(w => w.Center.x >= 0f).Min(w => w.Center.x - w.Size.x * 0.5f);
+                        var perFord = Mathf.Max(3, Mathf.RoundToInt((right - left) / 2.4f));
+                        Assert.That(s.SteppingStoneCount, Is.EqualTo(perFord * 2),
+                            id + ": ×5 浅滩踏石应按放大后的河宽足额生成,不设上限截断");
+                        Assert.That(s.SteppingStoneCount, Is.GreaterThanOrEqualTo(b.SteppingStoneCount * 3),
+                            id + ": ×5 踏石数量应随河宽增加");
+                    }
+
                     Assert.That(s.PerimeterPropCount, Is.GreaterThan(0), id + ": 应有按周长生成的轮廓件");
                     Assert.That(scaledRoom.PropRoot.Find("Woodcut Scenery"), Is.Not.Null, id + ": 木刻布景应挂在房间下");
                     counts[id] = (s.GeneratedCount, s.SealCount, s.KnifeStrokeCount, s.TuftCount, s.PerimeterPropCount, s.InteriorPropCount);
@@ -404,10 +417,16 @@ namespace Shards.Tests
             var journey = Bootstrap.Journey;
             Assert.That(journey, Is.Not.Null, "测试场景应已建立 JourneyController");
 
-            // 既有三档文案一字不变。
-            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.pastoral", 1)), Is.EqualTo(loc.Get("journey.field.rule")));
-            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.ink", 1)), Is.EqualTo(loc.Get("crossing.ink")));
-            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.papercut", 1)), Is.EqualTo(loc.Get("journey.field.rule.papercut")));
+            // 既有三档文案一字不变:直接与硬编码原文案比对,而不是与同一个 localizer 自比。
+            const string PastoralBanner = "田园  ·  顺风加速，逆风减速。留意风向变化。";
+            const string InkBanner = "水墨\u3000·\u3000命中叠墨，双方伤害一同提高。停手可退墨。";
+            const string PapercutBanner = "剪纸 · 分层:异层挥砍落空,远程穿层可中;找折线上的纸门近身。";
+            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.pastoral", 1)), Is.EqualTo(PastoralBanner),
+                "田园横幅原文案应一字不变");
+            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.ink", 1)), Is.EqualTo(InkBanner),
+                "水墨横幅原文案应一字不变");
+            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.papercut", 1)), Is.EqualTo(PapercutBanner),
+                "剪纸横幅原文案应一字不变");
 
             // 木刻版画:按 WorldId + ".rule.name" 取值,不是键名也不是田园回退。
             var woodcutBanner = journey.WorldRuleBanner(PlanForWorld("world.woodcut", 1));
@@ -522,6 +541,8 @@ namespace Shards.Tests
             Assert.That(game.WorldRuleBanner(game.Run.CurrentRoom), Is.EqualTo("刀痕"),
                 "进房横幅应取 world.woodcut.rule.name");
             Assert.That(game.Room.PropRoot.Find("Woodcut Scenery"), Is.Not.Null, "木刻布景应随房间创建");
+            Assert.That(Bootstrap.Rendering.Style.Active.Id, Is.EqualTo(WoodcutStyles.Id),
+                "进木刻房时应切到木刻风格档案");
 
             var enteredAt = Time.time;
             for (var i = 0; i < 90000 && !pilot.Finished && !(game.Run.RoomsReached == 1 && game.Run.Phase == RunPhase.RoomCleared); i++)
@@ -543,6 +564,8 @@ namespace Shards.Tests
             Assert.That(game.Run.RoomsReached, Is.GreaterThanOrEqualTo(2), "清房后应能通过出口换到下一间房");
             Assert.That(game.Room, Is.Not.Null);
             Assert.That(game.Room.TemplateId, Is.Not.EqualTo(templateId), "换房后应已离开木刻版画首房");
+            Assert.That(Bootstrap.Rendering.Style.Active.Id, Is.EqualTo(WorldStyles.PastoralId),
+                "离房后应还原田园风格档案");
             Debug.Log($"[Shards][Woodcut] journey template={templateId} seed={seed} scale={Factor} " +
                       $"clear_game_seconds={clearedAt - enteredAt:0.00} next={game.Room.TemplateId} " +
                       $"next_scale={game.Room.ScaleFactor}");
