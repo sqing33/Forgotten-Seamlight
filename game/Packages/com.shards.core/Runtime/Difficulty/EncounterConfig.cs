@@ -168,6 +168,19 @@ namespace Shards.Core.Difficulty
             get { return MaxWaves * MaxEnemiesPerWave; }
         }
 
+        /// <summary>
+        /// 房间敌人总数的额外上限；0 表示只受波次容量限制。游戏层按房间面积口径（每房 24–32 只）注入，核心测试数据默认 0 行为不变。
+        /// </summary>
+        [JsonIgnore]
+        public int MaxTotalEnemies { get; set; }
+
+        /// <summary>实际生效的敌人总数上限：单独上限与波次容量取较小值。</summary>
+        [JsonIgnore]
+        public int EffectiveMaxEnemies
+        {
+            get { return MaxTotalEnemies > 0 ? Math.Min(MaxTotalEnemies, MaxEnemies) : MaxEnemies; }
+        }
+
         public void Validate(ContentIssueReporter issues, string prefix)
         {
             if (MinEnemies < 1)
@@ -190,7 +203,7 @@ namespace Shards.Core.Difficulty
                 issues.Invalid(prefix + ".targetEnemiesPerWave", "必须在 1 到 maxEnemiesPerWave 之间");
             }
 
-            if (MinEnemies > MaxEnemies)
+            if (MinEnemies > EffectiveMaxEnemies)
             {
                 issues.Invalid(prefix + ".minEnemies", "最少敌人数不能超过房间能容纳的数量(maxWaves × maxEnemiesPerWave)");
             }
@@ -219,7 +232,7 @@ namespace Shards.Core.Difficulty
                 issues.Invalid(prefix + ".hard.minElites", "高难房间至少要有一个带词缀的精英");
             }
 
-            if (Math.Max(Combat.MaxElites, Math.Max(Elite.MaxElites, Hard.MaxElites)) > MaxEnemies)
+            if (Math.Max(Combat.MaxElites, Math.Max(Elite.MaxElites, Hard.MaxElites)) > EffectiveMaxEnemies)
             {
                 issues.Invalid(prefix + ".maxWaves", "房间能容纳的敌人数量少于精英数量的上限");
             }

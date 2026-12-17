@@ -74,6 +74,18 @@ namespace Shards.Game.Rooms
         /// <summary>掩体:挡路、挡子弹,顶面不可站立。</summary>
         public List<RoomBox> Cover = new List<RoomBox>();
 
+        /// <summary>
+        /// 由 <see cref="RoomLayoutScale"/> 按场地面积生成的中场布景 / 掩体簇中心（房间局部坐标 x, z）。
+        /// 核心层已在这些位置周围生成掩体；各世界布景可复用这批点摆放本世界的装饰簇，避免放大后只有贴墙才有东西。
+        /// </summary>
+        public List<Vector2> MidfieldClusters = new List<Vector2>();
+
+        /// <summary>
+        /// 世界专属的关键点位（如彩色玻璃的窗与棱镜）；读入时为未放大坐标，由 <see cref="RoomLayoutScale"/> 一起缩放，
+        /// 按面积补掩体与中场落点簇时避开这些点。
+        /// </summary>
+        public List<Vector2> ProtectedPoints = new List<Vector2>();
+
         /// <summary>平台:顶面可以站立,形成高低差。</summary>
         public List<RoomBox> Platforms = new List<RoomBox>();
 

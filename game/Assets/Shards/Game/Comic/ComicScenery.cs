@@ -118,31 +118,80 @@ namespace Shards.Game.Comic
                 Block("Post Cap", at + Vector3.up * 3.55f, new Vector3(1.1f, 0.35f, 1.1f), ink);
             }
 
-            // 场外四块大画格背景板:红黄蓝青轮流,高出围墙,给每个机位一个"印刷世界"的天际线。
+            var scale = room.ScaleFactor > 0f ? room.ScaleFactor : 1f;
+
+            // 场外大画格背景板:按周长生成（每侧基准 1 块 ×scale，无数量上限），红黄蓝青轮流，
+            // 给每个机位一个"印刷世界"的天际线；放大后每块尺寸不变，块数随周长增加以保持密度。
             var panelColors = new[] { ComicStyles.Red, ComicStyles.Yellow, Rgb(240, 120, 190), ComicStyles.Cyan };
+            var panelPaints = new Material[panelColors.Length];
+            for (var i = 0; i < panelColors.Length; i++)
+            {
+                panelPaints[i] = ComicStyles.Flat($"Comic Panel {i}", panelColors[i]);
+                _owned.Add(panelPaints[i]);
+            }
+
             var sides = new[]
             {
                 new Vector3(0f, 0f, -1f), new Vector3(0f, 0f, 1f), new Vector3(-1f, 0f, 0f), new Vector3(1f, 0f, 0f),
             };
+            var panelsPerSide = Mathf.Max(1, RoomScaleDensity.PerimeterCount(1, scale));
             for (var i = 0; i < sides.Length; i++)
             {
                 var outward = sides[i];
                 var along = Mathf.Abs(outward.x) > 0.5f ? size.y : size.x;
-                var center = bounds.center + new Vector3(outward.x * (size.x * 0.5f + 4.5f), 0f, outward.z * (size.y * 0.5f + 4.5f));
-                center.y = floor + 4.2f;
+                var tangent = Mathf.Abs(outward.x) > 0.5f ? new Vector3(0f, 0f, 1f) : new Vector3(1f, 0f, 0f);
                 var yaw = Mathf.Atan2(outward.x, outward.z) * Mathf.Rad2Deg + 180f;
-                var width = Mathf.Min(along * 0.8f, 16f);
-                Panel($"Panel {i}", center, width, 8f, yaw, ComicStyles.Flat($"Comic Panel {i}", panelColors[i]), ink);
+                var width = Mathf.Min(along / panelsPerSide * 0.8f, 16f);
+                for (var k = 0; k < panelsPerSide; k++)
+                {
+                    var t = panelsPerSide == 1 ? 0f : (k + 0.5f) / panelsPerSide - 0.5f;
+                    var center = bounds.center
+                        + new Vector3(outward.x * (size.x * 0.5f + 4.5f), 0f, outward.z * (size.y * 0.5f + 4.5f))
+                        + tangent * (t * along);
+                    center.y = floor + 4.2f;
+                    Panel($"Panel {i}-{k}", center, width, 8f, yaw, panelPaints[(i + k) % panelPaints.Length], ink);
+                }
             }
 
-            // 地面印渍:四块半调印斑,像印刷错位留下的网点团。
+            // 地面印渍:按面积生成（基准 2 块 ×scale²，无数量上限），像印刷错位留下的网点团。
             var blotch = ComicStyles.CreateScene("Comic Blotch", ComicStyles.Paper, Rgb(150, 140, 170), 0.85f, 0.32f, 0f);
             _owned.Add(blotch);
             blotch.SetFloat("_DistanceWash", 0f);
-            foreach (var sign in new[] { -1f, 1f })
+            var blotchCount = Mathf.Max(2, RoomScaleDensity.AreaCount(2, scale));
+            var blotchRandom = new System.Random(SeedOf(room.TemplateId));
+            for (var m = 0; m < blotchCount; m++)
             {
-                Block($"Blotch {sign}", bounds.center + new Vector3(sign * size.x * 0.28f, floor + 0.02f, -sign * size.y * 0.24f),
-                    new Vector3(5.5f, 0.02f, 4.5f), blotch);
+                Vector3 center;
+                if (m == 0)
+                {
+                    center = bounds.center + new Vector3(-size.x * 0.28f, floor + 0.02f, size.y * 0.24f);
+                }
+                else if (m == 1)
+                {
+                    center = bounds.center + new Vector3(size.x * 0.28f, floor + 0.02f, -size.y * 0.24f);
+                }
+                else
+                {
+                    var x = Mathf.Lerp(-0.46f, 0.46f, (float)blotchRandom.NextDouble()) * size.x;
+                    var z = Mathf.Lerp(-0.46f, 0.46f, (float)blotchRandom.NextDouble()) * size.y;
+                    center = bounds.center + new Vector3(x, floor + 0.02f, z);
+                }
+
+                Block($"Blotch {m}", center, new Vector3(5.5f, 0.02f, 4.5f), blotch);
+            }
+        }
+
+        private static int SeedOf(string text)
+        {
+            unchecked
+            {
+                var hash = 2166136261;
+                if (text != null)
+                {
+                    for (var i = 0; i < text.Length; i++) hash = (hash ^ text[i]) * 16777619;
+                }
+
+                return unchecked((int)hash);
             }
         }
 

@@ -98,6 +98,27 @@ namespace Shards.Tests
         }
 
         [UnityTest]
+        public IEnumerator 缩放像素房间_地砖碎块按面积生成()
+        {
+            yield return EnterPixelRoom("pixel.td2d.combat.bitworks");
+            var root = GameObject.Find("Pixel Scenery");
+            Assert.That(root, Is.Not.Null, "像素布景应在场景里。");
+            var groups = 0;
+            var vertices = 0;
+            foreach (var filter in root.GetComponentsInChildren<MeshFilter>())
+            {
+                if (!filter.name.StartsWith("Pixel Floor Bits")) continue;
+                groups++;
+                vertices += filter.sharedMesh.vertexCount;
+            }
+
+            var quads = RoomScaleDensity.AreaCount(8, 5f);
+            Assert.That(quads, Is.EqualTo(200));
+            Assert.That(groups, Is.EqualTo(3));
+            Assert.That(vertices, Is.EqualTo(quads * 4), "地砖碎块按面积密度生成：基准 8 块 ×5² = 200 个四边形。");
+        }
+
+        [UnityTest]
         public IEnumerator 房内移动与闪避_移动方向落八方向且闪避固定三格()
         {
             yield return EnterPixelRoom("pixel.td2d.combat.bitworks");

@@ -28,7 +28,10 @@ namespace Shards.Game.Rooms
             }
 
             var rng = new Rng(StableSeed(layout.Id));
-            var wanted = layout.Function == RoomFunction.Combat || layout.Function == RoomFunction.Boss ? 7 : 4;
+            // 泥团既是布景也是掩体：数量按场地面积放大，放大后单位面积上的泥团密度不下降。
+            var baseWanted = layout.Function == RoomFunction.Combat || layout.Function == RoomFunction.Boss ? 7 : 4;
+            var wanted = Mathf.Max(baseWanted, RoomScaleDensity.AreaCount(baseWanted, layout.ScaleFactor));
+            var maxAttempts = Mathf.Max(MaxAttempts, Mathf.CeilToInt(MaxAttempts * Mathf.Max(1f, layout.ScaleFactor * layout.ScaleFactor)));
             var half = layout.Arena.Size * 0.5f;
             var obstacles = new List<RoomBox>(layout.Walls.Count + layout.Cover.Count + layout.Platforms.Count);
             obstacles.AddRange(layout.Walls);
@@ -67,7 +70,7 @@ namespace Shards.Game.Rooms
             var placedRadius = new List<float>();
             var built = 0;
             var attempts = 0;
-            while (built < wanted && attempts < MaxAttempts)
+            while (built < wanted && attempts < maxAttempts)
             {
                 attempts++;
                 var radius = rng.NextFloat(0.9f, 1.35f);
