@@ -45,6 +45,7 @@ namespace Shards.Game.Rooms
             foreach (var ramp in _room.Ramps) Ramp(ramp);
             _mesh.Frame(Vector3.zero);
             Paths();
+            MeadowDetails();
             _mesh.Flush(layer);
             _kit = RoomKit.Harvest(layer, _owned);
             HarvestBeds();
@@ -59,6 +60,8 @@ namespace Shards.Game.Rooms
             {
                 new Vector2(2.9f, 0f), new Vector2(-2.9f, 0f),
                 new Vector2(0f, 2.9f), new Vector2(0f, -2.9f),
+                new Vector2(4.6f, 4.6f), new Vector2(-4.6f, 4.6f),
+                new Vector2(4.6f, -4.6f), new Vector2(-4.6f, -4.6f),
             };
             foreach (var cluster in _room.MidfieldClusters)
             {
@@ -80,6 +83,76 @@ namespace Shards.Game.Rooms
                     index++;
                 }
             }
+        }
+
+        // 放大后的场地按面积铺草地色块与野花：全部贴地（<3 cm 预警层）、无碰撞；数量走 RoomScaleDensity.FromArea，不设上限。
+        private void MeadowDetails()
+        {
+            var scale = _room.ScaleFactor > 0f ? _room.ScaleFactor : 1f;
+            if (scale <= 1.01f) return;
+            var seed = 268582165;
+            foreach (var c in _room.Id ?? string.Empty) seed = unchecked((seed ^ c) * 16777619);
+            var random = new System.Random(unchecked((int)seed));
+            float Pick(float a, float b) => a + (b - a) * (float)random.NextDouble();
+
+            // 1) 按面积铺草地色块（每约 170 m² 一块），让 ×5 的大场地从总览与近景都读得出草甸层次。
+            var patches = RoomScaleDensity.FromArea(1f / 170f, _room.Arena.Size);
+            var laid = 0;
+            for (int attempt = 0; attempt < patches * 14 && laid < patches; attempt++)
+            {
+                if (!OpenGroundPoint(random, 0.75f, out var point)) continue;
+                var paint = (laid % 5) switch { 0 => Leaf, 1 => Sage, 2 => Bud, 3 => Leaf, _ => Sage };
+                _mesh.Paving(paint, V(point.x, 0.011f, point.y), Pick(0.9f, 2.2f), Pick(0.7f, 1.8f), Pick(0f, 180f));
+                if (laid % 2 == 0)
+                    _mesh.Paving(Leaf, V(point.x + Pick(-0.9f, 0.9f), 0.012f, point.y + Pick(-0.7f, 0.7f)),
+                        Pick(0.5f, 1.3f), Pick(0.4f, 1.1f), Pick(0f, 180f));
+                laid++;
+            }
+
+            // 2) 按面积撒野花与碎草（每约 110 m² 一处）；高度低于贴地预警。
+            var target = RoomScaleDensity.FromArea(1f / 110f, _room.Arena.Size);
+            var placed = 0;
+            for (int attempt = 0; attempt < target * 14 && placed < target; attempt++)
+            {
+                if (!OpenGroundPoint(random, 0.45f, out var point)) continue;
+                var at = V(point.x, 0.016f, point.y);
+                var paint = (placed % 4) switch { 0 => Cream, 1 => Straw, 2 => Bud, _ => Leaf };
+                _mesh.Paving(paint, at, Pick(0.16f, 0.32f), Pick(0.20f, 0.38f), Pick(0f, 180f));
+                if (placed % 3 == 0)
+                    _mesh.Paving(Earth, at + V(0.22f, 0f, 0.16f), Pick(0.20f, 0.30f), Pick(0.26f, 0.38f), Pick(0f, 180f));
+                placed++;
+            }
+        }
+
+        // 在场地内找一个避开门、出生/出现点、奖励点、平台坡道与既有墙/掩体的地面点（含确定性随机采样）。
+        private bool OpenGroundPoint(System.Random random, float clearance, out Vector2 point)
+        {
+            var halfX = _room.Arena.Size.x * 0.5f;
+            var halfZ = _room.Arena.Size.y * 0.5f;
+            point = new Vector2(
+                ((float)random.NextDouble() * 2f - 1f) * Mathf.Max(0f, halfX - 1.5f),
+                ((float)random.NextDouble() * 2f - 1f) * Mathf.Max(0f, halfZ - 1.5f));
+            if (RoomGeometry.SupportHeight(_room, point, 0f) > 0.02f) return false;
+            if (SolidClearance(point, clearance)) return false;
+            var player = new Vector2(_room.PlayerSpawn.Position.x, _room.PlayerSpawn.Position.z);
+            if (Vector2.Distance(point, player) < 2.5f) return false;
+            if (Vector2.Distance(point, new Vector2(_room.RewardSpot.x, _room.RewardSpot.z)) < 1.5f) return false;
+            foreach (var protectedPoint in _room.ProtectedPoints)
+                if (Vector2.Distance(point, protectedPoint) < 1.5f) return false;
+            foreach (var door in _room.Doors)
+                if (Vector2.Distance(point, door.Position) < 2.2f) return false;
+            foreach (var spawn in _room.EnemySpawns)
+                if (Vector2.Distance(point, new Vector2(spawn.Position.x, spawn.Position.z)) < 1f) return false;
+            return true;
+        }
+
+        private bool SolidClearance(Vector2 point, float clearance)
+        {
+            foreach (var box in _room.Cover)
+                if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < clearance) return true;
+            foreach (var box in _room.Walls)
+                if (RoomGeometry.DistanceToFootprint(box.Center, box.Size, box.Yaw, point) < clearance) return true;
+            return false;
         }
 
         private void Box(Paint color, float x, float y, float z, float w, float h, float d, float roll = 0f) =>
@@ -206,8 +279,15 @@ namespace Shards.Game.Rooms
                 {
                     _mesh.Frame(V(b.Center.x, b.Base, b.Center.y), b.Yaw+90*side);
                     float front = (side%2 == 0 ? d : w)*0.5f;
-                    Box(boss ? Clay : Tile, 0, h*0.59f, front, 0.47f, h*0.45f, 0.04f);
-                    Box(Straw, 0, h*0.63f, front+0.026f, 0.26f, 0.26f, 0.025f, 45f);
+                    var sideWidth = side%2 == 0 ? w : d;
+                    // 放大后的巨型掩体/墙每 3.2 米重复纹样，避免只画一个居中的小图案。
+                    int motifs = Mathf.Max(1, Mathf.RoundToInt(sideWidth/3.2f));
+                    for (int m = 0; m < motifs; m++)
+                    {
+                        float x = motifs == 1 ? 0f : Mathf.Lerp(-sideWidth*0.5f+1.2f, sideWidth*0.5f-1.2f, m/(float)(motifs-1));
+                        Box(boss ? Clay : Tile, x, h*0.59f, front, 0.47f, h*0.45f, 0.04f);
+                        Box(Straw, x, h*0.63f, front+0.026f, 0.26f, 0.26f, 0.025f, 45f);
+                    }
                 }
                 _mesh.Frame(V(b.Center.x, b.Base, b.Center.y), b.Yaw);
             }
@@ -234,6 +314,8 @@ namespace Shards.Game.Rooms
         private void OrchardTree(float w, float d, float h)
         {
             Box(Bark, 0, h/2, 0, w+0.03f, h, d+0.03f);
+            // 树冠与枝叶按树干截面放大（上限 3 倍），避免 ×5 后大块树桩上只剩一圈小灌木。
+            var spread = Mathf.Max(1f, Mathf.Min(3f, Mathf.Min(w, d)*0.5f));
             for (int s = -1; s <= 1; s += 2)
             {
                 for (int i = -2; i <= 2; i++)
@@ -242,12 +324,12 @@ namespace Shards.Game.Rooms
                     Box(Cedar, i*w/5, y/2, s*d/2, Range(0.13f, 0.25f), y, 0.1f, Range(-4, 4));
                     Box(Cedar, s*w/2, y/2, i*d/5, 0.1f, y, Range(0.12f, 0.23f));
                 }
-                _mesh.Crown(Fern, V(s*0.55f, h, 0), V(1.1f, 0.64f, 1.14f));
-                _mesh.Crown(Leaf, V(s*0.72f, h+0.55f, 0), V(1.12f, 0.96f, 1.31f));
+                _mesh.Crown(Fern, V(s*0.55f*spread, h, 0), V(1.1f, 0.64f, 1.14f)*spread);
+                _mesh.Crown(Leaf, V(s*0.72f*spread, h+0.55f, 0), V(1.12f, 0.96f, 1.31f)*spread);
                 for (int i = 0; i < 8; i++)
-                    _mesh.Crown(i%3 == 0 ? Reed : Clay, V(Range(-1.34f,1.34f), h+Range(0,0.8f), s*1.15f), V(0.16f,0.18f,0.16f));
+                    _mesh.Crown(i%3 == 0 ? Reed : Clay, V(Range(-1.34f,1.34f)*spread, h+Range(0,0.8f)*spread, s*1.15f*spread), V(0.16f,0.18f,0.16f)*spread);
             }
-            _mesh.Crown(Bud, V(0, h+1.12f, 0), V(1.28f, 0.93f, 1.17f));
+            _mesh.Crown(Bud, V(0, h+1.12f, 0), V(1.28f, 0.93f, 1.17f)*spread);
         }
 
         private void TimberFace(float w, float d, float h)
@@ -385,11 +467,15 @@ namespace Shards.Game.Rooms
                 case "pastoral.ots.rest.well":
                     Trail(0,-8,0,-2);
                     Trail(-1,1,-4,7);
-                    for (int i = 0; i < 24; i++)
+                    // 井边石圈按房间比例放大半径，圈数走 RoomScaleDensity.PerimeterCount（×1 时仍是 24 块、半径 2.1/1.5 米）。
+                    var restFactor = _room.ScaleFactor > 0f ? _room.ScaleFactor : 1f;
+                    var restCount = Mathf.Max(24, RoomScaleDensity.PerimeterCount(24, restFactor));
+                    var restStep = 360f/restCount;
+                    for (int i = 0; i < restCount; i++)
                     {
-                        var angle = Quaternion.Euler(0, 15*i, 0);
-                        _mesh.Paving(i%3 == 0 ? Tile : Cream, _room.RewardSpot+angle*V(0,0.012f,2.1f), 0.53f, 0.74f, 15*i);
-                        _mesh.Paving(Sage, _room.RewardSpot+angle*V(0,0.014f,1.5f), 0.37f, 0.47f, 15*i);
+                        var angle = Quaternion.Euler(0, restStep*i, 0);
+                        _mesh.Paving(i%3 == 0 ? Tile : Cream, _room.RewardSpot+angle*V(0,0.012f,2.1f*restFactor), 0.53f, 0.74f, restStep*i);
+                        _mesh.Paving(Sage, _room.RewardSpot+angle*V(0,0.014f,1.5f*restFactor), 0.37f, 0.47f, restStep*i);
                     }
                     break;
                 case "pastoral.ots.boss.threshing-floor":
@@ -500,14 +586,20 @@ namespace Shards.Game.Rooms
                 index++;
             }
             if (_room.Id != "pastoral.td2d.combat.pillars") return;
+            var pillarFactor = _room.ScaleFactor > 0f ? _room.ScaleFactor : 1f;
             foreach (var wall in _room.Walls)
             {
                 var center = V(wall.Center.x, wall.Base + wall.Height + 0.14f, wall.Center.y);
                 _kit.Place("Cart", center, 64, 1.45f);
-                for (int i = -1; i <= 1; i++)
+                // 墙顶麦束/花篮的数量与摆放都按墙长与比例换算，×5 时不再挤在墙中心三米内。
+                var rows = Mathf.Max(3, RoomScaleDensity.PerimeterCount(3, pillarFactor));
+                var along = wall.Size.x*0.375f;
+                var turn = Quaternion.Euler(0, wall.Yaw, 0);
+                for (int i = 0; i < rows; i++)
                 {
-                    _kit.Place("Sheaf", center + V(-3, 0, i), 30*i, 1.35f);
-                    _kit.Place("Basket", center + V(3, 0, i), 15*i, 1.34f);
+                    float t = rows == 1 ? 0f : Mathf.Lerp(-wall.Size.y*0.5f+pillarFactor, wall.Size.y*0.5f-pillarFactor, i/(float)(rows-1));
+                    _kit.Place("Sheaf", center + turn*V(-along, 0, t), wall.Yaw+30f*(i%5-2), 1.35f);
+                    _kit.Place("Basket", center + turn*V(along, 0, t), wall.Yaw+15f*(i%3-1), 1.34f);
                 }
             }
         }

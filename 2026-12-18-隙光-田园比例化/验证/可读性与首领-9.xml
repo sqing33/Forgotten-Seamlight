@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:24:46Z" duration="30.2703882">
+  <test-suite type="TestSuite" id="1876" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="730" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:24:46Z" duration="30.270388" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1877" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="730" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:24:46Z" duration="30.264294" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="50640" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2747" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="730" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:24:46Z" duration="30.249812" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2748" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="730" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:24:46Z" duration="30.249009" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1898" name="BossRoomRenderTests" fullname="Shards.Tests.BossRoomRenderTests" classname="Shards.Tests.BossRoomRenderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:24:29Z" duration="12.434873" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1900" name="Ink_FirstPerson_StrokeAndRetrace" fullname="Shards.Tests.BossRoomRenderTests.Ink_FirstPerson_StrokeAndRetrace" methodname="Ink_FirstPerson_StrokeAndRetrace" classname="Shards.Tests.BossRoomRenderTests" runstate="Runnable" seed="1633996095" result="Passed" start-time="2026-12-17 19:24:16Z" end-time="2026-12-17 19:24:24Z" duration="8.020868" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Boss] boss-ink-fp-phase1-stroke 首领 visible=90311
+[Boss] boss-ink-fp-phase1-stroke 玩家或手持 visible=99921
+[Boss] boss-ink-fp-phase1-stroke 地面预警 visible=132724
+[Boss] boss-ink-fp-phase1-stroke 实体半径 visible=1196
+[Boss] boss-ink-fp-phase1-stroke 不可弹反标记 visible=3229
+[Boss] boss-ink-fp-phase1-stroke 笔划边线0 visible=6011
+[Boss] boss-ink-fp-phase1-stroke 笔划边线1 visible=8061
+[Boss] boss-ink-fp-phase1-stroke 受击闪白 visible=62613
+[Boss] boss-ink-fp-phase2-retrace 首领 visible=88555
+[Boss] boss-ink-fp-phase2-retrace 阶段展开件 visible=12555
+[Boss] boss-ink-fp-phase2-retrace 玩家或手持 visible=99929
+[Boss] boss-ink-fp-phase2-retrace 地面预警 visible=135800
+[Boss] boss-ink-fp-phase2-retrace 实体半径 visible=1013
+[Boss] boss-ink-fp-phase2-retrace 不可弹反标记 visible=2679
+[Boss] boss-ink-fp-phase2-retrace 笔划边线0 visible=6189
+[Boss] boss-ink-fp-phase2-retrace 笔划边线1 visible=8246
+[Boss] boss-ink-fp-phase2-retrace-dark 首领 visible=54102
+[Boss] boss-ink-fp-phase2-retrace-dark 阶段展开件 visible=10196
+[Boss] boss-ink-fp-phase2-retrace-dark 玩家或手持 visible=79369
+[Boss] boss-ink-fp-phase2-retrace-dark 地面预警 visible=148530
+[Boss] boss-ink-fp-phase2-retrace-dark 实体半径 visible=1093
+[Boss] boss-ink-fp-phase2-retrace-dark 不可弹反标记 visible=2679
+[Boss] boss-ink-fp-phase2-retrace-dark 笔划边线0 visible=6827
+[Boss] boss-ink-fp-phase2-retrace-dark 笔划边线1 visible=8946
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1899" name="Pastoral_OverShoulder_BarrageAndGust" fullname="Shards.Tests.BossRoomRenderTests.Pastoral_OverShoulder_BarrageAndGust" methodname="Pastoral_OverShoulder_BarrageAndGust" classname="Shards.Tests.BossRoomRenderTests" runstate="Runnable" seed="1222491444" result="Passed" start-time="2026-12-17 19:24:24Z" end-time="2026-12-17 19:24:29Z" duration="4.404247" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Boss] boss-pastoral-ots-phase1-seedBarrage 首领 visible=37744
+[Boss] boss-pastoral-ots-phase1-seedBarrage 玩家或手持 visible=51412
+[Boss] boss-pastoral-ots-phase1-seedBarrage 地面预警 visible=314622
+[Boss] boss-pastoral-ots-phase1-seedBarrage 实体半径 visible=1099
+[Boss] boss-pastoral-ots-phase1-seedBarrage 受击闪白 visible=25582
+[Boss] boss-pastoral-ots-phase2-gust 首领 visible=35824
+[Boss] boss-pastoral-ots-phase2-gust 阶段展开件 visible=4708
+[Boss] boss-pastoral-ots-phase2-gust 玩家或手持 visible=103079
+[Boss] boss-pastoral-ots-phase2-gust 地面预警 visible=287898
+[Boss] boss-pastoral-ots-phase2-gust 实体半径 visible=1301
+[Boss] boss-pastoral-ots-phase2-gust 不可弹反标记 visible=1560
+[Boss] boss-pastoral-ots-phase2-gust-dark 首领 visible=28519
+[Boss] boss-pastoral-ots-phase2-gust-dark 阶段展开件 visible=6498
+[Boss] boss-pastoral-ots-phase2-gust-dark 玩家或手持 visible=88799
+[Boss] boss-pastoral-ots-phase2-gust-dark 地面预警 visible=278187
+[Boss] boss-pastoral-ots-phase2-gust-dark 实体半径 visible=1301
+[Boss] boss-pastoral-ots-phase2-gust-dark 不可弹反标记 visible=1560
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1966" name="CombatReadabilityTests" fullname="Shards.Tests.CombatReadabilityTests" classname="Shards.Tests.CombatReadabilityTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 19:24:29Z" end-time="2026-12-17 19:24:36Z" duration="7.584279" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1969" name="Courtyard_Shot" fullname="Shards.Tests.CombatReadabilityTests.Courtyard_Shot" methodname="Courtyard_Shot" classname="Shards.Tests.CombatReadabilityTests" runstate="Runnable" seed="36796409" result="Passed" start-time="2026-12-17 19:24:29Z" end-time="2026-12-17 19:24:30Z" duration="1.863895" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Pair] warning-first changed=8318 camera=(-15.0000, 1.6600, -50.0000) euler=(17.0000, 50.0000, 0.0000) directory=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\20261213-肉鸽-战斗反馈\_work
+[Chevrons] first pixels=162 cream=52 perArrow=51/54/6/51/0/0/0/0 best=54
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1968" name="Orchard_Shot" fullname="Shards.Tests.CombatReadabilityTests.Orchard_Shot" methodname="Orchard_Shot" classname="Shards.Tests.CombatReadabilityTests" runstate="Runnable" seed="156720745" result="Passed" start-time="2026-12-17 19:24:30Z" end-time="2026-12-17 19:24:32Z" duration="1.620873" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Pair] warning-shoulder changed=5110 camera=(-16.9362, 2.5312, -52.4079) euler=(17.0000, 50.0000, 0.0000) directory=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\20261213-肉鸽-战斗反馈\_work
+[Chevrons] shoulder pixels=246 cream=73 perArrow=53/54/54/31/54/0/0/0 best=54
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1967" name="Orchard_SwipeAndCounter" fullname="Shards.Tests.CombatReadabilityTests.Orchard_SwipeAndCounter" methodname="Orchard_SwipeAndCounter" classname="Shards.Tests.CombatReadabilityTests" runstate="Runnable" seed="1557627696" result="Passed" start-time="2026-12-17 19:24:32Z" end-time="2026-12-17 19:24:34Z" duration="2.072333" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Pair] warning-sector changed=7183 camera=(-17.4934, 2.5312, -46.8247) euler=(17.0000, 65.0000, 0.0000) directory=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\20261213-肉鸽-战斗反馈\_work
+[Chevrons] sector pixels=64 cream=22 perArrow=52/12/0 best=52
+[Pair] hurt changed=275823 camera=(-17.4934, 2.5312, -46.8247) euler=(17.0000, 65.0000, 0.0000) directory=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\20261213-肉鸽-战斗反馈\_work
+[Pair] hit changed=443 camera=(-17.9933, 2.5712, -46.8346) euler=(17.0000, 65.0000, 0.0000) directory=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\20261213-肉鸽-战斗反馈\_work
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1970" name="Pillars_Shot" fullname="Shards.Tests.CombatReadabilityTests.Pillars_Shot" methodname="Pillars_Shot" classname="Shards.Tests.CombatReadabilityTests" runstate="Runnable" seed="1646494061" result="Passed" start-time="2026-12-17 19:24:34Z" end-time="2026-12-17 19:24:36Z" duration="2.025341" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Pair] warning-top changed=3624 camera=(-15.0000, 150.0000, -50.0000) euler=(90.0000, 0.0000, 0.0000) directory=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\20261213-肉鸽-战斗反馈\_work
+[Chevrons] top pixels=399 cream=134 perArrow=52/54/54/54/23/54/54/54 best=54
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2268" name="P168ReadabilityTests" fullname="Shards.Tests.P168ReadabilityTests" classname="Shards.Tests.P168ReadabilityTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-17 19:24:36Z" end-time="2026-12-17 19:24:46Z" duration="10.217891" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2270" name="Courtyard_FirstPerson" fullname="Shards.Tests.P168ReadabilityTests.Courtyard_FirstPerson" methodname="Courtyard_FirstPerson" classname="Shards.Tests.P168ReadabilityTests" runstate="Runnable" seed="351000184" result="Passed" start-time="2026-12-17 19:24:36Z" end-time="2026-12-17 19:24:40Z" duration="3.441411" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[P168] FirstPerson frame=1382 camera=(-15.0000, 1.6600, -50.0000) euler=(17.0000, 65.0000, 0.0000) output=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\P168
+[P168] FirstPerson-day-off bullets=24 minEdges=16/16 backgroundSamples=19
+[P168] FirstPerson-day-off visibleChevrons=4/8
+[P168] FirstPerson-day-fxaa bullets=24 minEdges=16/16 backgroundSamples=19
+[P168] FirstPerson-day-fxaa visibleChevrons=4/8
+[P168] FirstPerson-dark-off bullets=24 minEdges=15/16 backgroundSamples=17
+[P168] FirstPerson-dark-off visibleChevrons=4/8
+[P168] FirstPerson-dark-fxaa bullets=24 minEdges=16/16 backgroundSamples=17
+[P168] FirstPerson-dark-fxaa visibleChevrons=4/8
+[P168] FirstPerson warning=(-0.9374, 0.0000, -0.3482) actual=(-0.9374, 0.0000, -0.3482)
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2269" name="Orchard_OverShoulder" fullname="Shards.Tests.P168ReadabilityTests.Orchard_OverShoulder" methodname="Orchard_OverShoulder" classname="Shards.Tests.P168ReadabilityTests" runstate="Runnable" seed="1910621212" result="Passed" start-time="2026-12-17 19:24:40Z" end-time="2026-12-17 19:24:43Z" duration="3.275468" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[P168] OverTheShoulder frame=1534 camera=(-17.4934, 2.5312, -51.8247) euler=(17.0000, 65.0000, 0.0000) output=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\P168
+[P168] OverTheShoulder-day-off bullets=24 minEdges=15/16 backgroundSamples=20
+[P168] OverTheShoulder-day-off visibleChevrons=3/8
+[P168] OverTheShoulder-day-fxaa bullets=24 minEdges=16/16 backgroundSamples=21
+[P168] OverTheShoulder-day-fxaa visibleChevrons=3/8
+[P168] OverTheShoulder-dark-off bullets=24 minEdges=12/16 backgroundSamples=24
+[P168] OverTheShoulder-dark-off visibleChevrons=3/8
+[P168] OverTheShoulder-dark-fxaa bullets=24 minEdges=16/16 backgroundSamples=24
+[P168] OverTheShoulder-dark-fxaa visibleChevrons=3/8
+[P168] OverTheShoulder warning=(-0.9374, 0.0000, -0.3482) actual=(-0.9374, 0.0000, -0.3482)
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2271" name="Pillars_TopDown2D" fullname="Shards.Tests.P168ReadabilityTests.Pillars_TopDown2D" methodname="Pillars_TopDown2D" classname="Shards.Tests.P168ReadabilityTests" runstate="Runnable" seed="806502979" result="Passed" start-time="2026-12-17 19:24:43Z" end-time="2026-12-17 19:24:46Z" duration="3.499403" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[P168] TopDown2D frame=1686 camera=(-15.0000, 150.0000, -50.0000) euler=(90.0000, 0.0000, 0.0000) output=C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-ff2fbbb4\artifacts\screenshots\P168
+[P168] TopDown2D-day-off bullets=24 minEdges=16/16 backgroundSamples=22
+[P168] TopDown2D-day-off visibleChevrons=8/8
+[P168] TopDown2D-day-fxaa bullets=24 minEdges=16/16 backgroundSamples=22
+[P168] TopDown2D-day-fxaa visibleChevrons=8/8
+[P168] TopDown2D-dark-off bullets=24 minEdges=16/16 backgroundSamples=24
+[P168] TopDown2D-dark-off visibleChevrons=8/8
+[P168] TopDown2D-dark-fxaa bullets=24 minEdges=16/16 backgroundSamples=24
+[P168] TopDown2D-dark-fxaa visibleChevrons=8/8
+[P168] TopDown2D warning=(-0.9374, 0.0000, -0.3482) actual=(-0.9374, 0.0000, -0.3482)
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
