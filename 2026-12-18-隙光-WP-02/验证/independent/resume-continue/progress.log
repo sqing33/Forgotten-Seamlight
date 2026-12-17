@@ -1,0 +1,628 @@
+0.023 room=-1 version=0.1.0 build=d6f135d077a64978a0521f2a0ff7484b unity=6000.7.0f1 mode=resume fixedStep=False seed=3 god=True timeout=900 resolution=1024x576
+0.121 room=-1 flow=MainMenu focus=True input=Ui click= wave= alive=0 pos= hp= shots=0 enemy=
+0.124 room=-1 click main-continue at=(247.50, 278.50)
+0.381 room=-1 image=001-room-1-main-continue.png
+0.626 room=8 resume room=8 phase=RoomCleared picks=1 taken=0 power=265 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1 skills=
+1.448 room=8 enter #8/0 L1 Boss world.pastoral×OverShoulder room.pastoral.boss reward=Boon+ExtraPick power=239 seed=2E413630B98E8415 [Boss budget=0 cost=0 hp×1.025909 dmg×1.012954 | enemy.boss.scarecrow] layout=pastoral.ots.boss.threshing-floor view=OverTheShoulder hp=100 power=265 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1 skills=
+1.449 room=8 clear hp=100 shots=0 power=265 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1 skills=
+1.449 room=8 taken=0 skip=False heal=False  power=265 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1 skills=
+1.505 room=8 image=002-room8-clear.png
+1.526 room=8 moved (0.00, 0.00, -92.50) -> (0.00, 0.04, -92.25)
+3.126 room=8 flow=DoorChoice focus=True input=Gameplay click=main-continue wave= alive=0 pos=(-0.15, 0.04, -81.64) hp=100 shots=0 enemy=
+6.143 room=8 flow=DoorChoice focus=True input=Gameplay click=main-continue wave= alive=0 pos=(-0.43, 0.04, -62.04) hp=100 shots=0 enemy=
+7.677 room=8 F interact.reward.claim door=-1 hp=100 power=265 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1 skills=
+7.718 room=8 image=003-room8-spot.png
+7.741 room=8 click loot-pick-1 at=(278.50, 97.00)
+7.772 room=8 image=004-room8-loot-pick-1.png
+7.817 room=8 taken=0,1 skip=False heal=False loot-pick-1 power=277 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+9.159 room=8 flow=DoorChoice focus=True input=Gameplay click=loot-pick-1 wave= alive=0 pos=(-0.57, 0.04, -43.01) hp=100 shots=0 enemy=
+12.009 room=8 focus probe: OnApplicationFocus(false) at=12.009
+12.026 room=8 click pause-resume at=(512.00, 369.50)
+12.060 room=8 image=005-room8-pause-resume.png
+12.176 room=8 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.58, 0.04, -24.02) hp=100 shots=0 enemy=
+15.176 room=8 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.58, 0.04, -4.60) hp=100 shots=0 enemy=
+18.192 room=8 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.58, 0.04, 14.93) hp=100 shots=0 enemy=
+21.209 room=8 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.59, 0.04, 34.46) hp=100 shots=0 enemy=
+24.209 room=8 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.59, 0.04, 57.26) hp=100 shots=0 enemy=
+27.226 room=8 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.60, 0.04, 80.70) hp=100 shots=0 enemy=
+30.226 room=8 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.60, 0.04, 104.02) hp=100 shots=0 enemy=
+30.709 room=8 F interact.rift.enter door=0 hp=100 power=277 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+30.751 room=8 image=006-room8-door-0.png
+31.772 room=9 enter #9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=239 seed=53D1DD9D416EE84A layout=pastoral.td2d.start.yard view=TopDown2D hp=100 power=277 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+31.820 room=9 image=007-room9-entry.png
+31.860 room=9 moved (-55.00, 0.00, 0.00) -> (-54.64, 0.00, 0.00)
+33.226 room=9 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-47.56, 0.00, 0.00) hp=100 shots=0 enemy=
+36.242 room=9 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-31.84, 0.00, 0.00) hp=100 shots=0 enemy=
+39.243 room=9 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-16.30, 0.00, 0.00) hp=100 shots=0 enemy=
+42.259 room=9 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.01, 0.00, 0.00) hp=100 shots=0 enemy=
+45.259 room=9 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(19.41, 0.00, 0.00) hp=100 shots=0 enemy=
+48.276 room=9 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(38.94, 0.00, 0.00) hp=100 shots=0 enemy=
+51.292 room=9 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(58.47, 0.00, 0.00) hp=100 shots=0 enemy=
+52.343 room=9 F interact.rift.enter door=0 hp=100 power=277 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+52.382 room=9 image=008-room9-door-0.png
+53.628 room=10 enter #10/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Mod power=277 seed=0D3E56B23C506979 [Combat budget=15 cost=20 hp×0.75 dmg×0.875 | enemy.ink_shadow | enemy.chaser] layout=ink.ots.combat.bay view=OverTheShoulder hp=100 power=277 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+53.628 room=10 preview wave=0
+53.670 room=10 image=009-room10-preview-0.png
+53.676 room=10 moved (0.00, 0.00, -60.00) -> (0.00, 0.04, -59.73)
+54.200 room=10 spawn wave=0 id=enemy.ink_shadow pack=-1 elite=False affixes= hp=52.5 damageScale=0.875 at=(-7.76, 0.00, -26.90)
+54.239 room=10 image=010-room10-spawn-0.png
+54.247 room=10 skill weapon.rifle
+54.293 room=10 flow=RoomWaves focus=True input=Gameplay click=pause-resume wave=0 alive=1 pos=(0.21, 0.77, -59.61) hp=100 shots=0 enemy=enemy.ink_shadow
+54.910 room=10 first shot
+55.196 room=10 dealt=30 action=WeaponSkill target=enemy.ink_shadow#1 remaining=22.5
+55.237 room=10 image=011-room10-hit.png
+55.393 room=10 dealt=6.6 action=Normal target=enemy.ink_shadow#1 remaining=15.9
+55.526 room=10 dealt=8.639999 action=Normal target=enemy.ink_shadow#1 remaining=7.26
+55.643 room=10 dealt=7.26 action=Normal target=enemy.ink_shadow#1 remaining=0
+55.645 room=10 preview wave=1
+55.682 room=10 image=012-room10-preview-1.png
+56.460 room=10 spawn wave=1 id=enemy.chaser pack=-1 elite=False affixes= hp=45 damageScale=0.875 at=(9.83, 0.00, -27.45)
+56.505 room=10 image=013-room10-spawn-1.png
+56.992 room=10 dealt=8.4 action=Normal target=enemy.chaser#2 remaining=36.6
+57.126 room=10 dealt=8.4 action=Normal target=enemy.chaser#2 remaining=28.2
+57.243 room=10 dealt=10.08 action=Normal target=enemy.chaser#2 remaining=18.12
+57.309 room=10 flow=RoomWaves focus=True input=Gameplay click=pause-resume wave=1 alive=1 pos=(0.88, 0.04, -55.87) hp=100 shots=12 enemy=enemy.chaser
+57.359 room=10 dealt=10.08 action=Normal target=enemy.chaser#2 remaining=8.039999
+57.476 room=10 dealt=8.039999 action=Normal target=enemy.chaser#2 remaining=0
+57.513 room=10 clear hp=100 shots=14 power=277 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+57.552 room=10 image=014-room10-clear.png
+60.309 room=10 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(0.64, 0.04, -37.24) hp=100 shots=14 enemy=enemy.chaser
+63.326 room=10 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(0.25, 0.04, -17.71) hp=100 shots=14 enemy=enemy.chaser
+66.326 room=10 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.14, 0.04, 1.70) hp=100 shots=14 enemy=enemy.chaser
+69.326 room=10 flow=DoorChoice focus=True input=Gameplay click=pause-resume wave= alive=0 pos=(-0.52, 0.04, 21.12) hp=100 shots=14 enemy=enemy.chaser
+69.609 room=10 F interact.reward.claim door=-1 hp=100 power=277 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+69.645 room=10 image=015-room10-spot.png
+69.648 room=10 click loot-pick-0 at=(200.50, 97.00)
+69.680 room=10 image=016-room10-loot-pick-0.png
+69.742 room=10 taken=0 skip=False heal=False loot-pick-0 power=292 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+72.343 room=10 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-11.29, 0.04, 35.95) hp=100 shots=14 enemy=enemy.chaser
+75.360 room=10 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-23.05, 0.04, 51.54) hp=100 shots=14 enemy=enemy.chaser
+78.376 room=10 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-34.81, 0.04, 67.12) hp=100 shots=14 enemy=enemy.chaser
+79.459 room=10 F interact.rift.enter door=0 hp=100 power=292 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+79.497 room=10 image=017-room10-door-0.png
+80.520 room=11 enter #11/0 L2 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=None power=277 seed=DC6DB1B8E563EB1E [Combat budget=105.6757 cost=101 hp×1.046294 dmg×1.023147 | enemy.chaser, enemy.chaser, enemy.shooter, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.chaser, enemy.charger, enemy.charger] layout=pastoral.ots.combat.orchard view=OverTheShoulder hp=100 power=292 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+80.520 room=11 preview wave=0
+80.560 room=11 image=018-room11-preview-0.png
+80.609 room=11 moved (0.00, 0.00, -55.00) -> (0.00, 0.04, -54.63)
+81.293 room=11 spawn wave=0 id=enemy.chaser pack=-1 elite=False affixes= hp=62.77763 damageScale=1.02314687 at=(-4.17, 0.00, -33.62)
+81.293 room=11 spawn wave=0 id=enemy.chaser pack=-1 elite=False affixes= hp=62.77763 damageScale=1.02314687 at=(3.32, 0.00, -33.97)
+81.293 room=11 spawn wave=0 id=enemy.shooter pack=-1 elite=False affixes= hp=41.8517532 damageScale=1.02314687 at=(8.87, 0.00, -28.92)
+81.293 room=11 spawn wave=0 id=enemy.shooter pack=-1 elite=False affixes= hp=41.8517532 damageScale=1.02314687 at=(-17.72, 0.00, -28.91)
+81.332 room=11 image=019-room11-spawn-0.png
+81.332 room=11 skill weapon.rifle
+81.393 room=11 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=0 alive=4 pos=(0.19, 0.77, -54.46) hp=100 shots=0 enemy=enemy.chaser
+81.993 room=11 first shot
+82.093 room=11 dealt=30 action=WeaponSkill target=enemy.chaser#4 remaining=32.77763
+82.132 room=11 image=020-room11-hit.png
+82.309 room=11 dealt=6 action=Normal target=enemy.chaser#4 remaining=26.77763
+82.426 room=11 dealt=6 action=Normal target=enemy.chaser#4 remaining=20.77763
+84.242 room=11 dealt=6 action=Normal target=enemy.chaser#4 remaining=14.77763
+84.359 room=11 dealt=7.2 action=Normal target=enemy.chaser#4 remaining=7.57763
+84.393 room=11 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=0 alive=4 pos=(0.65, 0.04, -51.52) hp=100 shots=4 enemy=enemy.chaser
+84.476 room=11 dealt=7.2 action=Normal target=enemy.chaser#4 remaining=0.3776302
+84.593 room=11 dealt=0.3776302 action=Normal target=enemy.chaser#4 remaining=0
+84.693 room=11 dealt=6 action=Normal target=enemy.chaser#3 remaining=56.77763
+84.826 room=11 dealt=6 action=Normal target=enemy.chaser#3 remaining=50.77763
+84.976 room=11 dealt=6 action=Normal target=enemy.chaser#3 remaining=44.77763
+85.109 room=11 dealt=6 action=Normal target=enemy.chaser#3 remaining=38.77763
+85.259 room=11 dealt=6 action=Normal target=enemy.chaser#3 remaining=32.77763
+85.393 room=11 dealt=7.2 action=Normal target=enemy.chaser#3 remaining=25.57763
+85.526 room=11 dealt=7.2 action=Normal target=enemy.chaser#3 remaining=18.37763
+85.659 room=11 dealt=7.2 action=Normal target=enemy.chaser#3 remaining=11.17763
+85.792 room=11 dealt=7.2 action=Normal target=enemy.chaser#3 remaining=3.977629
+85.926 room=11 dealt=3.977629 action=Normal target=enemy.chaser#3 remaining=0
+86.226 room=11 dealt=6 action=Normal target=enemy.shooter#5 remaining=35.85175
+86.359 room=11 dealt=7.2 action=Normal target=enemy.shooter#5 remaining=28.65175
+86.493 room=11 dealt=7.2 action=Normal target=enemy.shooter#5 remaining=21.45175
+87.409 room=11 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=0 alive=2 pos=(1.85, 0.04, -53.05) hp=100 shots=19 enemy=enemy.shooter
+88.442 room=11 skill weapon.rifle
+88.509 room=11 dealt=7.2 action=Normal target=enemy.shooter#5 remaining=14.25175
+89.059 room=11 dealt=14.25175 action=WeaponSkill target=enemy.shooter#5 remaining=0
+89.309 room=11 dealt=6 action=Normal target=enemy.shooter#6 remaining=35.85175
+89.443 room=11 dealt=6 action=Normal target=enemy.shooter#6 remaining=29.85175
+89.576 room=11 dealt=7.2 action=Normal target=enemy.shooter#6 remaining=22.65175
+89.709 room=11 dealt=7.2 action=Normal target=enemy.shooter#6 remaining=15.45175
+89.842 room=11 dealt=7.2 action=Normal target=enemy.shooter#6 remaining=8.251753
+89.976 room=11 dealt=7.2 action=Normal target=enemy.shooter#6 remaining=1.051753
+90.109 room=11 dealt=1.051753 action=Normal target=enemy.shooter#6 remaining=0
+90.110 room=11 preview wave=1
+90.152 room=11 image=021-room11-preview-1.png
+90.410 room=11 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=1 alive=0 pos=(1.85, 0.04, -53.05) hp=100 shots=28 enemy=enemy.shooter
+90.910 room=11 spawn wave=1 id=enemy.fluff pack=0 elite=False affixes= hp=12.5555267 damageScale=1.02314687 at=(-4.17, 0.00, -33.62)
+90.911 room=11 spawn wave=1 id=enemy.fluff pack=0 elite=False affixes= hp=12.5555267 damageScale=1.02314687 at=(-2.87, 0.00, -33.62)
+90.911 room=11 spawn wave=1 id=enemy.fluff pack=0 elite=False affixes= hp=12.5555267 damageScale=1.02314687 at=(-5.47, 0.00, -33.62)
+90.911 room=11 spawn wave=1 id=enemy.fluff pack=0 elite=False affixes= hp=12.5555267 damageScale=1.02314687 at=(-4.17, 0.00, -32.32)
+90.912 room=11 spawn wave=1 id=enemy.fluff pack=0 elite=False affixes= hp=12.5555267 damageScale=1.02314687 at=(-4.17, 0.00, -34.92)
+90.950 room=11 image=022-room11-spawn-1.png
+91.276 room=11 dealt=6 action=Normal target=enemy.fluff#11 remaining=6.555527
+91.393 room=11 dealt=6 action=Normal target=enemy.fluff#11 remaining=0.5555267
+91.509 room=11 dealt=0.5555267 action=Normal target=enemy.fluff#11 remaining=0
+91.859 room=11 dealt=6 action=Normal target=enemy.fluff#8 remaining=6.555527
+91.978 room=11 dealt=6.555527 action=Normal target=enemy.fluff#8 remaining=0
+92.130 room=11 dealt=6 action=Normal target=enemy.fluff#7 remaining=6.555527
+93.426 room=11 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=1 alive=3 pos=(0.86, 0.04, -50.21) hp=100 shots=36 enemy=enemy.fluff
+93.959 room=11 dealt=6 action=Normal target=enemy.fluff#9 remaining=6.555527
+94.076 room=11 dealt=6.555527 action=Normal target=enemy.fluff#9 remaining=0
+94.243 room=11 dealt=6 action=Normal target=enemy.fluff#7 remaining=0.5555267
+94.376 room=11 dealt=0.5555267 action=Normal target=enemy.fluff#7 remaining=0
+94.526 room=11 dealt=6 action=Normal target=enemy.fluff#10 remaining=6.555527
+94.659 room=11 dealt=6 action=Normal target=enemy.fluff#10 remaining=0.5555267
+94.792 room=11 dealt=0.5555267 action=Normal target=enemy.fluff#10 remaining=0
+94.793 room=11 preview wave=2
+94.833 room=11 image=023-room11-preview-2.png
+95.593 room=11 spawn wave=2 id=enemy.chaser pack=-1 elite=False affixes= hp=62.77763 damageScale=1.02314687 at=(3.32, 0.00, -33.97)
+95.593 room=11 spawn wave=2 id=enemy.charger pack=-1 elite=False affixes= hp=94.16645 damageScale=1.02314687 at=(8.87, 0.00, -28.92)
+95.593 room=11 spawn wave=2 id=enemy.charger pack=-1 elite=False affixes= hp=94.16645 damageScale=1.02314687 at=(-17.72, 0.00, -28.91)
+95.639 room=11 image=024-room11-spawn-2.png
+95.642 room=11 skill weapon.rifle
+96.259 room=11 dealt=30 action=WeaponSkill target=enemy.chaser#12 remaining=32.77763
+96.443 room=11 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=2 alive=3 pos=(1.68, 0.04, -49.58) hp=100 shots=45 enemy=enemy.chaser
+96.509 room=11 dealt=7.2 action=Normal target=enemy.chaser#12 remaining=25.57763
+96.643 room=11 dealt=7.2 action=Normal target=enemy.chaser#12 remaining=18.37763
+96.759 room=11 dealt=10.8 action=Normal target=enemy.chaser#12 remaining=7.577629
+96.893 room=11 dealt=7.2 action=Normal target=enemy.chaser#12 remaining=0.3776293
+97.010 room=11 dealt=0.3776293 action=Normal target=enemy.chaser#12 remaining=0
+97.326 room=11 dealt=6 action=Normal target=enemy.charger#13 remaining=88.16645
+97.443 room=11 dealt=6 action=Normal target=enemy.charger#13 remaining=82.16645
+97.576 room=11 dealt=6 action=Normal target=enemy.charger#13 remaining=76.16645
+97.693 room=11 dealt=6 action=Normal target=enemy.charger#13 remaining=70.16645
+99.443 room=11 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=2 alive=2 pos=(2.35, 0.04, -46.76) hp=100 shots=53 enemy=enemy.charger
+99.576 room=11 dealt=6 action=Normal target=enemy.charger#13 remaining=64.16645
+99.676 room=11 dealt=6 action=Normal target=enemy.charger#13 remaining=58.16645
+99.809 room=11 dealt=7.2 action=Normal target=enemy.charger#13 remaining=50.96645
+99.942 room=11 dealt=10.8 action=Normal target=enemy.charger#13 remaining=40.16645
+100.076 room=11 dealt=7.2 action=Normal target=enemy.charger#13 remaining=32.96645
+100.226 room=11 dealt=7.2 action=Normal target=enemy.charger#13 remaining=25.76645
+100.359 room=11 dealt=7.2 action=Normal target=enemy.charger#13 remaining=18.56645
+100.492 room=11 dealt=7.2 action=Normal target=enemy.charger#13 remaining=11.36645
+100.626 room=11 dealt=7.2 action=Normal target=enemy.charger#13 remaining=4.166449
+100.759 room=11 dealt=4.166449 action=Normal target=enemy.charger#13 remaining=0
+100.942 room=11 dealt=6 action=Normal target=enemy.charger#14 remaining=88.16645
+101.059 room=11 dealt=7.2 action=Normal target=enemy.charger#14 remaining=80.96645
+101.159 room=11 dealt=7.2 action=Normal target=enemy.charger#14 remaining=73.76646
+101.293 room=11 dealt=7.2 action=Normal target=enemy.charger#14 remaining=66.56646
+101.426 room=11 dealt=7.2 action=Normal target=enemy.charger#14 remaining=59.36646
+101.559 room=11 dealt=7.2 action=Normal target=enemy.charger#14 remaining=52.16646
+101.692 room=11 dealt=7.2 action=Normal target=enemy.charger#14 remaining=44.96646
+102.443 room=11 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=2 alive=1 pos=(2.40, 0.04, -48.52) hp=100 shots=70 enemy=enemy.charger
+102.709 room=11 skill weapon.rifle
+103.126 room=11 dealt=36 action=WeaponSkill target=enemy.charger#14 remaining=8.966457
+103.709 room=11 dealt=7.2 action=Normal target=enemy.charger#14 remaining=1.766458
+103.842 room=11 dealt=1.766458 action=Normal target=enemy.charger#14 remaining=0
+105.444 room=11 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-6.79, 0.04, -41.78) hp=100 shots=72 enemy=enemy.charger
+108.459 room=11 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-24.40, 0.04, -28.86) hp=100 shots=72 enemy=enemy.charger
+111.476 room=11 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-41.79, 0.04, -16.44) hp=100 shots=72 enemy=enemy.charger
+114.493 room=11 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-60.06, 0.04, -3.49) hp=100 shots=72 enemy=enemy.charger
+117.510 room=11 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-78.09, 0.04, 10.20) hp=100 shots=72 enemy=enemy.charger
+119.376 room=11 F interact.rift.enter door=0 hp=100 power=292 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+119.414 room=11 image=025-room11-door-0.png
+120.446 room=12 enter #12/0 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Relic power=292 seed=DD236F7D14A3C88A [Combat budget=36.16 cost=32 hp×1.13 dmg×1.065 | enemy.ink_shadow | enemy.shooter, enemy.chaser] layout=ink.fp.combat.gallery view=FirstPerson hp=100 power=292 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+120.446 room=12 preview wave=0
+120.485 room=12 image=026-room12-preview-0.png
+120.526 room=12 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=0 alive=0 pos=(0.00, 0.04, -79.62) hp=100 shots=0 enemy=
+120.526 room=12 moved (0.00, 0.00, -80.00) -> (0.00, 0.04, -79.62)
+121.226 room=12 spawn wave=0 id=enemy.ink_shadow pack=-1 elite=False affixes= hp=79.1 damageScale=1.065 at=(-4.17, 0.00, -44.87)
+121.262 room=12 image=027-room12-spawn-0.png
+121.263 room=12 skill weapon.rifle
+121.926 room=12 first shot
+122.226 room=12 dealt=30 action=WeaponSkill target=enemy.ink_shadow#15 remaining=49.1
+122.270 room=12 image=028-room12-hit.png
+122.543 room=12 dealt=6.6 action=Normal target=enemy.ink_shadow#15 remaining=42.5
+122.676 room=12 dealt=8.639999 action=Normal target=enemy.ink_shadow#15 remaining=33.86
+122.793 room=12 dealt=9.36 action=Normal target=enemy.ink_shadow#15 remaining=24.5
+122.926 room=12 dealt=10.08 action=Normal target=enemy.ink_shadow#15 remaining=14.42
+123.043 room=12 dealt=10.08 action=Normal target=enemy.ink_shadow#15 remaining=4.34
+123.159 room=12 dealt=4.34 action=Normal target=enemy.ink_shadow#15 remaining=0
+123.160 room=12 preview wave=1
+123.196 room=12 image=029-room12-preview-1.png
+123.543 room=12 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=1 alive=0 pos=(-0.53, 0.04, -75.03) hp=100 shots=10 enemy=enemy.ink_shadow
+123.959 room=12 spawn wave=1 id=enemy.shooter pack=-1 elite=False affixes= hp=45.2 damageScale=1.065 at=(3.32, 0.00, -45.22)
+123.959 room=12 spawn wave=1 id=enemy.chaser pack=-1 elite=False affixes= hp=67.8 damageScale=1.065 at=(9.83, 0.00, -47.45)
+123.996 room=12 image=030-room12-spawn-1.png
+124.476 room=12 dealt=12.6 action=Normal target=enemy.chaser#17 remaining=55.2
+124.593 room=12 dealt=8.4 action=Normal target=enemy.chaser#17 remaining=46.8
+124.726 room=12 dealt=8.4 action=Normal target=enemy.chaser#17 remaining=38.4
+124.843 room=12 dealt=12.6 action=Normal target=enemy.chaser#17 remaining=25.8
+124.959 room=12 dealt=8.4 action=Normal target=enemy.chaser#17 remaining=17.4
+126.559 room=12 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=1 alive=2 pos=(2.48, 0.04, -68.61) hp=100 shots=15 enemy=enemy.chaser
+126.743 room=12 dealt=11.7 action=Normal target=enemy.chaser#17 remaining=5.700002
+126.860 room=12 dealt=5.700002 action=Normal target=enemy.chaser#17 remaining=0
+127.193 room=12 dealt=8.4 action=Normal target=enemy.shooter#16 remaining=36.8
+127.326 room=12 dealt=10.08 action=Normal target=enemy.shooter#16 remaining=26.72
+127.443 room=12 dealt=10.08 action=Normal target=enemy.shooter#16 remaining=16.64
+127.576 room=12 dealt=10.08 action=Normal target=enemy.shooter#16 remaining=6.560003
+127.693 room=12 dealt=6.560003 action=Normal target=enemy.shooter#16 remaining=0
+127.727 room=12 clear hp=100 shots=24 power=292 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+127.765 room=12 image=031-room12-clear.png
+129.559 room=12 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(2.20, 0.04, -54.77) hp=100 shots=24 enemy=enemy.shooter
+132.560 room=12 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(1.69, 0.04, -35.34) hp=100 shots=24 enemy=enemy.shooter
+135.576 room=12 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(1.19, 0.04, -15.80) hp=100 shots=24 enemy=enemy.shooter
+138.593 room=12 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(0.68, 0.04, 3.75) hp=100 shots=24 enemy=enemy.shooter
+141.593 room=12 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(0.18, 0.04, 23.18) hp=100 shots=24 enemy=enemy.shooter
+142.310 room=12 F interact.reward.claim door=-1 hp=100 power=292 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+142.346 room=12 image=032-room12-spot.png
+142.348 room=12 click loot-pick-0 at=(200.50, 97.00)
+142.376 room=12 image=033-room12-loot-pick-0.png
+142.442 room=12 taken=0 skip=False heal=False loot-pick-0 power=307 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+144.610 room=12 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-7.14, 0.04, 40.05) hp=100 shots=24 enemy=enemy.shooter
+147.626 room=12 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-15.10, 0.04, 56.93) hp=100 shots=24 enemy=enemy.shooter
+150.643 room=12 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-26.34, 0.04, 72.15) hp=100 shots=24 enemy=enemy.shooter
+153.643 room=12 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-36.31, 0.04, 88.84) hp=100 shots=24 enemy=enemy.shooter
+154.443 room=12 F interact.rift.enter door=0 hp=100 power=307 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+154.477 room=12 image=034-room12-door-0.png
+155.516 room=13 enter #13/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bridge reward=Mod power=292 seed=85E0C65DC2878AAB [Combat budget=51.54461 cost=48 hp×1.073846 dmg×1.036923 | enemy.shooter, enemy.chaser | enemy.charger, enemy.chaser] layout=ink.ots.combat.bridge view=OverTheShoulder hp=100 power=307 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+155.516 room=13 preview wave=0
+155.552 room=13 image=035-room13-preview-0.png
+155.593 room=13 moved (-52.50, 1.00, 0.00) -> (-52.12, 1.04, 0.00)
+156.293 room=13 spawn wave=0 id=enemy.shooter pack=-1 elite=False affixes= hp=42.9538422 damageScale=1.036923 at=(-29.13, 0.00, 5.48)
+156.293 room=13 spawn wave=0 id=enemy.chaser pack=-1 elite=False affixes= hp=64.43076 damageScale=1.036923 at=(-19.40, 0.00, 7.76)
+156.332 room=13 image=036-room13-spawn-0.png
+156.342 room=13 skill weapon.rifle
+156.643 room=13 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=0 alive=2 pos=(-51.19, 1.04, 0.18) hp=100 shots=0 enemy=enemy.shooter
+157.009 room=13 first shot
+157.093 room=13 dealt=30 action=WeaponSkill target=enemy.shooter#18 remaining=12.95384
+157.131 room=13 image=037-room13-hit.png
+157.259 room=13 dealt=33 action=WeaponSkill target=enemy.chaser#19 remaining=31.43076
+157.326 room=13 dealt=8.639999 action=Normal target=enemy.shooter#18 remaining=4.313843
+157.443 room=13 dealt=4.313843 action=Normal target=enemy.shooter#18 remaining=0
+157.726 room=13 dealt=10.08 action=Normal target=enemy.chaser#19 remaining=21.35076
+157.843 room=13 dealt=10.08 action=Normal target=enemy.chaser#19 remaining=11.27076
+157.959 room=13 dealt=10.08 action=Normal target=enemy.chaser#19 remaining=1.190763
+158.076 room=13 dealt=1.190763 action=Normal target=enemy.chaser#19 remaining=0
+158.076 room=13 preview wave=1
+158.112 room=13 image=038-room13-preview-1.png
+158.876 room=13 spawn wave=1 id=enemy.charger pack=-1 elite=False affixes= hp=96.64615 damageScale=1.036923 at=(-19.40, 0.00, 7.76)
+158.876 room=13 spawn wave=1 id=enemy.chaser pack=-1 elite=False affixes= hp=64.43076 damageScale=1.036923 at=(-29.52, 0.00, -6.94)
+158.912 room=13 image=039-room13-spawn-1.png
+159.643 room=13 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=1 alive=2 pos=(-46.74, 1.04, -0.26) hp=100 shots=8 enemy=enemy.chaser
+160.143 room=13 dealt=7.2 action=Normal target=enemy.chaser#21 remaining=57.23076
+160.276 room=13 dealt=7.8 action=Normal target=enemy.chaser#21 remaining=49.43076
+160.392 room=13 dealt=8.4 action=Normal target=enemy.chaser#21 remaining=41.03076
+160.509 room=13 dealt=8.4 action=Normal target=enemy.chaser#21 remaining=32.63076
+160.643 room=13 dealt=8.4 action=Normal target=enemy.chaser#21 remaining=24.23076
+160.759 room=13 dealt=8.4 action=Normal target=enemy.chaser#21 remaining=15.83076
+160.893 room=13 dealt=8.4 action=Normal target=enemy.chaser#21 remaining=7.430761
+161.026 room=13 dealt=7.430761 action=Normal target=enemy.chaser#21 remaining=0
+161.443 room=13 dealt=8.4 action=Normal target=enemy.charger#20 remaining=88.24615
+161.576 room=13 dealt=8.4 action=Normal target=enemy.charger#20 remaining=79.84615
+161.693 room=13 dealt=8.4 action=Normal target=enemy.charger#20 remaining=71.44614
+161.809 room=13 dealt=8.4 action=Normal target=enemy.charger#20 remaining=63.04614
+161.926 room=13 dealt=10.08 action=Normal target=enemy.charger#20 remaining=52.96614
+162.043 room=13 dealt=10.08 action=Normal target=enemy.charger#20 remaining=42.88614
+162.176 room=13 dealt=10.08 action=Normal target=enemy.charger#20 remaining=32.80614
+162.292 room=13 dealt=10.08 action=Normal target=enemy.charger#20 remaining=22.72614
+162.659 room=13 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=1 alive=1 pos=(-42.32, 1.00, 0.15) hp=100 shots=25 enemy=enemy.charger
+163.409 room=13 skill weapon.rifle
+163.893 room=13 dealt=22.72614 action=WeaponSkill target=enemy.charger#20 remaining=0
+163.933 room=13 clear hp=100 shots=25 power=307 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+163.972 room=13 image=040-room13-clear.png
+165.659 room=13 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-34.62, 0.04, -5.75) hp=100 shots=25 enemy=enemy.charger
+168.676 room=13 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-18.76, 0.04, -16.55) hp=100 shots=25 enemy=enemy.charger
+171.693 room=13 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(-0.52, 0.04, -17.91) hp=100 shots=25 enemy=enemy.charger
+174.709 room=13 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(17.66, 0.04, -14.90) hp=100 shots=25 enemy=enemy.charger
+177.709 room=13 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(35.61, 0.04, -7.43) hp=100 shots=25 enemy=enemy.charger
+180.593 room=13 F interact.reward.claim door=-1 hp=100 power=307 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+180.631 room=13 image=041-room13-spot.png
+180.634 room=13 click loot-pick-0 at=(200.50, 97.00)
+180.661 room=13 image=042-room13-loot-pick-0.png
+180.732 room=13 flow=DoorChoice focus=True input=Ui click=loot-pick-0 wave= alive=0 pos=(52.99, 0.04, -0.19) hp=100 shots=25 enemy=enemy.charger
+180.926 room=13 click loot-place-0 at=(739.00, 493.00)
+180.949 room=13 image=043-room13-loot-place-0.png
+181.014 room=13 taken=0 skip=False heal=False loot-place-0 w1:0 power=329 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+183.743 room=13 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(65.80, 0.04, 12.26) hp=100 shots=25 enemy=enemy.charger
+186.759 room=13 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(79.79, 0.04, 25.89) hp=100 shots=25 enemy=enemy.charger
+188.543 room=13 F interact.rift.enter door=0 hp=100 power=329 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+188.583 room=13 image=044-room13-door-0.png
+189.612 room=14 enter #14/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Boon power=307 seed=C3E05E1276519754 [Combat budget=33.85143 cost=32 hp×1.057857 dmg×1.028929 | enemy.ink_shadow | enemy.shooter | enemy.chaser] layout=ink.ots.combat.bay view=OverTheShoulder hp=100 power=329 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+189.612 room=14 preview wave=0
+189.648 room=14 image=045-room14-preview-0.png
+189.693 room=14 moved (0.00, 0.00, -60.00) -> (0.00, 0.04, -59.62)
+189.759 room=14 flow=RoomWaves focus=True input=Gameplay click=loot-place-0 wave=0 alive=0 pos=(0.00, 0.04, -59.39) hp=100 shots=0 enemy=
+190.394 room=14 spawn wave=0 id=enemy.ink_shadow pack=-1 elite=False affixes= hp=74.05 damageScale=1.02892852 at=(-7.76, 0.00, -26.90)
+190.432 room=14 image=046-room14-spawn-0.png
+190.443 room=14 skill weapon.rifle
+191.109 room=14 first shot
+191.376 room=14 dealt=30 action=WeaponSkill target=enemy.ink_shadow#22 remaining=44.05
+191.413 room=14 image=047-room14-hit.png
+191.576 room=14 dealt=7.92 action=Normal target=enemy.ink_shadow#22 remaining=36.13
+191.709 room=14 dealt=12.96 action=Normal target=enemy.ink_shadow#22 remaining=23.17001
+191.826 room=14 dealt=9.36 action=Normal target=enemy.ink_shadow#22 remaining=13.81001
+191.960 room=14 dealt=10.08 action=Normal target=enemy.ink_shadow#22 remaining=3.730006
+192.076 room=14 dealt=3.730006 action=Normal target=enemy.ink_shadow#22 remaining=0
+192.077 room=14 preview wave=1
+192.113 room=14 image=048-room14-preview-1.png
+192.776 room=14 flow=RoomWaves focus=True input=Gameplay click=loot-place-0 wave=1 alive=0 pos=(-0.96, 0.04, -55.67) hp=100 shots=8 enemy=enemy.ink_shadow
+192.893 room=14 spawn wave=1 id=enemy.shooter pack=-1 elite=False affixes= hp=42.3142853 damageScale=1.02892852 at=(9.83, 0.00, -27.45)
+192.934 room=14 image=049-room14-spawn-1.png
+193.426 room=14 dealt=8.4 action=Normal target=enemy.shooter#23 remaining=33.91428
+193.543 room=14 dealt=10.08 action=Normal target=enemy.shooter#23 remaining=23.83428
+193.676 room=14 dealt=10.08 action=Normal target=enemy.shooter#23 remaining=13.75428
+193.793 room=14 dealt=10.08 action=Normal target=enemy.shooter#23 remaining=3.674284
+193.909 room=14 dealt=3.674284 action=Normal target=enemy.shooter#23 remaining=0
+193.910 room=14 preview wave=2
+193.952 room=14 image=050-room14-preview-2.png
+194.710 room=14 spawn wave=2 id=enemy.chaser pack=-1 elite=False affixes= hp=63.4714279 damageScale=1.02892852 at=(-9.50, 0.00, -22.53)
+194.747 room=14 image=051-room14-spawn-2.png
+195.776 room=14 flow=RoomWaves focus=True input=Gameplay click=loot-place-0 wave=2 alive=1 pos=(-0.71, 0.04, -51.01) hp=100 shots=17 enemy=enemy.chaser
+197.059 room=14 dealt=6 action=Normal target=enemy.chaser#24 remaining=57.47143
+197.176 room=14 dealt=6.6 action=Normal target=enemy.chaser#24 remaining=50.87143
+197.293 room=14 dealt=7.2 action=Normal target=enemy.chaser#24 remaining=43.67143
+197.409 room=14 dealt=7.8 action=Normal target=enemy.chaser#24 remaining=35.87143
+197.543 room=14 dealt=10.08 action=Normal target=enemy.chaser#24 remaining=25.79143
+197.609 room=14 skill weapon.rifle
+197.659 room=14 dealt=10.08 action=Normal target=enemy.chaser#24 remaining=15.71143
+198.159 room=14 dealt=15.71143 action=WeaponSkill target=enemy.chaser#24 remaining=0
+198.199 room=14 clear hp=100 shots=23 power=329 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+198.239 room=14 image=052-room14-clear.png
+198.776 room=14 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(-1.40, 0.16, -43.36) hp=100 shots=23 enemy=enemy.chaser
+201.776 room=14 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(-1.17, 0.04, -23.92) hp=100 shots=23 enemy=enemy.chaser
+204.793 room=14 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(-0.94, 0.04, -4.38) hp=100 shots=23 enemy=enemy.chaser
+207.809 room=14 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(-0.71, 0.04, 15.17) hp=100 shots=23 enemy=enemy.chaser
+209.010 room=14 F interact.reward.claim door=-1 hp=100 power=329 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1 skills=
+209.046 room=14 image=053-room14-spot.png
+209.049 room=14 click loot-pick-0 at=(200.50, 97.00)
+209.075 room=14 image=054-room14-loot-pick-0.png
+209.147 room=14 taken=0 skip=False heal=False loot-pick-0 power=341 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+210.809 room=14 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(6.11, 0.04, 31.89) hp=100 shots=23 enemy=enemy.chaser
+213.826 room=14 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(18.36, 0.04, 46.47) hp=100 shots=23 enemy=enemy.chaser
+216.843 room=14 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(29.90, 0.04, 62.23) hp=100 shots=23 enemy=enemy.chaser
+219.093 room=14 F interact.rift.enter door=1 hp=100 power=341 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+219.130 room=14 image=055-room14-door-1.png
+219.859 room=15 flow=RoomTransition focus=True input=Ui click=loot-pick-0 wave= alive=0 pos=(0.00, 0.00, -80.00) hp=100 shots=23 enemy=enemy.chaser
+220.166 room=15 enter #15/1 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Mod power=329 seed=34E977F162271055 [Combat budget=50.784 cost=48 hp×1.058 dmg×1.029 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser] layout=ink.fp.combat.gallery view=FirstPerson hp=100 power=341 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+220.166 room=15 preview wave=0
+220.203 room=15 image=056-room15-preview-0.png
+220.243 room=15 moved (0.00, 0.00, -80.00) -> (0.00, 0.04, -79.62)
+220.943 room=15 spawn wave=0 id=enemy.ink_shadow pack=-1 elite=False affixes= hp=74.06 damageScale=1.029 at=(-4.17, 0.00, -44.87)
+220.979 room=15 image=057-room15-spawn-0.png
+220.980 room=15 skill weapon.rifle
+221.643 room=15 first shot
+221.943 room=15 dealt=30 action=WeaponSkill target=enemy.ink_shadow#25 remaining=44.06
+221.982 room=15 image=058-room15-hit.png
+222.260 room=15 dealt=6.6 action=Normal target=enemy.ink_shadow#25 remaining=37.46
+222.393 room=15 dealt=8.639999 action=Normal target=enemy.ink_shadow#25 remaining=28.82
+222.510 room=15 dealt=9.36 action=Normal target=enemy.ink_shadow#25 remaining=19.46
+222.643 room=15 dealt=10.08 action=Normal target=enemy.ink_shadow#25 remaining=9.379999
+222.759 room=15 dealt=9.379999 action=Normal target=enemy.ink_shadow#25 remaining=0
+222.760 room=15 preview wave=1
+222.797 room=15 image=059-room15-preview-1.png
+222.859 room=15 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=1 alive=0 pos=(-0.49, 0.04, -75.33) hp=100 shots=9 enemy=enemy.ink_shadow
+223.560 room=15 spawn wave=1 id=enemy.shooter pack=-1 elite=False affixes= hp=42.32 damageScale=1.029 at=(3.32, 0.00, -45.22)
+223.560 room=15 spawn wave=1 id=enemy.charger pack=-1 elite=False affixes= hp=95.21999 damageScale=1.029 at=(9.83, 0.00, -47.45)
+223.560 room=15 spawn wave=1 id=enemy.chaser pack=-1 elite=False affixes= hp=63.48 damageScale=1.029 at=(4.16, 0.00, -53.72)
+223.596 room=15 image=060-room15-spawn-1.png
+223.960 room=15 dealt=8.4 action=Normal target=enemy.chaser#28 remaining=55.08
+224.076 room=15 dealt=10.08 action=Normal target=enemy.chaser#28 remaining=45
+225.876 room=15 flow=RoomWaves focus=True input=Gameplay click=loot-pick-0 wave=1 alive=3 pos=(0.91, 0.04, -71.52) hp=100 shots=12 enemy=enemy.chaser
+225.909 room=15 dealt=9.36 action=Normal target=enemy.chaser#28 remaining=35.64
+226.026 room=15 dealt=10.08 action=Normal target=enemy.chaser#28 remaining=25.56
+226.143 room=15 dealt=10.08 action=Normal target=enemy.chaser#28 remaining=15.48
+226.276 room=15 dealt=10.08 action=Normal target=enemy.chaser#28 remaining=5.4
+226.393 room=15 dealt=5.4 action=Normal target=enemy.chaser#28 remaining=0
+226.676 room=15 dealt=12.6 action=Normal target=enemy.charger#27 remaining=82.62
+226.793 room=15 dealt=8.4 action=Normal target=enemy.charger#27 remaining=74.21999
+226.926 room=15 dealt=10.08 action=Normal target=enemy.charger#27 remaining=64.13999
+227.043 room=15 dealt=10.08 action=Normal target=enemy.charger#27 remaining=54.05999
+227.176 room=15 dealt=10.08 action=Normal target=enemy.charger#27 remaining=43.97999
+227.293 room=15 dealt=10.08 action=Normal target=enemy.charger#27 remaining=33.89999
+227.409 room=15 dealt=10.08 action=Normal target=enemy.charger#27 remaining=23.81999
+227.543 room=15 dealt=10.08 action=Normal target=enemy.charger#27 remaining=13.73999
+227.676 room=15 dealt=10.08 action=Normal target=enemy.charger#27 remaining=3.659986
+227.809 room=15 dealt=3.659986 action=Normal target=enemy.charger#27 remaining=0
+228.059 room=15 skill weapon.rifle
+228.109 room=15 dealt=8.4 action=Normal target=enemy.shooter#26 remaining=33.92
+228.626 room=15 dealt=33.92 action=WeaponSkill target=enemy.shooter#26 remaining=0
+228.661 room=15 clear hp=100 shots=28 power=341 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+228.700 room=15 image=061-room15-clear.png
+228.876 room=15 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(1.23, 0.04, -68.79) hp=100 shots=28 enemy=enemy.shooter
+231.876 room=15 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(0.99, 0.04, -49.35) hp=100 shots=28 enemy=enemy.shooter
+234.876 room=15 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(0.73, 0.04, -29.92) hp=100 shots=28 enemy=enemy.shooter
+237.876 room=15 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(0.49, 0.04, -10.48) hp=100 shots=28 enemy=enemy.shooter
+240.893 room=15 flow=DoorChoice focus=True input=Gameplay click=loot-pick-0 wave= alive=0 pos=(0.25, 0.04, 9.07) hp=100 shots=28 enemy=enemy.shooter
+243.793 room=15 F interact.reward.claim door=-1 hp=100 power=341 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+243.829 room=15 image=062-room15-spot.png
+243.832 room=15 click loot-pick-0 at=(200.50, 97.00)
+243.855 room=15 image=063-room15-loot-pick-0.png
+243.919 room=15 flow=DoorChoice focus=True input=Ui click=loot-pick-0 wave= alive=0 pos=(0.02, 0.04, 28.00) hp=100 shots=28 enemy=enemy.shooter
+244.109 room=15 click loot-place-0 at=(739.00, 495.00)
+244.132 room=15 image=064-room15-loot-place-0.png
+244.202 room=15 taken=0 skip=False heal=False loot-place-0 w2:0 power=368 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.lightweight,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+246.926 room=15 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(-7.65, 0.04, 43.55) hp=100 shots=28 enemy=enemy.shooter
+249.926 room=15 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(-17.30, 0.04, 59.80) hp=100 shots=28 enemy=enemy.shooter
+252.943 room=15 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(-28.24, 0.04, 75.33) hp=100 shots=28 enemy=enemy.shooter
+255.959 room=15 flow=DoorChoice focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(-38.33, 0.04, 91.99) hp=100 shots=28 enemy=enemy.shooter
+256.176 room=15 F interact.rift.enter door=0 hp=100 power=368 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.lightweight,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+256.216 room=15 image=065-room15-door-0.png
+257.251 room=16 enter #16/0 L2 Rest world.pastoral×TopDown2D pastoral.td2d.rest.well reward=None power=341 seed=B7174D880D04B7F7 layout=pastoral.td2d.rest.well view=TopDown2D hp=100 power=368 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.lightweight,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+257.293 room=16 image=066-room16-entry.png
+257.343 room=16 moved (0.00, 0.00, -30.00) -> (0.00, 0.00, -29.44)
+258.960 room=16 flow=Rest focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(0.00, 0.00, -18.97) hp=100 shots=0 enemy=
+261.543 room=16 F interact.rest.heal door=-1 hp=100 power=368 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.lightweight,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+261.584 room=16 image=067-room16-spot.png
+261.960 room=16 flow=Rest focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(0.00, 0.00, 0.38) hp=100 shots=0 enemy=
+264.976 room=16 flow=Rest focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(0.00, 0.00, 19.93) hp=100 shots=0 enemy=
+267.976 room=16 flow=Rest focus=True input=Gameplay click=loot-place-0 wave= alive=0 pos=(0.00, 0.00, 39.37) hp=100 shots=0 enemy=
+268.226 room=16 F interact.rift.enter door=0 hp=100 power=368 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.lightweight,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+268.266 room=16 image=068-room16-door-0.png
+269.297 room=17 enter #17/0 L2 Boss world.ink×FirstPerson ink.fp.boss.pool reward=None power=368 seed=C014543446DCF3BB [Boss budget=0 cost=0 hp×1.024706 dmg×1.012353 | enemy.boss.ink_tide] layout=ink.fp.boss.pool view=FirstPerson hp=100 power=368 held=1 weapons=w1:weapon.iron_blade:Common,w2:weapon.rifle:Common mods=mod.split,mod.lightweight,mod.split,mod.pierce,mod.overload,mod.pierce relics=relic.frost_heart,relic.sewing_kit boons=boon.frost_enchant:2,boon.sword_wave:1,boon.skill_cooldown:1,boon.dodge_recovery:1 skills=
+269.297 room=17 preview wave=0
+269.333 room=17 image=069-room17-preview-0.png
+269.376 room=17 moved (0.00, 0.00, -80.00) -> (0.00, 0.04, -79.55)
+270.082 room=17 spawn wave=0 id=enemy.boss.ink_tide pack=-1 elite=False affixes= hp=1639.52942 damageScale=1.012353 at=(0.00, 0.00, 15.00)
+270.082 room=17 bossPhase=1 game=583.660 bossHp=1639.529 hp=100
+270.120 room=17 image=070-room17-spawn-0.png
+270.121 room=17 skill weapon.rifle
+270.776 room=17 first shot
+270.976 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.00, 0.04, -77.62) hp=100 shots=2 enemy=enemy.boss.ink_tide
+273.976 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.00, 0.04, -69.23) hp=100 shots=17 enemy=enemy.boss.ink_tide
+276.976 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.00, 0.04, -60.99) hp=100 shots=34 enemy=enemy.boss.ink_tide
+277.176 room=17 skill weapon.rifle
+279.993 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.00, 0.04, -53.66) hp=100 shots=50 enemy=enemy.boss.ink_tide
+282.093 room=17 dealt=6 action=Normal target=enemy.boss.ink_tide#29 remaining=1633.529
+282.129 room=17 image=071-room17-hit.png
+282.210 room=17 dealt=6.6 action=Normal target=enemy.boss.ink_tide#29 remaining=1626.929
+282.326 room=17 dealt=7.2 action=Normal target=enemy.boss.ink_tide#29 remaining=1619.729
+282.443 room=17 dealt=7.8 action=Normal target=enemy.boss.ink_tide#29 remaining=1611.929
+282.543 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=1603.529
+282.676 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1593.449
+282.809 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1583.37
+282.926 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1573.29
+282.993 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.00, 0.04, -45.02) hp=100 shots=63 enemy=enemy.boss.ink_tide
+283.043 room=17 dealt=15.12 action=Normal target=enemy.boss.ink_tide#29 remaining=1558.17
+283.176 room=17 dealt=15.12 action=Normal target=enemy.boss.ink_tide#29 remaining=1543.05
+283.293 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1532.97
+283.426 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1522.89
+283.543 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1512.81
+283.676 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1502.73
+283.809 room=17 dealt=15.12 action=Normal target=enemy.boss.ink_tide#29 remaining=1487.61
+283.926 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1477.53
+284.243 room=17 skill weapon.rifle
+284.959 room=17 dealt=50.4 action=WeaponSkill target=enemy.boss.ink_tide#29 remaining=1427.13
+285.309 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1417.05
+285.426 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=1408.65
+285.560 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=1400.25
+285.676 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1390.17
+285.810 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1380.09
+285.943 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1370.01
+285.993 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.00, 0.04, -37.49) hp=100 shots=76 enemy=enemy.boss.ink_tide
+286.060 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1359.93
+286.193 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1349.85
+286.310 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1339.77
+286.443 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1329.69
+286.576 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1319.61
+286.693 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1309.53
+286.826 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1299.45
+286.959 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1289.37
+287.076 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1279.29
+287.209 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1269.21
+287.343 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1259.13
+288.693 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1249.05
+288.826 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1238.97
+288.960 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1228.891
+289.010 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(3.61, 0.04, -30.36) hp=100 shots=89 enemy=enemy.boss.ink_tide
+289.093 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1218.811
+289.226 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1208.731
+289.360 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1198.651
+289.493 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1188.571
+289.626 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1178.491
+289.759 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1168.411
+289.893 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1158.331
+290.026 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1148.251
+290.159 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1138.171
+290.293 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1128.091
+290.426 room=17 dealt=15.12 action=Normal target=enemy.boss.ink_tide#29 remaining=1112.971
+290.560 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1102.891
+290.693 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1092.811
+290.826 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=1084.411
+291.309 room=17 skill weapon.rifle
+291.793 room=17 dealt=42 action=WeaponSkill target=enemy.boss.ink_tide#29 remaining=1042.411
+292.010 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(7.75, 0.04, -24.55) hp=100 shots=102 enemy=enemy.boss.ink_tide
+292.260 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1032.331
+292.393 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1022.251
+292.526 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1012.171
+292.659 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=1002.091
+292.793 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=992.011
+292.926 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=981.931
+293.059 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=971.851
+293.193 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=961.7709
+293.326 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=951.6909
+293.459 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=941.6109
+293.593 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=931.5309
+293.726 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=921.4509
+293.859 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=911.3708
+293.993 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=901.2908
+294.126 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=891.2108
+294.259 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=881.1308
+294.393 room=17 dealt=15.12 action=Normal target=enemy.boss.ink_tide#29 remaining=866.0108
+295.026 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(4.16, 0.04, -17.59) hp=100 shots=119 enemy=enemy.boss.ink_tide
+295.809 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=857.6108
+295.943 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=849.2108
+296.076 room=17 dealt=12.6 action=Normal target=enemy.boss.ink_tide#29 remaining=836.6108
+296.209 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=828.2108
+296.343 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=819.8107
+296.476 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=811.4107
+296.477 room=17 bossPhase=2 game=610.082 bossHp=811.4107 hp=100
+298.026 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.80, 0.04, -16.49) hp=100 shots=126 enemy=enemy.boss.ink_tide
+298.093 room=17 dealt=7.8 action=Normal target=enemy.boss.ink_tide#29 remaining=803.6107
+298.226 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=795.2107
+298.359 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=786.8107
+298.426 room=17 skill weapon.rifle
+298.893 room=17 dealt=42 action=WeaponSkill target=enemy.boss.ink_tide#29 remaining=744.8107
+299.176 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=736.4106
+299.309 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=728.0106
+299.443 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=717.9306
+299.576 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=707.8506
+299.709 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=697.7706
+299.843 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=687.6906
+299.976 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=677.6105
+300.110 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=667.5305
+301.043 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.79, 0.04, -16.45) hp=100 shots=136 enemy=enemy.boss.ink_tide
+301.543 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=657.4505
+301.676 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=647.3705
+301.793 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=637.2905
+301.943 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=627.2104
+302.076 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=617.1304
+302.210 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=607.0504
+302.343 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=596.9704
+302.476 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=586.8904
+302.609 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=576.8104
+302.743 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=566.7303
+302.876 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=556.6503
+303.010 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=546.5703
+303.143 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=536.4903
+303.276 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=526.4103
+303.410 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=516.3303
+303.543 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=506.2503
+303.676 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=496.1703
+304.060 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.63, 0.04, -15.39) hp=100 shots=153 enemy=enemy.boss.ink_tide
+305.110 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=487.7703
+305.243 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=479.3703
+305.376 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=469.2903
+305.510 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=459.2103
+305.576 room=17 skill weapon.rifle
+306.043 room=17 dealt=50.4 action=WeaponSkill target=enemy.boss.ink_tide#29 remaining=408.8103
+306.326 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=398.7303
+306.460 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=388.6504
+306.593 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=378.5704
+306.726 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=368.4904
+306.860 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=358.4104
+306.993 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=348.3304
+307.076 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.73, 0.04, -14.84) hp=100 shots=164 enemy=enemy.boss.ink_tide
+307.126 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=338.2504
+307.259 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=328.1704
+307.393 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=318.0905
+307.526 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=308.0105
+307.660 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=297.9305
+307.793 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=287.8505
+307.926 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=277.7705
+309.360 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=269.3705
+309.493 room=17 dealt=12.6 action=Normal target=enemy.boss.ink_tide#29 remaining=256.7705
+309.626 room=17 dealt=8.4 action=Normal target=enemy.boss.ink_tide#29 remaining=248.3705
+309.760 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=238.2905
+309.893 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=228.2105
+310.026 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=218.1305
+310.076 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.60, 0.04, -13.75) hp=100 shots=177 enemy=enemy.boss.ink_tide
+310.159 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=208.0505
+310.293 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=197.9705
+310.426 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=187.8905
+310.560 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=177.8105
+310.693 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=167.7305
+310.826 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=157.6505
+310.960 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=147.5705
+311.093 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=137.4905
+311.226 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=127.4105
+311.360 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=117.3305
+311.493 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=107.2505
+312.643 room=17 skill weapon.rifle
+313.076 room=17 dealt=46.8 action=WeaponSkill target=enemy.boss.ink_tide#29 remaining=60.45049
+313.077 room=17 flow=Boss focus=True input=Gameplay click=loot-place-0 wave=0 alive=1 pos=(0.61, 0.04, -13.26) hp=100 shots=187 enemy=enemy.boss.ink_tide
+313.376 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=50.37049
+313.510 room=17 dealt=15.12 action=Normal target=enemy.boss.ink_tide#29 remaining=35.25049
+313.643 room=17 dealt=15.12 action=Normal target=enemy.boss.ink_tide#29 remaining=20.13049
+313.776 room=17 dealt=10.08 action=Normal target=enemy.boss.ink_tide#29 remaining=10.05049
+313.909 room=17 dealt=10.05049 action=Normal target=enemy.boss.ink_tide#29 remaining=0
+314.005 room=17 image=072-room17-results.png
+314.006 room=17 click results-menu at=(551.50, 112.50)
+314.036 room=17 image=073-room17-results-menu.png
+314.076 room=17 PASS Victory
+314.108 room=17 image=074-room17-finished.png

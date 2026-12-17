@@ -184,13 +184,18 @@ namespace Shards.Tests
             Assert.That((string)blueprint["ruleDescKey"], Is.EqualTo(BlueprintContent.RuleDescKey));
             Assert.That(blueprint["viewModes"].Select(token => (string)token), Is.EqualTo(new[] { "overShoulder" }));
 
-            var run = ReadJson("run.json");
-            var categories = ((JArray)run["layers"])
-                .SelectMany(layer => (JArray)layer["roomCategories"])
-                .Select(entry => (World: (string)entry["world"], ViewMode: (string)entry["viewMode"]))
-                .ToList();
-            Assert.That(categories.Any(c => c.World == BlueprintContent.WorldId && c.ViewMode == "overShoulder"), Is.False,
-                "蓝图制图按 D01 属于发售后储备世界,不进入首发五层路线池");
+            var templates = (JArray)ReadJson("room_templates.json");
+            var bindings = PlanLayouts.Bindings();
+            foreach (var id in new[] { "room.blueprint.combat.a", "room.blueprint.combat.b", "room.blueprint.combat.c" })
+            {
+                var template = templates.SingleOrDefault(entry => (string)entry["id"] == id);
+                Assert.That(template, Is.Not.Null, "room_templates.json 应登记蓝图模板 " + id);
+                Assert.That((string)template["world"], Is.EqualTo(BlueprintContent.WorldId));
+                Assert.That((string)template["viewMode"], Is.EqualTo("overShoulder"));
+                Assert.That(((JArray)template["functions"]).Select(f => (string)f), Is.EquivalentTo(new[] { "combat", "elite", "hard" }));
+                Assert.That(bindings.ContainsKey(id), Is.True, "PlanLayouts 应绑定蓝图模板 " + id);
+                Assert.That(BlueprintContent.TemplateIds, Does.Contain(bindings[id]), "蓝图模板应绑定到本世界专属布局");
+            }
 
             var zh = (JObject)ReadJson("localization/zh-Hans.json");
             var keys = new[]

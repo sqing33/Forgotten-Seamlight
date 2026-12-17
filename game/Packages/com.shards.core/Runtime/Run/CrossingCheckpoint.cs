@@ -25,6 +25,7 @@ namespace Shards.Core.Run
         // 以下两项为可选扩展：旧样局断点缺少时按 false 读取，不拒载。
         [JsonProperty] public bool IsFullJourney { get; private set; }
         [JsonProperty] public bool FixedDifficulty { get; private set; }
+        [JsonProperty] public List<string> LockedWorlds { get; private set; }
         [JsonProperty(Required = Required.Always)] public RunPhase Phase { get; private set; }
         [JsonProperty(Required = Required.Always)] public RunOutcome Outcome { get; private set; }
         [JsonProperty(Required = Required.Always)] public List<RoomPlan> History { get; private set; }
@@ -60,6 +61,7 @@ namespace Shards.Core.Run
                 IsCrossing = run.IsCrossing,
                 IsFullJourney = run.IsFullJourney,
                 FixedDifficulty = run.FixedDifficulty,
+                LockedWorlds = run.LockedWorlds == null || run.LockedWorlds.Count == 0 ? null : new List<string>(run.LockedWorlds),
                 Phase = run.Phase,
                 Outcome = run.Outcome,
                 History = new List<RoomPlan>(run.History),
@@ -90,6 +92,7 @@ namespace Shards.Core.Run
                 IsCrossing = IsCrossing,
                 IsFullJourney = IsFullJourney,
                 FixedDifficulty = FixedDifficulty,
+                LockedWorlds = LockedWorlds == null ? null : new List<string>(LockedWorlds),
                 Phase = Phase,
                 Outcome = Outcome,
                 History = History == null ? null : new List<RoomPlan>(History),
@@ -112,7 +115,7 @@ namespace Shards.Core.Run
         {
             ValidateEnvelope(content, freshBuild);
             RunState run = IsFullJourney
-                ? RunState.StartJourney(content, Seed, freshBuild, FixedDifficulty)
+                ? RunState.StartJourney(content, Seed, freshBuild, FixedDifficulty, LockedWorlds)
                 : RunState.StartCrossing(content, Seed, freshBuild);
             RestoreBuild(content, freshBuild);
             RewardOffer reward = RestoreReward(content, freshBuild, Reward);

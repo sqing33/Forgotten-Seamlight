@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 21:57:51Z" end-time="2026-12-17 21:58:36Z" duration="44.6594258">
+  <test-suite type="TestSuite" id="1979" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="814" result="Passed" start-time="2026-12-17 21:57:51Z" end-time="2026-12-17 21:58:36Z" duration="44.659426" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1980" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="814" result="Passed" start-time="2026-12-17 21:57:51Z" end-time="2026-12-17 21:58:36Z" duration="44.651713" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="44620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2953" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="814" result="Passed" start-time="2026-12-17 21:57:51Z" end-time="2026-12-17 21:58:36Z" duration="44.641650" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2954" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="814" result="Passed" start-time="2026-12-17 21:57:51Z" end-time="2026-12-17 21:58:36Z" duration="44.638208" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2697" name="SaveRecoveryTests" fullname="Shards.Tests.SaveRecoveryTests" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-17 21:57:51Z" end-time="2026-12-17 21:58:36Z" duration="44.628912" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2702" name="BothDamagedWithoutArchive_ShowsNoticeKeepsOriginalsAndNoEmptyDialog" fullname="Shards.Tests.SaveRecoveryTests.BothDamagedWithoutArchive_ShowsNoticeKeepsOriginalsAndNoEmptyDialog" methodname="BothDamagedWithoutArchive_ShowsNoticeKeepsOriginalsAndNoEmptyDialog" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="1609031009" result="Passed" start-time="2026-12-17 21:57:51Z" end-time="2026-12-17 21:57:55Z" duration="3.151819" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2708" name="BusinessValidationFailedPrimary_RequiresConfirmAndArchivesDamage" fullname="Shards.Tests.SaveRecoveryTests.BusinessValidationFailedPrimary_RequiresConfirmAndArchivesDamage" methodname="BusinessValidationFailedPrimary_RequiresConfirmAndArchivesDamage" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="1452401851" result="Passed" start-time="2026-12-17 21:57:55Z" end-time="2026-12-17 21:57:57Z" duration="2.593504" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2699" name="DoorCommitted_RestartRestoresNewRoomAfterDoor" fullname="Shards.Tests.SaveRecoveryTests.DoorCommitted_RestartRestoresNewRoomAfterDoor" methodname="DoorCommitted_RestartRestoresNewRoomAfterDoor" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="396864945" result="Passed" start-time="2026-12-17 21:57:57Z" end-time="2026-12-17 21:58:02Z" duration="4.442663" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-c98d834a95ef4011a301af5fddeafb41 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-c98d834a95ef4011a301af5fddeafb41 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-c98d834a95ef4011a301af5fddeafb41 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=262.8
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.4038 pause=0.0000 travel=0.0471 wall=0.4510
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=98.8
+[Shards] Flow: RoomWaves -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=cx-c98d834a95ef4011a301af5fddeafb41 seed=3 room=#1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] phase=InRoom
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=96.9
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="2698" name="DoorWriteInterrupted_RestartRestoresLastSuccessfulRoomBeforeDoor" fullname="Shards.Tests.SaveRecoveryTests.DoorWriteInterrupted_RestartRestoresLastSuccessfulRoomBeforeDoor" methodname="DoorWriteInterrupted_RestartRestoresLastSuccessfulRoomBeforeDoor" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="458792582" result="Passed" start-time="2026-12-17 21:58:02Z" end-time="2026-12-17 21:58:06Z" duration="4.262912" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-ea17e0b3766d4b2d9e6708d7828f346e room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-ea17e0b3766d4b2d9e6708d7828f346e room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-ea17e0b3766d4b2d9e6708d7828f346e room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=95.8
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2199 pause=0.0000 travel=0.0113 wall=0.2312
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=79.9
+[Shards] Flow: RoomWaves -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=cx-ea17e0b3766d4b2d9e6708d7828f346e seed=3 room=#0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 phase=RoomCleared
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-ea17e0b3766d4b2d9e6708d7828f346e room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-ea17e0b3766d4b2d9e6708d7828f346e room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=158.2
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2706" name="FirstWriteInterrupted_PartialTempIgnoredThenFirstSaveCreatesProgress" fullname="Shards.Tests.SaveRecoveryTests.FirstWriteInterrupted_PartialTempIgnoredThenFirstSaveCreatesProgress" methodname="FirstWriteInterrupted_PartialTempIgnoredThenFirstSaveCreatesProgress" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="1089352361" result="Passed" start-time="2026-12-17 21:58:06Z" end-time="2026-12-17 21:58:09Z" duration="3.054294" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-46ba949b6e7c46fb8d9c1d83684adc90 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-46ba949b6e7c46fb8d9c1d83684adc90 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-46ba949b6e7c46fb8d9c1d83684adc90 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=342.3
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2709" name="FutureBusinessSchemaEnvelope_ShowsFutureNoticeAndIsNeverOverwritten" fullname="Shards.Tests.SaveRecoveryTests.FutureBusinessSchemaEnvelope_ShowsFutureNoticeAndIsNeverOverwritten" methodname="FutureBusinessSchemaEnvelope_ShowsFutureNoticeAndIsNeverOverwritten" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="1717552937" result="Passed" start-time="2026-12-17 21:58:09Z" end-time="2026-12-17 21:58:12Z" duration="2.668548" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2704" name="FutureStorageVersion_LeavesEnvelopeUntouchedAndHidesContinue" fullname="Shards.Tests.SaveRecoveryTests.FutureStorageVersion_LeavesEnvelopeUntouchedAndHidesContinue" methodname="FutureStorageVersion_LeavesEnvelopeUntouchedAndHidesContinue" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="1237659067" result="Passed" start-time="2026-12-17 21:58:12Z" end-time="2026-12-17 21:58:14Z" duration="2.640379" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2705" name="InterruptedWrite_CompleteTempIsNotPromotedOnRestart" fullname="Shards.Tests.SaveRecoveryTests.InterruptedWrite_CompleteTempIsNotPromotedOnRestart" methodname="InterruptedWrite_CompleteTempIsNotPromotedOnRestart" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="1239511893" result="Passed" start-time="2026-12-17 21:58:14Z" end-time="2026-12-17 21:58:19Z" duration="4.299244" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-95dec88893db49ba8fc78e9cdd666177 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-95dec88893db49ba8fc78e9cdd666177 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-95dec88893db49ba8fc78e9cdd666177 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=113.7
+[Shards] Flow: DoorChoice -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=cx-95dec88893db49ba8fc78e9cdd666177 seed=3 room=#0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 phase=RoomCleared
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-95dec88893db49ba8fc78e9cdd666177 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-95dec88893db49ba8fc78e9cdd666177 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=89.5
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2710" name="LegacyProgressWithCheckpoint_MigratesAndContinuesSameRun" fullname="Shards.Tests.SaveRecoveryTests.LegacyProgressWithCheckpoint_MigratesAndContinuesSameRun" methodname="LegacyProgressWithCheckpoint_MigratesAndContinuesSameRun" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="1028692760" result="Passed" start-time="2026-12-17 21:58:19Z" end-time="2026-12-17 21:58:23Z" duration="4.202240" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-64f33219d279416fab602076670aac9a room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-64f33219d279416fab602076670aac9a room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-64f33219d279416fab602076670aac9a room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=93.5
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2170 pause=0.0000 travel=0.0139 wall=0.2310
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=106.3
+[Shards] Flow: RoomWaves -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=cx-64f33219d279416fab602076670aac9a seed=3 room=#1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] phase=InRoom
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0] layout=pastoral.td2d.combat.hedges
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=TopDown2D hp=100 door_ms=86.8
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+            <test-case id="2703" name="LegacyProgressWithOldSettings_UpgradesProgressAndKeepsSettings" fullname="Shards.Tests.SaveRecoveryTests.LegacyProgressWithOldSettings_UpgradesProgressAndKeepsSettings" methodname="LegacyProgressWithOldSettings_UpgradesProgressAndKeepsSettings" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="1074136576" result="Passed" start-time="2026-12-17 21:58:23Z" end-time="2026-12-17 21:58:25Z" duration="2.511480" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2700" name="MisconfiguredCheckpointContent_KeepsProgressAndDoesNotOpenEmptyRecovery" fullname="Shards.Tests.SaveRecoveryTests.MisconfiguredCheckpointContent_KeepsProgressAndDoesNotOpenEmptyRecovery" methodname="MisconfiguredCheckpointContent_KeepsProgressAndDoesNotOpenEmptyRecovery" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="772350580" result="Passed" start-time="2026-12-17 21:58:25Z" end-time="2026-12-17 21:58:29Z" duration="4.077352" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-9c0ab9f164634183af486f8c2c16a7f8 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-9c0ab9f164634183af486f8c2c16a7f8 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-9c0ab9f164634183af486f8c2c16a7f8 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=82.7
+[Shards] Flow: DoorChoice -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2701" name="MisconfiguredCrossingContent_WithSavedCheckpoint_KeepsProgressAndShowsNotice" fullname="Shards.Tests.SaveRecoveryTests.MisconfiguredCrossingContent_WithSavedCheckpoint_KeepsProgressAndShowsNotice" methodname="MisconfiguredCrossingContent_WithSavedCheckpoint_KeepsProgressAndShowsNotice" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="310314587" result="Passed" start-time="2026-12-17 21:58:29Z" end-time="2026-12-17 21:58:33Z" duration="4.032280" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=3 input=manual god=False
+[Shards] Run seed=3
+[Shards] Save run=cx-bd297bfb4c0746d49bb6fcd502a861dd room=0 phase=RoomCleared picks=-1
+[Shards] Save run=cx-bd297bfb4c0746d49bb6fcd502a861dd room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=3D10A1BBE44D0699 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-bd297bfb4c0746d49bb6fcd502a861dd room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=7050CD87E18999CA [Combat budget=9 cost=9 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=91.2
+[Shards] Flow: DoorChoice -> None
+[Shards] 样局未开放，仍可游玩单层。内容数据校验未通过,共 117 个问题:
+  [ParseError] worlds.json:不是合法的 JSON:Unexpected end while parsing unquoted property name. Path '', line 1, position 8.
+  [DanglingReference] roomTemplates / room.pastoral.shoulder.a . world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pastoral.shoulder.b . world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pastoral.first.a . world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pastoral.first.b . world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pastoral.top2d.a . world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pastoral.top2d.b . world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pastoral.start . world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pastoral.rest . world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pastoral.boss . world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.papercut.shoulder.a . world:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.papercut.shoulder.b . world:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.papercut.top2d.a . world:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.papercut.top2d.b . world:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pixel.top2d.a . world:引用的 world.pixel 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pixel.top2d.b . world:引用的 world.pixel 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.pixel.rest . world:引用的 world.pixel 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.cyberpunk.ots.a . world:引用的 world.cyberpunk 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.cyberpunk.ots.b . world:引用的 world.cyberpunk 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.cyberpunk.fp.a . world:引用的 world.cyberpunk 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.cyberpunk.fp.b . world:引用的 world.cyberpunk 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.ukiyo.shoulder.a . world:引用的 world.ukiyo 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.ukiyo.shoulder.b . world:引用的 world.ukiyo 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.ukiyo.shoulder.c . world:引用的 world.ukiyo 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.ukiyo.rest . world:引用的 world.ukiyo 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.comic.ots.a . world:引用的 world.comic 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.comic.ots.b . world:引用的 world.comic 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.comic.fp.a . world:引用的 world.comic 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.comic.fp.b . world:引用的 world.comic 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.comic.td2d.a . world:引用的 world.comic 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.comic.td2d.b . world:引用的 world.comic 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.comic.rest . world:引用的 world.comic 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.clay.ots.a . world:引用的 world.clay 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.clay.ots.b . world:引用的 world.clay 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.clay.fp.a . world:引用的 world.clay 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.clay.fp.b . world:引用的 world.clay 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.clay.rest . world:引用的 world.clay 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.dunhuang.start . world:引用的 world.dunhuang 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.dunhuang.rest . world:引用的 world.dunhuang 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.dunhuang.combat.a . world:引用的 world.dunhuang 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.dunhuang.combat.b . world:引用的 world.dunhuang 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.dunhuang.combat.c . world:引用的 world.dunhuang 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.woodcut.combat.a . world:引用的 world.woodcut 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.woodcut.combat.b . world:引用的 world.woodcut 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.woodcut.combat.c . world:引用的 world.woodcut 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.watercolor.combat.a . world:引用的 world.watercolor 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.watercolor.combat.b . world:引用的 world.watercolor 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.watercolor.combat.c . world:引用的 world.watercolor 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.sketch.combat.a . world:引用的 world.sketch 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.sketch.combat.b . world:引用的 world.sketch 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.sketch.combat.c . world:引用的 world.sketch 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.impasto.combat.a . world:引用的 world.impasto 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.impasto.combat.b . world:引用的 world.impasto 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.impasto.combat.c . world:引用的 world.impasto 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.embroidery.combat.a . world:引用的 world.embroidery 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.embroidery.combat.b . world:引用的 world.embroidery 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.embroidery.combat.c . world:引用的 world.embroidery 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.shadowplay.combat.a . world:引用的 world.shadowplay 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.shadowplay.combat.b . world:引用的 world.shadowplay 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.shadowplay.combat.c . world:引用的 world.shadowplay 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.porcelain.ots.a . world:引用的 world.porcelain 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.porcelain.ots.b . world:引用的 world.porcelain 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.porcelain.ots.c . world:引用的 world.porcelain 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.chalkboard.combat.a . world:引用的 world.chalkboard 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.chalkboard.combat.b . world:引用的 world.chalkboard 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.chalkboard.combat.c . world:引用的 world.chalkboard 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.origami.combat.a . world:引用的 world.origami 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.origami.combat.b . world:引用的 world.origami 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.origami.combat.c . world:引用的 world.origami 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.blueprint.combat.a . world:引用的 world.blueprint 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.blueprint.combat.b . world:引用的 world.blueprint 在表 worlds 里不存在
+  [DanglingReference] roomTemplates / room.blueprint.combat.c . world:引用的 world.blueprint 在表 worlds 里不存在
+  [DanglingReference] run.json . worldEligibility[0].world:引用的 world.ukiyo 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[0].roomCategories[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[0].roomCategories[1].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[0].bossCandidates[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[1].roomCategories[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[1].roomCategories[1].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[1].roomCategories[2].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[1].bossCandidates[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[2].roomCategories[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[2].roomCategories[1].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[2].roomCategories[2].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[2].roomCategories[3].world:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[2].bossCandidates[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[3].roomCategories[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[3].roomCategories[1].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[3].roomCategories[2].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[3].roomCategories[3].world:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[3].roomCategories[4].world:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[3].bossCandidates[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[4].roomCategories[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[4].roomCategories[1].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[4].roomCategories[2].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[4].roomCategories[3].world:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[4].roomCategories[4].world:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[4].roomCategories[5].world:引用的 world.pixel 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[4].roomCategories[6].world:引用的 world.ukiyo 在表 worlds 里不存在
+  [DanglingReference] run.json . layers[4].bossCandidates[0].world:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.fluff . worlds[0]:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.boss.scarecrow . worlds[0]:引用的 world.pastoral 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.paper_shuttle . worlds[0]:引用的 world.papercut 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.pixel_gridhopper . worlds[0]:引用的 world.pixel 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.overload_wasp . worlds[0]:引用的 world.cyberpunk 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.ukiyo.reefback . worlds[0]:引用的 world.ukiyo 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.ukiyo.crestlet . worlds[0]:引用的 world.ukiyo 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.comic_heavypunch . worlds[0]:引用的 world.comic 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.comic_halftone . worlds[0]:引用的 world.comic 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.clay_lump . worlds[0]:引用的 world.clay 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.dunhuang_ribbon . worlds[0]:引用的 world.dunhuang 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.ink_shadow . worlds[0]:引用的 world.ink 在表 worlds 里不存在
+  [DanglingReference] enemies / enemy.boss.ink_tide . worlds[0]:引用的 world.ink 在表 worlds 里不存在
+  [InvalidValue] run.json . layers[0].bossCandidates[0].viewMode:世界 world.pastoral 的可用视角档位清单里没有 OverShoulder
+  [InvalidValue] run.json . layers[1].bossCandidates[0].viewMode:世界 world.pastoral 的可用视角档位清单里没有 OverShoulder
+  [InvalidValue] run.json . layers[2].bossCandidates[0].viewMode:世界 world.pastoral 的可用视角档位清单里没有 OverShoulder
+  [InvalidValue] run.json . layers[3].bossCandidates[0].viewMode:世界 world.pastoral 的可用视角档位清单里没有 OverShoulder
+  [InvalidValue] run.json . layers[4].bossCandidates[0].viewMode:世界 world.pastoral 的可用视角档位清单里没有 OverShoulder
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2707" name="ReadOnlyDirectory_LegacyUpgradeRejectedWithNoticeAndRetryAfterRestore" fullname="Shards.Tests.SaveRecoveryTests.ReadOnlyDirectory_LegacyUpgradeRejectedWithNoticeAndRetryAfterRestore" methodname="ReadOnlyDirectory_LegacyUpgradeRejectedWithNoticeAndRetryAfterRestore" classname="Shards.Tests.SaveRecoveryTests" runstate="Runnable" seed="1420292106" result="Passed" start-time="2026-12-17 21:58:33Z" end-time="2026-12-17 21:58:36Z" duration="2.674313" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

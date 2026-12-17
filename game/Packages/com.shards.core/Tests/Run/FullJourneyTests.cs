@@ -152,6 +152,99 @@ namespace Shards.Core.Tests.Run
             }
 
             Assert.That(total, Is.InRange(25, 35), "五层共 25–35 个常规位");
+            for (int i = 0; i < 4; i++)
+            {
+                Assert.That(config.Layers[i].RoomCategories.Any(c => c.World == "world.ukiyo"), Is.False,
+                    "浮世绘只能出现在第 5 层,不得出现在第 " + (i + 1) + " 层");
+            }
+
+            Assert.That(config.Layers[4].RoomCategories.Any(c => c.World == "world.pixel" && c.ViewMode == ViewMode.TopDown2D), Is.True,
+                "第 5 层要有不依赖浮世绘的兜底类别 pixel T");
+            Assert.IsNotNull(config.WorldEligibility, "run.json 要配置数据驱动的世界资格表");
+            Assert.That(config.WorldEligibility.Any(e => e.World == "world.ukiyo" && !string.IsNullOrEmpty(e.UnlockKey)), Is.True,
+                "浮世绘资格表条目应带解锁键,WP-03 后才能接解锁来源");
+        }
+
+        [Test]
+        public void 五层路线只抽取首发世界_十四个储备世界不进入路线池()
+        {
+            var reserve = new HashSet<string>
+            {
+                "world.cyberpunk", "world.comic", "world.clay", "world.dunhuang", "world.woodcut",
+                "world.watercolor", "world.sketch", "world.impasto", "world.embroidery", "world.shadowplay",
+                "world.porcelain", "world.chalkboard", "world.origami", "world.blueprint",
+            };
+            ContentDatabase db = Db();
+            foreach (LayerPlanDef layer in db.Run.Layers)
+            {
+                foreach (RoomCategoryDef category in layer.RoomCategories)
+                {
+                    Assert.That(reserve.Contains(category.World), Is.False,
+                        "储备世界 " + category.World + " 不得进入首发五层路线池(第 " + layer.Layer + " 层)");
+                }
+            }
+
+            int checkedLayers = 0;
+            for (int i = 0; i < db.Run.Layers.Count; i++)
+            {
+                foreach (RoomCategoryDef category in db.Run.Layers[i].RoomCategories)
+                {
+                    Assert.That(db.Worlds.Contains(category.World), Is.True, category.World);
+                    Assert.That(reserve.Contains(category.World), Is.False, category.World);
+                }
+
+                checkedLayers++;
+            }
+
+            Assert.AreEqual(5, checkedLayers);
+        }
+
+        [Test]
+        public void 世界资格锁定浮世绘后_全部节点不出现在门牌与抽取_第5层仍由兜底类别通关()
+        {
+            ContentDatabase db = Db();
+            var locked = new[] { "world.ukiyo" };
+            int pixelLayer5Seen = 0;
+            for (ulong seed = 1; seed <= 24; seed++)
+            {
+                RunState run = RunState.StartJourney(db, seed, RunFixtures.EmptyBuild(db).Build, false, locked);
+                Assert.That(run.IsWorldEligible("world.ukiyo"), Is.False);
+                Assert.That(run.IsWorldEligible("world.pastoral"), Is.True);
+                int guard = 0;
+                while (!run.IsEnded && guard++ < 80)
+                {
+                    Assert.AreNotEqual("world.ukiyo", run.CurrentRoom.WorldId, "被锁世界不得进入房间计划或编组抽取");
+                    foreach (RoomPlan door in run.Doors)
+                    {
+                        Assert.AreNotEqual("world.ukiyo", door.WorldId, "被锁世界不得出现在门牌");
+                    }
+
+                    if (run.CurrentRoom.Layer == 5 && run.CurrentRoom.WorldId == "world.pixel") pixelLayer5Seen++;
+                    if (run.CurrentRoom.HasEnemies)
+                    {
+                        ClaimOffer(run);
+                        run.CompleteRoom();
+                    }
+                    else if (run.CurrentRoom.Function == RoomFunction.Rest && run.CanUseRestPoint)
+                    {
+                        run.UseRestPoint();
+                    }
+
+                    if (run.IsEnded) break;
+                    if (run.Doors.Count > 0)
+                    {
+                        ClaimOffer(run);
+                        run.EnterDoor(FirstDoor(run, (int)seed + run.CurrentRoom.Layer));
+                    }
+                }
+
+                Assert.AreEqual(RunOutcome.Victory, run.Outcome, "锁定浮世绘时第 5 层仍应可通关");
+                Assert.AreEqual(5, run.CurrentRoom.Layer);
+                Assert.IsFalse(run.History.Any(h => h.WorldId == "world.ukiyo"), "整局历史不得含被锁世界");
+                Assert.IsFalse(run.DoorHistory.SelectMany(d => d).Any(d => d.WorldId == "world.ukiyo"), "全部门历史不得含被锁世界");
+            }
+
+            Assert.Greater(pixelLayer5Seen, 0, "第 5 层应由不依赖浮世绘的 pixel T 兜底类别实际出现");
         }
 
         [Test]
@@ -333,6 +426,22 @@ namespace Shards.Core.Tests.Run
             ContentLoadResult missingLayer = RunFixtures.LoadWithRun(root => root["layers"][4]["bossCandidates"][0]["world"] = "world.nowhere");
             Assert.IsFalse(missingLayer.Ok);
             StringAssert.Contains("world.nowhere", RunFixtures.Describe(missingLayer));
+
+            ContentLoadResult duplicateEligibility = RunFixtures.LoadWithRun(root =>
+            {
+                var list = (JArray)root["worldEligibility"];
+                list.Add(list[0].DeepClone());
+            });
+            Assert.IsFalse(duplicateEligibility.Ok);
+            StringAssert.Contains("worldEligibility[1].world", RunFixtures.Describe(duplicateEligibility));
+
+            ContentLoadResult emptyUnlockKey = RunFixtures.LoadWithRun(root => root["worldEligibility"][0]["unlockKey"] = "");
+            Assert.IsFalse(emptyUnlockKey.Ok);
+            StringAssert.Contains("worldEligibility[0].unlockKey", RunFixtures.Describe(emptyUnlockKey));
+
+            ContentLoadResult unknownEligibilityWorld = RunFixtures.LoadWithRun(root => root["worldEligibility"][0]["world"] = "world.nowhere");
+            Assert.IsFalse(unknownEligibilityWorld.Ok);
+            StringAssert.Contains("world.nowhere", RunFixtures.Describe(unknownEligibilityWorld));
         }
 
         [Test]
@@ -382,7 +491,15 @@ namespace Shards.Core.Tests.Run
                 {
                     Assert.IsTrue(seen[layer].Contains(category), "第 " + layer + " 层类别池中的 " + category + " 应在多种子下实际出现");
                 }
+
+                if (layer < 5)
+                {
+                    Assert.IsFalse(seen[layer].Any(c => c.WorldId == "world.ukiyo"), "浮世绘在 1–4 层不得出现");
+                }
             }
+
+            Assert.IsTrue(seen[5].Any(c => c.WorldId == "world.ukiyo"), "浮世绘只可在第 5 层出现");
+            Assert.IsTrue(seen[5].Any(c => c.WorldId == "world.pixel"), "第 5 层兜底 pixel T 应出现");
         }
 
         [Test]

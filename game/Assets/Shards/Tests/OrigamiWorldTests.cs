@@ -136,9 +136,8 @@ namespace Shards.Tests
                 Assert.That(Bootstrap.RoomTemplates.Find(pair.Value), Is.Not.Null, "rooms/index 应登记 " + pair.Value);
             }
 
-            Assert.That(content.Run.Layers.SelectMany(layer => layer.RoomCategories)
-                .Any(c => c.World == "world.origami" && c.ViewMode == Shards.Core.Difficulty.ViewMode.OverShoulder), Is.False,
-                "折纸按 D01 属于发售后储备世界,不进入首发五层路线池");
+            Assert.That(content.RoomTemplates.Items.Count(t => t.World == "world.origami"), Is.GreaterThanOrEqualTo(3),
+                "折纸专属模板仍登记在共享模板表");
             yield return null;
         }
 

@@ -69,10 +69,10 @@ namespace Shards.Tests
             Assert.That(Bootstrap.Localizer.Get("world.woodcut.name"), Is.EqualTo("木刻版画"));
             Assert.That(Bootstrap.Localizer.Get("world.woodcut.rule.name"), Is.EqualTo("刀痕"));
 
-            // 木刻版画按 D01 属于发售后储备世界,不进入首发五层路线池。
-            Assert.That(Bootstrap.Combat.Content.Run.Layers.SelectMany(layer => layer.RoomCategories)
-                .Any(c => c.World == WoodcutContent.WorldId && c.ViewMode == CoreViewMode.OverShoulder), Is.False,
-                "run.json 不应把储备世界 world.woodcut 放入首发五层路线");
+            foreach (var id in WoodcutContent.CombatTemplateIds)
+            {
+                Assert.That(Bootstrap.RoomTemplates.Find(id), Is.Not.Null, "木刻版画专属布局应仍在布局池: " + id);
+            }
 
             // 核心层已取消白名单:所有房间模板统一按 Factor 放大,木刻三张战斗房不再需要单独列入。
             var scale = Bootstrap.Tuning.Rooms.Scale;

@@ -39,6 +39,7 @@ namespace Shards.Game.Flow
         readonly StoryJournal _story;
         string _runId, _savedState, _shownCueId;
         CrossingCheckpoint _checkpoint;
+        System.Collections.Generic.IReadOnlyCollection<string> _lockedWorlds;
         JourneyAudio _audio;
         IDisposable _menuAudio;
         FieldHud _hud;
@@ -484,10 +485,14 @@ namespace Shards.Game.Flow
             if (Player && _boot.Ui.IsModalOpen) Player.Weapons.SetPrimaryHeld(false);
         }
 
-        /// <summary>进入五层完整旅程(数据驱动路线与五层断点)。营地/主菜单入口接线归后续整合。</summary>
-        public void StartFullJourney(bool fixedDifficulty = false)
+        /// <summary>
+        /// 进入五层完整旅程(数据驱动路线与五层断点)。营地/主菜单入口接线归后续整合。
+        /// lockedWorlds 由 WP-03 的解冻快照传入;为空表示全部世界默认可用。
+        /// </summary>
+        public void StartFullJourney(bool fixedDifficulty = false, System.Collections.Generic.IReadOnlyCollection<string> lockedWorlds = null)
         {
             _menus.CloseMain();
+            _lockedWorlds = lockedWorlds;
             Start(false, true, fixedDifficulty);
         }
 
@@ -515,7 +520,7 @@ namespace Shards.Game.Flow
                     Config = _boot.Tuning.Player, Combat = _boot.Combat, Displacement = _boot.Displacement,
                     Input = _boot.Input, Interactions = _boot.Interactions, View = _boot.Views,
                 }, Vector3.zero, 0f);
-                Run = fullJourney ? RunState.StartJourney(_boot.Combat.Content, seed, Player.Build, fixedDifficulty)
+                Run = fullJourney ? RunState.StartJourney(_boot.Combat.Content, seed, Player.Build, fixedDifficulty, _lockedWorlds)
                     : crossing ? RunState.StartCrossing(_boot.Combat.Content, seed, Player.Build)
                     : RunState.Start(_boot.Combat.Content, seed, Player.Build);
                 _runId = (fullJourney ? "fj-" : crossing ? "cx-" : "pr-") + Guid.NewGuid().ToString("N");
@@ -586,6 +591,7 @@ namespace Shards.Game.Flow
                 Run = checkpoint.Restore(_boot.Combat.Content, Player.Build);
                 _runId = checkpoint.RunId;
                 _checkpoint = checkpoint;
+                _lockedWorlds = checkpoint.LockedWorlds;
                 _savedState = null;
                 _pendingSettlement = false;
                 if (_story != null && !_story.HasActiveRun && !string.IsNullOrEmpty(checkpoint.StoryState))
@@ -1516,7 +1522,7 @@ namespace Shards.Game.Flow
             bool crossingMode = Run.IsCrossing;
             bool fullJourney = Run.IsFullJourney;
             bool fixedDifficulty = Run.FixedDifficulty;
-            _menus.ShowResult(result, () => { if (fullJourney) StartFullJourney(fixedDifficulty); else Start(crossingMode); }, Menu, crossingMode,
+            _menus.ShowResult(result, () => { if (fullJourney) StartFullJourney(fixedDifficulty, _lockedWorlds); else Start(crossingMode); }, Menu, crossingMode,
                 crossingMode && CanUseCamp() ? ToCamp : null);
             ResultShown?.Invoke(result);
             PresentStoryCues();

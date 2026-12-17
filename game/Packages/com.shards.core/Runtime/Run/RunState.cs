@@ -62,11 +62,12 @@ namespace Shards.Core.Run
         private IReadOnlyList<RoomPlan> _doors = NoDoors;
         private bool _restPointUsed;
 
-        private RunState(ContentDatabase content, RunRandom random, PlayerBuild build, bool isCrossing, bool isFullJourney, bool fixedDifficulty)
+        private RunState(ContentDatabase content, RunRandom random, PlayerBuild build, bool isCrossing, bool isFullJourney, bool fixedDifficulty, IReadOnlyList<string> lockedWorlds)
         {
             IsCrossing = isCrossing;
             IsFullJourney = isFullJourney;
             FixedDifficulty = fixedDifficulty;
+            LockedWorlds = lockedWorlds ?? (IReadOnlyList<string>)Array.Empty<string>();
             Content = content;
             Random = random;
             Build = build;
@@ -80,6 +81,18 @@ namespace Shards.Core.Run
 
         /// <summary>固定难度模式:无高难门、实敌=基准,结算标记模式。</summary>
         public bool FixedDifficulty { get; }
+
+        /// <summary>本局冻结的被锁世界 id;被锁世界不会进入门牌、模板抽取、敌人编组与首领候选。</summary>
+        public IReadOnlyList<string> LockedWorlds { get; }
+
+        /// <summary>世界是否可用:未列入本局被锁集合即始终可用(WP-03 之前默认全部可用)。</summary>
+        public bool IsWorldEligible(string world)
+        {
+            if (string.IsNullOrEmpty(world) || LockedWorlds.Count == 0) return true;
+            for (int i = 0; i < LockedWorlds.Count; i++)
+                if (string.Equals(LockedWorlds[i], world, StringComparison.Ordinal)) return false;
+            return true;
+        }
 
         /// <summary>这一局是否读写续玩断点(两层样局与五层完整旅程)。</summary>
         public bool UsesCheckpoint
@@ -206,7 +219,7 @@ namespace Shards.Core.Run
         /// </param>
         public static RunState Start(ContentDatabase content, RunRandom random, PlayerBuild build)
         {
-            return StartCore(content, random, build, false, false, false);
+            return StartCore(content, random, build, false, false, false, null);
         }
 
         /// <summary>玻璃房路由开关:游戏层按命令行/选项写入,路由与测试读写;默认关保持基线组成。</summary>
@@ -230,22 +243,35 @@ namespace Shards.Core.Run
         /// <summary>用独立样局内容开始田园、水墨两层旅程。构筑须使用同一份内容。</summary>
         public static RunState StartCrossing(ContentDatabase content, ulong seed, PlayerBuild build)
         {
-            return StartCore(content, new RunRandom(seed), build, true, false, false);
+            return StartCore(content, new RunRandom(seed), build, true, false, false, null);
         }
 
-        /// <summary>按 run.json 的层编排与 difficulty.json 的分层预算开始五层完整旅程。</summary>
-        public static RunState StartJourney(ContentDatabase content, ulong seed, PlayerBuild build, bool fixedDifficulty = false)
+        /// <summary>
+        /// 按 run.json 的层编排与 difficulty.json 的分层预算开始五层完整旅程。
+        /// lockedWorlds 为空时所有世界默认可用;WP-03 接局外解锁来源后传入冻结的被锁世界集合。
+        /// </summary>
+        public static RunState StartJourney(ContentDatabase content, ulong seed, PlayerBuild build, bool fixedDifficulty = false, IReadOnlyCollection<string> lockedWorlds = null)
         {
-            return StartCore(content, new RunRandom(seed), build, false, true, fixedDifficulty);
+            return StartCore(content, new RunRandom(seed), build, false, true, fixedDifficulty, NormalizeWorlds(lockedWorlds));
         }
 
         /// <summary>按给定随机源开始完整旅程(测试与复盘用)。</summary>
-        public static RunState StartJourney(ContentDatabase content, RunRandom random, PlayerBuild build, bool fixedDifficulty = false)
+        public static RunState StartJourney(ContentDatabase content, RunRandom random, PlayerBuild build, bool fixedDifficulty = false, IReadOnlyCollection<string> lockedWorlds = null)
         {
-            return StartCore(content, random, build, false, true, fixedDifficulty);
+            return StartCore(content, random, build, false, true, fixedDifficulty, NormalizeWorlds(lockedWorlds));
         }
 
-        private static RunState StartCore(ContentDatabase content, RunRandom random, PlayerBuild build, bool isCrossing, bool isFullJourney, bool fixedDifficulty)
+        private static IReadOnlyList<string> NormalizeWorlds(IReadOnlyCollection<string> lockedWorlds)
+        {
+            if (lockedWorlds == null || lockedWorlds.Count == 0) return Array.Empty<string>();
+            var list = new List<string>();
+            foreach (string world in lockedWorlds)
+                if (!string.IsNullOrWhiteSpace(world) && !list.Contains(world)) list.Add(world);
+            list.Sort(StringComparer.Ordinal);
+            return list;
+        }
+
+        private static RunState StartCore(ContentDatabase content, RunRandom random, PlayerBuild build, bool isCrossing, bool isFullJourney, bool fixedDifficulty, IReadOnlyList<string> lockedWorlds)
         {
             if (content == null)
             {
@@ -297,11 +323,11 @@ namespace Shards.Core.Run
                 }
             }
 
-            var run = new RunState(content, random, build, isCrossing, isFullJourney, fixedDifficulty);
+            var run = new RunState(content, random, build, isCrossing, isFullJourney, fixedDifficulty, lockedWorlds);
             build.Context.Bus.Subscribe<UnitKilledEvent>(run.OnUnitKilled, run);
             run.Enter(isCrossing
                 ? CrossingRoute.PlanStart(random, run.PowerScore)
-                : RunPlanner.PlanStart(content, random, 1, 0, run.PowerScore));
+                : RunPlanner.PlanStart(content, random, 1, 0, run.PowerScore, isFullJourney ? run.LockedWorlds : null));
             return run;
         }
 
@@ -343,7 +369,7 @@ namespace Shards.Core.Run
             }
 
             if (IsCrossing) return StartCrossing(Content, seed, freshBuild);
-            if (IsFullJourney) return StartJourney(Content, seed, freshBuild, FixedDifficulty);
+            if (IsFullJourney) return StartJourney(Content, seed, freshBuild, FixedDifficulty, LockedWorlds);
             return Start(Content, seed, freshBuild);
         }
 
@@ -525,6 +551,7 @@ namespace Shards.Core.Run
                     && RewardGenerator.Eligible(Build, RewardCategory.Mod).Count >= 2 * Content.Run.Rewards.Choices,
                 FixedDifficulty = FixedDifficulty,
                 FullJourney = IsFullJourney,
+                LockedWorlds = LockedWorlds,
             };
             List<RoomPlan> doors = IsCrossing
                 ? CrossingRoute.PlanDoors(Random, Build, context)

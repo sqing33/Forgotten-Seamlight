@@ -37,7 +37,7 @@ namespace Shards.Core.Run
 
         /// <summary>某一层的起始房间。它是这一层的第 0 个位置,没有敌人也没有奖励。</summary>
         /// <param name="roomIndex">它是一局里的第几个房间(第一层的起始房间是 0)。</param>
-        public static RoomPlan PlanStart(ContentDatabase content, RunRandom random, int layer, int roomIndex, float playerPower)
+        public static RoomPlan PlanStart(ContentDatabase content, RunRandom random, int layer, int roomIndex, float playerPower, IReadOnlyCollection<string> lockedWorlds = null)
         {
             RunConfig config = ConfigOf(content);
             if (random == null)
@@ -47,7 +47,7 @@ namespace Shards.Core.Run
 
             LayerPlanDef layerDef = LayerOf(config, layer);
             Rng stream = random.CreateStream(SeedPurposes.Template, roomIndex, 0);
-            List<RoomCategory> categories = CategoriesFor(content, layerDef, RoomFunction.Start);
+            List<RoomCategory> categories = CategoriesFor(content, layerDef, RoomFunction.Start, lockedWorlds);
             if (categories.Count == 0)
             {
                 throw new InvalidOperationException("第 " + layer + " 层的房间类别里没有起始房间的模板。");
@@ -101,7 +101,7 @@ namespace Shards.Core.Run
             {
                 if (context.FullJourney && current.Layer < config.Layers.Count)
                 {
-                    doors.Add(PlanStart(content, random, current.Layer + 1, current.RoomIndex + 1, context.PlayerPower));
+                    doors.Add(PlanStart(content, random, current.Layer + 1, current.RoomIndex + 1, context.PlayerPower, context.LockedWorlds));
                 }
 
                 return doors;
@@ -212,8 +212,8 @@ namespace Shards.Core.Run
             }
 
             int choiceCategories = CountChoices(valid);
-            bool canElite = CategoriesFor(content, layer, RoomFunction.Elite).Count > 0;
-            bool canHard = CategoriesFor(content, layer, RoomFunction.Hard).Count > 0;
+            bool canElite = CategoriesFor(content, layer, RoomFunction.Elite, context.LockedWorlds).Count > 0;
+            bool canHard = CategoriesFor(content, layer, RoomFunction.Hard, context.LockedWorlds).Count > 0;
             bool needElite = nextStep == layer.CombatRooms && !context.EliteDoorOffered && canElite;
 
             // 高难门:战力高于下一个位置的预期战力时按概率出现,占用最少门数之外的名额。固定难度不生成高难门。
@@ -437,7 +437,8 @@ namespace Shards.Core.Run
             for (int i = 0; i < layer.BossCandidates.Count; i++)
             {
                 BossCandidateDef candidate = layer.BossCandidates[i];
-                if (candidate != null && RoomTemplates.Any(content, candidate.ToCategory(), RoomFunction.Boss))
+                if (candidate != null && IsWorldEligible(candidate.World, context.LockedWorlds)
+                    && RoomTemplates.Any(content, candidate.ToCategory(), RoomFunction.Boss))
                 {
                     candidates.Add(candidate);
                 }
@@ -475,7 +476,7 @@ namespace Shards.Core.Run
         private static RoomCategory PickCategory(ContentDatabase content, DoorContext context, LayerPlanDef layer, int nextStep, RoomFunction function,
             List<RoomCategory> usedCategories, Rng stream)
         {
-            List<RoomCategory> candidates = CategoriesFor(content, layer, function);
+            List<RoomCategory> candidates = CategoriesFor(content, layer, function, context.LockedWorlds);
             if (candidates.Count == 0)
             {
                 throw new InvalidOperationException("第 " + layer.Layer + " 层的房间类别里没有可用于 " + function + " 房间的模板。");
@@ -523,7 +524,7 @@ namespace Shards.Core.Run
             {
                 step++;
                 RoomFunction function = step == layer.CombatRooms + 1 ? RoomFunction.Rest : RoomFunction.Boss;
-                List<RoomCategory> forced = CategoriesFor(content, layer, function);
+                List<RoomCategory> forced = CategoriesFor(content, layer, function, context.LockedWorlds);
                 if (forced.Count != 1 || forced[0].ViewMode != mode)
                 {
                     break;
@@ -546,10 +547,10 @@ namespace Shards.Core.Run
             streak++;
             if (streak > limit) return false;
             var memo = new Dictionary<long, bool>();
-            return FeasibleTail(content, context.FullJourney, layer.Layer, step, mode, streak, limit, memo);
+            return FeasibleTail(content, context.FullJourney, layer.Layer, step, mode, streak, limit, memo, context.LockedWorlds);
         }
 
-        private static bool FeasibleTail(ContentDatabase content, bool fullJourney, int layerNumber, int step, ViewMode mode, int streak, int limit, Dictionary<long, bool> memo)
+        private static bool FeasibleTail(ContentDatabase content, bool fullJourney, int layerNumber, int step, ViewMode mode, int streak, int limit, Dictionary<long, bool> memo, IReadOnlyCollection<string> lockedWorlds)
         {
             long key = (((long)layerNumber * 16 + step) * 8 + (int)mode) * 8 + streak;
             if (memo.TryGetValue(key, out bool cached)) return cached;
@@ -576,7 +577,7 @@ namespace Shards.Core.Run
                 }
 
                 nextStep = 0;
-                choices = CategoriesFor(content, nextLayer, RoomFunction.Start);
+                choices = CategoriesFor(content, nextLayer, RoomFunction.Start, lockedWorlds);
             }
             else
             {
@@ -586,7 +587,7 @@ namespace Shards.Core.Run
                     choices = new List<RoomCategory>();
                     foreach (RoomFunction function in new[] { RoomFunction.Combat, RoomFunction.Elite, RoomFunction.Hard })
                     {
-                        foreach (RoomCategory category in CategoriesFor(content, layer, function))
+                        foreach (RoomCategory category in CategoriesFor(content, layer, function, lockedWorlds))
                         {
                             if (!choices.Contains(category)) choices.Add(category);
                         }
@@ -595,7 +596,7 @@ namespace Shards.Core.Run
                 else
                 {
                     RoomFunction function = nextStep == layer.CombatRooms + 1 ? RoomFunction.Rest : RoomFunction.Boss;
-                    choices = CategoriesFor(content, layer, function);
+                    choices = CategoriesFor(content, layer, function, lockedWorlds);
                 }
             }
 
@@ -615,7 +616,7 @@ namespace Shards.Core.Run
             {
                 ViewMode nextMode = modes[i];
                 int nextStreak = nextMode == mode ? streak + 1 : 1;
-                if (nextStreak <= limit && FeasibleTail(content, fullJourney, nextLayerNumber, nextStep, nextMode, nextStreak, limit, memo))
+                if (nextStreak <= limit && FeasibleTail(content, fullJourney, nextLayerNumber, nextStep, nextMode, nextStreak, limit, memo, lockedWorlds))
                 {
                     memo[key] = true;
                     return true;
@@ -660,20 +661,31 @@ namespace Shards.Core.Run
             return stream.Pick(fresh.Count > 0 ? fresh : candidates).Id;
         }
 
-        /// <summary>这一层的房间类别里,有可用于给定功能类型的模板的那些(按 run.json 里的顺序)。</summary>
-        private static List<RoomCategory> CategoriesFor(ContentDatabase content, LayerPlanDef layer, RoomFunction function)
+        /// <summary>这一层的房间类别里,世界可用且可用于给定功能类型的模板的那些(按 run.json 里的顺序)。</summary>
+        private static List<RoomCategory> CategoriesFor(ContentDatabase content, LayerPlanDef layer, RoomFunction function, IReadOnlyCollection<string> lockedWorlds = null)
         {
             var list = new List<RoomCategory>();
             for (int i = 0; i < layer.RoomCategories.Count; i++)
             {
                 RoomCategory category = layer.RoomCategories[i].ToCategory();
-                if (RoomTemplates.Any(content, category, function))
+                if (IsWorldEligible(category.WorldId, lockedWorlds) && RoomTemplates.Any(content, category, function))
                 {
                     list.Add(category);
                 }
             }
 
             return list;
+        }
+
+        private static bool IsWorldEligible(string world, IReadOnlyCollection<string> lockedWorlds)
+        {
+            if (lockedWorlds == null || lockedWorlds.Count == 0 || string.IsNullOrEmpty(world)) return true;
+            foreach (string locked in lockedWorlds)
+            {
+                if (string.Equals(locked, world, StringComparison.Ordinal)) return false;
+            }
+
+            return true;
         }
 
         private static List<RewardCategory> OfferableCategories(ContentDatabase content, PlayerBuild build, DoorContext context, List<RewardCategory> drawPool = null)

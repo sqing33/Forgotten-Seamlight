@@ -192,6 +192,37 @@ namespace Shards.Tests
             Assert.That(resumed.Doors.Count, Is.EqualTo(0), "战斗未清回到房初,门仍关闭");
         }
 
+        [UnityTest, Timeout(120000)]
+        public IEnumerator FullJourney_LockedWorld_IsFrozenAndPersistedThroughResume()
+        {
+            string dir = SubDir("locked-world");
+            yield return StartSession(dir);
+            _game.Journey.StartFullJourney(false, new[] { "world.ukiyo" });
+            yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.InControl, 6000, "锁定世界的五层旅程未进入起始房间。");
+            var run = _game.Journey.Run;
+            Assert.That(run.IsFullJourney, Is.True);
+            Assert.That(run.IsWorldEligible("world.ukiyo"), Is.False, "传入锁定集合后浮世绘不可用");
+            Assert.That(run.IsWorldEligible("world.pastoral"), Is.True, "未锁世界仍可用");
+            JObject payload = ReadPayload(dir);
+            var locked = payload["checkpoint"]["LockedWorlds"] as JArray;
+            Assert.That(locked, Is.Not.Null, "断点应保存冻结的被锁世界集合");
+            Assert.That(locked.Select(t => (string)t), Does.Contain("world.ukiyo"));
+
+            yield return WaitFrames(2);
+            yield return Tap(Keyboard.escapeKey);
+            yield return WaitUntil(() => _game.Ui.TopModal?.Root?.Q<Button>("pause-save-exit") != null, 360, "Esc 未打开暂停页。");
+            yield return Click(_game.Ui.TopModal.Root.Q<Button>("pause-save-exit"));
+            yield return WaitUntil(() => _game.Flow.Current == FlowStateId.MainMenu && _game.Journey.Run == null, 900, "保存退出后应回到主菜单。");
+            UnityEngine.Object.Destroy(_game.gameObject);
+            yield return null;
+            _game = null;
+            yield return StartSession(dir);
+            yield return Click(_game.Ui.GetLayer(UiLayer.Hud).Q<Button>("main-continue"));
+            yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.InControl, 6000, "继续后应恢复五层旅程。");
+            Assert.That(_game.Journey.Run.IsWorldEligible("world.ukiyo"), Is.False, "恢复后被锁世界仍冻结");
+            Assert.That(_game.Journey.Run.LockedWorlds, Does.Contain("world.ukiyo"));
+        }
+
         [UnityTest, Timeout(60000)]
         public IEnumerator FullJourney_FixedDifficulty_IsRecordedInRunAndCheckpoint()
         {

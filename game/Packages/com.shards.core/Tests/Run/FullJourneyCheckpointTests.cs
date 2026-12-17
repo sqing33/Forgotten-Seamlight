@@ -500,6 +500,49 @@ namespace Shards.Core.Tests.Run
         }
 
         [Test]
+        public void 被锁世界随断点冻结_恢复后各节点仍不抽取该世界()
+        {
+            var locked = new[] { "world.ukiyo" };
+            RunState run = RunState.StartJourney(_content, 20261218UL, RunFixtures.EmptyBuild(_content).Build, false, locked);
+            Assert.IsFalse(run.IsWorldEligible("world.ukiyo"));
+
+            CrossingCheckpoint initial = Save(run, "journey-locked");
+            RunState restored = Restore(initial);
+            Assert.IsFalse(restored.IsWorldEligible("world.ukiyo"), "恢复后冻结的被锁世界仍生效");
+            CollectionAssert.Contains(restored.LockedWorlds, "world.ukiyo");
+
+            CrossingCheckpoint layer5Start = null;
+            int guard = 0;
+            while (!restored.IsEnded && guard++ < 90)
+            {
+                Assert.AreNotEqual("world.ukiyo", restored.CurrentRoom.WorldId, "被锁世界不得进入房间与编组");
+                foreach (RoomPlan door in restored.Doors)
+                    Assert.AreNotEqual("world.ukiyo", door.WorldId, "被锁世界不得进入门牌");
+                if (restored.CurrentRoom.Layer == 5 && restored.CurrentRoom.Function == RoomFunction.Start && layer5Start == null)
+                {
+                    layer5Start = Save(restored, "journey-locked-layer5");
+                    restored = Restore(layer5Start);
+                    Assert.IsFalse(restored.IsWorldEligible("world.ukiyo"), "过渡到第 5 层后被锁世界仍冻结");
+                    CollectionAssert.Contains(restored.LockedWorlds, "world.ukiyo");
+                    continue;
+                }
+
+                if (restored.CurrentRoom.HasEnemies) restored.CompleteRoom();
+                else if (restored.CurrentRoom.Function == RoomFunction.Rest && restored.CanUseRestPoint) restored.UseRestPoint();
+                if (restored.IsEnded) break;
+                if (restored.Reward != null) restored.Reward.Skip();
+                if (restored.Doors.Count > 0) restored.EnterDoor(0);
+                else break;
+            }
+
+            Assert.IsNotNull(layer5Start, "锁定浮世绘仍应能走到第 5 层起点");
+            Assert.AreEqual(RunOutcome.Victory, restored.Outcome);
+            Assert.AreEqual(5, restored.CurrentRoom.Layer);
+            Assert.IsFalse(restored.History.Any(h => h.WorldId == "world.ukiyo"));
+            Assert.IsFalse(restored.DoorHistory.SelectMany(d => d).Any(d => d.WorldId == "world.ukiyo"));
+        }
+
+        [Test]
         public void 固定难度断点往返保留模式与总层数_错误配置恢复拒绝且不污染原进度()
         {
             RunState fixedRun = Start(404UL, true);

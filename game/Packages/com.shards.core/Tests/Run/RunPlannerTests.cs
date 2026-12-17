@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Shards.Core.Build;
@@ -340,33 +341,57 @@ namespace Shards.Core.Tests.Run
         [Test]
         public void 性质_同一次提供的门尽量通向不同的房间类别()
         {
+            // 生产首层按 D02 只有田园 S/T 两类,连续同档上限与必经休整/Boss 同档时不可能每处都剩两类可选;
+            // 这里用同一套数据加载一份含 3 个视角档位、5 个房间类别的单层测试夹具,验证多样性算法本身的保证不变。
+            ContentLoadResult edited = RunFixtures.LoadWithRun(root =>
+            {
+                var layers = (JArray)root["layers"];
+                var first = (JObject)layers[0];
+                first.Remove("bossReward");
+                var categories = (JArray)first["roomCategories"];
+                categories.Add(new JObject { ["world"] = "world.pastoral", ["viewMode"] = "firstPerson" });
+                categories.Add(new JObject { ["world"] = "world.papercut", ["viewMode"] = "overShoulder" });
+                categories.Add(new JObject { ["world"] = "world.papercut", ["viewMode"] = "topDown2D" });
+                root["layers"] = new JArray { first };
+            });
+            Assert.IsTrue(edited.Ok, RunFixtures.Describe(edited));
+
             int allDistinct = 0;
             int sets = 0;
-            ForAllRuns(sim =>
+            for (ulong seed = 1; seed <= Seeds; seed++)
             {
-                RunState run = sim.Run;
-                if (!AtChoicePoint(run))
+                DoorPolicy doors = DoorPolicies[(int)(seed % (ulong)DoorPolicies.Length)];
+                RewardPolicy rewards = RewardPolicies[(int)((seed / (ulong)DoorPolicies.Length) % (ulong)RewardPolicies.Length)];
+                RunSim sim = Play(edited.Database, seed, doors, rewards, s =>
                 {
-                    return;
-                }
+                    RunState run = s.Run;
+                    if (!AtChoicePoint(run))
+                    {
+                        return;
+                    }
 
-                var categories = new HashSet<RoomCategory>();
-                foreach (RoomPlan door in run.Doors)
-                {
-                    categories.Add(door.Category);
-                }
+                    var categories = new HashSet<RoomCategory>();
+                    foreach (RoomPlan door in run.Doors)
+                    {
+                        categories.Add(door.Category);
+                    }
 
-                // 首层按 D02 只有田园 S/T 两个类别;连续同档限制与必经休整/Boss 同档可能把唯一异档排除时,
-                // 允许同一次门落到同一类别,但仍必须真的生成门且都在类别池内。
-                Assert.That(categories.Count, Is.GreaterThanOrEqualTo(1), Describe(run.Doors));
-                Assert.That(run.Doors.Count, Is.InRange(2, 3), Describe(run.Doors));
+                    // 三个视角档位里最多只有一个会因为"同档位连续"被排除,5 个类别覆盖三档所以至少剩两个类别。
+                    Assert.That(categories.Count, Is.GreaterThanOrEqualTo(2), Describe(run.Doors));
 
-                sets++;
-                allDistinct += categories.Count == run.Doors.Count ? 1 : 0;
-            }, null);
+                    // 第一个选择点上三个视角档位都可用:有几扇门就通向几个不同的类别。
+                    if (run.CurrentRoom.Step == 1)
+                    {
+                        Assert.AreEqual(run.Doors.Count, categories.Count, Describe(run.Doors));
+                    }
+
+                    sets++;
+                    allDistinct += categories.Count == run.Doors.Count ? 1 : 0;
+                });
+            }
 
             Assert.That(sets, Is.GreaterThan(0));
-            Assert.That(allDistinct, Is.GreaterThan(0));
+            Assert.That(allDistinct, Is.GreaterThan(sets * 3 / 4));
         }
 
         // ---------- run-structure:层的编排 ----------
@@ -618,6 +643,20 @@ namespace Shards.Core.Tests.Run
                 new RoomCategory("world.ukiyo", ViewMode.OverShoulder),
                 new RoomCategory("world.pixel", ViewMode.TopDown2D),
             }, all);
+            // 浮世绘只在第 5 层出现,第 5 层同时有不依赖浮世绘的 pixel T 兜底类别。
+            for (int layer = 1; layer <= 4; layer++)
+            {
+                Assert.That(CategoriesOf(db.Run.FindLayer(layer)).Any(c => c.WorldId == "world.ukiyo"), Is.False,
+                    "浮世绘不得出现在第 " + layer + " 层");
+            }
+
+            var fifth = CategoriesOf(db.Run.FindLayer(5));
+            Assert.That(fifth.Contains(new RoomCategory("world.ukiyo", ViewMode.OverShoulder)), Is.True, "第 5 层含可选浮世绘");
+            Assert.That(fifth.Contains(new RoomCategory("world.pixel", ViewMode.TopDown2D)), Is.True, "第 5 层含不依赖浮世绘的兜底类别");
+            var eligibility = db.Run.WorldEligibility;
+            Assert.IsNotNull(eligibility, "run.json 应配置世界资格表");
+            Assert.That(eligibility.Any(e => e.World == "world.ukiyo" && !string.IsNullOrEmpty(e.UnlockKey)), Is.True,
+                "浮世绘应登记解锁键,由 WP-03 接解锁来源");
             CollectionAssert.AreEquivalent(ViewModes.All, db.Worlds.Get("world.pastoral").ViewModes);
             foreach (RoomTemplateDef template in db.RoomTemplates.Items)
             {

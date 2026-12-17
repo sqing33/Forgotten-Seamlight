@@ -1,0 +1,214 @@
+Mono path[0] = 'C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-9cfcfc4c/game/Build/Win64/Shards_Data/Managed'
+Mono config path = 'C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-9cfcfc4c/game/Build/Win64/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.7.0f1 (ea2b73bb28cf)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-9cfcfc4c/game/Build/Win64/Shards_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 5070
+[D3D12 Device Filter] Driver Version: 32.0.16.1742
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 11943 MB
+[D3D12 Device Filter] Processor Count: 24
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 5070 (ID=0x2f04)
+    Vendor:          NVIDIA
+    VRAM:            11943 MB
+    App VRAM Budget: 11175 MB
+    Driver:          32.0.16.1742
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.043 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.463500 ms
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 seed=3 room=#8/0 L1 Boss world.pastoral×OverShoulder room.pastoral.boss reward=Boon+ExtraPick power=239 seed=2E413630B98E8415 [Boss budget=0 cost=0 hp×1.025909 dmg×1.012954 | enemy.boss.scarecrow] phase=RoomCleared
+[Shards] Timing version=0.1.0 build=d6f135d077a64978a0521f2a0ff7484b seed=3 input=resume god=True
+[Shards] Run seed=3
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=8 phase=RoomCleared picks=1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #8/0 L1 Boss world.pastoral×OverShoulder room.pastoral.boss reward=Boon+ExtraPick power=239 seed=2E413630B98E8415 [Boss budget=0 cost=0 hp×1.025909 dmg×1.012954 | enemy.boss.scarecrow] layout=pastoral.ots.boss.threshing-floor
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=8 phase=RoomCleared picks=1
+[Shards] Flow: RoomSealEntrance -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=2 candidates=boon.sword_wave:Epic,boon.skill_cooldown:Common,boon.frost_enchant:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=239 seed=53D1DD9D416EE84A
+[Shards] Control room=8 mode=OverTheShoulder hp=100 door_ms=859.2
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=8 phase=RoomCleared picks=2
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=9 phase=RoomCleared picks=-1
+[Shards] Timing room=8 layout=room.pastoral.boss fight=0.0000 choice=0.0767 transition=0.9960 pause=0.0671 travel=29.1968 wall=30.3365
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=239 seed=53D1DD9D416EE84A layout=pastoral.td2d.start.yard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=9 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #10/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Mod power=277 seed=0D3E56B23C506979 [Combat budget=15 cost=20 hp×0.75 dmg×0.875 | enemy.ink_shadow | enemy.chaser]
+[Shards] Control room=9 mode=TopDown2D hp=100 door_ms=1018.7
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=9 phase=RoomCleared picks=-1
+[Shards] Timing room=9 layout=pastoral.td2d.start.yard fight=0.0000 choice=0.0000 transition=0.9892 pause=0.0000 travel=20.6368 wall=21.6260
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #10/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Mod power=277 seed=0D3E56B23C506979 [Combat budget=15 cost=20 hp×0.75 dmg×0.875 | enemy.ink_shadow | enemy.chaser] layout=ink.ots.combat.bay
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=10 mode=OverTheShoulder hp=100 door_ms=1242.2
+[Shards] Encounter ink.ots.combat.bay -> ink.ots.combat.bay seed=0D3E56B23C506979 wave=1/2 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=52.5 hpScale=0.75 dmgScale=0.875 at=(-7.76, 0.00, -26.90)
+[Shards] Encounter ink.ots.combat.bay -> ink.ots.combat.bay seed=0D3E56B23C506979 wave=2/2 | enemy.chaser pack=-1 elite=False affixes=[] hp=45 hpScale=0.75 dmgScale=0.875 at=(9.83, 0.00, -27.45)
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=10 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.pierce:Common,mod.lightweight:Common,mod.ember_core:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #11/0 L2 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=None power=277 seed=DC6DB1B8E563EB1E [Combat budget=105.6757 cost=101 hp×1.046294 dmg×1.023147 | enemy.chaser, enemy.chaser, enemy.shooter, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.chaser, enemy.charger, enemy.charger]
+[Shards] Door 1: #11/1 L2 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Heal power=277 seed=3258DC0D0D49580A [Combat budget=105.6757 cost=96 hp×1.100788 dmg×1.050394 | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.charger, enemy.chaser | enemy.chaser, enemy.shooter, enemy.shooter, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=10 phase=RoomCleared picks=0
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=10 phase=RoomCleared picks=1
+[Shards] Timing room=10 layout=ink.ots.combat.bay fight=3.9274 choice=0.0944 transition=1.2166 pause=0.0000 travel=21.8796 wall=27.1180
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #11/0 L2 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=None power=277 seed=DC6DB1B8E563EB1E [Combat budget=105.6757 cost=101 hp×1.046294 dmg×1.023147 | enemy.chaser, enemy.chaser, enemy.shooter, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.chaser, enemy.charger, enemy.charger] layout=pastoral.ots.combat.orchard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=11 mode=OverTheShoulder hp=100 door_ms=1022.1
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=DC6DB1B8E563EB1E wave=1/3 | enemy.chaser pack=-1 elite=False affixes=[] hp=62.77763 hpScale=1.04629385 dmgScale=1.02314687 at=(-4.17, 0.00, -33.62) | enemy.chaser pack=-1 elite=False affixes=[] hp=62.77763 hpScale=1.04629385 dmgScale=1.02314687 at=(3.32, 0.00, -33.97) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.8517532 hpScale=1.04629385 dmgScale=1.02314687 at=(8.87, 0.00, -28.92) | enemy.shooter pack=-1 elite=False affixes=[] hp=41.8517532 hpScale=1.04629385 dmgScale=1.02314687 at=(-17.72, 0.00, -28.91)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=DC6DB1B8E563EB1E wave=2/3 | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(-4.17, 0.00, -33.62) | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(-2.87, 0.00, -33.62) | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(-5.47, 0.00, -33.62) | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(-4.17, 0.00, -32.32) | enemy.fluff pack=0 elite=False affixes=[] hp=12.5555267 hpScale=1.04629385 dmgScale=1.02314687 at=(-4.17, 0.00, -34.92)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=DC6DB1B8E563EB1E wave=3/3 | enemy.chaser pack=-1 elite=False affixes=[] hp=62.77763 hpScale=1.04629385 dmgScale=1.02314687 at=(3.32, 0.00, -33.97) | enemy.charger pack=-1 elite=False affixes=[] hp=94.16645 hpScale=1.04629385 dmgScale=1.02314687 at=(8.87, 0.00, -28.92) | enemy.charger pack=-1 elite=False affixes=[] hp=94.16645 hpScale=1.04629385 dmgScale=1.02314687 at=(-17.72, 0.00, -28.91)
+[Shards] Coin +12 source=coin:L2-r11-d0 total=12
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=11 phase=RoomCleared picks=-1
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #12/0 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Relic power=292 seed=DD236F7D14A3C88A [Combat budget=36.16 cost=32 hp×1.13 dmg×1.065 | enemy.ink_shadow | enemy.shooter, enemy.chaser]
+[Shards] Door 1: #12/1 L2 Combat world.ink×FirstPerson ink.fp.combat.ferry reward=Boon power=292 seed=DBCF61F4B7646335 [Combat budget=36.16 cost=32 hp×1.13 dmg×1.065 | enemy.ink_shadow | enemy.shooter, enemy.chaser]
+[Shards] Timing room=11 layout=room.pastoral.shoulder.b fight=23.3635 choice=0.0000 transition=0.9932 pause=0.0000 travel=15.5627 wall=39.9194
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #12/0 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Relic power=292 seed=DD236F7D14A3C88A [Combat budget=36.16 cost=32 hp×1.13 dmg×1.065 | enemy.ink_shadow | enemy.shooter, enemy.chaser] layout=ink.fp.combat.gallery
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=12 mode=FirstPerson hp=100 door_ms=1030.6
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=DD236F7D14A3C88A wave=1/2 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=79.1 hpScale=1.13 dmgScale=1.065 at=(-4.17, 0.00, -44.87)
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=DD236F7D14A3C88A wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=45.2 hpScale=1.13 dmgScale=1.065 at=(3.32, 0.00, -45.22) | enemy.chaser pack=-1 elite=False affixes=[] hp=67.8 hpScale=1.13 dmgScale=1.065 at=(9.83, 0.00, -47.45)
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=12 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Relic picks=1 candidates=relic.sewing_kit:Common,relic.tailwind_charm:Common,relic.rime_cloak:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #13/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bridge reward=Mod power=292 seed=85E0C65DC2878AAB [Combat budget=51.54461 cost=48 hp×1.073846 dmg×1.036923 | enemy.shooter, enemy.chaser | enemy.charger, enemy.chaser]
+[Shards] Door 1: #13/1 L2 Event world.ink×OverShoulder ink.ots.event.inkstall reward=None power=292 seed=22F43C28987D0D6A
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=12 phase=RoomCleared picks=1
+[Shards] Timing room=12 layout=ink.fp.combat.gallery fight=7.3202 choice=0.0934 transition=0.9998 pause=0.0000 travel=26.6555 wall=35.0689
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #13/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bridge reward=Mod power=292 seed=85E0C65DC2878AAB [Combat budget=51.54461 cost=48 hp×1.073846 dmg×1.036923 | enemy.shooter, enemy.chaser | enemy.charger, enemy.chaser] layout=ink.ots.combat.bridge
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=13 mode=OverTheShoulder hp=100 door_ms=1036.5
+[Shards] Encounter ink.ots.combat.bridge -> ink.ots.combat.bridge seed=85E0C65DC2878AAB wave=1/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=42.9538422 hpScale=1.0738461 dmgScale=1.036923 at=(-29.13, 0.00, 5.48) | enemy.chaser pack=-1 elite=False affixes=[] hp=64.43076 hpScale=1.0738461 dmgScale=1.036923 at=(-19.40, 0.00, 7.76)
+[Shards] Encounter ink.ots.combat.bridge -> ink.ots.combat.bridge seed=85E0C65DC2878AAB wave=2/2 | enemy.charger pack=-1 elite=False affixes=[] hp=96.64615 hpScale=1.0738461 dmgScale=1.036923 at=(-19.40, 0.00, 7.76) | enemy.chaser pack=-1 elite=False affixes=[] hp=64.43076 hpScale=1.0738461 dmgScale=1.036923 at=(-29.52, 0.00, -6.94)
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=13 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.split:Rare,mod.pierce:Common,mod.lightweight:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #14/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Boon power=307 seed=C3E05E1276519754 [Combat budget=33.85143 cost=32 hp×1.057857 dmg×1.028929 | enemy.ink_shadow | enemy.shooter | enemy.chaser]
+[Shards] Door 1: #14/1 L2 Elite world.ink×OverShoulder ink.ots.combat.bay reward=Relic+RarityUp power=307 seed=7035B54D3A25602C [Elite budget=59.24 cost=56 hp×1.057857 dmg×1.028929 | enemy.shooter[elite affix.shield], enemy.ink_shadow | enemy.chaser]
+[Shards] Door 2: #14/2 L2 Shop world.pastoral×TopDown2D pastoral.td2d.shop.market reward=None power=307 seed=94EE41D9A4220B0F
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=13 phase=RoomCleared picks=0
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=13 phase=RoomCleared picks=1
+[Shards] Timing room=13 layout=ink.ots.combat.bridge fight=8.4571 choice=0.3801 transition=1.0004 pause=0.0000 travel=24.2682 wall=34.1059
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #14/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Boon power=307 seed=C3E05E1276519754 [Combat budget=33.85143 cost=32 hp×1.057857 dmg×1.028929 | enemy.ink_shadow | enemy.shooter | enemy.chaser] layout=ink.ots.combat.bay
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=14 mode=OverTheShoulder hp=100 door_ms=1028.1
+[Shards] Encounter ink.ots.combat.bay -> ink.ots.combat.bay seed=C3E05E1276519754 wave=1/3 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=74.05 hpScale=1.05785716 dmgScale=1.02892852 at=(-7.76, 0.00, -26.90)
+[Shards] Encounter ink.ots.combat.bay -> ink.ots.combat.bay seed=C3E05E1276519754 wave=2/3 | enemy.shooter pack=-1 elite=False affixes=[] hp=42.3142853 hpScale=1.05785716 dmgScale=1.02892852 at=(9.83, 0.00, -27.45)
+[Shards] Encounter ink.ots.combat.bay -> ink.ots.combat.bay seed=C3E05E1276519754 wave=3/3 | enemy.chaser pack=-1 elite=False affixes=[] hp=63.4714279 hpScale=1.05785716 dmgScale=1.02892852 at=(-9.50, 0.00, -22.53)
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=14 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.dodge_recovery:Common,boon.frost_enchant:Rare,boon.fire_enchant:Rare
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #15/0 L2 Combat world.ink×FirstPerson ink.fp.combat.ferry reward=Heal power=329 seed=BC2107444DCF9FEB [Combat budget=50.784 cost=48 hp×1.058 dmg×1.029 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser]
+[Shards] Door 1: #15/1 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Mod power=329 seed=34E977F162271055 [Combat budget=50.784 cost=48 hp×1.058 dmg×1.029 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser]
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=14 phase=RoomCleared picks=1
+[Shards] Timing room=14 layout=ink.ots.combat.bay fight=8.6280 choice=0.0986 transition=0.9913 pause=0.0000 travel=20.8312 wall=30.5492
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #15/1 L2 Combat world.ink×FirstPerson ink.fp.combat.gallery reward=Mod power=329 seed=34E977F162271055 [Combat budget=50.784 cost=48 hp×1.058 dmg×1.029 | enemy.ink_shadow | enemy.shooter, enemy.charger, enemy.chaser] layout=ink.fp.combat.gallery
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=15 mode=FirstPerson hp=100 door_ms=1034.1
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=34E977F162271055 wave=1/2 | enemy.ink_shadow pack=-1 elite=False affixes=[] hp=74.06 hpScale=1.058 dmgScale=1.029 at=(-4.17, 0.00, -44.87)
+[Shards] Encounter ink.fp.combat.gallery -> ink.fp.combat.gallery seed=34E977F162271055 wave=2/2 | enemy.shooter pack=-1 elite=False affixes=[] hp=42.32 hpScale=1.058 dmgScale=1.029 at=(3.32, 0.00, -45.22) | enemy.charger pack=-1 elite=False affixes=[] hp=95.21999 hpScale=1.058 dmgScale=1.029 at=(9.83, 0.00, -47.45) | enemy.chaser pack=-1 elite=False affixes=[] hp=63.48 hpScale=1.058 dmgScale=1.029 at=(4.16, 0.00, -53.72)
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=15 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Mod picks=1 candidates=mod.lightweight:Common,mod.ember_core:Rare,mod.overload:Epic
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #16/0 L2 Rest world.pastoral×TopDown2D pastoral.td2d.rest.well reward=None power=341 seed=B7174D880D04B7F7
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=15 phase=RoomCleared picks=0
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=15 phase=RoomCleared picks=1
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=16 phase=RoomCleared picks=-1
+[Shards] Timing room=15 layout=ink.fp.combat.gallery fight=8.5359 choice=0.3702 transition=0.9952 pause=0.0000 travel=27.1927 wall=37.0940
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #16/0 L2 Rest world.pastoral×TopDown2D pastoral.td2d.rest.well reward=None power=341 seed=B7174D880D04B7F7 layout=pastoral.td2d.rest.well
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=16 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> Rest
+[Shards] Door 0: #17/0 L2 Boss world.ink×FirstPerson ink.fp.boss.pool reward=None power=368 seed=C014543446DCF3BB [Boss budget=0 cost=0 hp×1.024706 dmg×1.012353 | enemy.boss.ink_tide]
+[Shards] Control room=16 mode=TopDown2D hp=100 door_ms=1032.3
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=16 phase=RoomCleared picks=-1
+[Shards] Rest healed=0 hp=100
+[Shards] Save run=cx-83abb1c5973b4d2c9cf4766868a7b5f7 room=16 phase=RoomCleared picks=-1
+[Shards] Timing room=16 layout=pastoral.td2d.rest.well fight=0.0000 choice=0.0000 transition=0.9865 pause=0.0000 travel=11.0566 wall=12.0431
+[Shards] Flow: Rest -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #17/0 L2 Boss world.ink×FirstPerson ink.fp.boss.pool reward=None power=368 seed=C014543446DCF3BB [Boss budget=0 cost=0 hp×1.024706 dmg×1.012353 | enemy.boss.ink_tide] layout=ink.fp.boss.pool
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> Boss
+[Shards] Control room=17 mode=FirstPerson hp=100 door_ms=1028.9
+[Shards] Encounter ink.fp.boss.pool -> ink.fp.boss.pool seed=C014543446DCF3BB wave=1/1 | enemy.boss.ink_tide pack=-1 elite=False affixes=[] hp=1639.52942 hpScale=1.02470589 dmgScale=1.012353 at=(0.00, 0.00, 15.00)
+[Shards] Timing room=17 layout=ink.fp.boss.pool fight=44.6452 choice=0.0000 transition=0.9894 pause=0.0000 travel=0.0000 wall=45.6346
+[Shards] Timing outcome=Victory seed=3 game=627.5111 wall=313.4955 hp=100.00
+[Shards] Result Victory seed=3 rooms=17 kills=72 elapsed=627.5
+[Shards] Flow: Boss -> Results
+[Shards] Flow: Results -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

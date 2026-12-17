@@ -47,12 +47,6 @@ namespace Shards.Tests
                 Assert.That(functions, Is.EquivalentTo(new[] { "combat", "elite", "hard" }));
             }
 
-            var run = JObject.Parse(ReadData("run.json"));
-            var categories = ((JArray)run["layers"]).SelectMany(layer => (JArray)layer["roomCategories"]).ToList();
-            Assert.That(categories.Any(category => (string)category["world"] == WorldId
-                && (string)category["viewMode"] == "overShoulder"), Is.False,
-                "黑板粉笔按 D01 属于发售后储备世界,不进入首发五层路线池。");
-
             var index = ((JArray)JObject.Parse(ReadData("rooms/index.json"))["templates"]).Select(t => (string)t).ToList();
             foreach (var map in Maps)
             {

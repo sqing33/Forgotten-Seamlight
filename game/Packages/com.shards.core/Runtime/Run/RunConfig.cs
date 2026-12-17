@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Shards.Core.Data;
@@ -29,6 +30,13 @@ namespace Shards.Core.Run
         /// <summary>整条路线的结构约束:最多几层、每层几个常规位、全路线常规位总数范围。</summary>
         [JsonProperty(Required = Required.Always)]
         public RouteRulesConfig Route { get; set; }
+
+        /// <summary>
+        /// 世界资格表:列出带解锁条件的世界及解锁键。未列出的世界默认始终可用;
+        /// 运行时由调用方提供被锁世界集合(WP-03 接解锁来源),被锁世界不会进入门牌、模板抽取与首领候选。
+        /// </summary>
+        [JsonProperty]
+        public List<WorldEligibilityDef> WorldEligibility { get; set; }
 
         /// <summary>清房后提供的门的规则。</summary>
         [JsonProperty(Required = Required.Always)]
@@ -70,6 +78,17 @@ namespace Shards.Core.Run
                     if (StartingWeapons[i] != null)
                     {
                         references.Add(ContentTables.Weapons, StartingWeapons[i].Weapon, "startingWeapons[" + i + "].weapon");
+                    }
+                }
+            }
+
+            if (WorldEligibility != null)
+            {
+                for (int i = 0; i < WorldEligibility.Count; i++)
+                {
+                    if (WorldEligibility[i] != null)
+                    {
+                        references.Add(ContentTables.Worlds, WorldEligibility[i].World, "worldEligibility[" + i + "].world");
                     }
                 }
             }
@@ -138,10 +157,41 @@ namespace Shards.Core.Run
                 Route.Validate(issues, "route");
             }
 
+            ValidateWorldEligibility(issues);
             ValidateLayers(issues);
             Doors.Validate(issues, "doors");
             Rewards.Validate(issues, "rewards");
             Rest.Validate(issues, "rest");
+        }
+
+        private void ValidateWorldEligibility(ContentIssueReporter issues)
+        {
+            if (WorldEligibility == null) return;
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < WorldEligibility.Count; i++)
+            {
+                string prefix = "worldEligibility[" + i + "]";
+                WorldEligibilityDef entry = WorldEligibility[i];
+                if (entry == null)
+                {
+                    issues.Invalid(prefix, "不能为空");
+                    continue;
+                }
+
+                if (string.IsNullOrWhiteSpace(entry.World))
+                {
+                    issues.Invalid(prefix + ".world", "世界 id 不能为空");
+                }
+                else if (!seen.Add(entry.World))
+                {
+                    issues.Invalid(prefix + ".world", "世界资格重复:" + entry.World);
+                }
+
+                if (string.IsNullOrWhiteSpace(entry.UnlockKey))
+                {
+                    issues.Invalid(prefix + ".unlockKey", "解锁键不能为空");
+                }
+            }
         }
 
         private void ValidateLayers(ContentIssueReporter issues)
@@ -399,6 +449,17 @@ namespace Shards.Core.Run
                 }
             }
         }
+    }
+
+    /// <summary>一个带解锁条件的世界(run.json 的 worldEligibility[])。</summary>
+    public sealed class WorldEligibilityDef
+    {
+        [JsonProperty(Required = Required.Always)]
+        public string World { get; set; }
+
+        /// <summary>解锁键:WP-03 将它对应到局外档案的解锁项;没有接入来源时世界仍默认可用。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string UnlockKey { get; set; }
     }
 
     /// <summary>整条路线的结构约束(run.json 的 route 一节)。</summary>

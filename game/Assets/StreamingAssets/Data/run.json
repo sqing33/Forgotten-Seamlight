@@ -16,6 +16,12 @@
     "minTotalRegular": 25,
     "maxTotalRegular": 35
   },
+  "worldEligibility": [
+    {
+      "world": "world.ukiyo",
+      "unlockKey": "unlock.world.ukiyo"
+    }
+  ],
   "layers": [
     {
       "layer": 1,
@@ -90,10 +96,6 @@
         {
           "world": "world.papercut",
           "viewMode": "overShoulder"
-        },
-        {
-          "world": "world.papercut",
-          "viewMode": "topDown2D"
         }
       ],
       "bossReward": {
@@ -131,10 +133,6 @@
         {
           "world": "world.papercut",
           "viewMode": "topDown2D"
-        },
-        {
-          "world": "world.ukiyo",
-          "viewMode": "overShoulder"
         }
       ],
       "bossReward": {
@@ -174,12 +172,12 @@
           "viewMode": "topDown2D"
         },
         {
-          "world": "world.ukiyo",
-          "viewMode": "overShoulder"
-        },
-        {
           "world": "world.pixel",
           "viewMode": "topDown2D"
+        },
+        {
+          "world": "world.ukiyo",
+          "viewMode": "overShoulder"
         }
       ],
       "bossCandidates": [

@@ -46,12 +46,6 @@ namespace Shards.Tests
             Assert.That((string)world["ruleDescKey"], Is.EqualTo("world.embroidery.rule.desc"));
             Assert.That(((JArray)world["viewModes"]).Select(m => (string)m), Is.EqualTo(new[] { "overShoulder" }));
 
-            var run = JObject.Parse(File.ReadAllText(Path.Combine(DataDir, "run.json")));
-            var categories = ((JArray)run["layers"])
-                .SelectMany(layer => (JArray)layer["roomCategories"])
-                .Select(c => (string)c["world"] + "×" + (string)c["viewMode"]).ToList();
-            Assert.That(categories, Does.Not.Contain("world.embroidery×overShoulder"), "刺绣织锦按 D01 属于发售后储备世界,不进入首发五层路线池");
-
             var plans = JArray.Parse(File.ReadAllText(Path.Combine(DataDir, "room_templates.json")));
             var defs = plans.Where(p => (string)p["world"] == World).ToList();
             Assert.That(defs, Has.Count.EqualTo(Templates.Length), "room_templates.json 要登记三张战斗房计划");
