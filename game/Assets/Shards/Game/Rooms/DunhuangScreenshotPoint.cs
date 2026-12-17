@@ -116,7 +116,7 @@ namespace Shards.Game.Rooms
                     }
 
                     inward.Normalize();
-                    player.Teleport(door.Position + inward * 8f + Vector3.up * 0.1f);
+                    player.Teleport(door.Position + inward * 18f + Vector3.up * 0.1f);
                     player.SnapFacing(-inward);
                     break;
                 }
