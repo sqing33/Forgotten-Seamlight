@@ -847,20 +847,28 @@ namespace Shards.Game.Flow
             if (Live) _menus.Hint(entry.Profile.Id, entry.FirstTimeThisRun);
         }
 
+        /// <summary>规则横幅文案:田园/水墨/剪纸三档按 main 专门取值一字不变;新增世界按 WorldId 取规则键、
+        /// 缺键回退旧文案;玻璃追加句只放在新增世界分支内。</summary>
+        public string ResolveRuleText(string worldId, int step)
+        {
+            var rule = _boot.Localizer.Get(worldId == "world.papercut"
+                ? "journey.field.rule.papercut"
+                : worldId == "world.ink" ? "crossing.ink" : "journey.field.rule");
+            if (worldId == "world.ink" && (step == 3 || step == 6))
+                rule += "\n" + _boot.Localizer.Get(step == 3 ? "crossing.line" : "crossing.retrace");
+            if (worldId != "world.pastoral" && worldId != "world.ink" && worldId != "world.papercut")
+            {
+                var ruleKey = worldId + ".rule.name";
+                if (_boot.Localizer.HasKey(ruleKey)) rule = _boot.Localizer.Get(ruleKey);
+                if (worldId == "world.stainedglass") rule += "\n" + _boot.Localizer.Get("crossing.glass");
+            }
+            return rule;
+        }
+
         void GrantControl(RoomPlan plan)
         {
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
-            var rule = _boot.Localizer.Get(plan.WorldId == "world.papercut"
-                ? "journey.field.rule.papercut"
-                : _ink == null ? "journey.field.rule" : "crossing.ink");
-            if (_ink != null && (plan.Step == 3 || plan.Step == 6))
-                rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
-            // 既有世界横幅文案保持 main 原样;新增世界按 WorldId 取规则键,带 HasKey 兜底。
-            var ruleKey = plan.WorldId + ".rule.name";
-            if (plan.WorldId != "world.pastoral" && plan.WorldId != "world.ink" && plan.WorldId != "world.papercut"
-                && _boot.Localizer.HasKey(ruleKey))
-                rule = _boot.Localizer.Get(ruleKey);
-            if (_glass != null) rule += "\n" + _boot.Localizer.Get("crossing.glass");
+            var rule = ResolveRuleText(plan.WorldId, plan.Step);
             _menus.Banner(rule, 3.5f);
             RuleShown?.Invoke(plan);
             _boot.Flow.TransitionTo(FlowStateId.RoomSealEntrance);

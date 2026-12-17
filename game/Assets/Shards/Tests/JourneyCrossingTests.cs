@@ -478,6 +478,29 @@ namespace Shards.Tests
             Assert.That(payload["checkpoint"].Type, Is.EqualTo(JTokenType.Null));
         }
 
+        /// <summary>四档横幅文案解析:既有三档按 main 专门取值,新世界取规则键并追加玻璃句,缺键回退旧文案不显示键名。</summary>
+        [UnityTest, Timeout(3600000)]
+        public IEnumerator RuleBanner_FourWorlds_ResolveToFullSentences()
+        {
+            yield return StartSession(SubDir("rule-banner"));
+            var journey = _game.Journey;
+            Assert.That(journey, Is.Not.Null);
+            var loc = _game.Ui.Text.Localizer;
+            foreach (var key in new[] { "journey.field.rule", "crossing.ink", "crossing.line", "crossing.retrace",
+                "world.stainedglass.rule.name", "crossing.glass" })
+                Assert.That(loc.HasKey(key), Is.True, "键缺失会让横幅退化为键名: " + key);
+            Assert.That(journey.ResolveRuleText("world.pastoral", 1), Is.EqualTo(loc.Get("journey.field.rule")));
+            Assert.That(journey.ResolveRuleText("world.ink", 1), Is.EqualTo(loc.Get("crossing.ink")));
+            Assert.That(journey.ResolveRuleText("world.ink", 3),
+                Is.EqualTo(loc.Get("crossing.ink") + "\n" + loc.Get("crossing.line")));
+            Assert.That(journey.ResolveRuleText("world.papercut", 1),
+                Is.EqualTo(loc.Get("journey.field.rule.papercut")));
+            Assert.That(journey.ResolveRuleText("world.stainedglass", 1),
+                Is.EqualTo(loc.Get("world.stainedglass.rule.name") + "\n" + loc.Get("crossing.glass")));
+            Assert.That(journey.ResolveRuleText("world.dunhuang", 1), Is.EqualTo(loc.Get("journey.field.rule")),
+                "缺键的未知世界应回退旧文案,不显示键名。");
+        }
+
         /// <summary>开关开启后,回放驾驶沿基线门序走到第二层第一战斗位,经 JourneyController 实际进入玻璃房并完成房间规则。</summary>
         [UnityTest, Timeout(3600000)]
         public IEnumerator GlassRoute_JourneyController_EntersGlassRoomAndCompletesRoomRule()
