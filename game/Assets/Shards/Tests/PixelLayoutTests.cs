@@ -8,14 +8,14 @@ using Shards.Game.Views;
 
 namespace Shards.Tests
 {
-    /// <summary>像素数据目录(PixelData)的完整性:世界注册、原生敌人、本地化键与布局模板。</summary>
+    /// <summary>共享数据目录(Data)的像素登记完整性:世界注册、原生敌人、本地化键与布局模板。</summary>
     public sealed class PixelLayoutTests
     {
         [Test]
         public void 像素数据目录_含世界注册_原生敌人与本地化键()
         {
             var dir = PixelLayouts.DefaultDirectory;
-            Assert.That(Directory.Exists(dir), Is.True, "PixelData 目录应存在。");
+            Assert.That(Directory.Exists(dir), Is.True, "共享 Data 目录应存在。");
 
             var worlds = JArray.Parse(File.ReadAllText(Path.Combine(dir, "worlds.json")));
             var pixel = worlds.Children<JObject>().FirstOrDefault(w => (string)w["id"] == PixelLayouts.WorldId);
@@ -33,7 +33,7 @@ namespace Shards.Tests
             var loc = JObject.Parse(File.ReadAllText(Path.Combine(dir, "localization", "zh-Hans.json")));
             foreach (var key in new[] { "world.pixel.name", "world.pixel.rule.name", "world.pixel.rule.desc", "enemy.pixel_gridhopper.name" })
             {
-                Assert.That(loc[key], Is.Not.Null, $"本地化键 {key} 应在像素数据目录里。");
+                Assert.That(loc[key], Is.Not.Null, $"本地化键 {key} 应在共享 Data 的像素登记里。");
             }
         }
 
