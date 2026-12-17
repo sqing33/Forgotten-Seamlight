@@ -1,0 +1,23 @@
+
+const fs = require('fs');
+const root = process.argv[2];
+const d = root + '/game/Assets/StreamingAssets/Data';
+const loc = JSON.parse(fs.readFileSync(d + '/localization/zh-Hans.json','utf8'));
+const keys = Object.keys(loc).filter(k => k.includes('watercolor'));
+for (const k of keys) console.log('zh-Hans', k, '=', loc[k]);
+const worlds = JSON.parse(fs.readFileSync(d + '/worlds.json','utf8'));
+const arr = Array.isArray(worlds) ? worlds : (worlds.worlds || worlds.items);
+const w = arr.find(x => x.id === 'world.watercolor');
+console.log('world', JSON.stringify(w));
+const rt = JSON.parse(fs.readFileSync(d + '/room_templates.json','utf8'));
+const rta = Array.isArray(rt) ? rt : (rt.roomTemplates || rt.templates || rt.items);
+console.log('templates', JSON.stringify(rta.filter(x => (x.id||'').includes('watercolor'))));
+const run = JSON.parse(fs.readFileSync(d + '/run.json','utf8'));
+const layers = run.layers || run.run?.layers;
+const l1 = (layers || []).find(x => x.layer === 1 || x.index === 1 || x.id === 'layer.1');
+console.log('run layer1 cats watercolor', JSON.stringify((l1.roomCategories||[]).filter(c => JSON.stringify(c).includes('watercolor'))));
+const idx = JSON.parse(fs.readFileSync(d + '/rooms/index.json','utf8'));
+const ia = Array.isArray(idx) ? idx : (idx.layouts || idx.items || idx.rooms);
+console.log('index', JSON.stringify(ia.filter(x => (typeof x === 'string' ? x : x.id || '').includes('watercolor'))));
+const x = fs.readFileSync(root + '/2026-12-17-隙光-水彩世界/验证/watercolor-scene-shots.xml','utf8');
+console.log('shotxml', (x.match(/<test-run[^>]*>/) || [''])[0]);
