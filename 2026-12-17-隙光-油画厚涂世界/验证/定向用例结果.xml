@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="14" result="Passed" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-17 16:06:02Z" end-time="2026-12-17 16:06:23Z" duration="20.5232311">
+  <test-suite type="TestSuite" id="1739" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="618" result="Passed" start-time="2026-12-17 16:06:02Z" end-time="2026-12-17 16:06:23Z" duration="20.523231" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1740" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="618" result="Passed" start-time="2026-12-17 16:06:02Z" end-time="2026-12-17 16:06:23Z" duration="20.511360" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20040" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2473" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="618" result="Passed" start-time="2026-12-17 16:06:02Z" end-time="2026-12-17 16:06:23Z" duration="20.496894" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2474" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="618" result="Passed" start-time="2026-12-17 16:06:02Z" end-time="2026-12-17 16:06:23Z" duration="20.494570" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1936" name="ImpastoLayoutTests" fullname="Shards.Tests.ImpastoLayoutTests" classname="Shards.Tests.ImpastoLayoutTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-17 16:06:02Z" end-time="2026-12-17 16:06:03Z" duration="0.748048" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1937" name="Catalog_HasThreeDistinctOverTheShoulderCombatTemplates" fullname="Shards.Tests.ImpastoLayoutTests.Catalog_HasThreeDistinctOverTheShoulderCombatTemplates" methodname="Catalog_HasThreeDistinctOverTheShoulderCombatTemplates" classname="Shards.Tests.ImpastoLayoutTests" runstate="Runnable" seed="1807284942" result="Passed" start-time="2026-12-17 16:06:02Z" end-time="2026-12-17 16:06:03Z" duration="0.384258" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1940" name="Layouts_FollowAreaAndPerimeterCounts" fullname="Shards.Tests.ImpastoLayoutTests.Layouts_FollowAreaAndPerimeterCounts" methodname="Layouts_FollowAreaAndPerimeterCounts" classname="Shards.Tests.ImpastoLayoutTests" runstate="Runnable" seed="1020074061" result="Passed" start-time="2026-12-17 16:06:03Z" end-time="2026-12-17 16:06:03Z" duration="0.010742" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards][Impasto] template=impasto.ots.combat.garden-court base=34x34 area=1156 perimeter=136 cover=25(areaBound=24,perimBound=20,interior=13,near8m=6,frontNear8m=6) platforms=3 ramps=4 spawns=12 doors=4
+[Shards][Impasto] template=impasto.ots.combat.harbor-quay base=36x32 area=1152 perimeter=136 cover=24(areaBound=24,perimBound=20,interior=15,near8m=4,frontNear8m=4) platforms=2 ramps=3 spawns=12 doors=4
+[Shards][Impasto] template=impasto.ots.combat.wheat-slope base=40x30 area=1200 perimeter=140 cover=25(areaBound=25,perimBound=20,interior=12,near8m=4,frontNear8m=3) platforms=4 ramps=5 spawns=12 doors=4
+]]></output>
+            </test-case>
+            <test-case id="1938" name="Layouts_PassDataValidation_AtBaseSize_AndAtScaleFive" fullname="Shards.Tests.ImpastoLayoutTests.Layouts_PassDataValidation_AtBaseSize_AndAtScaleFive" methodname="Layouts_PassDataValidation_AtBaseSize_AndAtScaleFive" classname="Shards.Tests.ImpastoLayoutTests" runstate="Runnable" seed="533315957" result="Passed" start-time="2026-12-17 16:06:03Z" end-time="2026-12-17 16:06:03Z" duration="0.340309" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards][Impasto] scaled-layout template=impasto.ots.combat.garden-court bounds=170x170 cover=25->68 spawns=12->20 clusters=9 nearestOrigin=25.5m nearestAdded=38.3m nearestAll=25.5m frontOrigin45=25.5m frontAll45=25.5m addedWithin25=0 addedWithin40=1
+[Shards][Impasto] scaled-layout template=impasto.ots.combat.harbor-quay bounds=180x160 cover=24->58 spawns=12->20 clusters=7 nearestOrigin=26.5m nearestAdded=38.5m nearestAll=26.5m frontOrigin45=26.5m frontAll45=26.5m addedWithin25=0 addedWithin40=1
+[Shards][Impasto] scaled-layout template=impasto.ots.combat.wheat-slope bounds=200x150 cover=25->55 spawns=12->20 clusters=9 nearestOrigin=27.2m nearestAdded=33.5m nearestAll=27.2m frontOrigin45=30.2m frontAll45=30.2m addedWithin25=0 addedWithin40=1
+]]></output>
+            </test-case>
+            <test-case id="1939" name="ScaleConfig_AppliesToAllTemplates_AndFactorOneDisables" fullname="Shards.Tests.ImpastoLayoutTests.ScaleConfig_AppliesToAllTemplates_AndFactorOneDisables" methodname="ScaleConfig_AppliesToAllTemplates_AndFactorOneDisables" classname="Shards.Tests.ImpastoLayoutTests" runstate="Runnable" seed="85554359" result="Passed" start-time="2026-12-17 16:06:03Z" end-time="2026-12-17 16:06:03Z" duration="0.000938" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1941" name="ImpastoWorldTests" fullname="Shards.Tests.ImpastoWorldTests" classname="Shards.Tests.ImpastoWorldTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 16:06:03Z" end-time="2026-12-17 16:06:11Z" duration="7.927753" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1943" name="Pause_And_Rules_Pages_ShowImpastoWording" fullname="Shards.Tests.ImpastoWorldTests.Pause_And_Rules_Pages_ShowImpastoWording" methodname="Pause_And_Rules_Pages_ShowImpastoWording" classname="Shards.Tests.ImpastoWorldTests" runstate="Runnable" seed="977950590" result="Passed" start-time="2026-12-17 16:06:03Z" end-time="2026-12-17 16:06:06Z" duration="3.276725" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=2116325315 input=manual god=False
+[Shards] Run seed=2116325315
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=A313B3A75485A1ED layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.cyberpunk×FirstPerson room.cyberpunk.fp.b reward=Mod power=100 seed=CDFF55F8D685A08E [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp | enemy.chaser, enemy.shooter, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp, enemy.overload_wasp]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=590.1
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="1946" name="Playtest_EntersRoom_ClearsEnemies_AndSwitchesToNextRoom" fullname="Shards.Tests.ImpastoWorldTests.Playtest_EntersRoom_ClearsEnemies_AndSwitchesToNextRoom" methodname="Playtest_EntersRoom_ClearsEnemies_AndSwitchesToNextRoom" classname="Shards.Tests.ImpastoWorldTests" runstate="Runnable" seed="1173445575" result="Passed" start-time="2026-12-17 16:06:06Z" end-time="2026-12-17 16:06:08Z" duration="1.435004" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Impasto] Enter impasto.ots.combat.wheat-slope layout=impasto.ots.combat.wheat-slope scale=5
+[Shards][Impasto] 试玩入口就绪: impasto.ots.combat.wheat-slope。WASD 移动,空格跳跃,鼠标左键攻击;清房后走出口换下一张图。
+[Shards][Impasto] Enter impasto.ots.combat.harbor-quay layout=impasto.ots.combat.harbor-quay scale=5
+[Shards][Impasto] playtest switched impasto.ots.combat.wheat-slope -> impasto.ots.combat.harbor-quay scale=5
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1945" name="Scenery_Decorations_FollowAreaAndPerimeter_AndDisposeRestoresRoom" fullname="Shards.Tests.ImpastoWorldTests.Scenery_Decorations_FollowAreaAndPerimeter_AndDisposeRestoresRoom" methodname="Scenery_Decorations_FollowAreaAndPerimeter_AndDisposeRestoresRoom" classname="Shards.Tests.ImpastoWorldTests" runstate="Runnable" seed="567552882" result="Passed" start-time="2026-12-17 16:06:08Z" end-time="2026-12-17 16:06:09Z" duration="1.032041" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Impasto] scenery base dabs=17 ridges=28 bands=36 scale=1 clusters=0 clusterDecor=0 scaled dabs=429 ridges=140 bands=180 scale=5 clusters=9 clusterDecor=54
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1944" name="Templates_ScaleToFive_AndPassBuildAndNavigationValidation" fullname="Shards.Tests.ImpastoWorldTests.Templates_ScaleToFive_AndPassBuildAndNavigationValidation" methodname="Templates_ScaleToFive_AndPassBuildAndNavigationValidation" classname="Shards.Tests.ImpastoWorldTests" runstate="Runnable" seed="1935649060" result="Passed" start-time="2026-12-17 16:06:09Z" end-time="2026-12-17 16:06:10Z" duration="1.187942" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Impasto] build+nav ok template=impasto.ots.combat.wheat-slope scale=5 bounds=(200.00, 6.00, 150.00) total_ms=20.6 navmesh_ms=18.7
+[Shards][Impasto] build+nav ok template=impasto.ots.combat.harbor-quay scale=5 bounds=(180.00, 7.00, 160.00) total_ms=14.7 navmesh_ms=12.4
+[Shards][Impasto] build+nav ok template=impasto.ots.combat.garden-court scale=5 bounds=(170.00, 6.00, 170.00) total_ms=18.1 navmesh_ms=16.3
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="1942" name="WorldRegistration_Keys_AndBanner_ResolveImpastoWithoutFallback" fullname="Shards.Tests.ImpastoWorldTests.WorldRegistration_Keys_AndBanner_ResolveImpastoWithoutFallback" methodname="WorldRegistration_Keys_AndBanner_ResolveImpastoWithoutFallback" classname="Shards.Tests.ImpastoWorldTests" runstate="Runnable" seed="1179199603" result="Passed" start-time="2026-12-17 16:06:10Z" end-time="2026-12-17 16:06:11Z" duration="0.989792" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2283" name="RoomTemplateCatalogTests" fullname="Shards.Tests.RoomTemplateCatalogTests" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-17 16:06:11Z" end-time="2026-12-17 16:06:23Z" duration="11.803272" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2287" name="EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit" fullname="Shards.Tests.RoomTemplateCatalogTests.EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit" methodname="EveryTemplate_BuildPlusBakeStaysFarBelowTheThreeSecondRoomChangeLimit" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="269431131" result="Passed" start-time="2026-12-17 16:06:11Z" end-time="2026-12-17 16:06:17Z" duration="6.005383" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2286" name="EveryTemplate_BuildsAndPassesNavigationValidation" fullname="Shards.Tests.RoomTemplateCatalogTests.EveryTemplate_BuildsAndPassesNavigationValidation" methodname="EveryTemplate_BuildsAndPassesNavigationValidation" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="880670880" result="Passed" start-time="2026-12-17 16:06:17Z" end-time="2026-12-17 16:06:19Z" duration="2.282813" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2285" name="EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec" fullname="Shards.Tests.RoomTemplateCatalogTests.EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec" methodname="EveryTemplate_PassesDataValidation_AndTheCatalogMatchesTheSpec" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="1644468185" result="Passed" start-time="2026-12-17 16:06:19Z" end-time="2026-12-17 16:06:21Z" duration="1.771913" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2288" name="SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts" fullname="Shards.Tests.RoomTemplateCatalogTests.SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts" methodname="SameCategoryBattleTemplates_HaveGenuinelyDifferentLayouts" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="1448518068" result="Passed" start-time="2026-12-17 16:06:21Z" end-time="2026-12-17 16:06:22Z" duration="0.904973" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2284" name="TemplateIndex_ListsExactlyTheRegisteredTemplates" fullname="Shards.Tests.RoomTemplateCatalogTests.TemplateIndex_ListsExactlyTheRegisteredTemplates" methodname="TemplateIndex_ListsExactlyTheRegisteredTemplates" classname="Shards.Tests.RoomTemplateCatalogTests" runstate="Runnable" seed="1786320759" result="Passed" start-time="2026-12-17 16:06:22Z" end-time="2026-12-17 16:06:23Z" duration="0.834778" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
