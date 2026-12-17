@@ -37,6 +37,7 @@ namespace Shards.Game.Rooms
         private readonly Dictionary<string, Material> _decoCache = new Dictionary<string, Material>();
         private readonly List<Rect> _footprints = new List<Rect>();
         private readonly List<Vector2> _reserved = new List<Vector2>();
+        private readonly List<Vector2> _placed = new List<Vector2>();
         private readonly List<Rect> _platformRects = new List<Rect>();
         private readonly List<float> _platformTops = new List<float>();
         private readonly Material _oldSky = RenderSettings.skybox;
@@ -102,10 +103,12 @@ namespace Shards.Game.Rooms
                 else if (_templateId.EndsWith("folded-valley", StringComparison.Ordinal))
                 {
                     DressValleyRidges();
+                    DressValleyMounds();
                 }
                 else if (_templateId.EndsWith("bridge-court", StringComparison.Ordinal))
                 {
                     DressBridgeGates();
+                    DressCourtLanterns();
                 }
                 DressLanterns();
 
@@ -283,7 +286,7 @@ namespace Shards.Game.Rooms
             return false;
         }
 
-        private bool TrySample(float inset, float margin, float reservedRadius, out Vector2 point)
+        private bool TrySample(float inset, float margin, float reservedRadius, out Vector2 point, float spacing = 0f)
         {
             for (var attempt = 0; attempt < 80; attempt++)
             {
@@ -292,10 +295,23 @@ namespace Shards.Game.Rooms
                 var p = new Vector2(x, z);
                 if (Blocked(p, margin)) continue;
                 if (Reserved(p, reservedRadius)) continue;
+                if (Spaced(p, spacing)) continue;
+                _placed.Add(p);
                 point = p;
                 return true;
             }
             point = Vector2.zero;
+            return false;
+        }
+
+        /// <summary>与已经落下的装饰保持最小间距,避免大面积取样后叠成一团。</summary>
+        private bool Spaced(Vector2 point, float spacing)
+        {
+            if (spacing <= 0f) return false;
+            for (var i = 0; i < _placed.Count; i++)
+            {
+                if ((_placed[i] - point).sqrMagnitude < spacing * spacing) return true;
+            }
             return false;
         }
 
@@ -370,14 +386,14 @@ namespace Shards.Game.Rooms
             Crease(new Vector3(0f, 0.03f, 0f), new Vector3(0.14f, 0.03f, diag), -yaw, line);
         }
 
-        /// <summary>纸鹤林:折纸树按面积生成(每 650 平方米一棵,至少 6 棵、至多 44 棵)。</summary>
+        /// <summary>纸鹤林:折纸树按面积生成(每 650 平方米一棵,至少 6 棵;不设上限,×5 放大后按面积足额生成)。</summary>
         private void DressTrees()
         {
-            var count = Mathf.Clamp(Mathf.RoundToInt(_area / 650f), 6, 44);
+            var count = Mathf.Max(6, Mathf.RoundToInt(_area / 650f));
             var trunk = Deco("Tree Trunk", PaperShade, 0.12f);
             for (var i = 0; i < count; i++)
             {
-                if (!TrySample(2f, 2.4f, 3.5f, out var p)) continue;
+                if (!TrySample(2f, 2.4f, 3.5f, out var p, 4f)) continue;
                 var canopy = Deco("Fold " + (i % FoldPalette.Length), FoldPalette[i % FoldPalette.Length], 0.12f);
                 var turn = Quaternion.Euler(0f, 45f + (float)(_rng.NextDouble() - 0.5) * 16f, 0f);
                 Cube("Origami Tree Trunk", new Vector3(p.x, 0.9f, p.y), new Vector3(0.5f, 1.8f, 0.5f), trunk);
@@ -386,14 +402,14 @@ namespace Shards.Game.Rooms
             }
         }
 
-        /// <summary>纸鹤林:纸鹤按面积生成(每 480 平方米一只,至少 8 只、至多 56 只),悬在树梢之间。</summary>
+        /// <summary>纸鹤林:纸鹤按面积生成(每 480 平方米一只,至少 8 只;不设上限,×5 放大后按面积足额生成),悬在树梢之间。</summary>
         private void DressCranes()
         {
-            var count = Mathf.Clamp(Mathf.RoundToInt(_area / 480f), 8, 56);
+            var count = Mathf.Max(8, Mathf.RoundToInt(_area / 480f));
             var paper = Deco("Crane Paper", PaperWhite, 0.06f);
             for (var i = 0; i < count; i++)
             {
-                if (!TrySample(2f, 0.6f, 1.8f, out var p)) continue;
+                if (!TrySample(2f, 0.6f, 1.8f, out var p, 3f)) continue;
                 var y = 1.3f + (float)_rng.NextDouble() * 2.2f;
                 var yaw = (float)_rng.NextDouble() * 360f;
                 var body = i % 3 == 0 ? Deco("Crane Vermilion", Vermilion, 0.08f) : (i % 3 == 1 ? paper : Deco("Crane Indigo", Indigo, 0.08f));
@@ -438,6 +454,39 @@ namespace Shards.Game.Rooms
                 var turn = Quaternion.Euler(0f, 45f, 0f);
                 Cube("Origami Peak", new Vector3(p.x, h * 0.5f, p.y), new Vector3(w, h, w), peak, turn);
                 Cube("Origami Peak Tip", new Vector3(p.x, h + 0.5f, p.y), new Vector3(w * 0.5f, 1.0f, w * 0.5f), tip, turn);
+            }
+        }
+
+        /// <summary>折纸山谷:谷地里按面积散布折面石丘(每 720 平方米一座,至少 6 座),补上只在围墙生成的山脊。</summary>
+        private void DressValleyMounds()
+        {
+            var count = Mathf.Max(6, Mathf.RoundToInt(_area / 720f));
+            var body = Deco("Valley Mound", Color.Lerp(PaperCream, Bamboo, 0.28f), 0.1f);
+            var tip = Deco("Valley Mound Tip", Color.Lerp(PaperWhite, Teal, 0.12f), 0.08f);
+            for (var i = 0; i < count; i++)
+            {
+                if (!TrySample(2.2f, 2.0f, 2.6f, out var p, 4f)) continue;
+                var h = 1.0f + (float)_rng.NextDouble() * 1.6f;
+                var w = 2.0f + (float)_rng.NextDouble() * 1.8f;
+                var yaw = 45f + (float)(_rng.NextDouble() - 0.5) * 20f;
+                Cube("Origami Fold Rock", new Vector3(p.x, h * 0.5f, p.y), new Vector3(w, h, w), body, Quaternion.Euler(0f, yaw, 0f));
+                Cube("Origami Fold Rock Tip", new Vector3(p.x, h + 0.28f, p.y), new Vector3(w * 0.55f, 0.56f, w * 0.55f), tip, Quaternion.Euler(0f, yaw, 0f));
+            }
+        }
+
+        /// <summary>纸桥庭院:院落里按面积散布纸灯柱(每 850 平方米一根,至少 6 根),补上只在桥面与围墙的布景。</summary>
+        private void DressCourtLanterns()
+        {
+            var count = Mathf.Max(6, Mathf.RoundToInt(_area / 850f));
+            var post = Deco("Tree Trunk", PaperShade, 0.12f);
+            var lamp = Deco("Lantern", Gold, 0.08f);
+            var cap = Deco("Lantern Cap", Vermilion, 0.08f);
+            for (var i = 0; i < count; i++)
+            {
+                if (!TrySample(2.2f, 1.4f, 2.6f, out var p, 4f)) continue;
+                Cube("Origami Court Lantern Post", new Vector3(p.x, 1.1f, p.y), new Vector3(0.24f, 2.2f, 0.24f), post);
+                Cube("Origami Court Lantern", new Vector3(p.x, 2.5f, p.y), new Vector3(0.6f, 0.6f, 0.6f), lamp, Quaternion.Euler(0f, 45f, 0f));
+                Cube("Origami Court Lantern Cap", new Vector3(p.x, 2.86f, p.y), new Vector3(0.74f, 0.14f, 0.74f), cap, Quaternion.Euler(0f, 45f, 0f));
             }
         }
 

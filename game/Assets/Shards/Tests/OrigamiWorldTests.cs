@@ -70,6 +70,20 @@ namespace Shards.Tests
             return count;
         }
 
+        private static float NearestNamed(Transform root, Vector3 origin, params string[] names)
+        {
+            var best = float.MaxValue;
+            foreach (var child in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (!names.Contains(child.name)) continue;
+                var dx = child.position.x - origin.x;
+                var dz = child.position.z - origin.z;
+                var d = Mathf.Sqrt(dx * dx + dz * dz);
+                if (d < best) best = d;
+            }
+            return best;
+        }
+
         [UnityTest]
         public IEnumerator Catalog_OrigamiWorldRegistered_WithCompleteChineseKeys()
         {
@@ -141,6 +155,14 @@ namespace Shards.Tests
                 Assert.That(layout.Doors.Count, Is.EqualTo(4), id + " 1 入口 + 3 出口");
                 Assert.That(layout.EnemySpawns.Select(s => s.Position.x).Distinct().Count(), Is.GreaterThan(1), id + " 出现点应分散");
 
+                // ×5 后出生点 30–40 米内必须有掩体,否则越肩近场只剩空地与远处墙面。
+                var spawnXZ = new Vector2(layout.PlayerSpawn.Position.x, layout.PlayerSpawn.Position.z);
+                var nearCovers = layout.Cover.Count(c => Vector2.Distance(spawnXZ, c.Center) <= 40f);
+                var nearestCover = layout.Cover.Min(c => Vector2.Distance(spawnXZ, c.Center));
+                Assert.That(nearCovers, Is.GreaterThanOrEqualTo(2), id + " 出生点 40 米内应有至少 2 处掩体(×5 后近场不空旷)");
+                Assert.That(nearestCover, Is.LessThanOrEqualTo(40f), id + " 最近掩体应在 40 米内");
+                Debug.Log($"[Shards][Origami] near-cover template={id} covers={layout.Cover.Count} within40={nearCovers} nearest={nearestCover:0.0}m");
+
                 var issues = new List<ContentIssue>();
                 RoomLayoutValidator.Validate(layout, Bootstrap.Tuning.Rooms, issues);
                 Assert.That(issues, Is.Empty, id + ": " + RoomTestSupport.Describe(issues));
@@ -205,19 +227,31 @@ namespace Shards.Tests
                         Is.True, id + " 默认布景组应让位给折纸布景");
                     Assert.That(CountNamed(scenery, "Origami Crease"), Is.GreaterThan(0), id + " 应有地面折痕");
                     Assert.That(CountNamed(scenery, "Origami Lantern"), Is.GreaterThan(0), id + " 应有纸灯柱");
+                    var area = room.Bounds.size.x * room.Bounds.size.z;
+                    var perimeter = 2f * (room.Bounds.size.x + room.Bounds.size.z);
+                    var nearestDeco = float.MaxValue;
                     if (id == CraneForest)
                     {
-                        Assert.That(CountNamed(scenery, "Origami Tree Crown"), Is.GreaterThan(0), id + " 应有折纸树");
-                        Assert.That(CountNamed(scenery, "Origami Crane"), Is.GreaterThan(0), id + " 应有纸鹤");
+                        Assert.That(CountNamed(scenery, "Origami Tree Crown"), Is.GreaterThanOrEqualTo(Mathf.Max(6, Mathf.RoundToInt(area / 650f))), id + " 纸树按面积足额生成,不被上限截断");
+                        Assert.That(CountNamed(scenery, "Origami Crane"), Is.GreaterThanOrEqualTo(Mathf.Max(8, Mathf.RoundToInt(area / 480f))), id + " 纸鹤按面积足额生成,不被上限截断");
+                        nearestDeco = NearestNamed(scenery, room.PlayerSpawn, "Origami Tree Crown", "Origami Crane");
+                        Assert.That(nearestDeco, Is.LessThanOrEqualTo(40f), id + " 出生点 40 米内应有布景");
                     }
                     else if (id == FoldedValley)
                     {
-                        Assert.That(CountNamed(scenery, "Origami Peak"), Is.GreaterThan(0), id + " 应有折面山脊");
+                        Assert.That(CountNamed(scenery, "Origami Peak"), Is.GreaterThanOrEqualTo(Mathf.Max(4, Mathf.RoundToInt(perimeter / 20f))), id + " 山脊按周长足额生成");
+                        Assert.That(CountNamed(scenery, "Origami Fold Rock"), Is.GreaterThanOrEqualTo(Mathf.Max(6, Mathf.RoundToInt(area / 720f))), id + " 谷地折面石丘按面积足额生成");
+                        nearestDeco = NearestNamed(scenery, room.PlayerSpawn, "Origami Peak", "Origami Fold Rock");
+                        Assert.That(nearestDeco, Is.LessThanOrEqualTo(40f), id + " 出生点 40 米内应有布景");
                     }
                     else if (id == BridgeCourt)
                     {
                         Assert.That(CountNamed(scenery, "Origami Gate Beam"), Is.GreaterThan(0), id + " 纸桥应有纸门楼");
+                        Assert.That(CountNamed(scenery, "Origami Court Lantern"), Is.GreaterThanOrEqualTo(Mathf.Max(6, Mathf.RoundToInt(area / 850f))), id + " 院内灯柱按面积足额生成");
+                        nearestDeco = NearestNamed(scenery, room.PlayerSpawn, "Origami Gate Post", "Origami Court Lantern", "Origami Post Lamp");
+                        Assert.That(nearestDeco, Is.LessThanOrEqualTo(40f), id + " 出生点 40 米内应有布景");
                     }
+                    Debug.Log($"[Shards][Origami] scenery template={id} trees={CountNamed(scenery, "Origami Tree Crown")} cranes={CountNamed(scenery, "Origami Crane")} peaks={CountNamed(scenery, "Origami Peak")} rocks={CountNamed(scenery, "Origami Fold Rock")} court_lanterns={CountNamed(scenery, "Origami Court Lantern")} nearest_deco={nearestDeco:0.0}m");
 
                     Assert.That(scenery.GetComponentsInChildren<Collider>(true).Length, Is.EqualTo(0), id + " 装饰不应带碰撞体");
 
