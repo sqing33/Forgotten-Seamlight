@@ -213,8 +213,9 @@ namespace Shards.Tests
                 Assert.That(fixture.Room.TemplateId, Is.EqualTo("papercut.td2d.combat.scissors"));
                 Assert.That(Bootstrap.Views.IsActive, Is.True);
                 Assert.That(Bootstrap.Views.Current.Id, Is.EqualTo(ViewModeId.TopDown2D));
-                Assert.That(fixture.SpawnedEnemies, Is.EqualTo(8), "剪刀裁模板有 8 个出现点");
-                Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(8));
+                Assert.That(fixture.Room.EnemySpawns.Count, Is.GreaterThanOrEqualTo(8), "剪刀裁模板至少有 8 个出现点（放大后另含中场落点簇）");
+                Assert.That(fixture.SpawnedEnemies, Is.EqualTo(System.Math.Min(12, fixture.Room.EnemySpawns.Count)), "试玩入口在每个出现点生成纸梭，最多 12 只");
+                Assert.That(Bootstrap.Enemies.AliveCount, Is.EqualTo(fixture.SpawnedEnemies));
                 Assert.That(fixture.Player.Controller.enabled, Is.True, "试玩入口要交出操作权");
                 Assert.That(fixture.Player.Interactor.enabled, Is.True);
 

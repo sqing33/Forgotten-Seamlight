@@ -27,7 +27,9 @@ namespace Shards.Tests
         IEnumerator FirstFight()
         {
             Assert.That(Game.Run, Is.Null);
-            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "full", "-shardsPilotDir", "unused" });
+            // 放大后首房 24–32 只 / 4–5 波，自动回放不加无敌会在最后一波前死亡；用回放无敌源保住流程，
+            // 与死亡相关的用例在触发致命命中前撤掉它。
+            Bootstrap.ConfigureReplay(new[] { "-shardsSeed", "3", "-shardsPilot", "full", "-shardsPilotDir", "unused", "-shardsGod" });
             _pilot = Bootstrap.GetComponent<JourneyPilot>();
             yield return DriveUntil(() => Game.InControl && Game.Run.RoomsReached == 0);
             var run = Game.Run;
@@ -60,7 +62,9 @@ namespace Shards.Tests
 
         IEnumerator DriveUntil(System.Func<bool> ready)
         {
-            for (int i = 0; i < 5400 && !_pilot.Finished && !ready(); i++)
+            // 放大后每房 24–32 只、清房目标约 100–120 秒；按真实时间给足预算（不再用与帧率绑定的固定帧数）。
+            var deadline = Time.realtimeSinceStartup + 180f;
+            while (!_pilot.Finished && !ready() && Time.realtimeSinceStartup < deadline)
             {
                 yield return null;
                 UiInputPump.Pump();
@@ -214,6 +218,7 @@ namespace Shards.Tests
             {
                 // 模拟末敌已出手的致命命中落在同一帧，仍走正式伤害和死亡订阅。
                 enemyFrame = Time.frameCount;
+                player.Unit.Invincibility.Remove("shardsPilot");
                 player.Unit.Invincibility.Remove(InvincibilitySources.HurtProtection);
                 Bootstrap.Combat.ResolveHit(new HitRequest
                 {
@@ -250,6 +255,7 @@ namespace Shards.Tests
             int results = 0, delivered = 0;
             Game.ResultShown += _ => results++;
             pick.clicked += () => delivered++;
+            Game.Player.Unit.Invincibility.Remove("shardsPilot");
             Game.Player.Unit.SetHealth(0f); // 模态暂停期间的非击杀归零。
             yield return WaitFrames(3);
             var snapshot = run.Result;

@@ -80,14 +80,15 @@ namespace Shards.Tests
             Assert.That(actor.IsDead, Is.True);
         }
 
-        private static bool TwoWaves(RoomPlan plan) => plan.Encounter.Waves.Count == 2 && plan.Encounter.EliteCount == 0
+        private static bool TwoWaves(RoomPlan plan) => plan.Encounter.Waves.Count >= 2 && plan.Encounter.EliteCount == 0
             && plan.Encounter.Waves[0].Enemies.Count >= 2;
 
         [UnityTest]
         public IEnumerator PlannedPacks_PreviewThenSpawnOnce_EmptyGapIsNotVictory()
         {
             var plan = Enter(p => TwoWaves(p) && p.Encounter.Waves.Any(w => w.Enemies.Any(e => e.PackId >= 0)));
-            Assert.That(plan.Encounter.Waves.Count, Is.EqualTo(2));
+            Assert.That(plan.Encounter.Waves.Count, Is.InRange(4, 5), "面积 ×25 后每房应按 24–32 只分 4–5 波编组。");
+            Assert.That(plan.Encounter.EnemyCount, Is.InRange(24, 32));
             _waves.Tick(0f);
             Assert.That(Marks, Is.Empty);
             Assert.That(_waves.Complete, Is.False);
@@ -173,7 +174,14 @@ namespace Shards.Tests
                 survivor.Tick(FrameSeconds);
             }
             Assert.That(survivor.WasRemoved, Is.True);
+            // 放大后房间有 4–5 波；补完后续各波，确认最后以全灭收尾。
             _waves.Tick(FrameSeconds);
+            for (var guard = 0; guard < 10 && !_waves.Complete; guard++)
+            {
+                _waves.Tick(1f);
+                foreach (var enemy in Living) Defeat(enemy);
+                _waves.Tick(FrameSeconds);
+            }
             Assert.That(_waves.Complete, Is.True);
             yield return null;
         }
