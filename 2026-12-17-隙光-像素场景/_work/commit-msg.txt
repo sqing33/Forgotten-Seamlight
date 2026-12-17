@@ -1,0 +1,12 @@
+feat(pixel): W04 像素世界量化规则、两张 TD2D 战斗图与独立试玩入口
+
+- PixelData 数据目录:world.pixel 注册、原生敌格跳虫 enemy.pixel_gridhopper、
+  四个本地化键、三张布局(三车道竖柱/八方辐射掩体/充能休息房)
+- PixelWorld:全场位移与投射物八方向吸附、闪避固定三格距,离房全部撤销
+- PixelScenery:棋盘地格/网格线/走线/门垫/角块 cel 布景,隐藏并还原田园布景
+- PixelPlaytest:-shardsPixelPlaytest 独立入口,三波格跳虫混编射手,
+  波次按导演器 AliveCount 口径推进,离房不残留场景状态
+- EnemySilhouettes 仅追加格跳虫像素方块轮廓 case
+- 定向验证:playmode -TestFilter Pixel 14/14 通过(-Graphics 含三张实拍)
+
+模型:qwen4-35b-a3b ｜ 工具:MiniMax Code

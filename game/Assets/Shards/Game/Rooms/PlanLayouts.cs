@@ -27,6 +27,9 @@ namespace Shards.Game.Rooms
             ["room.papercut.shoulder.b"] = "papercut.ots.combat.kitemarsh",
             ["room.papercut.top2d.a"] = "papercut.td2d.combat.scissors",
             ["room.papercut.top2d.b"] = "papercut.td2d.combat.kitefield",
+            ["room.pixel.top2d.a"] = "pixel.td2d.combat.bitworks",
+            ["room.pixel.top2d.b"] = "pixel.td2d.combat.spires",
+            ["room.pixel.rest"] = "pixel.td2d.rest.recharge",
         };
 
         readonly Dictionary<string, IRoomTemplate> _templates = new Dictionary<string, IRoomTemplate>();

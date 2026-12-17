@@ -1,0 +1,54 @@
+{
+  "id": "pastoral.td2d.combat.hedges",
+  "description": "树篱:正好一屏大的横向场地,从西进、向东打;竖着的树篱把场地切成几段,每段之间留着缺口。",
+  "world": "world.pastoral",
+  "viewMode": "topDown2D",
+  "function": "combat",
+  "arena": { "size": [30, 18], "wallHeight": 4 },
+  "walls": [
+    { "center": [-6, 4], "size": [1, 5], "height": 2.5 },
+    { "center": [-6, -4], "size": [1, 5], "height": 2.5 },
+    { "center": [2, 0], "size": [1, 6], "height": 2.5 },
+    { "center": [8, 5.5], "size": [5, 1], "height": 2.5 },
+    { "center": [8, -5.5], "size": [5, 1], "height": 2.5 }
+  ],
+  "cover": [
+    { "center": [-10, 5], "size": [2, 2], "height": 2.5 },
+    { "center": [-10, -5], "size": [2, 2], "height": 2.5 },
+    { "center": [10.5, 0], "size": [1.5, 1.5], "height": 2.5 }
+  ],
+  "playerSpawn": { "position": [-12.5, 0, 0], "yaw": 90 },
+  "enemySpawns": [
+    { "position": [13, 0, 7], "tags": ["ground"] },
+    { "position": [13, 0, -7], "tags": ["ground"] },
+    { "position": [5, 0, 7.5], "tags": ["ground"] },
+    { "position": [5, 0, -7.5], "tags": ["ground"] },
+    { "position": [-2, 0, 6], "tags": ["ground"] },
+    { "position": [-2, 0, -6], "tags": ["ground"] },
+    { "position": [6, 0, 0], "tags": ["ground"] },
+    { "position": [-3, 0, 0], "tags": ["ground"] },
+    { "position": [-11, 0, 7.5], "tags": ["ground"] },
+    { "position": [-11, 0, -7.5], "tags": ["ground"] }
+  ],
+  "doors": [
+    { "role": "entry", "position": [-15, 0] },
+    { "role": "exit", "position": [15, 0] },
+    { "role": "exit", "position": [3, 9] },
+    { "role": "exit", "position": [3, -9] }
+  ],
+  "props": {
+    "windFlags": [
+      [-14, 0, 8],
+      [14, 0, 8],
+      [14, 0, -8],
+      [-14, 0, -8]
+    ],
+    "grassPatches": [
+      { "position": [-2, 0, 2.5], "radius": 1.5 },
+      { "position": [6, 0, -3], "radius": 1.5 },
+      { "position": [-8, 0, -7.5], "radius": 1.2 },
+      { "position": [12, 0, 4], "radius": 1.5 }
+    ]
+  },
+  "rewardSpot": [-9, 0, 0]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "pixel.td2d.rest.recharge",
+  "description": "充电站:无敌人的休整广场,四块像素盆栽分隔空间;从西入口进,向东出口离开。",
+  "world": "world.pixel",
+  "viewMode": "topDown2D",
+  "function": "rest",
+  "arena": {
+    "size": [
+      18,
+      14
+    ],
+    "wallHeight": 3.5
+  },
+  "walls": [],
+  "cover": [
+    {
+      "center": [
+        4,
+        3.5
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -4,
+        3.5
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        4,
+        -3.5
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -4,
+        -3.5
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      -7,
+      0,
+      0
+    ],
+    "yaw": 90
+  },
+  "enemySpawns": [],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -9,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        9,
+        0
+      ]
+    }
+  ],
+  "rewardSpot": [
+    0,
+    0,
+    0
+  ],
+  "props": {}
+}

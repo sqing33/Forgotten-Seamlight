@@ -46,6 +46,8 @@ namespace Shards.Game.Flow
         PastoralWind _wind;
         InkWorld _ink;
         PaperCutWorld _paperCut;
+        PixelWorld _pixel;
+        PixelScenery _pixelScenery;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -760,6 +762,11 @@ namespace Shards.Game.Flow
                     _boot.Enemies.BindRoom(Room);
                     if (plan.WorldId == "world.ink") _ink = new InkWorld(_boot, Room);
                     else if (plan.WorldId == "world.papercut") _paperCut = new PaperCutWorld(_boot, Room);
+                    else if (plan.WorldId == "world.pixel")
+                    {
+                        _pixelScenery = new PixelScenery(Room, PixelWorld.GridSize);
+                        _pixel = new PixelWorld(_boot, Player);
+                    }
                     else
                     {
                         _wind = new PastoralWind(_boot, Room, plan.Seed);
@@ -850,7 +857,9 @@ namespace Shards.Game.Flow
             _boot.Flow.TransitionTo(FlowStateId.RoomRulePrompt);
             var rule = _boot.Localizer.Get(plan.WorldId == "world.papercut"
                 ? "journey.field.rule.papercut"
-                : _ink == null ? "journey.field.rule" : "crossing.ink");
+                : plan.WorldId == "world.pixel"
+                    ? "journey.field.rule.pixel"
+                    : _ink == null ? "journey.field.rule" : "crossing.ink");
             if (_ink != null && (plan.Step == 3 || plan.Step == 6))
                 rule += "\n" + _boot.Localizer.Get(plan.Step == 3 ? "crossing.line" : "crossing.retrace");
             _menus.Banner(rule, 3.5f);
@@ -1237,6 +1246,10 @@ namespace Shards.Game.Flow
             _ink = null;
             _paperCut?.Dispose();
             _paperCut = null;
+            _pixel?.Dispose();
+            _pixel = null;
+            _pixelScenery?.Dispose();
+            _pixelScenery = null;
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;

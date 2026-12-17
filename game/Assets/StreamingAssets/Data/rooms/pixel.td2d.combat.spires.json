@@ -1,0 +1,301 @@
+{
+  "id": "pixel.td2d.combat.spires",
+  "description": "八方向尖塔:中央方碑加八条辐射短墙,把场地切成八条等宽扇廊;绕碑环形走位,所有交火都落在八方向上。",
+  "world": "world.pixel",
+  "viewMode": "topDown2D",
+  "function": "combat",
+  "arena": {
+    "size": [
+      24,
+      24
+    ],
+    "wallHeight": 4
+  },
+  "walls": [
+    {
+      "center": [
+        0,
+        0
+      ],
+      "size": [
+        3,
+        3
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        6,
+        0
+      ],
+      "size": [
+        4.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -6,
+        0
+      ],
+      "size": [
+        4.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        0,
+        6
+      ],
+      "size": [
+        1.5,
+        4.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        0,
+        -6
+      ],
+      "size": [
+        1.5,
+        4.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        4.6,
+        4.6
+      ],
+      "size": [
+        4.5,
+        1.5
+      ],
+      "height": 2.5,
+      "yaw": -45
+    },
+    {
+      "center": [
+        -4.6,
+        -4.6
+      ],
+      "size": [
+        4.5,
+        1.5
+      ],
+      "height": 2.5,
+      "yaw": -45
+    },
+    {
+      "center": [
+        -4.6,
+        4.6
+      ],
+      "size": [
+        4.5,
+        1.5
+      ],
+      "height": 2.5,
+      "yaw": 45
+    },
+    {
+      "center": [
+        4.6,
+        -4.6
+      ],
+      "size": [
+        4.5,
+        1.5
+      ],
+      "height": 2.5,
+      "yaw": 45
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        9,
+        9
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        9,
+        -9
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -9,
+        9
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -9,
+        -9
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      -10,
+      0,
+      0
+    ],
+    "yaw": 90
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        9.5,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        9.5,
+        0,
+        4
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        9.5,
+        0,
+        -4
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        4,
+        0,
+        9.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -4,
+        0,
+        9.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -9,
+        0,
+        6.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -9,
+        0,
+        -6.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        9.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        -9.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -12,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        12,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        0,
+        12
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        0,
+        -12
+      ]
+    }
+  ],
+  "rewardSpot": [
+    -7,
+    0,
+    3
+  ],
+  "props": {}
+}

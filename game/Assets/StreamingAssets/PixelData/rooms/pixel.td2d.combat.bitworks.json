@@ -1,0 +1,253 @@
+{
+  "id": "pixel.td2d.combat.bitworks",
+  "description": "位元工坊:两道竖墙把车间分成三条枪线,中央是方块库,南北掩体形成 peek-a-boo 交叉火力;东西向对射沿网格线展开。",
+  "world": "world.pixel",
+  "viewMode": "topDown2D",
+  "function": "combat",
+  "arena": {
+    "size": [
+      30,
+      18
+    ],
+    "wallHeight": 4
+  },
+  "walls": [
+    {
+      "center": [
+        -7.5,
+        0
+      ],
+      "size": [
+        1.5,
+        10.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        7.5,
+        0
+      ],
+      "size": [
+        1.5,
+        10.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        0,
+        0
+      ],
+      "size": [
+        4.5,
+        4.5
+      ],
+      "height": 2.5
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        -3.75,
+        5.5
+      ],
+      "size": [
+        3,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        3.75,
+        5.5
+      ],
+      "size": [
+        3,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -3.75,
+        -5.5
+      ],
+      "size": [
+        3,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        3.75,
+        -5.5
+      ],
+      "size": [
+        3,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -11,
+        5.5
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    },
+    {
+      "center": [
+        -11,
+        -5.5
+      ],
+      "size": [
+        1.5,
+        1.5
+      ],
+      "height": 2.5
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      -12.5,
+      0,
+      0
+    ],
+    "yaw": 90
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        13,
+        0,
+        6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        13,
+        0,
+        -6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        13,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        5,
+        0,
+        7.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        5,
+        0,
+        -7.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -2,
+        0,
+        7.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -2,
+        0,
+        -7.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        4.5,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -4.5,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -15,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        15,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        3,
+        9
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        3,
+        -9
+      ]
+    }
+  ],
+  "rewardSpot": [
+    -9.5,
+    0,
+    0
+  ],
+  "props": {}
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "affix.shield",
+    "nameKey": "affix.shield.name",
+    "descKey": "affix.shield.desc",
+    "behavior": "affix.shield",
+    "cost": 8,
+    "weight": 1,
+    "values": { "firstDelay": 2, "interval": 8, "shieldFraction": 0.25 }
+  },
+  {
+    "id": "affix.split",
+    "nameKey": "affix.split.name",
+    "descKey": "affix.split.desc",
+    "behavior": "affix.split",
+    "cost": 8,
+    "weight": 1,
+    "values": { "childCount": 2, "childHealthFraction": 0.3, "childSizeScale": 0.65 }
+  },
+  {
+    "id": "affix.explosive",
+    "nameKey": "affix.explosive.name",
+    "descKey": "affix.explosive.desc",
+    "behavior": "affix.explosive",
+    "cost": 6,
+    "weight": 1,
+    "attack": {
+      "id": "explosion",
+      "delivery": "area",
+      "aim": "self",
+      "damage": 18,
+      "timeline": {
+        "windup": 0.9,
+        "active": 0.1,
+        "recovery": 0,
+        "shape": { "kind": "sphere", "radius": 3 },
+        "damageScale": 1,
+        "stagger": 20,
+        "knockback": 2,
+        "parryable": false
+      }
+    }
+  }
+]
