@@ -62,7 +62,7 @@ namespace Shards.Tests
                 var layoutTemplate = Bootstrap.RoomTemplates.Find(id) as LayoutRoomTemplate;
                 Assert.That(layoutTemplate, Is.Not.Null, id);
                 var layout = layoutTemplate.Layout;
-                Assert.That(layout.ScaleFactor, Is.EqualTo(5f), id + " 应在白名单里按 ×5 放大");
+                Assert.That(layout.ScaleFactor, Is.EqualTo(5f), id + " 应按核心层默认比例 ×5 放大");
                 var room = BuildScaledRoom(id, originX);
                 Assert.That(room.ScaleFactor, Is.EqualTo(5f));
                 Assert.That(room.Bounds.size.x, Is.EqualTo(layout.Arena.Size.x).Within(0.01f));
@@ -80,18 +80,20 @@ namespace Shards.Tests
                     Assert.That(room.PropRoot.Find("Chalkboard Dressing"), Is.Not.Null, id + " 布景未挂载");
                     Assert.That(scenery.ArenaWidth, Is.EqualTo(layout.Arena.Size.x).Within(0.01f));
                     Assert.That(scenery.ArenaDepth, Is.EqualTo(layout.Arena.Size.y).Within(0.01f));
-                    var area = layout.Arena.Size.x * layout.Arena.Size.y;
-                    var expectedDoodles = Mathf.Clamp(Mathf.RoundToInt(area / 800f), 3, 96);
-                    var expectedWall = Mathf.Clamp(Mathf.RoundToInt(2f * (layout.Arena.Size.x + layout.Arena.Size.y) / 16f), 4, 120);
-                    var expectedErasers = Mathf.Clamp(Mathf.RoundToInt(area / 1600f), 2, 48);
-                    Assert.That(scenery.GroundDoodles, Is.EqualTo(expectedDoodles), id + " 地面涂鸦数应按面积计算,不能被上限截断");
-                    Assert.That(scenery.WallMarks, Is.EqualTo(expectedWall), id + " 墙面线数应按周长计算,不能被上限截断");
-                    Assert.That(scenery.EraserMarks, Is.EqualTo(expectedErasers), id + " 擦痕数应按面积计算,不能被上限截断");
-                    Assert.That(expectedDoodles, Is.LessThan(96), id + " ×5 面积下涂鸦数不应撞到上限 96");
-                    Assert.That(expectedWall, Is.LessThan(120), id + " ×5 周长下墙面线数不应撞到上限 120");
-                    Assert.That(expectedErasers, Is.LessThan(48), id + " ×5 面积下擦痕数不应撞到上限 48");
-                    Assert.That(scenery.TotalMarks, Is.EqualTo(scenery.GroundDoodles + scenery.WallMarks + scenery.EraserMarks));
-                    Debug.Log($"[Chalkboard][Scenery] template={id} scale={room.ScaleFactor} area={layout.Arena.Size.x:0}x{layout.Arena.Size.y:0} doodles={scenery.GroundDoodles} wall={scenery.WallMarks} erasers={scenery.EraserMarks} total={scenery.TotalMarks} tiles={scenery.GroundTilesX}x{scenery.GroundTilesZ}");
+                    var arenaSize = new Vector2(layout.Arena.Size.x, layout.Arena.Size.y);
+                    var perimeter = 2f * (layout.Arena.Size.x + layout.Arena.Size.y);
+                    // 布景数量改用核心层无上限的 RoomScaleDensity 口径,不再 Mathf.Clamp 到固定上限。
+                    var expectedDoodles = Mathf.Max(3, RoomScaleDensity.FromArea(1f / 800f, arenaSize));
+                    var expectedWall = Mathf.Max(4, RoomScaleDensity.FromArea(1f / 16f, new Vector2(perimeter, 1f)));
+                    var expectedErasers = Mathf.Max(2, RoomScaleDensity.FromArea(1f / 1600f, arenaSize));
+                    Assert.That(scenery.GroundDoodles, Is.EqualTo(expectedDoodles), id + " 地面涂鸦数应按 RoomScaleDensity 面积密度计算(无硬上限)");
+                    Assert.That(scenery.WallMarks, Is.EqualTo(expectedWall), id + " 墙面线数应按周长密度计算(无硬上限)");
+                    Assert.That(scenery.EraserMarks, Is.EqualTo(expectedErasers), id + " 擦痕数应按 RoomScaleDensity 面积密度计算(无硬上限)");
+                    Assert.That(scenery.MidfieldClusters, Is.EqualTo(layout.MidfieldClusters.Count), id + " 布景应复用核心层中场簇");
+                    Assert.That(scenery.MidfieldClusters, Is.GreaterThanOrEqualTo(3), id + " ×5 应有按面积生成的中场簇");
+                    Assert.That(scenery.MidfieldMarks, Is.GreaterThan(0), id + " 中场簇旁应有粉笔布景");
+                    Assert.That(scenery.TotalMarks, Is.EqualTo(scenery.GroundDoodles + scenery.WallMarks + scenery.EraserMarks + scenery.MidfieldMarks));
+                    Debug.Log($"[Chalkboard][Scenery] template={id} scale={room.ScaleFactor} area={layout.Arena.Size.x:0}x{layout.Arena.Size.y:0} doodles={scenery.GroundDoodles} wall={scenery.WallMarks} erasers={scenery.EraserMarks} midfield={scenery.MidfieldClusters}/{scenery.MidfieldMarks} total={scenery.TotalMarks} tiles={scenery.GroundTilesX}x{scenery.GroundTilesZ}");
 
                     var dressing = room.PropRoot.Find("Chalkboard Dressing");
                     var eraserNode = dressing != null ? dressing.Find("Eraser Marks") : null;
@@ -189,7 +191,7 @@ namespace Shards.Tests
         [UnityTest]
         public IEnumerator Scenery_GrowsWithAreaAndPerimeter_WithoutCoarseningGroundTiles()
         {
-            var baseConfig = new RoomBuildConfig { Scale = new RoomScaleConfig { Factor = 1f, Templates = new List<string>() } };
+            var baseConfig = new RoomBuildConfig { Scale = new RoomScaleConfig { Factor = 1f } };
             var dataDirectory = Bootstrap.DataDirectoryOverride ?? Bootstrap.Options.DataDirectory ?? GameContent.DefaultDataDirectory;
             var raw = File.ReadAllText(Path.Combine(dataDirectory, RoomLayoutFiles.Folder, Classroom + ".json"));
             var issues = new List<ContentIssue>();
@@ -222,13 +224,15 @@ namespace Shards.Tests
                 var scaledScenery = new ChalkboardScenery(Bootstrap, scaledRoom);
                 try
                 {
-                    Debug.Log($"[Chalkboard][SceneryCompare] base doodles={baseDoodles} wall={baseWall} erasers={baseErasers} tiles={baseTiles} tileWidth={baseTileWidth:0.00} tileDepth={baseTileDepth:0.00} | scaled doodles={scaledScenery.GroundDoodles} wall={scaledScenery.WallMarks} erasers={scaledScenery.EraserMarks} tiles={scaledScenery.GroundTiles} tileWidth={scaledScenery.ArenaWidth / scaledScenery.GroundTilesX:0.00} tileDepth={scaledScenery.ArenaDepth / scaledScenery.GroundTilesZ:0.00}");
+                    Debug.Log($"[Chalkboard][SceneryCompare] base doodles={baseDoodles} wall={baseWall} erasers={baseErasers} tiles={baseTiles} tileWidth={baseTileWidth:0.00} tileDepth={baseTileDepth:0.00} | scaled doodles={scaledScenery.GroundDoodles} wall={scaledScenery.WallMarks} erasers={scaledScenery.EraserMarks} midfield={scaledScenery.MidfieldClusters}/{scaledScenery.MidfieldMarks} tiles={scaledScenery.GroundTiles} tileWidth={scaledScenery.ArenaWidth / scaledScenery.GroundTilesX:0.00} tileDepth={scaledScenery.ArenaDepth / scaledScenery.GroundTilesZ:0.00}");
                     Assert.That(scaledScenery.GroundDoodles, Is.GreaterThan(baseDoodles * 10),
                         $"地面涂鸦应按面积增长:基础 {baseDoodles} → 放大 {scaledScenery.GroundDoodles}");
                     Assert.That(scaledScenery.WallMarks, Is.GreaterThanOrEqualTo(baseWall * 4),
                         $"墙面线应按周长增长:基础 {baseWall} → 放大 {scaledScenery.WallMarks}");
                     Assert.That(scaledScenery.EraserMarks, Is.GreaterThan(baseErasers * 5),
                         $"板擦擦痕应按面积增长:基础 {baseErasers} → 放大 {scaledScenery.EraserMarks}");
+                    Assert.That(scaledScenery.MidfieldClusters, Is.GreaterThanOrEqualTo(3), "放大后中场簇应按面积生成");
+                    Assert.That(scaledScenery.MidfieldMarks, Is.GreaterThan(0), "中场簇旁应有粉笔布景");
                     Assert.That(scaledScenery.TotalMarks, Is.GreaterThan(baseSceneryTotal(baseDoodles, baseWall, baseErasers) * 5));
                     var scaledTileWidth = scaledScenery.ArenaWidth / scaledScenery.GroundTilesX;
                     var scaledTileDepth = scaledScenery.ArenaDepth / scaledScenery.GroundTilesZ;

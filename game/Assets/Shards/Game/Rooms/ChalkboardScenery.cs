@@ -10,7 +10,8 @@ namespace Shards.Game.Rooms
 {
     /// <summary>
     /// 黑板粉笔世界的布景:程序化板面贴图接管地面、围墙、内部墙、掩体、平台与坡道,
-    /// 换上粉笔灰天空与低饱和三向环境光;再按面积铺地面涂鸦与板擦擦痕、按周长在围墙上画粉笔线。
+    /// 换上粉笔灰天空与低饱和三向环境光;再按面积/周长用核心层 RoomScaleDensity(无硬上限)铺地面涂鸦与板擦擦痕、画墙面粉笔线,
+    /// 并复用核心层按面积生成的 MidfieldClusters 给中场簇补粉笔布景。
     /// 装饰全部由场地尺寸与几何推出(不写固定坐标表),种子取自模板 id,同图必同画。
     /// 只接管房间几何与天空,战斗提示、门和角色本体不参与染色;离房时全部还原并销毁。
     /// </summary>
@@ -112,8 +113,14 @@ namespace Shards.Game.Rooms
         /// <summary>墙面粉笔线数(按场地周长)。</summary>
         public int WallMarks { get; private set; }
 
-        /// <summary>全部粉笔痕迹条数:地面涂鸦 + 墙面线 + 板擦擦痕。</summary>
-        public int TotalMarks => GroundDoodles + WallMarks + EraserMarks;
+        /// <summary>读取自核心层布局的中场簇数量(按面积生成,供布景复用)。</summary>
+        public int MidfieldClusters { get; private set; }
+
+        /// <summary>复用中场簇补画的粉笔涂鸦与擦痕数。</summary>
+        public int MidfieldMarks { get; private set; }
+
+        /// <summary>全部粉笔痕迹条数:地面涂鸦 + 墙面线 + 板擦擦痕 + 中场簇布景。</summary>
+        public int TotalMarks => GroundDoodles + WallMarks + EraserMarks + MidfieldMarks;
 
         /// <summary>地面板面贴图在 x 方向的平铺数。</summary>
         public int GroundTilesX { get; private set; }
@@ -195,13 +202,20 @@ namespace Shards.Game.Rooms
                 var eraserMaterial = Unlit("Chalkboard Eraser", Color.white, smudgeTexture);
 
                 var random = new System.Random(unchecked(seed * 9973 + 17));
-                var area = ArenaWidth * ArenaDepth;
+                var arenaSize = new Vector2(ArenaWidth, ArenaDepth);
+                var clusters = new List<Vector2>();
+                if (room.ScaleFactor > 1.01f && boot.RoomTemplates != null)
+                {
+                    var layoutTemplate = boot.RoomTemplates.Find(room.TemplateId) as LayoutRoomTemplate;
+                    if (layoutTemplate != null) clusters = layoutTemplate.Layout.MidfieldClusters;
+                }
+                MidfieldClusters = clusters.Count;
                 var unit = Mathf.Min(ArenaWidth, ArenaDepth) / 40f;
                 var lineWidth = Mathf.Max(0.06f, unit * 0.10f);
                 var margin = Mathf.Max(2.5f, unit * 1.4f + 1f);
 
-                // 地面涂鸦:按面积投放,尺寸随场地比例放大,概览与近距离都读得出来。
-                var groundCount = Mathf.Clamp(Mathf.RoundToInt(area / 800f), 3, 96);
+                // 地面涂鸦:按面积密度投放(RoomScaleDensity 换算,不设硬上限),尺寸随场地比例放大。
+                var groundCount = Mathf.Max(3, RoomScaleDensity.FromArea(1f / 800f, arenaSize));
                 var groundPad = Mathf.Max(1.2f, unit * 1.15f);
                 for (var i = 0; i < groundCount; i++)
                 {
@@ -218,8 +232,8 @@ namespace Shards.Game.Rooms
                     GroundDoodles++;
                 }
 
-                // 板擦擦痕:软边半透明贴片,略高于板面。
-                var eraserCount = Mathf.Clamp(Mathf.RoundToInt(area / 1600f), 2, 48);
+                // 板擦擦痕:软边半透明贴片,略高于板面;同样按面积密度换算,不设硬上限。
+                var eraserCount = Mathf.Max(2, RoomScaleDensity.FromArea(1f / 1600f, arenaSize));
                 var eraserPad = Mathf.Max(1f, unit * 0.8f);
                 for (var i = 0; i < eraserCount; i++)
                 {
@@ -232,7 +246,8 @@ namespace Shards.Game.Rooms
 
                 // 围墙上按周长画粉笔线:四边轮流排布、均分到各边槽位,避开门口。
                 var perimeterLength = 2f * (ArenaWidth + ArenaDepth);
-                var wallCount = Mathf.Clamp(Mathf.RoundToInt(perimeterLength / 16f), 4, 120);
+                // 每 16 米一条墙面粉笔线;周长随缩放增长,数量按密度换算,不设硬上限。
+                var wallCount = Mathf.Max(4, RoomScaleDensity.FromArea(1f / 16f, new Vector2(perimeterLength, 1f)));
                 var glyph = Mathf.Min(unit * 1.15f, wallHeight * 0.34f);
                 glyph = Mathf.Max(glyph, 0.8f);
                 var wallLine = Mathf.Max(0.07f, unit * 0.085f);
@@ -279,6 +294,44 @@ namespace Shards.Game.Rooms
                         AddRibbon(_chalkBatches[color], points, normal, wallLine);
                     }
                     WallMarks++;
+                }
+
+                // 复用核心层按面积生成的中场簇:在簇旁空地补粉笔涂鸦与擦痕,×5 中场不只剩掩体和空地面。
+                var clusterPad = Mathf.Max(0.8f, unit * 0.55f);
+                var clusterMark = 0;
+                var clusterRadii = new[] { 2.8f, 4.0f, 5.2f, 6.4f };
+                foreach (var cluster in clusters)
+                {
+                    var placed = false;
+                    for (var ring = 0; ring < clusterRadii.Length && !placed; ring++)
+                    {
+                        for (var dir = 0; dir < 8 && !placed; dir++)
+                        {
+                            var angle = (dir * 45f + ring * 22.5f) * Mathf.Deg2Rad;
+                            var point = cluster + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * clusterRadii[ring];
+                            if (Mathf.Abs(point.x) > halfX - margin || Mathf.Abs(point.y) > halfZ - margin) continue;
+                            if (Blocked(point, clusterPad)) continue;
+                            var kind = random.Next(10);
+                            var size = unit * (1.0f + 0.35f * (float)random.NextDouble());
+                            var yaw = (float)random.NextDouble() * 360f;
+                            var color = PickChalkColor(random);
+                            var y = 0.025f + (clusterMark % 4) * 0.004f;
+                            foreach (var polyline in Shape(kind, random))
+                            {
+                                AddRibbon(_chalkBatches[color], TransformGround(polyline, point, yaw, size, y), Vector3.up, lineWidth);
+                            }
+                            MidfieldMarks++;
+                            clusterMark++;
+                            var smear = point + new Vector2(unit * 1.5f, -unit * 1.1f);
+                            if (Mathf.Abs(smear.x) <= halfX - margin * 0.7f && Mathf.Abs(smear.y) <= halfZ - margin * 0.7f
+                                && !Blocked(smear, eraserPad))
+                            {
+                                AddQuad(_eraserBatch, smear, unit * (2.0f + 0.6f * (float)random.NextDouble()), yaw + 25f, 0.016f + clusterMark * 0.0005f);
+                                MidfieldMarks++;
+                            }
+                            placed = true;
+                        }
+                    }
                 }
 
                 BuildMarks();

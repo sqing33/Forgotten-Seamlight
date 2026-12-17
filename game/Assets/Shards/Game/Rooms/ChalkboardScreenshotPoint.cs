@@ -201,7 +201,7 @@ namespace Shards.Game.Rooms
                 // 放大前基础尺寸:直接读布局 JSON,用 Factor=1 的配置(不套模板目录的白名单 ×5)。
                 var dataDirectory = boot.DataDirectoryOverride ?? boot.Options.DataDirectory ?? GameContent.DefaultDataDirectory;
                 var path = Path.Combine(dataDirectory, RoomLayoutFiles.Folder, _templateId + ".json");
-                config = new RoomBuildConfig { Scale = new RoomScaleConfig { Factor = 1f, Templates = new List<string>() } };
+                config = new RoomBuildConfig { Scale = new RoomScaleConfig { Factor = 1f } };
                 var issues = new List<ContentIssue>();
                 var layout = RoomLayoutReader.Read(_templateId, File.ReadAllText(path), issues);
                 if (layout != null) RoomLayoutScale.Apply(layout, config);
