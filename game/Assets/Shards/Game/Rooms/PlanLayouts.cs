@@ -50,6 +50,11 @@ namespace Shards.Game.Rooms
             ["room.clay.fp.a"] = "clay.fp.combat.workshop",
             ["room.clay.fp.b"] = "clay.fp.combat.shelf",
             ["room.clay.rest"] = "clay.ots.rest.soften",
+            ["room.dunhuang.start"] = "dunhuang.ots.start.gate-hall",
+            ["room.dunhuang.rest"] = "dunhuang.ots.rest.niche-hermitage",
+            ["room.dunhuang.combat.a"] = "dunhuang.ots.combat.niche-court",
+            ["room.dunhuang.combat.b"] = "dunhuang.ots.combat.ribbon-corridor",
+            ["room.dunhuang.combat.c"] = "dunhuang.ots.combat.cloud-terrace",
         };
 
         readonly Dictionary<string, IRoomTemplate> _templates = new Dictionary<string, IRoomTemplate>();

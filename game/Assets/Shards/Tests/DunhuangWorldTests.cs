@@ -188,8 +188,9 @@ namespace Shards.Tests
             Assert.That(ink, Is.EqualTo(loc.Get("crossing.ink")));
             Assert.That(ink, Is.Not.EqualTo("crossing.ink"), "水墨档应解析成真实文案而不是键名");
             Assert.That(ink, Does.Not.Contain("⟦"));
-            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.ink", 3)), Is.EqualTo(ink),
-                "WorldRuleBanner 只取各档位文案;Step 3/6 的 crossing 追加句由 GrantControl 按 main 原式追加");
+            Assert.That(journey.WorldRuleBanner(PlanForWorld("world.ink", 3)),
+                Is.EqualTo(ink + "\n" + loc.Get("crossing.line")),
+                "合并后 WorldRuleBanner 在方法内追加 Step 3 的 crossing.line,不再与 GrantControl 重复追加");
             Assert.That(loc.HasKey("crossing.line"), Is.True, "crossing.line 追加句键应存在");
             Assert.That(loc.HasKey("crossing.retrace"), Is.True, "crossing.retrace 追加句键应存在");
 
@@ -201,9 +202,9 @@ namespace Shards.Tests
             Assert.That(missing, Does.Not.Contain("⟦"));
 
             var dunhuang = journey.WorldRuleBanner(PlanForWorld("world.dunhuang", 1));
-            Assert.That(dunhuang, Is.EqualTo(loc.Get("journey.field.rule")),
-                "新增世界缺规则键时应回退场域规则而不是显示键名");
-            Assert.That(dunhuang, Does.Not.Contain("⟦"), "缺键回退也不应显示键名占位");
+            Assert.That(dunhuang, Is.EqualTo(loc.Get("world.dunhuang.rule.name")),
+                "已登记的新增世界应取 WorldId+.rule.name 的规则名(合并补齐键后为飞天)");
+            Assert.That(dunhuang, Does.Not.Contain("⟦"), "已登记世界也不应显示键名占位");
 
             // 新增世界 HasKey 正例:分支基线世界表只有田园时没有可测的新增世界;
             // 合并 main、世界表出现非特殊世界且规则名键齐备后自动生效。

@@ -158,6 +158,10 @@ namespace Shards.Game.Boot
                 return;
             }
 
+            var dunhuangIssues = Rooms.DunhuangContent.LoadEnemiesInto(content.Database);
+            if (dunhuangIssues.Count > 0)
+                Debug.LogWarning($"[Shards] 敦煌敌人表有 {dunhuangIssues.Count} 条校验问题,仍按原样装载。");
+
             Tuning = new GameTuning();
 
             // 房间模板与其余内容数据一样在启动时读出并校验(design.md D4、D12)。

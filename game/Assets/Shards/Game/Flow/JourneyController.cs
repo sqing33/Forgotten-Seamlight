@@ -53,6 +53,7 @@ namespace Shards.Game.Flow
         UkiyoWave _ukiyo;
         ComicWorld _comic;
         ClayWorld _clay;
+        DunhuangWorld _dunhuang;
         RunMarket _market;
         TradeVisit _visit;
         TradePanel _trade;
@@ -793,6 +794,10 @@ namespace Shards.Game.Flow
                     {
                         _clay = new ClayWorld(_boot, Room);
                     }
+                    else if (plan.WorldId == "world.dunhuang")
+                    {
+                        _dunhuang = new DunhuangWorld(_boot, Room, Player);
+                    }
                     else
                     {
                         _wind = new PastoralWind(_boot, Room, plan.Seed);
@@ -1258,6 +1263,7 @@ namespace Shards.Game.Flow
                 _ukiyo?.Tick(dt);
                 _comic?.Tick(dt);
                 _clay?.Tick(dt);
+                _dunhuang?.Tick(dt);
                 Waves?.Tick(dt);
                 if (Waves?.Complete == true && Live) ClearFight();
                 if (Live)
@@ -1319,6 +1325,8 @@ namespace Shards.Game.Flow
             _comic = null;
             _clay?.Dispose();
             _clay = null;
+            _dunhuang?.Dispose();
+            _dunhuang = null;
             if (_wind != null)
             {
                 _boot.Enemies.WindDirection = null;
