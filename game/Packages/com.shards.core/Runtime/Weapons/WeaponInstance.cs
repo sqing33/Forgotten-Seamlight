@@ -42,6 +42,7 @@ namespace Shards.Core.Weapons
             Stats.SetBase(BuildStatIds.RecoveryTime, 1f);
             Stats.SetBase(BuildStatIds.ReloadRate, 1f);
             Stats.SetBase(BuildStatIds.ProjectilePierce, 0f);
+            Stats.SetBase(BuildStatIds.SpellRange, 1f);
 
             SkillRunner = new AttackRunner(player);
             if (def.Type == WeaponType.Sword)
@@ -496,7 +497,13 @@ namespace Shards.Core.Weapons
         private void Publish(ProjectileState projectile, ProjectileDef def)
         {
             int extraPierce = (int)Math.Round(Stats.Get(BuildStatIds.ProjectilePierce));
-            var request = new SpawnProjectileRequest(Build.Player, ProjectileSpec.From(def, extraPierce), new[] { projectile })
+            ProjectileSpec spec = ProjectileSpec.From(def, extraPierce);
+            if (Category == WeaponCategory.Casting)
+            {
+                spec.Range *= Stats.Get(BuildStatIds.SpellRange);
+            }
+
+            var request = new SpawnProjectileRequest(Build.Player, spec, new[] { projectile })
             {
                 Anchor = EffectAnchor.Owner,
                 Deviation = CurrentSpread,

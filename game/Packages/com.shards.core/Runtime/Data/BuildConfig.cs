@@ -42,6 +42,7 @@ namespace Shards.Core.Data
             // 界面展示武器与构筑时用到的固定文字:类型与类别名称、比较项名称、物品种类名称。
             keys.Add(WeaponTypes.NameKey(WeaponType.Sword), "weapon.type");
             keys.Add(WeaponTypes.NameKey(WeaponType.Gun), "weapon.type");
+            keys.Add(WeaponTypes.NameKey(WeaponType.Staff), "weapon.type");
             keys.Add(WeaponTypes.CategoryNameKey(WeaponCategory.Melee), "weapon.category");
             keys.Add(WeaponTypes.CategoryNameKey(WeaponCategory.Ranged), "weapon.category");
             keys.Add(WeaponTypes.CategoryNameKey(WeaponCategory.Casting), "weapon.category");

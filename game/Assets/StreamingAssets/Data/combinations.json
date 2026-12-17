@@ -1,0 +1,26 @@
+[
+  {
+    "id": "combo.frostfire",
+    "nameKey": "combo.frostfire.name",
+    "descKey": "combo.frostfire.desc",
+    "behavior": "combination.frostfire",
+    "requires": ["mod.ember_core", "relic.frost_heart"],
+    "values": { "chilledDamageBonus": 0.15 }
+  },
+  {
+    "id": "combo.gale_guard",
+    "nameKey": "combo.gale_guard.name",
+    "descKey": "combo.gale_guard.desc",
+    "behavior": "combination.gale_guard",
+    "requires": ["mod.pierce", "mod.split"],
+    "values": { "damageReduction": 0.1 }
+  },
+  {
+    "id": "combo.watchfire",
+    "nameKey": "combo.watchfire.name",
+    "descKey": "combo.watchfire.desc",
+    "behavior": "combination.watchfire",
+    "requires": ["mod.frost_pattern", "relic.sewing_kit", "relic.last_stand"],
+    "values": { "maxHealthBonus": 20 }
+  }
+]

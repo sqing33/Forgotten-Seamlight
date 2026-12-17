@@ -48,6 +48,7 @@ namespace Shards.Core.Build
             Boons = new BoonCollection(this);
             Skills = new SkillLoadout(this);
             Resonances = new ResonanceTracker(this);
+            Combinations = new CombinationTracker(this);
         }
 
         public CombatContext Context { get; }
@@ -84,6 +85,9 @@ namespace Shards.Core.Build
         /// <summary>标签与共鸣。</summary>
         public ResonanceTracker Resonances { get; }
 
+        /// <summary>指定组合(两到三件模组或遗物)。</summary>
+        public CombinationTracker Combinations { get; }
+
         /// <summary>
         /// 当前房间里是否还有存活的敌人。由游戏层在敌人出现和清房时设置;为 true 时不能拆装模组。
         /// </summary>
@@ -103,6 +107,7 @@ namespace Shards.Core.Build
             Relics.Tick(dt);
             Boons.Tick(dt);
             Resonances.Tick(dt);
+            Combinations.Tick(dt);
         }
 
         /// <summary>离开当前房间:掉在房间里的武器不再保留。</summary>
@@ -345,7 +350,6 @@ namespace Shards.Core.Build
                     }
 
                     RelicInstance added = Relics.Add(def, index);
-                    Resonances.Refresh();
                     NotifyChanged(BuildChangeKind.RelicRemoved, relic);
                     NotifyChanged(BuildChangeKind.RelicAcquired, added);
                     return AcquireResult.Replaced(pending.Def, added, relic);
@@ -395,8 +399,7 @@ namespace Shards.Core.Build
                         added = Mods.AddToReserve(def);
                     }
 
-                    // 先让标签件数与新的持有情况一致,再通知;这样订阅者看到的共鸣状态已经是最终的。
-                    Resonances.Refresh();
+                    // 先让标签件数与新的持有情况一致,再通知;这样订阅者看到的共鸣与组合状态已经是最终的。
                     NotifyChanged(BuildChangeKind.ModDiscarded, mod);
                     NotifyChanged(BuildChangeKind.ModAcquired, added);
                     return AcquireResult.Replaced(pending.Def, added, mod);
@@ -423,16 +426,20 @@ namespace Shards.Core.Build
             return AcquireResult.Acquired(pending.Def, added);
         }
 
-        /// <summary>发出"构筑变了"的事件。</summary>
+        /// <summary>
+        /// 重新清点标签共鸣与指定组合,再发出"构筑变了"的事件。所有会改变持有物的路径
+        /// (获得、替换、丢弃、换下武器时退回或丢弃储备模组)都经过这里,订阅者看到的总是最终状态。
+        /// </summary>
         internal void NotifyChanged(BuildChangeKind kind, object item)
         {
+            Resonances.Refresh();
+            Combinations.Refresh();
             Context.Bus.Publish(new BuildChangedEvent(this, kind, item));
         }
 
-        /// <summary>持有的模组或遗物变了:重新清点标签件数,再发出"构筑变了"的事件。</summary>
+        /// <summary>持有的模组或遗物变了:发出"构筑变了"的事件(内部先刷新共鸣与组合)。</summary>
         private void OnItemsChanged(BuildChangeKind kind, object item)
         {
-            Resonances.Refresh();
             NotifyChanged(kind, item);
         }
 

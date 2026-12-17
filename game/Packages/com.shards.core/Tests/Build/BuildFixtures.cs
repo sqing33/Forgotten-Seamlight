@@ -175,7 +175,7 @@ namespace Shards.Core.Tests.Build
 
         private static string Mod(string id, string tags)
         {
-            return @"{ ""id"": """ + id + @""", ""nameKey"": ""t.name"", ""meleeDescKey"": ""t.mod.melee"", ""rangedDescKey"": ""t.mod.ranged"",
+            return @"{ ""id"": """ + id + @""", ""nameKey"": ""t.name"", ""meleeDescKey"": ""t.mod.melee"", ""rangedDescKey"": ""t.mod.ranged"", ""castingDescKey"": ""t.mod.casting"",
                 ""rarity"": ""rare"", ""tags"": [" + tags + @"], ""behavior"": ""test.mod.power"",
                 ""values"": { ""meleeBonus"": 0.5, ""rangedBonus"": 0.2, ""pierce"": 1 } }";
         }
@@ -222,6 +222,7 @@ namespace Shards.Core.Tests.Build
                 + @", ""t.resonance"": ""持有 {count} 件:生命上限 +<num>{health}</num>"""
                 + @", ""t.mod.melee"": ""所在武器伤害 +<num>{meleeBonus:0%}</num>"""
                 + @", ""t.mod.ranged"": ""所在武器伤害 +<num>{rangedBonus:0%}</num>,投射物多穿透 <num>{pierce}</num> 个敌人"""
+                + @", ""t.mod.casting"": ""施法伤害 +<num>{meleeBonus:0%}</num>"""
                 + @", ""t.relic.haste"": ""击杀后移动速度 +<num>{speedBonus:0%}</num>,持续 <num>{duration}</num> 秒"""
                 + @", ""t.relic.health"": ""生命上限 +<num>{health}</num>"""
                 + @", ""t.boon.burn"": ""武器攻击命中时有 <num>{chance:0%}</num> 几率附加<kw>燃烧</kw>"""

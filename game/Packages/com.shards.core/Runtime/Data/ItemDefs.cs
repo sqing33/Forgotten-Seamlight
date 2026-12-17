@@ -235,7 +235,7 @@ namespace Shards.Core.Data
 
     /// <summary>
     /// 武器模组。同一个模组装在不同类别的武器上产生同一主题、不同形式的效果,
-    /// 所以说明按类别分开写:近战和远程必填,施法留给后续阶段。
+    /// 所以说明按类别分开写:近战、远程、施法三类都必填。
     /// </summary>
     public sealed class ModDef : ItemDef
     {
@@ -245,7 +245,7 @@ namespace Shards.Core.Data
         /// <summary>装在远程武器上的效果说明。</summary>
         public string RangedDescKey { get; set; }
 
-        /// <summary>装在施法武器上的效果说明(后续阶段)。</summary>
+        /// <summary>装在施法武器上的效果说明。</summary>
         public string CastingDescKey { get; set; }
 
         public override Type BehaviorContract
@@ -297,6 +297,11 @@ namespace Shards.Core.Data
             if (string.IsNullOrEmpty(RangedDescKey))
             {
                 issues.Invalid("rangedDescKey", "模组必须写明装在远程武器上的效果");
+            }
+
+            if (string.IsNullOrEmpty(CastingDescKey))
+            {
+                issues.Invalid("castingDescKey", "模组必须写明装在施法武器上的效果");
             }
 
             RequireOneOrTwoTags(issues);

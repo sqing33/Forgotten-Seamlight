@@ -4,6 +4,7 @@
     "nameKey": "mod.split.name",
     "meleeDescKey": "mod.split.melee",
     "rangedDescKey": "mod.split.ranged",
+    "castingDescKey": "mod.split.casting",
     "rarity": "rare",
     "tags": ["tag.wind"],
     "behavior": "mod.split",
@@ -17,16 +18,18 @@
     "nameKey": "mod.pierce.name",
     "meleeDescKey": "mod.pierce.melee",
     "rangedDescKey": "mod.pierce.ranged",
+    "castingDescKey": "mod.pierce.casting",
     "rarity": "common",
     "tags": ["tag.wind"],
     "behavior": "mod.pierce",
-    "values": { "meleeRangeBonus": 0.25, "pierceBonus": 1 }
+    "values": { "meleeRangeBonus": 0.25, "pierceBonus": 1, "castingRangeBonus": 0.25 }
   },
   {
     "id": "mod.ember_core",
     "nameKey": "mod.ember_core.name",
     "meleeDescKey": "mod.ember_core.melee",
     "rangedDescKey": "mod.ember_core.ranged",
+    "castingDescKey": "mod.ember_core.casting",
     "rarity": "rare",
     "tags": ["tag.fire"],
     "behavior": "mod.ember_core",
@@ -37,26 +40,29 @@
     "nameKey": "mod.frost_pattern.name",
     "meleeDescKey": "mod.frost_pattern.melee",
     "rangedDescKey": "mod.frost_pattern.ranged",
+    "castingDescKey": "mod.frost_pattern.casting",
     "rarity": "rare",
     "tags": ["tag.frost"],
     "behavior": "mod.frost_pattern",
-    "values": { "parryFreezeStacks": 3, "aimFreezeStacks": 1 }
+    "values": { "parryFreezeStacks": 3, "aimFreezeStacks": 1, "castingFreezeStacks": 1 }
   },
   {
     "id": "mod.overload",
     "nameKey": "mod.overload.name",
     "meleeDescKey": "mod.overload.melee",
     "rangedDescKey": "mod.overload.ranged",
+    "castingDescKey": "mod.overload.casting",
     "rarity": "epic",
     "tags": ["tag.fire"],
     "behavior": "mod.overload",
-    "values": { "damagePerStage": 0.12, "damageAtEmpty": 0.4 }
+    "values": { "damagePerStage": 0.12, "damageAtEmpty": 0.4, "castingDamageBonus": 0.2 }
   },
   {
     "id": "mod.lightweight",
     "nameKey": "mod.lightweight.name",
     "meleeDescKey": "mod.lightweight.melee",
     "rangedDescKey": "mod.lightweight.ranged",
+    "castingDescKey": "mod.lightweight.casting",
     "rarity": "common",
     "tags": ["tag.frost", "tag.wind"],
     "behavior": "mod.lightweight",

@@ -125,7 +125,14 @@ namespace Shards.Game.UI.Screens
 
             foreach (var preview in item.ActivatesResonances)
             {
-                Line(card, "loot.activates", new LocArgs().With("tag", Text.Format(preview.Tag.NameKey)), UiTheme.TextPositiveClass);
+                Line(card, "loot.activates", new LocArgs().With("tag", Text.Format(preview.Tag.NameKey)).With("tier", preview.Tier), UiTheme.TextPositiveClass);
+                Line(card, preview.TierDef.DescKey, preview.TierDef.CreateLocArgs());
+            }
+
+            foreach (var preview in item.ActivatesCombinations)
+            {
+                Line(card, "loot.comboHint", new LocArgs().With("combo", Text.Format(preview.Def.NameKey)), UiTheme.TextPositiveClass);
+                Line(card, preview.Def.DescKey, preview.Def.CreateLocArgs());
             }
 
             foreach (var part in item.Texts)

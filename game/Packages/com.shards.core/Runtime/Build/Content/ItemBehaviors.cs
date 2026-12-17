@@ -115,6 +115,9 @@ namespace Shards.Core.Build
 
         /// <summary>冰霜扩散。</summary>
         public const string FrostBurst = "burst_frost";
+
+        /// <summary>施法分裂的小法球。</summary>
+        public const string ArcaneShard = "arcane_shard";
     }
 
     /// <summary>
@@ -223,6 +226,44 @@ namespace Shards.Core.Build
                 });
             });
         }
+
+        protected override void InstallCasting(ModContext context)
+        {
+            WeaponInstance weapon = context.Weapon;
+            int count = ItemValues.Count(context.Value("shardCount"));
+            float damageScale = context.Value("shardDamageScale");
+            float fanAngle = context.Value("shardFanAngle");
+            float speed = context.Value("shardSpeed");
+            float range = context.Value("shardRange");
+            float radius = context.Value("shardRadius");
+
+            // 施法普攻发出一发法术后,额外向前方扇形发出一批小法球;派生出的法球不再分裂。
+            context.Effects.Subscribe<SpawnProjectileRequest>(
+                request =>
+                {
+                    if (!ReferenceEquals(request.Weapon, weapon) || request.Action != AttackAction.Normal || request.IsDerived)
+                    {
+                        return;
+                    }
+
+                    var shards = new ProjectileState[count];
+                    for (int i = 0; i < count; i++)
+                    {
+                        ProjectileState shard = weapon.CreateProjectile(context.Combat.NextAttackId(), damageScale, AttackAction.Normal);
+                        shard.Kind = AttackKind.Ranged;
+                        shard.IsDerived = true;
+                        shards[i] = shard;
+                    }
+
+                    var spec = new ProjectileSpec { Visual = EffectVisuals.ArcaneShard, Speed = speed, Range = range, Radius = radius };
+                    context.Bus.Publish(new SpawnProjectileRequest(context.Player, spec, shards)
+                    {
+                        Anchor = EffectAnchor.Owner,
+                        FanAngle = fanAngle,
+                    });
+                },
+                BuildPriorities.ModifyRequest);
+        }
     }
 
     /// <summary>
@@ -235,7 +276,7 @@ namespace Shards.Core.Build
 
         public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
         {
-            ItemValues.RequirePositive(def, issues, "meleeRangeBonus");
+            ItemValues.RequirePositive(def, issues, "meleeRangeBonus", "castingRangeBonus");
             ItemValues.RequireCount(def, issues, "pierceBonus");
         }
 
@@ -247,6 +288,11 @@ namespace Shards.Core.Build
         protected override void InstallRanged(ModContext context)
         {
             context.Effects.AddModifier(context.Weapon.Stats, BuildStatIds.ProjectilePierce, ModifierKind.Add, context.Value("pierceBonus"));
+        }
+
+        protected override void InstallCasting(ModContext context)
+        {
+            context.Effects.AddModifier(context.Weapon.Stats, BuildStatIds.SpellRange, ModifierKind.Multiply, 1f + context.Value("castingRangeBonus"));
         }
     }
 
@@ -304,6 +350,33 @@ namespace Shards.Core.Build
                 },
                 BuildPriorities.ModifyRequest);
         }
+
+        protected override void InstallCasting(ModContext context)
+        {
+            WeaponInstance weapon = context.Weapon;
+            int every = Math.Max(1, ItemValues.Count(context.Value("everyNthShot")));
+            int shots = 0;
+            context.Effects.Subscribe<SpawnProjectileRequest>(
+                request =>
+                {
+                    if (!ReferenceEquals(request.Weapon, weapon) || request.Action != AttackAction.Normal || request.IsDerived)
+                    {
+                        return;
+                    }
+
+                    shots++;
+                    if (shots % every != 0)
+                    {
+                        return;
+                    }
+
+                    for (int i = 0; i < request.Projectiles.Count; i++)
+                    {
+                        ItemValues.AddOnHitStatus(request.Projectiles[i], StatusIds.Burn, 1);
+                    }
+                },
+                BuildPriorities.ModifyRequest);
+        }
     }
 
     /// <summary>
@@ -316,7 +389,7 @@ namespace Shards.Core.Build
 
         public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
         {
-            ItemValues.RequireCount(def, issues, "parryFreezeStacks", "aimFreezeStacks");
+            ItemValues.RequireCount(def, issues, "parryFreezeStacks", "aimFreezeStacks", "castingFreezeStacks");
         }
 
         protected override void InstallMelee(ModContext context)
@@ -348,6 +421,20 @@ namespace Shards.Core.Build
                 }
             });
         }
+
+        protected override void InstallCasting(ModContext context)
+        {
+            WeaponInstance weapon = context.Weapon;
+            int stacks = ItemValues.Count(context.Value("castingFreezeStacks"));
+            context.Effects.Subscribe<BeforeHitEvent>(evt =>
+            {
+                HitRequest hit = evt.Hit;
+                if (ReferenceEquals(hit.Weapon, weapon) && hit.Kind == AttackKind.Ranged && hit.Action == AttackAction.Normal)
+                {
+                    ItemValues.AddOnHitStatus(hit, StatusIds.Freeze, stacks);
+                }
+            });
+        }
     }
 
     /// <summary>
@@ -360,7 +447,7 @@ namespace Shards.Core.Build
 
         public override void ValidateDef(ContentDef def, ContentIssueReporter issues)
         {
-            ItemValues.RequirePositive(def, issues, "damagePerStage", "damageAtEmpty");
+            ItemValues.RequirePositive(def, issues, "damagePerStage", "damageAtEmpty", "castingDamageBonus");
         }
 
         protected override void InstallMelee(ModContext context)
@@ -391,6 +478,11 @@ namespace Shards.Core.Build
                 }
             });
         }
+
+        protected override void InstallCasting(ModContext context)
+        {
+            context.Effects.AddModifier(context.Weapon.Stats, StatIds.DamageDealt, ModifierKind.Multiply, 1f + context.Value("castingDamageBonus"));
+        }
     }
 
     /// <summary>
@@ -415,6 +507,11 @@ namespace Shards.Core.Build
         protected override void InstallRanged(ModContext context)
         {
             context.Effects.AddModifier(context.Weapon.Stats, BuildStatIds.ReloadRate, ModifierKind.Multiply, 1f + context.Value("reloadRateBonus"));
+        }
+
+        protected override void InstallCasting(ModContext context)
+        {
+            context.Effects.AddModifier(context.Weapon.Stats, BuildStatIds.RecoveryTime, ModifierKind.Multiply, 1f - context.Value("recoveryReduction"));
         }
     }
 
@@ -844,6 +941,7 @@ namespace Shards.Core.Build
             registry.Register<IResonanceBehavior>(FrostResonanceBehavior.BehaviorId, () => new FrostResonanceBehavior());
             registry.Register<IResonanceBehavior>(WindResonanceBehavior.BehaviorId, () => new WindResonanceBehavior());
 
+            CombinationBehaviors.Register(registry);
             BoonAndSkillBehaviors.Register(registry);
         }
     }

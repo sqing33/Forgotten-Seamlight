@@ -134,11 +134,17 @@ namespace Shards.Tests
             Strike(Player.Unit, enemy.Unit, 1f);
             enemy.Unit.Statuses.Apply(StatusIds.Burn, 1, Player.Unit);
             enemy.Unit.Statuses.Apply(StatusIds.Freeze, 2, Player.Unit);
+            enemy.Unit.Statuses.Apply("status.shock", 3, Player.Unit);
+            enemy.Unit.Statuses.Apply("status.poison", 2, Player.Unit);
             enemy.Unit.Statuses.Tick(0.51f);
             Player.Unit.Statuses.Apply(StatusIds.OffBalance, 1, enemy.Unit);
             Refresh();
             Assert.That(Visible(anchor), Is.True);
             Assert.That(Root.Q(anchor).Q(StatusIds.Freeze).Q<Label>().text, Does.Contain("2"));
+            Assert.That(Root.Q(anchor).Q("status.shock"), Is.Not.Null);
+            Assert.That(Root.Q(anchor).Q("status.shock").Q<Label>().text, Does.Contain("3"));
+            Assert.That(Root.Q(anchor).Q("status.poison"), Is.Not.Null);
+            Assert.That(Root.Q(anchor).Q("status.poison").Q<Label>().text, Does.Contain("2"));
             Assert.That(Root.Q("hud-player-status").Q(StatusIds.OffBalance), Is.Not.Null);
             Assert.That(Root.Query<Label>(className: "fh-number").ToList(), Has.Count.EqualTo(4));
             foreach (var style in new[] { "fh-crit", "fh-weak", "fh-status-hit" })
