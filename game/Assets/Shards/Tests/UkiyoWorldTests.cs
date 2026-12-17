@@ -18,6 +18,12 @@ namespace Shards.Tests
         private const string Reefshore = "ukiyo.ots.combat.reefshore";
         private const float Factor = 5f;
 
+        // 验收要求的原断言阈值（不放宽）：浪头推进 8 米、敌人击退 0.8 米、玩家击退 0.4 米。
+        // 第一项由波速推导但结果等于原值 8f（18 米/秒 × 0.5 秒 = 9 米，保留 1 米余量）。
+        private const float FrontAdvanceThreshold = UkiyoWave.SweepSpeed * 0.5f - 1f;
+        private const float EnemyKnockbackThreshold = 0.8f;
+        private const float PlayerKnockbackThreshold = 0.4f;
+
         private Material GroundStyle(string slot) => Bootstrap.Rendering.Style.GetMaterial(
             Shards.Game.Rendering.Style.StyleSlot.Ground);
 
@@ -112,8 +118,8 @@ namespace Shards.Tests
             var frontBefore = Vector3.Dot(front.position - room.Origin, wave.WaveDirection);
             wave.Tick(0.5f);
             var frontAfter = Vector3.Dot(front.position - room.Origin, wave.WaveDirection);
-            Assert.That(frontAfter - frontBefore, Is.GreaterThan(UkiyoWave.SweepSpeed * 0.5f * 0.8f),
-                "浪头应沿波向前进(速度 × 0.5 秒,按 UkiyoWave.SweepSpeed 换算)");
+            Assert.That(frontAfter - frontBefore, Is.GreaterThan(FrontAdvanceThreshold),
+                "浪头应沿波向前进(速度 × 0.5 秒的 9 米减去 1 米余量,阈值保持原值 8 米)");
 
             yield return null;
         }
@@ -149,7 +155,7 @@ namespace Shards.Tests
 
             Assert.That(wave.Phase, Is.EqualTo(UkiyoWavePhase.Calm), "浪应扫完全场回到平静");
             Assert.That(open.Unit.Health, Is.LessThan(open.Unit.MaxHealth - (UkiyoWave.Damage - 0.1f)), "开阔处的敌人应被巨浪打伤");
-            Assert.That(open.Actor.Position.z, Is.GreaterThan(openStart.z + UkiyoWave.Knock * 0.5f), "开阔处的敌人应被浪击退(沿波向)");
+            Assert.That(open.Actor.Position.z, Is.GreaterThan(openStart.z + EnemyKnockbackThreshold), "开阔处的敌人应被浪击退(沿波向,阈值保持原值 0.8 米)");
             Assert.That(behindReef.Unit.Health, Is.EqualTo(behindReef.Unit.MaxHealth), "礁石后的敌人不应受伤");
             Assert.That(behindReef.Actor.Position, Is.EqualTo(behindStart), "礁石后的敌人不应被击退");
             Assert.That(onHighGround.Unit.Health, Is.EqualTo(onHighGround.Unit.MaxHealth), "高地上的敌人不应受伤");
@@ -192,7 +198,7 @@ namespace Shards.Tests
             {
                 yield return null;
             }
-            Assert.That(Player.transform.position.z, Is.GreaterThan(knockStart.z + UkiyoWave.Knock * 0.25f), "玩家应被巨浪沿波向击退");
+            Assert.That(Player.transform.position.z, Is.GreaterThan(knockStart.z + PlayerKnockbackThreshold), "玩家应被巨浪沿波向击退(阈值保持原值 0.4 米)");
             yield return null;
         }
 
