@@ -1,0 +1,25 @@
+像素世界 ×5 定向验证指标摘要（2026-12-18）
+
+源码提交：99e5983
+最终定向运行：26/26 通过（0 失败 0 跳过），结果 XML end-time 2026-12-18 03:14:58 +08；最后源码改动 03:12:48 +08。
+
+模板布局与校验：
+- pixel.td2d.combat.bitworks  Combat 30x18 -> 150x90  cover 6->14  clusters 4  spawns 9->17  build_ms 10.6  nav_issues 0
+- pixel.td2d.combat.spires    Combat 24x24 -> 120x120 cover 4->21 clusters 7  spawns 9->17  build_ms 10.2  nav_issues 0
+- pixel.td2d.rest.recharge    Rest   18x14 -> 90x70  cover 4->4  clusters 0  spawns 0->0   build_ms 6.6   nav_issues 0
+
+布景与地格：
+- bitworks: plain 42 -> scaled 817; tiles 120 -> 3000; floorCell 1.5 (both); bits 24 -> 600; blocks 96; perimeter 77; beacons 32; clusterDecor 12; nearest 1.8m; within18 51; within40 191; batches 23
+- spires:   plain 46 -> scaled 837; tiles 128 -> 3200; floorCell 1.5 (both); bits 24 -> 600; blocks 103; perimeter 79; beacons 34; clusterDecor 21; nearest 2.4m; within18 47; within40 189; batches 23
+- recharge: plain 38 -> scaled 714; tiles 48 -> 1380; floorCell 1.5 (both); bits 24 -> 600; blocks 45; perimeter 54; beacons 15; clusterDecor 0; nearest 1.2m; within18 94; within40 355; batches 20
+
+试玩循环（PixelPlaytest RoomLoop）：
+- round 1 bitworks scale=5 bounds=150x90 spawns=17 decorations=817
+- round 2 spires   scale=5 bounds=120x120 spawns=17 decorations=837
+- round 3 recharge scale=5 bounds=90x70 spawns=0 decorations=714
+
+真实旅程（JourneyController/JourneyPilot；清房 30 游戏秒后用真实 Combat.ResolveHit 兜底）：
+- seed=15 bitworks scale=5 bounds=150x90 clear_game_seconds=32.47 transition_game_seconds=35.95 next=origami.ots.combat.folded-valley
+- seed=16 spires   scale=5 bounds=120x120 clear_game_seconds=32.48 transition_game_seconds=18.23 next=sketch.ots.combat.bleachers
+
+边界：像素当前无首领/起始模板；休整房无敌人/未走真实长旅程门路换房；未跑全量测试；未推送。
