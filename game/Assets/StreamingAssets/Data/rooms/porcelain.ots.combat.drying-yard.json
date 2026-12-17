@@ -1,0 +1,323 @@
+{
+  "id": "porcelain.ots.combat.drying-yard",
+  "description": "晒坯场。成排长条坯板沿东西向排成三道，板间留出东西贯通的走道；西北角晾坯高台以坡道登上，东侧低台可直接跳上。入口在南，出口在东（两扇）与北。",
+  "world": "world.porcelain",
+  "viewMode": "overTheShoulder",
+  "function": "combat",
+  "arena": {
+    "size": [
+      46,
+      26
+    ],
+    "wallHeight": 6
+  },
+  "walls": [
+    {
+      "center": [
+        -6,
+        11
+      ],
+      "size": [
+        10,
+        1.2
+      ],
+      "height": 3
+    },
+    {
+      "center": [
+        14,
+        -6.5
+      ],
+      "size": [
+        8,
+        1.2
+      ],
+      "height": 2.8
+    }
+  ],
+  "cover": [
+    {
+      "center": [
+        -8,
+        -4
+      ],
+      "size": [
+        12,
+        1.6
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        6,
+        -4
+      ],
+      "size": [
+        10,
+        1.6
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -11.5,
+        1.5
+      ],
+      "size": [
+        8,
+        1.6
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -2,
+        1.5
+      ],
+      "size": [
+        10,
+        1.6
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        9,
+        1.5
+      ],
+      "size": [
+        8,
+        1.6
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -6,
+        7
+      ],
+      "size": [
+        10,
+        1.6
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        8,
+        7
+      ],
+      "size": [
+        10,
+        1.6
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -2,
+        -8
+      ],
+      "size": [
+        6,
+        1.6
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        -16,
+        -8
+      ],
+      "size": [
+        5,
+        1.6
+      ],
+      "height": 1.6
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        -18,
+        8
+      ],
+      "size": [
+        8,
+        7
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        17,
+        9
+      ],
+      "size": [
+        6,
+        5
+      ],
+      "height": 1
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        -18,
+        2.5
+      ],
+      "size": [
+        3.5,
+        4
+      ],
+      "rise": 1.5,
+      "yaw": 0
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      -10,
+      0,
+      -10
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        -17,
+        1.5,
+        8.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -20,
+        1.5,
+        10.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -15.5,
+        1.5,
+        6.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -16.5,
+        1.5,
+        9.5
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        2,
+        0,
+        -10
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        14,
+        0,
+        -10.5
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -21,
+        0,
+        -6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        19,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        12
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        21,
+        0,
+        11
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -10,
+        -13
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        23,
+        -4
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        23,
+        4
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        8,
+        13
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    10,
+    0,
+    11
+  ]
+}
