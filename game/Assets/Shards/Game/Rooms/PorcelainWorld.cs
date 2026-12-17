@@ -52,6 +52,23 @@ namespace Shards.Game.Rooms
 
         public int PropQuads => _scenery != null ? _scenery.PropQuads : 0;
 
+        /// <summary>布景尺寸倍率与实测尺寸(供定向用例核对装饰随房间比例放大)。</summary>
+        public float VisualScale => _scenery != null ? _scenery.VisualScale : 1f;
+
+        public float PropHeightScale => _scenery != null ? _scenery.PropHeightScale : 1f;
+
+        public float CoverDecoScale => _scenery != null ? _scenery.CoverDecoScale : 0f;
+
+        public float PlatformDecoScale => _scenery != null ? _scenery.PlatformDecoScale : 0f;
+
+        public float WallDecoScale => _scenery != null ? _scenery.WallDecoScale : 0f;
+
+        public float MedallionRadius => _scenery != null ? _scenery.MedallionRadius : 0f;
+
+        public float PropMaxHeight => _scenery != null ? _scenery.PropMaxHeight : 0f;
+
+        public float PropMaxWidth => _scenery != null ? _scenery.PropMaxWidth : 0f;
+
         public void Dispose()
         {
             if (_disposed) return;

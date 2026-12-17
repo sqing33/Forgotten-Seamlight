@@ -92,6 +92,24 @@ namespace Shards.Game.Rooms
 
         public int PropQuads => _props.QuadCount;
 
+        /// <summary>房间水平比例因子与由此得到的布景尺寸倍率(供定向用例核对装饰随比例放大)。</summary>
+        public float VisualScale => _scale;
+
+        public float PropHeightScale => _propHeight;
+
+        public float CoverDecoScale { get; private set; }
+
+        public float PlatformDecoScale { get; private set; }
+
+        public float WallDecoScale { get; private set; }
+
+        public float MedallionRadius { get; private set; }
+
+        /// <summary>实际落下的布景最大高度/最大宽度(世界米,由生成参数记录)。</summary>
+        public float PropMaxHeight { get; private set; }
+
+        public float PropMaxWidth { get; private set; }
+
         public PorcelainScenery(Room room)
         {
             if (room == null) throw new ArgumentNullException(nameof(room));
@@ -356,6 +374,7 @@ namespace Shards.Game.Rooms
         private void PaintFretBand(Face face, float lowOffset, float bandHeight)
         {
             var vs = Mathf.Min(_scale, Mathf.Max(1f, face.Height / 3.1f));
+            WallDecoScale = Mathf.Max(WallDecoScale, vs);
             var low = face.Bottom + lowOffset * vs;
             var height = Mathf.Min(bandHeight * vs, face.Height * 0.36f);
             var high = Mathf.Min(low + height, face.Bottom + face.Height - 0.15f);
@@ -402,6 +421,7 @@ namespace Shards.Game.Rooms
         {
             if (face.Height < 2.4f) return;
             var vs = Mathf.Min(_scale, Mathf.Max(1f, face.Height / 3.1f));
+            WallDecoScale = Mathf.Max(WallDecoScale, vs);
             var y = face.Bottom + Mathf.Clamp(face.Height * 0.5f, 1.7f, 2.8f);
             var count = Mathf.Max(1, Mathf.FloorToInt(face.Width / LotusSpacingMeters));
             var step = face.Width / count;
@@ -451,6 +471,7 @@ namespace Shards.Game.Rooms
         {
             if (face.Height < 4.6f) return;
             var vs = Mathf.Min(_scale, Mathf.Max(1f, face.Height / 3.1f));
+            WallDecoScale = Mathf.Max(WallDecoScale, vs);
             var y = face.Bottom + face.Height * 0.74f;
             // 云纹尺寸受墙高约束,不能越过墙顶;水平方向仍按比例排开。
             var headroom = face.Bottom + face.Height - y;
@@ -478,6 +499,7 @@ namespace Shards.Game.Rooms
         {
             // 顶部柔和高光带 + 底部踢脚线
             var vs = Mathf.Min(_scale, Mathf.Max(1f, face.Height / 3.1f));
+            WallDecoScale = Mathf.Max(WallDecoScale, vs);
             var top = face.Bottom + face.Height;
             var band = Mathf.Min(0.42f * vs, face.Height * 0.14f);
             var low = Mathf.Max(top - band - 0.08f * vs, face.Bottom + 0.2f);
@@ -505,6 +527,7 @@ namespace Shards.Game.Rooms
             var pale = Deco("CoverPale", CobaltPale);
             var glow = Deco("GlazeHighlight", GlazeGlow);
             var cs = Mathf.Min(_scale, 2.4f);
+            CoverDecoScale = cs;
             foreach (Transform block in covers)
             {
                 var renderer = block.GetComponent<MeshRenderer>();
@@ -558,6 +581,7 @@ namespace Shards.Game.Rooms
             var line = Deco("PlatformLine", CobaltMid);
             var pale = Deco("PlatformPale", CobaltPale);
             var ps = Mathf.Min(_scale, 2.4f);
+            PlatformDecoScale = ps;
             foreach (Transform block in platforms)
             {
                 var renderer = block.GetComponent<MeshRenderer>();
@@ -658,6 +682,7 @@ namespace Shards.Game.Rooms
             // 只设下限、不设上限:放大后按面积算出的朵数不被截断,单位面积密度保持不变。
             var count = Mathf.Max(2, Mathf.RoundToInt(area / MedallionAreaMeters));
             MedallionTarget = count;
+            MedallionRadius = 1.2f * _scale;
             var obstacles = Obstacles(room);
             var doors = new List<Vector3>();
             foreach (var door in room.Doors) doors.Add(ToLocal(door.Position));
@@ -676,7 +701,7 @@ namespace Shards.Game.Rooms
                     var seed = _seed + placed * 131 + r * 977 + c * 53;
                     var baseX = -hx + (c + 0.5f) * cellW + (Frac(Mathf.Sin(seed * 12.9898f) * 43758.5453f) - 0.5f) * cellW * 0.4f;
                     var baseZ = -hz + (r + 0.5f) * cellD + (Frac(Mathf.Sin(seed * 78.233f) * 12543.123f) - 0.5f) * cellD * 0.4f;
-                    var radius = 1.2f * _scale;
+                    var radius = MedallionRadius;
                     var margin = 2.2f * _scale;
                     var doorClear = Mathf.Max(5f, radius * 2.2f);
                     var spawnClear = radius * 3f;
@@ -792,7 +817,27 @@ namespace Shards.Game.Rooms
             var taken = new List<Vector3>();
             var placed = 0;
 
-            // 出生点前方的近场布景(世界米 × 比例,×5 时约 30–40 米),保证越肩实拍近处有东西可看。
+            // 出生点前方的近景布景(世界米 × 比例,×5 时约 15–18 米):偏在视线两侧,不挡正前方瞄准线,
+            // 只放松与出生点的间距(1.8 × 比例,常规口径为 3.4 × 比例),其余避让口径不变,保证越肩实拍近处有东西可看。
+            var nearOffsets = new[]
+            {
+                (F: 2.5f, R: -1.7f, K: 0),
+                (F: 2.9f, R: 2.1f, K: 1),
+                (F: 3.3f, R: -2.2f, K: 2),
+            };
+            var near = 0;
+            foreach (var spot in nearOffsets)
+            {
+                if (near >= 2) break;
+                var pos = spawn + forward * (spot.F * s) + right * (spot.R * s);
+                if (!PropSpotFree(pos, s, half, obstacles, doors, spawn, reward, enemies, taken, 1.8f)) continue;
+                Prop(pos, spot.K, s, h);
+                taken.Add(pos);
+                placed++;
+                near++;
+            }
+
+            // 出生点前方的手位布景(世界米 × 比例,×5 时约 23–38 米),在近景之外继续铺开。
             var heroOffsets = new[]
             {
                 (F: 6.8f, R: 2.2f, K: 0),
@@ -843,7 +888,8 @@ namespace Shards.Game.Rooms
         }
 
         private bool PropSpotFree(Vector3 pos, float s, Vector3 half, List<Obstacle> obstacles,
-            List<Vector3> doors, Vector3 spawn, Vector3 reward, List<Vector3> enemies, List<Vector3> taken)
+            List<Vector3> doors, Vector3 spawn, Vector3 reward, List<Vector3> enemies, List<Vector3> taken,
+            float spawnClear = 3.4f)
         {
             var radius = 1.0f * s;
             if (Mathf.Abs(pos.x) > half.x - 2.2f * s || Mathf.Abs(pos.z) > half.z - 2.2f * s) return false;
@@ -853,7 +899,7 @@ namespace Shards.Game.Rooms
             {
                 if (new Vector2(pos.x - doors[i].x, pos.z - doors[i].z).sqrMagnitude < doorClear * doorClear) return false;
             }
-            if (new Vector2(pos.x - spawn.x, pos.z - spawn.z).magnitude < 3.4f * s) return false;
+            if (new Vector2(pos.x - spawn.x, pos.z - spawn.z).magnitude < spawnClear * s) return false;
             if (new Vector2(pos.x - reward.x, pos.z - reward.z).magnitude < 1.8f * s + radius) return false;
             var enemyClear = 1.2f * s + radius;
             for (var i = 0; i < enemies.Count; i++)
@@ -873,12 +919,28 @@ namespace Shards.Game.Rooms
             var shade = Deco("PropShade", GlazeShade);
             var cobalt = Deco("PropCobalt", CobaltDeep);
             var mid = Deco("PropCobaltMid", CobaltMid);
+            float height;
+            float width;
             switch (kind)
             {
-                case 0: Vat(pos, 0.55f * s, 1.05f * h, white, shade, cobalt); break;
-                case 1: Stack(pos, s, h, white, shade, cobalt); break;
-                default: Pedestal(pos, s, h, white, shade, cobalt, mid); break;
+                case 0:
+                    Vat(pos, 0.55f * s, 1.05f * h, white, shade, cobalt);
+                    height = 1.05f * h;
+                    width = 2f * 0.55f * s * 1.05f;
+                    break;
+                case 1:
+                    Stack(pos, s, h, white, shade, cobalt);
+                    height = 4f * 0.2f * h + 3f * 0.09f * h;
+                    width = 1.5f * s;
+                    break;
+                default:
+                    Pedestal(pos, s, h, white, shade, cobalt, mid);
+                    height = 1.1f * h;
+                    width = 0.9f * s;
+                    break;
             }
+            if (height > PropMaxHeight) PropMaxHeight = height;
+            if (width > PropMaxWidth) PropMaxWidth = width;
         }
 
         /// <summary>青花釉缸:收底鼓腹,近口沿与肩部各一圈钴蓝箍带,口沿釉光。</summary>

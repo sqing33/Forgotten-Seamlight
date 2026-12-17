@@ -12,6 +12,7 @@ using Shards.Game.Rooms;
 using Shards.Game.UI.Screens;
 using Shards.Game.Views;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using static Shards.Tests.PorcelainLayoutTests;
@@ -125,12 +126,144 @@ namespace Shards.Tests
                 Assert.That(worldX5.PropCount, Is.GreaterThan(worldX1.PropCount * 4),
                     $"中场布景按面积增长:×1 {worldX1.PropCount} 件,×5 应显著更多,实际 {worldX5.PropCount} 件");
                 Assert.That(worldX5.PropQuads, Is.GreaterThan(worldX1.PropQuads * 4), "×5 布景几何量随面积增长");
+
+                // 装饰尺寸随房间比例放大:地面团花半径按 scale、布景高度按 min(scale, 2.4)、掩体/平台装饰按 min(scale, 2.4)、墙面纹样竖向按 min(scale, 墙高/3.1)
+                Assert.That(worldX1.VisualScale, Is.EqualTo(1f));
+                Assert.That(worldX5.VisualScale, Is.EqualTo(5f));
+                Assert.That(worldX1.MedallionRadius, Is.EqualTo(1.2f).Within(0.001f));
+                Assert.That(worldX5.MedallionRadius, Is.EqualTo(worldX1.MedallionRadius * 5f).Within(0.001f),
+                    "地面团花半径应随房间比例 ×5");
+                Assert.That(worldX1.PropHeightScale, Is.EqualTo(1f));
+                Assert.That(worldX5.PropHeightScale, Is.EqualTo(2.4f), "布景高度倍率按 min(比例, 2.4) 放大");
+                Assert.That(worldX1.PropMaxHeight, Is.GreaterThan(0.9f), "×1 房间应有实际落下的布景");
+                Assert.That(worldX5.PropMaxHeight, Is.GreaterThan(worldX1.PropMaxHeight * 2.2f),
+                    $"布景高度应随比例放大:×1 {worldX1.PropMaxHeight:0.00}m,×5 {worldX5.PropMaxHeight:0.00}m");
+                Assert.That(worldX5.PropMaxHeight, Is.LessThanOrEqualTo(worldX1.PropMaxHeight * 2.7f), "布景高度受 min(比例, 2.4) 约束");
+                Assert.That(worldX5.PropMaxWidth, Is.GreaterThan(worldX1.PropMaxWidth * 3f),
+                    $"布景水平尺寸应随比例放大:×1 {worldX1.PropMaxWidth:0.00}m,×5 {worldX5.PropMaxWidth:0.00}m");
+                Assert.That(worldX1.CoverDecoScale, Is.EqualTo(1f));
+                Assert.That(worldX5.CoverDecoScale, Is.EqualTo(2.4f), "掩体装饰倍率按 min(比例, 2.4)");
+                Assert.That(worldX1.PlatformDecoScale, Is.EqualTo(1f));
+                Assert.That(worldX5.PlatformDecoScale, Is.EqualTo(2.4f), "平台装饰倍率按 min(比例, 2.4)");
+                Assert.That(worldX1.WallDecoScale, Is.EqualTo(1f));
+                Assert.That(worldX5.WallDecoScale, Is.GreaterThan(worldX1.WallDecoScale * 2f),
+                    $"墙面纹样竖向倍率应放大:×1 {worldX1.WallDecoScale:0.##},×5 {worldX5.WallDecoScale:0.##}");
+                Assert.That(worldX5.WallDecoScale, Is.LessThanOrEqualTo(2.4f), "墙面竖向倍率受墙高约束");
+
                 Debug.Log($"[Shards][Porcelain] decor_quads x1={worldX1.DecorationQuads} x5={worldX5.DecorationQuads} " +
                           $"medallions x1={worldX1.MedallionCount}/{worldX1.MedallionTarget} x5={worldX5.MedallionCount}/{worldX5.MedallionTarget} " +
                           $"props x1={worldX1.PropCount} x5={worldX5.PropCount} prop_quads x1={worldX1.PropQuads} x5={worldX5.PropQuads} " +
+                          $"scale x1={worldX1.VisualScale} x5={worldX5.VisualScale} medallion_r x1={worldX1.MedallionRadius:0.##} x5={worldX5.MedallionRadius:0.##} " +
+                          $"prop_size x1={worldX1.PropMaxWidth:0.00}x{worldX1.PropMaxHeight:0.00} x5={worldX5.PropMaxWidth:0.00}x{worldX5.PropMaxHeight:0.00} " +
+                          $"deco x1={worldX1.CoverDecoScale}/{worldX1.WallDecoScale:0.##} x5={worldX5.CoverDecoScale}/{worldX5.WallDecoScale:0.##} " +
                           $"ground_tiling x5={scaled.Bounds.size.x / PorcelainWorld.GroundTileMeters:0.##}x{scaled.Bounds.size.z / PorcelainWorld.GroundTileMeters:0.##}");
             }
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator PorcelainWorld_Dispose_RestoresCameraEnvironmentAndRoomMaterials()
+        {
+            const string id = "porcelain.ots.combat.kiln-court";
+            var room = Build(id, 1400f);
+            var camera = Bootstrap.MainCamera;
+            Assert.That(camera, Is.Not.Null, "测试场景应有主相机");
+
+            var oldClearFlags = camera.clearFlags;
+            var oldBackground = camera.backgroundColor;
+            var oldSky = RenderSettings.skybox;
+            var oldSun = RenderSettings.sun;
+            var oldAmbientMode = RenderSettings.ambientMode;
+            var oldAmbientSky = RenderSettings.ambientSkyColor;
+            var oldAmbientEquator = RenderSettings.ambientEquatorColor;
+            var oldAmbientGround = RenderSettings.ambientGroundColor;
+            var oldFog = RenderSettings.fog;
+
+            var baselineBackground = new Color(0.11f, 0.23f, 0.37f, 1f);
+            var baselineSky = new Color(0.10f, 0.20f, 0.30f, 1f);
+            var baselineEquator = new Color(0.20f, 0.30f, 0.40f, 1f);
+            var baselineGround = new Color(0.30f, 0.40f, 0.50f, 1f);
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = baselineBackground;
+            RenderSettings.fog = true;
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientSkyColor = baselineSky;
+            RenderSettings.ambientEquatorColor = baselineEquator;
+            RenderSettings.ambientGroundColor = baselineGround;
+            var baselineSun = RenderSettings.sun;
+
+            var originals = new List<(string Group, MeshRenderer Renderer, Material Material)>();
+            foreach (var group in new[]
+                     {
+                         RoomBuilder.GroundName, RoomBuilder.PerimeterName, RoomBuilder.WallsName,
+                         RoomBuilder.CoverName, RoomBuilder.PlatformsName, RoomBuilder.RampsName,
+                     })
+            {
+                var node = room.Root.Find(group);
+                Assert.That(node, Is.Not.Null, group + " 节点应存在");
+                var renderers = node.GetComponentsInChildren<MeshRenderer>();
+                Assert.That(renderers.Length, Is.GreaterThan(0), group + " 应有 MeshRenderer");
+                foreach (var renderer in renderers) originals.Add((group, renderer, renderer.sharedMaterial));
+            }
+
+            PorcelainWorld world = null;
+            try
+            {
+                world = new PorcelainWorld(Bootstrap, room);
+                Assert.That(camera.clearFlags, Is.EqualTo(CameraClearFlags.Skybox), "应接管相机清屏为 Skybox");
+                Assert.That(RenderSettings.skybox, Is.Not.Null, "应接管天空盒");
+                Assert.That(RenderSettings.skybox.name, Is.EqualTo("Porcelain Sky"));
+                Assert.That(RenderSettings.skybox, Is.Not.EqualTo(oldSky), "天空盒应替换为青花瓷天空");
+                Assert.That(RenderSettings.sun, Is.Not.Null, "应接管太阳光");
+                Assert.That(RenderSettings.sun.name, Is.EqualTo("Porcelain Sun"));
+                Assert.That(RenderSettings.sun, Is.Not.EqualTo(baselineSun), "太阳光应替换为青花瓷太阳");
+                Assert.That(RenderSettings.fog, Is.False, "青花瓷应关闭雾");
+                Assert.That(RenderSettings.ambientMode, Is.EqualTo(AmbientMode.Trilight));
+                Assert.That(RenderSettings.ambientSkyColor, Is.Not.EqualTo(baselineSky), "环境天光应替换为青花瓷配色");
+                Assert.That(RenderSettings.ambientEquatorColor, Is.Not.EqualTo(baselineEquator));
+                Assert.That(RenderSettings.ambientGroundColor, Is.Not.EqualTo(baselineGround));
+                Assert.That(room.PropRoot.Find("Porcelain Scenery"), Is.Not.Null, "布景根节点应挂在 PropRoot 下");
+                foreach (var entry in originals)
+                {
+                    Assert.That(entry.Renderer.sharedMaterial, Is.Not.EqualTo(entry.Material),
+                        entry.Group + " 的材质应被青花瓷材质替换");
+                }
+
+                world.Dispose();
+                world = null;
+                yield return null; // 等一帧让延迟销毁落地
+
+                Assert.That(camera.clearFlags, Is.EqualTo(CameraClearFlags.SolidColor), "离房应还原相机清屏方式");
+                Assert.That(camera.backgroundColor, Is.EqualTo(baselineBackground), "离房应还原相机底色");
+                Assert.That(RenderSettings.skybox, Is.EqualTo(oldSky), "离房应还原天空盒");
+                Assert.That(RenderSettings.sun, Is.EqualTo(baselineSun), "离房应还原太阳光基线");
+                Assert.That(RenderSettings.ambientMode, Is.EqualTo(AmbientMode.Flat), "离房应还原环境光模式");
+                Assert.That(RenderSettings.ambientSkyColor, Is.EqualTo(baselineSky), "离房应还原环境天光");
+                Assert.That(RenderSettings.ambientEquatorColor, Is.EqualTo(baselineEquator), "离房应还原环境侧光");
+                Assert.That(RenderSettings.ambientGroundColor, Is.EqualTo(baselineGround), "离房应还原环境底光");
+                Assert.That(RenderSettings.fog, Is.True, "离房应还原雾开关");
+                foreach (var entry in originals)
+                {
+                    Assert.That(entry.Renderer.sharedMaterial, Is.EqualTo(entry.Material),
+                        entry.Group + " 原因材质应被还原");
+                }
+                Assert.That(room.PropRoot.Find("Porcelain Scenery"), Is.Null, "离房应销毁青花瓷布景根节点");
+                Debug.Log($"[Shards][Porcelain] dispose restored camera={camera.clearFlags} sky={RenderSettings.skybox} " +
+                          $"ambient={RenderSettings.ambientMode} fog={RenderSettings.fog} renderers={originals.Count}");
+            }
+            finally
+            {
+                if (world != null) world.Dispose();
+                camera.clearFlags = oldClearFlags;
+                camera.backgroundColor = oldBackground;
+                RenderSettings.skybox = oldSky;
+                RenderSettings.sun = oldSun;
+                RenderSettings.ambientMode = oldAmbientMode;
+                RenderSettings.ambientSkyColor = oldAmbientSky;
+                RenderSettings.ambientEquatorColor = oldAmbientEquator;
+                RenderSettings.ambientGroundColor = oldAmbientGround;
+                RenderSettings.fog = oldFog;
+            }
         }
 
         [UnityTest]

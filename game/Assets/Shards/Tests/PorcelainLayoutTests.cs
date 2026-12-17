@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Shards.Tests
 {
     /// <summary>
-    /// 青花瓷世界的数据级校验:世界登记、房间目录、三张战斗图的基础尺寸与 ×5 白名单放大、数据校验与布局差异。
+    /// 青花瓷世界的数据级校验:世界登记、中文键、房间目录、三张战斗图的基础尺寸与 ×5 白名单放大、数据校验与布局差异。
     /// 不搭房间,不碰导航网格。
     /// </summary>
     public sealed class PorcelainLayoutTests
@@ -40,6 +40,44 @@ namespace Shards.Tests
             Assert.That(world.RuleDescKey, Is.EqualTo("world.porcelain.rule.desc"));
             Assert.That(world.Allows(Shards.Core.Difficulty.ViewMode.OverShoulder), Is.True, "青花瓷只启用越肩档");
             Assert.That(world.ViewModes.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Localization_HasAllSixPorcelainKeys_AndCatalogNameKeysResolve()
+        {
+            var content = GameContent.Load(GameContent.DefaultDataDirectory);
+            var loc = content.Localization;
+            var expected = new Dictionary<string, string>
+            {
+                ["world.porcelain.name"] = "青花瓷",
+                ["world.porcelain.rule.name"] = "釉光",
+                ["world.porcelain.rule.desc"] = "白釉为底，钴蓝为纹：缠枝莲、云纹与回纹边饰爬满瓷墙，釉面泛着柔和高光。",
+                ["room.porcelain.ots.a.name"] = "窑场庭院",
+                ["room.porcelain.ots.b.name"] = "晒坯场",
+                ["room.porcelain.ots.c.name"] = "展厅回廊",
+            };
+            var world = content.Database.Worlds.Get("world.porcelain");
+            Assert.That(world.NameKey, Is.EqualTo("world.porcelain.name"));
+            Assert.That(world.RuleNameKey, Is.EqualTo("world.porcelain.rule.name"));
+            Assert.That(world.RuleDescKey, Is.EqualTo("world.porcelain.rule.desc"));
+            foreach (var pair in expected)
+            {
+                Assert.That(loc.Contains(pair.Key), Is.True, "zh-Hans 缺少 " + pair.Key);
+                Assert.That(loc.TryGet(pair.Key, out var text), Is.True, pair.Key + " 应能从中文表取到");
+                Assert.That(text, Is.EqualTo(pair.Value), pair.Key + " 中文文案不符");
+                Assert.That(text, Is.Not.Empty, pair.Key + " 不应为空");
+                Assert.That(text, Does.Not.Contain("⟦"), pair.Key + " 不应是缺键占位符");
+            }
+            // 三个房间模板的 nameKey 必须指向各自的中文名键，并且都能取到值
+            foreach (var catalogId in new[] { "room.porcelain.ots.a", "room.porcelain.ots.b", "room.porcelain.ots.c" })
+            {
+                var def = content.Database.RoomTemplates.Get(catalogId);
+                Assert.That(def.NameKey, Is.EqualTo(catalogId + ".name"), catalogId + " 的 nameKey 应指向自身中文名键");
+                Assert.That(expected.ContainsKey(def.NameKey), Is.True, catalogId + " 的中文名键应列入青花瓷六键");
+                Assert.That(loc.Contains(def.NameKey), Is.True, catalogId + " 的中文名键应存在于 zh-Hans");
+                Assert.That(loc.TryGet(def.NameKey, out var name), Is.True, catalogId + " 的中文名应可读");
+                Assert.That(name, Is.EqualTo(expected[def.NameKey]));
+            }
         }
 
         [Test]
