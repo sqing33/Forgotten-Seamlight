@@ -224,7 +224,7 @@ namespace Shards.Core.Tests.Difficulty
 
             // 精英比例与敌人种类
             Assert.That(maxKinds, Is.GreaterThan(minKinds));
-            Assert.AreEqual(4, maxKinds);
+            Assert.AreEqual(8, maxKinds, "通用 7 种 + 絮团");
             Assert.IsTrue(combatRoomWithElite);
             Assert.IsTrue(combatRoomWithoutElite);
             Assert.That(maxElites, Is.GreaterThanOrEqualTo(2));
@@ -872,7 +872,7 @@ namespace Shards.Core.Tests.Difficulty
 
             request.Function = RoomFunction.Combat;
             request.Position = RoomPosition.Combat(1, 1);
-            request.ViewMode = ViewMode.SideScroll2D;
+            request.ViewMode = (ViewMode)999;
             Assert.Throws<InvalidOperationException>(() => EncounterPlanner.Plan(Db(), request, new Rng(1)));
         }
 

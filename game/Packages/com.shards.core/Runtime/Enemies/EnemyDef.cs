@@ -34,6 +34,9 @@ namespace Shards.Core.Enemies
 
         /// <summary>沿当前风向(只在有风场规则的世界里有意义)。</summary>
         Wind = 2,
+
+        /// <summary>落在起手时玩家所在的地面点(抛射范围攻击,例如投弹手)。</summary>
+        Ground = 3,
     }
 
     /// <summary>弱点的判定方式。</summary>
@@ -83,6 +86,9 @@ namespace Shards.Core.Enemies
         /// <summary>受风场影响的系数:1 表示与其他单位一样,越大受风影响越大(絮团)。</summary>
         public float WindFactor { get; set; } = 1f;
 
+        /// <summary>飞行:可以越过地面障碍,不受导航网格地面连通性限制(飞行者)。</summary>
+        public bool Flying { get; set; }
+
         public void Validate(ContentIssueReporter issues, string prefix)
         {
             issues.RequirePositive(prefix + ".speed", Speed);
@@ -90,6 +96,59 @@ namespace Shards.Core.Enemies
             if (PreferredRange != null)
             {
                 PreferredRange.Validate(issues, prefix + ".preferredRange");
+            }
+        }
+    }
+
+    /// <summary>盾卫的正面格挡:来自正面一定夹角内的命中被盾挡下,绕到背后才伤得到。</summary>
+    public sealed class EnemyGuardDef
+    {
+        /// <summary>格挡覆盖的正面夹角(度),以敌人正面为中心。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float Arc { get; set; }
+
+        public bool Covers(float angleFromFacing)
+        {
+            float angle = Math.Abs(angleFromFacing) % 360f;
+            if (angle > 180f)
+            {
+                angle = 360f - angle;
+            }
+
+            return angle <= Arc * 0.5f;
+        }
+
+        public void Validate(ContentIssueReporter issues, string prefix)
+        {
+            if (!(Arc > 0f && Arc <= 360f))
+            {
+                issues.Invalid(prefix + ".arc", "正面格挡的夹角必须大于 0 且不超过 360 度");
+            }
+        }
+    }
+
+    /// <summary>支援者的支援:每隔一段时间治疗范围内的其他敌人。</summary>
+    public sealed class EnemySupportDef
+    {
+        /// <summary>两次支援之间的间隔(秒)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float Interval { get; set; }
+
+        /// <summary>支援覆盖的半径(米)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float Radius { get; set; }
+
+        /// <summary>每次治疗量占目标生命上限的比例。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float HealFraction { get; set; }
+
+        public void Validate(ContentIssueReporter issues, string prefix)
+        {
+            issues.RequirePositive(prefix + ".interval", Interval);
+            issues.RequirePositive(prefix + ".radius", Radius);
+            if (!(HealFraction > 0f && HealFraction <= 1f))
+            {
+                issues.Invalid(prefix + ".healFraction", "治疗比例必须大于 0 且不超过 1");
             }
         }
     }
@@ -451,6 +510,12 @@ namespace Shards.Core.Enemies
         /// <summary>弱点;没有弱点时不填。</summary>
         public WeakPointDef WeakPoint { get; set; }
 
+        /// <summary>正面格挡(盾卫);没有时不填。</summary>
+        public EnemyGuardDef Guard { get; set; }
+
+        /// <summary>支援同伴(支援者);没有时不填。</summary>
+        public EnemySupportDef Support { get; set; }
+
         /// <summary>编组成本:编组器把一个这种敌人编进房间要花的预算。Boss 不参与编组,不填。</summary>
         public float Cost { get; set; }
 
@@ -572,6 +637,16 @@ namespace Shards.Core.Enemies
             if (WeakPoint != null)
             {
                 WeakPoint.Validate(issues, "weakPoint");
+            }
+
+            if (Guard != null)
+            {
+                Guard.Validate(issues, "guard");
+            }
+
+            if (Support != null)
+            {
+                Support.Validate(issues, "support");
             }
 
             if (IsBoss)

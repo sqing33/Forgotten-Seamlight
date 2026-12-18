@@ -40,5 +40,42 @@
         "parryable": false
       }
     }
+  },
+  {
+    "id": "affix.swift",
+    "nameKey": "affix.swift.name",
+    "descKey": "affix.swift.desc",
+    "behavior": "affix.swift",
+    "cost": 6,
+    "weight": 1,
+    "values": { "speedScale": 1.4, "gapScale": 0.7, "windupScale": 0.85 }
+  },
+  {
+    "id": "affix.leech",
+    "nameKey": "affix.leech.name",
+    "descKey": "affix.leech.desc",
+    "behavior": "affix.leech",
+    "cost": 6,
+    "weight": 1,
+    "values": { "healFraction": 0.25 }
+  },
+  {
+    "id": "affix.elemental",
+    "nameKey": "affix.elemental.name",
+    "descKey": "affix.elemental.desc",
+    "behavior": "affix.elemental",
+    "cost": 7,
+    "weight": 1,
+    "values": { "statusStacks": 1 }
+  },
+  {
+    "id": "affix.summon",
+    "nameKey": "affix.summon.name",
+    "descKey": "affix.summon.desc",
+    "behavior": "affix.summon",
+    "cost": 7,
+    "weight": 1,
+    "values": { "healthThreshold": 0.5, "count": 2 }
   }
+
 ]
