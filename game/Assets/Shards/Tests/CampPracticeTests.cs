@@ -11,6 +11,7 @@ using Shards.Core.Localization;
 using Shards.Core.Run;
 using Shards.Game.Boot;
 using Shards.Game.Camp;
+using Shards.Game.Characters;
 using Shards.Game.Combat;
 using Shards.Game.Flow;
 using Shards.Game.Player;
@@ -171,7 +172,9 @@ namespace Shards.Tests
             Assert.That(run.Build.Mods.GetAll(), Is.Empty, because);
             Assert.That(run.Build.Relics.Items, Is.Empty, because);
             Assert.That(run.Build.Boons.Items, Is.Empty, because);
-            Assert.That(run.Build.Skills.GetEquipped(), Is.Empty, because);
+            // WP-13:每名角色带一个起始主动技能,所以"全新构筑"的技能槽里只有它。
+            Assert.That(run.Build.Skills.GetEquipped().Select(s => s.Def.Id),
+                Is.EqualTo(new[] { run.Content.Characters.Get(PlayableCharacters.SelectedId).StartingSkill }), because);
         }
 
         // ---- 纯规则 ----

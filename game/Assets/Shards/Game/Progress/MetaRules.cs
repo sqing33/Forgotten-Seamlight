@@ -74,6 +74,7 @@ namespace Shards.Game.Progress
             { "unlock.skill.arcane_orb", 60 },
             { "unlock.skill.thunderbolt", 70 },
             { "unlock.character.cloak-woman", 80 },
+            { "unlock.character.lampkeeper", 120 },
             { UkiyoUnlockId, 0 },
         };
 
@@ -214,15 +215,15 @@ namespace Shards.Game.Progress
             foreach (SkillDef skill in content.Skills.Items) Add(UnlockKind.Skill, skill, skill.NameKey);
             if (content.Worlds.TryGet("world.ukiyo", out WorldDef ukiyo))
                 Add(UnlockKind.World, ukiyo, ukiyo.NameKey, MilestoneLayerTwo);
-            var cloak = PlayableCharacters.Find(PlayableCharacters.CloakWomanId);
-            if (cloak != null)
+            // 角色解锁(WP-13):凡在默认锁定表的角色都进目录;骑士是默认角色,不在表里。
+            foreach (var character in PlayableCharacters.All)
             {
-                string id = UnlockIdForCharacter(cloak.Id);
-                if (DefaultLocked.Contains(id))
-                    list.Add(new MetaUnlockDef
-                    {
-                        Id = id, Kind = UnlockKind.Character, TargetId = cloak.Id, NameKey = cloak.NameKey, Cost = UnlockCost(id),
-                    });
+                string id = UnlockIdForCharacter(character.Id);
+                if (!DefaultLocked.Contains(id)) continue;
+                list.Add(new MetaUnlockDef
+                {
+                    Id = id, Kind = UnlockKind.Character, TargetId = character.Id, NameKey = character.NameKey, Cost = UnlockCost(id),
+                });
             }
 
             return list;

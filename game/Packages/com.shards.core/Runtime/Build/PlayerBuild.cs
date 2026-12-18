@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Shards.Core.Combat;
 using Shards.Core.Data;
+using Shards.Core.Events;
 using Shards.Core.Weapons;
 
 namespace Shards.Core.Build
@@ -90,6 +91,9 @@ namespace Shards.Core.Build
 
         /// <summary>局外解锁过滤:返回 false 的物品不会进入奖励池与交易候选;为空表示全部可用(旧样局/测试默认)。</summary>
         public Func<ContentDef, bool> UnlockedFilter { get; set; }
+
+        /// <summary>角色专属被动的生效范围(WP-13):每份构筑只挂一次,新局新建构筑时自然清空。</summary>
+        public EffectScope CharacterPassiveScope { get; set; }
 
         /// <summary>这件内容是否已被本局的局外解锁集开放。</summary>
         public bool IsUnlocked(ContentDef def)

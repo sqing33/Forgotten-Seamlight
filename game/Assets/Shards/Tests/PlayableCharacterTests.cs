@@ -267,7 +267,7 @@ namespace Shards.Tests
             Assert.That(PlayableCharacters.FromCommandLine(new[] { "Shards.exe", "-shardsCharacter", "cloak-woman" }), Is.EqualTo(PlayableCharacters.CloakWomanId));
             Assert.That(PlayableCharacters.FromCommandLine(new[] { "Shards.exe", "-shardsCharacter" }), Is.Null);
             Assert.That(PlayableCharacters.FromCommandLine(new[] { "Shards.exe", "-shardsSeed", "7" }), Is.Null);
-            Assert.That(PlayableCharacters.All.Select(character => character.Id), Is.EqualTo(new[] { PlayableCharacters.KnightId, PlayableCharacters.CloakWomanId }));
+            Assert.That(PlayableCharacters.All.Select(character => character.Id), Is.EqualTo(new[] { PlayableCharacters.KnightId, PlayableCharacters.CloakWomanId, PlayableCharacters.LampkeeperId }));
             Assert.That(PlayableCharacters.All[0].Id, Is.EqualTo(PlayableCharacters.DefaultId), "默认角色是骑士。");
         }
 

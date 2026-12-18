@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="43" result="Passed" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 06:56:15Z" end-time="2026-12-18 06:56:18Z" duration="2.3142762">
+  <test-suite type="TestSuite" id="1000" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="789" result="Passed" start-time="2026-12-18 06:56:15Z" end-time="2026-12-18 06:56:18Z" duration="2.314276" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1893" name="Shards.Editor.Tests.dll" fullname="C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-5e94d2e1/game/Library/ScriptAssemblies/Shards.Editor.Tests.dll" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-18 06:56:15Z" end-time="2026-12-18 06:56:18Z" duration="2.291488" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13776" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1894" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-18 06:56:15Z" end-time="2026-12-18 06:56:18Z" duration="2.291183" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1895" name="Editor" fullname="Shards.Editor" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-18 06:56:15Z" end-time="2026-12-18 06:56:18Z" duration="2.291075" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1896" name="Tests" fullname="Shards.Editor.Tests" runstate="Runnable" testcasecount="121" result="Passed" start-time="2026-12-18 06:56:15Z" end-time="2026-12-18 06:56:18Z" duration="2.290941" total="43" passed="43" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1748" name="CharacterRigTests" fullname="Shards.Editor.Tests.CharacterRigTests" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-18 06:56:15Z" end-time="2026-12-18 06:56:16Z" duration="0.383254" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1749" name="CharacterPacks_RegisterKnightAndCloakWoman_AndPlayerStaysKnight" fullname="Shards.Editor.Tests.CharacterRigTests.CharacterPacks_RegisterKnightAndCloakWoman_AndPlayerStaysKnight" methodname="CharacterPacks_RegisterKnightAndCloakWoman_AndPlayerStaysKnight" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1907317817" result="Passed" start-time="2026-12-18 06:56:15Z" end-time="2026-12-18 06:56:15Z" duration="0.015488" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1758" name="CloakWoman_IdlePose_HipsMatchHerLegs_AndFeetStayOnTheGround" fullname="Shards.Editor.Tests.CharacterRigTests.CloakWoman_IdlePose_HipsMatchHerLegs_AndFeetStayOnTheGround" methodname="CloakWoman_IdlePose_HipsMatchHerLegs_AndFeetStayOnTheGround" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="829720876" result="Passed" start-time="2026-12-18 06:56:15Z" end-time="2026-12-18 06:56:16Z" duration="0.161504" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards][Test] 披风女子:腿长比例 3.1054,待机时髋部高度 0.839 米,骑士 0.270 × k = 0.839 米;脚踝离地 0.092 米(绑定姿势 0.096 米)。
+]]></output>
+              </test-case>
+              <test-case id="1751" name="CloakWoman_ImportsSkeletonOnly_AnimationsComeFromKnight" fullname="Shards.Editor.Tests.CharacterRigTests.CloakWoman_ImportsSkeletonOnly_AnimationsComeFromKnight" methodname="CloakWoman_ImportsSkeletonOnly_AnimationsComeFromKnight" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1532325056" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.002020" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1757" name="CloakWomanRig_IsComplete" fullname="Shards.Editor.Tests.CharacterRigTests.CloakWomanRig_IsComplete" methodname="CloakWomanRig_IsComplete" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="192215193" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.003709" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1756" name="HipsParentSpaceValidation_PassesForTheSameSpace_AndThrowsWhenTheSkeletonRootIsScaled" fullname="Shards.Editor.Tests.CharacterRigTests.HipsParentSpaceValidation_PassesForTheSameSpace_AndThrowsWhenTheSkeletonRootIsScaled" methodname="HipsParentSpaceValidation_PassesForTheSameSpace_AndThrowsWhenTheSkeletonRootIsScaled" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="349854520" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.004133" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1755" name="HipsValidation_PassesForProportionalHips_AndThrowsWithTheNumbersOtherwise" fullname="Shards.Editor.Tests.CharacterRigTests.HipsValidation_PassesForProportionalHips_AndThrowsWithTheNumbersOtherwise" methodname="HipsValidation_PassesForProportionalHips_AndThrowsWithTheNumbersOtherwise" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1458793135" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.000879" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards][Test] 骑士:腿长 0.2580 米,髋部静止高度 0.2795 米(导入缩放 0.6891)。
+]]></output>
+              </test-case>
+              <test-case id="1750" name="Knight_ImportsItsOwnAnimations" fullname="Shards.Editor.Tests.CharacterRigTests.Knight_ImportsItsOwnAnimations" methodname="Knight_ImportsItsOwnAnimations" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1814303403" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.000344" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1752" name="PlayerRig_MatchesTheKnightSpec" fullname="Shards.Editor.Tests.CharacterRigTests.PlayerRig_MatchesTheKnightSpec" methodname="PlayerRig_MatchesTheKnightSpec" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="652060421" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.015997" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1753" name="RetargetedClip_KeepsOnlyHipsPosition_ScaledByTheFactor" fullname="Shards.Editor.Tests.CharacterRigTests.RetargetedClip_KeepsOnlyHipsPosition_ScaledByTheFactor" methodname="RetargetedClip_KeepsOnlyHipsPosition_ScaledByTheFactor" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1403841600" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.130956" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1754" name="RetargetedClip_OnTheModel_ScalesTheHips_AndKeepsTheModelsOwnBones" fullname="Shards.Editor.Tests.CharacterRigTests.RetargetedClip_OnTheModel_ScalesTheHips_AndKeepsTheModelsOwnBones" methodname="RetargetedClip_OnTheModel_ScalesTheHips_AndKeepsTheModelsOwnBones" classname="Shards.Editor.Tests.CharacterRigTests" runstate="Runnable" seed="1054328679" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.037509" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards][Test] 改写剪辑:髋部高度 0.270 → 0.243 米(比例 0.9);源剪辑里带位置曲线的其他骨骼 50 根。
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1759" name="CharacterRosterTests" fullname="Shards.Editor.Tests.CharacterRosterTests" classname="Shards.Editor.Tests.CharacterRosterTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.385333" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1760" name="Characters_ThreeFormalCharacters_WithDistinctStatsPassiveAndStartingSkill" fullname="Shards.Editor.Tests.CharacterRosterTests.Characters_ThreeFormalCharacters_WithDistinctStatsPassiveAndStartingSkill" methodname="Characters_ThreeFormalCharacters_WithDistinctStatsPassiveAndStartingSkill" classname="Shards.Editor.Tests.CharacterRosterTests" runstate="Runnable" seed="794739476" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.186594" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1761" name="CharacterUnlockIds_AlignWithMetaUnlockCatalogAndCodex" fullname="Shards.Editor.Tests.CharacterRosterTests.CharacterUnlockIds_AlignWithMetaUnlockCatalogAndCodex" methodname="CharacterUnlockIds_AlignWithMetaUnlockCatalogAndCodex" classname="Shards.Editor.Tests.CharacterRosterTests" runstate="Runnable" seed="931041892" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.094223" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1762" name="Wp13_LocalizationKeys_LiveInOwnAppendix_NotMainTable" fullname="Shards.Editor.Tests.CharacterRosterTests.Wp13_LocalizationKeys_LiveInOwnAppendix_NotMainTable" methodname="Wp13_LocalizationKeys_LiveInOwnAppendix_NotMainTable" classname="Shards.Editor.Tests.CharacterRosterTests" runstate="Runnable" seed="1861840466" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.102953" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1763" name="MetaProgressTests" fullname="Shards.Editor.Tests.MetaProgressTests" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:18Z" duration="1.431161" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1772" name="Codex_StateOnlyCountsOnce_AndReserveWorldsDoNotCount" fullname="Shards.Editor.Tests.MetaProgressTests.Codex_StateOnlyCountsOnce_AndReserveWorldsDoNotCount" methodname="Codex_StateOnlyCountsOnce_AndReserveWorldsDoNotCount" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="1760765956" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.111702" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1770" name="FirstClear_GrantsVictoryMilestoneAndUnlockOnce_RepeatedVictoryDoesNotReGrant" fullname="Shards.Editor.Tests.MetaProgressTests.FirstClear_GrantsVictoryMilestoneAndUnlockOnce_RepeatedVictoryDoesNotReGrant" methodname="FirstClear_GrantsVictoryMilestoneAndUnlockOnce_RepeatedVictoryDoesNotReGrant" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="358336485" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.042547" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1773" name="History_TrimsOldestAtCapacity_AndSeedReplayKeepsOriginal" fullname="Shards.Editor.Tests.MetaProgressTests.History_TrimsOldestAtCapacity_AndSeedReplayKeepsOriginal" methodname="History_TrimsOldestAtCapacity_AndSeedReplayKeepsOriginal" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="2044117588" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.001950" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1766" name="PendingSettlement_OnDisk_IsCompletedOnOpen_AndNeverDoubled" fullname="Shards.Editor.Tests.MetaProgressTests.PendingSettlement_OnDisk_IsCompletedOnOpen_AndNeverDoubled" methodname="PendingSettlement_OnDisk_IsCompletedOnOpen_AndNeverDoubled" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="819711264" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.008159" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1767" name="Schema_V1LegacyAndV2Envelope_Migrate_AndFutureSchemaIsRejectedWithoutOverwrite" fullname="Shards.Editor.Tests.MetaProgressTests.Schema_V1LegacyAndV2Envelope_Migrate_AndFutureSchemaIsRejectedWithoutOverwrite" methodname="Schema_V1LegacyAndV2Envelope_Migrate_AndFutureSchemaIsRejectedWithoutOverwrite" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="1362821490" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.040713" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1764" name="Settlement_Breakdown_CountsFourSources_AndAbandonPaysNothing" fullname="Shards.Editor.Tests.MetaProgressTests.Settlement_Breakdown_CountsFourSources_AndAbandonPaysNothing" methodname="Settlement_Breakdown_CountsFourSources_AndAbandonPaysNothing" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="1565608180" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.000762" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1765" name="Settlement_Profile_AppliesOnce_BalanceHistoryCodexAndMilestonesConsistent" fullname="Shards.Editor.Tests.MetaProgressTests.Settlement_Profile_AppliesOnce_BalanceHistoryCodexAndMilestonesConsistent" methodname="Settlement_Profile_AppliesOnce_BalanceHistoryCodexAndMilestonesConsistent" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="689742347" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:16Z" duration="0.005287" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1774" name="Story_RiftDefeatSettlesOnce_KeepsClues_NoVictoryReward_AndLegacyStoryStateMigrates" fullname="Shards.Editor.Tests.MetaProgressTests.Story_RiftDefeatSettlesOnce_KeepsClues_NoVictoryReward_AndLegacyStoryStateMigrates" methodname="Story_RiftDefeatSettlesOnce_KeepsClues_NoVictoryReward_AndLegacyStoryStateMigrates" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="1174419072" result="Passed" start-time="2026-12-18 06:56:16Z" end-time="2026-12-18 06:56:17Z" duration="0.580595" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1769" name="Talents_AtMost12_MaxLevel_DirectCap20_AndEffectsApplyToStats" fullname="Shards.Editor.Tests.MetaProgressTests.Talents_AtMost12_MaxLevel_DirectCap20_AndEffectsApplyToStats" methodname="Talents_AtMost12_MaxLevel_DirectCap20_AndEffectsApplyToStats" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="1099210374" result="Passed" start-time="2026-12-18 06:56:17Z" end-time="2026-12-18 06:56:17Z" duration="0.143246" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1775" name="TradeC01_FiveGoodsOnAllLayers_EventsHaveTwoPaidOptionsAndFreeLeave_CoinsResetPerRun" fullname="Shards.Editor.Tests.MetaProgressTests.TradeC01_FiveGoodsOnAllLayers_EventsHaveTwoPaidOptionsAndFreeLeave_CoinsResetPerRun" methodname="TradeC01_FiveGoodsOnAllLayers_EventsHaveTwoPaidOptionsAndFreeLeave_CoinsResetPerRun" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="390537183" result="Passed" start-time="2026-12-18 06:56:17Z" end-time="2026-12-18 06:56:17Z" duration="0.157817" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1771" name="UkiyoUnlock_RequiresReachingLayerTwo_FreeClaimOnce_ThenUnlockedForNewRuns" fullname="Shards.Editor.Tests.MetaProgressTests.UkiyoUnlock_RequiresReachingLayerTwo_FreeClaimOnce_ThenUnlockedForNewRuns" methodname="UkiyoUnlock_RequiresReachingLayerTwo_FreeClaimOnce_ThenUnlockedForNewRuns" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="1617905112" result="Passed" start-time="2026-12-18 06:56:17Z" end-time="2026-12-18 06:56:17Z" duration="0.163227" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1768" name="Unlocks_DefaultPartial_PurchaseIsAtomic_IdempotentAndPersists" fullname="Shards.Editor.Tests.MetaProgressTests.Unlocks_DefaultPartial_PurchaseIsAtomic_IdempotentAndPersists" methodname="Unlocks_DefaultPartial_PurchaseIsAtomic_IdempotentAndPersists" classname="Shards.Editor.Tests.MetaProgressTests" runstate="Runnable" seed="40981465" result="Passed" start-time="2026-12-18 06:56:17Z" end-time="2026-12-18 06:56:18Z" duration="0.172548" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1866" name="UiFoundationScanTests" fullname="Shards.Editor.Tests.UiFoundationScanTests" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.089360" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1884" name="ChineseFont_IsOflLicensed_WithLicenseFileAndThirdPartyEntry" fullname="Shards.Editor.Tests.UiFoundationScanTests.ChineseFont_IsOflLicensed_WithLicenseFileAndThirdPartyEntry" methodname="ChineseFont_IsOflLicensed_WithLicenseFileAndThirdPartyEntry" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="454852704" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.029661" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1885" name="PanelSettings_IsGenerated_WithTheGlobalThemeAnd1080pReference" fullname="Shards.Editor.Tests.UiFoundationScanTests.PanelSettings_IsGenerated_WithTheGlobalThemeAnd1080pReference" methodname="PanelSettings_IsGenerated_WithTheGlobalThemeAnd1080pReference" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="1607492559" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.011189" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1883" name="Theme_DefinesVariable" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.008014" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1873" name="Theme_DefinesVariable(&quot;--shards-color-rarity-common&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-color-rarity-common&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="80423160" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.003881" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1874" name="Theme_DefinesVariable(&quot;--shards-color-rarity-rare&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-color-rarity-rare&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="969571083" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000284" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1875" name="Theme_DefinesVariable(&quot;--shards-color-rarity-epic&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-color-rarity-epic&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="1196600931" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000201" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1876" name="Theme_DefinesVariable(&quot;--shards-color-rarity-legendary&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-color-rarity-legendary&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="1380726174" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000188" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1877" name="Theme_DefinesVariable(&quot;--shards-color-warning&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-color-warning&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="1988528641" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000189" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1878" name="Theme_DefinesVariable(&quot;--shards-color-friendly&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-color-friendly&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="1988484029" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000774" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1879" name="Theme_DefinesVariable(&quot;--shards-color-number&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-color-number&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="628080747" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000523" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1880" name="Theme_DefinesVariable(&quot;--shards-color-keyword&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-color-keyword&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="2082463301" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000234" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1881" name="Theme_DefinesVariable(&quot;--shards-font-size-small&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-font-size-small&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="525130428" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000175" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1882" name="Theme_DefinesVariable(&quot;--shards-font-size-body&quot;)" fullname="Shards.Editor.Tests.UiFoundationScanTests.Theme_DefinesVariable(&quot;--shards-font-size-body&quot;)" methodname="Theme_DefinesVariable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="1500484548" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000164" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1871" name="Uss_FontSizes_AreNeverBelow18Pixels" fullname="Shards.Editor.Tests.UiFoundationScanTests.Uss_FontSizes_AreNeverBelow18Pixels" methodname="Uss_FontSizes_AreNeverBelow18Pixels" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="37899078" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.015067" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1872" name="UssScanner_FlagsFontSizesBelow18Pixels_IncludingThroughVariables" fullname="Shards.Editor.Tests.UiFoundationScanTests.UssScanner_FlagsFontSizesBelow18Pixels_IncludingThroughVariables" methodname="UssScanner_FlagsFontSizesBelow18Pixels_IncludingThroughVariables" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="2052801300" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.001223" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1867" name="Uxml_ContainsNoPlayerFacingLiteralText_OnlyLocalizationKeys" fullname="Shards.Editor.Tests.UiFoundationScanTests.Uxml_ContainsNoPlayerFacingLiteralText_OnlyLocalizationKeys" methodname="Uxml_ContainsNoPlayerFacingLiteralText_OnlyLocalizationKeys" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="408116272" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.012589" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1868" name="Uxml_LocalizationKeys_AllExistInTheSimplifiedChineseTable" fullname="Shards.Editor.Tests.UiFoundationScanTests.Uxml_LocalizationKeys_AllExistInTheSimplifiedChineseTable" methodname="Uxml_LocalizationKeys_AllExistInTheSimplifiedChineseTable" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="217566502" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.009222" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1870" name="UxmlScanner_AcceptsLocalizationKeysAndEmptyText_AndCollectsKeys" fullname="Shards.Editor.Tests.UiFoundationScanTests.UxmlScanner_AcceptsLocalizationKeysAndEmptyText_AndCollectsKeys" methodname="UxmlScanner_AcceptsLocalizationKeysAndEmptyText_AndCollectsKeys" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="1956979108" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000300" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1869" name="UxmlScanner_FlagsLiteralText_InAttributesContentAndChoices" fullname="Shards.Editor.Tests.UiFoundationScanTests.UxmlScanner_FlagsLiteralText_InAttributesContentAndChoices" methodname="UxmlScanner_FlagsLiteralText_InAttributesContentAndChoices" classname="Shards.Editor.Tests.UiFoundationScanTests" runstate="Runnable" seed="165121016" result="Passed" start-time="2026-12-18 06:56:18Z" end-time="2026-12-18 06:56:18Z" duration="0.000290" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
