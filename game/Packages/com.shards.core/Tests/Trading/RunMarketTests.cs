@@ -530,9 +530,11 @@ namespace Shards.Core.Tests.Trading
         public void InkStall_RequiresSixEligibleModsAndFutureModChoice()
         {
             BuildHarness harness = Build();
-            Predicate<ContentDef> unlocked = def => def.Id != "mod.split";
+            // WP-09a 模组池扩到 40 后门槛仍是 2×Choices=6:只放行 5 个模组时仍然不能开墨摊。
+            Assert.That(RewardGenerator.Eligible(harness.Build, RewardCategory.Mod).Count, Is.EqualTo(40));
+            List<string> allowed = RewardGenerator.Eligible(harness.Build, RewardCategory.Mod).Select(d => d.Id).Where(id => id != "mod.split").Take(5).ToList();
+            Predicate<ContentDef> unlocked = def => allowed.Contains(def.Id);
             var locked = new RunMarket(harness.Build, () => true, unlocked, new TradeLedger { Rerolls = 1 });
-            Assert.That(RewardGenerator.Eligible(harness.Build, RewardCategory.Mod).Count, Is.EqualTo(6));
             Assert.That(locked.CanOfferInkStall, Is.False);
             Assert.That(locked.Open("room-locked-stall", TradeSite.InkStall), Is.Null);
             TradeVisit marketVisit = locked.Open("room-locked-market", TradeSite.Market);
