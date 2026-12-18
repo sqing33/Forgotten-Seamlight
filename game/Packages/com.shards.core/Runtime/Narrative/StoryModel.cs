@@ -5,11 +5,12 @@ using Shards.Core.Run;
 
 namespace Shards.Core.Narrative
 {
-    /// <summary>当前实际可运行的两条范围。五层正文是工作稿，不属于这个枚举。</summary>
+    /// <summary>单层原型、两层样局与五层完整旅程。旧存档里的 0/1 含义保持不变。</summary>
     public enum StoryRunMode
     {
         Prototype = 0,
         CrossingSample = 1,
+        FullJourney = 2,
     }
 
     public enum StoryRoomKind
@@ -39,6 +40,7 @@ namespace Shards.Core.Narrative
         SampleReturn = 4,
         Camp = 5,
         Witness = 6,
+        Ending = 7,
     }
 
     public enum StoryRunResult
@@ -48,6 +50,7 @@ namespace Shards.Core.Narrative
         SampleReturned = 2,
         Failed = 3,
         Abandoned = 4,
+        JourneyCompleted = 5,
     }
 
     /// <summary>由事件模块在真实成交后报告的旁证；它不决定支付、奖励或主线。</summary>
@@ -58,7 +61,7 @@ namespace Shards.Core.Narrative
 
     public sealed class StorySnapshot
     {
-        public StorySnapshot(int layer, int step, StoryRoomKind room, string worldId, StoryObservation observation)
+        public StorySnapshot(int layer, int step, StoryRoomKind room, string worldId, StoryObservation observation, string bossId = null)
         {
             if (layer < 1 || step < 0 || string.IsNullOrEmpty(worldId)) throw new ArgumentException("剧情快照缺少层、房位或世界。");
             Layer = layer;
@@ -66,6 +69,7 @@ namespace Shards.Core.Narrative
             Room = room;
             WorldId = worldId;
             Observation = observation;
+            BossId = bossId;
         }
 
         public int Layer { get; }
@@ -73,6 +77,8 @@ namespace Shards.Core.Narrative
         public StoryRoomKind Room { get; }
         public string WorldId { get; }
         public StoryObservation Observation { get; }
+        /// <summary>Boss 房实际带入的首领节点 id（run.json bossCandidates[].enemy）；非 Boss 房为空。</summary>
+        public string BossId { get; }
     }
 
     /// <summary>只映射已经存在的 RunState；不读奖励候选，也不改变任何局状态。</summary>
@@ -92,7 +98,20 @@ namespace Shards.Core.Narrative
             var kind = room.Function == RoomFunction.Start ? StoryRoomKind.Start
                 : room.Function == RoomFunction.Rest ? StoryRoomKind.Rest
                 : room.Function == RoomFunction.Boss ? StoryRoomKind.Boss : StoryRoomKind.Combat;
-            return new StorySnapshot(room.Layer, room.Step, kind, room.WorldId, observation);
+            string bossId = null;
+            if (kind == StoryRoomKind.Boss && room.Encounter?.Waves != null)
+            {
+                for (int w = 0; w < room.Encounter.Waves.Count && bossId == null; w++)
+                {
+                    var enemies = room.Encounter.Waves[w]?.Enemies;
+                    if (enemies == null) continue;
+                    for (int e = 0; e < enemies.Count; e++)
+                    {
+                        if (!string.IsNullOrEmpty(enemies[e]?.EnemyId)) { bossId = enemies[e].EnemyId; break; }
+                    }
+                }
+            }
+            return new StorySnapshot(room.Layer, room.Step, kind, room.WorldId, observation, bossId);
         }
     }
 

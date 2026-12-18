@@ -89,6 +89,9 @@ namespace Shards.Game.Camp
         /// <summary>打开局外面板(解锁/天赋/图鉴/历史)。</summary>
         public Action<MetaPanelKind> OpenPanel { get; set; }
 
+        /// <summary>打开旅程回看(暂停/营地共用同一已见目录)。</summary>
+        public Action Story { get; set; }
+
         protected override void OnCreate()
         {
             _prepare = Require<VisualElement>("camp-prepare");
@@ -110,6 +113,7 @@ namespace Shards.Game.Camp
             Click("camp-talents", () => OpenPanel?.Invoke(MetaPanelKind.Talents));
             Click("camp-codex", () => OpenPanel?.Invoke(MetaPanelKind.Codex));
             Click("camp-history", () => OpenPanel?.Invoke(MetaPanelKind.History));
+            Click("camp-story", () => Story?.Invoke());
         }
 
         private void Click(string name, Action action)
@@ -148,6 +152,8 @@ namespace Shards.Game.Camp
             text.Set(Require<Button>("camp-talents"), "camp.talents");
             text.Set(Require<Button>("camp-codex"), "camp.codex");
             text.Set(Require<Button>("camp-history"), "camp.history");
+            var storyButton = Root.Q<Button>("camp-story");
+            if (storyButton != null) text.Set(storyButton, "journey.camp.story");
 
             _characters.Clear();
             _characterButtons.Clear();

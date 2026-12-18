@@ -241,6 +241,8 @@ namespace Shards.Game.Flow
                 resume, notice, resumeKey, newRun, _story != null ? (Action)ShowStoryArchive : null,
                 CanUseCamp() ? () => EnterCamp() : null,
                 newRun ? (Action)(() => StartFullJourney(false, LockedWorlds())) : null);
+            // 结局或营地迎接播放中退出后，新会话回到主菜单时从队列里继续未播完的段落。
+            if (_story != null && _story.IsRunEnded) PresentStoryCues();
         }
 
         // ---- 营地:两局之间的入口、练习与出发 ----
@@ -275,6 +277,7 @@ namespace Shards.Game.Flow
                 Character = CampCharacter,
                 Claim = () => ClaimUkiyo(),
                 OpenPanel = OpenMeta,
+                Story = ShowStoryArchive,
             };
             // 营地出发走五层完整旅程,使用主内容库(不再依赖两层样局内容)。
             var content = _boot.Combat.Content;
@@ -776,7 +779,34 @@ namespace Shards.Game.Flow
             ShowMainMenu(T(write == ProgressWrite.Invalid ? "journey.save.damaged" : "journey.save.unavailable"));
         }
 
-        void ShowStoryArchive() => _menus.ShowArchive(_story?.Archive ?? Array.Empty<StoryArchiveEntry>());
+        void ShowStoryArchive()
+        {
+            bool replay = _story != null && _story.HasEnding && _story.Pending.Count == 0;
+            _menus.ShowArchive(_story?.Archive ?? Array.Empty<StoryArchiveEntry>(), null, replay ? (Action)ReplayEnding : null);
+        }
+
+        /// <summary>重看已见结局：只播放归档文本，不改故事状态，也不再次结算或发奖。</summary>
+        void ReplayEnding()
+        {
+            if (_story == null || _disposed) return;
+            var ending = _story.Ending;
+            if (ending == null || ending.Count == 0) return;
+            int index = 0;
+            Action next = null;
+            next = () =>
+            {
+                if (_disposed) return;
+                if (index >= ending.Count)
+                {
+                    _menus.HideStory();
+                    return;
+                }
+                var entry = ending[index++];
+                float seconds = Mathf.Clamp(entry.Text.Length * 0.06f, 2.5f, 12f);
+                _menus.ShowStory(entry.Text, seconds, next);
+            };
+            next();
+        }
 
         void OnModals()
         {
@@ -845,7 +875,8 @@ namespace Shards.Game.Flow
                     try
                     {
                         if (_story.HasActiveRun && !_story.IsRunEnded) _story.Observe(AbandonedSnapshot());
-                        _story.BeginRun(crossing ? StoryRunMode.CrossingSample : StoryRunMode.Prototype, Run.Seed);
+                        _story.BeginRun(fullJourney ? StoryRunMode.FullJourney
+                            : crossing ? StoryRunMode.CrossingSample : StoryRunMode.Prototype, Run.Seed);
                     }
                     catch (Exception error) { Debug.LogWarning($"[Shards] 叙事开局失败: {error.Message}"); }
                 }
@@ -1181,18 +1212,18 @@ namespace Shards.Game.Flow
             var pending = _story.Pending;
             if (pending.Count == 0)
             {
+                if (_shownCueId != null) _menus.HideStory();
                 _shownCueId = null;
                 return;
             }
             var cue = pending[0];
             if (cue.Id == _shownCueId) return;
             _shownCueId = cue.Id;
-            float seconds = Mathf.Clamp(cue.Text.Length * 0.06f, 2.5f, 7f);
+            float seconds = Mathf.Clamp(cue.Text.Length * 0.06f, 2.5f, cue.Kind == StoryCueKind.Ending ? 12f : 7f);
             _menus.ShowStory(cue.Text, seconds, () =>
             {
                 if (_disposed) return;
                 _story.Dismiss(cue.Id);
-                _shownCueId = null;
                 PersistStory();
                 PresentStoryCues();
             });

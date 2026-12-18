@@ -10,6 +10,7 @@ using Shards.Core.Build;
 using Shards.Core.Combat;
 using Shards.Core.Data;
 using Shards.Core.Difficulty;
+using Shards.Core.Narrative;
 using Shards.Core.Randomness;
 using Shards.Core.Run;
 using Shards.Core.Trading;
@@ -440,6 +441,142 @@ namespace Shards.Editor.Tests
 
             var duplicate = MetaRules.AddHistory(profile, new RunHistoryEntry { RunId = "fj-replay", Seed = 5UL });
             Assert.That(duplicate, Is.False, "同一局号不重复进历史");
+        }
+
+
+        private static StoryCatalog LoadStoryCatalog()
+        {
+            return StoryCatalog.Load(new DirectoryContentSource(Path.Combine(Application.streamingAssetsPath, "Data")), "zh-Hans");
+        }
+
+        private static RunResult JourneyResult(bool victory)
+        {
+            var content = MainContent();
+            var context = new CombatContext(content, CoreBehaviors.CreateRegistry(), new Rng(1UL), null);
+            var build = new PlayerBuild(context, context.CreatePlayer("story-result", 100f));
+            RunState run = RunState.StartJourney(content, 7UL, build);
+            int guard = 0;
+            while (!run.IsEnded && guard++ < 200)
+            {
+                if (run.Phase == RunPhase.InRoom)
+                {
+                    bool finalBoss = run.CurrentRoom.Layer == run.TotalLayers && run.CurrentRoom.Function == RoomFunction.Boss;
+                    if (finalBoss)
+                    {
+                        if (victory) run.CompleteRoom();
+                        else run.PlayerDied();
+                        break;
+                    }
+                    run.CompleteRoom();
+                    continue;
+                }
+                if (run.Phase == RunPhase.RoomCleared)
+                {
+                    run.EnterDoor(0);
+                    continue;
+                }
+                Assert.Fail("意外的局阶段: " + run.Phase);
+            }
+            Assert.That(run.IsEnded, Is.True);
+            return run.Result;
+        }
+
+        private static string FullJourneyStory(StoryCatalog catalog, bool victory, bool dismissAll)
+        {
+            var journal = new StoryJournal(catalog);
+            journal.BeginRun(StoryRunMode.FullJourney, 5UL);
+            journal.Dismiss("open");
+            for (int layer = 1; layer <= 5; layer++)
+            {
+                journal.Observe(new StorySnapshot(layer, 0, StoryRoomKind.Start, "world.pastoral", StoryObservation.Cleared));
+                journal.Observe(new StorySnapshot(layer, 7, StoryRoomKind.Rest, "world.pastoral", StoryObservation.Cleared));
+                journal.Observe(new StorySnapshot(layer, 8, StoryRoomKind.Boss, "world.pastoral", StoryObservation.Entered));
+                if (layer < 5)
+                    journal.Observe(new StorySnapshot(layer, 8, StoryRoomKind.Boss, "world.pastoral", StoryObservation.Cleared));
+                else if (victory)
+                    journal.Observe(new StorySnapshot(layer, 8, StoryRoomKind.Boss, "world.pastoral", StoryObservation.Victory));
+                else
+                    journal.Observe(new StorySnapshot(layer, 8, StoryRoomKind.Boss, "world.pastoral", StoryObservation.Defeat));
+            }
+            if (dismissAll)
+                while (journal.Pending.Count > 0) journal.Dismiss(journal.Pending[0].Id);
+            return journal.ExportState();
+        }
+
+        [Test]
+        public void Story_RiftDefeatSettlesOnce_KeepsClues_NoVictoryReward_AndLegacyStoryStateMigrates()
+        {
+            var catalog = LoadStoryCatalog();
+            string defeatStory = FullJourneyStory(catalog, victory: false, dismissAll: true);
+            Assert.That(defeatStory, Does.Not.Contain("story.ending."));
+            Assert.That(defeatStory, Does.Contain("story.clue.cost"));
+
+            // 旧档 v1 叙事能通过当前目录校验并打开；读取不改写。
+            string legacyStory = "{\"version\":1,\"attempts\":1,\"lastResult\":1,\"lastReachedLayer\":1," +
+                "\"seenKeys\":[\"story.open.first\",\"story.clue.crack\",\"story.prototype.return\"],\"run\":{\"mode\":0," +
+                "\"seed\":9,\"attempt\":1,\"openingKey\":\"story.open.first\",\"triggered\":[\"open\"],\"pending\":[]," +
+                "\"witnesses\":[],\"sawInk\":false,\"ended\":true,\"result\":1,\"campEmitted\":false}}";
+            string legacyPayload = new JObject
+            {
+                ["schema"] = 2,
+                ["profile"] = new JObject { ["settledRuns"] = new JArray(), ["lastOutcome"] = JValue.CreateNull(), ["storyState"] = legacyStory },
+                ["checkpoint"] = JValue.CreateNull(),
+            }.ToString(Newtonsoft.Json.Formatting.None);
+            File.WriteAllText(ProgressPath, Envelope(legacyPayload), Utf8);
+            byte[] before = File.ReadAllBytes(ProgressPath);
+            var legacy = new CrossingProgress(ProgressPath, MainContent(), catalog);
+            Assert.That(legacy.Open().Status, Is.EqualTo(Shards.Game.Progress.ProgressStatus.Ready), "v1 叙事旧档应可打开");
+            CollectionAssert.AreEqual(before, File.ReadAllBytes(ProgressPath), "启动读取不应改写旧档");
+            var migrated = new StoryJournal(catalog);
+            migrated.ImportState(legacy.Document.Profile.StoryState);
+            Assert.That(JObject.Parse(migrated.ExportState())["version"].Value<int>(), Is.EqualTo(2), "旧剧情读到后升级为 v2");
+
+            // 裂源战败：进入失败结算、保留线索，不授予通关里程碑或首次通关解锁。
+            var progress = new CrossingProgress(ProgressPath, MainContent(), catalog);
+            Assert.That(progress.Open().Status, Is.EqualTo(Shards.Game.Progress.ProgressStatus.Ready));
+            var defeatResult = JourneyResult(false);
+            Assert.That(defeatResult.Outcome, Is.EqualTo(RunOutcome.Death));
+            Assert.That(defeatResult.Layer, Is.EqualTo(5));
+            var first = progress.Settle("fj-rift-death", defeatResult, "knight", "v-test", defeatStory);
+            Assert.That(first.Completed, Is.True);
+            var profile = progress.Document.Profile;
+            Assert.That(profile.SettledRuns.Count(id => id == "fj-rift-death"), Is.EqualTo(1));
+            Assert.That(profile.Milestones, Does.Not.Contain("clear.victory"), "战败不授予通关标志");
+            Assert.That(MetaRules.IsUnlocked(profile, "unlock.character.cloak-woman"), Is.False, "战败不授予通关解锁");
+            Assert.That(profile.History.Count(entry => entry.Outcome == "Death"), Is.EqualTo(1));
+            Assert.That(JObject.Parse(profile.StoryState)["run"]["result"].Value<int>(), Is.EqualTo((int)StoryRunResult.Failed), "叙事结果保持 Failed");
+            Assert.That((string)profile.StoryState, Does.Not.Contain("story.ending."));
+            Assert.That((string)profile.StoryState, Does.Contain("story.clue.cost"), "保留已见线索");
+
+            int coinsAfterDefeat = profile.GrowthCoins;
+            var repeatDefeat = progress.Settle("fj-rift-death", defeatResult, "knight", "v-test", defeatStory);
+            Assert.That(repeatDefeat.AlreadySettled, Is.True);
+            Assert.That(progress.Document.Profile.GrowthCoins, Is.EqualTo(coinsAfterDefeat), "同一局重复结算不重复入账");
+            Assert.That(progress.Document.Profile.History.Count, Is.EqualTo(1));
+
+            // 终战胜利：结局与结算只入账一次；跳过/继续结局只更新叙事状态，不再发币或追加历史。
+            string victoryStory = FullJourneyStory(catalog, victory: true, dismissAll: false);
+            var winResult = JourneyResult(true);
+            Assert.That(winResult.Outcome, Is.EqualTo(RunOutcome.Victory));
+            Assert.That(winResult.Layer, Is.EqualTo(5));
+            var win = progress.Settle("fj-rift-win", winResult, "knight", "v-test", victoryStory);
+            Assert.That(win.Completed, Is.True);
+            profile = progress.Document.Profile;
+            int coinsAfterWin = profile.GrowthCoins;
+            Assert.That(profile.SettledRuns.Count(id => id == "fj-rift-win"), Is.EqualTo(1));
+            Assert.That(profile.Milestones.Count(m => m == "clear.victory"), Is.EqualTo(1));
+            Assert.That(profile.Unlocks.Count(id => id == "unlock.character.cloak-woman"), Is.EqualTo(1));
+            Assert.That(profile.History.Count(entry => entry.Outcome == "Victory"), Is.EqualTo(1));
+            Assert.That(JObject.Parse(profile.StoryState)["seenKeys"].Select(t => (string)t), Does.Contain("story.ending.road"));
+
+            string skippedStory = FullJourneyStory(catalog, victory: true, dismissAll: true);
+            var again = progress.Settle("fj-rift-win", winResult, "knight", "v-test", skippedStory);
+            Assert.That(again.AlreadySettled, Is.True);
+            Assert.That(progress.Document.Profile.GrowthCoins, Is.EqualTo(coinsAfterWin), "跳过结局后重看/继续不重复发币");
+            Assert.That(progress.Document.Profile.History.Count(entry => entry.Outcome == "Victory"), Is.EqualTo(1));
+            Assert.That(progress.Document.Profile.Milestones.Count(m => m == "clear.victory"), Is.EqualTo(1));
+            Assert.That(progress.Document.Profile.Unlocks.Count(id => id == "unlock.character.cloak-woman"), Is.EqualTo(1));
+            Assert.That(progress.Document.Profile.StoryState, Is.EqualTo(skippedStory), "跳过只更新叙事排队，不入账");
         }
 
         [Test]
