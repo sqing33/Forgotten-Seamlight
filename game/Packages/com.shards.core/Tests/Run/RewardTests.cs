@@ -468,21 +468,26 @@ namespace Shards.Core.Tests.Run
         }
 
         [Test]
-        public void 遗物全部持有时没有可领候选()
+        public void 遗物扩池后满栏仍有可领候选_已持有遗物不再出现()
         {
             BuildHarness run = RunFixtures.StartingBuild();
-            // 遗物全部带上之后,遗物奖励没有候选:这份奖励没有什么可领的。
-            foreach (RelicDef relic in RunFixtures.Db().Relics.Items)
+            Assert.AreEqual(60, RunFixtures.Db().Relics.Count);
+            for (int i = 0; i < 8; i++)
             {
-                Own(run, relic.Id);
+                Own(run, RunFixtures.Db().Relics.Items[i].Id);
             }
 
-            RewardOffer none = Offer(run, RewardCategory.Relic, 3UL);
-            Assert.AreEqual(0, none.Candidates.Count);
-            Assert.AreEqual(0, none.PicksAllowed);
-            Assert.IsTrue(none.IsResolved);
-            Assert.IsFalse(none.HasUnclaimed);
-            Assert.AreEqual(0, RewardGenerator.CountEligible(run.Build, RewardCategory.Relic));
+            Assert.IsTrue(run.Build.Relics.IsFull);
+            Assert.AreEqual(52, RewardGenerator.CountEligible(run.Build, RewardCategory.Relic));
+            RewardOffer offer = Offer(run, RewardCategory.Relic, 3UL);
+            Assert.AreEqual(3, offer.Candidates.Count);
+            Assert.AreEqual(1, offer.PicksAllowed);
+            Assert.IsFalse(offer.IsResolved);
+            Assert.IsTrue(offer.HasUnclaimed);
+            foreach (RewardCandidate candidate in offer.Candidates)
+            {
+                Assert.IsFalse(run.Build.Relics.Has(candidate.Def.Id));
+            }
         }
 
         [Test]

@@ -81,7 +81,7 @@ namespace Shards.Core.Tests
 
             string combined = text.Substring(0, text.Length - 1) + extraEntries + " }";
             Newtonsoft.Json.Linq.JObject json = Newtonsoft.Json.Linq.JObject.Parse(combined);
-            foreach (string appendixPath in new[] { "localization/meta.zh-Hans.json", "localization/wp07.zh-Hans.json", "localization/wp11.zh-Hans.json", "localization/wp09a.zh-Hans.json" })
+            foreach (string appendixPath in new[] { "localization/meta.zh-Hans.json", "localization/wp07.zh-Hans.json", "localization/wp11.zh-Hans.json", "localization/wp09a.zh-Hans.json", "localization/wp09b.zh-Hans.json" })
             {
                 if (!RealSource().Exists(appendixPath))
                 {

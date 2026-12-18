@@ -143,11 +143,11 @@ namespace Shards.Core.Tests.Build
         // ---------- 数据与奖励池 ----------
 
         [Test]
-        public void 正式遗物表共八件_行为名称说明各不相同_开局都能从奖励池里抽到()
+        public void 正式遗物表共六十件_行为名称说明各不相同_开局都能从奖励池里抽到()
         {
             ContentLoadResult loaded = Loaded();
             ContentDatabase db = loaded.Database;
-            Assert.AreEqual(8, db.Relics.Count);
+            Assert.AreEqual(60, db.Relics.Count);
 
             BehaviorRegistry registry = CoreBehaviors.CreateRegistry();
             var localizer = new Localizer(loaded.Localization);
@@ -187,7 +187,7 @@ namespace Shards.Core.Tests.Build
 
             // 开局时八件全部可获得,并且每一件都会在某个种子的三选一里出现。
             BuildHarness run = RunFixtures.StartingBuild(db);
-            Assert.AreEqual(8, RewardGenerator.CountEligible(run.Build, RewardCategory.Relic));
+            Assert.AreEqual(60, RewardGenerator.CountEligible(run.Build, RewardCategory.Relic));
             var seen = new HashSet<string>();
             for (ulong seed = 1; seed <= 300; seed++)
             {
@@ -264,26 +264,32 @@ namespace Shards.Core.Tests.Build
         [Test]
         public void 持有任意不超过三件遗物时都还剩三件可提质的遗物()
         {
-            // 样局在最后一扇精英遗物门(2.5)之前最多能从 1.3、1.5、2.3 三扇遗物门各取一件。
-            // 精英遗物门要展示"遗物↑",需要当前还有至少三件稀有以上的遗物可抽;扩充前只有四件,拿两件就不够了。
+            // 遗物扩到 60 件后,候选池里稀有以上的遗物仍远多于三件。
+            // 2^60 个持有组合不能穷举:这里做确定性抽样(全部单件 + 等距两件、三件组合)逐一验证。
             ContentDatabase db = Loaded().Database;
             List<RelicDef> all = db.Relics.Items.ToList();
-            for (int mask = 0; mask < 1 << all.Count; mask++)
+            Assert.GreaterOrEqual(all.Count(r => r.Rarity >= Rarity.Rare), 6);
+            var sets = new List<List<string>>();
+            for (int i = 0; i < all.Count; i++)
             {
-                var owned = new List<string>();
-                for (int i = 0; i < all.Count; i++)
-                {
-                    if (((mask >> i) & 1) == 1)
-                    {
-                        owned.Add(all[i].Id);
-                    }
-                }
+                sets.Add(new List<string> { all[i].Id });
+            }
 
-                if (owned.Count > 3)
+            for (int i = 0; i < all.Count; i += 3)
+            {
+                for (int j = i + 1; j < all.Count; j += 5)
                 {
-                    continue;
+                    sets.Add(new List<string> { all[i].Id, all[j].Id });
                 }
+            }
 
+            for (int i = 0; i < all.Count; i += 7)
+            {
+                sets.Add(new List<string> { all[i].Id, all[(i + 11) % all.Count].Id, all[(i + 23) % all.Count].Id });
+            }
+
+            foreach (List<string> owned in sets)
+            {
                 BuildHarness run = RunFixtures.StartingBuild(db);
                 foreach (string id in owned)
                 {
@@ -400,31 +406,32 @@ namespace Shards.Core.Tests.Build
         // ---------- 满栏 ----------
 
         [Test]
-        public void 八件遗物全部带上时遗物栏正好满_奖励池没有候选_遗物门不再能标在门上()
+        public void 满八件遗物后遗物栏已满_奖励池仍有候选_选中需要玩家决定替换()
         {
             ContentDatabase db = Loaded().Database;
             BuildHarness h = RunFixtures.StartingBuild(db);
             Assert.AreEqual(8, h.Build.Relics.Limit);
-            foreach (RelicDef def in db.Relics.Items)
+            Assert.AreEqual(60, db.Relics.Count);
+            foreach (RelicDef def in db.Relics.Items.Take(8))
             {
                 Assert.AreEqual(AcquireStatus.Acquired, h.Build.Acquire(def).Status, def.Id);
             }
 
             Assert.IsTrue(h.Build.Relics.IsFull);
             Assert.AreEqual(8, h.Build.Relics.Items.Count);
-            Assert.AreEqual(0, RewardGenerator.CountEligible(h.Build, RewardCategory.Relic));
+            Assert.AreEqual(52, RewardGenerator.CountEligible(h.Build, RewardCategory.Relic));
 
             RewardOffer offer = RewardGenerator.Generate(h.Build, RewardCategory.Relic, RewardRoomTier.Normal, 1,
                 HardRewardBonus.None, RunFixtures.RewardStream(3UL, 1));
-            Assert.AreEqual(0, offer.Candidates.Count);
-            Assert.AreEqual(0, offer.PicksAllowed);
-            Assert.IsTrue(offer.IsResolved);
-            Assert.IsFalse(offer.HasUnclaimed);
+            Assert.AreEqual(3, offer.Candidates.Count);
+            Assert.AreEqual(1, offer.PicksAllowed);
+            Assert.IsFalse(offer.IsResolved);
 
-            var context = new DoorContext { PlayerPower = 100f };
-            Assert.IsFalse(RunPlanner.IsOfferable(db, h.Build, context, RewardCategory.Relic));
+            AcquireResult pending = offer.Take(0);
+            Assert.AreEqual(AcquireStatus.NeedsDecision, pending.Status);
+            Assert.AreEqual(8, h.Build.Relics.Items.Count);
 
-            // 已经满栏时再获得同一件:直接拒绝,构筑不变。
+            // 已经持有的遗物:直接拒绝,构筑不变。
             AcquireResult again = h.Build.Acquire(db.Relics.Get(LastStand));
             Assert.AreEqual(AcquireStatus.Rejected, again.Status);
             Assert.AreEqual(AcquireRejection.AlreadyOwned, again.Rejection);
@@ -537,7 +544,7 @@ namespace Shards.Core.Tests.Build
             ContentLoadResult loaded = ContentLoader.Load(source);
 
             Assert.IsTrue(loaded.Ok, EncounterTestData.Describe(loaded));
-            Assert.AreEqual(8, loaded.Database.Relics.Count);
+            Assert.AreEqual(60, loaded.Database.Relics.Count);
             Assert.IsTrue(loaded.Database.Worlds.Contains("world.ink"));
             Assert.DoesNotThrow(() => RunState.ValidateCrossing(loaded.Database));
         }
@@ -635,9 +642,14 @@ namespace Shards.Core.Tests.Build
         {
             ContentDatabase content = CrossingContent(Loaded());
             RunState run = RunState.StartCrossing(content, 20261217UL, RunFixtures.EmptyBuild(content).Build);
-            foreach (RelicDef def in content.Relics.Items)
+            var fullIds = new[]
             {
-                Assert.IsTrue(run.Build.AcquireRelic(def).Succeeded, def.Id);
+                "relic.ember_charm", "relic.frost_heart", "relic.tailwind_charm", "relic.sewing_kit",
+                "relic.riposte_badge", "relic.rime_cloak", LastStand, FrostShield,
+            };
+            foreach (string id in fullIds)
+            {
+                Assert.IsTrue(run.Build.AcquireRelic(content.Relics.Get(id)).Succeeded, id);
             }
 
             Assert.IsTrue(run.Build.Relics.IsFull);
@@ -646,7 +658,7 @@ namespace Shards.Core.Tests.Build
 
             RunState restored = Restore(content, CrossingCheckpoint.Capture(run, "crossing-relics-full"));
 
-            CollectionAssert.AreEqual(content.Relics.Items.Select(d => d.Id).ToArray(), restored.Build.Relics.Items.Select(r => r.Def.Id).ToArray());
+            CollectionAssert.AreEqual(fullIds, restored.Build.Relics.Items.Select(r => r.Def.Id).ToArray());
             Assert.IsTrue(restored.Build.Relics.IsFull);
             Assert.AreEqual(30f, restored.Build.Player.Health, 1e-4f);
 

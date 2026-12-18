@@ -1,0 +1,26 @@
+WP-09b 遗物扩池 8→60 运行汇总（2026-12-18）
+
+工作树：C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-37e9ca6b
+分支：feat/auto-20261218-37e9ca6b
+基线 main：f8fb8ea2d9ff59c4dbba6e1b74e40d9f17ad93d7（工作树从 45e25bf fast-forward 到 main，未改 main，未推送）
+
+数据计数（工作树 vs main）：
+- relics：8 -> 60（+52）
+- mods：6（未变）
+- boons：9（未变）
+- skills：4（未变）
+- build.json relics.carryLimit：8（未变；未改 build.json）
+- difficulty.json powerScore.relic：common 15 / rare 22 / epic 32（未改）
+- difficulty.json powerScore.weapon.legendary：120（未改）
+
+未改文件哈希（与 main 相同）：
+- build.json sha256 a2bc295f465ade912ca3e90fb19495ce455bd9808455f6f88026eb2965323841
+- difficulty.json sha256 4aa8ccd3c5982bc54a62a13d2c330e6df9d7cec6c9ad56cbeaf24fec24c66d54
+
+验证结果：
+- dotnet 核心全量（Shards.Core.Tests）：678/678 通过，时长 21s -> 验证/dotnet-core-full.txt
+- dotnet WP09b 新增：11/11 通过 -> 验证/dotnet-wp09b-only.txt
+- Unity compile：退出码 0，用时 60 秒 -> 验证/compile.log
+- Unity EditMode 定向：246/246 通过（Shards.Core.Tests 216 + Shards.Editor.Tests 30），用时 42 秒 -> 验证/editmode-targeted-results.xml
+  过滤：WP09bRelicExpansionTests|RelicExpansionTests|ContentValidationTests|ContentItemTests|RelicAndResonanceBehaviorTests|RelicBoonSkillTests|PowerScoreTests|RarityWeightTests|RewardTests|RunPlannerTests|CrossingRouteTests|RunStateTests|FullJourneyCheckpointTests|UiFoundationScanTests|MetaProgressTests
+- 未跑全量 EditMode/PlayMode 回归（留给 WP-23）、未构建独立包。

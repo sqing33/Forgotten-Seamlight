@@ -48,7 +48,7 @@ namespace Shards.Editor.Tests
             var tablePath = Path.Combine(Application.streamingAssetsPath, "Data", LocalizationTable.FilePath(LocalizationTable.SimplifiedChinese));
             var table = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, File.ReadAllText(tablePath));
             // 与运行期 ContentLoader.MergeAppendix 一致：工作包新键放在各自的附录(meta / story / wp07 / wp05 / wp11)，主表同名键优先。
-            foreach (var name in new[] { "meta.zh-Hans.json", "story.zh-Hans.json", "wp07.zh-Hans.json", "wp05.zh-Hans.json", "wp11.zh-Hans.json", "wp09a.zh-Hans.json" })
+            foreach (var name in new[] { "meta.zh-Hans.json", "story.zh-Hans.json", "wp07.zh-Hans.json", "wp05.zh-Hans.json", "wp11.zh-Hans.json", "wp09a.zh-Hans.json", "wp09b.zh-Hans.json" })
             {
                 var appendixPath = Path.Combine(Application.streamingAssetsPath, "Data", "localization", name);
                 if (!File.Exists(appendixPath)) continue;
