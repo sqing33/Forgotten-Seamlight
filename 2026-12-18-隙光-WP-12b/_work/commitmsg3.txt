@@ -1,0 +1,8 @@
+test(boss): WP-12b 首领池、实战、首领房与 -Graphics 定向用例
+
+新增 WP12bBossPoolTests（核心：六位新首领数据、五档互异、种子可达、终局判定仍按第 5 层首领房）、
+WP12bBossPlayModeTests（两阶段/不可弹反/转场无敌/偏轴预警）、WP12bBossRoomTests（6 张房 ×5 布局导航清房）、
+WP12bBossRenderTests（-Graphics 6 张实拍）与 WP12bBossAssetTests（拆件/图集/动作）。
+既有 EnemyDataTests 的 Boss 名单与预警计数同步了六位新首领。
+
+模型：deepseek-v4.1-flash ｜ 工具：MiniMax Code

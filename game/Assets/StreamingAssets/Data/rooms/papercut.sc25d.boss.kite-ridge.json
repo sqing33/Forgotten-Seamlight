@@ -1,0 +1,235 @@
+{
+  "description": "纸鸢坪:给纸鸢用的放飞坪。东西两侧是纸鸢形的斜台,中央留出放线的长道;南北两排矮纸墙把场地切成三段。",
+  "world": "world.papercut",
+  "viewMode": "sideScroll25D",
+  "function": "boss",
+  "arena": {
+    "size": [
+      40,
+      42
+    ],
+    "wallHeight": 8
+  },
+  "walls": [],
+  "cover": [
+    {
+      "center": [
+        -11,
+        6
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        11,
+        6
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        -11,
+        -6
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        11,
+        -6
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        0,
+        0
+      ],
+      "size": [
+        1.2,
+        5
+      ],
+      "height": 1.6
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        -14,
+        0
+      ],
+      "size": [
+        5,
+        12
+      ],
+      "height": 1.6
+    },
+    {
+      "center": [
+        14,
+        0
+      ],
+      "size": [
+        5,
+        12
+      ],
+      "height": 1.6
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        -14,
+        -8.5
+      ],
+      "size": [
+        4,
+        5
+      ],
+      "rise": 1.6,
+      "yaw": 0
+    },
+    {
+      "center": [
+        14,
+        -8.5
+      ],
+      "size": [
+        4,
+        5
+      ],
+      "rise": 1.6,
+      "yaw": 0
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      0,
+      0,
+      -18
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        0,
+        0,
+        7
+      ],
+      "tags": [
+        "ground",
+        "boss"
+      ]
+    },
+    {
+      "position": [
+        -9,
+        0,
+        13
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        9,
+        0,
+        13
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -7,
+        0,
+        6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        7,
+        0,
+        6
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        16
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -14,
+        1.6,
+        0
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        14,
+        1.6,
+        0
+      ],
+      "tags": [
+        "elevated"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -20,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        20,
+        0
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    0,
+    0,
+    -9
+  ],
+  "id": "papercut.sc25d.boss.kite-ridge"
+}

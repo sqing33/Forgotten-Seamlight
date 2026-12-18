@@ -1,0 +1,268 @@
+{
+  "description": "折城台:给折城用的折纸城墙场。四角折柱围着中央空场,东西两翼是折起的高纸台,可从南北两条纸坡绕上;城墙上留出可穿的折门。",
+  "world": "world.papercut",
+  "viewMode": "topDown3D",
+  "function": "boss",
+  "arena": {
+    "size": [
+      44,
+      42
+    ],
+    "wallHeight": 8
+  },
+  "walls": [],
+  "cover": [
+    {
+      "center": [
+        -11,
+        -7
+      ],
+      "size": [
+        2.4,
+        2.4
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        11,
+        -7
+      ],
+      "size": [
+        2.4,
+        2.4
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        -11,
+        7
+      ],
+      "size": [
+        2.4,
+        2.4
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        11,
+        7
+      ],
+      "size": [
+        2.4,
+        2.4
+      ],
+      "height": 4
+    },
+    {
+      "center": [
+        0,
+        -12
+      ],
+      "size": [
+        5,
+        1.2
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        0,
+        12
+      ],
+      "size": [
+        5,
+        1.2
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        -4,
+        0
+      ],
+      "size": [
+        1.4,
+        3
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        4,
+        0
+      ],
+      "size": [
+        1.4,
+        3
+      ],
+      "height": 1.4
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        -17,
+        2
+      ],
+      "size": [
+        6,
+        16
+      ],
+      "height": 1.2
+    },
+    {
+      "center": [
+        17,
+        2
+      ],
+      "size": [
+        6,
+        16
+      ],
+      "height": 1.2
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        -17,
+        -8.5
+      ],
+      "size": [
+        4,
+        5
+      ],
+      "rise": 1.2,
+      "yaw": 0
+    },
+    {
+      "center": [
+        17,
+        -8.5
+      ],
+      "size": [
+        4,
+        5
+      ],
+      "rise": 1.2,
+      "yaw": 0
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      0,
+      0,
+      -18
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        0,
+        0,
+        5
+      ],
+      "tags": [
+        "ground",
+        "boss"
+      ]
+    },
+    {
+      "position": [
+        -9,
+        0,
+        13
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        9,
+        0,
+        13
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -10,
+        0,
+        4
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        10,
+        0,
+        4
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        15
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -17,
+        1.2,
+        4
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        17,
+        1.2,
+        4
+      ],
+      "tags": [
+        "elevated"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        0,
+        -21
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        0,
+        21
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    0,
+    0,
+    -10
+  ],
+  "id": "papercut.td3d.boss.fold-city"
+}

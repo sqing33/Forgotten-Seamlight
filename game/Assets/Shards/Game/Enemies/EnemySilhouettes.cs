@@ -72,6 +72,12 @@ namespace Shards.Game.Enemies
                 case "enemy.fluff": return Fluff(parent);
                 case "enemy.boss.scarecrow": return BossVisual.Build(parent, "RiftHarvester", 1.6f, 0.71f, 0.74f);
                 case "enemy.boss.mu_zhong": return BossVisual.Build(parent, "MuZhong", 1.7f, 0.8f, 0.72f);
+                case "enemy.boss.zhe_cheng": return BossVisual.Build(parent, "ZheCheng", 1.75f, 0.85f, 0.72f);
+                case "enemy.boss.jian_ying": return BossVisual.Build(parent, "JianYing", 1.65f, 0.75f, 0.70f);
+                case "enemy.boss.die_qiao": return BossVisual.Build(parent, "DieQiao", 1.8f, 0.9f, 0.72f);
+                case "enemy.boss.zhi_yuan": return BossVisual.Build(parent, "ZhiYuan", 1.6f, 0.72f, 0.68f);
+                case "enemy.boss.duan_ge": return BossVisual.Build(parent, "DuanGe", 1.85f, 0.88f, 0.74f);
+                case "enemy.boss.que_zhen": return BossVisual.Build(parent, "QueZhen", 1.7f, 0.8f, 0.70f);
                 case "enemy.chaser":
                     return BuildChaser(parent);
 

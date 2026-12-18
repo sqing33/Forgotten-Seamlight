@@ -75,3 +75,17 @@ Kenney 音效原样提取，未转码。背景乐用 FFmpeg `-c:a libvorbis -q:a
 |---|---|---|---|
 | 牧钟 `enemy.boss.mu_zhong`（第 1 层 田园 S） | `game/Assets/Authored/Resources/Bosses/MuZhong.fbx`、`MuZhong_Pigment.png` | `2026-12-18-隙光-WP-12a/_work/build_boss_muzhong.py` | `2026-12-18-隙光-WP-12a/拆件表.json`（12 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |
 | 留白 `enemy.boss.liu_bai`（第 2 层 水墨 F） | `game/Assets/Authored/Resources/Bosses/LiuBai.fbx`、`LiuBai_Pigment.png` | `2026-12-18-隙光-WP-12a/_work/build_boss_liubai.py` | `2026-12-18-隙光-WP-12a/拆件表.json`（9 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |
+
+## 完整版首领模型（WP-12b）
+
+六位第 3–5 层新首领的模型与贴图由本仓库 Blender 5.2.2 LTS 脚本程序化生成，**不是第三方素材**，无外部许可依赖，版权归本项目：
+
+| 首领 | 文件 | 生成脚本 | 拆件/许可记录 |
+|---|---|---|---|
+| 折城 `enemy.boss.zhe_cheng`（第 3 层 剪纸 H） | `game/Assets/Authored/Resources/Bosses/ZheCheng.fbx`、`ZheCheng_Pigment.png` | `2026-12-18-隙光-WP-12b/_work/build_boss_zhecheng.py` | `2026-12-18-隙光-WP-12b/新首领逐件清单.json`（12 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |
+| 剪影 `enemy.boss.jian_ying`（第 3 层 剪纸 H） | `game/Assets/Authored/Resources/Bosses/JianYing.fbx`、`JianYing_Pigment.png` | `2026-12-18-隙光-WP-12b/_work/build_boss_jianying.py` | `2026-12-18-隙光-WP-12b/新首领逐件清单.json`（10 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |
+| 叠桥 `enemy.boss.die_qiao`（第 4 层 剪纸 B） | `game/Assets/Authored/Resources/Bosses/DieQiao.fbx`、`DieQiao_Pigment.png` | `2026-12-18-隙光-WP-12b/_work/build_boss_dieqiao.py` | `2026-12-18-隙光-WP-12b/新首领逐件清单.json`（11 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |
+| 纸鸢 `enemy.boss.zhi_yuan`（第 4 层 剪纸 B） | `game/Assets/Authored/Resources/Bosses/ZhiYuan.fbx`、`ZhiYuan_Pigment.png` | `2026-12-18-隙光-WP-12b/_work/build_boss_zhiyuan.py` | `2026-12-18-隙光-WP-12b/新首领逐件清单.json`（11 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |
+| 断格 `enemy.boss.duan_ge`（第 5 层 像素 P，裂源终局） | `game/Assets/Authored/Resources/Bosses/DuanGe.fbx`、`DuanGe_Pigment.png` | `2026-12-18-隙光-WP-12b/_work/build_boss_duange.py` | `2026-12-18-隙光-WP-12b/新首领逐件清单.json`（12 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |
+| 缺帧 `enemy.boss.que_zhen`（第 5 层 像素 P） | `game/Assets/Authored/Resources/Bosses/QueZhen.fbx`、`QueZhen_Pigment.png` | `2026-12-18-隙光-WP-12b/_work/build_boss_quezhen.py` | `2026-12-18-隙光-WP-12b/新首领逐件清单.json`（10 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |
+

@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 08:18:07Z" end-time="2026-12-18 08:19:04Z" duration="56.7405573">
+  <test-suite type="TestSuite" id="2065" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="886" result="Passed" start-time="2026-12-18 08:18:07Z" end-time="2026-12-18 08:19:04Z" duration="56.740557" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="2066" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="886" result="Passed" start-time="2026-12-18 08:18:07Z" end-time="2026-12-18 08:19:04Z" duration="56.733950" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25820" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3125" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="886" result="Passed" start-time="2026-12-18 08:18:07Z" end-time="2026-12-18 08:19:04Z" duration="56.727397" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3126" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="886" result="Passed" start-time="2026-12-18 08:18:07Z" end-time="2026-12-18 08:19:04Z" duration="56.722840" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2441" name="JourneyFullTests" fullname="Shards.Tests.JourneyFullTests" classname="Shards.Tests.JourneyFullTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-18 08:18:07Z" end-time="2026-12-18 08:18:19Z" duration="12.372380" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2444" name="FullJourney_FixedDifficulty_IsRecordedInRunAndCheckpoint" fullname="Shards.Tests.JourneyFullTests.FullJourney_FixedDifficulty_IsRecordedInRunAndCheckpoint" methodname="FullJourney_FixedDifficulty_IsRecordedInRunAndCheckpoint" classname="Shards.Tests.JourneyFullTests" runstate="Runnable" seed="271437827" result="Passed" start-time="2026-12-18 08:18:07Z" end-time="2026-12-18 08:18:11Z" duration="3.826326" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="60000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=532362427 input=manual god=False
+[Shards] Run seed=532362427
+[Shards] Save run=fj-f6b8f82ebf5646b283faa57503bd6931 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-f6b8f82ebf5646b283faa57503bd6931 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=73221B73BBF299C9 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-f6b8f82ebf5646b283faa57503bd6931 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=100 seed=C07BA8AA6B182EC3 [Combat budget=224 cost=215 hp×1.04186 dmg×1.02093 | enemy.shooter, enemy.flyer, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.bomber | enemy.charger, enemy.chaser, enemy.shield_guard, enemy.shooter, enemy.shooter, enemy.chaser | enemy.chaser, enemy.bomber, enemy.shooter, enemy.shooter, enemy.shooter, enemy.supporter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=394.8
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2443" name="FullJourney_LockedWorld_IsFrozenAndPersistedThroughResume" fullname="Shards.Tests.JourneyFullTests.FullJourney_LockedWorld_IsFrozenAndPersistedThroughResume" methodname="FullJourney_LockedWorld_IsFrozenAndPersistedThroughResume" classname="Shards.Tests.JourneyFullTests" runstate="Runnable" seed="1103108173" result="Passed" start-time="2026-12-18 08:18:11Z" end-time="2026-12-18 08:18:15Z" duration="4.191658" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="120000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1528312735 input=manual god=False
+[Shards] Run seed=1528312735
+[Shards] Save run=fj-84791f223bd14f8f9a5b2a20f7a5ec9b room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-84791f223bd14f8f9a5b2a20f7a5ec9b room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=6DE563358F813769 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-84791f223bd14f8f9a5b2a20f7a5ec9b room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Skill power=100 seed=7747D265DE0E62C6 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.supporter | enemy.shield_guard, enemy.charger, enemy.shooter, enemy.supporter, enemy.charger, enemy.flyer | enemy.charger, enemy.flyer, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser | enemy.chaser, enemy.supporter, enemy.shooter, enemy.flyer, enemy.supporter, enemy.flyer]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=89.1
+[Shards] SaveExit run=fj-84791f223bd14f8f9a5b2a20f7a5ec9b room=0 phase=RoomCleared
+[Shards] Flow: DoorChoice -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=fj-84791f223bd14f8f9a5b2a20f7a5ec9b seed=1528312735 room=#0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=6DE563358F813769 phase=RoomCleared
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1528312735 input=manual god=False
+[Shards] Run seed=1528312735
+[Shards] Save run=fj-84791f223bd14f8f9a5b2a20f7a5ec9b room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=6DE563358F813769 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-84791f223bd14f8f9a5b2a20f7a5ec9b room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Skill power=100 seed=7747D265DE0E62C6 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.supporter | enemy.shield_guard, enemy.charger, enemy.shooter, enemy.supporter, enemy.charger, enemy.flyer | enemy.charger, enemy.flyer, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser | enemy.chaser, enemy.supporter, enemy.shooter, enemy.flyer, enemy.supporter, enemy.flyer]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=94.3
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2442" name="FullJourney_Start_WritesFiveLayerCheckpoint_SaveExit_NewSessionResumeReturnsSameRoom" fullname="Shards.Tests.JourneyFullTests.FullJourney_Start_WritesFiveLayerCheckpoint_SaveExit_NewSessionResumeReturnsSameRoom" methodname="FullJourney_Start_WritesFiveLayerCheckpoint_SaveExit_NewSessionResumeReturnsSameRoom" classname="Shards.Tests.JourneyFullTests" runstate="Runnable" seed="1614941765" result="Passed" start-time="2026-12-18 08:18:15Z" end-time="2026-12-18 08:18:19Z" duration="4.345422" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="240000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1440217010 input=manual god=False
+[Shards] Run seed=1440217010
+[Shards] Save run=fj-c528ad0e47ee41e0ac67f8a1794ed192 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-c528ad0e47ee41e0ac67f8a1794ed192 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=F4A3B50C42F12F83 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-c528ad0e47ee41e0ac67f8a1794ed192 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=100 seed=30705272961B8276 [Combat budget=224 cost=221 hp×1.013575 dmg×1.006787 | enemy.shooter, enemy.supporter, enemy.chaser, enemy.charger, enemy.shooter, enemy.bomber | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter, enemy.charger, enemy.flyer | enemy.bomber, enemy.chaser, enemy.bomber, enemy.shooter, enemy.chaser, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.charger]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=88.2
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2341 pause=0.0000 travel=0.0188 wall=0.2529
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=100 seed=30705272961B8276 [Combat budget=224 cost=221 hp×1.013575 dmg×1.006787 | enemy.shooter, enemy.supporter, enemy.chaser, enemy.charger, enemy.shooter, enemy.bomber | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter, enemy.charger, enemy.flyer | enemy.bomber, enemy.chaser, enemy.bomber, enemy.shooter, enemy.chaser, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.charger] layout=pastoral.ots.combat.terrace
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=111.4
+[Shards] SaveExit run=fj-c528ad0e47ee41e0ac67f8a1794ed192 room=1 phase=InRoom
+[Shards] Flow: RoomWaves -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=fj-c528ad0e47ee41e0ac67f8a1794ed192 seed=1440217010 room=#1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=100 seed=30705272961B8276 [Combat budget=224 cost=221 hp×1.013575 dmg×1.006787 | enemy.shooter, enemy.supporter, enemy.chaser, enemy.charger, enemy.shooter, enemy.bomber | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter, enemy.charger, enemy.flyer | enemy.bomber, enemy.chaser, enemy.bomber, enemy.shooter, enemy.chaser, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.charger] phase=InRoom
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1440217010 input=manual god=False
+[Shards] Run seed=1440217010
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=100 seed=30705272961B8276 [Combat budget=224 cost=221 hp×1.013575 dmg×1.006787 | enemy.shooter, enemy.supporter, enemy.chaser, enemy.charger, enemy.shooter, enemy.bomber | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter, enemy.charger, enemy.flyer | enemy.bomber, enemy.chaser, enemy.bomber, enemy.shooter, enemy.chaser, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.charger] layout=pastoral.ots.combat.terrace
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=100.1
+[Shards] Flow: RoomWaves -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2484" name="JourneyStoryTests" fullname="Shards.Tests.JourneyStoryTests" classname="Shards.Tests.JourneyStoryTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-18 08:18:19Z" end-time="2026-12-18 08:19:04Z" duration="44.338615" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2485" name="J04_RefuseBranches_FullJourneyVictory_EndingOnce_ExitMidPlaybackResumes_CampArchiveAndCredits" fullname="Shards.Tests.JourneyStoryTests.J04_RefuseBranches_FullJourneyVictory_EndingOnce_ExitMidPlaybackResumes_CampArchiveAndCredits" methodname="J04_RefuseBranches_FullJourneyVictory_EndingOnce_ExitMidPlaybackResumes_CampArchiveAndCredits" classname="Shards.Tests.JourneyStoryTests" runstate="Runnable" seed="190352936" result="Passed" start-time="2026-12-18 08:18:19Z" end-time="2026-12-18 08:18:42Z" duration="22.123463" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1576756663 input=manual god=False
+[Shards] Run seed=1576756663
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=23B621DB5E2E2A84 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Boon power=100 seed=28914F36C6164386 [Combat budget=224 cost=225 hp×0.995556 dmg×0.997778 | enemy.charger, enemy.shooter, enemy.flyer, enemy.bomber, enemy.bomber, enemy.chaser | enemy.bomber, enemy.bomber, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.supporter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.shield_guard | enemy.chaser, enemy.shield_guard, enemy.charger, enemy.shooter, enemy.shooter, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=93.5
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=1 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=1 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=2 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=2 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=3 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=3 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=4 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=4 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=5 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=5 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=6 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=6 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=7 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=8 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=8 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=9 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=10 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=10 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=11 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=11 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=12 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=12 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=13 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=13 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=14 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=14 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=15 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=15 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=16 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=17 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=17 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=18 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=19 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=19 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=20 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=20 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=21 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=21 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=22 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=22 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=23 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=23 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=24 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=24 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=25 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=26 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=26 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=27 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=28 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=28 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=29 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=29 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=30 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=30 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=31 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=31 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=32 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=32 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=33 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=33 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=34 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=35 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=35 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=36 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=37 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=37 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=38 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=38 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=39 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=39 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=40 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=40 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=41 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=41 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=42 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=42 phase=RoomCleared picks=0
+[Shards] Save run=fj-e4b0c687d8c040109dad04c73ac35cd6 room=43 phase=RoomCleared picks=-1
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2357 pause=0.0226 travel=17.8891 wall=18.1474
+[Shards] Timing outcome=Victory seed=1576756663 game=1.0833 wall=18.1474 hp=100.00
+[Shards] Result Victory seed=1576756663 rooms=44 kills=0 elapsed=1.1
+[Shards] Flow: DoorChoice -> Results
+[Shards] Flow: Results -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Camp open settled=1 checkpoint=False depart=True
+Can not play a disabled audio source
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2486" name="J04_RiftDefeat_EntersFailureSettlement_KeepsClues_NoEndingOrVictoryReward" fullname="Shards.Tests.JourneyStoryTests.J04_RiftDefeat_EntersFailureSettlement_KeepsClues_NoEndingOrVictoryReward" methodname="J04_RiftDefeat_EntersFailureSettlement_KeepsClues_NoEndingOrVictoryReward" classname="Shards.Tests.JourneyStoryTests" runstate="Runnable" seed="856834651" result="Passed" start-time="2026-12-18 08:18:42Z" end-time="2026-12-18 08:19:04Z" duration="22.214101" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="240000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=2106398573 input=manual god=False
+[Shards] Run seed=2106398573
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=D9F8B7D813C03E5E layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Relic power=100 seed=DE671BC7B41CE5E8 [Combat budget=224 cost=217 hp×1.032258 dmg×1.016129 | enemy.flyer, enemy.charger, enemy.bomber, enemy.flyer, enemy.charger, enemy.bomber | enemy.supporter, enemy.shooter, enemy.chaser, enemy.chaser, enemy.bomber, enemy.flyer | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.flyer | enemy.shooter, enemy.shooter, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.charger]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=97.1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=1 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=1 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=2 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=2 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=3 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=3 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=4 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=4 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=5 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=5 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=6 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=6 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=7 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=8 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=8 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=9 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=10 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=10 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=11 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=11 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=12 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=12 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=13 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=13 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=14 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=14 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=15 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=15 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=16 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=17 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=17 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=18 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=19 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=19 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=20 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=20 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=21 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=21 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=22 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=22 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=23 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=23 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=24 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=24 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=25 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=26 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=26 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=27 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=28 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=28 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=29 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=29 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=30 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=30 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=31 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=31 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=32 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=32 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=33 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=33 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=34 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=35 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=35 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=36 phase=RoomCleared picks=-1
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=37 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=37 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=38 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=38 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=39 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=39 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=40 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=40 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=41 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=41 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=42 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=42 phase=RoomCleared picks=0
+[Shards] Save run=fj-be710a0f5ba7479d8b8848ce6f1b36e9 room=43 phase=RoomCleared picks=-1
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=19.6212 pause=0.0000 travel=0.0000 wall=19.6212
+[Shards] Timing outcome=Death seed=2106398573 game=1.0000 wall=19.6212 hp=100.00
+[Shards] Result Death seed=2106398573 rooms=44 kills=0 elapsed=1.0
+[Shards] Flow: DoorChoice -> Results
+[Shards] Flow: Results -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
