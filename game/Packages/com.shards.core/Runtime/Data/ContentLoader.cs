@@ -130,6 +130,7 @@ namespace Shards.Core.Data
             "localization/wp11.zh-Hans.json",
             "localization/wp09a.zh-Hans.json",
             "localization/wp09b.zh-Hans.json",
+            "localization/wp09c.zh-Hans.json",
         };
 
         private static void MergeAppendix(IContentSource source, LocalizationTable table, List<ContentIssue> issues)

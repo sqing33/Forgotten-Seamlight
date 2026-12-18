@@ -1,0 +1,52 @@
+WP-09c 加成扩池 9→50 运行汇总（2026-12-18）
+==============================================
+
+工作树：C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-551a554b
+分支：feat/auto-20261218-551a554b（自本机 main f8fb8ea2d9ff59c4dbba6e1b74e40d9f17ad93d7 快进）
+基线：main f8fb8ea2d9ff59c4dbba6e1b74e40d9f17ad93d7（2026-12-18 核验）
+
+一、数量
+- boons：9 -> 50（+41；原有 9 件逐字段与 main 相同，未动）
+- mods：6（与 main 相同，未动）
+- relics：8（与 main 相同，未动）
+- skills：4（与 main 相同，未动）
+- 新 41 件稀有度：common 15 / rare 17 / epic 9
+- 新 41 件目标：normal 8 / general 22 / dodge 4 / weaponSkill 4 / activeSkill 3
+- 新 41 件 id：见 加成内容清单.csv
+- 局外解锁新增 4 条：unlock.boon.crit_weakpoint 60、unlock.boon.evade_crit 50、unlock.boon.weapon_skill_reset 60、unlock.boon.status_potency 60
+
+二、未改文件的哈希对照（sha256，与 main 相同=未变）
+- build.json       a2bc295f465ade912ca3e90fb19495ce455bd9808455f6f88026eb2965323841
+- difficulty.json 4aa8ccd3c5982bc54a62a13d2c330e6df9d7cec6c9ad56cbeaf24fec24c66d54
+- 验证命令：cd 工作树 && sha256sum game/Assets/StreamingAssets/Data/build.json game/Assets/StreamingAssets/Data/difficulty.json
+  （与 git show main:... | sha256sum 一致）
+
+三、验证结果
+1) dotnet 核心全量（Shards.Core.Tests，--no-build）
+   - 712/712 通过，0 失败，19 s（基线 667 + 本包新增 45）
+   - 证据：验证/dotnet-core-full.log、验证/dotnet-core-full.trx
+2) dotnet WP09c 新增套件（--filter FullyQualifiedName~BoonExpansionTests）
+   - 45/45 通过，0 失败，163 ms
+   - 证据：验证/dotnet-wp09c-only.log、验证/dotnet-wp09c-only.trx
+3) Unity compile
+   - 退出码 0，用时 60 秒，编译通过
+   - 证据：验证/compile.log
+4) Unity EditMode 定向（第一批过滤）
+   - 138/138 通过：BoonExpansionTests 45、PowerScoreTests 21、RewardTests 28、RunStateTests 14、MetaProgressTests 12、UiFoundationScanTests 18
+   - 过滤：BoonExpansionTests;BoonAndSkillTests;ContentItemTests;UiFoundationScanTests;MetaProgressTests;WeaponBoonAndSkillTests;PowerScoreTests;RewardTests;RunStateTests;LootPanelTests
+     （其中 BoonAndSkillTests/ContentItemTests/WeaponBoonAndSkillTests/LootPanelTests 不是实际类名，未匹配；另跑第二批补齐）
+   - 证据：验证/editmode-wp09c-results.xml、验证/editmode-wp09c-unity.log、验证/editmode-wp09c.log
+5) Unity EditMode 定向（第二批过滤，补齐旧加成相关类）
+   - 61/61 通过：BoonAndSkillBehaviorTests 16、BoonAndSkillDataTests 8、ContentDataTests 13、RarityWeightTests 12、ContentValidationTests 12
+   - 过滤：BoonAndSkillDataTests;BoonAndSkillBehaviorTests;ContentDataTests;ContentValidationTests;RarityWeightTests;WeaponBoonAndSkillTests;LootPanelTests
+   - 证据：验证/editmode-wp09c-extra-results.xml、验证/editmode-wp09c-extra-unity.log、验证/editmode-wp09c-extra.log
+   - 合计 Unity EditMode 定向 199/199 通过（138+61，两批不重叠）。
+6) 跑 Unity 前负载
+   - WP-09c 两次 Unity 前：Unity/Shards 进程 0 个；FreeMB 7886 / 15636（第一次）、7759 / 15636（第二次）
+   - 记录：_work/list-unity.ps1 输出
+7) 未被改动项
+   - git diff --stat main -- build.json difficulty.json 为空（哈希同 main）
+   - mods/relics/skills 条数同 main；未改它们的文件/计数断言
+   - 未改主表 zh-Hans.json；wp09c.zh-Hans.json 82 键（41×(name+desc)）
+   - 未改 const：未有全局难度参数文件改动
+   - 无既有用例因扩池失效；未改任何既有用例（BoonAndSkillDataTests 的 >=9 下限原样通过）

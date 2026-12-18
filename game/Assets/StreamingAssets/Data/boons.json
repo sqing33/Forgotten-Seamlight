@@ -117,5 +117,540 @@
       { "maxHealthBonus": 40 },
       { "maxHealthBonus": 60 }
     ]
+  },
+  {
+    "id": "boon.heavy_strike",
+    "nameKey": "boon.heavy_strike.name",
+    "descKey": "boon.heavy_strike.desc",
+    "rarity": "common",
+    "target": "normal",
+    "behavior": "boon.heavy_strike",
+    "levels": [
+      { "staggerBonus": 0.2 },
+      { "staggerBonus": 0.35 },
+      { "staggerBonus": 0.5 }
+    ]
+  },
+  {
+    "id": "boon.long_reach",
+    "nameKey": "boon.long_reach.name",
+    "descKey": "boon.long_reach.desc",
+    "rarity": "common",
+    "target": "normal",
+    "behavior": "boon.long_reach",
+    "levels": [
+      { "rangeBonus": 0.15 },
+      { "rangeBonus": 0.25 },
+      { "rangeBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.quick_recover",
+    "nameKey": "boon.quick_recover.name",
+    "descKey": "boon.quick_recover.desc",
+    "rarity": "common",
+    "target": "normal",
+    "behavior": "boon.quick_recover",
+    "levels": [
+      { "recoveryReduction": 0.1 },
+      { "recoveryReduction": 0.18 },
+      { "recoveryReduction": 0.25 }
+    ]
+  },
+  {
+    "id": "boon.knockback_force",
+    "nameKey": "boon.knockback_force.name",
+    "descKey": "boon.knockback_force.desc",
+    "rarity": "common",
+    "target": "normal",
+    "behavior": "boon.knockback_force",
+    "levels": [
+      { "knockbackBonus": 0.25 },
+      { "knockbackBonus": 0.4 },
+      { "knockbackBonus": 0.55 }
+    ]
+  },
+  {
+    "id": "boon.finisher_power",
+    "nameKey": "boon.finisher_power.name",
+    "descKey": "boon.finisher_power.desc",
+    "rarity": "rare",
+    "target": "normal",
+    "behavior": "boon.finisher_power",
+    "levels": [
+      { "damageBonus": 0.2 },
+      { "damageBonus": 0.3 },
+      { "damageBonus": 0.4 }
+    ]
+  },
+  {
+    "id": "boon.combo_start",
+    "nameKey": "boon.combo_start.name",
+    "descKey": "boon.combo_start.desc",
+    "rarity": "common",
+    "target": "normal",
+    "behavior": "boon.combo_start",
+    "levels": [
+      { "damageBonus": 0.15 },
+      { "damageBonus": 0.25 },
+      { "damageBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.combo_escalate",
+    "nameKey": "boon.combo_escalate.name",
+    "descKey": "boon.combo_escalate.desc",
+    "rarity": "rare",
+    "target": "normal",
+    "behavior": "boon.combo_escalate",
+    "levels": [
+      { "perStageBonus": 0.08 },
+      { "perStageBonus": 0.12 },
+      { "perStageBonus": 0.16 }
+    ]
+  },
+  {
+    "id": "boon.weakpoint_strike",
+    "nameKey": "boon.weakpoint_strike.name",
+    "descKey": "boon.weakpoint_strike.desc",
+    "rarity": "rare",
+    "target": "normal",
+    "behavior": "boon.weakpoint_strike",
+    "levels": [
+      { "damageBonus": 0.15 },
+      { "damageBonus": 0.22 },
+      { "damageBonus": 0.3 }
+    ]
+  },
+  {
+    "id": "boon.crit_chance",
+    "nameKey": "boon.crit_chance.name",
+    "descKey": "boon.crit_chance.desc",
+    "rarity": "common",
+    "target": "general",
+    "behavior": "boon.crit_chance",
+    "levels": [
+      { "critChanceBonus": 0.05 },
+      { "critChanceBonus": 0.08 },
+      { "critChanceBonus": 0.12 }
+    ]
+  },
+  {
+    "id": "boon.crit_damage",
+    "nameKey": "boon.crit_damage.name",
+    "descKey": "boon.crit_damage.desc",
+    "rarity": "epic",
+    "target": "general",
+    "behavior": "boon.crit_damage",
+    "levels": [
+      { "critDamageBonus": 0.15 },
+      { "critDamageBonus": 0.25 },
+      { "critDamageBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.crit_heal",
+    "nameKey": "boon.crit_heal.name",
+    "descKey": "boon.crit_heal.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.crit_heal",
+    "levels": [
+      { "heal": 2 },
+      { "heal": 4 },
+      { "heal": 6 }
+    ]
+  },
+  {
+    "id": "boon.crit_shock",
+    "nameKey": "boon.crit_shock.name",
+    "descKey": "boon.crit_shock.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.crit_shock",
+    "levels": [
+      { "stacks": 1 },
+      { "stacks": 2 },
+      { "stacks": 3 }
+    ]
+  },
+  {
+    "id": "boon.crit_weakpoint",
+    "nameKey": "boon.crit_weakpoint.name",
+    "descKey": "boon.crit_weakpoint.desc",
+    "rarity": "epic",
+    "target": "general",
+    "behavior": "boon.crit_weakpoint",
+    "levels": [
+      { "damageBonus": 0.2 },
+      { "damageBonus": 0.3 },
+      { "damageBonus": 0.4 }
+    ]
+  },
+  {
+    "id": "boon.damage_reduction",
+    "nameKey": "boon.damage_reduction.name",
+    "descKey": "boon.damage_reduction.desc",
+    "rarity": "common",
+    "target": "general",
+    "behavior": "boon.damage_reduction",
+    "levels": [
+      { "damageReduction": 0.06 },
+      { "damageReduction": 0.1 },
+      { "damageReduction": 0.15 }
+    ]
+  },
+  {
+    "id": "boon.move_speed",
+    "nameKey": "boon.move_speed.name",
+    "descKey": "boon.move_speed.desc",
+    "rarity": "common",
+    "target": "general",
+    "behavior": "boon.move_speed",
+    "levels": [
+      { "moveSpeedBonus": 0.08 },
+      { "moveSpeedBonus": 0.12 },
+      { "moveSpeedBonus": 0.18 }
+    ]
+  },
+  {
+    "id": "boon.toughness",
+    "nameKey": "boon.toughness.name",
+    "descKey": "boon.toughness.desc",
+    "rarity": "common",
+    "target": "general",
+    "behavior": "boon.toughness",
+    "levels": [
+      { "toughnessBonus": 10 },
+      { "toughnessBonus": 20 },
+      { "toughnessBonus": 30 }
+    ]
+  },
+  {
+    "id": "boon.thorns",
+    "nameKey": "boon.thorns.name",
+    "descKey": "boon.thorns.desc",
+    "rarity": "epic",
+    "target": "general",
+    "behavior": "boon.thorns",
+    "levels": [
+      { "thornsDamage": 3 },
+      { "thornsDamage": 5 },
+      { "thornsDamage": 8 }
+    ]
+  },
+  {
+    "id": "boon.desperation",
+    "nameKey": "boon.desperation.name",
+    "descKey": "boon.desperation.desc",
+    "rarity": "epic",
+    "target": "general",
+    "behavior": "boon.desperation",
+    "levels": [
+      { "damageBonus": 0.2, "healthThreshold": 0.25 },
+      { "damageBonus": 0.3, "healthThreshold": 0.3 },
+      { "damageBonus": 0.4, "healthThreshold": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.resolve",
+    "nameKey": "boon.resolve.name",
+    "descKey": "boon.resolve.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.resolve",
+    "levels": [
+      { "damageReduction": 0.15, "healthThreshold": 0.25 },
+      { "damageReduction": 0.25, "healthThreshold": 0.3 },
+      { "damageReduction": 0.35, "healthThreshold": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.evade_charge",
+    "nameKey": "boon.evade_charge.name",
+    "descKey": "boon.evade_charge.desc",
+    "rarity": "rare",
+    "target": "dodge",
+    "behavior": "boon.evade_charge",
+    "levels": [
+      { "damageBonus": 0.2, "duration": 2 },
+      { "damageBonus": 0.3, "duration": 3 },
+      { "damageBonus": 0.4, "duration": 4 }
+    ]
+  },
+  {
+    "id": "boon.evade_heal",
+    "nameKey": "boon.evade_heal.name",
+    "descKey": "boon.evade_heal.desc",
+    "rarity": "common",
+    "target": "dodge",
+    "behavior": "boon.evade_heal",
+    "levels": [
+      { "heal": 2 },
+      { "heal": 4 },
+      { "heal": 6 }
+    ]
+  },
+  {
+    "id": "boon.evade_ward",
+    "nameKey": "boon.evade_ward.name",
+    "descKey": "boon.evade_ward.desc",
+    "rarity": "rare",
+    "target": "dodge",
+    "behavior": "boon.evade_ward",
+    "levels": [
+      { "damageReduction": 0.15, "duration": 2 },
+      { "damageReduction": 0.25, "duration": 3 },
+      { "damageReduction": 0.35, "duration": 4 }
+    ]
+  },
+  {
+    "id": "boon.evade_crit",
+    "nameKey": "boon.evade_crit.name",
+    "descKey": "boon.evade_crit.desc",
+    "rarity": "epic",
+    "target": "dodge",
+    "behavior": "boon.evade_crit",
+    "levels": [
+      { "critChanceBonus": 0.1, "duration": 2 },
+      { "critChanceBonus": 0.15, "duration": 3 },
+      { "critChanceBonus": 0.2, "duration": 4 }
+    ]
+  },
+  {
+    "id": "boon.weapon_skill_power",
+    "nameKey": "boon.weapon_skill_power.name",
+    "descKey": "boon.weapon_skill_power.desc",
+    "rarity": "rare",
+    "target": "weaponSkill",
+    "behavior": "boon.weapon_skill_power",
+    "levels": [
+      { "damageBonus": 0.15 },
+      { "damageBonus": 0.25 },
+      { "damageBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.weapon_skill_reset",
+    "nameKey": "boon.weapon_skill_reset.name",
+    "descKey": "boon.weapon_skill_reset.desc",
+    "rarity": "epic",
+    "target": "weaponSkill",
+    "behavior": "boon.weapon_skill_reset",
+    "levels": [
+      { "cooldownRefund": 1 },
+      { "cooldownRefund": 2 },
+      { "cooldownRefund": 3 }
+    ]
+  },
+  {
+    "id": "boon.weapon_skill_heal",
+    "nameKey": "boon.weapon_skill_heal.name",
+    "descKey": "boon.weapon_skill_heal.desc",
+    "rarity": "rare",
+    "target": "weaponSkill",
+    "behavior": "boon.weapon_skill_heal",
+    "levels": [
+      { "heal": 2 },
+      { "heal": 4 },
+      { "heal": 6 }
+    ]
+  },
+  {
+    "id": "boon.weapon_skill_stagger",
+    "nameKey": "boon.weapon_skill_stagger.name",
+    "descKey": "boon.weapon_skill_stagger.desc",
+    "rarity": "common",
+    "target": "weaponSkill",
+    "behavior": "boon.weapon_skill_stagger",
+    "levels": [
+      { "staggerBonus": 3 },
+      { "staggerBonus": 5 },
+      { "staggerBonus": 8 }
+    ]
+  },
+  {
+    "id": "boon.active_skill_power",
+    "nameKey": "boon.active_skill_power.name",
+    "descKey": "boon.active_skill_power.desc",
+    "rarity": "rare",
+    "target": "activeSkill",
+    "behavior": "boon.active_skill_power",
+    "levels": [
+      { "damageBonus": 0.15 },
+      { "damageBonus": 0.25 },
+      { "damageBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.active_skill_heal",
+    "nameKey": "boon.active_skill_heal.name",
+    "descKey": "boon.active_skill_heal.desc",
+    "rarity": "rare",
+    "target": "activeSkill",
+    "behavior": "boon.active_skill_heal",
+    "levels": [
+      { "heal": 2 },
+      { "heal": 4 },
+      { "heal": 6 }
+    ]
+  },
+  {
+    "id": "boon.active_skill_reset",
+    "nameKey": "boon.active_skill_reset.name",
+    "descKey": "boon.active_skill_reset.desc",
+    "rarity": "epic",
+    "target": "activeSkill",
+    "behavior": "boon.active_skill_reset",
+    "levels": [
+      { "cooldownRefund": 1 },
+      { "cooldownRefund": 2 },
+      { "cooldownRefund": 3 }
+    ]
+  },
+  {
+    "id": "boon.status_damage",
+    "nameKey": "boon.status_damage.name",
+    "descKey": "boon.status_damage.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.status_damage",
+    "levels": [
+      { "damageBonus": 0.15 },
+      { "damageBonus": 0.25 },
+      { "damageBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.freeze_duration",
+    "nameKey": "boon.freeze_duration.name",
+    "descKey": "boon.freeze_duration.desc",
+    "rarity": "common",
+    "target": "general",
+    "behavior": "boon.freeze_duration",
+    "levels": [
+      { "durationBonus": 0.15 },
+      { "durationBonus": 0.25 },
+      { "durationBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.shock_enchant",
+    "nameKey": "boon.shock_enchant.name",
+    "descKey": "boon.shock_enchant.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.shock_enchant",
+    "values": { "stacks": 1 },
+    "levels": [
+      { "chance": 0.25 },
+      { "chance": 0.35 },
+      { "chance": 0.45 }
+    ]
+  },
+  {
+    "id": "boon.poison_enchant",
+    "nameKey": "boon.poison_enchant.name",
+    "descKey": "boon.poison_enchant.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.poison_enchant",
+    "values": { "stacks": 1 },
+    "levels": [
+      { "chance": 0.25 },
+      { "chance": 0.35 },
+      { "chance": 0.45 }
+    ]
+  },
+  {
+    "id": "boon.status_potency",
+    "nameKey": "boon.status_potency.name",
+    "descKey": "boon.status_potency.desc",
+    "rarity": "epic",
+    "target": "general",
+    "behavior": "boon.status_potency",
+    "levels": [
+      { "extraStacks": 1 },
+      { "extraStacks": 2 },
+      { "extraStacks": 3 }
+    ]
+  },
+  {
+    "id": "boon.shock_amplify",
+    "nameKey": "boon.shock_amplify.name",
+    "descKey": "boon.shock_amplify.desc",
+    "rarity": "common",
+    "target": "general",
+    "behavior": "boon.shock_amplify",
+    "levels": [
+      { "damageBonus": 0.15 },
+      { "damageBonus": 0.25 },
+      { "damageBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.poison_amplify",
+    "nameKey": "boon.poison_amplify.name",
+    "descKey": "boon.poison_amplify.desc",
+    "rarity": "common",
+    "target": "general",
+    "behavior": "boon.poison_amplify",
+    "levels": [
+      { "damageBonus": 0.15 },
+      { "damageBonus": 0.25 },
+      { "damageBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.reload_speed",
+    "nameKey": "boon.reload_speed.name",
+    "descKey": "boon.reload_speed.desc",
+    "rarity": "common",
+    "target": "general",
+    "behavior": "boon.reload_speed",
+    "levels": [
+      { "reloadBonus": 0.15 },
+      { "reloadBonus": 0.25 },
+      { "reloadBonus": 0.35 }
+    ]
+  },
+  {
+    "id": "boon.projectile_pierce",
+    "nameKey": "boon.projectile_pierce.name",
+    "descKey": "boon.projectile_pierce.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.projectile_pierce",
+    "levels": [
+      { "pierceBonus": 1 },
+      { "pierceBonus": 2 },
+      { "pierceBonus": 3 }
+    ]
+  },
+  {
+    "id": "boon.last_shot",
+    "nameKey": "boon.last_shot.name",
+    "descKey": "boon.last_shot.desc",
+    "rarity": "rare",
+    "target": "general",
+    "behavior": "boon.last_shot",
+    "levels": [
+      { "damageBonus": 0.2 },
+      { "damageBonus": 0.3 },
+      { "damageBonus": 0.4 }
+    ]
+  },
+  {
+    "id": "boon.opening_shot",
+    "nameKey": "boon.opening_shot.name",
+    "descKey": "boon.opening_shot.desc",
+    "rarity": "epic",
+    "target": "general",
+    "behavior": "boon.opening_shot",
+    "levels": [
+      { "damageBonus": 0.15 },
+      { "damageBonus": 0.25 },
+      { "damageBonus": 0.35 }
+    ]
   }
 ]

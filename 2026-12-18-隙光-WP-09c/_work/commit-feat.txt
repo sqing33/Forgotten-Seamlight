@@ -1,0 +1,9 @@
+feat(boons): 加成扩池 9→50 的数据与行为注册
+
+- 新增 41 个加成（common 15 / rare 17 / epic 9），加成池 9 → 50；原有 9 件原样未动
+- 新增 BoonExpansionBehaviors.cs：41 个行为类与 BoonExpansionBehaviors.Register，BuildBehaviors.Register 追加一行
+- 新增 localization/wp09c.zh-Hans.json 82 键（41×(name+desc)），ContentLoader.AppendixPaths 末尾追加
+- MetaRules.UnlockCosts 追加 4 条加成局外解锁；未改其它类别条目
+- 未改 mods/relics/skills 数量、build.json、difficulty.json 与全局难度参数
+
+模型：deepseek-v4.1-flash ｜ 工具：MiniMax Code
