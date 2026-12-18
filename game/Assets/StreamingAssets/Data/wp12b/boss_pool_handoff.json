@@ -1,0 +1,168 @@
+{
+  "package": "WP-12b",
+  "note": "WP-12b 第 3–5 层首领候选独立数据（待 WP-23 串行登记）。本文件不参与 ContentLoader 加载，不是共享表条目。",
+  "bossCandidates": {
+    "layer3": [
+      {
+        "world": "world.papercut",
+        "viewMode": "topDown3D",
+        "enemy": "enemy.boss.zhe_cheng",
+        "status": "new"
+      },
+      {
+        "world": "world.papercut",
+        "viewMode": "topDown3D",
+        "enemy": "enemy.boss.jian_ying",
+        "status": "new"
+      }
+    ],
+    "layer4": [
+      {
+        "world": "world.papercut",
+        "viewMode": "sideScroll25D",
+        "enemy": "enemy.boss.die_qiao",
+        "status": "new"
+      },
+      {
+        "world": "world.papercut",
+        "viewMode": "sideScroll25D",
+        "enemy": "enemy.boss.zhi_yuan",
+        "status": "new"
+      }
+    ],
+    "layer5": [
+      {
+        "world": "world.pixel",
+        "viewMode": "sideScroll2D",
+        "enemy": "enemy.boss.duan_ge",
+        "status": "new"
+      },
+      {
+        "world": "world.pixel",
+        "viewMode": "sideScroll2D",
+        "enemy": "enemy.boss.que_zhen",
+        "status": "new"
+      }
+    ]
+  },
+  "finalBoss": {
+    "enemy": "enemy.boss.duan_ge",
+    "name": "断格",
+    "note": "D02 第5层像素 P 的裂源终局候选（story.clue.rift 文案指名断格）"
+  },
+  "roomTemplatesToAdd": [
+    {
+      "id": "room.papercut.boss.fold-city",
+      "nameKey": "room.papercut.boss.fold-city.name",
+      "world": "world.papercut",
+      "viewMode": "topDown3D",
+      "functions": [
+        "boss"
+      ]
+    },
+    {
+      "id": "room.papercut.boss.paper-silhouette",
+      "nameKey": "room.papercut.boss.paper-silhouette.name",
+      "world": "world.papercut",
+      "viewMode": "topDown3D",
+      "functions": [
+        "boss"
+      ]
+    },
+    {
+      "id": "room.papercut.boss.stack-bridge",
+      "nameKey": "room.papercut.boss.stack-bridge.name",
+      "world": "world.papercut",
+      "viewMode": "sideScroll25D",
+      "functions": [
+        "boss"
+      ]
+    },
+    {
+      "id": "room.papercut.boss.kite-ridge",
+      "nameKey": "room.papercut.boss.kite-ridge.name",
+      "world": "world.papercut",
+      "viewMode": "sideScroll25D",
+      "functions": [
+        "boss"
+      ]
+    },
+    {
+      "id": "room.pixel.boss.broken-grid",
+      "nameKey": "room.pixel.boss.broken-grid.name",
+      "world": "world.pixel",
+      "viewMode": "sideScroll2D",
+      "functions": [
+        "boss"
+      ]
+    },
+    {
+      "id": "room.pixel.boss.missing-frame",
+      "nameKey": "room.pixel.boss.missing-frame.name",
+      "world": "world.pixel",
+      "viewMode": "sideScroll2D",
+      "functions": [
+        "boss"
+      ]
+    }
+  ],
+  "roomsIndexToAdd": [
+    "papercut.td3d.boss.fold-city",
+    "papercut.td3d.boss.paper-silhouette",
+    "papercut.sc25d.boss.stack-bridge",
+    "papercut.sc25d.boss.kite-ridge",
+    "pixel.ss2d.boss.broken-grid",
+    "pixel.ss2d.boss.missing-frame"
+  ],
+  "planLayoutsBindingsToAdd": {
+    "room.papercut.boss.fold-city": "papercut.td3d.boss.fold-city",
+    "room.papercut.boss.paper-silhouette": "papercut.td3d.boss.paper-silhouette",
+    "room.papercut.boss.stack-bridge": "papercut.sc25d.boss.stack-bridge",
+    "room.papercut.boss.kite-ridge": "papercut.sc25d.boss.kite-ridge",
+    "room.pixel.boss.broken-grid": "pixel.ss2d.boss.broken-grid",
+    "room.pixel.boss.missing-frame": "pixel.ss2d.boss.missing-frame"
+  },
+  "runJsonEdits": {
+    "layer3": {
+      "replace": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder",
+          "enemy": "enemy.boss.scarecrow"
+        }
+      ],
+      "with": [
+        "enemy.boss.zhe_cheng",
+        "enemy.boss.jian_ying"
+      ]
+    },
+    "layer4": {
+      "replace": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder",
+          "enemy": "enemy.boss.scarecrow"
+        }
+      ],
+      "with": [
+        "enemy.boss.die_qiao",
+        "enemy.boss.zhi_yuan"
+      ]
+    },
+    "layer5": {
+      "replace": [
+        {
+          "world": "world.pastoral",
+          "viewMode": "overShoulder",
+          "enemy": "enemy.boss.scarecrow"
+        }
+      ],
+      "with": [
+        "enemy.boss.duan_ge",
+        "enemy.boss.que_zhen"
+      ]
+    }
+  },
+  "prerequisite": "层3–5 的首领候选属于 剪纸 H(topDown3D)/剪纸 B(sideScroll25D)/像素 P(sideScroll2D)。main 现状：worlds.json 的 world.papercut.viewModes 只有 [overShoulder,topDown2D]、world.pixel.viewModes 只有 [topDown2D]（world.papercut/world.pixel 本身在 worlds.json 里，但这两个新档位不在允许清单）；run.json layers[2..4].roomCategories 与 room_templates.json 也没有这三类；没有 H/B/P 的战斗/首领房模板。故本包未把 bossCandidates 写进 run.json（会触发 RunDataRules 的“不在这一层房间类别池里/没有 Boss 模板/viewMode 不在世界允许清单”）。须等 WP-16（剪纸 H/B）与 WP-18（像素 P）登记世界 viewModes 与战斗房类别后，由 WP-23 按本清单补 roomTemplatesToAdd/roomsIndexToAdd/planLayoutsBindingsToAdd，并把本 runJsonEdits 写入 run.json 第3–5层 bossCandidates（第 5 层原占位 enemy.boss.scarecrow 一并被替换为 断格/缺帧）。",
+  "localizationAppendix": "game/Assets/StreamingAssets/Data/localization/wp12b.zh-Hans.json"
+}

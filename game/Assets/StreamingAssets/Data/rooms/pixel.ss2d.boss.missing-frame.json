@@ -1,0 +1,166 @@
+{
+  "description": "缺帧间:给缺帧用的缺帧走廊。竖直平面中央一扇缺了一格的空框门,两侧各有一道不连续的框边。",
+  "world": "world.pixel",
+  "viewMode": "sideScroll2D",
+  "function": "boss",
+  "arena": {
+    "size": [
+      44,
+      40
+    ],
+    "wallHeight": 6
+  },
+  "walls": [],
+  "cover": [
+    {
+      "center": [
+        -10,
+        0
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.4
+    },
+    {
+      "center": [
+        10,
+        0
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.4
+    },
+    {
+      "center": [
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        2.4
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        16,
+        0
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.4
+    }
+  ],
+  "platforms": [],
+  "ramps": [],
+  "playerSpawn": {
+    "position": [
+      -18,
+      0,
+      0
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tags": [
+        "ground",
+        "boss"
+      ]
+    },
+    {
+      "position": [
+        -12,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        12,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        18,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -4,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        4,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        14,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -22,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        22,
+        0
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    -10,
+    0,
+    0
+  ],
+  "id": "pixel.ss2d.boss.missing-frame"
+}

@@ -24,6 +24,12 @@ namespace Shards.Core.Tests.Enemies
         private const string Fluff = "enemy.fluff";
         private const string Scarecrow = "enemy.boss.scarecrow";
         private const string MuZhong = "enemy.boss.mu_zhong";
+        private const string ZheCheng = "enemy.boss.zhe_cheng";
+        private const string JianYing = "enemy.boss.jian_ying";
+        private const string DieQiao = "enemy.boss.die_qiao";
+        private const string ZhiYuan = "enemy.boss.zhi_yuan";
+        private const string DuanGe = "enemy.boss.duan_ge";
+        private const string QueZhen = "enemy.boss.que_zhen";
 
         private static ContentDatabase Db()
         {
@@ -71,7 +77,10 @@ namespace Shards.Core.Tests.Enemies
                 "enemy.dunhuang_ribbon",
                 "enemy.shield_guard", "enemy.bomber", "enemy.supporter", "enemy.flyer",
             }, regular);
-            CollectionAssert.AreEquivalent(new[] { Scarecrow, MuZhong }, bosses);
+            CollectionAssert.AreEquivalent(new[]
+            {
+                Scarecrow, MuZhong, ZheCheng, JianYing, DieQiao, ZhiYuan, DuanGe, QueZhen,
+            }, bosses);
 
             var affixes = new List<string>();
             foreach (AffixDef def in Db().Affixes.Items)
@@ -123,8 +132,8 @@ namespace Shards.Core.Tests.Enemies
             }
 
             // 基础 4 种各 1 种攻击,纸梭 2、格跳虫 1、过载蜂 2、浮世绘 3、美漫 3、黏土 2、敦煌飘带灵 2,盾卫 1、投弹手 2、支援者 1、飞行者 1,
-            // 两位 Boss 各 4 种攻击并各有两个阶段的 3 + 4 次引用,爆裂的爆炸。
-            Assert.AreEqual(4 + 2 + 1 + 2 + 3 + 3 + 2 + 2 + 1 + 2 + 1 + 1 + 4 + 7 + 4 + 7 + 1, checkedAttacks);
+            // 八位 Boss 各 4 种攻击并各有两个阶段的 3 + 4 次引用,爆裂的爆炸。
+            Assert.AreEqual(4 + 2 + 1 + 2 + 3 + 3 + 2 + 2 + 1 + 2 + 1 + 1 + 4 + 7 + 4 + 7 + 6 * (4 + 7) + 1, checkedAttacks);
         }
 
         [Test]

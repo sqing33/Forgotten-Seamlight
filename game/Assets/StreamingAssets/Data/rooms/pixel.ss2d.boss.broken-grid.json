@@ -1,0 +1,166 @@
+{
+  "description": "断格场:给断格用的断格阵。竖直平面上一排排断开的格子墙,只留斜角一格空地;东西两端各有一排断格柱。",
+  "world": "world.pixel",
+  "viewMode": "sideScroll2D",
+  "function": "boss",
+  "arena": {
+    "size": [
+      44,
+      40
+    ],
+    "wallHeight": 6
+  },
+  "walls": [],
+  "cover": [
+    {
+      "center": [
+        -8,
+        0
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.4
+    },
+    {
+      "center": [
+        8,
+        0
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.4
+    },
+    {
+      "center": [
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        2.4
+      ],
+      "height": 1.4
+    },
+    {
+      "center": [
+        -15,
+        0
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.4
+    }
+  ],
+  "platforms": [],
+  "ramps": [],
+  "playerSpawn": {
+    "position": [
+      -18,
+      0,
+      0
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "tags": [
+        "ground",
+        "boss"
+      ]
+    },
+    {
+      "position": [
+        -12,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        12,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        18,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        -4,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        4,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        16,
+        0,
+        0
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        -22,
+        0
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        22,
+        0
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    -10,
+    0,
+    0
+  ],
+  "id": "pixel.ss2d.boss.broken-grid"
+}
