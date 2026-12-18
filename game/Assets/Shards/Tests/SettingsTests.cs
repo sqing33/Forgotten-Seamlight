@@ -8,6 +8,7 @@ using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Shards.Core.Localization;
 using Shards.Game.Boot;
+using Shards.Game.Rendering.Readability;
 using Shards.Game.Settings;
 using Shards.Game.UI;
 using Shards.Game.UI.Screens;
@@ -95,6 +96,10 @@ namespace Shards.Tests
                 InvertY = true,
                 DisplayMode = DisplayMode.Fullscreen,
                 VSync = false,
+                FlashStrength = 0.35f,
+                PostProcessStrength = 0.5f,
+                ColorVision = ColorVisionMode.Deuteranopia,
+                HoldToToggle = true,
             };
             Assert.That(changed, Is.Not.EqualTo(_game.Settings.Snapshot()), "前提:每一项都与默认值不同。");
             _game.Settings.Apply(changed);
@@ -107,6 +112,7 @@ namespace Shards.Tests
             {
                 "version", "masterVolume", "musicVolume", "sfxVolume", "cameraShake", "damageNumbers",
                 "mouseSensitivity", "invertY", "displayMode", "vsync",
+                "flashStrength", "postProcessStrength", "colorVision", "holdToToggle",
             }), "设置文件是一个 JSON 对象,包含全部设置项。");
         }
 
@@ -449,6 +455,45 @@ namespace Shards.Tests
         }
 
         [UnityTest]
+        public IEnumerator ReadingPreferencesScreen_Wp21AccessibilityOptions_ChangeImmediatelyAndPersist()
+        {
+            yield return StartGame();
+            var settings = OpenSettings();
+            yield return WaitFrames(2);
+            yield return Click(settings.Root.Q<Button>("accessibility"));
+            var reading = _game.Ui.TopModal as ReadingPreferencesScreen;
+            Assert.That(reading, Is.Not.Null, "无障碍入口打开阅读与无障碍界面。");
+
+            yield return Click(reading.Root.Q<Button>("color-vision-tritanopia"));
+            yield return WaitFrames(2);
+            Assert.That(_game.Settings.ColorVision, Is.EqualTo(ColorVisionMode.Tritanopia));
+            Assert.That(ReadabilityPalette.ActiveMode, Is.EqualTo(ColorVisionMode.Tritanopia), "色觉方案立刻作用于全局可读性色表。");
+            Assert.That(reading.Root.Q<Button>("color-vision-tritanopia").ClassListContains(UiTheme.ButtonSelectedClass), Is.True);
+
+            reading.Root.Q<Slider>("flash-strength").value = 0.3f;
+            reading.Root.Q<Slider>("post-process-strength").value = 0.25f;
+            yield return WaitFrames(2);
+            Assert.That(_game.Settings.FlashStrength, Is.EqualTo(0.3f).Within(1e-4f));
+            Assert.That(_game.Settings.PostProcessStrength, Is.EqualTo(0.25f).Within(1e-4f));
+            Assert.That(reading.Root.Q<Label>("flash-strength-value").text, Is.EqualTo("30%"));
+            Assert.That(reading.Root.Q<Label>("post-process-strength-value").text, Is.EqualTo("25%"));
+
+            yield return Click(reading.Root.Q<Toggle>("hold-to-toggle").Q(className: "unity-toggle__checkmark"));
+            yield return WaitFrames(2);
+            Assert.That(_game.Settings.HoldToToggle, Is.True);
+
+            yield return Click(reading.Root.Q<Button>("back"));
+            yield return WaitFrames(2);
+            yield return RestartGame();
+
+            Assert.That(_game.Settings.ColorVision, Is.EqualTo(ColorVisionMode.Tritanopia), "色觉方案重启后保留。");
+            Assert.That(_game.Settings.FlashStrength, Is.EqualTo(0.3f).Within(1e-4f), "闪烁强度重启后保留。");
+            Assert.That(_game.Settings.PostProcessStrength, Is.EqualTo(0.25f).Within(1e-4f), "后处理强度重启后保留。");
+            Assert.That(_game.Settings.HoldToToggle, Is.True, "按住切换重启后保留。");
+            Assert.That(ReadabilityPalette.ActiveMode, Is.EqualTo(ColorVisionMode.Tritanopia), "重启后色觉方案自动生效。");
+        }
+
+        [UnityTest]
         public IEnumerator SettingsScreen_ClosesOnEscape_AndSavesOnClose()
         {
             yield return StartGame();
@@ -700,6 +745,12 @@ namespace Shards.Tests
             var additionsPath = Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName, "2026-12-16-隙光-设置与无障碍", "i18n-zh-Hans-additions.json");
             var entries = new Dictionary<string, string>();
             foreach (var p in JObject.Parse(File.ReadAllText(tablePath)).Properties()) entries[p.Name] = (string)p.Value;
+            // WP-21 的阅读与无障碍新键写在本工作包的附录里，与运行期 ContentLoader 一样并入。
+            var wp21Appendix = Path.Combine(Application.streamingAssetsPath, "Data", "localization", "wp21.zh-Hans.json");
+            if (File.Exists(wp21Appendix))
+            {
+                foreach (var p in JObject.Parse(File.ReadAllText(wp21Appendix)).Properties()) entries[p.Name] = (string)p.Value;
+            }
             // 独立键尚未并入共享表时，从任务清单补齐；并入后以共享表为准，测试也不再依赖任务目录。
             if (File.Exists(additionsPath))
             {
