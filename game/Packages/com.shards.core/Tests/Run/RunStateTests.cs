@@ -608,7 +608,7 @@ namespace Shards.Core.Tests.Run
             Assert.IsFalse(unknown.Ok);
             StringAssert.Contains("startingWeapons[0].weapon", RunFixtures.Describe(unknown));
 
-            ContentLoadResult quality = RunFixtures.LoadWithRun(root => root["startingWeapons"][1]["quality"] = "legendary");
+            ContentLoadResult quality = RunFixtures.LoadWithRun(root => root["startingWeapons"][1]["quality"] = "mythic");
             Assert.IsFalse(quality.Ok);
             StringAssert.Contains("startingWeapons[1].quality", RunFixtures.Describe(quality));
 
