@@ -300,6 +300,68 @@ namespace Shards.Editor.Tests
         }
 
         [Test]
+        public void FirstClear_GrantsVictoryMilestoneAndUnlockOnce_RepeatedVictoryDoesNotReGrant()
+        {
+            var profile = new ProgressProfile();
+            var first = new PendingSettlement
+            {
+                RunId = "fj-win-1", Outcome = "Victory", Coins = 0,
+                History = new RunHistoryEntry { RunId = "fj-win-1", Outcome = "Victory", CharacterId = "knight", Layer = 5, TotalLayers = 5, Seed = 1UL, Version = "v-test" },
+            };
+            MetaRules.ApplyPendingSettlement(profile, first);
+            Assert.That(profile.Milestones, Does.Contain("clear.victory"), "首次通关记录里程碑");
+            Assert.That(MetaRules.IsUnlocked(profile, "unlock.character.cloak-woman"), Is.True, "首次通关解锁披风女子");
+            Assert.That(profile.Unlocks.Count(id => id == "unlock.character.cloak-woman"), Is.EqualTo(1));
+            Assert.That(MetaRules.GrantFirstClear(profile), Is.False, "已通关后再次记录不构成首次");
+
+            var second = new PendingSettlement
+            {
+                RunId = "fj-win-2", Outcome = "Victory", Coins = 0,
+                History = new RunHistoryEntry { RunId = "fj-win-2", Outcome = "Victory", CharacterId = "knight", Layer = 5, TotalLayers = 5, Seed = 2UL, Version = "v-test" },
+            };
+            MetaRules.ApplyPendingSettlement(profile, second);
+            Assert.That(profile.History, Has.Count.EqualTo(2), "两次通关都进历史");
+            Assert.That(profile.History.Count(e => e.Outcome == "Victory"), Is.EqualTo(2));
+            Assert.That(profile.Unlocks.Count(id => id == "unlock.character.cloak-woman"), Is.EqualTo(1), "重复胜利不重复发首次解锁");
+            Assert.That(profile.Milestones.Count(m => m == "clear.victory"), Is.EqualTo(1), "通关里程碑只记一次");
+
+            // 走磁盘待处理结算路径:首次胜利落盘后重启完成,重复胜利不重复发解锁。
+            string pending1 = new JObject
+            {
+                ["schema"] = 2,
+                ["profile"] = JToken.FromObject(new ProgressProfile
+                {
+                    PendingSettlement = new PendingSettlement
+                    {
+                        RunId = "fj-disk-win", Outcome = "Victory", Coins = 0,
+                        History = new RunHistoryEntry { RunId = "fj-disk-win", Outcome = "Victory", CharacterId = "knight", Layer = 5, TotalLayers = 5, Seed = 3UL, Version = "v-test" },
+                    },
+                }),
+                ["checkpoint"] = JValue.CreateNull(),
+            }.ToString(Newtonsoft.Json.Formatting.None);
+            File.WriteAllText(ProgressPath, Envelope(pending1), Utf8);
+            var progress = new CrossingProgress(ProgressPath);
+            Assert.That(progress.Open().Status, Is.EqualTo(Shards.Game.Progress.ProgressStatus.Ready));
+            Assert.That(progress.Document.Profile.Milestones, Does.Contain("clear.victory"));
+            Assert.That(progress.Document.Profile.Unlocks, Does.Contain("unlock.character.cloak-woman"));
+            // 再写入同一胜利的待处理结算(模拟重试/重复完成),打开后解锁仍只有一条、不重复发放。
+            JObject reopened = JObject.Parse(File.ReadAllText(ProgressPath));
+            JObject payload2 = JObject.Parse((string)reopened["payload"]);
+            var profile2 = payload2["profile"].ToObject<ProgressProfile>();
+            profile2.PendingSettlement = new PendingSettlement
+            {
+                RunId = "fj-disk-win-2", Outcome = "Victory", Coins = 0,
+                History = new RunHistoryEntry { RunId = "fj-disk-win-2", Outcome = "Victory", CharacterId = "knight", Layer = 5, TotalLayers = 5, Seed = 4UL, Version = "v-test" },
+            };
+            payload2["profile"] = JToken.FromObject(profile2);
+            File.WriteAllText(ProgressPath, Envelope(payload2.ToString(Newtonsoft.Json.Formatting.None)), Utf8);
+            var again = new CrossingProgress(ProgressPath);
+            again.Open();
+            Assert.That(again.Document.Profile.Unlocks.Count(id => id == "unlock.character.cloak-woman"), Is.EqualTo(1), "重复胜利不重复发首次解锁(磁盘路径)");
+            Assert.That(again.Document.Profile.History.Count(e => e.Outcome == "Victory"), Is.EqualTo(2));
+        }
+
+        [Test]
         public void UkiyoUnlock_RequiresReachingLayerTwo_FreeClaimOnce_ThenUnlockedForNewRuns()
         {
             var content = MainContent();

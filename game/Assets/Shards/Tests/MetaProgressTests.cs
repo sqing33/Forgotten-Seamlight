@@ -138,6 +138,40 @@ namespace Shards.Tests
             yield return WaitUntil(() => _game.Flow.Current == FlowStateId.MainMenu && _game.Journey.Run == null, 900, "保存退出后应回到主菜单。");
         }
 
+        private IEnumerator EnterFirstDoor()
+        {
+            var player = _game.Journey.Player;
+            var site = _game.Interactions.Items.OfType<Shards.Game.Rooms.RiftSites.Site>()
+                .First(s => s.PromptKey == "interact.rift.enter" && s.Plan != null);
+            Vector3 stand = _game.Journey.Room.NearestValidPosition(_game.Journey.Room.Exits[0].StandPosition);
+            player.Teleport(stand);
+            Vector3 toward = site.InteractionPoint - stand;
+            toward.y = 0f;
+            if (toward.sqrMagnitude > 1e-4f) player.SnapFacing(toward.normalized);
+            yield return WaitUntil(() => ReferenceEquals(player.Interactor.Current, site), 240, "未选中出口裂隙。");
+            yield return Tap(Keyboard.fKey);
+        }
+
+        private static CrossingCheckpoint BuildCrossingLayerTwoStartCheckpoint(ulong seed)
+        {
+            var content = GameContent.LoadCrossing(DataDirectory).Database;
+            var context = new CombatContext(content, CoreBehaviors.CreateRegistry(), new Rng(1UL), null);
+            var build = new PlayerBuild(context, context.CreatePlayer("meta-crossing-checkpoint", 100f));
+            RunState run = RunState.StartCrossing(content, seed, build);
+            int guard = 0;
+            while (!(run.CurrentRoom.Layer == 2 && run.CurrentRoom.Function == RoomFunction.Start) && guard++ < 80)
+            {
+                if (run.Phase == RunPhase.InRoom) run.CompleteRoom();
+                if (run.IsEnded) break;
+                if (run.Phase == RunPhase.RoomCleared) run.EnterDoor(0);
+                else break;
+            }
+
+            Assert.That(run.CurrentRoom.Layer, Is.EqualTo(2), "样局模拟路线应抵达第 2 层。");
+            Assert.That(run.CurrentRoom.Function, Is.EqualTo(RoomFunction.Start), "应停在样局第 2 层起点。");
+            return CrossingCheckpoint.Capture(run, "cx-layer2");
+        }
+
         private static CrossingCheckpoint BuildLayerTwoStartCheckpoint(ulong seed)
         {
             var content = GameContent.Load(DataDirectory).Database;
@@ -353,6 +387,127 @@ namespace Shards.Tests
             Assert.That(afterReplay["profile"]["history"], Has.Count.EqualTo(2), "种子重开追加新历史,不覆盖原记录。");
             Assert.That(afterReplay["profile"]["history"].Select(h => (string)h["runId"]), Does.Contain(firstRunId));
             Assert.That((int)afterReplay["profile"]["growthCoins"], Is.EqualTo(20), "两局各入账一次。");
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator Codex_SeenThenDiscovered_ThreeStatesReachableInRealRun()
+        {
+            string dir = SubDir("codex-run");
+            yield return StartSession(dir);
+            yield return Click(Hud.Q<Button>("main-journey"));
+            yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.InControl, 6000, "五层旅程未进入起始房间。");
+            BindTestDevices();
+            yield return EnterFirstDoor();
+            yield return WaitUntil(() => _game.Journey.Run.CurrentRoom.RoomIndex == 1 && _game.Journey.InControl, 3600, "未进入首战房间。");
+            yield return WaitFrames(3);
+            var run = _game.Journey.Run;
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.InRoom));
+            var enemies = run.CurrentRoom.Encounter.Waves.SelectMany(w => w.Enemies).Select(e => e.EnemyId).Distinct().ToList();
+            Assert.That(enemies, Is.Not.Empty, "首战房应有敌人编组。");
+            string enemyId = enemies[0];
+
+            // 进入首战房:世界与敌人都只算「初见」,尚未击败/清房;角色与携带武器已「发现」;其它内容仍「未知」。
+            JObject entered = ReadPayload(dir);
+            var profile = (JObject)entered["profile"];
+            var seen = profile["codexSeen"].Select(t => (string)t).ToList();
+            var discovered = profile["codexDiscovered"].Select(t => (string)t).ToList();
+            Assert.That(seen, Does.Contain("world.pastoral"), "首次遇到的世界记初见。");
+            Assert.That(seen, Does.Contain(enemyId), "首次遇到的敌人记初见。");
+            Assert.That(discovered, Does.Not.Contain(enemyId), "尚未击败的敌人不能算已发现。");
+            Assert.That(discovered, Does.Contain("character.knight"), "实际选择使用的角色算已发现。");
+            Assert.That(discovered, Does.Contain("weapon.iron_blade").And.Contain("weapon.rifle"), "实际携带的起始武器算已发现。");
+            Assert.That(seen, Does.Not.Contain("combo.frostfire"));
+            Assert.That(discovered, Does.Not.Contain("combo.frostfire"), "未触发组合仍是未知。");
+
+            // 击败首战房敌人并清房:敌人与世界由初见转为已发现。
+            yield return WaitUntil(() => _game.Enemies.AliveCount > 0, 1200, "首战房应刷出敌人。");
+            for (int i = 0; i < 3600 && _game.Journey.Run != null && _game.Journey.Run.Phase == RunPhase.InRoom; i++)
+            {
+                foreach (var actor in _game.Combat.Actors)
+                {
+                    if (actor?.Unit != null && actor.Unit.Faction == Faction.Enemy && actor.Unit.Health > 0f)
+                        actor.Unit.SetHealth(0f);
+                }
+
+                yield return null;
+            }
+
+            Assert.That(_game.Journey.Run.Phase, Is.EqualTo(RunPhase.RoomCleared), "击败敌人后应清房。");
+            yield return WaitFrames(3);
+            JObject cleared = ReadPayload(dir);
+            var afterProfile = (JObject)cleared["profile"];
+            var afterSeen = afterProfile["codexSeen"].Select(t => (string)t).ToList();
+            var afterDiscovered = afterProfile["codexDiscovered"].Select(t => (string)t).ToList();
+            Assert.That(afterSeen, Does.Contain(enemyId), "初见集合保留。");
+            Assert.That(afterDiscovered, Does.Contain(enemyId), "实际击败的敌人记已发现。");
+            Assert.That(afterDiscovered, Does.Contain("world.pastoral"), "清空战斗房后的世界记已发现。");
+            var reward = _game.Journey.Run.Reward;
+            if (reward != null && reward.Candidates != null && reward.Candidates.Count > 0)
+            {
+                string offered = reward.Candidates[0].Def.Id;
+                Assert.That(afterSeen, Does.Contain(offered), "奖励候选只算初见。");
+                Assert.That(afterDiscovered, Does.Not.Contain(offered), "未领取的候选尚未发现。");
+            }
+        }
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator Results_Again_RecomputesLockedWorlds_AfterPostRunUnlock()
+        {
+            string dir = SubDir("again-recompute");
+            Directory.CreateDirectory(dir);
+            var profile = new JObject
+            {
+                ["settledRuns"] = new JArray(), ["lastOutcome"] = JValue.CreateNull(), ["storyState"] = JValue.CreateNull(),
+                ["milestones"] = new JArray { "reach.layer2" },
+            };
+            string payload = new JObject { ["schema"] = 2, ["profile"] = profile, ["checkpoint"] = JValue.CreateNull() }
+                .ToString(Newtonsoft.Json.Formatting.None);
+            File.WriteAllText(ProgressPath(dir), Envelope(payload), Utf8);
+
+            yield return StartSession(dir);
+            yield return Click(Hud.Q<Button>("main-journey"));
+            yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.InControl, 6000, "五层旅程未进入起始房间。");
+            Assert.That(_game.Journey.Run.IsWorldEligible("world.ukiyo"), Is.False, "领取前新局锁定浮世绘。");
+            _game.Journey.Run.PlayerDied();
+            yield return WaitUntil(() => _game.Flow.Current == FlowStateId.Results
+                && _game.Ui.TopModal?.Root?.Q<Button>("results-again") != null, 1200, "失败后应显示结算。");
+            Assert.That(_game.Journey.ClaimUkiyo(), Is.EqualTo(UnlockPurchase.Bought), "结算后可在营地免费领取浮世绘。");
+            yield return Click(_game.Ui.TopModal.Root.Q<Button>("results-again"));
+            yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.Run.IsFullJourney && _game.Journey.InControl, 6000,
+                "再来一局未进入新局。");
+            Assert.That(_game.Journey.Run.IsWorldEligible("world.ukiyo"), Is.True, "结算后领取的解锁应对再来一局生效。");
+            Assert.That(_game.Journey.Run.LockedWorlds, Is.Empty);
+        }
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator Crossing_ReachingLayerTwo_DoesNotGrantFullJourneyMilestone()
+        {
+            string dir = SubDir("crossing-no-milestone");
+            Directory.CreateDirectory(dir);
+            CrossingCheckpoint checkpoint = BuildCrossingLayerTwoStartCheckpoint(11UL);
+            var profile = new JObject
+            {
+                ["settledRuns"] = new JArray(), ["lastOutcome"] = JValue.CreateNull(), ["storyState"] = JValue.CreateNull(),
+            };
+            string payload = new JObject
+            {
+                ["schema"] = 2, ["profile"] = profile, ["checkpoint"] = JToken.FromObject(checkpoint),
+            }.ToString(Newtonsoft.Json.Formatting.None);
+            File.WriteAllText(ProgressPath(dir), Envelope(payload), Utf8);
+
+            yield return StartSession(dir);
+            yield return Click(Hud.Q<Button>("main-continue"));
+            yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.InControl
+                && _game.Journey.Run.CurrentRoom.Layer == 2 && _game.Journey.Run.CurrentRoom.Function == RoomFunction.Start, 6000,
+                "样局未恢复在第 2 层起点。");
+            yield return WaitFrames(3);
+            Assert.That(_game.Journey.Run.IsCrossing, Is.True);
+            JObject after = ReadPayload(dir);
+            var milestones = after["profile"]["milestones"].Select(t => (string)t).ToList();
+            Assert.That(milestones, Does.Not.Contain("reach.layer2"), "两层样局抵达第 2 层不应授予五层里程碑。");
+            yield return SaveExitToMainMenu();
+            JObject saved = ReadPayload(dir);
+            Assert.That(saved["profile"]["milestones"].Select(t => (string)t), Does.Not.Contain("reach.layer2"));
         }
     }
 }

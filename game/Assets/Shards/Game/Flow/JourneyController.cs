@@ -952,6 +952,7 @@ namespace Shards.Game.Flow
             _loot.RewardClosed += OnRewardClosed;
             Run.Build.Context.Bus.Subscribe<CombinationRegisteredEvent>(OnCombinationRegistered, this);
             Run.Build.Context.Bus.Subscribe<BuildChangedEvent>(OnBuildChanged, this);
+            Run.Build.Context.Bus.Subscribe<UnitKilledEvent>(OnUnitKilled, this);
             _metaSubscribed = true;
             _shownCueId = null;
             _doorTime = Time.realtimeSinceStartupAsDouble;
@@ -1030,7 +1031,11 @@ namespace Shards.Game.Flow
             PersistStory();
         }
 
-        /// <summary>记录本局的图鉴初见/发现与抵达第 2 层的里程碑(不立即写盘,随断点或结算一并持久化)。</summary>
+        /// <summary>
+        /// 记录本局的图鉴三态与里程碑(不立即写盘,随断点或结算一并持久化):
+        /// 首次遇到的世界/敌人/奖励候选/商品记「初见」,实际选择或携带的角色/构筑、击杀的敌人与清空战斗房后的世界/敌人记「已发现」;
+        /// 只有五层完整旅程抵达第 2 层才授予 reach.layer2。
+        /// </summary>
         void ObserveMeta()
         {
             if (_inPractice || Run == null) return;
@@ -1040,8 +1045,13 @@ namespace Shards.Game.Flow
             var room = Run.CurrentRoom;
             if (room != null)
             {
-                if (!string.IsNullOrEmpty(room.WorldId)) MetaRules.RecordDiscovered(profile, room.WorldId);
-                MetaRules.RecordReachedLayer(profile, room.Layer);
+                bool clearedCombat = room.HasEnemies && Run.Phase == RunPhase.RoomCleared;
+                if (!string.IsNullOrEmpty(room.WorldId))
+                {
+                    if (clearedCombat) MetaRules.RecordDiscovered(profile, room.WorldId);
+                    else MetaRules.RecordSeen(profile, room.WorldId);
+                }
+                if (Run.IsFullJourney) MetaRules.RecordReachedLayer(profile, room.Layer);
                 var encounter = room.Encounter;
                 if (encounter?.Waves != null)
                 {
@@ -1050,11 +1060,30 @@ namespace Shards.Game.Flow
                         var enemies = encounter.Waves[w]?.Enemies;
                         if (enemies == null) continue;
                         for (int e = 0; e < enemies.Count; e++)
-                            if (!string.IsNullOrEmpty(enemies[e]?.EnemyId)) MetaRules.RecordDiscovered(profile, enemies[e].EnemyId);
+                        {
+                            string enemyId = enemies[e]?.EnemyId;
+                            if (string.IsNullOrEmpty(enemyId)) continue;
+                            if (clearedCombat) MetaRules.RecordDiscovered(profile, enemyId);
+                            else MetaRules.RecordSeen(profile, enemyId);
+                        }
                     }
                 }
             }
+            if (Run.Reward?.Candidates != null)
+                foreach (var candidate in Run.Reward.Candidates)
+                    if (candidate?.Def != null) MetaRules.RecordSeen(profile, candidate.Def.Id);
             RecordBuildCodex(profile);
+        }
+
+        /// <summary>实际击杀敌人记「已发现」(召唤物等不在房间编组里的敌人在此补齐)。</summary>
+        void OnUnitKilled(UnitKilledEvent evt)
+        {
+            if (_inPractice || Run == null || evt?.Unit == null || evt.Unit.Faction != Faction.Enemy) return;
+            if (_save.Document == null && !SaveUsable()) return;
+            string id = evt.Unit.Id;
+            int marker = string.IsNullOrEmpty(id) ? -1 : id.IndexOf('#');
+            if (marker > 0) id = id.Substring(0, marker);
+            if (!string.IsNullOrEmpty(id)) MetaRules.RecordDiscovered(_save.EnsureProfile(), id);
         }
 
         void RecordBuildCodex(ProgressProfile profile)
@@ -1473,8 +1502,14 @@ namespace Shards.Game.Flow
         {
             if (_market == null || Run == null || Run.CurrentRoom != plan || !Live) return;
             if (site == TradeSite.InkStall && !_market.CanOfferInkStall) return;
-            var visit = _market.Open(RoomKey(plan), site);
+            var visit = _market.Open(RoomKey(plan), site, plan.Layer);
             if (visit == null) return;
+            if ((_save.Document != null || SaveUsable()) && visit.Lines != null)
+            {
+                ProgressProfile profile = _save.EnsureProfile();
+                foreach (var line in visit.Lines)
+                    if (line?.Item != null) MetaRules.RecordSeen(profile, line.Item.Id);
+            }
             DetachTrade();
             _visit = visit;
             var panel = new TradePanel(_market, visit);
@@ -1923,7 +1958,7 @@ namespace Shards.Game.Flow
             bool fixedDifficulty = Run.FixedDifficulty;
             var settlement = _lastSettlement ?? MetaRules.EvaluateSettlement(result);
             int balance = _save.Document?.Profile?.GrowthCoins ?? 0;
-            _menus.ShowResult(result, () => { if (fullJourney) StartFullJourney(fixedDifficulty, _lockedWorlds); else Start(crossingMode); }, Menu, crossingMode,
+            _menus.ShowResult(result, () => { if (fullJourney) StartFullJourney(fixedDifficulty, LockedWorlds()); else Start(crossingMode); }, Menu, crossingMode,
                 CanUseCamp() ? ToCamp : null, settlement, balance);
             ResultShown?.Invoke(result);
             PresentStoryCues();

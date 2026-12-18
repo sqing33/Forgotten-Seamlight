@@ -35,8 +35,14 @@ namespace Shards.Game.Progress
         public const int BossCoins = 25;
         public const int HardRoomCoins = 12;
 
-        /// <summary>到达第 2 层起点的里程碑键。</summary>
+        /// <summary>到达第 2 层起点的里程碑键(仅五层完整旅程授予)。</summary>
         public const string MilestoneLayerTwo = "reach.layer2";
+
+        /// <summary>首次通关五层完整旅程的里程碑键(J06)。</summary>
+        public const string MilestoneVictory = "clear.victory";
+
+        /// <summary>首次通关一次性解锁的内容(之后重复胜利不重复发放;也可用成长币独立解锁,条件与货币两路可达)。</summary>
+        public const string FirstClearUnlockId = "unlock.character.cloak-woman";
 
         /// <summary>浮世绘的解锁键;与 run.json worldEligibility.unlockKey 一致。</summary>
         public const string UkiyoUnlockId = "unlock.world.ukiyo";
@@ -142,6 +148,23 @@ namespace Shards.Game.Progress
         {
             if (layer < 2) return false;
             return RecordMilestone(profile, MilestoneLayerTwo);
+        }
+
+        /// <summary>
+        /// 首次通关(J06):记录 clear.victory 里程碑并一次性发放首次通关解锁。
+        /// 返回 true 仅表示这是本档案的首次通关;重复胜利返回 false 且不会再发放解锁。
+        /// </summary>
+        public static bool GrantFirstClear(ProgressProfile profile)
+        {
+            if (profile == null) return false;
+            bool first = RecordMilestone(profile, MilestoneVictory);
+            if (profile.Unlocks == null) profile.Unlocks = new List<string>();
+            if (first || !IsUnlocked(profile, FirstClearUnlockId))
+            {
+                if (!profile.Unlocks.Contains(FirstClearUnlockId)) profile.Unlocks.Add(FirstClearUnlockId);
+            }
+
+            return first;
         }
 
         public static bool IsConditionMet(ProgressProfile profile, string unlockId)
@@ -546,6 +569,8 @@ namespace Shards.Game.Progress
                     foreach (var id in pending.Combinations) RecordCombination(profile, id);
                 if (pending.Milestones != null)
                     foreach (var milestone in pending.Milestones) RecordMilestone(profile, milestone);
+                if (string.Equals(pending.Outcome, RunOutcome.Victory.ToString(), StringComparison.Ordinal))
+                    GrantFirstClear(profile);
             }
             profile.PendingSettlement = null;
         }
