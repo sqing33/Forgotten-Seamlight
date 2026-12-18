@@ -47,6 +47,17 @@ namespace Shards.Editor.Tests
 
             var tablePath = Path.Combine(Application.streamingAssetsPath, "Data", LocalizationTable.FilePath(LocalizationTable.SimplifiedChinese));
             var table = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, File.ReadAllText(tablePath));
+            // 与运行期 ContentLoader.MergeAppendix 一致：工作包新键放在附录 meta.zh-Hans.json，主表同名键优先。
+            var appendixPath = Path.Combine(Application.streamingAssetsPath, "Data", "localization", "meta.zh-Hans.json");
+            if (File.Exists(appendixPath))
+            {
+                var appendix = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, File.ReadAllText(appendixPath));
+                foreach (string key in appendix.Keys)
+                {
+                    appendix.TryGet(key, out string text);
+                    table.Add(key, text);
+                }
+            }
             var missing = keys.Where(key => !table.Contains(key)).OrderBy(key => key).ToList();
 
             Assert.That(keys, Is.Not.Empty, "前提:UXML 里用到了本地化键。");
