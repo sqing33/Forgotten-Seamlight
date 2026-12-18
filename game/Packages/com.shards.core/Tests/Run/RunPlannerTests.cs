@@ -854,7 +854,7 @@ namespace Shards.Core.Tests.Run
         }
 
         [Test]
-        public void 单槽技能多取不减少后续合法候选_遗物全持有则不出门()
+        public void 单槽技能多取不减少后续合法候选_遗物扩池后满栏仍可标遗物门()
         {
             RunSim sim = RunSim.Start(3UL);
             sim.Step(DoorPolicy.First);
@@ -866,14 +866,16 @@ namespace Shards.Core.Tests.Run
             Assert.AreEqual(3, RewardGenerator.CountEligible(harness.Build, RewardCategory.Skill));
             Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
 
-            // 遗物全部带上之后,遗物也不再出现在门上。
-            foreach (RelicDef relic in Db().Relics.Items)
+            // 遗物扩到 60 件后,遗物栏满 8 件时池里仍有 52 件可抽:遗物门照常可标(选中后由玩家决定替换)。
+            for (int i = 0; i < 8; i++)
             {
-                Assert.IsTrue(harness.Acquire(relic.Id).Succeeded);
+                Assert.IsTrue(harness.Acquire(Db().Relics.Items[i].Id).Succeeded);
             }
 
+            Assert.IsTrue(harness.Build.Relics.IsFull);
+            Assert.AreEqual(52, RewardGenerator.CountEligible(harness.Build, RewardCategory.Relic));
             context.PendingReward = RewardCategory.None;
-            Assert.IsFalse(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Relic));
+            Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Relic));
         }
 
         // ---------- dynamic-difficulty:难度在进门前确定 ----------
@@ -1282,6 +1284,12 @@ namespace Shards.Core.Tests.Run
         {
             ContentLoadResult result = LoadWithTable("relics.json", relics =>
             {
+                // 缩回原 8 件:60 件全 rare 时遗物栏上限 8 件永远到不了"可获得的遗物不足三件"。
+                while (relics.Count > 8)
+                {
+                    relics.RemoveAt(relics.Count - 1);
+                }
+
                 foreach (JToken relic in relics)
                 {
                     relic["rarity"] = "rare";

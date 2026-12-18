@@ -378,20 +378,16 @@ namespace Shards.Core.Tests.Run
         }
 
         [Test]
-        public void ScarceRareRelics_OfferThreeUpgradedModsBeforeTheDoorOpens()
+        public void 遗物扩池后稀有以上遗物充足_精英门仍发遗物奖励()
         {
             var run = Start();
             AdvanceTo(run, 13);
-            // 稀有以上的遗物不够三件时,精英门改发模组。扩充到八件之后要多拿几件才会出现这种情况。
-            while (RewardGenerator.Eligible(run.Build, RewardCategory.Relic).Count(r => r.Rarity >= Rarity.Rare) >= 3)
-            {
-                RelicDef next = _content.Relics.Items.First(r => r.Rarity >= Rarity.Rare && !run.Build.Relics.Has(r.Id));
-                Assert.IsTrue(run.Build.AcquireRelic(next).Succeeded);
-            }
+            // 遗物扩到 60 件后,稀有以上的遗物远多于三件,不再出现"稀有以上不足三件"的稀缺情形。
+            Assert.GreaterOrEqual(RewardGenerator.Eligible(run.Build, RewardCategory.Relic).Count(r => r.Rarity >= Rarity.Rare), 3);
 
             run.CompleteRoom();
             var elite = run.Doors[1];
-            Assert.AreEqual(RewardCategory.Mod, elite.Reward);
+            Assert.AreEqual(RewardCategory.Relic, elite.Reward);
             Claim(run);
             Assert.AreSame(elite, run.EnterDoor(1));
             run.CompleteRoom();
