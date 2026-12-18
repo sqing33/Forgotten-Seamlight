@@ -8,6 +8,21 @@ namespace Shards.Core.Narrative
     /// <summary>叙事自己的键；不写进商店、随机事件或共享 zh-Hans.json。</summary>
     public static class StoryKeys
     {
+        /// <summary>五层完整旅程的终局层号；第 6 层及以后不产生任何叙事或结果。</summary>
+        public const int FinalLayer = 5;
+
+        /// <summary>五层各层必经线索（与随机世界无关）：裂痕、牵连、路径、代价、裂源。</summary>
+        public static readonly string[] Clues =
+        {
+            "story.clue.crack", "story.clue.link", "story.clue.path", "story.clue.cost", "story.clue.rift",
+        };
+
+        /// <summary>尾声·多走的一段路，按播放顺序排列；可跳过、可重看，不重复入账。</summary>
+        public static readonly string[] Ending =
+        {
+            "story.ending.untie", "story.ending.stitch", "story.ending.knock", "story.ending.road",
+        };
+
         public static readonly string[] All =
         {
             "story.open.first", "story.open.field", "story.open.ink", "story.open.turnback", "story.open.trail", "story.open.loop",
@@ -15,6 +30,12 @@ namespace Shards.Core.Narrative
             "story.crossing.yard", "story.ink.ferry", "story.ink.door", "story.ink.witness", "story.ink.well", "story.ink.before",
             "story.clue.link", "story.sample.return", "story.camp.prototype", "story.camp.sample", "story.camp.field", "story.camp.ink",
             "story.camp.turnback",
+            "story.open.journey", "story.open.revisit", "story.open.rift", "story.field.continue", "story.ink.continue",
+            "story.paper.start", "story.paper.rest", "story.paper.before", "story.clue.path",
+            "story.glass.start", "story.glass.rest", "story.glass.before", "story.clue.cost", "story.glass.end",
+            "story.pixel.start", "story.pixel.rest", "story.pixel.before", "story.clue.rift",
+            "story.ending.untie", "story.ending.stitch", "story.ending.knock", "story.ending.road",
+            "story.camp.journey", "story.camp.rift",
         };
     }
 

@@ -116,23 +116,36 @@ namespace Shards.Core.Data
             }
         }
 
-        /// <summary>可选附录文本表:主表 zh-Hans.json 不改，新工作包把新键写进 localization/meta.zh-Hans.json，加载时并入主表(主表同名键优先)。</summary>
+        /// <summary>
+        /// 可选附录文本表:主表 zh-Hans.json 不改，新工作包把新键写进 localization/ 下自己的附录
+        /// (WP-03 起 meta.zh-Hans.json，WP-04 起 story.zh-Hans.json)，加载时并入主表(主表同名键优先)。
+        /// </summary>
+        private static readonly string[] AppendixFiles =
+        {
+            "localization/meta.zh-Hans.json",
+            "localization/story.zh-Hans.json",
+        };
+
         private static void MergeAppendix(IContentSource source, LocalizationTable table, List<ContentIssue> issues)
         {
-            const string path = "localization/meta.zh-Hans.json";
-            if (table == null || !source.Exists(path)) return;
-            try
+            if (table == null) return;
+            for (int i = 0; i < AppendixFiles.Length; i++)
             {
-                LocalizationTable appendix = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, source.ReadText(path));
-                foreach (string key in appendix.Keys)
+                string path = AppendixFiles[i];
+                if (!source.Exists(path)) continue;
+                try
                 {
-                    appendix.TryGet(key, out string text);
-                    table.Add(key, text);
+                    LocalizationTable appendix = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, source.ReadText(path));
+                    foreach (string key in appendix.Keys)
+                    {
+                        appendix.TryGet(key, out string text);
+                        table.Add(key, text);
+                    }
                 }
-            }
-            catch (ContentFormatException e)
-            {
-                issues.Add(new ContentIssue(ContentIssueCode.ParseError, path, null, null, e.Message));
+                catch (ContentFormatException e)
+                {
+                    issues.Add(new ContentIssue(ContentIssueCode.ParseError, path, null, null, e.Message));
+                }
             }
         }
 

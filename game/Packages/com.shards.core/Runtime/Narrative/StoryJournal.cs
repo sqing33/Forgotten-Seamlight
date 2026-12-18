@@ -64,6 +64,32 @@ namespace Shards.Core.Narrative
             }
         }
 
+        /// <summary>是否已经见过完整尾声（五层结局）。</summary>
+        public bool HasEnding
+        {
+            get
+            {
+                for (int i = 0; i < StoryKeys.Ending.Length; i++)
+                    if (!_data.SeenKeys.Contains(StoryKeys.Ending[i])) return false;
+                return true;
+            }
+        }
+
+        /// <summary>按尾声顺序取已见结局段落，供回看与重看结局使用；不改动任何状态。</summary>
+        public IReadOnlyList<StoryArchiveEntry> Ending
+        {
+            get
+            {
+                var list = new List<StoryArchiveEntry>();
+                for (int i = 0; i < StoryKeys.Ending.Length; i++)
+                {
+                    string key = StoryKeys.Ending[i];
+                    if (_data.SeenKeys.Contains(key)) list.Add(new StoryArchiveEntry(key, _catalog.Get(key)));
+                }
+                return list.AsReadOnly();
+            }
+        }
+
         /// <summary>新局只开一次开场；未结束的局必须由实际失败/放弃先收口，或读档接续。</summary>
         public StoryCue BeginRun(StoryRunMode mode, ulong seed)
         {
@@ -86,8 +112,11 @@ namespace Shards.Core.Narrative
             var added = new List<StoryCue>();
             if (run.Ended) return added.AsReadOnly();
 
-            bool allowedLayer = run.Mode == StoryRunMode.Prototype ? snapshot.Layer == 1 : snapshot.Layer == 1 || snapshot.Layer == 2;
+            bool allowedLayer = run.Mode == StoryRunMode.Prototype ? snapshot.Layer == 1
+                : run.Mode == StoryRunMode.CrossingSample ? snapshot.Layer == 1 || snapshot.Layer == 2
+                : snapshot.Layer >= 1 && snapshot.Layer <= StoryKeys.FinalLayer;
             if (!allowedLayer) return added.AsReadOnly();
+            if (run.Mode == StoryRunMode.FullJourney && snapshot.Layer > run.DeepestLayer) run.DeepestLayer = snapshot.Layer;
 
             if (snapshot.Observation == StoryObservation.Defeat)
             {
@@ -115,6 +144,11 @@ namespace Shards.Core.Narrative
             if (snapshot.Layer == 1 && snapshot.Step == 0)
                 Append("field.rice", "story.field.rice", StoryCueKind.Event, run, added);
 
+            if (run.Mode == StoryRunMode.FullJourney)
+            {
+                ObserveFullJourney(run, snapshot, added);
+                return added.AsReadOnly();
+            }
             if (run.Mode == StoryRunMode.CrossingSample && snapshot.Layer == 2)
             {
                 if (snapshot.Step == 0)
@@ -145,6 +179,43 @@ namespace Shards.Core.Narrative
                     Append("field.before", "story.field.before", StoryCueKind.Event, run, added);
             }
             return added.AsReadOnly();
+        }
+
+        /// <summary>
+        /// 五层完整旅程的必经触发：只按层号、房位与房间功能推进，不读随机世界。
+        /// 这样玩家拒绝所有支线、无论本层被抽到哪个画风，都按顺序读到五章。
+        /// </summary>
+        private void ObserveFullJourney(RunData run, StorySnapshot snapshot, List<StoryCue> added)
+        {
+            int layer = snapshot.Layer;
+            if (snapshot.Step == 0)
+            {
+                if (layer == 2)
+                {
+                    Append("layer2.entry", "story.crossing.yard", StoryCueKind.Event, run, added);
+                    Append("ink.ferry", "story.ink.ferry", StoryCueKind.Event, run, added);
+                    Append("ink.door", "story.ink.door", StoryCueKind.Event, run, added);
+                }
+                else if (layer == 3) Append("paper.start", "story.paper.start", StoryCueKind.Event, run, added);
+                else if (layer == 4) Append("glass.start", "story.glass.start", StoryCueKind.Event, run, added);
+                else if (layer == 5) Append("pixel.start", "story.pixel.start", StoryCueKind.Event, run, added);
+            }
+            if (snapshot.Step == 7)
+            {
+                if (layer == 1) Append("field.knock", "story.field.knock", StoryCueKind.Event, run, added);
+                else if (layer == 2) Append("ink.well", "story.ink.well", StoryCueKind.Event, run, added);
+                else if (layer == 3) Append("paper.rest", "story.paper.rest", StoryCueKind.Event, run, added);
+                else if (layer == 4) Append("glass.rest", "story.glass.rest", StoryCueKind.Event, run, added);
+                else if (layer == 5) Append("pixel.rest", "story.pixel.rest", StoryCueKind.Event, run, added);
+            }
+            if (snapshot.Step == 8 && snapshot.Room == StoryRoomKind.Boss && snapshot.Observation == StoryObservation.Entered)
+            {
+                if (layer == 1) Append("field.before", "story.field.before", StoryCueKind.Event, run, added);
+                else if (layer == 2) Append("ink.before", "story.ink.before", StoryCueKind.Event, run, added);
+                else if (layer == 3) Append("paper.before", "story.paper.before", StoryCueKind.Event, run, added);
+                else if (layer == 4) Append("glass.before", "story.glass.before", StoryCueKind.Event, run, added);
+                else if (layer == 5) Append("pixel.before", "story.pixel.before", StoryCueKind.Event, run, added);
+            }
         }
 
         /// <summary>播放完成或跳过都移除排队项；已见项只增不删，仍可回看。</summary>
@@ -182,7 +253,14 @@ namespace Shards.Core.Narrative
             RunData run = _data.Run;
             if (run == null || !run.Ended || run.CampEmitted) return null;
             string key;
-            if (run.Result == StoryRunResult.PrototypeReturned) key = "story.camp.prototype";
+            if (run.Mode == StoryRunMode.FullJourney)
+            {
+                if (run.Result == StoryRunResult.JourneyCompleted) key = "story.camp.journey";
+                else if (run.Result == StoryRunResult.Abandoned) key = "story.camp.turnback";
+                else if (run.DeepestLayer >= StoryKeys.FinalLayer) key = "story.camp.rift";
+                else key = run.DeepestLayer >= 2 ? "story.camp.ink" : "story.camp.field";
+            }
+            else if (run.Result == StoryRunResult.PrototypeReturned) key = "story.camp.prototype";
             else if (run.Result == StoryRunResult.SampleReturned) key = "story.camp.sample";
             else if (run.Result == StoryRunResult.Abandoned) key = "story.camp.turnback";
             else key = run.SawInk ? "story.camp.ink" : "story.camp.field";
@@ -201,6 +279,8 @@ namespace Shards.Core.Narrative
             if (string.IsNullOrEmpty(json)) throw new ArgumentException("叙事存档为空。", nameof(json));
             StoryData loaded = JsonConvert.DeserializeObject<StoryData>(json);
             Validate(loaded);
+            // v1 只有单层/两层叙事；读到旧档后在内存里升级为 v2，下一次保存写回新版本。
+            if (loaded.Version == 1) loaded.Version = 2;
             _data = loaded;
         }
 
@@ -213,6 +293,10 @@ namespace Shards.Core.Narrative
                 Append("prototype.return", "story.prototype.return", StoryCueKind.PrototypeReturn, run, added);
                 EndRun(run, StoryRunResult.PrototypeReturned, 1);
             }
+            else if (run.Mode == StoryRunMode.FullJourney)
+            {
+                CompleteFullJourney(run, layer, added);
+            }
             else if (layer == 1)
             {
                 Append("field.after.clue", "story.clue.crack", StoryCueKind.Clue, run, added);
@@ -222,6 +306,39 @@ namespace Shards.Core.Narrative
                 Append("ink.after.clue", "story.clue.link", StoryCueKind.Clue, run, added);
                 Append("sample.return", "story.sample.return", StoryCueKind.SampleReturn, run, added);
                 EndRun(run, StoryRunResult.SampleReturned, 2);
+            }
+        }
+
+        private void CompleteFullJourney(RunData run, int layer, List<StoryCue> added)
+        {
+            if (layer == 1)
+            {
+                Append("field.after.clue", "story.clue.crack", StoryCueKind.Clue, run, added);
+                Append("field.continue", "story.field.continue", StoryCueKind.Event, run, added);
+            }
+            else if (layer == 2)
+            {
+                Append("ink.after.clue", "story.clue.link", StoryCueKind.Clue, run, added);
+                Append("ink.continue", "story.ink.continue", StoryCueKind.Event, run, added);
+            }
+            else if (layer == 3)
+            {
+                Append("paper.after.clue", "story.clue.path", StoryCueKind.Clue, run, added);
+            }
+            else if (layer == 4)
+            {
+                Append("glass.after.clue", "story.clue.cost", StoryCueKind.Clue, run, added);
+                Append("glass.end", "story.glass.end", StoryCueKind.Event, run, added);
+            }
+            else if (layer == StoryKeys.FinalLayer)
+            {
+                // 末层首领清空才发放裂源线索与尾声；只发一次，不产生第六层。
+                Append("rift.after.clue", "story.clue.rift", StoryCueKind.Clue, run, added);
+                Append("ending.untie", "story.ending.untie", StoryCueKind.Ending, run, added);
+                Append("ending.stitch", "story.ending.stitch", StoryCueKind.Ending, run, added);
+                Append("ending.knock", "story.ending.knock", StoryCueKind.Ending, run, added);
+                Append("ending.road", "story.ending.road", StoryCueKind.Ending, run, added);
+                EndRun(run, StoryRunResult.JourneyCompleted, StoryKeys.FinalLayer);
             }
         }
 
@@ -247,28 +364,40 @@ namespace Shards.Core.Narrative
 
         private string ChooseOpening(StoryRunMode mode)
         {
-            if (_data.Attempts == 1) return "story.open.first";
+            if (_data.Attempts == 1)
+                return mode == StoryRunMode.FullJourney ? "story.open.journey" : "story.open.first";
+            if (_data.LastResult == StoryRunResult.JourneyCompleted)
+                return mode == StoryRunMode.FullJourney ? "story.open.revisit" : "story.open.turnback";
             if (_data.LastResult == StoryRunResult.SampleReturned)
-                return mode == StoryRunMode.CrossingSample ? "story.open.loop" : "story.open.turnback";
+                return mode == StoryRunMode.CrossingSample ? "story.open.loop"
+                    : mode == StoryRunMode.FullJourney ? "story.open.field" : "story.open.turnback";
             if (_data.LastResult == StoryRunResult.PrototypeReturned)
-                return mode == StoryRunMode.CrossingSample ? "story.open.field" : "story.open.trail";
+                return mode == StoryRunMode.CrossingSample || mode == StoryRunMode.FullJourney ? "story.open.field" : "story.open.trail";
+            if (_data.LastResult == StoryRunResult.Failed && mode == StoryRunMode.FullJourney && _data.LastReachedLayer >= StoryKeys.FinalLayer)
+                return "story.open.rift";
             if (_data.LastResult == StoryRunResult.Failed && mode == StoryRunMode.CrossingSample && _data.LastReachedLayer >= 2)
+                return "story.open.ink";
+            if (_data.LastResult == StoryRunResult.Failed && mode == StoryRunMode.FullJourney && _data.LastReachedLayer >= 2)
                 return "story.open.ink";
             return "story.open.turnback";
         }
 
         private static void EnsureMode(StoryRunMode mode)
         {
-            if (mode != StoryRunMode.Prototype && mode != StoryRunMode.CrossingSample)
+            if (mode != StoryRunMode.Prototype && mode != StoryRunMode.CrossingSample && mode != StoryRunMode.FullJourney)
                 throw new ArgumentOutOfRangeException(nameof(mode));
         }
 
         private void Validate(StoryData data)
         {
-            if (data == null || data.Version != 1) throw new InvalidOperationException("未知的叙事存档版本。");
+            if (data == null || (data.Version != 1 && data.Version != 2)) throw new InvalidOperationException("未知的叙事存档版本。");
+            bool legacy = data.Version == 1;
             if (data.Attempts < 0) throw new InvalidOperationException("叙事尝试次数无效。");
             if (!Enum.IsDefined(typeof(StoryRunResult), data.LastResult)) throw new InvalidOperationException("叙事结果无效。");
-            if (data.LastReachedLayer < 0 || data.LastReachedLayer > 2) throw new InvalidOperationException("叙事层数超出当前范围。");
+            if (legacy && (data.LastResult == StoryRunResult.JourneyCompleted || data.LastReachedLayer > 2))
+                throw new InvalidOperationException("旧版叙事存档超出单层与两层范围。");
+            if (data.LastReachedLayer < 0 || data.LastReachedLayer > StoryKeys.FinalLayer)
+                throw new InvalidOperationException("叙事层数超出当前范围。");
             if (data.SeenKeys == null) throw new InvalidOperationException("叙事已见目录缺失。");
             var seen = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < data.SeenKeys.Count; i++)
@@ -276,12 +405,21 @@ namespace Shards.Core.Narrative
                     throw new InvalidOperationException("叙事已见目录有重复或未知键。");
             RunData run = data.Run;
             if (run == null) return;
+            if (legacy && (run.Mode != StoryRunMode.Prototype && run.Mode != StoryRunMode.CrossingSample))
+                throw new InvalidOperationException("旧版叙事存档不能声明五层模式。");
             EnsureMode(run.Mode);
+            if (legacy && (run.Result == StoryRunResult.JourneyCompleted || run.DeepestLayer != 0))
+                throw new InvalidOperationException("旧版叙事存档不能声明五层结果。");
             if (run.Attempt < 1 || run.Attempt > data.Attempts || !_catalog.Has(run.OpeningKey))
                 throw new InvalidOperationException("叙事局号或开场无效。");
             if (run.Triggered == null || run.Pending == null || run.Witnesses == null)
                 throw new InvalidOperationException("叙事局进度缺失。");
             if (!Enum.IsDefined(typeof(StoryRunResult), run.Result)) throw new InvalidOperationException("叙事局结果无效。");
+            int maxLayer = run.Mode == StoryRunMode.FullJourney ? StoryKeys.FinalLayer : run.Mode == StoryRunMode.CrossingSample ? 2 : 1;
+            if (run.DeepestLayer < 0 || run.DeepestLayer > maxLayer)
+                throw new InvalidOperationException("叙事局到达层数超出范围。");
+            if (run.Result == StoryRunResult.JourneyCompleted && run.Mode != StoryRunMode.FullJourney)
+                throw new InvalidOperationException("只有五层完整旅程可以记录结局。");
             var ids = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < run.Triggered.Count; i++)
                 if (!ids.Add(run.Triggered[i])) throw new InvalidOperationException("叙事触发号重复。");
@@ -304,7 +442,7 @@ namespace Shards.Core.Narrative
         [JsonObject(MemberSerialization.OptIn)]
         private sealed class StoryData
         {
-            [JsonProperty("version")] public int Version { get; set; } = 1;
+            [JsonProperty("version")] public int Version { get; set; } = 2;
             [JsonProperty("attempts")] public int Attempts { get; set; }
             [JsonProperty("lastResult")] public StoryRunResult LastResult { get; set; }
             [JsonProperty("lastReachedLayer")] public int LastReachedLayer { get; set; }
@@ -323,6 +461,7 @@ namespace Shards.Core.Narrative
             [JsonProperty("pending")] public List<PendingData> Pending { get; set; } = new List<PendingData>();
             [JsonProperty("witnesses")] public List<StoryWitness> Witnesses { get; set; } = new List<StoryWitness>();
             [JsonProperty("sawInk")] public bool SawInk { get; set; }
+            [JsonProperty("deepestLayer")] public int DeepestLayer { get; set; }
             [JsonProperty("ended")] public bool Ended { get; set; }
             [JsonProperty("result")] public StoryRunResult Result { get; set; }
             [JsonProperty("campEmitted")] public bool CampEmitted { get; set; }

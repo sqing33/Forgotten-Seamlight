@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Shards.Core.Data;
+using Shards.Core.Difficulty;
 using Shards.Core.Narrative;
 using Shards.Core.Randomness;
 using Shards.Core.Run;
@@ -101,7 +104,7 @@ namespace Shards.Core.Tests.Narrative
             StringAssert.Contains("裂源", cue.Text);
             StringAssert.Contains("阿禾", cue.Text);
             Assert.IsFalse(cue.Text.Contains("合拢"));
-            Assert.AreEqual(24, StoryKeys.All.Length);
+            Assert.AreEqual(48, StoryKeys.All.Length);
             journal.Dismiss(cue.Id);
             FinishPrototypeFromSnapshots(journal);
             Assert.AreEqual(6, journal.Archive.Count);
@@ -385,6 +388,272 @@ namespace Shards.Core.Tests.Narrative
             StoryJournal restored = NewJournal();
             Assert.DoesNotThrow(() => restored.ImportState(futureLayer.ExportState()));
             Assert.IsFalse(restored.IsRunEnded);
+        }
+
+
+        private static List<StorySnapshot> FullJourneyScript(bool victory, bool varyWorlds)
+        {
+            var script = new List<StorySnapshot>();
+            string[] layerWorlds = { "world.papercut", "world.pastoral", "world.pixel", "world.glass", "world.ukiyo" };
+            for (int layer = 1; layer <= 5; layer++)
+            {
+                string world = varyWorlds ? layerWorlds[(layer + 1) % layerWorlds.Length] : "world.pastoral";
+                script.Add(Snap(layer, 0, StoryRoomKind.Start, world, StoryObservation.Cleared));
+                for (int step = 1; step <= 6; step++)
+                {
+                    string roomWorld = varyWorlds ? "world.variant." + ((layer + step) % 4) : world;
+                    script.Add(Snap(layer, step, StoryRoomKind.Combat, roomWorld, StoryObservation.Entered));
+                    script.Add(Snap(layer, step, StoryRoomKind.Combat, roomWorld, StoryObservation.Cleared));
+                }
+                script.Add(Snap(layer, 7, StoryRoomKind.Rest, world, StoryObservation.Cleared));
+                script.Add(Snap(layer, 8, StoryRoomKind.Boss, world, StoryObservation.Entered));
+                if (layer < 5 || victory)
+                    script.Add(Snap(layer, 8, StoryRoomKind.Boss, world,
+                        victory && layer == 5 ? StoryObservation.Victory : StoryObservation.Cleared));
+                else
+                    script.Add(Snap(layer, 8, StoryRoomKind.Boss, world, StoryObservation.Defeat));
+            }
+            return script;
+        }
+
+        private static readonly string[] FullJourneyWinLog =
+        {
+            "story.open.journey",
+            "story.field.rice", "story.field.knock", "story.field.before", "story.clue.crack", "story.field.continue",
+            "story.crossing.yard", "story.ink.ferry", "story.ink.door", "story.ink.well", "story.ink.before",
+            "story.clue.link", "story.ink.continue",
+            "story.paper.start", "story.paper.rest", "story.paper.before", "story.clue.path",
+            "story.glass.start", "story.glass.rest", "story.glass.before", "story.clue.cost", "story.glass.end",
+            "story.pixel.start", "story.pixel.rest", "story.pixel.before", "story.clue.rift",
+            "story.ending.untie", "story.ending.stitch", "story.ending.knock", "story.ending.road",
+        };
+
+        [Test]
+        public void 五层叙事表_全部键齐全且无多余()
+        {
+            string text = TestData.RealSource().ReadText("narrative/seamlight.zh-Hans.json");
+            var json = JObject.Parse(text);
+            var actual = json.Properties().Select(property => property.Name).OrderBy(name => name, StringComparer.Ordinal).ToArray();
+            var expected = StoryKeys.All.OrderBy(name => name, StringComparer.Ordinal).ToArray();
+            CollectionAssert.AreEqual(expected, actual);
+            Assert.AreEqual(48, StoryKeys.All.Length);
+            Assert.AreEqual(5, StoryKeys.Clues.Length);
+            Assert.AreEqual(4, StoryKeys.Ending.Length);
+            foreach (string key in StoryKeys.All)
+                Assert.IsFalse(string.IsNullOrWhiteSpace((string)json[key]), "叙事键缺文字:" + key);
+        }
+
+        [Test]
+        public void 五层全程拒绝支线_五条保底线索与尾声不依赖随机世界且只触发一次()
+        {
+            StoryJournal first = NewJournal();
+            var log = new List<string> { first.BeginRun(StoryRunMode.FullJourney, 21).Key };
+            Assert.IsTrue(first.Dismiss("open"));
+            log.AddRange(RunScript(first, FullJourneyScript(true, true)));
+            CollectionAssert.AreEqual(FullJourneyWinLog, log);
+            Assert.AreEqual(StoryRunResult.JourneyCompleted, first.ActiveResult);
+            Assert.IsTrue(first.IsRunEnded);
+            Assert.AreEqual(log.Count, first.Archive.Count);
+            foreach (string clue in StoryKeys.Clues)
+                CollectionAssert.Contains(Keys(first.Archive), clue);
+            foreach (string ending in StoryKeys.Ending)
+                Assert.AreEqual(1, Keys(first.Archive).Count(key => key == ending), "结局段落只能入档一次:" + ending);
+            Assert.IsTrue(first.HasEnding);
+            Assert.AreEqual(4, first.Ending.Count);
+            CollectionAssert.DoesNotContain(log, "story.ink.witness", "拒绝所有支线不应需要旁证");
+            StringAssert.Contains("裂源", first.Archive.FindLiteral("story.clue.rift"));
+            Assert.IsEmpty(Observe(first, Snap(5, 8, StoryRoomKind.Boss, "world.pixel", StoryObservation.Victory)));
+            Assert.IsEmpty(Observe(first, Snap(6, 0, StoryRoomKind.Start, "world.pixel", StoryObservation.Cleared)));
+            Assert.AreEqual(new[] { "story.camp.journey" }, Camp(first));
+            Assert.IsNull(first.VisitCamp());
+
+            // 换成完全不同的随机世界，必经序列仍一模一样。
+            StoryJournal second = NewJournal();
+            var secondLog = new List<string> { second.BeginRun(StoryRunMode.FullJourney, 22).Key };
+            second.Dismiss("open");
+            secondLog.AddRange(RunScript(second, FullJourneyScript(true, false)));
+            CollectionAssert.AreEqual(log, secondLog);
+
+            // 未到终局的五层局同样忽略第 6 层。
+            StoryJournal early = NewJournal();
+            early.BeginRun(StoryRunMode.FullJourney, 23);
+            early.Dismiss("open");
+            Assert.IsEmpty(Observe(early, Snap(6, 8, StoryRoomKind.Boss, "world.pixel", StoryObservation.Victory)));
+            Assert.IsFalse(early.IsRunEnded);
+        }
+
+        [Test]
+        public void 裂源战败_失败结算保留已见线索且不授予结局()
+        {
+            StoryJournal journal = NewJournal();
+            var log = new List<string> { journal.BeginRun(StoryRunMode.FullJourney, 31).Key };
+            journal.Dismiss("open");
+            log.AddRange(RunScript(journal, FullJourneyScript(false, true)));
+            Assert.AreEqual(StoryRunResult.Failed, journal.ActiveResult);
+            Assert.IsTrue(journal.IsRunEnded);
+            Assert.IsFalse(journal.HasEnding);
+            Assert.IsEmpty(journal.Ending);
+            foreach (string clue in new[] { "story.clue.crack", "story.clue.link", "story.clue.path", "story.clue.cost" })
+                Assert.AreEqual(1, Keys(journal.Archive).Count(key => key == clue), "战败仍应保留已见线索:" + clue);
+            foreach (string ending in StoryKeys.Ending)
+                CollectionAssert.DoesNotContain(Keys(journal.Archive), ending);
+            CollectionAssert.DoesNotContain(Keys(journal.Archive), "story.clue.rift");
+            Assert.IsEmpty(log.Where(key => key.StartsWith("story.ending.", StringComparison.Ordinal)));
+            Assert.AreEqual(new[] { "story.camp.rift" }, Camp(journal));
+            Assert.IsEmpty(Observe(journal, Snap(5, 8, StoryRoomKind.Boss, "world.pixel", StoryObservation.Victory)));
+
+            var next = new List<string> { journal.BeginRun(StoryRunMode.FullJourney, 32).Key };
+            Assert.AreEqual("story.open.rift", next[0]);
+            journal.Dismiss("open");
+            log.AddRange(RunScript(journal, FullJourneyScript(true, false)));
+            Assert.AreEqual(StoryRunResult.JourneyCompleted, journal.ActiveResult);
+            Assert.AreEqual(new[] { "story.camp.journey" }, Camp(journal));
+        }
+
+        [Test]
+        public void 结局播放中退出再继续_排队保留跳过只移除排队项且不重复入账()
+        {
+            StoryJournal journal = NewJournal();
+            journal.BeginRun(StoryRunMode.FullJourney, 41);
+            journal.Dismiss("open");
+            List<StorySnapshot> script = FullJourneyScript(true, true);
+            for (int i = 0; i < script.Count - 1; i++) Observe(journal, script[i]);
+            IReadOnlyList<StoryCue> endingCues = journal.Observe(script[script.Count - 1]);
+            CollectionAssert.AreEqual(new[]
+            {
+                "story.clue.rift", "story.ending.untie", "story.ending.stitch", "story.ending.knock", "story.ending.road",
+            }, endingCues.Select(cue => cue.Key).ToArray());
+            Assert.IsTrue(journal.IsRunEnded);
+            Assert.AreEqual(StoryRunResult.JourneyCompleted, journal.ActiveResult);
+            Assert.AreEqual(5, journal.Pending.Count, "结局段落排队等待播放");
+
+            // 播放中退出：导出后在另一个日志里恢复，排队段落原样保留，重复观察不会重发。
+            string midPlayback = journal.ExportState();
+            Assert.IsTrue(midPlayback.Contains("\"version\":2"));
+            StoryJournal resumed = NewJournal();
+            resumed.ImportState(midPlayback);
+            CollectionAssert.AreEqual(journal.Pending.Select(cue => cue.Key).ToArray(),
+                resumed.Pending.Select(cue => cue.Key).ToArray());
+            Assert.IsEmpty(resumed.Observe(script[script.Count - 1]));
+            Assert.IsTrue(resumed.Dismiss("ending.untie"), "跳过只移除排队项");
+            StoryJournal skipped = NewJournal();
+            skipped.ImportState(resumed.ExportState());
+            Assert.AreEqual(4, skipped.Pending.Count);
+            Assert.AreEqual(4, skipped.Ending.Count, "跳过不会删除已见结局");
+            for (int i = skipped.Pending.Count - 1; i >= 0; i--) Assert.IsTrue(skipped.Dismiss(skipped.Pending[i].Id));
+            Assert.IsEmpty(skipped.Pending);
+            Assert.IsTrue(skipped.HasEnding);
+            StringAssert.Contains("修补者", skipped.Ending[3].Text);
+            Assert.IsEmpty(Observe(skipped, script[script.Count - 1]));
+
+            // 结局后再开新局：换用重走当夜路线的开场，旧结局仍在回看里。
+            var replayLog = new List<string> { skipped.BeginRun(StoryRunMode.FullJourney, 42).Key };
+            Assert.AreEqual("story.open.revisit", replayLog[0]);
+            Assert.IsTrue(skipped.Archive.ContainsKey("story.ending.road"));
+        }
+
+        [Test]
+        public void 故事存档_v1旧档可迁移到v2_未来版本拒读()
+        {
+            string v1 = "{\"version\":1,\"attempts\":1,\"lastResult\":2,\"lastReachedLayer\":2," +
+                "\"seenKeys\":[\"story.open.first\",\"story.clue.link\"],\"run\":{\"mode\":1,\"seed\":5," +
+                "\"attempt\":1,\"openingKey\":\"story.open.first\",\"triggered\":[\"open\"],\"pending\":[]," +
+                "\"witnesses\":[],\"sawInk\":true,\"ended\":true,\"result\":2,\"campEmitted\":true}}";
+            StoryJournal journal = NewJournal();
+            journal.ImportState(v1);
+            Assert.AreEqual(StoryRunResult.SampleReturned, journal.ActiveResult);
+            Assert.AreEqual(2, journal.Archive.Count);
+            Assert.IsTrue(journal.IsRunEnded);
+            JObject exported = JObject.Parse(journal.ExportState());
+            Assert.AreEqual(2, (int)exported["version"], "旧档读到后在内存里升级到 v2");
+            Assert.AreEqual("story.clue.link", (string)exported["seenKeys"][1]);
+
+            Assert.Throws<InvalidOperationException>(() => journal.ImportState("{\"version\":3}"));
+            Assert.Throws<InvalidOperationException>(() => journal.ImportState(v1.Replace("\"mode\":1", "\"mode\":2")));
+            Assert.Throws<InvalidOperationException>(() => journal.ImportState(
+                v1.Replace("\"version\":1", "\"version\":1").Replace("\"lastReachedLayer\":2", "\"lastReachedLayer\":5")));
+        }
+
+        [Test]
+        public void 真实五层RunState_终战胜利只触发一次结局且不生成第六层()
+        {
+            ContentDatabase content = TestData.RealContent().Database;
+            var build = RunFixtures.EmptyBuild(content);
+            RunState run = RunState.StartJourney(content, 77UL, build.Build);
+            StoryJournal journal = NewJournal();
+            var log = new List<string> { journal.BeginRun(StoryRunMode.FullJourney, run.Seed).Key };
+            Assert.IsTrue(journal.Dismiss("open"));
+            string firstBossId = null;
+            int guard = 0;
+            while (!run.IsEnded && guard++ < 200)
+            {
+                log.AddRange(Observe(journal, StorySnapshotMapper.FromRun(run)));
+                if (run.Phase == RunPhase.InRoom)
+                {
+                    if (run.CurrentRoom.Layer == run.TotalLayers && run.CurrentRoom.Function == RoomFunction.Boss && firstBossId == null)
+                        firstBossId = StorySnapshotMapper.FromRun(run).BossId;
+                    run.CompleteRoom();
+                    log.AddRange(Observe(journal, StorySnapshotMapper.FromRun(run)));
+                    if (run.IsEnded) break;
+                }
+                Assert.That(run.Doors.Count, Is.GreaterThan(0), "非终局房间应仍有下一扇门");
+                run.EnterDoor(0);
+            }
+            Assert.AreEqual(RunOutcome.Victory, run.Outcome);
+            Assert.AreEqual(run.TotalLayers, run.CurrentRoom.Layer);
+            Assert.AreEqual(5, run.TotalLayers);
+            Assert.IsEmpty(run.Doors, "终局胜利后不生成过层门，也没有第六层");
+            CollectionAssert.AreEqual(FullJourneyWinLog, log);
+            Assert.AreEqual(StoryRunResult.JourneyCompleted, journal.ActiveResult);
+            Assert.IsTrue(journal.HasEnding);
+            Assert.IsFalse(string.IsNullOrEmpty(firstBossId), "终局首领节点应带出 run.json bossCandidates 的敌人 id");
+            Assert.That(content.Run.Layers[content.Run.Layers.Count - 1].BossCandidates.Select(c => c.Enemy),
+                Does.Contain(firstBossId), "终局首领节点 id 与末层 bossCandidates[].enemy 对齐");
+            Assert.That(log.Count(key => key == "story.clue.rift"), Is.EqualTo(1));
+            Assert.That(log.Count(key => key == "story.ending.untie"), Is.EqualTo(1));
+            Assert.IsEmpty(Observe(journal, StorySnapshotMapper.FromRun(run)));
+            Assert.IsEmpty(Observe(journal, Snap(6, 8, StoryRoomKind.Boss, run.CurrentRoom.WorldId, StoryObservation.Victory)));
+        }
+
+        [Test]
+        public void 真实五层RunState_裂源战败保留已见线索且不给结局与营地重试开场()
+        {
+            ContentDatabase content = TestData.RealContent().Database;
+            var build = RunFixtures.EmptyBuild(content);
+            RunState run = RunState.StartJourney(content, 78UL, build.Build);
+            StoryJournal journal = NewJournal();
+            journal.BeginRun(StoryRunMode.FullJourney, run.Seed);
+            journal.Dismiss("open");
+            int guard = 0;
+            while (!run.IsEnded && guard++ < 200)
+            {
+                Observe(journal, StorySnapshotMapper.FromRun(run));
+                if (run.CurrentRoom.Layer == run.TotalLayers && run.CurrentRoom.Function == RoomFunction.Boss && run.Phase == RunPhase.InRoom)
+                {
+                    var finalSnap = StorySnapshotMapper.FromRun(run);
+                    Assert.IsFalse(string.IsNullOrEmpty(finalSnap.BossId), "终局首领节点 id 取自当前首领候选");
+                    Assert.That(content.Run.Layers[content.Run.Layers.Count - 1].BossCandidates.Select(c => c.Enemy),
+                        Does.Contain(finalSnap.BossId), "终局首领节点 id 与末层 bossCandidates[].enemy 对齐");
+                    run.PlayerDied();
+                    Assert.IsEmpty(Observe(journal, StorySnapshotMapper.FromRun(run)));
+                    break;
+                }
+                if (run.Phase == RunPhase.InRoom) run.CompleteRoom();
+                Observe(journal, StorySnapshotMapper.FromRun(run));
+                if (run.IsEnded) break;
+                run.EnterDoor(0);
+            }
+            Assert.AreEqual(RunOutcome.Death, run.Outcome);
+            Assert.AreEqual(StoryRunResult.Failed, journal.ActiveResult);
+            Assert.IsFalse(journal.HasEnding);
+            foreach (string clue in new[] { "story.clue.crack", "story.clue.link", "story.clue.path", "story.clue.cost" })
+                CollectionAssert.Contains(Keys(journal.Archive), clue);
+            CollectionAssert.DoesNotContain(Keys(journal.Archive), "story.clue.rift");
+            foreach (string ending in StoryKeys.Ending)
+                CollectionAssert.DoesNotContain(Keys(journal.Archive), ending);
+            Assert.AreEqual(new[] { "story.camp.rift" }, Camp(journal));
+            var next = new List<string> { journal.BeginRun(StoryRunMode.FullJourney, 79).Key };
+            Assert.AreEqual("story.open.rift", next[0]);
         }
 
         [Test]
