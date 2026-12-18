@@ -1,0 +1,259 @@
+{
+  "package": "WP-12b",
+  "generated": "2026-12-18",
+  "note": "六位第 3–5 层新首领逐件清单（拆件/许可/骨架/枢轴/碰撞/材质/跨档轮廓）。均为 Blender 5.2.2 LTS 脚本程序化生成（_work/build_boss_*.py），无第三方素材，版权归本项目。",
+  "bosses": [
+    {
+      "enemy": "enemy.boss.zhe_cheng",
+      "name": "折城",
+      "model": "ZheCheng",
+      "layer": 3,
+      "world": "world.papercut",
+      "viewMode": "topDown3D",
+      "final": false,
+      "files": [
+        "game/Assets/Authored/Resources/Bosses/ZheCheng.fbx",
+        "game/Assets/Authored/Resources/Bosses/ZheCheng_Pigment.png"
+      ],
+      "script": "2026-12-18-隙光-WP-12b/_work/build_boss_zhecheng.py",
+      "source": "本仓库 Blender 脚本程序化生成；无外部素材，版权归本项目",
+      "license": "自有原创，无第三方许可依赖",
+      "skeleton": "Armature 'Rig' 单骨 Root；刚性分件挂在根物体下，不蒙皮，由 EnemyActor 根物体驱动",
+      "pivot": "根节点 (0,0,0) 在脚底；模型包围盒 min.y=0",
+      "collider": "BossVisual.Build: halfHeight=1.75, radius=0.85, scale=0.72 → CapsuleCollider 高 3.5、extents.x=0.85",
+      "materials": [
+        "ZheCheng_Pigment 1024×1024 (主色)",
+        "ZheCheng_Seam (阶段展开件发光槽，_Seam 结尾)"
+      ],
+      "parts": [
+        "City_Core",
+        "City_Wall_A",
+        "City_Wall_B",
+        "City_Gate",
+        "City_Roof",
+        "Tower_L",
+        "Tower_R",
+        "Tower_Top",
+        "Banner_L",
+        "Banner_R",
+        "Fold_Crest",
+        "Waist"
+      ],
+      "phaseParts": [
+        "Fold_Crest"
+      ],
+      "swingPart": "City_Gate",
+      "facePart": "City_Core",
+      "crossViewSilhouette": "仅列 viewModes=topDown3D（D02 第3层 剪纸 H）；其他档不出现"
+    },
+    {
+      "enemy": "enemy.boss.jian_ying",
+      "name": "剪影",
+      "model": "JianYing",
+      "layer": 3,
+      "world": "world.papercut",
+      "viewMode": "topDown3D",
+      "final": false,
+      "files": [
+        "game/Assets/Authored/Resources/Bosses/JianYing.fbx",
+        "game/Assets/Authored/Resources/Bosses/JianYing_Pigment.png"
+      ],
+      "script": "2026-12-18-隙光-WP-12b/_work/build_boss_jianying.py",
+      "source": "本仓库 Blender 脚本程序化生成；无外部素材，版权归本项目",
+      "license": "自有原创，无第三方许可依赖",
+      "skeleton": "Armature 'Rig' 单骨 Root；刚性分件挂在根物体下，不蒙皮，由 EnemyActor 根物体驱动",
+      "pivot": "根节点 (0,0,0) 在脚底；模型包围盒 min.y=0",
+      "collider": "BossVisual.Build: halfHeight=1.65, radius=0.75, scale=0.70 → CapsuleCollider 高 3.3、extents.x=0.75",
+      "materials": [
+        "JianYing_Pigment 1024×1024 (主色)",
+        "JianYing_Seam (阶段展开件发光槽，_Seam 结尾)"
+      ],
+      "parts": [
+        "Shade_Body",
+        "Shade_Head",
+        "Shade_Arm_L",
+        "Shade_Arm_R",
+        "Blade_Short",
+        "Blade_Long",
+        "Shade_Wing_L",
+        "Shade_Wing_R",
+        "Shade_Crest",
+        "Waist"
+      ],
+      "phaseParts": [
+        "Shade_Crest"
+      ],
+      "swingPart": "Blade_Long",
+      "facePart": "Shade_Head",
+      "crossViewSilhouette": "仅列 viewModes=topDown3D（D02 第3层 剪纸 H）；其他档不出现"
+    },
+    {
+      "enemy": "enemy.boss.die_qiao",
+      "name": "叠桥",
+      "model": "DieQiao",
+      "layer": 4,
+      "world": "world.papercut",
+      "viewMode": "sideScroll25D",
+      "final": false,
+      "files": [
+        "game/Assets/Authored/Resources/Bosses/DieQiao.fbx",
+        "game/Assets/Authored/Resources/Bosses/DieQiao_Pigment.png"
+      ],
+      "script": "2026-12-18-隙光-WP-12b/_work/build_boss_dieqiao.py",
+      "source": "本仓库 Blender 脚本程序化生成；无外部素材，版权归本项目",
+      "license": "自有原创，无第三方许可依赖",
+      "skeleton": "Armature 'Rig' 单骨 Root；刚性分件挂在根物体下，不蒙皮，由 EnemyActor 根物体驱动",
+      "pivot": "根节点 (0,0,0) 在脚底；模型包围盒 min.y=0",
+      "collider": "BossVisual.Build: halfHeight=1.8, radius=0.9, scale=0.72 → CapsuleCollider 高 3.6、extents.x=0.9",
+      "materials": [
+        "DieQiao_Pigment 1024×1024 (主色)",
+        "DieQiao_Seam (阶段展开件发光槽，_Seam 结尾)"
+      ],
+      "parts": [
+        "Bridge_Deck",
+        "Bridge_Arch",
+        "Bridge_Pier_L",
+        "Bridge_Pier_R",
+        "Bridge_Pier_M",
+        "Bridge_Rail",
+        "Bridge_Upper",
+        "Bridge_Lower",
+        "Bridge_Lamp",
+        "Bridge_Crest",
+        "Waist"
+      ],
+      "phaseParts": [
+        "Bridge_Crest"
+      ],
+      "swingPart": "Bridge_Rail",
+      "facePart": "Bridge_Deck",
+      "crossViewSilhouette": "仅列 viewModes=sideScroll25D（D02 第4层 剪纸 B）；其他档不出现"
+    },
+    {
+      "enemy": "enemy.boss.zhi_yuan",
+      "name": "纸鸢",
+      "model": "ZhiYuan",
+      "layer": 4,
+      "world": "world.papercut",
+      "viewMode": "sideScroll25D",
+      "final": false,
+      "files": [
+        "game/Assets/Authored/Resources/Bosses/ZhiYuan.fbx",
+        "game/Assets/Authored/Resources/Bosses/ZhiYuan_Pigment.png"
+      ],
+      "script": "2026-12-18-隙光-WP-12b/_work/build_boss_zhiyuan.py",
+      "source": "本仓库 Blender 脚本程序化生成；无外部素材，版权归本项目",
+      "license": "自有原创，无第三方许可依赖",
+      "skeleton": "Armature 'Rig' 单骨 Root；刚性分件挂在根物体下，不蒙皮，由 EnemyActor 根物体驱动",
+      "pivot": "根节点 (0,0,0) 在脚底；模型包围盒 min.y=0",
+      "collider": "BossVisual.Build: halfHeight=1.6, radius=0.72, scale=0.68 → CapsuleCollider 高 3.2、extents.x=0.72",
+      "materials": [
+        "ZhiYuan_Pigment 1024×1024 (主色)",
+        "ZhiYuan_Seam (阶段展开件发光槽，_Seam 结尾)"
+      ],
+      "parts": [
+        "Kite_Body",
+        "Kite_Wing_L",
+        "Kite_Wing_R",
+        "Kite_Tail_A",
+        "Kite_Tail_B",
+        "Kite_String",
+        "Kite_Spool",
+        "Kite_Eye",
+        "Kite_Crest",
+        "Kite_Beak",
+        "Waist"
+      ],
+      "phaseParts": [
+        "Kite_Crest"
+      ],
+      "swingPart": "Kite_Tail_A",
+      "facePart": "Kite_Eye",
+      "crossViewSilhouette": "仅列 viewModes=sideScroll25D（D02 第4层 剪纸 B）；其他档不出现"
+    },
+    {
+      "enemy": "enemy.boss.duan_ge",
+      "name": "断格",
+      "model": "DuanGe",
+      "layer": 5,
+      "world": "world.pixel",
+      "viewMode": "sideScroll2D",
+      "final": true,
+      "files": [
+        "game/Assets/Authored/Resources/Bosses/DuanGe.fbx",
+        "game/Assets/Authored/Resources/Bosses/DuanGe_Pigment.png"
+      ],
+      "script": "2026-12-18-隙光-WP-12b/_work/build_boss_duange.py",
+      "source": "本仓库 Blender 脚本程序化生成；无外部素材，版权归本项目",
+      "license": "自有原创，无第三方许可依赖",
+      "skeleton": "Armature 'Rig' 单骨 Root；刚性分件挂在根物体下，不蒙皮，由 EnemyActor 根物体驱动",
+      "pivot": "根节点 (0,0,0) 在脚底；模型包围盒 min.y=0",
+      "collider": "BossVisual.Build: halfHeight=1.85, radius=0.88, scale=0.74 → CapsuleCollider 高 3.7、extents.x=0.88",
+      "materials": [
+        "DuanGe_Pigment 1024×1024 (主色)",
+        "DuanGe_Seam (阶段展开件发光槽，_Seam 结尾)"
+      ],
+      "parts": [
+        "Grid_Core",
+        "Grid_Bar_H",
+        "Grid_Bar_V",
+        "Grid_Frame_L",
+        "Grid_Frame_R",
+        "Grid_Break_Top",
+        "Grid_Break_Bottom",
+        "Grid_Eye",
+        "Grid_Crest",
+        "Grid_Nail",
+        "Grid_Shard_A",
+        "Waist"
+      ],
+      "phaseParts": [
+        "Grid_Crest"
+      ],
+      "swingPart": "Grid_Bar_H",
+      "facePart": "Grid_Eye",
+      "crossViewSilhouette": "仅列 viewModes=sideScroll2D（D02 第5层 像素 P）；其他档不出现"
+    },
+    {
+      "enemy": "enemy.boss.que_zhen",
+      "name": "缺帧",
+      "model": "QueZhen",
+      "layer": 5,
+      "world": "world.pixel",
+      "viewMode": "sideScroll2D",
+      "final": false,
+      "files": [
+        "game/Assets/Authored/Resources/Bosses/QueZhen.fbx",
+        "game/Assets/Authored/Resources/Bosses/QueZhen_Pigment.png"
+      ],
+      "script": "2026-12-18-隙光-WP-12b/_work/build_boss_quezhen.py",
+      "source": "本仓库 Blender 脚本程序化生成；无外部素材，版权归本项目",
+      "license": "自有原创，无第三方许可依赖",
+      "skeleton": "Armature 'Rig' 单骨 Root；刚性分件挂在根物体下，不蒙皮，由 EnemyActor 根物体驱动",
+      "pivot": "根节点 (0,0,0) 在脚底；模型包围盒 min.y=0",
+      "collider": "BossVisual.Build: halfHeight=1.7, radius=0.8, scale=0.70 → CapsuleCollider 高 3.4、extents.x=0.8",
+      "materials": [
+        "QueZhen_Pigment 1024×1024 (主色)",
+        "QueZhen_Seam (阶段展开件发光槽，_Seam 结尾)"
+      ],
+      "parts": [
+        "Frame_Shell",
+        "Frame_Hole",
+        "Frame_Edge_L",
+        "Frame_Edge_R",
+        "Frame_Edge_Top",
+        "Frame_Edge_Bottom",
+        "Frame_Eye",
+        "Frame_Crest",
+        "Frame_Chunk_A",
+        "Waist"
+      ],
+      "phaseParts": [
+        "Frame_Crest"
+      ],
+      "swingPart": "Frame_Chunk_A",
+      "facePart": "Frame_Eye",
+      "crossViewSilhouette": "仅列 viewModes=sideScroll2D（D02 第5层 像素 P）；其他档不出现"
+    }
+  ]
+}
