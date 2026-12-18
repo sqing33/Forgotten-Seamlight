@@ -1,0 +1,9 @@
+WP-09a 验证运行汇总（2026-12-18）
+- 14:35 main 顶端 f8fb8ea2d9ff59c4dbba6e1b74e40d9f17ad93d7，本分支 feat/auto-20261218-42a80491 快进到该点
+- dotnet build tools/core-dotnet/Shards.Core.sln：0 警告 0 错误（14:53）
+- dotnet test Shards.Core.Tests（全量）：704 通过 / 0 失败 / 0 跳过，19 秒（含新增 ModExpansionTests 37 项）→ dotnet-core-full.trx / dotnet-core-full.log
+- Unity/Shards 进程与内存：14:52 他人 -nographics Unity 已结束；14:53 FreeMB=6462/15636；14:54 跑本包 EditMode 前无 Unity 进程
+- pwsh tools/unity.ps1 editmode -TestFilter "ModExpansionTests;ContentItemTests;ModCastingTests;ModTests;UiFoundationScanTests;MetaProgressTests" -TimeoutSeconds 1200：共 96 通过 96 失败 0 跳过 0，66 秒
+  类分布：ModExpansionTests 37、ModTests 22、UiFoundationScanTests 18、MetaProgressTests 12、ModCastingTests 7
+  → editmode-wp09a-results.xml / editmode-wp09a-unity.log / editmode-wp09a.log
+- 未跑：全量 Unity 回归、PlayMode、独立包构建
