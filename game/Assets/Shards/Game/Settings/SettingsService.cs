@@ -1,6 +1,7 @@
 using System;
 using Shards.Game.Boot;
 using Shards.Game.Input;
+using Shards.Game.Rendering.Readability;
 using Shards.Game.UI;
 using UnityEngine;
 
@@ -37,6 +38,9 @@ namespace Shards.Game.Settings
         public const int PreviewSeconds = 15;
         private const double SettleSeconds = 3;
         public ReadingPreferences Reading { get; private set; }
+
+        /// <summary>内存里的玩家设置;阅读与无障碍界面里的色觉等选项直接改它。</summary>
+        public GameSettings Settings => _settings;
 
         /// <summary>
         /// 键鼠键位(任务 6.1 的键鼠部分):启动时读键位文件并落到输入绑定上,之后任何改动都存盘。
@@ -219,6 +223,7 @@ namespace Shards.Game.Settings
             };
 
             LoadStatus = Store.Load(settings);
+            ReadabilityPalette.SetColorVision(settings.ColorVision);
             Reading = new ReadingPreferences(userDataDirectory);
             ReadingLoadStatus = Reading.Load();
             Reading.Changed += OnReadingChanged;
@@ -272,6 +277,7 @@ namespace Shards.Game.Settings
         {
             _dirty = true;
             _saveCountdown = _settings.Config.SaveDelaySeconds;
+            ReadabilityPalette.SetColorVision(_settings.ColorVision);
 
             if (_settings.VSync != _appliedVSync)
             {

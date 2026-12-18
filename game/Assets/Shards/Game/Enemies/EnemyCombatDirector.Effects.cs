@@ -63,7 +63,7 @@ namespace Shards.Game.Enemies
             var timeline = attack.Timeline;
             _bursts.RemoveAll(burst => !burst);
             _bursts.Add(AreaEffectVisual.Create(transform, effect.Origin, timeline.Shape.Radius,
-                ReadabilityPalette.Get(ReadabilityRole.HostileDanger).Fill, "Elite explosion"));
+                ReadabilityPalette.GetActive(ReadabilityRole.HostileDanger).Fill, "Elite explosion"));
             var pose = new AttackPose(effect.Origin, effect.Origin + Vector3.up, Vector3.forward, Vector3.forward);
             _world.HitQuery.Collect(timeline.Shape, pose, null, _hits);
             foreach (var candidate in _hits)

@@ -12,7 +12,7 @@
 
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-#define SHARDS_READABILITY_ROLE_CAPACITY 8
+#define SHARDS_READABILITY_ROLE_CAPACITY 16
 
 float4 _ShardsReadabilityFill[SHARDS_READABILITY_ROLE_CAPACITY];
 float4 _ShardsReadabilityEdge[SHARDS_READABILITY_ROLE_CAPACITY];
