@@ -375,5 +375,22 @@ namespace Shards.Core.Tests.Run
             Assert.AreEqual(roomsBefore + 1, run.RoomsCleared);
             Assert.Greater(run.Reward.Candidates.Count, 0);
         }
+
+        [Test]
+        public void CharacterId_RoundTrips_AndLegacyCheckpointWithoutTheFieldIsReadable()
+        {
+            var run = Start();
+            CrossingCheckpoint withCharacter = CrossingCheckpoint.Capture(run, "character-id", null, null, "lampkeeper");
+            string json = JsonConvert.SerializeObject(withCharacter);
+            var decoded = JsonConvert.DeserializeObject<CrossingCheckpoint>(json);
+            Assert.AreEqual("lampkeeper", decoded.CharacterId);
+
+            // WP-13 之前的断点没有 CharacterId 字段:读出来是 null,按默认角色(骑士)处理,不拒载。
+            JObject legacy = JObject.Parse(json);
+            legacy.Remove("CharacterId");
+            var legacyDecoded = JsonConvert.DeserializeObject<CrossingCheckpoint>(legacy.ToString());
+            Assert.IsNull(legacyDecoded.CharacterId);
+            Assert.IsNotNull(legacyDecoded.Restore(_content, RunFixtures.EmptyBuild(_content).Build));
+        }
     }
 }

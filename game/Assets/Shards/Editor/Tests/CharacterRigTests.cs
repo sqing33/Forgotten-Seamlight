@@ -24,9 +24,10 @@ namespace Shards.Editor.Tests
             var pack = CloakWoman.Spec;
 
             Assert.That(CharacterPacks.Player, Is.SameAs(knight), "Player 仍是骑士。");
-            Assert.That(CharacterPacks.All.Select(each => each.Id), Is.EqualTo(new[] { PlayableCharacters.KnightId, PlayableCharacters.CloakWomanId }));
+            Assert.That(CharacterPacks.All.Select(each => each.Id), Is.EqualTo(new[] { PlayableCharacters.KnightId, PlayableCharacters.CloakWomanId, PlayableCharacters.LampkeeperId }));
             Assert.That(CharacterPacks.Find(PlayableCharacters.KnightId), Is.SameAs(knight));
             Assert.That(CharacterPacks.Find(PlayableCharacters.CloakWomanId), Is.SameAs(pack));
+            Assert.That(CharacterPacks.Find(PlayableCharacters.LampkeeperId), Is.SameAs(Lampkeeper.Spec));
             Assert.That(CharacterPacks.Find("nobody"), Is.Null);
 
             Assert.That(knight.HasExternalClipSource, Is.False, "骑士用自己的剪辑。");
