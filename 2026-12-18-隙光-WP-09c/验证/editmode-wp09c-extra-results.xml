@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="61" result="Passed" total="61" passed="61" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 07:19:45Z" end-time="2026-12-18 07:19:47Z" duration="1.3757794">
+  <test-suite type="TestSuite" id="1000" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="830" result="Passed" start-time="2026-12-18 07:19:45Z" end-time="2026-12-18 07:19:47Z" duration="1.375779" total="61" passed="61" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1778" name="Shards.Core.Tests.dll" fullname="C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-551a554b/game/Library/ScriptAssemblies/Shards.Core.Tests.dll" runstate="Runnable" testcasecount="712" result="Passed" start-time="2026-12-18 07:19:45Z" end-time="2026-12-18 07:19:47Z" duration="1.362540" total="61" passed="61" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="45396" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1779" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="712" result="Passed" start-time="2026-12-18 07:19:45Z" end-time="2026-12-18 07:19:47Z" duration="1.362199" total="61" passed="61" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1780" name="Core" fullname="Shards.Core" runstate="Runnable" testcasecount="712" result="Passed" start-time="2026-12-18 07:19:45Z" end-time="2026-12-18 07:19:47Z" duration="1.362046" total="61" passed="61" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1781" name="Tests" fullname="Shards.Core.Tests" runstate="Runnable" testcasecount="712" result="Passed" start-time="2026-12-18 07:19:45Z" end-time="2026-12-18 07:19:47Z" duration="1.361896" total="61" passed="61" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1792" name="Build" fullname="Shards.Core.Tests.Build" runstate="Runnable" testcasecount="261" result="Passed" start-time="2026-12-18 07:19:45Z" end-time="2026-12-18 07:19:46Z" duration="0.637643" total="49" passed="49" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1508" name="BoonAndSkillBehaviorTests" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-18 07:19:45Z" end-time="2026-12-18 07:19:46Z" duration="0.236335" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1516" name="专属动作强化_格挡时正面伤害的减免提高" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.专属动作强化_格挡时正面伤害的减免提高" methodname="专属动作强化_格挡时正面伤害的减免提高" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1651433094" result="Passed" start-time="2026-12-18 07:19:45Z" end-time="2026-12-18 07:19:46Z" duration="0.199957" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1517" name="专属动作强化_瞄准状态下命中弱点的伤害再提高" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.专属动作强化_瞄准状态下命中弱点的伤害再提高" methodname="专属动作强化_瞄准状态下命中弱点的伤害再提高" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1186930576" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.004258" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1520" name="主动技能冷却_缩短主动技能的冷却_不影响武器技能" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.主动技能冷却_缩短主动技能的冷却_不影响武器技能" methodname="主动技能冷却_缩短主动技能的冷却_不影响武器技能" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="904562732" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.001400" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1524" name="主动技能的伤害与手持哪把武器无关_也不受模组和普攻加成影响" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.主动技能的伤害与手持哪把武器无关_也不受模组和普攻加成影响" methodname="主动技能的伤害与手持哪把武器无关_也不受模组和普攻加成影响" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1561873065" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.001489" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1513" name="冰霜附魔_剑和枪命中时都有几率附加冰冻层" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.冰霜附魔_剑和枪命中时都有几率附加冰冻层" methodname="冰霜附魔_剑和枪命中时都有几率附加冰冻层" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1517124663" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.003785" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1511" name="剑气对携带的每一把近战武器生效_升级后伤害更高_枪不会发出剑气" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.剑气对携带的每一把近战武器生效_升级后伤害更高_枪不会发出剑气" methodname="剑气对携带的每一把近战武器生效_升级后伤害更高_枪不会发出剑气" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="606811045" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.004089" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1510" name="剑气的请求不含视角档位信息_在哪个档位下飞出由游戏层按瞄准方向和活动空间约束决定" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.剑气的请求不含视角档位信息_在哪个档位下飞出由游戏层按瞄准方向和活动空间约束决定" methodname="剑气的请求不含视角档位信息_在哪个档位下飞出由游戏层按瞄准方向和活动空间约束决定" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1879409560" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000426" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1509" name="场景_剑气_打出剑的终结段时一道斩击沿瞄准方向飞出并伤害路径上的敌人" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.场景_剑气_打出剑的终结段时一道斩击沿瞄准方向飞出并伤害路径上的敌人" methodname="场景_剑气_打出剑的终结段时一道斩击沿瞄准方向飞出并伤害路径上的敌人" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1465400285" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000579" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1515" name="普攻伤害_剑和枪的普攻都提高_武器技能和主动技能不提高" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.普攻伤害_剑和枪的普攻都提高_武器技能和主动技能不提高" methodname="普攻伤害_剑和枪的普攻都提高_武器技能和主动技能不提高" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="767903315" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000797" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1518" name="武器技能冷却_对携带的所有武器生效" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.武器技能冷却_对携带的所有武器生效" methodname="武器技能冷却_对携带的所有武器生效" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1406817207" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000239" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1512" name="火焰附魔_剑和枪命中时都有几率施加燃烧_几率随等级提高" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.火焰附魔_剑和枪命中时都有几率施加燃烧_几率随等级提高" methodname="火焰附魔_剑和枪命中时都有几率施加燃烧_几率随等级提高" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1229249130" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.004017" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1521" name="生命上限_提高上限并立即恢复这次新增的生命" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.生命上限_提高上限并立即恢复这次新增的生命" methodname="生命上限_提高上限并立即恢复这次新增的生命" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1624012140" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000705" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1519" name="闪避后摇缩短_缩短闪避的后摇_前摇与无敌位移不变" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.闪避后摇缩短_缩短闪避的后摇_前摇与无敌位移不变" methodname="闪避后摇缩短_缩短闪避的后摇_前摇与无敌位移不变" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1072069317" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000670" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1514" name="附魔只对武器攻击生效_主动技能不附带" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.附魔只对武器攻击生效_主动技能不附带" methodname="附魔只对武器攻击生效_主动技能不附带" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="1701648522" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000517" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1522" name="震荡_以自身为中心造成伤害_硬直并击退" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.震荡_以自身为中心造成伤害_硬直并击退" methodname="震荡_以自身为中心造成伤害_硬直并击退" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="38591650" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000636" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1523" name="飞刃_沿瞄准方向掷出会返回的刃_以请求事件的形式交给游戏层" fullname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests.飞刃_沿瞄准方向掷出会返回的刃_以请求事件的形式交给游戏层" methodname="飞刃_沿瞄准方向掷出会返回的刃_以请求事件的形式交给游戏层" classname="Shards.Core.Tests.Build.BoonAndSkillBehaviorTests" runstate="Runnable" seed="23163783" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000407" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1499" name="BoonAndSkillDataTests" fullname="Shards.Core.Tests.Build.BoonAndSkillDataTests" classname="Shards.Core.Tests.Build.BoonAndSkillDataTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.013001" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1504" name="加成和主动技能的稀有度在第一阶段的三档之内" fullname="Shards.Core.Tests.Build.BoonAndSkillDataTests.加成和主动技能的稀有度在第一阶段的三档之内" methodname="加成和主动技能的稀有度在第一阶段的三档之内" classname="Shards.Core.Tests.Build.BoonAndSkillDataTests" runstate="Runnable" seed="1742314151" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000720" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1501" name="加成池包含剑气_火焰附魔和冰霜附魔" fullname="Shards.Core.Tests.Build.BoonAndSkillDataTests.加成池包含剑气_火焰附魔和冰霜附魔" methodname="加成池包含剑气_火焰附魔和冰霜附魔" classname="Shards.Core.Tests.Build.BoonAndSkillDataTests" runstate="Runnable" seed="1646837516" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000200" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1502" name="加成覆盖普攻_专属动作_武器技能_闪避_主动技能和通用属性" fullname="Shards.Core.Tests.Build.BoonAndSkillDataTests.加成覆盖普攻_专属动作_武器技能_闪避_主动技能和通用属性" methodname="加成覆盖普攻_专属动作_武器技能_闪避_主动技能和通用属性" classname="Shards.Core.Tests.Build.BoonAndSkillDataTests" runstate="Runnable" seed="509481396" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000877" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1505" name="场景_物品说明完整_加成和主动技能的说明列出全部效果和具体数值" fullname="Shards.Core.Tests.Build.BoonAndSkillDataTests.场景_物品说明完整_加成和主动技能的说明列出全部效果和具体数值" methodname="场景_物品说明完整_加成和主动技能的说明列出全部效果和具体数值" classname="Shards.Core.Tests.Build.BoonAndSkillDataTests" runstate="Runnable" seed="372006557" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.004558" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1500" name="场景_第一阶段的物品量_至少6个模组6件遗物9个加成和2个主动技能" fullname="Shards.Core.Tests.Build.BoonAndSkillDataTests.场景_第一阶段的物品量_至少6个模组6件遗物9个加成和2个主动技能" methodname="场景_第一阶段的物品量_至少6个模组6件遗物9个加成和2个主动技能" classname="Shards.Core.Tests.Build.BoonAndSkillDataTests" runstate="Runnable" seed="1067831231" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000385" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1507" name="格挡减伤叠满加成之后不超过百分之百" fullname="Shards.Core.Tests.Build.BoonAndSkillDataTests.格挡减伤叠满加成之后不超过百分之百" methodname="格挡减伤叠满加成之后不超过百分之百" classname="Shards.Core.Tests.Build.BoonAndSkillDataTests" runstate="Runnable" seed="2017901023" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000480" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1503" name="每个加成有3级_每升一级各项数值都增强" fullname="Shards.Core.Tests.Build.BoonAndSkillDataTests.每个加成有3级_每升一级各项数值都增强" methodname="每个加成有3级_每升一级各项数值都增强" classname="Shards.Core.Tests.Build.BoonAndSkillDataTests" runstate="Runnable" seed="1160813656" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000826" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1506" name="闪避后摇叠满所有缩短效果之后仍然留有后摇" fullname="Shards.Core.Tests.Build.BoonAndSkillDataTests.闪避后摇叠满所有缩短效果之后仍然留有后摇" methodname="闪避后摇叠满所有缩短效果之后仍然留有后摇" classname="Shards.Core.Tests.Build.BoonAndSkillDataTests" runstate="Runnable" seed="1733449095" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000201" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1571" name="ContentDataTests" fullname="Shards.Core.Tests.Build.ContentDataTests" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.012433" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1573" name="WP07_首发武器_剑枪棍棒法杖各两把_共八把" fullname="Shards.Core.Tests.Build.ContentDataTests.WP07_首发武器_剑枪棍棒法杖各两把_共八把" methodname="WP07_首发武器_剑枪棍棒法杖各两把_共八把" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1672436465" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.001521" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1574" name="三个标签各有两档共鸣_2件与4件激活" fullname="Shards.Core.Tests.Build.ContentDataTests.三个标签各有两档共鸣_2件与4件激活" methodname="三个标签各有两档共鸣_2件与4件激活" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="279183502" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000239" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1580" name="四把武器的名称和三种操作的说明都能渲染出来" fullname="Shards.Core.Tests.Build.ContentDataTests.四把武器的名称和三种操作的说明都能渲染出来" methodname="四把武器的名称和三种操作的说明都能渲染出来" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1354735104" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000439" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1577" name="场景_物品说明完整_模组和遗物的说明列出全部效果和具体数值" fullname="Shards.Core.Tests.Build.ContentDataTests.场景_物品说明完整_模组和遗物的说明列出全部效果和具体数值" methodname="场景_物品说明完整_模组和遗物的说明列出全部效果和具体数值" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1776345309" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000446" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1572" name="场景_第一阶段的物品量_至少6个模组和6件遗物" fullname="Shards.Core.Tests.Build.ContentDataTests.场景_第一阶段的物品量_至少6个模组和6件遗物" methodname="场景_第一阶段的物品量_至少6个模组和6件遗物" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1937328029" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000096" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1579" name="场景_说明写出各类效果_每个模组分别写明装在近战_远程和施法武器上的效果" fullname="Shards.Core.Tests.Build.ContentDataTests.场景_说明写出各类效果_每个模组分别写明装在近战_远程和施法武器上的效果" methodname="场景_说明写出各类效果_每个模组分别写明装在近战_远程和施法武器上的效果" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1148927071" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.001665" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1582" name="手炮相对步枪_射速低单发高弹匣小换弹慢_蓄能弹更粗" fullname="Shards.Core.Tests.Build.ContentDataTests.手炮相对步枪_射速低单发高弹匣小换弹慢_蓄能弹更粗" methodname="手炮相对步枪_射速低单发高弹匣小换弹慢_蓄能弹更粗" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1899949477" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.002782" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1584" name="持枪瞄准时命中弱点的伤害高于不瞄准" fullname="Shards.Core.Tests.Build.ContentDataTests.持枪瞄准时命中弱点的伤害高于不瞄准" methodname="持枪瞄准时命中弱点的伤害高于不瞄准" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1446797254" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000403" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1578" name="标签的共鸣说明写出这一档的件数和全部数值" fullname="Shards.Core.Tests.Build.ContentDataTests.标签的共鸣说明写出这一档的件数和全部数值" methodname="标签的共鸣说明写出这一档的件数和全部数值" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1235493478" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000763" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1576" name="每个标签都有物品可以凑成共鸣" fullname="Shards.Core.Tests.Build.ContentDataTests.每个标签都有物品可以凑成共鸣" methodname="每个标签都有物品可以凑成共鸣" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1925725836" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000243" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1575" name="每件模组和遗物带一到两个标签_稀有度在第一阶段的三档之内" fullname="Shards.Core.Tests.Build.ContentDataTests.每件模组和遗物带一到两个标签_稀有度在第一阶段的三档之内" methodname="每件模组和遗物带一到两个标签_稀有度在第一阶段的三档之内" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="367367232" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000464" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1581" name="细剑相对铁刃_连击多一段更快单段更低_突进更长冷却更短" fullname="Shards.Core.Tests.Build.ContentDataTests.细剑相对铁刃_连击多一段更快单段更低_突进更长冷却更短" methodname="细剑相对铁刃_连击多一段更快单段更低_突进更长冷却更短" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="1257694751" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000765" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1583" name="蓄能弹的请求带着穿透数_足以依次穿过排成一线的三个敌人" fullname="Shards.Core.Tests.Build.ContentDataTests.蓄能弹的请求带着穿透数_足以依次穿过排成一线的三个敌人" methodname="蓄能弹的请求带着穿透数_足以依次穿过排成一线的三个敌人" classname="Shards.Core.Tests.Build.ContentDataTests" runstate="Runnable" seed="842704820" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000407" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1631" name="RarityWeightTests" fullname="Shards.Core.Tests.Build.RarityWeightTests" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.352641" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1635" name="WP07_传说稀有度有正权重_低于史诗且能被抽到" fullname="Shards.Core.Tests.Build.RarityWeightTests.WP07_传说稀有度有正权重_低于史诗且能被抽到" methodname="WP07_传说稀有度有正权重_低于史诗且能被抽到" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="206771036" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.019297" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1642" name="从候选里取物品_候选为空返回null_只有一档稀有度时从这一档里取" fullname="Shards.Core.Tests.Build.RarityWeightTests.从候选里取物品_候选为空返回null_只有一档稀有度时从这一档里取" methodname="从候选里取物品_候选为空返回null_只有一档稀有度时从这一档里取" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="1337622426" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.001086" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1641" name="从候选里取物品_抽到某一档的概率只取决于权重_与这一档有多少件候选无关" fullname="Shards.Core.Tests.Build.RarityWeightTests.从候选里取物品_抽到某一档的概率只取决于权重_与这一档有多少件候选无关" methodname="从候选里取物品_抽到某一档的概率只取决于权重_与这一档有多少件候选无关" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="1940831793" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.019089" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1640" name="同一个种子抽出的稀有度序列相同" fullname="Shards.Core.Tests.Build.RarityWeightTests.同一个种子抽出的稀有度序列相同" methodname="同一个种子抽出的稀有度序列相同" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="465478454" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000607" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1632" name="场景_高难房间奖励更好_固定种子大量抽样时高稀有度的比例高于同层的普通战斗房间" fullname="Shards.Core.Tests.Build.RarityWeightTests.场景_高难房间奖励更好_固定种子大量抽样时高稀有度的比例高于同层的普通战斗房间" methodname="场景_高难房间奖励更好_固定种子大量抽样时高稀有度的比例高于同层的普通战斗房间" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="1348671531" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.029131" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1639" name="层数很高时权重不会变成负数" fullname="Shards.Core.Tests.Build.RarityWeightTests.层数很高时权重不会变成负数" methodname="层数很高时权重不会变成负数" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="1160854234" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000254" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1637" name="层数越高_高稀有度的出现概率越高" fullname="Shards.Core.Tests.Build.RarityWeightTests.层数越高_高稀有度的出现概率越高" methodname="层数越高_高稀有度的出现概率越高" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="1944884625" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.011661" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1643" name="权重参数的校验_高难房间的高稀有度比例必须高于普通房间_稀有度越高权重越低" fullname="Shards.Core.Tests.Build.RarityWeightTests.权重参数的校验_高难房间的高稀有度比例必须高于普通房间_稀有度越高权重越低" methodname="权重参数的校验_高难房间的高稀有度比例必须高于普通房间_稀有度越高权重越低" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="219177098" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.169605" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1638" name="权重按数据表里的公式计算_基础值加每层增量再乘房间倍率" fullname="Shards.Core.Tests.Build.RarityWeightTests.权重按数据表里的公式计算_基础值加每层增量再乘房间倍率" methodname="权重按数据表里的公式计算_基础值加每层增量再乘房间倍率" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="219079196" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.008856" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1634" name="稀有度越高出现概率越低" fullname="Shards.Core.Tests.Build.RarityWeightTests.稀有度越高出现概率越低" methodname="稀有度越高出现概率越低" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="1691160508" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.007233" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1636" name="精英房间的高稀有度比例介于普通房间与高难房间之间" fullname="Shards.Core.Tests.Build.RarityWeightTests.精英房间的高稀有度比例介于普通房间与高难房间之间" methodname="精英房间的高稀有度比例介于普通房间与高难房间之间" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="29663710" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.013429" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1633" name="高难房间从真实的物品池里取物品时_取到高稀有度物品的比例同样更高" fullname="Shards.Core.Tests.Build.RarityWeightTests.高难房间从真实的物品池里取物品时_取到高稀有度物品的比例同样更高" methodname="高难房间从真实的物品池里取物品时_取到高稀有度物品的比例同样更高" classname="Shards.Core.Tests.Build.RarityWeightTests" runstate="Runnable" seed="981174723" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.068175" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestSuite" id="1790" name="Data" fullname="Shards.Core.Tests.Data" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:47Z" duration="0.698593" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1362" name="ContentValidationTests" fullname="Shards.Core.Tests.Data.ContentValidationTests" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:47Z" duration="0.697946" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1374" name="仓库里的正式数据表通过启动校验" fullname="Shards.Core.Tests.Data.ContentValidationTests.仓库里的正式数据表通过启动校验" methodname="仓库里的正式数据表通过启动校验" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="2090185990" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.094750" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1363" name="合法样例通过校验" fullname="Shards.Core.Tests.Data.ContentValidationTests.合法样例通过校验" methodname="合法样例通过校验" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="936020400" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.055344" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1366" name="悬空引用报出明确错误" fullname="Shards.Core.Tests.Data.ContentValidationTests.悬空引用报出明确错误" methodname="悬空引用报出明确错误" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="610497132" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.056933" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1371" name="文件缺失或不是合法JSON时报错而不是抛异常" fullname="Shards.Core.Tests.Data.ContentValidationTests.文件缺失或不是合法JSON时报错而不是抛异常" methodname="文件缺失或不是合法JSON时报错而不是抛异常" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="1568853365" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.068697" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1368" name="未注册的behavior报出明确错误" fullname="Shards.Core.Tests.Data.ContentValidationTests.未注册的behavior报出明确错误" methodname="未注册的behavior报出明确错误" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="410460839" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.059138" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1370" name="未知字段和缺少必填字段报解析错误并指出是哪一条" fullname="Shards.Core.Tests.Data.ContentValidationTests.未知字段和缺少必填字段报解析错误并指出是哪一条" methodname="未知字段和缺少必填字段报解析错误并指出是哪一条" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="1540660399" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.059957" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1369" name="构筑物品缺少behavior_稀有度或标签时报错" fullname="Shards.Core.Tests.Data.ContentValidationTests.构筑物品缺少behavior_稀有度或标签时报错" methodname="构筑物品缺少behavior_稀有度或标签时报错" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="1978695813" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.058885" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1372" name="校验未通过时启动入口抛出列出全部问题的异常" fullname="Shards.Core.Tests.Data.ContentValidationTests.校验未通过时启动入口抛出列出全部问题的异常" methodname="校验未通过时启动入口抛出列出全部问题的异常" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="1972092874" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.055201" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1367" name="缺失本地化键报出明确错误" fullname="Shards.Core.Tests.Data.ContentValidationTests.缺失本地化键报出明确错误" methodname="缺失本地化键报出明确错误" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="1747044853" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.059123" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1373" name="行为注册表按标识创建行为并拒绝重复注册" fullname="Shards.Core.Tests.Data.ContentValidationTests.行为注册表按标识创建行为并拒绝重复注册" methodname="行为注册表按标识创建行为并拒绝重复注册" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="580760612" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:46Z" duration="0.000481" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1365" name="跨表的重复id同样报错" fullname="Shards.Core.Tests.Data.ContentValidationTests.跨表的重复id同样报错" methodname="跨表的重复id同样报错" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="661892809" result="Passed" start-time="2026-12-18 07:19:46Z" end-time="2026-12-18 07:19:47Z" duration="0.059112" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1364" name="重复id报出明确错误" fullname="Shards.Core.Tests.Data.ContentValidationTests.重复id报出明确错误" methodname="重复id报出明确错误" classname="Shards.Core.Tests.Data.ContentValidationTests" runstate="Runnable" seed="629110020" result="Passed" start-time="2026-12-18 07:19:47Z" end-time="2026-12-18 07:19:47Z" duration="0.067519" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
