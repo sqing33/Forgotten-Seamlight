@@ -1,0 +1,7 @@
+feat(readability): 三套色觉替代配色覆盖可读性色表（WP-21）
+
+- ReadabilityPalette 新增色觉方案 Protanopia/Deuteranopia/Tritanopia 三套色表与 EliteMarker/BossMarker/ExitMarker 三个语义角色；着色器数组容量 8→16 同步。
+- SetColorVision 接入 SettingsService 启动与设置变更；运行期直接取色改走 GetActive，避免缓存旧色。
+- 新增 WP21AccessibilityTests：三套方案覆盖六个语义类别、对比度/亮芯/可分性、切换与枚举名解析。
+
+模型：deepseek-v4.1-flash ｜ 工具：MiniMax Code

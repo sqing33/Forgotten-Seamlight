@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="40" result="Skipped:Ignored" total="40" passed="39" failed="0" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 07:26:47Z" end-time="2026-12-18 07:28:05Z" duration="77.8070305">
+  <test-suite type="TestSuite" id="2042" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="869" result="Skipped" label="Ignored" start-time="2026-12-18 07:26:47Z" end-time="2026-12-18 07:28:05Z" duration="77.807031" total="40" passed="39" failed="0" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <reason>
+      <message><![CDATA[One or more child tests were ignored]]></message>
+    </reason>
+    <test-suite type="SetUpFixture" id="2043" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="869" result="Skipped" label="Ignored" start-time="2026-12-18 07:26:47Z" end-time="2026-12-18 07:28:05Z" duration="77.796419" total="40" passed="39" failed="0" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="4560" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <reason>
+        <message><![CDATA[One or more child tests were ignored]]></message>
+      </reason>
+      <test-suite type="TestSuite" id="3079" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="869" result="Skipped" label="Ignored" start-time="2026-12-18 07:26:47Z" end-time="2026-12-18 07:28:05Z" duration="77.786998" total="40" passed="39" failed="0" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-suite type="TestSuite" id="3080" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="869" result="Skipped" label="Ignored" start-time="2026-12-18 07:26:47Z" end-time="2026-12-18 07:28:05Z" duration="77.785856" total="40" passed="39" failed="0" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <reason>
+            <message><![CDATA[One or more child tests were ignored]]></message>
+          </reason>
+          <test-suite type="TestFixture" id="2141" name="CombatFeedbackTests" fullname="Shards.Tests.CombatFeedbackTests" classname="Shards.Tests.CombatFeedbackTests" runstate="Runnable" testcasecount="4" result="Skipped" label="Ignored" start-time="2026-12-18 07:26:47Z" end-time="2026-12-18 07:26:53Z" duration="6.289767" total="4" passed="3" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="2145" name="HitEffect_AndHurtIndicator_AreVisibleInTheRenderedFrame" fullname="Shards.Tests.CombatFeedbackTests.HitEffect_AndHurtIndicator_AreVisibleInTheRenderedFrame" methodname="HitEffect_AndHurtIndicator_AreVisibleInTheRenderedFrame" classname="Shards.Tests.CombatFeedbackTests" runstate="Runnable" seed="886859786" result="Skipped" label="Ignored" start-time="2026-12-18 07:26:47Z" end-time="2026-12-18 07:26:49Z" duration="2.034355" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[这个测试要真的渲染,需要图形设备:pwsh tools/unity.ps1 playmode -Graphics]]></message>
+              </reason>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2144" name="HurtRim_FitsBothProjections_FadesAndIsRemovedWithPlayer" fullname="Shards.Tests.CombatFeedbackTests.HurtRim_FitsBothProjections_FadesAndIsRemovedWithPlayer" methodname="HurtRim_FitsBothProjections_FadesAndIsRemovedWithPlayer" classname="Shards.Tests.CombatFeedbackTests" runstate="Runnable" seed="2138186903" result="Passed" start-time="2026-12-18 07:26:49Z" end-time="2026-12-18 07:26:50Z" duration="1.491386" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2143" name="RepeatedDamage_ReusesOneVisibleBurst_AndDoesNotSuppressEvents" fullname="Shards.Tests.CombatFeedbackTests.RepeatedDamage_ReusesOneVisibleBurst_AndDoesNotSuppressEvents" methodname="RepeatedDamage_ReusesOneVisibleBurst_AndDoesNotSuppressEvents" classname="Shards.Tests.CombatFeedbackTests" runstate="Runnable" seed="772200140" result="Passed" start-time="2026-12-18 07:26:50Z" end-time="2026-12-18 07:26:52Z" duration="1.282920" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2142" name="ShakeStrengthZero_KeepsTheCameraStill_WhileEveryOtherFeedbackStillFires" fullname="Shards.Tests.CombatFeedbackTests.ShakeStrengthZero_KeepsTheCameraStill_WhileEveryOtherFeedbackStillFires" methodname="ShakeStrengthZero_KeepsTheCameraStill_WhileEveryOtherFeedbackStillFires" classname="Shards.Tests.CombatFeedbackTests" runstate="Runnable" seed="1888246716" result="Passed" start-time="2026-12-18 07:26:52Z" end-time="2026-12-18 07:26:53Z" duration="1.469550" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2479" name="LookSettingsTests" fullname="Shards.Tests.LookSettingsTests" classname="Shards.Tests.LookSettingsTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-18 07:26:53Z" end-time="2026-12-18 07:27:01Z" duration="8.000598" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2483" name="InvertY_FlipsVerticalLook_InFirstPersonAndOverTheShoulder" fullname="Shards.Tests.LookSettingsTests.InvertY_FlipsVerticalLook_InFirstPersonAndOverTheShoulder" methodname="InvertY_FlipsVerticalLook_InFirstPersonAndOverTheShoulder" classname="Shards.Tests.LookSettingsTests" runstate="Runnable" seed="1894581509" result="Passed" start-time="2026-12-18 07:26:53Z" end-time="2026-12-18 07:26:55Z" duration="1.320836" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2482" name="MouseSensitivity_HasNoEffect_InTopDown2D" fullname="Shards.Tests.LookSettingsTests.MouseSensitivity_HasNoEffect_InTopDown2D" methodname="MouseSensitivity_HasNoEffect_InTopDown2D" classname="Shards.Tests.LookSettingsTests" runstate="Runnable" seed="2133482463" result="Passed" start-time="2026-12-18 07:26:55Z" end-time="2026-12-18 07:26:56Z" duration="1.338024" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2481" name="MouseSensitivity_Raised_SameMouseMovementTurnsTheCameraFarther_InOverTheShoulder" fullname="Shards.Tests.LookSettingsTests.MouseSensitivity_Raised_SameMouseMovementTurnsTheCameraFarther_InOverTheShoulder" methodname="MouseSensitivity_Raised_SameMouseMovementTurnsTheCameraFarther_InOverTheShoulder" classname="Shards.Tests.LookSettingsTests" runstate="Runnable" seed="1055464783" result="Passed" start-time="2026-12-18 07:26:56Z" end-time="2026-12-18 07:26:57Z" duration="1.378007" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] OverTheShoulder:鼠标位移 200 像素,灵敏度 1 时转 24.00 度,灵敏度 2.5 时转 60.00 度。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2480" name="MouseSensitivity_Raised_SameMouseMovementTurnsTheViewFarther_InFirstPerson" fullname="Shards.Tests.LookSettingsTests.MouseSensitivity_Raised_SameMouseMovementTurnsTheViewFarther_InFirstPerson" methodname="MouseSensitivity_Raised_SameMouseMovementTurnsTheViewFarther_InFirstPerson" classname="Shards.Tests.LookSettingsTests" runstate="Runnable" seed="1853748154" result="Passed" start-time="2026-12-18 07:26:57Z" end-time="2026-12-18 07:26:59Z" duration="1.373069" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] FirstPerson:鼠标位移 200 像素,灵敏度 1 时转 24.00 度,灵敏度 2.5 时转 60.00 度。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2484" name="Pointer_LockedWithCrosshairInShoulderAndFirstPerson_AimCursorInTopDown2D_ReleasedInUi" fullname="Shards.Tests.LookSettingsTests.Pointer_LockedWithCrosshairInShoulderAndFirstPerson_AimCursorInTopDown2D_ReleasedInUi" methodname="Pointer_LockedWithCrosshairInShoulderAndFirstPerson_AimCursorInTopDown2D_ReleasedInUi" classname="Shards.Tests.LookSettingsTests" runstate="Runnable" seed="479601399" result="Passed" start-time="2026-12-18 07:26:59Z" end-time="2026-12-18 07:27:00Z" duration="1.293225" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2485" name="Settings_MouseSensitivityIsClampedToTheConfiguredRange_AndRaisesChanged" fullname="Shards.Tests.LookSettingsTests.Settings_MouseSensitivityIsClampedToTheConfiguredRange_AndRaisesChanged" methodname="Settings_MouseSensitivityIsClampedToTheConfiguredRange_AndRaisesChanged" classname="Shards.Tests.LookSettingsTests" runstate="Runnable" seed="1476425733" result="Passed" start-time="2026-12-18 07:27:00Z" end-time="2026-12-18 07:27:01Z" duration="1.294919" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2703" name="ReadingPreferencesTests" fullname="Shards.Tests.ReadingPreferencesTests" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.053656" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2715" name="BlockedTempPath_FailsSaveAndKeepsLastCompleteFile" fullname="Shards.Tests.ReadingPreferencesTests.BlockedTempPath_FailsSaveAndKeepsLastCompleteFile" methodname="BlockedTempPath_FailsSaveAndKeepsLastCompleteFile" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="380985947" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.013990" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2704" name="Changes_NotifyOncePerEffectiveChange_AndResetTogether" fullname="Shards.Tests.ReadingPreferencesTests.Changes_NotifyOncePerEffectiveChange_AndResetTogether" methodname="Changes_NotifyOncePerEffectiveChange_AndResetTogether" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="1878705190" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.000831" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2708" name="CorruptReadingFile_RecoversOnlyReadingDefaults" fullname="Shards.Tests.ReadingPreferencesTests.CorruptReadingFile_RecoversOnlyReadingDefaults" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.016653" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2706" name="CorruptReadingFile_RecoversOnlyReadingDefaults(&quot;{&quot;)" fullname="Shards.Tests.ReadingPreferencesTests.CorruptReadingFile_RecoversOnlyReadingDefaults(&quot;{&quot;)" methodname="CorruptReadingFile_RecoversOnlyReadingDefaults" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="248603657" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.009577" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2707" name="CorruptReadingFile_RecoversOnlyReadingDefaults(&quot;[]&quot;)" fullname="Shards.Tests.ReadingPreferencesTests.CorruptReadingFile_RecoversOnlyReadingDefaults(&quot;[]&quot;)" methodname="CorruptReadingFile_RecoversOnlyReadingDefaults" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="1839411101" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.006225" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2705" name="ExplicitLoad_RestoresBothOptions_AndLeavesLegacySettingsUntouched" fullname="Shards.Tests.ReadingPreferencesTests.ExplicitLoad_RestoresBothOptions_AndLeavesLegacySettingsUntouched" methodname="ExplicitLoad_RestoresBothOptions_AndLeavesLegacySettingsUntouched" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="1082560546" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.010567" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2714" name="FutureVersion_PreservesOriginals_EvenAfterChangesAndReset" fullname="Shards.Tests.ReadingPreferencesTests.FutureVersion_PreservesOriginals_EvenAfterChangesAndReset" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.008781" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="2710" name="FutureVersion_PreservesOriginals_EvenAfterChangesAndReset(&quot;3&quot;)" fullname="Shards.Tests.ReadingPreferencesTests.FutureVersion_PreservesOriginals_EvenAfterChangesAndReset(&quot;3&quot;)" methodname="FutureVersion_PreservesOriginals_EvenAfterChangesAndReset" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="30080053" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.001887" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2711" name="FutureVersion_PreservesOriginals_EvenAfterChangesAndReset(&quot;\&quot;3\&quot;&quot;)" fullname="Shards.Tests.ReadingPreferencesTests.FutureVersion_PreservesOriginals_EvenAfterChangesAndReset(&quot;\&quot;3\&quot;&quot;)" methodname="FutureVersion_PreservesOriginals_EvenAfterChangesAndReset" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="818136129" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.001331" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2712" name="FutureVersion_PreservesOriginals_EvenAfterChangesAndReset(&quot;null&quot;)" fullname="Shards.Tests.ReadingPreferencesTests.FutureVersion_PreservesOriginals_EvenAfterChangesAndReset(&quot;null&quot;)" methodname="FutureVersion_PreservesOriginals_EvenAfterChangesAndReset" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="1972103461" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.001311" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2713" name="FutureVersion_PreservesOriginals_EvenAfterChangesAndReset(&quot;999999999999999999999999&quot;)" fullname="Shards.Tests.ReadingPreferencesTests.FutureVersion_PreservesOriginals_EvenAfterChangesAndReset(&quot;999999999999999999999999&quot;)" methodname="FutureVersion_PreservesOriginals_EvenAfterChangesAndReset" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="929819827" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.003279" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2709" name="HugeInteger_DoesNotLoseOtherFields_InEitherFile" fullname="Shards.Tests.ReadingPreferencesTests.HugeInteger_DoesNotLoseOtherFields_InEitherFile" methodname="HugeInteger_DoesNotLoseOtherFields_InEitherFile" classname="Shards.Tests.ReadingPreferencesTests" runstate="Runnable" seed="832627729" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:01Z" duration="0.001675" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2799" name="SettingsTests" fullname="Shards.Tests.SettingsTests" classname="Shards.Tests.SettingsTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:28:05Z" duration="63.426396" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2806" name="ChangedSetting_IsSavedShortlyAfterwards_EvenWhileTheGameIsPaused" fullname="Shards.Tests.SettingsTests.ChangedSetting_IsSavedShortlyAfterwards_EvenWhileTheGameIsPaused" methodname="ChangedSetting_IsSavedShortlyAfterwards_EvenWhileTheGameIsPaused" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="739926853" result="Passed" start-time="2026-12-18 07:27:01Z" end-time="2026-12-18 07:27:04Z" duration="2.973264" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2807" name="DisplayModeChangedFromFullscreenToWindowed_SwitchesImmediately_AndIsStillWindowedAfterRestart" fullname="Shards.Tests.SettingsTests.DisplayModeChangedFromFullscreenToWindowed_SwitchesImmediately_AndIsStillWindowedAfterRestart" methodname="DisplayModeChangedFromFullscreenToWindowed_SwitchesImmediately_AndIsStillWindowedAfterRestart" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="161359468" result="Passed" start-time="2026-12-18 07:27:04Z" end-time="2026-12-18 07:27:08Z" duration="3.970805" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2801" name="EverySetting_SurvivesARestart" fullname="Shards.Tests.SettingsTests.EverySetting_SurvivesARestart" methodname="EverySetting_SurvivesARestart" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="2144327025" result="Passed" start-time="2026-12-18 07:27:08Z" end-time="2026-12-18 07:27:12Z" duration="4.074634" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2818" name="FailedDisplaySwitch_ShowsFallbackNotice_AndDoesNotEnterPreview" fullname="Shards.Tests.SettingsTests.FailedDisplaySwitch_ShowsFallbackNotice_AndDoesNotEnterPreview" methodname="FailedDisplaySwitch_ShowsFallbackNotice_AndDoesNotEnterPreview" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="886530125" result="Passed" start-time="2026-12-18 07:27:12Z" end-time="2026-12-18 07:27:15Z" duration="2.741115" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards][Settings] 显示模式切换失败: driver refused
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2819" name="FutureVersionSettingsFile_ShowsReadOnlyWarning_AndPreservesTheOriginalFile" fullname="Shards.Tests.SettingsTests.FutureVersionSettingsFile_ShowsReadOnlyWarning_AndPreservesTheOriginalFile" methodname="FutureVersionSettingsFile_ShowsReadOnlyWarning_AndPreservesTheOriginalFile" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="1083432002" result="Passed" start-time="2026-12-18 07:27:15Z" end-time="2026-12-18 07:27:18Z" duration="2.800766" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards][Settings] 设置文件 C:/Users/13952/AppData/Local/Temp/Shards/Shards\shards-settings-test-1ba293a7a11644b1be55ee5f99e442ac\settings.json 版本不兼容,保留原件,本次修改不会写盘。
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2817" name="LeavingSettingsDuringDisplayPreview_CancelsTrial_AndKeepsConfirmedMode" fullname="Shards.Tests.SettingsTests.LeavingSettingsDuringDisplayPreview_CancelsTrial_AndKeepsConfirmedMode" methodname="LeavingSettingsDuringDisplayPreview_CancelsTrial_AndKeepsConfirmedMode" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="1736915761" result="Passed" start-time="2026-12-18 07:27:18Z" end-time="2026-12-18 07:27:20Z" duration="2.648553" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2812" name="ReadingPreferencesScreen_ChangesScaleAndContrast_AndSavesOnClose" fullname="Shards.Tests.SettingsTests.ReadingPreferencesScreen_ChangesScaleAndContrast_AndSavesOnClose" methodname="ReadingPreferencesScreen_ChangesScaleAndContrast_AndSavesOnClose" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="1308335712" result="Passed" start-time="2026-12-18 07:27:20Z" end-time="2026-12-18 07:27:25Z" duration="4.201004" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards][Localization] 文本 settings.value.multiplier 需要参数 value,但调用时没有提供
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards][Localization] 文本 settings.value.multiplier 需要参数 value,但调用时没有提供
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2813" name="ReadingPreferencesScreen_Wp21AccessibilityOptions_ChangeImmediatelyAndPersist" fullname="Shards.Tests.SettingsTests.ReadingPreferencesScreen_Wp21AccessibilityOptions_ChangeImmediatelyAndPersist" methodname="ReadingPreferencesScreen_Wp21AccessibilityOptions_ChangeImmediatelyAndPersist" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="755514214" result="Passed" start-time="2026-12-18 07:27:25Z" end-time="2026-12-18 07:27:29Z" duration="4.062199" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards][Localization] 文本 settings.value.multiplier 需要参数 value,但调用时没有提供
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2805" name="Saving_WritesATempFileThenReplaces_LeavingOnlyACompleteSettingsFile" fullname="Shards.Tests.SettingsTests.Saving_WritesATempFileThenReplaces_LeavingOnlyACompleteSettingsFile" methodname="Saving_WritesATempFileThenReplaces_LeavingOnlyACompleteSettingsFile" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="456316112" result="Passed" start-time="2026-12-18 07:27:29Z" end-time="2026-12-18 07:27:32Z" duration="2.915908" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2816" name="SettingsAndReading_AreOperableWithGamepadDpadStickAndButtons" fullname="Shards.Tests.SettingsTests.SettingsAndReading_AreOperableWithGamepadDpadStickAndButtons" methodname="SettingsAndReading_AreOperableWithGamepadDpadStickAndButtons" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="2697791" result="Passed" start-time="2026-12-18 07:27:32Z" end-time="2026-12-18 07:27:34Z" duration="2.830764" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards][Localization] 文本 settings.value.multiplier 需要参数 value,但调用时没有提供
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2803" name="SettingsFileNotAnObject_GameStartsWithDefaultSettings" fullname="Shards.Tests.SettingsTests.SettingsFileNotAnObject_GameStartsWithDefaultSettings" methodname="SettingsFileNotAnObject_GameStartsWithDefaultSettings" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="688565555" result="Passed" start-time="2026-12-18 07:27:34Z" end-time="2026-12-18 07:27:37Z" duration="2.692471" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards][Settings] 设置文件 C:/Users/13952/AppData/Local/Temp/Shards/Shards\shards-settings-test-f4e445d373c141e6af83853302614903\settings.json 内容不是一个 JSON 对象。改用默认设置。
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2802" name="SettingsFileUnparsable_GameStartsWithDefaultSettings_AndReplacesTheBadFile" fullname="Shards.Tests.SettingsTests.SettingsFileUnparsable_GameStartsWithDefaultSettings_AndReplacesTheBadFile" methodname="SettingsFileUnparsable_GameStartsWithDefaultSettings_AndReplacesTheBadFile" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="904640780" result="Passed" start-time="2026-12-18 07:27:37Z" end-time="2026-12-18 07:27:41Z" duration="4.156666" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards][Settings] 设置文件 C:/Users/13952/AppData/Local/Temp/Shards/Shards\shards-settings-test-0cfdb0dbc3344718b4d5f67706c8a8b2\settings.json 不是合法的 JSON:Invalid character after parsing property name. Expected ':' but got: J. Path 'masterVolume', line 1, position 27.。改用默认设置。
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2804" name="SettingsFileWithMissingOrInvalidEntries_UsesDefaultsForThoseEntriesOnly" fullname="Shards.Tests.SettingsTests.SettingsFileWithMissingOrInvalidEntries_UsesDefaultsForThoseEntriesOnly" methodname="SettingsFileWithMissingOrInvalidEntries_UsesDefaultsForThoseEntriesOnly" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="133846837" result="Passed" start-time="2026-12-18 07:27:41Z" end-time="2026-12-18 07:27:44Z" duration="2.700377" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2814" name="SettingsScreen_ClosesOnEscape_AndSavesOnClose" fullname="Shards.Tests.SettingsTests.SettingsScreen_ClosesOnEscape_AndSavesOnClose" methodname="SettingsScreen_ClosesOnEscape_AndSavesOnClose" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="590600326" result="Passed" start-time="2026-12-18 07:27:44Z" end-time="2026-12-18 07:27:47Z" duration="2.771748" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2815" name="SettingsScreen_IsOperableWithKeyboard_WithVisibleFocusAndImmediateChanges" fullname="Shards.Tests.SettingsTests.SettingsScreen_IsOperableWithKeyboard_WithVisibleFocusAndImmediateChanges" methodname="SettingsScreen_IsOperableWithKeyboard_WithVisibleFocusAndImmediateChanges" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="109350701" result="Passed" start-time="2026-12-18 07:27:47Z" end-time="2026-12-18 07:27:50Z" duration="2.844248" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2810" name="SettingsScreen_IsOperableWithTheMouse_AndChangesApplyImmediately" fullname="Shards.Tests.SettingsTests.SettingsScreen_IsOperableWithTheMouse_AndChangesApplyImmediately" methodname="SettingsScreen_IsOperableWithTheMouse_AndChangesApplyImmediately" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="1856125807" result="Passed" start-time="2026-12-18 07:27:50Z" end-time="2026-12-18 07:27:52Z" duration="2.786717" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2811" name="SettingsScreen_OffersAllNineSettings_ShowsCurrentValues_AndAllTextIsLocalized" fullname="Shards.Tests.SettingsTests.SettingsScreen_OffersAllNineSettings_ShowsCurrentValues_AndAllTextIsLocalized" methodname="SettingsScreen_OffersAllNineSettings_ShowsCurrentValues_AndAllTextIsLocalized" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="1872189621" result="Passed" start-time="2026-12-18 07:27:52Z" end-time="2026-12-18 07:27:55Z" duration="2.753019" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2809" name="UnityDisplayDriver_AppliesVSyncToQualitySettings_AndMapsDisplayModes" fullname="Shards.Tests.SettingsTests.UnityDisplayDriver_AppliesVSyncToQualitySettings_AndMapsDisplayModes" methodname="UnityDisplayDriver_AppliesVSyncToQualitySettings_AndMapsDisplayModes" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="36086143" result="Passed" start-time="2026-12-18 07:27:55Z" end-time="2026-12-18 07:27:57Z" duration="1.460600" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2800" name="VolumeAndMouseSensitivityAdjusted_ThenGameRestarted_BothKeepTheAdjustedValues" fullname="Shards.Tests.SettingsTests.VolumeAndMouseSensitivityAdjusted_ThenGameRestarted_BothKeepTheAdjustedValues" methodname="VolumeAndMouseSensitivityAdjusted_ThenGameRestarted_BothKeepTheAdjustedValues" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="970505455" result="Passed" start-time="2026-12-18 07:27:57Z" end-time="2026-12-18 07:28:01Z" duration="3.894352" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2808" name="VSyncToggled_IsAppliedImmediately_AndKeptAfterRestart" fullname="Shards.Tests.SettingsTests.VSyncToggled_IsAppliedImmediately_AndKeptAfterRestart" methodname="VSyncToggled_IsAppliedImmediately_AndKeptAfterRestart" classname="Shards.Tests.SettingsTests" runstate="Runnable" seed="1878221765" result="Passed" start-time="2026-12-18 07:28:01Z" end-time="2026-12-18 07:28:05Z" duration="4.143590" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
