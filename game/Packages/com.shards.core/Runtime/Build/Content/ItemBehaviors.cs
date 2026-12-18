@@ -976,6 +976,7 @@ namespace Shards.Core.Build
             BoonAndSkillBehaviors.Register(registry);
             ModExpansionBehaviors.Register(registry);
             BoonExpansionBehaviors.Register(registry);
+            SkillExpansionBehaviors.Register(registry);
         }
     }
 }

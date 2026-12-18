@@ -35,7 +35,7 @@ namespace Shards.Core.Tests.Difficulty
             source.Set(BuildConfig.FileName, real.ReadText(BuildConfig.FileName));
             source.Set(RunConfig.FileName, real.ReadText(RunConfig.FileName));
             source.Set("localization/zh-Hans.json", real.ReadText("localization/zh-Hans.json"));
-            foreach (string appendix in new[] { "localization/meta.zh-Hans.json", "localization/wp07.zh-Hans.json", "localization/wp11.zh-Hans.json", "localization/wp09a.zh-Hans.json", "localization/wp09b.zh-Hans.json", "localization/wp09c.zh-Hans.json" })
+            foreach (string appendix in new[] { "localization/meta.zh-Hans.json", "localization/wp07.zh-Hans.json", "localization/wp11.zh-Hans.json", "localization/wp09a.zh-Hans.json", "localization/wp09b.zh-Hans.json", "localization/wp09c.zh-Hans.json", "localization/wp09d.zh-Hans.json" })
             {
                 if (real.Exists(appendix))
                 {

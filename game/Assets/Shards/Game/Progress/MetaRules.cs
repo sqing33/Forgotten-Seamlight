@@ -69,6 +69,10 @@ namespace Shards.Game.Progress
             { "unlock.boon.weapon_skill_reset", 60 },
             { "unlock.boon.status_potency", 60 },
             { "unlock.skill.ward", 50 },
+            { "unlock.skill.flame_wave", 40 },
+            { "unlock.skill.frost_nova", 50 },
+            { "unlock.skill.arcane_orb", 60 },
+            { "unlock.skill.thunderbolt", 70 },
             { "unlock.character.cloak-woman", 80 },
             { UkiyoUnlockId, 0 },
         };
