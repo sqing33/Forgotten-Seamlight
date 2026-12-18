@@ -1,0 +1,7 @@
+feat(feedback): 补技能震动与闪烁/后处理强度、按住切换（WP-21）
+
+- WeaponCombatFeedback：订阅 WeaponSkillUsedEvent / WeaponSpecialChargeReleasedEvent 补上技能镜头震动；闪烁强度与画面后处理强度分别缩放受击边缘闪与命中碎芒的透明度。
+- PlayerWeapons：按住类操作改为切换开启后，普攻连射与专属动作（格挡/瞄准/蓄力）按一下切换、再按结束，默认仍为按住。
+- 默认值保持原行为，不影响既有测试路径。
+
+模型：deepseek-v4.1-flash ｜ 工具：MiniMax Code

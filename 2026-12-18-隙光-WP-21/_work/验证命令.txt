@@ -1,0 +1,5 @@
+验证命令（WP-21）
+1) pwsh -NoProfile -File tools/unity.ps1 compile
+2) pwsh -NoProfile -File tools/unity.ps1 editmode -Assembly Shards.Editor.Tests -TestFilter 'SettingsMigrationTests|WP21AccessibilityTests|UiFoundationScanTests|RenderingAssetsTests'
+3) pwsh -NoProfile -File tools/unity.ps1 playmode -TestFilter 'SettingsTests|ReadingPreferencesTests|CombatFeedbackTests'
+4) pwsh -NoProfile -File tools/unity.ps1 playmode -TestFilter 'WeaponRuntimeTests'

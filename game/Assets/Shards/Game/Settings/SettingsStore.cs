@@ -34,7 +34,9 @@ namespace Shards.Game.Settings
     public sealed class SettingsStore
     {
         public const string FileName = "settings.json";
-        public const int FormatVersion = 1;
+
+        /// <summary>当前设置格式版本。版本 1 是九项设置;版本 2(WP-21)加入色觉、闪烁、后处理与按住切换四项。</summary>
+        public const int FormatVersion = 2;
 
         private const string TempSuffix = ".tmp";
         private const string LegacyMarker = ".legacy.";
@@ -223,6 +225,10 @@ namespace Shards.Game.Settings
                 ["invertY"] = data.InvertY,
                 ["displayMode"] = DisplayModeName(data.DisplayMode),
                 ["vsync"] = data.VSync,
+                ["flashStrength"] = Round(data.FlashStrength),
+                ["postProcessStrength"] = Round(data.PostProcessStrength),
+                ["colorVision"] = ColorVisionName(data.ColorVision),
+                ["holdToToggle"] = data.HoldToToggle,
             };
         }
 
@@ -237,11 +243,20 @@ namespace Shards.Game.Settings
             ReadFloat(root, "mouseSensitivity", ref data.MouseSensitivity);
             ReadBool(root, "invertY", ref data.InvertY);
             ReadBool(root, "vsync", ref data.VSync);
+            ReadFloat(root, "flashStrength", ref data.FlashStrength);
+            ReadFloat(root, "postProcessStrength", ref data.PostProcessStrength);
+            ReadBool(root, "holdToToggle", ref data.HoldToToggle);
 
             var mode = root["displayMode"];
             if (mode != null && mode.Type == JTokenType.String && TryParseDisplayMode((string)mode, out var parsed))
             {
                 data.DisplayMode = parsed;
+            }
+
+            var colorVision = root["colorVision"];
+            if (colorVision != null && colorVision.Type == JTokenType.String && TryParseColorVision((string)colorVision, out var vision))
+            {
+                data.ColorVision = vision;
             }
 
             return data;
@@ -298,6 +313,43 @@ namespace Shards.Game.Settings
                     return true;
                 case "windowed":
                     mode = DisplayMode.Windowed;
+                    return true;
+                default:
+                    mode = default;
+                    return false;
+            }
+        }
+
+        public static string ColorVisionName(ColorVisionMode mode)
+        {
+            switch (mode)
+            {
+                case ColorVisionMode.Protanopia:
+                    return "protanopia";
+                case ColorVisionMode.Deuteranopia:
+                    return "deuteranopia";
+                case ColorVisionMode.Tritanopia:
+                    return "tritanopia";
+                default:
+                    return "off";
+            }
+        }
+
+        public static bool TryParseColorVision(string name, out ColorVisionMode mode)
+        {
+            switch ((name ?? string.Empty).Trim().ToLower(CultureInfo.InvariantCulture))
+            {
+                case "off":
+                    mode = ColorVisionMode.Off;
+                    return true;
+                case "protanopia":
+                    mode = ColorVisionMode.Protanopia;
+                    return true;
+                case "deuteranopia":
+                    mode = ColorVisionMode.Deuteranopia;
+                    return true;
+                case "tritanopia":
+                    mode = ColorVisionMode.Tritanopia;
                     return true;
                 default:
                     mode = default;

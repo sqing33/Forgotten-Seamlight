@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Shards.Core.Combat;
 using Shards.Core.Events;
+using Shards.Core.Weapons;
 using Shards.Game.Boot;
 using Shards.Game.Combat;
 using Shards.Game.Player;
@@ -49,6 +50,7 @@ namespace Shards.Game.Weapons
         private const float KillShakeSeconds = 0.18f;
         private const float HurtFlashSeconds = 0.3f;
         private const float EffectSeconds = 0.16f;
+        private const float WeaponSkillShakeSeconds = 0.16f;
 
         private const int MaxBursts = 8;
 
@@ -126,6 +128,8 @@ namespace Shards.Game.Weapons
             _world = world ? world : throw new ArgumentNullException(nameof(world));
             _camera = Camera.main;
             _subscriptions = new EffectScope(this, world.Bus);
+            _subscriptions.Subscribe<WeaponSkillUsedEvent>(OnWeaponSkillUsed);
+            _subscriptions.Subscribe<WeaponSpecialChargeReleasedEvent>(OnSpecialChargeReleased);
             world.HitResolved += OnHitResolved;
             _character.Combat.Damaged += OnPlayerDamaged;
         }
@@ -210,6 +214,28 @@ namespace Shards.Game.Weapons
             StartShake(HurtShakeSeconds, 1.7f);
         }
 
+        /// <summary>WP-21:武器技能也带一次镜头震动,和命中、受击的震动一样受镜头震动强度设置约束。</summary>
+        private void OnWeaponSkillUsed(WeaponSkillUsedEvent evt)
+        {
+            if (evt == null || evt.Weapon == null || !ReferenceEquals(evt.Weapon.Build, _world.Build))
+            {
+                return;
+            }
+
+            StartShake(WeaponSkillShakeSeconds, 1.1f);
+        }
+
+        /// <summary>WP-21:蓄力型专属动作(棍棒/法杖)松开时同样有镜头震动,蓄力越满越强。</summary>
+        private void OnSpecialChargeReleased(WeaponSpecialChargeReleasedEvent evt)
+        {
+            if (evt == null || evt.Weapon == null || !ReferenceEquals(evt.Weapon.Build, _world.Build))
+            {
+                return;
+            }
+
+            StartShake(WeaponSkillShakeSeconds, 0.8f + 0.5f * evt.ChargeFraction);
+        }
+
         private void RequestHitStop(float seconds)
         {
             var time = TimeControl;
@@ -239,15 +265,22 @@ namespace Shards.Game.Weapons
             _shakeAmplitude = ShakeBaseAmplitude * amplitudeScale;
         }
 
-        private static float CurrentShakeStrength
+        private static GameSettings CurrentSettings
         {
             get
             {
                 var bootstrap = FindAnyObjectByType<GameBootstrap>();
-                GameSettings settings = bootstrap != null ? bootstrap.Settings : null;
-                return settings != null ? settings.CameraShakeStrength : 1f;
+                return bootstrap != null ? bootstrap.Settings : null;
             }
         }
+
+        private static float CurrentShakeStrength => CurrentSettings != null ? CurrentSettings.CameraShakeStrength : 1f;
+
+        /// <summary>WP-21:闪烁强度(0 到 1)缩放屏幕边缘受击闪光等闪烁表现。</summary>
+        private static float CurrentFlashStrength => CurrentSettings != null ? CurrentSettings.FlashStrength : 1f;
+
+        /// <summary>WP-21:画面后处理强度(0 到 1)缩放命中碎芒等屏幕空间表现。</summary>
+        private static float CurrentPostProcessStrength => CurrentSettings != null ? CurrentSettings.PostProcessStrength : 1f;
 
         private void LateUpdate()
         {
@@ -420,7 +453,7 @@ namespace Shards.Game.Weapons
             var radius = Mathf.Min(effect.Killed ? 0.48f : 0.35f, height * (effect.Killed ? 0.065f : 0.046f));
             spark.localScale = Vector3.one * (radius * Mathf.Lerp(0.74f, 1f, t * 2f));
             var color = effect.Killed ? CombatVisualKit.KillColor : CombatVisualKit.HitColor;
-            color.a = 1f - Mathf.SmoothStep(0f, 1f, (t - 0.45f) / 0.55f);
+            color.a = (1f - Mathf.SmoothStep(0f, 1f, (t - 0.45f) / 0.55f)) * CurrentPostProcessStrength;
             Tint(effect.Renderer, color);
         }
 
@@ -444,7 +477,7 @@ namespace Shards.Game.Weapons
             _hurtRoot.localPosition = Vector3.forward * distance;
             _hurtRoot.localScale = new Vector3(height * _camera.aspect, height, 1f);
             var color = CombatVisualKit.HurtColor;
-            color.a = 0.74f * Mathf.SmoothStep(0f, 1f, _hurtRemaining / HurtFlashSeconds);
+            color.a = 0.74f * Mathf.SmoothStep(0f, 1f, _hurtRemaining / HurtFlashSeconds) * CurrentFlashStrength;
             Tint(HurtRenderer, color);
             _hurtRoot.gameObject.SetActive(true);
         }

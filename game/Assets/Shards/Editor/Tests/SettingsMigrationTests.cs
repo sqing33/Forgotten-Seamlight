@@ -71,6 +71,7 @@ namespace Shards.Editor.Tests
             {
                 "version", "masterVolume", "musicVolume", "sfxVolume", "cameraShake", "damageNumbers",
                 "mouseSensitivity", "invertY", "displayMode", "vsync",
+                "flashStrength", "postProcessStrength", "colorVision", "holdToToggle",
             }), "迁移后写出完整的当前版本设置。");
 
             var archive = SettingsFile + ".legacy." + Digest(original);
@@ -182,6 +183,53 @@ namespace Shards.Editor.Tests
 
             var archive = readingFile + ".legacy." + Digest(original);
             Assert.That(File.Exists(archive), Is.True);
+            CollectionAssert.AreEqual(original, File.ReadAllBytes(archive));
+        }
+
+        [Test]
+        public void Version1Settings_MigrateToVersion2_KeepingEveryOldValue()
+        {
+            const string v1 = "{\"version\":1,\"masterVolume\":0.35,\"musicVolume\":0.6,\"sfxVolume\":0.45,\"cameraShake\":0.3,\"damageNumbers\":false,\"mouseSensitivity\":1.75,\"invertY\":true,\"displayMode\":\"windowed\",\"vsync\":false}";
+            File.WriteAllBytes(SettingsFile, Bytes(v1));
+            var original = File.ReadAllBytes(SettingsFile);
+            var config = new SettingsConfig();
+            var settings = new GameSettings(config);
+            var store = new SettingsStore(SettingsFile);
+
+            Assert.That(store.Load(settings), Is.EqualTo(SettingsLoadStatus.Loaded), "版本 1 的旧设置照常读取，不拒载。");
+            Assert.That(settings.MasterVolume, Is.EqualTo(0.35f).Within(1e-4f));
+            Assert.That(settings.MusicVolume, Is.EqualTo(0.6f).Within(1e-4f));
+            Assert.That(settings.SfxVolume, Is.EqualTo(0.45f).Within(1e-4f));
+            Assert.That(settings.CameraShakeStrength, Is.EqualTo(0.3f).Within(1e-4f));
+            Assert.That(settings.DamageNumbersEnabled, Is.False);
+            Assert.That(settings.MouseSensitivity, Is.EqualTo(1.75f).Within(1e-4f));
+            Assert.That(settings.InvertY, Is.True);
+            Assert.That(settings.DisplayMode, Is.EqualTo(DisplayMode.Windowed));
+            Assert.That(settings.VSync, Is.False);
+            Assert.That(settings.ColorVision, Is.EqualTo(ColorVisionMode.Off), "新增的色觉项旧档没有，按默认关闭。");
+            Assert.That(settings.FlashStrength, Is.EqualTo(config.FlashStrengthDefault));
+            Assert.That(settings.PostProcessStrength, Is.EqualTo(config.PostProcessStrengthDefault));
+            Assert.That(settings.HoldToToggle, Is.False);
+            CollectionAssert.AreEqual(original, File.ReadAllBytes(SettingsFile), "首次读取旧设置不得改写原件。");
+
+            settings.HoldToToggle = true;
+            Assert.That(store.Save(settings), Is.True, "保存时迁移到版本 2。");
+            var written = JObject.Parse(File.ReadAllText(SettingsFile, Utf8));
+            Assert.That((int)written["version"], Is.EqualTo(SettingsStore.FormatVersion));
+            Assert.That((float)written["masterVolume"], Is.EqualTo(0.35f).Within(1e-4f));
+            Assert.That((float)written["musicVolume"], Is.EqualTo(0.6f).Within(1e-4f));
+            Assert.That((float)written["sfxVolume"], Is.EqualTo(0.45f).Within(1e-4f));
+            Assert.That((float)written["cameraShake"], Is.EqualTo(0.3f).Within(1e-4f));
+            Assert.That((bool)written["damageNumbers"], Is.False);
+            Assert.That((float)written["mouseSensitivity"], Is.EqualTo(1.75f).Within(1e-4f));
+            Assert.That((bool)written["invertY"], Is.True);
+            Assert.That((string)written["displayMode"], Is.EqualTo("windowed"));
+            Assert.That((bool)written["vsync"], Is.False);
+            Assert.That((string)written["colorVision"], Is.EqualTo("off"));
+            Assert.That((bool)written["holdToToggle"], Is.True);
+
+            var archive = SettingsFile + ".legacy." + Digest(original);
+            Assert.That(File.Exists(archive), Is.True, "迁移前的版本 1 原始字节按内容寻址归档。");
             CollectionAssert.AreEqual(original, File.ReadAllBytes(archive));
         }
     }

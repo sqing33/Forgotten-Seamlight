@@ -13,7 +13,7 @@
 | 文件 | 位置 | 版本字段 | 当前支持 | 更高版本的处理 |
 |---|---|---|---|---|
 | `progress.json` | 用户数据目录 | 外层信封 `storageVersion`；内层业务 `schema`（旧档为顶层 `version`） | 外层 `storageVersion=2`；业务 `schema=2`（WP-03 局外资产）；旧业务形态 `version=1`（无信封）与 `schema=1`（旧信封）均可读并迁移 | 读为 `Incompatible`，只提示兼容限制，不改写、不归档、不建空档 |
-| `settings.json` | 用户数据目录 | 顶层 `version` | `1`；缺版本或缺失项按默认值读取 | 读为 `UnsupportedVersion`（只读保留原件，本次改动不写盘） |
+| `settings.json` | 用户数据目录 | 顶层 `version` | `2`（WP-21 起加色觉/闪烁/后处理/按住切换四项；`1` 旧档可读并迁移）；缺版本或缺失项按默认值读取 | 读为 `UnsupportedVersion`（只读保留原件，本次改动不写盘） |
 | `reading.json` | 用户数据目录 | 顶层 `version` | `1` | 与设置同一套 `SettingsStore` 版本保护 |
 | 备份与归档 | 与主文件同目录 | 进度：`.bak`、`.v1.`、`.damaged.`、`.incompatible.`；设置/阅读偏好/键位：`.legacy.`、`.damaged.` | 内容寻址保留，不自动清理 | 未知版本只归档为不可恢复原件（设置未来版本不归档） |
 
@@ -97,7 +97,7 @@
 
 ### 2.1 设置文件
 
-- 设置与阅读偏好各自带 `version:1`，共用 `SettingsStore` 的“先写 `.tmp` 再 `File.Replace`”写入方式。
+- 设置带 `version:2`（WP-21 起；旧 `version:1` 可读并迁移），阅读偏好仍带 `version:1`，共用 `SettingsStore` 的“先写 `.tmp` 再 `File.Replace`”写入方式。WP-21 新增四项：`colorVision`（off/protanopia/deuteranopia/tritanopia）、`flashStrength`、`postProcessStrength`、`holdToToggle`；旧设置缺这四项时按默认值（off／1／1／false）读取。
 - 缺失或类型不对的设置项按默认值读取，其余项照常生效；内存范围由 `GameSettings.Apply` 收束，不因个别坏项丢弃整份设置。
 - 损坏（非 JSON、非对象）时恢复默认设置并按既有设计 D20 用默认设置重置坏文件（仅重置设置，不触碰进度文件）；重置前先按内容哈希把损坏原件归档为 `<文件名>.damaged.<hash>`，原件字节不会直接丢失。
 - 旧版本设置（缺失 `version` 或 `version` 小于当前支持版本）照常读取已知项、缺项用默认值；首次读取不改写文件。保存升级到当前 `version` 前，先把旧版原始字节归档为 `<文件名>.legacy.<hash>`，再以当前版本写出完整字段。该规则对 `settings.json`、`reading.json` 与键位文件共用，均在 `SettingsStore` 内完成。
@@ -141,7 +141,7 @@
 { "version": 1, "masterVolume": 0.25, "musicVolume": 0.5 }
 ```
 
-预期：`masterVolume=0.25`、`musicVolume=0.5` 生效，其余设置按默认值；首次读取不改写该文件。缺 `version` 或 `version:0` 的旧版本设置在保存迁移前会把原始字节归档为 `settings.json.legacy.<hash>`，随后写出完整的 `version:1` 设置。
+预期：`masterVolume=0.25`、`musicVolume=0.5` 生效，其余设置按默认值；首次读取不改写该文件。缺 `version` 或 `version:0` 的旧版本设置在保存迁移前会把原始字节归档为 `settings.json.legacy.<hash>`，随后写出完整的 `version:2` 设置（WP-21 前的 `version:1` 设置同样升级到 `version:2` 并保留原有九项的值）。
 
 ### 4.4 未来版本进度
 

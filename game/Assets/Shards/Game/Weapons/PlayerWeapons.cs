@@ -5,8 +5,10 @@ using Shards.Core.Combat;
 using Shards.Core.Data;
 using Shards.Core.Events;
 using Shards.Core.Weapons;
+using Shards.Game.Boot;
 using Shards.Game.Combat;
 using Shards.Game.Player;
+using Shards.Game.Settings;
 using UnityEngine;
 
 namespace Shards.Game.Weapons
@@ -36,6 +38,8 @@ namespace Shards.Game.Weapons
         private ForcedMove _lunge;
         private bool _activeEntered;
         private bool _specialHeld;
+        private bool _primaryToggleHeld;
+        private GameSettings _settings;
         private MeleeWeaponPresenter _presenter;
         private WeaponCombatFeedback _feedback;
 
@@ -100,6 +104,7 @@ namespace Shards.Game.Weapons
         {
             _character = character ? character : throw new ArgumentNullException(nameof(character));
             _world = world ? world : throw new ArgumentNullException(nameof(world));
+            _settings = FindAnyObjectByType<GameBootstrap>()?.Settings;
             Build = world.Build ?? throw new InvalidOperationException("玩家的武器与构筑还没有建立。");
             _subscriptions = new EffectScope(this, world.Bus);
             _subscriptions.Subscribe<AttackStartedEvent>(OnAttackStarted);
@@ -188,18 +193,29 @@ namespace Shards.Game.Weapons
                 Inventory.TryReload();
             }
 
+            var holdToToggle = _settings != null && _settings.HoldToToggle;
             if (input.PrimaryAttack.WasPressedThisFrame())
             {
-                PressPrimary();
+                if (holdToToggle && _primaryToggleHeld)
+                {
+                    _primaryToggleHeld = false;
+                }
+                else
+                {
+                    PressPrimary();
+                    if (holdToToggle) _primaryToggleHeld = true;
+                }
             }
 
-            SetPrimaryHeld(input.PrimaryAttack.IsPressed());
+            if (!holdToToggle) _primaryToggleHeld = false;
+            SetPrimaryHeld(holdToToggle ? _primaryToggleHeld : input.PrimaryAttack.IsPressed());
 
             if (input.WeaponAction.WasPressedThisFrame())
             {
-                BeginSpecial();
+                if (holdToToggle && _specialHeld) EndSpecial();
+                else BeginSpecial();
             }
-            else if (_specialHeld && !input.WeaponAction.IsPressed())
+            else if (!holdToToggle && _specialHeld && !input.WeaponAction.IsPressed())
             {
                 EndSpecial();
             }
@@ -274,6 +290,7 @@ namespace Shards.Game.Weapons
             if (Build != null)
             {
                 Inventory.TriggerHeld = false;
+                _primaryToggleHeld = false;
                 EndSpecial();
             }
         }

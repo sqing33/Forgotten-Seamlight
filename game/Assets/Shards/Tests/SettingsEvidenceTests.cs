@@ -109,6 +109,12 @@ namespace Shards.Tests
             var entries = new Dictionary<string, string>();
             foreach (var property in JObject.Parse(File.ReadAllText(tablePath)).Properties())
                 entries[property.Name] = (string)property.Value;
+            var wp21Appendix = Path.Combine(Application.streamingAssetsPath, "Data", "localization", "wp21.zh-Hans.json");
+            if (File.Exists(wp21Appendix))
+            {
+                foreach (var property in JObject.Parse(File.ReadAllText(wp21Appendix)).Properties())
+                    entries[property.Name] = (string)property.Value;
+            }
             _game.Ui.Text.Localizer.SetLanguage(new LocalizationTable(LocalizationTable.SimplifiedChinese, entries));
             _game.Ui.Text.Refresh();
         }

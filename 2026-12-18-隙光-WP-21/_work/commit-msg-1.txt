@@ -1,0 +1,7 @@
+feat(settings): 设置存档升到 v2 并新增四项无障碍设置（WP-21）
+
+- GameSettings 新增色觉辅助（ColorVisionMode 三套替代）、闪烁强度、画面后处理强度、按住类操作改为切换。
+- SettingsStore.FormatVersion 1 -> 2：旧 version 1 设置照常读、首存前归档 .legacy.<hash> 并写出完整 v2，不丢旧值；补 Version1ToVersion2 迁移用例并更新字段清单断言。
+- docs/save-migration.md 同步 settings 版本与新增项。
+
+模型：deepseek-v4.1-flash ｜ 工具：MiniMax Code

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Shards.Game.Settings;
 using UnityEngine;
 
 namespace Shards.Game.Rendering.Readability
@@ -27,6 +28,15 @@ namespace Shards.Game.Rendering.Readability
 
         /// <summary>拾取物高亮(金)。</summary>
         Pickup = 5,
+
+        /// <summary>精英标记(WP-21 色觉覆盖):精英敌人的辨识色。</summary>
+        EliteMarker = 6,
+
+        /// <summary>首领标记(WP-21 色觉覆盖):首领的辨识色。</summary>
+        BossMarker = 7,
+
+        /// <summary>出口标记(WP-21 色觉覆盖):出口门的辨识色。</summary>
+        ExitMarker = 8,
     }
 
     /// <summary>一个角色的三种颜色(sRGB)。</summary>
@@ -57,7 +67,7 @@ namespace Shards.Game.Rendering.Readability
     public static class ReadabilityPalette
     {
         /// <summary>着色器里全局数组的长度(ShardsReadability.hlsl 的 SHARDS_READABILITY_ROLE_CAPACITY)。</summary>
-        public const int Capacity = 8;
+        public const int Capacity = 16;
 
         private static readonly int FillArrayId = Shader.PropertyToID("_ShardsReadabilityFill");
         private static readonly int EdgeArrayId = Shader.PropertyToID("_ShardsReadabilityEdge");
@@ -65,7 +75,7 @@ namespace Shards.Game.Rendering.Readability
 
         private static readonly ReadabilityRole[] AllRoles = (ReadabilityRole[])Enum.GetValues(typeof(ReadabilityRole));
 
-        // 下标 = (int)ReadabilityRole。敌方:红、橙色系;己方:白、蓝色系;拾取物:金。
+        // 默认配色(色觉辅助关闭):敌方红橙、己方白蓝、拾取金;精英/首领/出口是 WP-21 新增的语义色。
         private static readonly ReadabilityColors[] Table =
         {
             new ReadabilityColors(Hex("E5261F"), Hex("2B0507"), Hex("FFE3C4")), // HostileDanger
@@ -74,11 +84,82 @@ namespace Shards.Game.Rendering.Readability
             new ReadabilityColors(Hex("8FD3FF"), Hex("0E2A5C"), Hex("FFFFFF")), // FriendlyAttack
             new ReadabilityColors(Hex("3FA9FF"), Hex("0B2350"), Hex("FFFFFF")), // FriendlyProjectile
             new ReadabilityColors(Hex("FFD23F"), Hex("4A3205"), Hex("FFF8DC")), // Pickup
+            new ReadabilityColors(Hex("C77DFF"), Hex("2A0A3A"), Hex("F7E9FF")), // EliteMarker
+            new ReadabilityColors(Hex("FF3FA4"), Hex("3A0620"), Hex("FFE6F2")), // BossMarker
+            new ReadabilityColors(Hex("33E0C8"), Hex("053A32"), Hex("E8FFF9")), // ExitMarker
+        };
+
+        // 色觉替代 3 套(WP-21):每个角色的替换颜色。形状语言不变,只换颜色。
+        private static readonly ReadabilityColors[] ProtanopiaTable =
+        {
+            new ReadabilityColors(Hex("FFE100"), Hex("332C00"), Hex("FFF9CC")), // HostileDanger
+            new ReadabilityColors(Hex("FFB000"), Hex("332000"), Hex("FFF1CC")), // HostileWarning
+            new ReadabilityColors(Hex("FF7F00"), Hex("331800"), Hex("FFE8CC")), // HostileProjectile
+            new ReadabilityColors(Hex("4FC3F7"), Hex("0A2A3C"), Hex("FFFFFF")), // FriendlyAttack
+            new ReadabilityColors(Hex("1E88E5"), Hex("071F36"), Hex("FFFFFF")), // FriendlyProjectile
+            new ReadabilityColors(Hex("F06292"), Hex("3A0E1E"), Hex("FFE6EE")), // Pickup
+            new ReadabilityColors(Hex("B388FF"), Hex("1F1240"), Hex("F0E8FF")), // EliteMarker
+            new ReadabilityColors(Hex("D500F9"), Hex("32003A"), Hex("FFE6FF")), // BossMarker
+            new ReadabilityColors(Hex("00C8D7"), Hex("063A3E"), Hex("E6FCFF")), // ExitMarker
+        };
+
+        private static readonly ReadabilityColors[] DeuteranopiaTable =
+        {
+            new ReadabilityColors(Hex("FFD000"), Hex("332800"), Hex("FFF8D0")), // HostileDanger
+            new ReadabilityColors(Hex("FFA000"), Hex("332000"), Hex("FFF0CC")), // HostileWarning
+            new ReadabilityColors(Hex("E85D04"), Hex("331400"), Hex("FFE8CC")), // HostileProjectile
+            new ReadabilityColors(Hex("00A6FF"), Hex("062A40"), Hex("FFFFFF")), // FriendlyAttack
+            new ReadabilityColors(Hex("0077CC"), Hex("031F33"), Hex("FFFFFF")), // FriendlyProjectile
+            new ReadabilityColors(Hex("E85D9E"), Hex("3A0E22"), Hex("FFE6F0")), // Pickup
+            new ReadabilityColors(Hex("8E7CFF"), Hex("1E1840"), Hex("F0ECFF")), // EliteMarker
+            new ReadabilityColors(Hex("FF3D7F"), Hex("3A0A1C"), Hex("FFE6EF")), // BossMarker
+            new ReadabilityColors(Hex("24D6B0"), Hex("06382D"), Hex("E6FFF8")), // ExitMarker
+        };
+
+        private static readonly ReadabilityColors[] TritanopiaTable =
+        {
+            new ReadabilityColors(Hex("E3242B"), Hex("3A0507"), Hex("FFE3E3")), // HostileDanger
+            new ReadabilityColors(Hex("FF6B35"), Hex("3A1405"), Hex("FFE9DC")), // HostileWarning
+            new ReadabilityColors(Hex("C0392B"), Hex("3A0A07"), Hex("FFE4E0")), // HostileProjectile
+            new ReadabilityColors(Hex("00C2A8"), Hex("063A32"), Hex("E6FFF8")), // FriendlyAttack
+            new ReadabilityColors(Hex("00A796"), Hex("062F29"), Hex("E6FFF8")), // FriendlyProjectile
+            new ReadabilityColors(Hex("F6A6FF"), Hex("3A1A3E"), Hex("FFE6FF")), // Pickup
+            new ReadabilityColors(Hex("FF8C42"), Hex("3A1C00"), Hex("FFE9D6")), // EliteMarker
+            new ReadabilityColors(Hex("FF4D6A"), Hex("3A0812"), Hex("FFE6EA")), // BossMarker
+            new ReadabilityColors(Hex("00E5FF"), Hex("06353A"), Hex("E6FCFF")), // ExitMarker
         };
 
         public static IReadOnlyList<ReadabilityRole> Roles => AllRoles;
 
+        /// <summary>当前生效的色觉辅助方案;默认关闭(默认配色)。</summary>
+        public static ColorVisionMode ActiveMode { get; private set; } = ColorVisionMode.Off;
+
+        /// <summary>默认配色(色觉辅助关闭时)的角色颜色。</summary>
         public static ReadabilityColors Get(ReadabilityRole role) => Table[(int)role];
+
+        /// <summary>指定色觉方案下的角色颜色(色觉对照与测试用)。</summary>
+        public static ReadabilityColors Get(ReadabilityRole role, ColorVisionMode mode) => TableFor(mode)[(int)role];
+
+        /// <summary>当前生效色觉方案下这个角色的颜色:运行期直接取色的地方用这个。</summary>
+        public static ReadabilityColors GetActive(ReadabilityRole role) => TableFor(ActiveMode)[(int)role];
+
+        public static ReadabilityColors[] TableFor(ColorVisionMode mode)
+        {
+            switch (mode)
+            {
+                case ColorVisionMode.Protanopia: return ProtanopiaTable;
+                case ColorVisionMode.Deuteranopia: return DeuteranopiaTable;
+                case ColorVisionMode.Tritanopia: return TritanopiaTable;
+                default: return Table;
+            }
+        }
+
+        /// <summary>设置色觉辅助方案并立刻把新色表写进着色器全局数组。</summary>
+        public static void SetColorVision(ColorVisionMode mode)
+        {
+            ActiveMode = Enum.IsDefined(typeof(ColorVisionMode), mode) ? mode : ColorVisionMode.Off;
+            ApplyGlobals();
+        }
 
         /// <summary>
         /// 把色表写进着色器的全局数组。进入播放时自动执行一次;渲染服务创建时也会再写一次。
@@ -90,11 +171,12 @@ namespace Shards.Game.Rendering.Readability
             var fill = new Vector4[Capacity];
             var edge = new Vector4[Capacity];
             var core = new Vector4[Capacity];
-            for (var i = 0; i < Table.Length; i++)
+            var table = TableFor(ActiveMode);
+            for (var i = 0; i < table.Length; i++)
             {
-                fill[i] = ToShaderSpace(Table[i].Fill);
-                edge[i] = ToShaderSpace(Table[i].Edge);
-                core[i] = ToShaderSpace(Table[i].Core);
+                fill[i] = ToShaderSpace(table[i].Fill);
+                edge[i] = ToShaderSpace(table[i].Edge);
+                core[i] = ToShaderSpace(table[i].Core);
             }
 
             Shader.SetGlobalVectorArray(FillArrayId, fill);

@@ -63,8 +63,8 @@ namespace Shards.Game.Rooms
         public const float ReefProbeHeight = 0.9f;
 
         private static readonly Vector3[] Compass = { Vector3.forward, Vector3.right, Vector3.back, Vector3.left };
-        private static readonly Color WarningOrange = ReadabilityPalette.Get(ReadabilityRole.HostileWarning).Fill;
-        private static readonly Color DangerRed = ReadabilityPalette.Get(ReadabilityRole.HostileDanger).Fill;
+        private static Color WarningOrange => ReadabilityPalette.GetActive(ReadabilityRole.HostileWarning).Fill;
+        private static Color DangerRed => ReadabilityPalette.GetActive(ReadabilityRole.HostileDanger).Fill;
 
         private readonly GameBootstrap _boot;
         private readonly Room _room;
