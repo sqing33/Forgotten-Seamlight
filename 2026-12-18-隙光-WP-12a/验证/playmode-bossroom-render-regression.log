@@ -1,0 +1,1314 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 39664)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 4360)
+VBCSCompiler prewarm took 27.84 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.7/respin/6000.7.0f1-b7846be941b4' branch; Version is '6000.7.0f1 (ea2b73bb28cf) revision 15346547'; Using compiler version '195136248'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-sqing doesn't exist
+OS: 'Windows 11  (10.0.28000) Professional' Language: 'zh' Physical Memory: 15635 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-18T07:09:09Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 18944)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game
+-logFile
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\artifacts\unity\playmode.log
+-runTests
+-testPlatform
+PlayMode
+-testResults
+C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\artifacts\unity\playmode-results.xml
+-testFilter
+BossRoomRenderTests
+Successfully changed project path to: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game
+C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-508d8fbf/game
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-entities-archetype-allocator-budget=16777216"
+    "memorysetup-entities-query-allocator-budget=16777216"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [48140]  Target information:
+
+Player connection [48140]  * "[IP] 192.168.1.101 [Port] 55504 [Flags] 2 [Guid] 2312678507 [EditorId] 2312678507 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [48140]  * "[IP] 172.30.144.1 [Port] 55504 [Flags] 2 [Guid] 2312678507 [EditorId] 2312678507 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [48140]  * "[IP] 169.254.83.107 [Port] 55504 [Flags] 2 [Guid] 2312678507 [EditorId] 2312678507 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [48140]  * "[IP] 198.18.0.1 [Port] 55504 [Flags] 2 [Guid] 2312678507 [EditorId] 2312678507 [Version] 1048832 [Id] WindowsEditor(7,sqing) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [48140] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [48140] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Starting IPC server.
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-sqing, press Ctrl-C to exit.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing" at "2026-12-18T07:09:10.0968158Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 18944, path: "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              f3bc6d48c62a40e3bb785a299a2c1a98
+  Correlation Id:          ba3d0c08f9bd29a5fd8061ccda7afb45
+  External correlation Id: 7412239413922833389
+  Machine Id:              X7rv1kxNxcxTyQ9xEU/IYWMaAMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-sqing" (connect: 0.10s, validation: 0.02s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-sqing-notifications" at "2026-12-18T07:09:10.1514635Z"
+[Licensing::Module] Connected to LicensingClient (PId: 18944, launch time: 0.03, total connection time: 0.16s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 9072503325914-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.19s
+[Package Manager] Connected to IPC stream "Upm-40112" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 29f45da720e95ffbb322b9d3bd5b7a2e
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-508d8fbf/gameUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.7.0f1 (ea2b73bb28cf)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-508d8fbf/game/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 5070 (ID=0x2f04)
+    Vendor:          NVIDIA
+    VRAM:            11943 MB
+    App VRAM Budget: 11175 MB
+    Driver:          32.0.16.1742
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56112
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.001098 seconds.
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Shards
+Package Manager log level set to [2]
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.560 seconds
+Domain Reload Profiling: 1001ms
+	BeginReloadAssembly (86ms)
+	RebuildCommonClasses (4ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (46ms)
+	LoadAllAssembliesAndSetupDomain (296ms)
+		LoadAssemblies (83ms)
+		TypeCache.Refresh (178ms)
+			TypeCache.ScanAssembly (166ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (561ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (167ms)
+			ProcessInitializeOnLoadAttributes (47ms)
+			ProcessInitializeOnLoadMethodAttributes (99ms)
+	Serialization: 30ms
+		Read: 30ms, 3650380 bytes
+		Write: 0ms, 0 bytes
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 65 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.17 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.ai.navigation@bb03111bde40)
+    com.unity.ide.rider@3.0.40 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.ide.rider@e4950c6d131b)
+    com.unity.ide.visualstudio@2.0.29 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.ide.visualstudio@42af3a235209)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.splines@2.9.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.splines@c3dd4719f1ee)
+    com.unity.searcher@4.9.5 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.settings-manager@2.1.2 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.settings-manager@a15de55d281e)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.cinemachine@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.cinemachine@3b2489f34009)
+    com.unity.inputsystem@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.inputsystem@c9ac0c56aede)
+    com.unity.render-pipelines.universal@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.render-pipelines.universal@713cdbd875f7)
+    com.unity.test-framework@1.9.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.test-framework@952f6b43970a)
+    com.unity.ugui@2.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.ugui@3dbfbfebfadf)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.localizationruntime@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.localizationruntime)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.smartstrings@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.smartstrings)
+    com.unity.modules.spritemask@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.spritemask)
+    com.unity.modules.terrain@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.1 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.ext.nunit@f6178be85c6e)
+    com.unity.render-pipelines.core@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.render-pipelines.core@a40cd0677441)
+    com.unity.shadergraph@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.shadergraph@96fdeecf71e5)
+    com.unity.render-pipelines.universal-config@17.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.render-pipelines.universal-config@767fc04a69c2)
+    com.unity.graph-authoring@1.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.collections@6d25d07c5a2e)
+    com.unity.profiling.core@1.0.3 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.profiling.core@9f367c25a5d3)
+    com.unity.mathematics@1.4.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.test-framework.performance@6.7.0 (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Library\PackageCache\com.unity.test-framework.performance@df7918ed21f5)
+  Embedded packages:
+    com.shards.core@file:C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Packages\com.shards.core (location: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\game\Packages\com.shards.core)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Starting: C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-508d8fbf/game
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s115ms
+[646/827    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.10 seconds), 1 items updated, 827 evaluated
+AssetDatabase: script compilation time: 0.411550s
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Out-of-process importers: 'AudioImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ComputeShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'FBXImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'Mesh3DSImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'NativeFormatImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'PrefabImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'RayTracingShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'ShaderImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextScriptImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TextureImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'TrueTypeFontImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VideoClipImporter' will import out-of-process when Parallel Import is enabled
+Out-of-process importers: 'VisualEffectImporter' will import out-of-process when Parallel Import is enabled
+ADB: OOP importers: queue -1003 composition: TextureImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1001 composition: ComputeShaderImporter, RayTracingShaderImporter, ShaderImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue -1000 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 2 composition: TrueTypeFontImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 100 composition: FBXImporter, Mesh3DSImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 150 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 198 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 199 composition: VisualEffectImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 200 composition: NativeFormatImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1050 composition: TextScriptImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1100 composition: AudioImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1500 composition: PrefabImporter (only the named importers above run OOP; the rest stay in-process)
+ADB: OOP importers: queue 1700 composition: VideoClipImporter (only the named importers above run OOP; the rest stay in-process)
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.682 seconds
+Domain Reload Profiling: 1432ms
+	BeginReloadAssembly (283ms)
+		DisableScriptedObjects (11ms)
+		CreateAndSetChildDomain (145ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (47ms)
+	LoadAllAssembliesAndSetupDomain (405ms)
+		LoadAssemblies (190ms)
+		TypeCache.Refresh (77ms)
+			TypeCache.ScanAssembly (68ms)
+		AnalyzeDomain (33ms)
+			BuildScriptInfoCaches (30ms)
+	FinalizeReload (683ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (76ms)
+			ProcessInitializeOnLoadAttributes (142ms)
+			ProcessInitializeOnLoadMethodAttributes (50ms)
+			AfterProcessingInitializeOnLoad (4ms)
+		AwakeInstancesAfterBackupRestoration (16ms)
+	Serialization: 122ms
+		Read: 93ms, 9648115 bytes
+		Write: 29ms, 161791 bytes
+Starting new worker id: 0 with log in C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-508d8fbf/game/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=2ab01b669985abe488eefa2e5126f8c6): Total: 2.140 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=38 (actual=0, local cache=38, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=906 ms
+		Asset DB Callback time: managed=31 ms, native=6 ms
+		Scripting: domain reloads=1, domain reload time=781 ms, compile time=413 ms, other=0 ms
+		Serialization: total=131.632 ms / 9849.0 KB (read=95.057 ms / 9657.6 KB, write=36.575 ms / 191.3 KB)
+		Project Asset Count: scripts=1098, non-scripts=2229
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 7.780ms
+	ApplyChangesToAssetFolders: 0.676ms
+	Scan: 55.659ms
+	Collect global state as custom dependencies: 12.367ms
+	CategorizeScriptCompilationAssets: 13.006ms
+	ProcessAssetsWithTransientArtifactChanges: 35.010ms
+	CategorizeAssets: 32.416ms
+	CompileScripts: 413.161ms
+	ImportOutOfDateAssets: 690.592ms (684.467ms without children)
+		UnloadImportedAssets: 0.703ms
+		ReloadImportedAssets: 0.751ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.309ms
+		ImportSchedulerStart: 4.333ms
+	PostProcessAllAssets: 31.862ms
+		MonoPostProcessAllAssets: 31.811ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 12.353ms
+			SyncVS.PostprocessSyncProject 7.923ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.745ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.940ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.419ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.334ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.204ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.184ms
+			CinemachineSettings.OnPostprocessAllAssets 0.172ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.172ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.139ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.128ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.119ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.113ms
+	UnloadStreamsBegin: 0.987ms
+	PersistCurrentRevisions: 0.187ms
+	GenerateScriptTypeHashes: 0.976ms
+	GenerateScriptTypeSerializationHashes: 1.889ms
+	Untracked: 843.139ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 2.180ms
+Initializing Unity extensions:
+Unloading 72 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4782 unused Assets / (10.1 MB). Loaded Objects now: 5802.
+Memory consumption went from 369.0 MB to 358.9 MB.
+Total: 7.565800 ms (FindLiveObjects: 0.426500 ms CreateObjectMapping: 0.169700 ms MarkObjects: 4.395300 ms  DeleteObjects: 2.425200 ms)
+
+Serialization during EditorStartup: 178.13 ms / 23428.6 KB (read 141.56 ms / 23237.3 KB, write 36.57 ms / 191.3 KB)
+	DomainReload: 153.53 ms / 13144.8 KB (read 123.81 ms / 12986.8 KB, write 29.72 ms / 158.0 KB)
+[Project] Loading completed in 4.501 seconds
+	Project init time: 				4.243 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.151 seconds
+		Asset Database init time: 		0.195 seconds
+		Global illumination init time: 	0.002 seconds
+		Assemblies load time: 			1.028 seconds
+		Unity extensions init time: 	0.008 seconds
+		Asset Database refresh time: 	2.140 seconds
+	Scene opening time: 			0.067 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797577754435,"processId":40112,"projectLoad":4.501318,"projectInit":4.2428294,"templateInit":0.0,"packageManagerInit":0.1509969,"assetDatabaseInit":0.1947615,"globalIlluminationInit":0.0022087,"assembliesLoad":1.0279239,"unityExtensionsInit":0.0076022,"assetDatabaseRefresh":2.1402209,"sceneOpening":0.0672624}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797577754435,"processId":40112,"editorVersion":"6000.7.0f1 (ea2b73bb28cf)","branch":"6000.7/respin/6000.7.0f1-b7846be941b4","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = PlayMode
+   targetPlatform = 
+   testNames = null
+   groupNames = BossRoomRenderTests
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/13952/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.006s, timestamps: [4.503 - 4.509]
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 5957.
+Memory consumption went from 389.0 MB to 389.0 MB.
+Total: 5.543600 ms (FindLiveObjects: 0.276400 ms CreateObjectMapping: 0.064300 ms MarkObjects: 5.061400 ms  DeleteObjects: 0.011000 ms)
+
+Importing 'GUID: 420e8e0fb5630a8438787eca0b9b328b - Path: Assets/InitTestScenef19afe1b-f056-4b90-81c4-4fc7d2c7186e.unity' with importer (DefaultImporter)
+Imported 'GUID: 420e8e0fb5630a8438787eca0b9b328b' -> (Import Result ID: '36319ce2c20c5926431bbe93c09fa70c') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=e9f5c16caf08f138b3f531ad24a19237 DependenciesID=5894e5d625c69a569a14052e2d18d142 StaticDependenciesID=fc8348769eb6b311882102784bbb1814 
+Asset Pipeline Refresh (id=7f798546c7fba124fabd6a8baa967daf): Total: 0.103 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.938 ms
+	Integration:            46.630 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.006 ms
+	Total Operation Time:   47.575 ms
+Serialization during EnterPlayMode: 1.71 ms / 25.0 KB (read 1.63 ms / 23.8 KB, write 0.09 ms / 1.2 KB)
+Unloading 42 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.076800 ms
+Worker ready: AssetImportWorkerHW0 0
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:398)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:257)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 398)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.582 ms
+	Integration:            1467.882 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       6.020 ms
+	Total Operation Time:   1474.485 ms
+Unloading 190 unused Assets / (227.5 KB). Loaded Objects now: 6231.
+Memory consumption went from 0.51 GB to 0.51 GB.
+Total: 9.609100 ms (FindLiveObjects: 0.387600 ms CreateObjectMapping: 0.073400 ms MarkObjects: 7.675300 ms  DeleteObjects: 1.281800 ms)
+
+[Boss] boss-ink-fp-phase1-stroke 首领 visible=90327
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:184)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase1-stroke 玩家或手持 visible=99921
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:187)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase1-stroke 地面预警 visible=132724
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:188)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase1-stroke 实体半径 visible=1196
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:189)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase1-stroke 不可弹反标记 visible=3229
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:190)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase1-stroke 笔划边线0 visible=6011
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:195)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase1-stroke 笔划边线1 visible=8061
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:195)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase1-stroke 受击闪白 visible=62613
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:209)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 209)
+
+[Boss] boss-ink-fp-phase2-retrace 首领 visible=88554
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:184)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace 阶段展开件 visible=12555
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:186)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace 玩家或手持 visible=99929
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:187)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace 地面预警 visible=135800
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:188)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace 实体半径 visible=1013
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:189)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace 不可弹反标记 visible=2679
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:190)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace 笔划边线0 visible=6189
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:195)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace 笔划边线1 visible=8246
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:195)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace-dark 首领 visible=54069
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:184)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace-dark 阶段展开件 visible=10196
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:186)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace-dark 玩家或手持 visible=79369
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:187)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace-dark 地面预警 visible=148530
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:188)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace-dark 实体半径 visible=1093
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:189)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace-dark 不可弹反标记 visible=2679
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:190)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace-dark 笔划边线0 visible=6827
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:195)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-ink-fp-phase2-retrace-dark 笔划边线1 visible=8946
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:195)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:398)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:325)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 398)
+
+Unloading 29 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.137700 ms
+[Shards] Flow: None -> MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:398)
+Shards.Game.Flow.FlowStateMachine:Switch (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:134)
+Shards.Game.Flow.FlowStateMachine:Start (Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Flow/FlowStateMachine.cs:67)
+Shards.Game.Boot.GameBootstrap:Awake () (at Assets/Shards/Game/Boot/GameBootstrap.cs:257)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 398)
+
+Loaded scene 'Assets/Generated/Scenes/Main.unity'
+	Deserialize:            0.368 ms
+	Integration:            1201.248 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       1.745 ms
+	Total Operation Time:   1203.363 ms
+Unloading 99 unused Assets / (279.7 KB). Loaded Objects now: 6612.
+Memory consumption went from 0.56 GB to 0.56 GB.
+Total: 16.467700 ms (FindLiveObjects: 0.356300 ms CreateObjectMapping: 0.076700 ms MarkObjects: 15.617900 ms  DeleteObjects: 0.268900 ms)
+
+[Boss] boss-pastoral-ots-phase1-seedBarrage 首领 visible=37744
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:184)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase1-seedBarrage 玩家或手持 visible=51412
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:187)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase1-seedBarrage 地面预警 visible=314622
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:188)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase1-seedBarrage 实体半径 visible=1099
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:189)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase1-seedBarrage 受击闪白 visible=25582
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:209)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 209)
+
+[Boss] boss-pastoral-ots-phase2-gust 首领 visible=35824
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:184)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust 阶段展开件 visible=4708
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:186)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust 玩家或手持 visible=103079
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:187)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust 地面预警 visible=287898
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:188)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust 实体半径 visible=1301
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:189)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust 不可弹反标记 visible=1560
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:190)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:199)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust-dark 首领 visible=28519
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:184)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust-dark 阶段展开件 visible=6498
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:186)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust-dark 玩家或手持 visible=88799
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:187)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust-dark 地面预警 visible=278187
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:188)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust-dark 实体半径 visible=1301
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:189)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Boss] boss-pastoral-ots-phase2-gust-dark 不可弹反标记 visible=1560
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__Check|9_1 (string,System.Collections.Generic.IEnumerable`1<UnityEngine.Renderer>,int,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:177)
+Shards.Tests.BossRoomRenderTests:<CaptureAndCheck>g__CheckSignals|9_2 (Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_0&,Shards.Tests.BossRoomRenderTests/<>c__DisplayClass9_1&) (at Assets/Shards/Tests/BossRoomRenderTests.cs:190)
+Shards.Tests.BossRoomRenderTests:CaptureAndCheck (string,Shards.Game.Rooms.Room,Shards.Game.Enemies.EnemyActor,UnityEngine.Transform,Shards.Game.Enemies.Warnings.EnemyWarning,System.Collections.Generic.IReadOnlyList`1<UnityEngine.Renderer>) (at Assets/Shards/Tests/BossRoomRenderTests.cs:233)
+Shards.Tests.BossRoomRenderTests/<CapturePhase>d__8:MoveNext () (at Assets/Shards/Tests/BossRoomRenderTests.cs:136)
+UnityEngine.TestTools.TestEnumerator/<Execute>d__8:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52)
+UnityEngine.TestTools.EnumerableTestMethodCommand/<ExecuteEnumerableAndRecordExceptions>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEngine.TestRunner/NUnitExtensions/Commands/EnumerableTestMethodCommand.cs:85)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/Shards/Tests/BossRoomRenderTests.cs Line: 177)
+
+[Shards] Flow: MainMenu -> None
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Shards.Game.Boot.GameBootstrap:LogStateChange (Shards.Game.Flow.FlowStateId,Shards.Game.Flow.FlowStateId) (at Assets/Shards/Game/Boot/GameBootstrap.cs:398)
+Shards.Game.Flow.FlowStateMachine:Stop () (at Assets/Shards/Game/Flow/FlowStateMachine.cs:104)
+Shards.Game.Boot.GameBootstrap:OnDestroy () (at Assets/Shards/Game/Boot/GameBootstrap.cs:325)
+
+(Filename: Assets/Shards/Game/Boot/GameBootstrap.cs Line: 398)
+
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+Saving results to: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-508d8fbf\artifacts\unity\playmode-results.xml
+Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.427 ms
+	Integration:            15.958 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.011 ms
+	Total Operation Time:   16.397 ms
+Unloading 164 unused Assets / (4.7 MB). Loaded Objects now: 6308.
+Memory consumption went from 0.55 GB to 0.55 GB.
+Total: 18.426900 ms (FindLiveObjects: 0.413900 ms CreateObjectMapping: 0.120400 ms MarkObjects: 17.041300 ms  DeleteObjects: 0.568700 ms)
+
+Serialization during ExitPlayMode: 0.20 ms / 1.2 KB (read 0.20 ms / 1.2 KB, write 0.00 ms / 0.0 KB)
+Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 6313.
+Memory consumption went from 0.54 GB to 0.54 GB.
+Total: 11.810200 ms (FindLiveObjects: 0.229400 ms CreateObjectMapping: 0.065900 ms MarkObjects: 11.363400 ms  DeleteObjects: 0.016300 ms)
+
+Asset Pipeline Refresh (id=50ac4c1af7a187743858277e8a6e8fd3): Total: 0.037 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@952f6b43970a/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+MonoPathRemapper: Attempts to remap: 14109; Successful remaps: 468
+Serialized file version minimum: 0, current 26
+Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: '67b3268b86c9a23586cd9b1c6b333343') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=7ecf74e7ab12366893a691f380c0935e DependenciesID=3b30ef81d7014298667ea1317b2dcb50 StaticDependenciesID=69be15c963d0839bfa16f0c62cd860cd 
+Asset Pipeline Refresh (id=cd0b3eb0faa3626479d9b1f2958209a9): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-sqing-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-sqing channel disconnected successfully.
+Shut down.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000002E24, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000005DFC, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000002E24, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000005DFC, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 5072
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797577767943,"processId":40112,"allocatedMemory":18005699,"memoryLabels":[{"Default":225053},{"Permanent":15524},{"NewDelete":72255},{"Thread":4205560},{"Manager":1423965},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":101452},{"Material":132},{"GfxDevice":60112},{"Animation":984},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":467080},{"Input":47064},{"JobScheduler":264},{"TextLib":63958},{"Mono":48},{"MonoCode":192},{"ScriptingNativeRuntime":1326600},{"BaseObject":108080},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":16616},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":632776},{"StaticString":3808},{"Utility":2675990},{"Curl":2676},{"PoolAlloc":2584},{"AI":80},{"TypeTree":475203},{"ScriptManager":12384},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8280},{"CloudService":288},{"WebRequest":584},{"VR":53746},{"SceneManager":640},{"Video":208},{"LazyScriptCache":32},{"Tilemap":16},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":72},{"CoreStats":15784},{"Identifiers":7776},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":116178},{"VersionControl":8},{"Undo":939},{"AssetDatabase":5421377},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":43008},{"Upm":1912},{"UpmDiagnostics":8},{"AssetPackage":120},{"AssetCompliance":160},{"DrivenProperties":72},{"HubClient":784},{"LocalIPC":211},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3077},{"Windowing":456},{"Licensing":1408},{"AssetReference":32},{"IPCStream":32}]}
