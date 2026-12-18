@@ -1,0 +1,83 @@
+{
+  "package": "WP-12a",
+  "generated": "2026-12-18",
+  "note": "两位新首领的拆件表。逐件：名称为 MeshFilter 名字；均为 Blender 5.2.2 LTS 脚本程序化生成（_work/build_boss_*.py），无第三方素材。",
+  "bosses": [
+    {
+      "enemy": "enemy.boss.mu_zhong",
+      "name": "牧钟",
+      "model": "MuZhong",
+      "layer": 1,
+      "world": "world.pastoral",
+      "viewMode": "overShoulder",
+      "files": [
+        "game/Assets/Authored/Resources/Bosses/MuZhong.fbx",
+        "game/Assets/Authored/Resources/Bosses/MuZhong_Pigment.png"
+      ],
+      "source": "本仓库 Blender 脚本程序化生成；无外部素材，版权归本项目",
+      "license": "自有原创，无第三方许可依赖",
+      "skeleton": "Armature 'Rig' 单骨 Root；刚性分件挂在根物体下，不蒙皮，由 EnemyActor 根物体驱动",
+      "pivot": "根节点 (0,0,0) 在脚底；模型包围盒 min.y=0",
+      "collider": "BossVisual.Build: halfHeight=1.7, radius=0.8, scale=0.72 → CapsuleCollider 高 3.4、extents.x=0.8",
+      "materials": [
+        "MuZhong_Pigment 1024×1024 (主色)",
+        "MuZhong_Seam (阶段展开件发光槽，_Seam 结尾)"
+      ],
+      "parts": [
+        "Bell_Body",
+        "Bell_Crown",
+        "Bell_Eye",
+        "Bell_Rim",
+        "Bell_Tongue",
+        "Crook_Hook",
+        "Crook_Post",
+        "Horn_L",
+        "Horn_R",
+        "Ring_Far",
+        "Ring_Near",
+        "Waist"
+      ],
+      "phaseParts": [
+        "Ring_Near",
+        "Ring_Far"
+      ],
+      "crossViewSilhouette": "仅列 viewModes=overShoulder（D02 第1层田园 S）；其他档不出现"
+    },
+    {
+      "enemy": "enemy.boss.liu_bai",
+      "name": "留白",
+      "model": "LiuBai",
+      "layer": 2,
+      "world": "world.ink",
+      "viewMode": "firstPerson",
+      "files": [
+        "game/Assets/Authored/Resources/Bosses/LiuBai.fbx",
+        "game/Assets/Authored/Resources/Bosses/LiuBai_Pigment.png"
+      ],
+      "source": "本仓库 Blender 脚本程序化生成；无外部素材，版权归本项目",
+      "license": "自有原创，无第三方许可依赖",
+      "skeleton": "Armature 'Rig' 单骨 Root；刚性分件挂在根物体下，不蒙皮，由 EnemyActor 根物体驱动",
+      "pivot": "根节点 (0,0,0) 在脚底；模型包围盒 min.y=0",
+      "collider": "BossVisual.Build: halfHeight=1.55, radius=0.8, scale=0.64 → CapsuleCollider 高 3.1、extents.x=0.8",
+      "materials": [
+        "LiuBai_Pigment 1024×1024 (主色)",
+        "LiuBai_Seam (阶段展开件发光槽，_Seam 结尾)"
+      ],
+      "parts": [
+        "Blank_Body",
+        "Blank_Crest",
+        "Blank_Eye",
+        "Blank_Mask",
+        "Brush_Grip",
+        "Brush_Tip",
+        "Fold_L",
+        "Fold_R",
+        "Waist"
+      ],
+      "phaseParts": [
+        "Blank_Crest"
+      ],
+      "crossViewSilhouette": "仅列 viewModes=firstPerson（D02 第2层水墨 F）；其他档不出现"
+    }
+  ]
+}

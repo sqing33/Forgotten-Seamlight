@@ -66,9 +66,12 @@ namespace Shards.Game.Enemies
                     return Body(parent, PrimitiveType.Capsule, Vector3.up * 0.9f, new Vector3(0.84f, 0.9f, 0.84f));
                 case "enemy.boss.ink_tide":
                     return BossVisual.Build(parent, "Inktide", 1.55f, 0.825f, 0.62f);
+                case "enemy.boss.liu_bai":
+                    return BossVisual.Build(parent, "LiuBai", 1.55f, 0.8f, 0.64f);
                 case "enemy.charger": return Charger(parent);
                 case "enemy.fluff": return Fluff(parent);
                 case "enemy.boss.scarecrow": return BossVisual.Build(parent, "RiftHarvester", 1.6f, 0.71f, 0.74f);
+                case "enemy.boss.mu_zhong": return BossVisual.Build(parent, "MuZhong", 1.7f, 0.8f, 0.72f);
                 case "enemy.chaser":
                     return BuildChaser(parent);
 
