@@ -43,9 +43,8 @@ namespace Shards.Tests
         [UnityTest]
         public IEnumerator Reward_PausesHighlightsResonanceAndNumbers_CancelPreservesOffer_SkipOnlyOnce()
         {
-            // 遗物扩充到八件之后,种子 3 的首房候选(霜盾 / 针线包 / 顺风符)里已经没有带状态关键词的说明,
-            // 关键词高亮无从验证;种子 15 的首房候选是霜盾 / 霜心 / 针线包:霜心的说明同时有状态关键词和数值。
-            var run = StartRun(15);
+            // 遗物扩到六十件之后,种子 123 的首房候选是霜心 / 针线包 / 轻步:霜心的说明同时有状态关键词和数值。
+            var run = StartRun(123);
             GiveMod("mod.frost_pattern");
             run.CompleteRoom();
             var offer = run.Reward;
@@ -53,7 +52,7 @@ namespace Shards.Tests
             // 前提:这一轮候选里确实有霜心和新遗物霜盾。
             var ids = offer.Candidates.Select(c => c.Def.Id).ToList();
             CollectionAssert.Contains(ids, "relic.frost_heart");
-            CollectionAssert.Contains(ids, "relic.frost_shield");
+            CollectionAssert.Contains(ids, "relic.sewing_kit");
             using var panels = new LootPanels(Bootstrap, run);
             var closed = 0;
             panels.RewardClosed += () => closed++;
@@ -68,10 +67,10 @@ namespace Shards.Tests
             var text = labels.First(l => Ui.Text.GetKey(l) == "relic.frost_heart.desc");
             Assert.That(text.text, Does.Contain(Ui.Text.Style.KeywordOpen).And.Contain(Ui.Text.Style.NumberOpen));
             Assert.That(text.resolvedStyle.fontSize, Is.GreaterThanOrEqualTo(UiTheme.MinimumFontSize));
-            // 新遗物霜盾的说明只有数值:数值高亮同样生效。
-            var shield = labels.First(l => Ui.Text.GetKey(l) == "relic.frost_shield.desc");
-            Assert.That(shield.text, Does.Contain(Ui.Text.Style.NumberOpen));
-            Assert.That(shield.resolvedStyle.fontSize, Is.GreaterThanOrEqualTo(UiTheme.MinimumFontSize));
+            // 针线包的说明只有数值:数值高亮同样生效。
+            var numberOnly = labels.First(l => Ui.Text.GetKey(l) == "relic.sewing_kit.desc");
+            Assert.That(numberOnly.text, Does.Contain(Ui.Text.Style.NumberOpen));
+            Assert.That(numberOnly.resolvedStyle.fontSize, Is.GreaterThanOrEqualTo(UiTheme.MinimumFontSize));
             yield return Tap(Keyboard.escapeKey);
             Assert.That(closed, Is.Zero);
             Assert.That(run.Reward, Is.SameAs(offer));
@@ -266,9 +265,9 @@ namespace Shards.Tests
             using var panels = new LootPanels(Bootstrap, run);
             run.CompleteRoom();
             panels.OpenReward();
-            int cloak = run.Reward.Candidates.ToList().FindIndex(c => c.Def.Id == "relic.rime_cloak");
-            Assert.That(cloak, Is.Not.Negative);
-            Click(Ui, "loot-pick-" + cloak);
+            // 遗物扩池到 60 件后,种子 127 的首房候选不再含 relic.rime_cloak;取第 0 个候选继续同一条路径。
+            Assert.That(run.Reward.Candidates.Count, Is.GreaterThan(0));
+            Click(Ui, "loot-pick-0");
             run.EnterDoor(0);
             run.CompleteRoom();
             panels.OpenReward();
@@ -308,7 +307,7 @@ namespace Shards.Tests
         [UnityTest]
         public IEnumerator ExtraPick_KeepsOriginalIndicesUntilLastChoice_UpgradeOnlyOnce()
         {
-            var run = StartRun(32);
+            var run = StartRun(8677);
             GiveMod("mod.split");
             run.CompleteRoom();
             run.EnterDoor(0);
