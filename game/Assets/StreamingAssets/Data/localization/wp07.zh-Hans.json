@@ -1,0 +1,20 @@
+{
+  "weapon.type.club": "棍棒",
+  "weapon.club.normal": "连续按键打出 <num>{comboStages}</num> 段横扫,最后一段范围和击退更大,造成基础伤害的 <num>{finisherDamageScale:0%}</num>;命中会把敌人击退得更远。",
+  "weapon.club.special": "<kw>蓄力砸地</kw>:按住<kw>蓄力</kw>,期间可以自由移动和转向;松开时以自身为中心砸地,造成基础伤害的 <num>{specialMinDamageScale:0%}</num>~<num>{specialMaxDamageScale:0%}</num>,范围半径 <num>{specialMinRadius}</num>~<num>{specialMaxRadius}</num> 米,蓄满需 <num>{specialMaxCharge}</num> 秒。",
+  "weapon.club.skill": "<kw>棍棒技能</kw>:造成基础伤害的 <num>{skillDamageScale:0%}</num>。冷却 <num>{skillCooldown}</num> 秒。",
+  "weapon.staff.normal": "按住连续射出元素弹,每秒 <num>{shotsPerSecond:0.#}</num> 发,轻追踪邻近敌人。弹匣 <num>{magazineCapacity}</num> 发,备弹无限。打空自动换弹,也可提前换弹,基础耗时 <num>{reloadDuration}</num> 秒。",
+  "weapon.staff.special": "<kw>蓄力落点法术</kw>:按住<kw>蓄力</kw>期间移动速度降为 <num>{specialMoveSpeedScale:0%}</num>,松开时在瞄准落点爆发,造成基础伤害的 <num>{specialMinDamageScale:0%}</num>~<num>{specialMaxDamageScale:0%}</num>,范围半径 <num>{specialMinRadius}</num>~<num>{specialMaxRadius}</num> 米;蓄满需 <num>{specialMaxCharge}</num> 秒。",
+  "weapon.staff.skill": "<kw>持续法阵</kw>:在瞄准落点展开 <num>{runeDuration}</num> 秒的<kw>法阵</kw>,每 <num>{runeTickInterval}</num> 秒只对半径 <num>{runeRadius}</num> 米内的敌人造成基础伤害的 <num>{runeDamageScale:0%}</num>。冷却 <num>{skillCooldown}</num> 秒。",
+  "weapon.oak_club.name": "橡木棒",
+  "weapon.oak_club.desc": "较轻的棍棒:三段横扫又快又宽,击退明显,蓄力砸地冷却短;武器技能是原地旋扫。",
+  "weapon.iron_mace.name": "铁钉锤",
+  "weapon.iron_mace.desc": "沉重的棍棒:两段横扫慢而重,击退和伤害更高,蓄力砸地范围更大;武器技能是带前冲的重砸。",
+  "weapon.ember_staff.name": "余烬法杖",
+  "weapon.ember_staff.desc": "均衡的法杖:元素弹轻追踪,弹匣较小;蓄力落点爆发与持续法阵范围适中。",
+  "weapon.frost_staff.name": "霜纹法杖",
+  "weapon.frost_staff.desc": "灵巧的法杖:射速更快、元素弹追踪更灵,单发伤害较低;法阵范围较小但持续更久。",
+  "weapon.intrinsic.label": "固有效果",
+  "weapon.intrinsic.legendary.name": "传说·共鸣",
+  "weapon.intrinsic.legendary.desc": "<kw>传说固有效果</kw>:这把武器的基础伤害提高 <num>{damageBonus:0%}</num>,武器技能冷却缩短 <num>{skillCooldownReduction:0%}</num>。效果只随这一把武器实例存在,离开构筑即消失。"
+}

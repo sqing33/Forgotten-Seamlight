@@ -50,6 +50,10 @@ namespace Shards.Game.Projectiles
 
             // 分裂出的小弹/碎片。
             [EffectVisuals.Shard] = new ProjectileVisualPreset(new Color(0.8f, 0.9f, 1f), new Vector3(0.9f, 0.9f, 1.4f)),
+
+            // WP-07 法杖元素弹:轻追踪的发光法球,余烬偏橙、霜纹偏青。
+            ["arcane_bolt"] = new ProjectileVisualPreset(new Color(1f, 0.62f, 0.35f), new Vector3(1.5f, 1.5f, 1.8f), 180f),
+            ["arcane_bolt_frost"] = new ProjectileVisualPreset(new Color(0.55f, 0.85f, 1f), new Vector3(1.3f, 1.3f, 1.7f), 180f),
         };
 
         /// <summary>范围效果的表现:冲击波、火焰与冰霜的爆开。</summary>
@@ -58,6 +62,14 @@ namespace Shards.Game.Projectiles
             [EffectVisuals.Shockwave] = new ProjectileVisualPreset(new Color(1f, 0.88f, 0.5f), Vector3.one),
             [EffectVisuals.FireBurst] = new ProjectileVisualPreset(new Color(1f, 0.5f, 0.18f), Vector3.one),
             [EffectVisuals.FrostBurst] = new ProjectileVisualPreset(new Color(0.55f, 0.85f, 1f), Vector3.one),
+
+            // WP-07 棍棒砸地与法杖落点爆发、持续法阵。
+            ["club_slam"] = new ProjectileVisualPreset(new Color(0.95f, 0.82f, 0.55f), Vector3.one),
+            ["club_slam_heavy"] = new ProjectileVisualPreset(new Color(1f, 0.72f, 0.4f), Vector3.one),
+            ["arcane_burst"] = new ProjectileVisualPreset(new Color(1f, 0.58f, 0.3f), Vector3.one),
+            ["arcane_burst_frost"] = new ProjectileVisualPreset(new Color(0.55f, 0.82f, 1f), Vector3.one),
+            ["rune_ember"] = new ProjectileVisualPreset(new Color(1f, 0.55f, 0.28f), Vector3.one),
+            ["rune_frost"] = new ProjectileVisualPreset(new Color(0.5f, 0.78f, 1f), Vector3.one),
         };
 
         /// <summary>按表现标识取这份外观;没有登记时返回空。</summary>

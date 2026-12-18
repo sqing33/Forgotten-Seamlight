@@ -197,6 +197,12 @@ namespace Shards.Core.Build
             card.Weapon = card.Comparison.Candidate;
             LocArgs args = card.Weapon.DescriptionArgs;
             card.Texts.Add(new ItemText(null, weapon.Def.DescKey, args));
+            WeaponIntrinsicDef intrinsic = weapon.QualityDef != null ? weapon.QualityDef.Intrinsic : null;
+            if (intrinsic != null)
+            {
+                card.Texts.Add(new ItemText(WeaponIntrinsicKeys.Label, intrinsic.DescKey, intrinsic.CreateLocArgs()));
+            }
+
             card.Texts.Add(new ItemText(AttackActionKeys.Normal, weapon.Def.NormalDescKey, args));
             card.Texts.Add(new ItemText(AttackActionKeys.Special, weapon.Def.SpecialDescKey, args));
             card.Texts.Add(new ItemText(AttackActionKeys.WeaponSkill, weapon.Def.SkillDescKey, args));
@@ -251,6 +257,12 @@ namespace Shards.Core.Build
                 card.Texts.Add(new ItemText(labelKey, textKey, args));
             }
         }
+    }
+
+    /// <summary>武器固有效果(传说品质)在构筑卡里的小标题。</summary>
+    public static class WeaponIntrinsicKeys
+    {
+        public const string Label = "weapon.intrinsic.label";
     }
 
     /// <summary>武器三种操作名称的本地化键。</summary>

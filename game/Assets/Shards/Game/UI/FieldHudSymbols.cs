@@ -1,3 +1,4 @@
+using Shards.Core.Data;
 using Shards.Core.Difficulty;
 using Shards.Core.Run;
 using UnityEngine;
@@ -8,7 +9,7 @@ namespace Shards.Game.UI
     // 24 × 24 线稿。形状独立于字体覆盖范围，颜色由各自的 USS 类决定。
     internal enum FieldSymbol
     {
-        Meadow, Eye, Shoulder, Map, Arrow, Sword, Gun, Mod, Relic, Boon, Skill, Heal, Rest,
+        Meadow, Eye, Shoulder, Map, Arrow, Sword, Gun, Club, Staff, Mod, Relic, Boon, Skill, Heal, Rest,
         Boss, Normal, Hard, Shield, Split, Blast, Fire, Frost, Stagger, Shock, Poison,
     }
 
@@ -20,6 +21,15 @@ namespace Shards.Game.UI
             ViewMode.TopDown2D => FieldSymbol.Map,
             ViewMode.TopDown3D => FieldSymbol.Map,
             _ => FieldSymbol.Shoulder,
+        };
+
+        /// <summary>武器类型对应的 HUD 图标:剑、枪、棍棒、法杖各有独立线稿。</summary>
+        public static FieldSymbol Weapon(WeaponType type) => type switch
+        {
+            WeaponType.Gun => FieldSymbol.Gun,
+            WeaponType.Club => FieldSymbol.Club,
+            WeaponType.Staff => FieldSymbol.Staff,
+            _ => FieldSymbol.Sword,
         };
 
         public static FieldSymbol Reward(RoomPlan plan) => plan.Reward switch
@@ -83,6 +93,12 @@ namespace Shards.Game.UI
                 case FieldSymbol.Gun:
                     Move(3, 7); Line(21, 7); Line(21, 11); Line(11, 11); Line(8, 19); Line(3, 19); Line(5, 11); Line(3, 11); pen.ClosePath();
                     Move(15, 11); Line(14, 15); Line(10, 15); break;
+                case FieldSymbol.Club:
+                    Move(5, 20); Line(14, 8); Move(9, 5); Line(13, 2); Line(21, 7); Line(18, 12); Line(14, 8);
+                    Move(7, 16); Line(11, 18); break;
+                case FieldSymbol.Staff:
+                    Move(5, 21); Line(16, 6); Move(13, 4); Line(17, 1); Line(21, 4); Line(19, 8); Line(15, 5);
+                    Move(14, 13); Line(20, 19); Move(20, 13); Line(14, 19); break;
                 case FieldSymbol.Mod:
                     Move(3, 8); Line(12, 3); Line(21, 8); Line(21, 16); Line(12, 21); Line(3, 16); pen.ClosePath();
                     Diamond(12, 12, 4); break;

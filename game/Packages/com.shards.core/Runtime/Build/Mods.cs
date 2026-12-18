@@ -92,6 +92,37 @@ namespace Shards.Core.Build
         public abstract float Value(string key);
     }
 
+    /// <summary>
+    /// 品质固有行为(目前用于传说品质):装在一把武器实例上的效果,随这把武器进入构筑时生效,
+    /// 武器离开构筑(被替换、丢弃)时随 <see cref="ItemEffects.Revoke"/> 一并撤销,不作用到角色或别的武器。
+    /// </summary>
+    public interface IWeaponIntrinsicBehavior : IBehaviorValidation
+    {
+        void Install(WeaponIntrinsicContext context);
+    }
+
+    /// <summary>武器固有行为类拿到的环境。</summary>
+    public sealed class WeaponIntrinsicContext : ItemContext
+    {
+        internal WeaponIntrinsicContext(PlayerBuild build, WeaponInstance weapon, WeaponIntrinsicDef intrinsic, ItemEffects effects)
+            : base(build, effects)
+        {
+            Weapon = weapon;
+            Intrinsic = intrinsic;
+        }
+
+        /// <summary>固有效果所在的武器实例。</summary>
+        public WeaponInstance Weapon { get; }
+
+        /// <summary>这一档品质的固有效果定义。</summary>
+        public WeaponIntrinsicDef Intrinsic { get; }
+
+        public override float Value(string key)
+        {
+            return Intrinsic.GetValue(key);
+        }
+    }
+
     /// <summary>模组行为类拿到的环境。</summary>
     public sealed class ModContext : ItemContext
     {

@@ -105,6 +105,15 @@ namespace Shards.Game.Audio
             TryGet(worldId, out var theme) ? theme : LegacyTheme;
 
         /// <summary>七类事件各自的片段名。预警用独立音色 error_002,与其余六类都不相同。</summary>
+        /// <summary>WP-07 新武器音效片段:复用 Resources/JourneyAudio 里已有的片段,走 JourneyAudio.PlayClip。</summary>
+        public const string ClubSwingClip = "chop";
+
+        public const string ClubSlamClip = "impactMetal_004";
+
+        public const string StaffCastClip = "click_004";
+
+        public const string StaffBurstClip = "confirmation_002";
+
         public static string EventClipName(JourneyEventKind kind)
         {
             switch (kind)

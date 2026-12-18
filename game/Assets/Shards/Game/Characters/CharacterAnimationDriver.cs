@@ -92,6 +92,7 @@ namespace Shards.Game.Characters
         private bool _dead;
         private float _deathTime;
         private bool _aiming;
+        private bool _specialCharging;
         private CharacterMotion _oneShot;
         private float _oneShotElapsed;
         private float _oneShotDuration;
@@ -145,6 +146,9 @@ namespace Shards.Game.Characters
             _bus.Subscribe<GuardBlockedEvent>(OnGuardBlocked, this);
             _bus.Subscribe<ParrySucceededEvent>(OnParrySucceeded, this);
             _bus.Subscribe<AimChangedEvent>(OnAimChanged, this);
+            _bus.Subscribe<WeaponSpecialChargeStartedEvent>(OnSpecialChargeStarted, this);
+            _bus.Subscribe<WeaponSpecialChargeReleasedEvent>(OnSpecialChargeReleased, this);
+            _bus.Subscribe<WeaponSpecialChargeCancelledEvent>(OnSpecialChargeCancelled, this);
             _bus.Subscribe<WeaponSwapStartedEvent>(OnSwapStarted, this);
             _bus.Subscribe<WeaponSwapCompletedEvent>(OnSwapCompleted, this);
             _bus.Subscribe<WeaponSwapCancelledEvent>(OnSwapCancelled, this);
@@ -476,6 +480,12 @@ namespace Shards.Game.Characters
                 time = _guardTime;
                 fade = ActionFadeIn;
             }
+            else if (_specialCharging)
+            {
+                motion = Stance == HeldWeaponKind.Gun ? CharacterMotion.GunAim : CharacterMotion.GuardHold;
+                time = _stanceTime;
+                fade = InterruptFade;
+            }
             else if (_aiming)
             {
                 motion = CharacterMotion.GunAim;
@@ -601,7 +611,18 @@ namespace Shards.Game.Characters
                 return;
             }
 
-            _attackMotion = weapon.Type == WeaponType.Gun ? CharacterMotion.GunChargedShot : CharacterMotion.DashAttack;
+            if (weapon.Type == WeaponType.Gun || weapon.Type == WeaponType.Staff)
+            {
+                _attackMotion = CharacterMotion.GunChargedShot;
+            }
+            else if (weapon.Type == WeaponType.Club)
+            {
+                _attackMotion = weapon.Def.Skill.Timeline.Lunge > 0f ? CharacterMotion.DashAttack : CharacterMotion.MeleeFinisher;
+            }
+            else
+            {
+                _attackMotion = CharacterMotion.DashAttack;
+            }
         }
 
         private void OnDodgeStarted(DodgeStartedEvent evt)
@@ -734,7 +755,36 @@ namespace Shards.Game.Characters
             }
 
             _aiming = evt.Current.IsAiming;
-            SetStance(evt.Current.Type == WeaponType.Gun ? HeldWeaponKind.Gun : HeldWeaponKind.Sword);
+            SetStance(evt.Current.Type == WeaponType.Gun || evt.Current.Type == WeaponType.Staff
+                ? HeldWeaponKind.Gun
+                : HeldWeaponKind.Sword);
+        }
+
+        private void OnSpecialChargeStarted(WeaponSpecialChargeStartedEvent evt)
+        {
+            if (IsMine(evt.Weapon))
+            {
+                _specialCharging = true;
+            }
+        }
+
+        private void OnSpecialChargeReleased(WeaponSpecialChargeReleasedEvent evt)
+        {
+            if (!IsMine(evt.Weapon))
+            {
+                return;
+            }
+
+            _specialCharging = false;
+            PlayOneShot(Stance == HeldWeaponKind.Gun ? CharacterMotion.GunChargedShot : CharacterMotion.MeleeFinisher, 0.35f);
+        }
+
+        private void OnSpecialChargeCancelled(WeaponSpecialChargeCancelledEvent evt)
+        {
+            if (IsMine(evt.Weapon))
+            {
+                _specialCharging = false;
+            }
         }
 
         private bool IsMine(WeaponInstance weapon)

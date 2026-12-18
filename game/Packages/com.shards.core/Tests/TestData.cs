@@ -79,7 +79,26 @@ namespace Shards.Core.Tests
                 throw new InvalidOperationException("zh-Hans.json 应当以 } 结尾。");
             }
 
-            return text.Substring(0, text.Length - 1) + extraEntries + " }";
+            string combined = text.Substring(0, text.Length - 1) + extraEntries + " }";
+            Newtonsoft.Json.Linq.JObject json = Newtonsoft.Json.Linq.JObject.Parse(combined);
+            foreach (string appendixPath in new[] { "localization/meta.zh-Hans.json", "localization/wp07.zh-Hans.json" })
+            {
+                if (!RealSource().Exists(appendixPath))
+                {
+                    continue;
+                }
+
+                Newtonsoft.Json.Linq.JObject appendix = Newtonsoft.Json.Linq.JObject.Parse(RealSource().ReadText(appendixPath));
+                foreach (Newtonsoft.Json.Linq.JProperty pair in appendix.Properties())
+                {
+                    if (json[pair.Name] == null)
+                    {
+                        json[pair.Name] = pair.Value.DeepClone();
+                    }
+                }
+            }
+
+            return json.ToString();
         }
 
         private static ContentLoadResult _real;

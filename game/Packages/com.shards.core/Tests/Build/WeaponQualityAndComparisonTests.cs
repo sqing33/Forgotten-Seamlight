@@ -60,7 +60,8 @@ namespace Shards.Core.Tests.Build
         [TestCase(Rarity.Common, 1)]
         [TestCase(Rarity.Rare, 2)]
         [TestCase(Rarity.Epic, 3)]
-        public void 各品质的槽数与规格一致_普通1槽稀有2槽史诗3槽(Rarity quality, int slots)
+        [TestCase(Rarity.Legendary, 3)]
+        public void 各品质的槽数与规格一致_普通1槽稀有2槽史诗3槽传说3槽(Rarity quality, int slots)
         {
             WeaponQualityDef def = _h.Build.Config.Weapons.Qualities.Get(quality);
             Assert.AreEqual(slots, def.ModSlots);
@@ -95,10 +96,17 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 第一阶段只有普通稀有史诗三档品质_传说没有配置()
+        public void WP07_传说品质配置为3槽且基础倍率高于史诗_带固有效果()
         {
-            Assert.IsNull(_h.Build.Config.Weapons.Qualities.Get(Rarity.Legendary));
-            Assert.Throws<System.ArgumentException>(() => _weapons.Create(BuildFixtures.Sword, Rarity.Legendary));
+            WeaponQualityTable qualities = _h.Build.Config.Weapons.Qualities;
+            WeaponQualityDef legendary = qualities.Get(Rarity.Legendary);
+            Assert.IsNotNull(legendary);
+            Assert.AreEqual(3, legendary.ModSlots);
+            Assert.Greater(legendary.DamageScale, qualities.Epic.DamageScale);
+            Assert.IsNotNull(legendary.Intrinsic, "传说品质带固有效果");
+            WeaponInstance weapon = _weapons.Create(BuildFixtures.Sword, Rarity.Legendary);
+            Assert.AreEqual(3, weapon.ModSlotCount);
+            Assert.AreEqual(Rarity.Legendary, weapon.Quality);
         }
 
         [Test]

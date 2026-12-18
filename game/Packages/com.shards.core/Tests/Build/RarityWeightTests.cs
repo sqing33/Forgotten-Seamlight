@@ -90,12 +90,14 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 第一阶段不会抽到传说稀有度()
+        public void WP07_传说稀有度有正权重_低于史诗且能被抽到()
         {
             foreach (RewardRoomTier tier in new[] { RewardRoomTier.Normal, RewardRoomTier.Elite, RewardRoomTier.Hard })
             {
-                Assert.AreEqual(0f, _weights.GetWeights(tier, 1).Legendary, 1e-6f);
-                Assert.AreEqual(0, Count(_weights, 11UL, tier, 1)[(int)Rarity.Legendary]);
+                RarityWeightSet set = _weights.GetWeights(tier, 1);
+                Assert.Greater(set.Legendary, 0f, tier.ToString());
+                Assert.Less(set.Legendary, set.Epic, tier.ToString());
+                Assert.Greater(Count(_weights, 11UL, tier, 1)[(int)Rarity.Legendary], 0, tier.ToString());
             }
         }
 
@@ -126,7 +128,7 @@ namespace Shards.Core.Tests.Build
         {
             RarityWeightSet weights = _weights.GetWeights(RewardRoomTier.Hard, 3);
 
-            foreach (Rarity rarity in new[] { Rarity.Common, Rarity.Rare, Rarity.Epic })
+            foreach (Rarity rarity in new[] { Rarity.Common, Rarity.Rare, Rarity.Epic, Rarity.Legendary })
             {
                 float expected = System.Math.Max(0f, _weights.Base.Get(rarity) + _weights.PerFloor.Get(rarity) * 2f) * _weights.RoomScale.Hard.Get(rarity);
                 Assert.AreEqual(expected, weights.Get(rarity), 1e-4f, rarity.ToString());
@@ -236,6 +238,7 @@ namespace Shards.Core.Tests.Build
                 root["rarityWeights"]["perFloor"]["common"] = 0;
                 root["rarityWeights"]["perFloor"]["rare"] = 0;
                 root["rarityWeights"]["perFloor"]["epic"] = 0;
+                root["rarityWeights"]["perFloor"]["legendary"] = 0;
             });
             Assert.IsTrue(HasIssue(flatFloors, "rarityWeights.perFloor"));
 

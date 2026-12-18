@@ -1202,28 +1202,51 @@ namespace Shards.Core.Tests.Run
         }
 
         [Test]
-        public void 种子525_第二把史诗武器还没领时就排除只剩两种候选的武器门()
+        public void WP07_种子525_武器池扩到8把后仍保留武器门并抽到传说候选()
         {
             RunSim sim = RunSim.Start(525UL);
             sim.Step(DoorPolicy.First);
-            Assert.AreEqual(Rarity.Epic, sim.Run.Reward.Candidates[2].Rarity);
+            Assert.AreEqual(Rarity.Rare, sim.Run.Reward.Candidates[2].Rarity);
             Assert.AreEqual(AcquireStatus.NeedsDecision, sim.Run.Reward.Take(2).Status);
             Assert.IsTrue(sim.Run.Reward.ResolveReplace(sim.Harness.Weapons.Slots[0]).Succeeded);
 
             sim.Run.EnterDoor(1);
             sim.Run.CompleteRoom();
             Assert.AreEqual(3, sim.Run.Reward.Candidates.Count);
-            Assert.AreEqual(Rarity.Epic, sim.Run.Reward.Candidates[1].Rarity);
+            Assert.AreEqual(Rarity.Legendary, sim.Run.Reward.Candidates[1].Rarity, "8 把武器池里能抽到传说品质");
             Assert.AreEqual(AcquireStatus.NeedsDecision, sim.Run.Reward.Take(1).Status);
             Assert.IsTrue(sim.Run.Reward.ResolveReplace(sim.Harness.Weapons.Slots[1]).Succeeded);
-            Assert.AreEqual(2, RewardGenerator.CountEligible(sim.Build, RewardCategory.Weapon));
+            Assert.AreEqual(7, RewardGenerator.CountEligible(sim.Build, RewardCategory.Weapon), "只剩被携带到传说品质的那一把被排除");
             Assert.AreEqual(RewardCategory.Mod, sim.Run.Doors[0].Reward, Describe(sim.Run.Doors));
             Assert.AreEqual(RewardCategory.Relic, sim.Run.Doors[1].Reward);
             Assert.AreEqual(RoomFunction.Elite, sim.Run.Doors[2].Function);
-            Assert.AreEqual(RewardCategory.Boon, sim.Run.Doors[2].Reward);
+            Assert.AreEqual(RewardCategory.Weapon, sim.Run.Doors[2].Reward, "候选仍足三张,武器门不被排除");
             sim.Run.EnterDoor(2);
             sim.Run.CompleteRoom();
             Assert.AreEqual(3, sim.Run.Reward.Candidates.Count);
+        }
+
+        [Test]
+        public void WP07_武器候选不足三张时_路线仍排除武器门()
+        {
+            ContentDatabase content = RunFixtures.Db();
+            BuildHarness harness = RunFixtures.EmptyBuild(content);
+            harness.Build.UnlockedFilter = def => !(def is WeaponDef weapon)
+                || weapon.Id == RunFixtures.IronBlade || weapon.Id == RunFixtures.Rifle;
+            RunState run = RunState.Start(content, new RunRandom(525UL), harness.Build);
+            Assert.AreEqual(2, RewardGenerator.CountEligible(harness.Build, RewardCategory.Weapon), "只有两把可用武器且都已携带在普通品质");
+            RoomPlan room = run.EnterDoor(0);
+            if (room.HasEnemies)
+            {
+                run.CompleteRoom();
+            }
+
+            Assert.IsNotNull(run.Reward);
+            Assert.AreNotEqual(RewardCategory.Weapon, run.Reward.Category, "不足三张候选时不生成武器奖励门");
+            foreach (RoomPlan door in run.Doors)
+            {
+                Assert.AreNotEqual(RewardCategory.Weapon, door.Reward);
+            }
         }
 
         // ---------- dynamic-difficulty:高难门的回报 ----------

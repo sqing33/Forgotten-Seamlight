@@ -100,25 +100,23 @@ namespace Shards.Core.Tests.Build
         }
 
         [Test]
-        public void 第一阶段的武器_剑2把枪2把()
+        public void WP07_首发武器_剑枪棍棒法杖各两把_共八把()
         {
-            int swords = 0;
-            int guns = 0;
+            var counts = new Dictionary<WeaponType, int>();
             foreach (WeaponDef weapon in _content.Weapons.Items)
             {
-                if (weapon.Type == WeaponType.Sword)
-                {
-                    swords++;
-                }
-                else
-                {
-                    guns++;
-                }
+                counts.TryGetValue(weapon.Type, out int count);
+                counts[weapon.Type] = count + 1;
             }
 
-            Assert.GreaterOrEqual(swords, 2);
-            Assert.GreaterOrEqual(guns, 2);
-            foreach (string id in new[] { RealContent.IronBlade, RealContent.Rapier, RealContent.Rifle, RealContent.HandCannon })
+            foreach (WeaponType type in new[] { WeaponType.Sword, WeaponType.Gun, WeaponType.Club, WeaponType.Staff })
+            {
+                Assert.AreEqual(2, counts.TryGetValue(type, out int count) ? count : 0, type + " 应有两把");
+            }
+
+            Assert.AreEqual(8, _content.Weapons.Count, "首发共 8 把武器");
+            foreach (string id in new[] { RealContent.IronBlade, RealContent.Rapier, RealContent.Rifle, RealContent.HandCannon,
+                "weapon.oak_club", "weapon.iron_mace", "weapon.ember_staff", "weapon.frost_staff" })
             {
                 Assert.IsTrue(_content.Weapons.Contains(id), id);
             }

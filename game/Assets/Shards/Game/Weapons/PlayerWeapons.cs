@@ -484,7 +484,9 @@ namespace Shards.Game.Weapons
                 return;
             }
 
-            _character.Avatar.SetHeldWeapon(held.Category == WeaponCategory.Ranged ? Characters.HeldWeaponKind.Gun : Characters.HeldWeaponKind.Sword);
+            _character.Avatar.SetHeldWeapon(held.Type == WeaponType.Gun || held.Type == WeaponType.Staff
+                ? Characters.HeldWeaponKind.Gun
+                : Characters.HeldWeaponKind.Sword);
         }
 
         private void OnAttackPhaseChanged(AttackPhaseChangedEvent evt)
