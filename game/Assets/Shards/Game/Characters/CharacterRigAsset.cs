@@ -71,6 +71,9 @@ namespace Shards.Game.Characters
         /// <summary>披风女子的绑定数据在 Resources 下的路径。</summary>
         public const string CloakWomanResourcePath = "Characters/CloakWomanRig";
 
+        /// <summary>守灯人(第三名正式角色)的绑定数据在 Resources 下的路径。</summary>
+        public const string LampkeeperResourcePath = "Characters/LampkeeperRig";
+
         /// <summary>这套资源的名字(只用于日志)。</summary>
         public string DisplayName;
 

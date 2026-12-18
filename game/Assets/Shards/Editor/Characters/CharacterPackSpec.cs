@@ -164,6 +164,7 @@ namespace Shards.Editor.Characters
             {
                 yield return KayKitAdventurers.Spec;
                 yield return CloakWoman.Spec;
+                yield return Lampkeeper.Spec;
             }
         }
 

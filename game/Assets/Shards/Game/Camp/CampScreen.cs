@@ -31,6 +31,12 @@ namespace Shards.Game.Camp
         /// <summary>角色选择项。</summary>
         public List<CampCharacterOption> Characters { get; set; } = new List<CampCharacterOption>();
 
+        /// <summary>当前选中角色起始主动技能的名称本地化键(WP-13);没有时为空。</summary>
+        public string StartingSkillNameKey { get; set; }
+
+        /// <summary>当前选中角色专属被动的说明本地化键(WP-13);没有时为空。</summary>
+        public string PassiveDescKey { get; set; }
+
         /// <summary>能不能出发;不能出发的理由由 <see cref="Notice"/> 给出。</summary>
         public bool CanDepart { get; set; }
 
@@ -178,8 +184,8 @@ namespace Shards.Game.Camp
 
             _prepare.Clear();
             Row("camp.prepare.character", PlayableCharacters.Selected.NameKey);
-            Row("camp.prepare.skill", "camp.value.none");
-            Row("camp.prepare.passive", "camp.value.none");
+            Row("camp.prepare.skill", string.IsNullOrEmpty(view.StartingSkillNameKey) ? "camp.value.none" : view.StartingSkillNameKey);
+            Row("camp.prepare.passive", string.IsNullOrEmpty(view.PassiveDescKey) ? "camp.value.none" : view.PassiveDescKey);
             Row("camp.prepare.capacity", "camp.capacity.value", CapacityArgs());
             Row("camp.prepare.difficulty", "camp.difficulty.dynamic");
 

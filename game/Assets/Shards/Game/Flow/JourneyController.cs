@@ -332,6 +332,14 @@ namespace Shards.Game.Flow
             var checkpoint = _save.Document?.Checkpoint;
             var profile = _save.Document?.Profile;
             var block = DepartBlock();
+            var characterContent = _boot.Combat?.Content ?? _boot.ContentDatabase;
+            var characterDef = CharacterCatalog.Selected(characterContent);
+            string startingSkillNameKey = null;
+            if (characterDef != null && characterContent != null)
+            {
+                SkillDef skillDef;
+                if (characterContent.Skills.TryGet(characterDef.StartingSkill, out skillDef)) startingSkillNameKey = skillDef.NameKey;
+            }
             string message = feedbackKey != null ? _campText.Format(feedbackKey)
                 : notice ?? (block != null ? _campText.Format(block) : null);
             var characters = new List<CampCharacterOption>();
@@ -352,6 +360,8 @@ namespace Shards.Game.Flow
                 ClaimableUkiyo = !MetaRules.IsUnlocked(profile, MetaRules.UkiyoUnlockId)
                     && MetaRules.IsConditionMet(profile, MetaRules.UkiyoUnlockId),
                 Characters = characters,
+                StartingSkillNameKey = startingSkillNameKey,
+                PassiveDescKey = characterDef != null ? characterDef.PassiveDescKey : null,
                 CanDepart = block == null,
                 CanResume = checkpoint != null && SaveUsable() && CanResumeCheckpoint(checkpoint),
                 Notice = message,
@@ -919,6 +929,9 @@ namespace Shards.Game.Flow
                 ShowMainMenu(T("journey.save.unavailable"));
                 return;
             }
+            // WP-13:断点记着这一局用的角色;旧断点没有这个字段时按默认角色(骑士)继续。
+            if (!string.IsNullOrEmpty(checkpoint.CharacterId) && PlayableCharacters.Find(checkpoint.CharacterId) != null)
+                PlayableCharacters.Select(checkpoint.CharacterId);
             _boot.Flow.TransitionTo(FlowStateId.RunIntro);
             _finished = false;
             try
@@ -1009,6 +1022,10 @@ namespace Shards.Game.Flow
             }
             if (Run.Build.Combinations != null && profile?.CodexCombinations != null)
                 Run.Build.Combinations.RestoreRegistered(profile.CodexCombinations);
+            // WP-13:角色数据表里的基础差异之外,把选中角色的起始主动技能与专属被动装到本局。
+            var characterContent = _boot.Combat?.Content ?? _boot.ContentDatabase;
+            var characterDef = CharacterCatalog.Selected(characterContent);
+            if (characterDef != null) CharacterRunSetup.Apply(Run.Build, characterContent, characterDef);
         }
 
         bool HasFutureModChoice()
@@ -1198,7 +1215,7 @@ namespace Shards.Game.Flow
                 TradeLedger trade = CaptureTrade();
                 CrossingCheckpoint checkpoint = _checkpoint != null && _checkpoint.RoomIndex == Run.CurrentRoom.RoomIndex
                     ? _checkpoint.WithStoryState(state, trade, Run.RevivesLeft, Run.RevivesUsed)
-                    : CrossingCheckpoint.Capture(Run, _runId, state, trade);
+                    : CrossingCheckpoint.Capture(Run, _runId, state, trade, PlayableCharacters.SelectedId);
                 var write = _save.Save(checkpoint, state);
                 if (write == ProgressWrite.Saved) _checkpoint = checkpoint;
             }
@@ -1373,7 +1390,7 @@ namespace Shards.Game.Flow
             {
                 string story = _story?.ExportState();
                 TradeLedger trade = CaptureTrade();
-                CrossingCheckpoint checkpoint = CrossingCheckpoint.Capture(Run, _runId, story, trade);
+                CrossingCheckpoint checkpoint = CrossingCheckpoint.Capture(Run, _runId, story, trade, PlayableCharacters.SelectedId);
                 var write = _save.Save(checkpoint, story);
                 _savedState = key;
                 if (write == ProgressWrite.Saved)
@@ -1754,7 +1771,7 @@ namespace Shards.Game.Flow
                 if (Run.Phase == RunPhase.InRoom && _checkpoint != null && _checkpoint.RoomIndex == Run.CurrentRoom.RoomIndex)
                     checkpoint = _checkpoint.WithStoryState(story, trade, Run.RevivesLeft, Run.RevivesUsed);
                 else
-                    checkpoint = CrossingCheckpoint.Capture(Run, _runId, story, trade);
+                    checkpoint = CrossingCheckpoint.Capture(Run, _runId, story, trade, PlayableCharacters.SelectedId);
                 var write = _save.Save(checkpoint, story);
                 if (write == ProgressWrite.Saved)
                 {

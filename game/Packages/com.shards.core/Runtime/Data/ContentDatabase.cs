@@ -34,6 +34,8 @@ namespace Shards.Core.Data
             // 碎片世界与房间模板(任务 4.5)
             Worlds = Register(new ContentTable<WorldDef>(ContentTables.Worlds, "worlds.json"));
             RoomTemplates = Register(new ContentTable<RoomTemplateDef>(ContentTables.RoomTemplates, "room_templates.json"));
+            // 可选角色(WP-13)
+            Characters = Register(new ContentTable<CharacterDef>(ContentTables.Characters, "characters.json"));
         }
 
         public ContentTable<TagDef> Tags { get; }
@@ -79,6 +81,9 @@ namespace Shards.Core.Data
 
         /// <summary>局编排参数(run.json)。文件缺失或损坏时为 null,此时加载结果里有对应的问题。</summary>
         public RunConfig Run { get; internal set; }
+
+        /// <summary>可选角色数据表(characters.json,WP-13)。</summary>
+        public ContentTable<CharacterDef> Characters { get; }
 
         /// <summary>全部表,按登记顺序。</summary>
         public IReadOnlyList<IContentTable> Tables

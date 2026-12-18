@@ -25,6 +25,9 @@ namespace Shards.Core.Data
         // 碎片世界与房间模板(任务 4.5)
         public const string Worlds = "worlds";
         public const string RoomTemplates = "roomTemplates";
+
+        // 可选角色(WP-13)
+        public const string Characters = "characters";
     }
 
     /// <summary>一张内容表(不带类型参数的视图,供加载与校验使用)。</summary>

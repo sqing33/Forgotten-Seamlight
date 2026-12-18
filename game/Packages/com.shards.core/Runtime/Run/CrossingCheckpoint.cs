@@ -45,8 +45,10 @@ namespace Shards.Core.Run
         // WP-05 可选扩展：旧断点缺少时按 0 读取，不拒载。
         [JsonProperty] public int RevivesLeft { get; private set; }
         [JsonProperty] public int RevivesUsed { get; private set; }
+        // WP-13 可选扩展：旧断点缺少时按空读取（按默认角色骑士处理），不拒载。
+        [JsonProperty] public string CharacterId { get; private set; }
 
-        public static CrossingCheckpoint Capture(RunState run, string runId, string storyState = null, TradeLedger trade = null)
+        public static CrossingCheckpoint Capture(RunState run, string runId, string storyState = null, TradeLedger trade = null, string characterId = null)
         {
             if (run == null) throw new ArgumentNullException(nameof(run));
             if (string.IsNullOrWhiteSpace(runId)) throw new ArgumentException("局号不能为空。", nameof(runId));
@@ -82,6 +84,7 @@ namespace Shards.Core.Run
                 Trade = trade,
                 RevivesLeft = run.RevivesLeft,
                 RevivesUsed = run.RevivesUsed,
+                CharacterId = characterId,
             };
             return checkpoint;
         }
@@ -115,6 +118,7 @@ namespace Shards.Core.Run
                 Trade = trade ?? Trade,
                 RevivesLeft = revivesLeft ?? RevivesLeft,
                 RevivesUsed = revivesUsed ?? RevivesUsed,
+                CharacterId = CharacterId,
             };
         }
 

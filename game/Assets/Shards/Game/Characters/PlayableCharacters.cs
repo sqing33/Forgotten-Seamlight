@@ -32,6 +32,8 @@ namespace Shards.Game.Characters
 
         public const string CloakWomanId = "cloak-woman";
 
+        public const string LampkeeperId = "lampkeeper";
+
         public const string DefaultId = KnightId;
 
         public const string CommandLineArgument = "-shardsCharacter";
@@ -41,6 +43,7 @@ namespace Shards.Game.Characters
         {
             new PlayableCharacter(KnightId, "character.knight.name", CharacterRigAsset.PlayerResourcePath),
             new PlayableCharacter(CloakWomanId, "character.cloak-woman.name", CharacterRigAsset.CloakWomanResourcePath),
+            new PlayableCharacter(LampkeeperId, "character.lampkeeper.name", CharacterRigAsset.LampkeeperResourcePath),
         };
 
         private static PlayableCharacter _selected;

@@ -77,12 +77,17 @@ namespace Shards.Game.Player
             var avatar = PlayerAvatar.Build(root, body);
             var character = root.AddComponent<PlayerCharacter>();
 
-            // 玩家的战斗单位:生命来自角色配置,闪避、受击保护、韧性等规则参数由规则核心从 combat.json 取。
-            var actor = combat.AttachPlayer(root, UnitId, config.Vitals.MaxHealth, new Vector3(0f, body.Height * 0.5f, 0f));
+            // 角色的基础生命/移速来自 characters.json 的角色数据表(WP-13);找不到定义时回落到角色配置(旧内容/旧测试)。
+            var characterDef = CharacterCatalog.Selected(combat.Content);
+            float maxHealth = characterDef != null ? characterDef.BaseHealth : config.Vitals.MaxHealth;
+            float moveSpeed = characterDef != null ? characterDef.MoveSpeed : config.Movement.MoveSpeed;
+
+            // 玩家的战斗单位:生命来自角色数据,闪避、受击保护、韧性等规则参数由规则核心从 combat.json 取。
+            var actor = combat.AttachPlayer(root, UnitId, maxHealth, new Vector3(0f, body.Height * 0.5f, 0f));
             actor.AimSource = () => character.View != null ? character.View.Aim : default;
 
-            // 移动速度是规则核心里的一个属性:基础值来自角色配置,瞄准减速、共鸣加速等以修正器作用在它上面。
-            actor.Unit.Stats.SetBase(StatIds.MoveSpeed, config.Movement.MoveSpeed);
+            // 移动速度是规则核心里的一个属性:基础值来自角色数据,瞄准减速、共鸣加速等以修正器作用在它上面。
+            actor.Unit.Stats.SetBase(StatIds.MoveSpeed, moveSpeed);
 
             var playerController = root.AddComponent<PlayerController>();
             var interactor = root.AddComponent<Interactor>();
