@@ -112,6 +112,8 @@ namespace Shards.Game.UI.Screens
                 if (camp == null) campButton.style.display = DisplayStyle.None;
                 else _main.Click("main-camp", camp, close: true);
             }
+            var creditsButton = _main.Root.Q<Button>("main-credits");
+            if (creditsButton != null) _main.Click("main-credits", ShowCredits);
             _main.Click("main-settings", Settings);
             _main.Click("main-exit", () => AppExit.Quit(0));
         }
@@ -235,7 +237,7 @@ namespace Shards.Game.UI.Screens
             page.Click("recovery-yes", confirm, close: true);
         }
 
-        public void ShowArchive(IReadOnlyList<StoryArchiveEntry> entries, Action close = null)
+        public void ShowArchive(IReadOnlyList<StoryArchiveEntry> entries, Action close = null, Action replayEnding = null)
         {
             var page = Push(new Page("JourneyDialog"));
             Ui.Text.Set(page.Root.Q<Label>("dialog-title"), "journey.story.archive");
@@ -256,6 +258,38 @@ namespace Shards.Game.UI.Screens
             Ui.Text.Set(back, "journey.story.close");
             page.Click("archive-close", close ?? (() => { }), close: true);
             page.Root.Q<Button>("confirm").style.display = DisplayStyle.None;
+            var extra = page.Root.Q<Button>("dialog-extra");
+            if (extra != null)
+            {
+                extra.name = "archive-replay-ending";
+                if (replayEnding == null) extra.style.display = DisplayStyle.None;
+                else
+                {
+                    extra.style.display = DisplayStyle.Flex;
+                    Ui.Text.Set(extra, "journey.story.replay");
+                    page.Click("archive-replay-ending", replayEnding, close: true);
+                }
+            }
+        }
+
+        /// <summary>制作名单：主菜单与结算页共用。</summary>
+        public void ShowCredits()
+        {
+            var page = Push(new Page("JourneyDialog"));
+            Ui.Text.Set(page.Root.Q<Label>("dialog-title"), "journey.credits.title");
+            foreach (var key in new[]
+            {
+                "journey.credits.intro", "journey.credits.design", "journey.credits.art", "journey.credits.audio",
+                "journey.credits.tech", "journey.credits.font", "journey.credits.thanks",
+            })
+            {
+                page.Line(Ui.Text.Format(key));
+            }
+            page.Root.Q<Button>("back").name = "credits-close";
+            page.Click("credits-close", page.Close, close: true);
+            page.Root.Q<Button>("confirm").style.display = DisplayStyle.None;
+            var extra = page.Root.Q<Button>("dialog-extra");
+            if (extra != null) extra.style.display = DisplayStyle.None;
         }
 
         public void ShowStory(string text, float seconds, Action done)
@@ -396,6 +430,8 @@ namespace Shards.Game.UI.Screens
             JourneyResults.Populate(page.Root, Ui.Text, result, crossing, settlement, balance);
             page.Click("results-again", restart, close: true);
             page.Click("results-menu", menu, close: true);
+            var creditsButton = page.Root.Q<Button>("results-credits");
+            if (creditsButton != null) page.Click("results-credits", ShowCredits);
             var campButton = page.Root.Q<Button>("results-camp");
             if (campButton == null) return;
             if (camp == null) campButton.style.display = DisplayStyle.None;
