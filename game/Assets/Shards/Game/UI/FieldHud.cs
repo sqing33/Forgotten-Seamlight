@@ -241,7 +241,7 @@ namespace Shards.Game.UI
                 if (weapon != view.Weapon)
                 {
                     view.Weapon = weapon;
-                    view.Icon = weapon.Gun == null ? FieldSymbol.Sword : FieldSymbol.Gun;
+                    view.Icon = FieldHudSymbols.Weapon(weapon.Def.Type);
                     view.Plate[1].MarkDirtyRepaint();
                     _ui.Text.Set(view.Name, weapon.Def.NameKey);
                 }
@@ -269,7 +269,7 @@ namespace Shards.Game.UI
                 }
             }
 
-            Skill(0, "weapon.action.skill", held?.SkillCooldown, held?.Gun == null ? FieldSymbol.Sword : FieldSymbol.Gun);
+            Skill(0, "weapon.action.skill", held?.SkillCooldown, held != null ? FieldHudSymbols.Weapon(held.Def.Type) : FieldSymbol.Sword);
             for (var i = 0; i < build.Skills.SlotCount; i++)
             {
                 var skill = build.Skills.Get(i);

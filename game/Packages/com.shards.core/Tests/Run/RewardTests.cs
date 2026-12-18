@@ -231,19 +231,19 @@ namespace Shards.Core.Tests.Run
                 }
             }
 
-            CollectionAssert.AreEquivalent(new[] { Rarity.Common, Rarity.Rare, Rarity.Epic }, qualitiesSeen);
+            CollectionAssert.AreEquivalent(new[] { Rarity.Common, Rarity.Rare, Rarity.Epic, Rarity.Legendary }, qualitiesSeen);
         }
 
         [Test]
         public void 已经是最高品质的携带武器不再出现在候选里()
         {
             BuildHarness run = RunFixtures.EmptyBuild();
-            run.Give(RunFixtures.IronBlade, Rarity.Epic);
-            run.Give(RunFixtures.Rifle, Rarity.Rare);
+            run.Give(RunFixtures.IronBlade, Rarity.Legendary);
+            run.Give(RunFixtures.Rifle, Rarity.Epic);
 
             Assert.AreEqual(0, RewardGenerator.AllowedQualities(run.Build, RunFixtures.Db().Weapons.Get(RunFixtures.IronBlade)).Count);
-            CollectionAssert.AreEqual(new[] { Rarity.Epic }, RewardGenerator.AllowedQualities(run.Build, RunFixtures.Db().Weapons.Get(RunFixtures.Rifle)));
-            Assert.AreEqual(3, RewardGenerator.CountEligible(run.Build, RewardCategory.Weapon));
+            CollectionAssert.AreEqual(new[] { Rarity.Legendary }, RewardGenerator.AllowedQualities(run.Build, RunFixtures.Db().Weapons.Get(RunFixtures.Rifle)));
+            Assert.AreEqual(7, RewardGenerator.CountEligible(run.Build, RewardCategory.Weapon));
 
             for (ulong seed = 1; seed <= SeedCount; seed++)
             {
@@ -254,7 +254,7 @@ namespace Shards.Core.Tests.Run
                     Assert.AreNotEqual(RunFixtures.IronBlade, candidate.Def.Id);
                     if (candidate.Def.Id == RunFixtures.Rifle)
                     {
-                        Assert.AreEqual(Rarity.Epic, candidate.Rarity);
+                        Assert.AreEqual(Rarity.Legendary, candidate.Rarity);
                     }
                 }
             }

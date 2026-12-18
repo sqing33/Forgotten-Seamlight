@@ -44,6 +44,7 @@ namespace Shards.Game.Projectiles
         private readonly HitDistanceComparer _byDistance = new HitDistanceComparer();
         private readonly Material[] _materials = new Material[3];
         private readonly Dictionary<string, Material> _visualMaterials = new Dictionary<string, Material>();
+        private readonly Dictionary<long, ActiveAreaField> _areaFields = new Dictionary<long, ActiveAreaField>();
         private RaycastHit[] _hits;
         private CombatWorld _world;
         private DisplacementEntry _displacement;
@@ -85,6 +86,10 @@ namespace Shards.Game.Projectiles
             _subscriptions = new EffectScope(this, world.Bus);
             _subscriptions.Subscribe<SpawnProjectileRequest>(OnSpawnRequest);
             _subscriptions.Subscribe<AreaEffectRequest>(OnAreaEffectRequest);
+            _subscriptions.Subscribe<PointAreaRequest>(OnPointAreaRequest);
+            _subscriptions.Subscribe<AreaFieldStartedEvent>(OnAreaFieldStarted);
+            _subscriptions.Subscribe<AreaFieldTickRequest>(OnAreaFieldTick);
+            _subscriptions.Subscribe<AreaFieldEndedEvent>(OnAreaFieldEnded);
             world.AddTickable(this);
 
             for (var i = 0; i < config.PrewarmCount; i++)
@@ -162,6 +167,13 @@ namespace Shards.Game.Projectiles
             {
                 End(_active[i], ProjectileEndReason.Cleared);
             }
+
+            foreach (var field in _areaFields.Values)
+            {
+                if (field.Visual != null) Destroy(field.Visual.gameObject);
+            }
+
+            _areaFields.Clear();
         }
 
         void ICombatTickable.CombatTick(float deltaTime)
@@ -189,6 +201,11 @@ namespace Shards.Game.Projectiles
             if (projectile.IsReturning && !SteerHome(projectile, position))
             {
                 return;
+            }
+
+            if (spec.HomingTurnRate > 0f && !projectile.IsReturning)
+            {
+                projectile.Direction = SteerHoming(projectile, position, deltaTime);
             }
 
             // 这一趟还能飞多远;射程按"飞行速度乘时间"计,所以被风吹慢的投射物也会按时消失。
@@ -257,6 +274,57 @@ namespace Shards.Game.Projectiles
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// 轻追踪(WP-07 法杖元素弹):朝最近的敌方单位缓慢转向,每秒最多转 spec.HomingTurnRate 度。
+        /// 转向只基于世界位置,并仍经过活动空间的收口,所以六个视角档位下的跟踪方式一致。
+        /// </summary>
+        private Vector3 SteerHoming(Projectile projectile, Vector3 position, float deltaTime)
+        {
+            var spec = projectile.Spec;
+            if (!(spec.HomingTurnRate > 0f) || !(deltaTime > 0f))
+            {
+                return projectile.Direction;
+            }
+
+            CombatActor best = null;
+            var bestDistance = float.MaxValue;
+            var actors = _world.Actors;
+            for (var i = 0; i < actors.Count; i++)
+            {
+                var actor = actors[i];
+                if (actor == null || actor.IsDead || actor.Unit == projectile.State.Owner || actor.Unit.Faction == projectile.State.Faction
+                    || ReferenceEquals(actor.Unit, projectile.IgnoredUnit))
+                {
+                    continue;
+                }
+
+                var to = actor.Center - position;
+                var distance = to.magnitude;
+                if (distance < 1e-4f || distance > spec.Range || distance >= bestDistance)
+                {
+                    continue;
+                }
+
+                best = actor;
+                bestDistance = distance;
+            }
+
+            if (best == null)
+            {
+                return projectile.Direction;
+            }
+
+            var desired = ConstrainDirection(position, best.Center - position);
+            if (desired == Vector3.zero)
+            {
+                return projectile.Direction;
+            }
+
+            var rotated = Vector3.RotateTowards(projectile.Direction, desired, spec.HomingTurnRate * Mathf.Deg2Rad * deltaTime, 0f);
+            var constrained = ConstrainDirection(position, rotated);
+            return constrained != Vector3.zero ? constrained : projectile.Direction;
         }
 
         /// <summary>
@@ -493,6 +561,141 @@ namespace Shards.Game.Projectiles
             AreaVisualCount++;
             ReportVisual(request.Visual);
             AreaEffectApplied?.Invoke(request, center, applied);
+        }
+
+        /// <summary>
+        /// 规则核心请求一次落在瞄准处的范围效果(WP-07 法杖蓄力松开):圆心取发起者当前视角档位的瞄准落点。
+        /// </summary>
+        private void OnPointAreaRequest(PointAreaRequest request)
+        {
+            var owner = CombatWorld.ActorOf(request.Owner);
+            if (owner == null)
+            {
+                return;
+            }
+
+            var center = new Vector3(owner.Aim.TargetPoint.x, owner.Position.y, owner.Aim.TargetPoint.z);
+            ApplyCircle(request, center, request.Radius, request.Owner, request.Visual);
+        }
+
+        private void ApplyCircle(PointAreaRequest request, Vector3 center, float radius, CombatUnit source, string visual)
+        {
+            var circle = new HitShapeDef { Kind = HitShapeKind.Sector, Radius = radius, Angle = 360f };
+            var pose = new AttackPose(center, center + Vector3.up * 0.1f, Vector3.forward, Vector3.forward);
+            _world.HitQuery.Collect(circle, pose, null, _areaCandidates);
+            for (var i = 0; i < _areaCandidates.Count; i++)
+            {
+                var target = _areaCandidates[i].Actor;
+                if (target == null || target.IsDead)
+                {
+                    continue;
+                }
+
+                var result = request.ApplyTo(target.Unit);
+                if (result == null)
+                {
+                    continue;
+                }
+
+                var direction = target.Position - center;
+                direction.y = 0f;
+                _world.Deliver(result, target.Center, direction);
+            }
+
+            _areaCandidates.Clear();
+            SpawnAreaVisual(center, radius, visual, source);
+        }
+
+        private void OnAreaFieldStarted(AreaFieldStartedEvent evt)
+        {
+            var owner = CombatWorld.ActorOf(evt.Owner);
+            if (owner == null || evt.Radius <= 0f)
+            {
+                return;
+            }
+
+            Vector3 point = evt.PlaceAtAim ? owner.Aim.TargetPoint : owner.Position;
+            var center = new Vector3(point.x, owner.Position.y, point.z);
+            var preset = ProjectileVisuals.FindArea(evt.Visual);
+            var color = preset != null ? preset.Color : new Color(0.72f, 0.55f, 1f);
+            var visual = AreaFieldVisual.Create(transform, center, evt.Radius, ProjectileVisuals.Tint(color, evt.Owner),
+                "Area Field " + (string.IsNullOrEmpty(evt.Visual) ? "generic" : evt.Visual));
+            if (_areaFields.TryGetValue(evt.FieldId, out var existing))
+            {
+                if (existing.Visual != null) Destroy(existing.Visual.gameObject);
+            }
+
+            _areaFields[evt.FieldId] = new ActiveAreaField { Center = center, Radius = evt.Radius, Owner = evt.Owner, Visual = visual };
+            ReportVisual(evt.Visual);
+        }
+
+        private void OnAreaFieldTick(AreaFieldTickRequest request)
+        {
+            if (!_areaFields.TryGetValue(request.FieldId, out var field))
+            {
+                return;
+            }
+
+            var circle = new HitShapeDef { Kind = HitShapeKind.Sector, Radius = request.Radius > 0f ? request.Radius : field.Radius, Angle = 360f };
+            var pose = new AttackPose(field.Center, field.Center + Vector3.up * 0.1f, Vector3.forward, Vector3.forward);
+            _world.HitQuery.Collect(circle, pose, null, _areaCandidates);
+            for (var i = 0; i < _areaCandidates.Count; i++)
+            {
+                var target = _areaCandidates[i].Actor;
+                if (target == null || target.IsDead)
+                {
+                    continue;
+                }
+
+                var result = request.ApplyTo(target.Unit);
+                if (result == null)
+                {
+                    continue;
+                }
+
+                var direction = target.Position - field.Center;
+                direction.y = 0f;
+                _world.Deliver(result, target.Center, direction);
+            }
+
+            _areaCandidates.Clear();
+
+            // 每一跳给一圈扩散提示,让法阵的持续伤害有可读的节拍。
+            var preset = ProjectileVisuals.FindArea(request.Visual);
+            var color = preset != null ? preset.Color : new Color(0.72f, 0.55f, 1f);
+            AreaEffectVisual.Create(transform, field.Center, circle.Radius, ProjectileVisuals.Tint(color, field.Owner), "Area Field Tick");
+            AreaVisualCount++;
+        }
+
+        private void OnAreaFieldEnded(AreaFieldEndedEvent evt)
+        {
+            if (_areaFields.TryGetValue(evt.FieldId, out var field))
+            {
+                if (field.Visual != null) Destroy(field.Visual.gameObject);
+                _areaFields.Remove(evt.FieldId);
+            }
+        }
+
+        private void SpawnAreaVisual(Vector3 center, float radius, string visual, CombatUnit source)
+        {
+            var preset = ProjectileVisuals.FindArea(visual);
+            var color = preset != null ? preset.Color : new Color(0.9f, 0.9f, 0.9f);
+            if (preset == null && !string.IsNullOrEmpty(visual) && _reportedVisuals.Add("area:" + visual))
+            {
+                Debug.Log($"[Shards] 范围效果的表现标识 \"{visual}\" 还没有绑定外观,先用占位表现。");
+            }
+
+            AreaEffectVisual.Create(transform, center, radius, ProjectileVisuals.Tint(color, source),
+                "Area Effect " + (string.IsNullOrEmpty(visual) ? "generic" : visual));
+            AreaVisualCount++;
+        }
+
+        private sealed class ActiveAreaField
+        {
+            public Vector3 Center;
+            public float Radius;
+            public CombatUnit Owner;
+            public AreaFieldVisual Visual;
         }
 
         private Projectile CreatePooled()

@@ -1,0 +1,889 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="82" result="Passed" total="82" passed="82" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 02:51:27Z" end-time="2026-12-18 02:53:18Z" duration="111.4184707">
+  <test-suite type="TestSuite" id="2021" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="851" result="Passed" start-time="2026-12-18 02:51:27Z" end-time="2026-12-18 02:53:18Z" duration="111.418471" total="82" passed="82" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="2022" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="851" result="Passed" start-time="2026-12-18 02:51:27Z" end-time="2026-12-18 02:53:18Z" duration="111.410458" total="82" passed="82" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17456" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3037" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="851" result="Passed" start-time="2026-12-18 02:51:27Z" end-time="2026-12-18 02:53:18Z" duration="111.396805" total="82" passed="82" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3038" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="851" result="Passed" start-time="2026-12-18 02:51:27Z" end-time="2026-12-18 02:53:18Z" duration="111.393093" total="82" passed="82" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2077" name="CharacterAnimationTests" fullname="Shards.Tests.CharacterAnimationTests" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-18 02:51:27Z" end-time="2026-12-18 02:51:45Z" duration="18.666477" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="2082" name="Attack_SwingClipIsAlignedToTheTimelinePhases_WhateverTheirDurations" fullname="Shards.Tests.CharacterAnimationTests.Attack_SwingClipIsAlignedToTheTimelinePhases_WhateverTheirDurations" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-18 02:51:27Z" end-time="2026-12-18 02:51:30Z" duration="3.293662" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="2080" name="Attack_SwingClipIsAlignedToTheTimelinePhases_WhateverTheirDurations(1.0f)" fullname="Shards.Tests.CharacterAnimationTests.Attack_SwingClipIsAlignedToTheTimelinePhases_WhateverTheirDurations(1.0f)" methodname="Attack_SwingClipIsAlignedToTheTimelinePhases_WhateverTheirDurations" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="97046148" result="Passed" start-time="2026-12-18 02:51:27Z" end-time="2026-12-18 02:51:29Z" duration="2.078311" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 挥砍:生效窗口内剑尖从 (-0.31, 1.00, 0.61) 扫到 (1.15, 0.18, 0.63),扫过 1.677 米。
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="2081" name="Attack_SwingClipIsAlignedToTheTimelinePhases_WhateverTheirDurations(2.5f)" fullname="Shards.Tests.CharacterAnimationTests.Attack_SwingClipIsAlignedToTheTimelinePhases_WhateverTheirDurations(2.5f)" methodname="Attack_SwingClipIsAlignedToTheTimelinePhases_WhateverTheirDurations" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="999824073" result="Passed" start-time="2026-12-18 02:51:29Z" end-time="2026-12-18 02:51:30Z" duration="1.209404" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 挥砍:生效窗口内剑尖从 (-0.31, 1.00, 0.61) 扫到 (1.15, 0.18, 0.63),扫过 1.677 米。
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="2084" name="Combo_EachStageEventPicksItsSwing_AndTheFinisherIsFullBody" fullname="Shards.Tests.CharacterAnimationTests.Combo_EachStageEventPicksItsSwing_AndTheFinisherIsFullBody" methodname="Combo_EachStageEventPicksItsSwing_AndTheFinisherIsFullBody" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="174549244" result="Passed" start-time="2026-12-18 02:51:30Z" end-time="2026-12-18 02:51:31Z" duration="1.205174" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="2089" name="Dodge_PlaysTheDirectionalClipOverTheRulesDuration" fullname="Shards.Tests.CharacterAnimationTests.Dodge_PlaysTheDirectionalClipOverTheRulesDuration" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-18 02:51:31Z" end-time="2026-12-18 02:51:34Z" duration="2.577571" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="2087" name="Dodge_PlaysTheDirectionalClipOverTheRulesDuration(&quot;back&quot;)" fullname="Shards.Tests.CharacterAnimationTests.Dodge_PlaysTheDirectionalClipOverTheRulesDuration(&quot;back&quot;)" methodname="Dodge_PlaysTheDirectionalClipOverTheRulesDuration" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="259663458" result="Passed" start-time="2026-12-18 02:51:31Z" end-time="2026-12-18 02:51:33Z" duration="1.275158" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+              <test-case id="2088" name="Dodge_PlaysTheDirectionalClipOverTheRulesDuration(&quot;input&quot;)" fullname="Shards.Tests.CharacterAnimationTests.Dodge_PlaysTheDirectionalClipOverTheRulesDuration(&quot;input&quot;)" methodname="Dodge_PlaysTheDirectionalClipOverTheRulesDuration" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="1988763876" result="Passed" start-time="2026-12-18 02:51:33Z" end-time="2026-12-18 02:51:34Z" duration="1.299951" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="2093" name="FirstPerson_HidesTheAnimatedBody_AndShowsTheHeldWeaponOnTheViewAnchor" fullname="Shards.Tests.CharacterAnimationTests.FirstPerson_HidesTheAnimatedBody_AndShowsTheHeldWeaponOnTheViewAnchor" methodname="FirstPerson_HidesTheAnimatedBody_AndShowsTheHeldWeaponOnTheViewAnchor" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="1624189273" result="Passed" start-time="2026-12-18 02:51:34Z" end-time="2026-12-18 02:51:35Z" duration="1.303308" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2086" name="Guard_HoldBlockHitAndParry" fullname="Shards.Tests.CharacterAnimationTests.Guard_HoldBlockHitAndParry" methodname="Guard_HoldBlockHitAndParry" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="674142860" result="Passed" start-time="2026-12-18 02:51:35Z" end-time="2026-12-18 02:51:36Z" duration="1.302908" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2090" name="Hit_FlinchStaggerAndDeath" fullname="Shards.Tests.CharacterAnimationTests.Hit_FlinchStaggerAndDeath" methodname="Hit_FlinchStaggerAndDeath" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="92122321" result="Passed" start-time="2026-12-18 02:51:36Z" end-time="2026-12-18 02:51:38Z" duration="1.318044" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2079" name="Locomotion_FollowsTheMotorState_IdleRunJumpLand" fullname="Shards.Tests.CharacterAnimationTests.Locomotion_FollowsTheMotorState_IdleRunJumpLand" methodname="Locomotion_FollowsTheMotorState_IdleRunJumpLand" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="681329657" result="Passed" start-time="2026-12-18 02:51:38Z" end-time="2026-12-18 02:51:39Z" duration="1.327241" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2083" name="MapAttackTime_HandlesInstantPhases" fullname="Shards.Tests.CharacterAnimationTests.MapAttackTime_HandlesInstantPhases" methodname="MapAttackTime_HandlesInstantPhases" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="1611951605" result="Passed" start-time="2026-12-18 02:51:39Z" end-time="2026-12-18 02:51:40Z" duration="1.232889" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2092" name="Pause_FreezesThePose" fullname="Shards.Tests.CharacterAnimationTests.Pause_FreezesThePose" methodname="Pause_FreezesThePose" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="222639988" result="Passed" start-time="2026-12-18 02:51:40Z" end-time="2026-12-18 02:51:42Z" duration="1.246411" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2078" name="Player_UsesTheImportedModel_FacingForwardAtHumanScaleWithFeetOnTheGround" fullname="Shards.Tests.CharacterAnimationTests.Player_UsesTheImportedModel_FacingForwardAtHumanScaleWithFeetOnTheGround" methodname="Player_UsesTheImportedModel_FacingForwardAtHumanScaleWithFeetOnTheGround" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="1756122425" result="Passed" start-time="2026-12-18 02:51:42Z" end-time="2026-12-18 02:51:43Z" duration="1.230829" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 角色包围盒:底 -0.004,顶 1.692,宽 0.938,深 0.881;绑定数据记的身高 1.700。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2091" name="RootMotion_NoClipMovesTheCharacterOrCarriesTheBodyAway" fullname="Shards.Tests.CharacterAnimationTests.RootMotion_NoClipMovesTheCharacterOrCarriesTheBodyAway" methodname="RootMotion_NoClipMovesTheCharacterOrCarriesTheBodyAway" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="1631408" result="Passed" start-time="2026-12-18 02:51:43Z" end-time="2026-12-18 02:51:44Z" duration="1.356204" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2085" name="WeaponEvents_DriveHeldModelStanceFireAimSkillAndSwap" fullname="Shards.Tests.CharacterAnimationTests.WeaponEvents_DriveHeldModelStanceFireAimSkillAndSwap" methodname="WeaponEvents_DriveHeldModelStanceFireAimSkillAndSwap" classname="Shards.Tests.CharacterAnimationTests" runstate="Runnable" seed="1523603402" result="Passed" start-time="2026-12-18 02:51:44Z" end-time="2026-12-18 02:51:45Z" duration="1.260358" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2278" name="FieldHudTests" fullname="Shards.Tests.FieldHudTests" classname="Shards.Tests.FieldHudTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-18 02:51:45Z" end-time="2026-12-18 02:51:52Z" duration="6.813352" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2280" name="AimFollowsCameraAndPointer_WindForecastDoesNotMoveVitalsOrSkills" fullname="Shards.Tests.FieldHudTests.AimFollowsCameraAndPointer_WindForecastDoesNotMoveVitalsOrSkills" methodname="AimFollowsCameraAndPointer_WindForecastDoesNotMoveVitalsOrSkills" classname="Shards.Tests.FieldHudTests" runstate="Runnable" seed="369465273" result="Passed" start-time="2026-12-18 02:51:45Z" end-time="2026-12-18 02:51:47Z" duration="1.311346" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2282" name="EliteIsMarkedBeforeDamage_BossHasFixedPhaseDivider_AlertTracksCancellation" fullname="Shards.Tests.FieldHudTests.EliteIsMarkedBeforeDamage_BossHasFixedPhaseDivider_AlertTracksCancellation" methodname="EliteIsMarkedBeforeDamage_BossHasFixedPhaseDivider_AlertTracksCancellation" classname="Shards.Tests.FieldHudTests" runstate="Runnable" seed="750742696" result="Passed" start-time="2026-12-18 02:51:47Z" end-time="2026-12-18 02:51:48Z" duration="1.291233" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2279" name="HealthAndCooldownFollowBuild_OnlyTheHeldGunShowsMagazine" fullname="Shards.Tests.FieldHudTests.HealthAndCooldownFollowBuild_OnlyTheHeldGunShowsMagazine" methodname="HealthAndCooldownFollowBuild_OnlyTheHeldGunShowsMagazine" classname="Shards.Tests.FieldHudTests" runstate="Runnable" seed="1395116153" result="Passed" start-time="2026-12-18 02:51:48Z" end-time="2026-12-18 02:51:50Z" duration="1.619600" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 表现标识 "shockwave" 还没有绑定外观,先用占位表现。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2281" name="HitsAndStacksUseCoreEvents_SettingsAndDeathClearTheirViews" fullname="Shards.Tests.FieldHudTests.HitsAndStacksUseCoreEvents_SettingsAndDeathClearTheirViews" methodname="HitsAndStacksUseCoreEvents_SettingsAndDeathClearTheirViews" classname="Shards.Tests.FieldHudTests" runstate="Runnable" seed="819395116" result="Passed" start-time="2026-12-18 02:51:50Z" end-time="2026-12-18 02:51:51Z" duration="1.309107" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 范围效果的表现标识 "burst_shock" 还没有绑定外观,先用占位表现。
+[Shards] 表现标识 "burst_shock" 还没有绑定外观,先用占位表现。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2283" name="ThreeDoorPlansAreReadableAtRange_ApproachShowsDetailsAndCurrentBinding" fullname="Shards.Tests.FieldHudTests.ThreeDoorPlansAreReadableAtRange_ApproachShowsDetailsAndCurrentBinding" methodname="ThreeDoorPlansAreReadableAtRange_ApproachShowsDetailsAndCurrentBinding" classname="Shards.Tests.FieldHudTests" runstate="Runnable" seed="396317105" result="Passed" start-time="2026-12-18 02:51:51Z" end-time="2026-12-18 02:51:52Z" duration="1.279376" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2300" name="GunWeaponTests" fullname="Shards.Tests.GunWeaponTests" classname="Shards.Tests.GunWeaponTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-18 02:51:52Z" end-time="2026-12-18 02:52:03Z" duration="10.668570" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2303" name="HandCannon_ReloadContinuesWhileHolstered" fullname="Shards.Tests.GunWeaponTests.HandCannon_ReloadContinuesWhileHolstered" methodname="HandCannon_ReloadContinuesWhileHolstered" classname="Shards.Tests.GunWeaponTests" runstate="Runnable" seed="1605980916" result="Passed" start-time="2026-12-18 02:51:52Z" end-time="2026-12-18 02:51:54Z" duration="1.357861" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2305" name="Rifle_Aiming_HitsWeakPointsHarderThanHipFire" fullname="Shards.Tests.GunWeaponTests.Rifle_Aiming_HitsWeakPointsHarderThanHipFire" methodname="Rifle_Aiming_HitsWeakPointsHarderThanHipFire" classname="Shards.Tests.GunWeaponTests" runstate="Runnable" seed="1188415661" result="Passed" start-time="2026-12-18 02:51:54Z" end-time="2026-12-18 02:51:55Z" duration="1.299666" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2306" name="Rifle_Aiming_SlowsThePlayerDown" fullname="Shards.Tests.GunWeaponTests.Rifle_Aiming_SlowsThePlayerDown" methodname="Rifle_Aiming_SlowsThePlayerDown" classname="Shards.Tests.GunWeaponTests" runstate="Runnable" seed="1297488455" result="Passed" start-time="2026-12-18 02:51:55Z" end-time="2026-12-18 02:51:56Z" duration="1.266223" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2307" name="Rifle_ChargedShot_PiercesThreeEnemiesInALine" fullname="Shards.Tests.GunWeaponTests.Rifle_ChargedShot_PiercesThreeEnemiesInALine" methodname="Rifle_ChargedShot_PiercesThreeEnemiesInALine" classname="Shards.Tests.GunWeaponTests" runstate="Runnable" seed="930391387" result="Passed" start-time="2026-12-18 02:51:56Z" end-time="2026-12-18 02:51:57Z" duration="1.281341" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2302" name="Rifle_HalfMagazine_StaysPartialUntilTKeyReloadsIt" fullname="Shards.Tests.GunWeaponTests.Rifle_HalfMagazine_StaysPartialUntilTKeyReloadsIt" methodname="Rifle_HalfMagazine_StaysPartialUntilTKeyReloadsIt" classname="Shards.Tests.GunWeaponTests" runstate="Runnable" seed="896420123" result="Passed" start-time="2026-12-18 02:51:57Z" end-time="2026-12-18 02:51:59Z" duration="1.431314" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2301" name="Rifle_HeldThroughTwoEmptyMagazines_AutoReloadsAndKeepsFiring" fullname="Shards.Tests.GunWeaponTests.Rifle_HeldThroughTwoEmptyMagazines_AutoReloadsAndKeepsFiring" methodname="Rifle_HeldThroughTwoEmptyMagazines_AutoReloadsAndKeepsFiring" classname="Shards.Tests.GunWeaponTests" runstate="Runnable" seed="1840699619" result="Passed" start-time="2026-12-18 02:51:59Z" end-time="2026-12-18 02:52:00Z" duration="1.458969" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2304" name="Rifle_PauseFreezesReload_ResumeCompletesIt" fullname="Shards.Tests.GunWeaponTests.Rifle_PauseFreezesReload_ResumeCompletesIt" methodname="Rifle_PauseFreezesReload_ResumeCompletesIt" classname="Shards.Tests.GunWeaponTests" runstate="Runnable" seed="193237429" result="Passed" start-time="2026-12-18 02:52:00Z" end-time="2026-12-18 02:52:02Z" duration="1.326367" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2308" name="RifleAndHandCannon_ShareTheAimSpecial_ButTheirShotsAndMagazinesDiffer" fullname="Shards.Tests.GunWeaponTests.RifleAndHandCannon_ShareTheAimSpecial_ButTheirShotsAndMagazinesDiffer" methodname="RifleAndHandCannon_ShareTheAimSpecial_ButTheirShotsAndMagazinesDiffer" classname="Shards.Tests.GunWeaponTests" runstate="Runnable" seed="808690117" result="Passed" start-time="2026-12-18 02:52:02Z" end-time="2026-12-18 02:52:03Z" duration="1.244400" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2362" name="JourneyAudioTests" fullname="Shards.Tests.JourneyAudioTests" classname="Shards.Tests.JourneyAudioTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-18 02:52:03Z" end-time="2026-12-18 02:52:14Z" duration="10.737600" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2363" name="DamageAndSkills_OnlySuccessfulActionsRequestSounds" fullname="Shards.Tests.JourneyAudioTests.DamageAndSkills_OnlySuccessfulActionsRequestSounds" methodname="DamageAndSkills_OnlySuccessfulActionsRequestSounds" classname="Shards.Tests.JourneyAudioTests" runstate="Runnable" seed="1377609882" result="Passed" start-time="2026-12-18 02:52:03Z" end-time="2026-12-18 02:52:04Z" duration="1.392565" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 表现标识 "shockwave" 还没有绑定外观,先用占位表现。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2364" name="Journey_MusicClearWindAndEnemyCues_UseSeparateClipsAndPools" fullname="Shards.Tests.JourneyAudioTests.Journey_MusicClearWindAndEnemyCues_UseSeparateClipsAndPools" methodname="Journey_MusicClearWindAndEnemyCues_UseSeparateClipsAndPools" classname="Shards.Tests.JourneyAudioTests" runstate="Runnable" seed="1906858352" result="Passed" start-time="2026-12-18 02:52:04Z" end-time="2026-12-18 02:52:06Z" duration="1.467880" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2365" name="MenusAndDisposal_UiOperationsPlayOnceAndOldBindingsAreRemoved" fullname="Shards.Tests.JourneyAudioTests.MenusAndDisposal_UiOperationsPlayOnceAndOldBindingsAreRemoved" methodname="MenusAndDisposal_UiOperationsPlayOnceAndOldBindingsAreRemoved" classname="Shards.Tests.JourneyAudioTests" runstate="Runnable" seed="1757242324" result="Passed" start-time="2026-12-18 02:52:06Z" end-time="2026-12-18 02:52:07Z" duration="1.430499" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2370" name="PlayClip_AllowsNewContentToRequestExistingAudioPool" fullname="Shards.Tests.JourneyAudioTests.PlayClip_AllowsNewContentToRequestExistingAudioPool" methodname="PlayClip_AllowsNewContentToRequestExistingAudioPool" classname="Shards.Tests.JourneyAudioTests" runstate="Runnable" seed="701878323" result="Passed" start-time="2026-12-18 02:52:07Z" end-time="2026-12-18 02:52:09Z" duration="1.278119" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2368" name="SevenEventCategories_AreDistinctClips_AndWarningUsesReservedPool" fullname="Shards.Tests.JourneyAudioTests.SevenEventCategories_AreDistinctClips_AndWarningUsesReservedPool" methodname="SevenEventCategories_AreDistinctClips_AndWarningUsesReservedPool" classname="Shards.Tests.JourneyAudioTests" runstate="Runnable" seed="1857831820" result="Passed" start-time="2026-12-18 02:52:09Z" end-time="2026-12-18 02:52:10Z" duration="1.276912" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2369" name="SevenEventClips_HaveDistinctTimbreFeatures" fullname="Shards.Tests.JourneyAudioTests.SevenEventClips_HaveDistinctTimbreFeatures" methodname="SevenEventClips_HaveDistinctTimbreFeatures" classname="Shards.Tests.JourneyAudioTests" runstate="Runnable" seed="1772386424" result="Passed" start-time="2026-12-18 02:52:10Z" end-time="2026-12-18 02:52:11Z" duration="1.265925" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2366" name="SixLaunchWorlds_SwitchMusicAndAmbience_WithoutResidualOrRestart" fullname="Shards.Tests.JourneyAudioTests.SixLaunchWorlds_SwitchMusicAndAmbience_WithoutResidualOrRestart" methodname="SixLaunchWorlds_SwitchMusicAndAmbience_WithoutResidualOrRestart" classname="Shards.Tests.JourneyAudioTests" runstate="Runnable" seed="1283114415" result="Passed" start-time="2026-12-18 02:52:11Z" end-time="2026-12-18 02:52:12Z" duration="1.341513" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Flow: RunIntro -> Results
+[Shards] Flow: Results -> None
+]]></output>
+            </test-case>
+            <test-case id="2367" name="TimeControllerPause_SuspendsWorldAudio_AndResumeRestoresIt" fullname="Shards.Tests.JourneyAudioTests.TimeControllerPause_SuspendsWorldAudio_AndResumeRestoresIt" methodname="TimeControllerPause_SuspendsWorldAudio_AndResumeRestoresIt" classname="Shards.Tests.JourneyAudioTests" runstate="Runnable" seed="2064521205" result="Passed" start-time="2026-12-18 02:52:12Z" end-time="2026-12-18 02:52:14Z" duration="1.280219" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2660" name="ProjectileTests" fullname="Shards.Tests.ProjectileTests" classname="Shards.Tests.ProjectileTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-18 02:52:14Z" end-time="2026-12-18 02:52:32Z" duration="18.248121" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2673" name="AreaEffectRequest_OnTheCombatBus_IsAppliedOnceToEachUnitInsideTheCircle" fullname="Shards.Tests.ProjectileTests.AreaEffectRequest_OnTheCombatBus_IsAppliedOnceToEachUnitInsideTheCircle" methodname="AreaEffectRequest_OnTheCombatBus_IsAppliedOnceToEachUnitInsideTheCircle" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="368190522" result="Passed" start-time="2026-12-18 02:52:14Z" end-time="2026-12-18 02:52:15Z" duration="1.282094" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2662" name="ChargedShot_FiredAtThreeTargetsInALine_PiercesAndDamagesAllThree" fullname="Shards.Tests.ProjectileTests.ChargedShot_FiredAtThreeTargetsInALine_PiercesAndDamagesAllThree" methodname="ChargedShot_FiredAtThreeTargetsInALine_PiercesAndDamagesAllThree" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="1919160185" result="Passed" start-time="2026-12-18 02:52:15Z" end-time="2026-12-18 02:52:16Z" duration="1.327658" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2664" name="EnemyBullet_MeetingThePlayerDuringDodgeInvincibility_PassesThroughAndKeepsFlying" fullname="Shards.Tests.ProjectileTests.EnemyBullet_MeetingThePlayerDuringDodgeInvincibility_PassesThroughAndKeepsFlying" methodname="EnemyBullet_MeetingThePlayerDuringDodgeInvincibility_PassesThroughAndKeepsFlying" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="655809974" result="Passed" start-time="2026-12-18 02:52:16Z" end-time="2026-12-18 02:52:18Z" duration="1.330135" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2666" name="EnemyBullet_ParriedByThePlayer_ChangesFactionAndFliesBackToDamageTheShooter" fullname="Shards.Tests.ProjectileTests.EnemyBullet_ParriedByThePlayer_ChangesFactionAndFliesBackToDamageTheShooter" methodname="EnemyBullet_ParriedByThePlayer_ChangesFactionAndFliesBackToDamageTheShooter" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="1757102073" result="Passed" start-time="2026-12-18 02:52:18Z" end-time="2026-12-18 02:52:19Z" duration="1.319886" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2661" name="Projectile_FiredStraightAtATarget_FliesInALineAndHitsIt" fullname="Shards.Tests.ProjectileTests.Projectile_FiredStraightAtATarget_FliesInALineAndHitsIt" methodname="Projectile_FiredStraightAtATarget_FliesInALineAndHitsIt" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="129413549" result="Passed" start-time="2026-12-18 02:52:19Z" end-time="2026-12-18 02:52:20Z" duration="1.274047" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2667" name="Projectile_ObeysTheMovementSpaceAndFiltersOfTheDisplacementEntry" fullname="Shards.Tests.ProjectileTests.Projectile_ObeysTheMovementSpaceAndFiltersOfTheDisplacementEntry" methodname="Projectile_ObeysTheMovementSpaceAndFiltersOfTheDisplacementEntry" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="67292730" result="Passed" start-time="2026-12-18 02:52:20Z" end-time="2026-12-18 02:52:22Z" duration="1.335403" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2663" name="Projectile_PierceCount_DecidesHowManyTargetsItPassesThrough" fullname="Shards.Tests.ProjectileTests.Projectile_PierceCount_DecidesHowManyTargetsItPassesThrough" methodname="Projectile_PierceCount_DecidesHowManyTargetsItPassesThrough" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="1276126730" result="Passed" start-time="2026-12-18 02:52:22Z" end-time="2026-12-18 02:52:23Z" duration="1.332171" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2669" name="Projectile_StopsAtSceneryAndExpiresAtItsRange" fullname="Shards.Tests.ProjectileTests.Projectile_StopsAtSceneryAndExpiresAtItsRange" methodname="Projectile_StopsAtSceneryAndExpiresAtItsRange" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="156224037" result="Passed" start-time="2026-12-18 02:52:23Z" end-time="2026-12-18 02:52:24Z" duration="1.310498" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2668" name="Projectiles_ClearAll_RemovesThemAll_AndThePoolReusesTheObjects" fullname="Shards.Tests.ProjectileTests.Projectiles_ClearAll_RemovesThemAll_AndThePoolReusesTheObjects" methodname="Projectiles_ClearAll_RemovesThemAll_AndThePoolReusesTheObjects" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="549722296" result="Passed" start-time="2026-12-18 02:52:24Z" end-time="2026-12-18 02:52:26Z" duration="1.336954" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2674" name="Projectiles_WhilePaused_FreezeInPlace" fullname="Shards.Tests.ProjectileTests.Projectiles_WhilePaused_FreezeInPlace" methodname="Projectiles_WhilePaused_FreezeInPlace" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="1182998600" result="Passed" start-time="2026-12-18 02:52:26Z" end-time="2026-12-18 02:52:27Z" duration="1.302812" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2670" name="ReturningProjectile_FliesOutTurnsBackAndHitsTheTargetOncePerLeg" fullname="Shards.Tests.ProjectileTests.ReturningProjectile_FliesOutTurnsBackAndHitsTheTargetOncePerLeg" methodname="ReturningProjectile_FliesOutTurnsBackAndHitsTheTargetOncePerLeg" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="652089458" result="Passed" start-time="2026-12-18 02:52:27Z" end-time="2026-12-18 02:52:28Z" duration="1.294443" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2672" name="RifleShots_SpawnBulletsThatFlyAlongTheAimAndDamageTheTarget" fullname="Shards.Tests.ProjectileTests.RifleShots_SpawnBulletsThatFlyAlongTheAimAndDamageTheTarget" methodname="RifleShots_SpawnBulletsThatFlyAlongTheAimAndDamageTheTarget" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="1106512305" result="Passed" start-time="2026-12-18 02:52:28Z" end-time="2026-12-18 02:52:29Z" duration="1.286055" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2671" name="SpawnProjectileRequest_OnTheCombatBus_BecomesProjectilesAsTheRequestDescribes" fullname="Shards.Tests.ProjectileTests.SpawnProjectileRequest_OnTheCombatBus_BecomesProjectilesAsTheRequestDescribes" methodname="SpawnProjectileRequest_OnTheCombatBus_BecomesProjectilesAsTheRequestDescribes" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="1264470036" result="Passed" start-time="2026-12-18 02:52:29Z" end-time="2026-12-18 02:52:31Z" duration="1.248852" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2665" name="TwoEnemyBullets_LandingWithinATenthOfASecond_OnlyTheFirstDamagesThePlayer" fullname="Shards.Tests.ProjectileTests.TwoEnemyBullets_LandingWithinATenthOfASecond_OnlyTheFirstDamagesThePlayer" methodname="TwoEnemyBullets_LandingWithinATenthOfASecond_OnlyTheFirstDamagesThePlayer" classname="Shards.Tests.ProjectileTests" runstate="Runnable" seed="868034824" result="Passed" start-time="2026-12-18 02:52:31Z" end-time="2026-12-18 02:52:32Z" duration="1.259890" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2888" name="SwordWeaponTests" fullname="Shards.Tests.SwordWeaponTests" classname="Shards.Tests.SwordWeaponTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-18 02:52:32Z" end-time="2026-12-18 02:52:39Z" duration="6.992458" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2892" name="IronBlade_Guard_ParriesAnIncomingBullet_AndSendsItBackToItsShooter" fullname="Shards.Tests.SwordWeaponTests.IronBlade_Guard_ParriesAnIncomingBullet_AndSendsItBackToItsShooter" methodname="IronBlade_Guard_ParriesAnIncomingBullet_AndSendsItBackToItsShooter" classname="Shards.Tests.SwordWeaponTests" runstate="Runnable" seed="782187031" result="Passed" start-time="2026-12-18 02:52:32Z" end-time="2026-12-18 02:52:33Z" duration="1.345321" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2890" name="IronBlade_PausingLongerThanTheComboInterval_StartsOverFromTheFirstStage" fullname="Shards.Tests.SwordWeaponTests.IronBlade_PausingLongerThanTheComboInterval_StartsOverFromTheFirstStage" methodname="IronBlade_PausingLongerThanTheComboInterval_StartsOverFromTheFirstStage" classname="Shards.Tests.SwordWeaponTests" runstate="Runnable" seed="842416642" result="Passed" start-time="2026-12-18 02:52:33Z" end-time="2026-12-18 02:52:35Z" duration="1.523245" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2889" name="IronBlade_RepeatedPrimaryAttacks_PlayEveryStageInOrder_AndTheFinisherIsBigger" fullname="Shards.Tests.SwordWeaponTests.IronBlade_RepeatedPrimaryAttacks_PlayEveryStageInOrder_AndTheFinisherIsBigger" methodname="IronBlade_RepeatedPrimaryAttacks_PlayEveryStageInOrder_AndTheFinisherIsBigger" classname="Shards.Tests.SwordWeaponTests" runstate="Runnable" seed="118604952" result="Passed" start-time="2026-12-18 02:52:35Z" end-time="2026-12-18 02:52:36Z" duration="1.449658" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2891" name="IronBlade_Skill_DashesAlongTheAim_DamagesWhatItPassesThrough_AndGoesOnCooldown" fullname="Shards.Tests.SwordWeaponTests.IronBlade_Skill_DashesAlongTheAim_DamagesWhatItPassesThrough_AndGoesOnCooldown" methodname="IronBlade_Skill_DashesAlongTheAim_DamagesWhatItPassesThrough_AndGoesOnCooldown" classname="Shards.Tests.SwordWeaponTests" runstate="Runnable" seed="2048435884" result="Passed" start-time="2026-12-18 02:52:36Z" end-time="2026-12-18 02:52:38Z" duration="1.328754" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2893" name="IronBladeAndRapier_ShareTheGuardSpecial_ButTheirCombosAndSkillsDiffer" fullname="Shards.Tests.SwordWeaponTests.IronBladeAndRapier_ShareTheGuardSpecial_ButTheirCombosAndSkillsDiffer" methodname="IronBladeAndRapier_ShareTheGuardSpecial_ButTheirCombosAndSkillsDiffer" classname="Shards.Tests.SwordWeaponTests" runstate="Runnable" seed="1906570714" result="Passed" start-time="2026-12-18 02:52:38Z" end-time="2026-12-18 02:52:39Z" duration="1.342221" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2981" name="WeaponBoonAndSkillTests" fullname="Shards.Tests.WeaponBoonAndSkillTests" classname="Shards.Tests.WeaponBoonAndSkillTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-18 02:52:39Z" end-time="2026-12-18 02:52:49Z" duration="9.843701" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2988" name="Dash_MovesOnceAlongAim_StopsAtObstacleAfterCooldown" fullname="Shards.Tests.WeaponBoonAndSkillTests.Dash_MovesOnceAlongAim_StopsAtObstacleAfterCooldown" methodname="Dash_MovesOnceAlongAim_StopsAtObstacleAfterCooldown" classname="Shards.Tests.WeaponBoonAndSkillTests" runstate="Runnable" seed="948471337" result="Passed" start-time="2026-12-18 02:52:39Z" end-time="2026-12-18 02:52:40Z" duration="1.383680" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2984" name="FireAndFrostEnchant_RecolorTheSwingTrail" fullname="Shards.Tests.WeaponBoonAndSkillTests.FireAndFrostEnchant_RecolorTheSwingTrail" methodname="FireAndFrostEnchant_RecolorTheSwingTrail" classname="Shards.Tests.WeaponBoonAndSkillTests" runstate="Runnable" seed="1763484287" result="Passed" start-time="2026-12-18 02:52:40Z" end-time="2026-12-18 02:52:42Z" duration="1.420989" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2986" name="FlyingBlade_Skill_FliesDownTheAimAndComesBack" fullname="Shards.Tests.WeaponBoonAndSkillTests.FlyingBlade_Skill_FliesDownTheAimAndComesBack" methodname="FlyingBlade_Skill_FliesDownTheAimAndComesBack" classname="Shards.Tests.WeaponBoonAndSkillTests" runstate="Runnable" seed="920230298" result="Passed" start-time="2026-12-18 02:52:42Z" end-time="2026-12-18 02:52:43Z" duration="1.285864" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2985" name="ShockwaveSkill_FiresFromTheActiveSkillKey_AndItsCooldownIgnoresWeaponSwitching" fullname="Shards.Tests.WeaponBoonAndSkillTests.ShockwaveSkill_FiresFromTheActiveSkillKey_AndItsCooldownIgnoresWeaponSwitching" methodname="ShockwaveSkill_FiresFromTheActiveSkillKey_AndItsCooldownIgnoresWeaponSwitching" classname="Shards.Tests.WeaponBoonAndSkillTests" runstate="Runnable" seed="1779633854" result="Passed" start-time="2026-12-18 02:52:43Z" end-time="2026-12-18 02:52:45Z" duration="1.524656" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 表现标识 "shockwave" 还没有绑定外观,先用占位表现。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2983" name="SwordWave_WorksInTheTopDown2DRoom_TheSlashFliesInsideThePlane" fullname="Shards.Tests.WeaponBoonAndSkillTests.SwordWave_WorksInTheTopDown2DRoom_TheSlashFliesInsideThePlane" methodname="SwordWave_WorksInTheTopDown2DRoom_TheSlashFliesInsideThePlane" classname="Shards.Tests.WeaponBoonAndSkillTests" runstate="Runnable" seed="1053087543" result="Passed" start-time="2026-12-18 02:52:45Z" end-time="2026-12-18 02:52:46Z" duration="1.373081" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2982" name="SwordWaveBoon_MakesTheFinisherSendASlashThatDamagesEnemiesDownTheAim" fullname="Shards.Tests.WeaponBoonAndSkillTests.SwordWaveBoon_MakesTheFinisherSendASlashThatDamagesEnemiesDownTheAim" methodname="SwordWaveBoon_MakesTheFinisherSendASlashThatDamagesEnemiesDownTheAim" classname="Shards.Tests.WeaponBoonAndSkillTests" runstate="Runnable" seed="1865614157" result="Passed" start-time="2026-12-18 02:52:46Z" end-time="2026-12-18 02:52:47Z" duration="1.530705" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2987" name="Ward_BlocksDamageUntilExpiry_AndCannotRefreshDuringCooldown" fullname="Shards.Tests.WeaponBoonAndSkillTests.Ward_BlocksDamageUntilExpiry_AndCannotRefreshDuringCooldown" methodname="Ward_BlocksDamageUntilExpiry_AndCannotRefreshDuringCooldown" classname="Shards.Tests.WeaponBoonAndSkillTests" runstate="Runnable" seed="1523220931" result="Passed" start-time="2026-12-18 02:52:47Z" end-time="2026-12-18 02:52:49Z" duration="1.321538" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2989" name="WeaponCrossModeTests" fullname="Shards.Tests.WeaponCrossModeTests" classname="Shards.Tests.WeaponCrossModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-18 02:52:49Z" end-time="2026-12-18 02:52:51Z" duration="2.442467" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2990" name="TheSameSwordAndTheSameGun_DealTheSameDamageWithTheSameCooldown_InAllSixViewModes" fullname="Shards.Tests.WeaponCrossModeTests.TheSameSwordAndTheSameGun_DealTheSameDamageWithTheSameCooldown_InAllSixViewModes" methodname="TheSameSwordAndTheSameGun_DealTheSameDamageWithTheSameCooldown_InAllSixViewModes" classname="Shards.Tests.WeaponCrossModeTests" runstate="Runnable" seed="649709358" result="Passed" start-time="2026-12-18 02:52:49Z" end-time="2026-12-18 02:52:51Z" duration="2.441194" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 六个档位下的剑伤害:20、20、20、20、20、20;枪伤害:6、6、6、6、6、6;剑攻击时长:0.5453296、0.5433283、0.542717、0.5433846、0.5437183、0.5443859;枪射击间隔:0.1333351、0.1333313、0.1333313、0.1333313、0.1333313、0.1333313。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2997" name="WeaponPickupTests" fullname="Shards.Tests.WeaponPickupTests" classname="Shards.Tests.WeaponPickupTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-18 02:52:51Z" end-time="2026-12-18 02:52:55Z" duration="3.988037" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2998" name="ApproachingADroppedWeapon_ReportsItsComparisonWithTheHeldOne" fullname="Shards.Tests.WeaponPickupTests.ApproachingADroppedWeapon_ReportsItsComparisonWithTheHeldOne" methodname="ApproachingADroppedWeapon_ReportsItsComparisonWithTheHeldOne" classname="Shards.Tests.WeaponPickupTests" runstate="Runnable" seed="1985659691" result="Passed" start-time="2026-12-18 02:52:51Z" end-time="2026-12-18 02:52:52Z" duration="1.289364" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3000" name="PickingUpIntoAnEmptySlot_AddsTheWeaponWithoutTouchingTheHeldOne" fullname="Shards.Tests.WeaponPickupTests.PickingUpIntoAnEmptySlot_AddsTheWeaponWithoutTouchingTheHeldOne" methodname="PickingUpIntoAnEmptySlot_AddsTheWeaponWithoutTouchingTheHeldOne" classname="Shards.Tests.WeaponPickupTests" runstate="Runnable" seed="925852759" result="Passed" start-time="2026-12-18 02:52:52Z" end-time="2026-12-18 02:52:54Z" duration="1.308760" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2999" name="ReplacingAWeapon_DropsTheOldOne_WhichCanBeSwappedBackUntilTheRoomIsLeft" fullname="Shards.Tests.WeaponPickupTests.ReplacingAWeapon_DropsTheOldOne_WhichCanBeSwappedBackUntilTheRoomIsLeft" methodname="ReplacingAWeapon_DropsTheOldOne_WhichCanBeSwappedBackUntilTheRoomIsLeft" classname="Shards.Tests.WeaponPickupTests" runstate="Runnable" seed="745190850" result="Passed" start-time="2026-12-18 02:52:54Z" end-time="2026-12-18 02:52:55Z" duration="1.387871" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3001" name="WeaponRuntimeTests" fullname="Shards.Tests.WeaponRuntimeTests" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-18 02:52:55Z" end-time="2026-12-18 02:53:12Z" duration="16.480977" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="3007" name="Attack_AdvancesThroughTheCoreTimeline_AndSlowsMovementWhileItLasts" fullname="Shards.Tests.WeaponRuntimeTests.Attack_AdvancesThroughTheCoreTimeline_AndSlowsMovementWhileItLasts" methodname="Attack_AdvancesThroughTheCoreTimeline_AndSlowsMovementWhileItLasts" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="1851931897" result="Passed" start-time="2026-12-18 02:52:55Z" end-time="2026-12-18 02:52:56Z" duration="1.259092" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3008" name="Attack_WhilePaused_TimelineFreezes" fullname="Shards.Tests.WeaponRuntimeTests.Attack_WhilePaused_TimelineFreezes" methodname="Attack_WhilePaused_TimelineFreezes" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="581419986" result="Passed" start-time="2026-12-18 02:52:56Z" end-time="2026-12-18 02:52:58Z" duration="1.370556" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3009" name="Attack_WithLunge_CarriesThePlayerAlongTheAimAndHitsTargetsOnThePathOnce" fullname="Shards.Tests.WeaponRuntimeTests.Attack_WithLunge_CarriesThePlayerAlongTheAimAndHitsTargetsOnThePathOnce" methodname="Attack_WithLunge_CarriesThePlayerAlongTheAimAndHitsTargetsOnThePathOnce" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="630242999" result="Passed" start-time="2026-12-18 02:52:58Z" end-time="2026-12-18 02:52:59Z" duration="1.311097" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3013" name="Bridge_PlayerBuildIsCreatedWithThePlayerAndTickedByTheDriver" fullname="Shards.Tests.WeaponRuntimeTests.Bridge_PlayerBuildIsCreatedWithThePlayerAndTickedByTheDriver" methodname="Bridge_PlayerBuildIsCreatedWithThePlayerAndTickedByTheDriver" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="505547925" result="Passed" start-time="2026-12-18 02:52:59Z" end-time="2026-12-18 02:53:00Z" duration="1.309321" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3011" name="DebugOverlay_CanBeToggled_AndDrawsTheHitShapeAndTheStageBar" fullname="Shards.Tests.WeaponRuntimeTests.DebugOverlay_CanBeToggled_AndDrawsTheHitShapeAndTheStageBar" methodname="DebugOverlay_CanBeToggled_AndDrawsTheHitShapeAndTheStageBar" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="695345019" result="Passed" start-time="2026-12-18 02:53:00Z" end-time="2026-12-18 02:53:02Z" duration="1.259030" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3010" name="Dodge_DuringARealWeaponsAttackRecovery_CancelsItAndDodgesImmediately" fullname="Shards.Tests.WeaponRuntimeTests.Dodge_DuringARealWeaponsAttackRecovery_CancelsItAndDodgesImmediately" methodname="Dodge_DuringARealWeaponsAttackRecovery_CancelsItAndDodgesImmediately" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="100512717" result="Passed" start-time="2026-12-18 02:53:02Z" end-time="2026-12-18 02:53:03Z" duration="1.322150" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3004" name="HitShapes_SectorBoxSphereLine_ArePlacedInWorldSpaceAlongTheCurrentAim" fullname="Shards.Tests.WeaponRuntimeTests.HitShapes_SectorBoxSphereLine_ArePlacedInWorldSpaceAlongTheCurrentAim" methodname="HitShapes_SectorBoxSphereLine_ArePlacedInWorldSpaceAlongTheCurrentAim" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="410924053" result="Passed" start-time="2026-12-18 02:53:03Z" end-time="2026-12-18 02:53:04Z" duration="1.251124" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3002" name="TestWeapon_PrimaryAttackOnADummy_HitsItExactlyOnce" fullname="Shards.Tests.WeaponRuntimeTests.TestWeapon_PrimaryAttackOnADummy_HitsItExactlyOnce" methodname="TestWeapon_PrimaryAttackOnADummy_HitsItExactlyOnce" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="1732227166" result="Passed" start-time="2026-12-18 02:53:04Z" end-time="2026-12-18 02:53:06Z" duration="1.369834" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3003" name="TestWeapon_SweepOverSeveralTargets_HitsEachTargetInsideTheShapeOnce" fullname="Shards.Tests.WeaponRuntimeTests.TestWeapon_SweepOverSeveralTargets_HitsEachTargetInsideTheShapeOnce" methodname="TestWeapon_SweepOverSeveralTargets_HitsEachTargetInsideTheShapeOnce" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="991519800" result="Passed" start-time="2026-12-18 02:53:06Z" end-time="2026-12-18 02:53:07Z" duration="1.295090" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3005" name="ThreeFixedKeys_TriggerTheHeldWeaponsPrimaryAttackSpecialActionAndSkill" fullname="Shards.Tests.WeaponRuntimeTests.ThreeFixedKeys_TriggerTheHeldWeaponsPrimaryAttackSpecialActionAndSkill" methodname="ThreeFixedKeys_TriggerTheHeldWeaponsPrimaryAttackSpecialActionAndSkill" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="280757269" result="Passed" start-time="2026-12-18 02:53:07Z" end-time="2026-12-18 02:53:08Z" duration="1.375497" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3012" name="ThreeOperations_WorkTheSameInAllThreeViewModes" fullname="Shards.Tests.WeaponRuntimeTests.ThreeOperations_WorkTheSameInAllThreeViewModes" methodname="ThreeOperations_WorkTheSameInAllThreeViewModes" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="2064942823" result="Passed" start-time="2026-12-18 02:53:08Z" end-time="2026-12-18 02:53:10Z" duration="1.936496" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 三个档位下测试武器对靶子的总伤害:30、30、30。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3006" name="WeaponSkillKey_DuringCooldown_DoesNotReleaseTheSkillUntilTheCooldownEnds" fullname="Shards.Tests.WeaponRuntimeTests.WeaponSkillKey_DuringCooldown_DoesNotReleaseTheSkillUntilTheCooldownEnds" methodname="WeaponSkillKey_DuringCooldown_DoesNotReleaseTheSkillUntilTheCooldownEnds" classname="Shards.Tests.WeaponRuntimeTests" runstate="Runnable" seed="2035250017" result="Passed" start-time="2026-12-18 02:53:10Z" end-time="2026-12-18 02:53:12Z" duration="1.418266" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3014" name="WeaponSwitchingTests" fullname="Shards.Tests.WeaponSwitchingTests" classname="Shards.Tests.WeaponSwitchingTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-18 02:53:12Z" end-time="2026-12-18 02:53:18Z" duration="6.414522" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="3017" name="DuringTheSwap_CannotAttackButCanMoveAndDodge_AndTheSwapStillCompletes" fullname="Shards.Tests.WeaponSwitchingTests.DuringTheSwap_CannotAttackButCanMoveAndDodge_AndTheSwapStillCompletes" methodname="DuringTheSwap_CannotAttackButCanMoveAndDodge_AndTheSwapStillCompletes" classname="Shards.Tests.WeaponSwitchingTests" runstate="Runnable" seed="2012039723" result="Passed" start-time="2026-12-18 02:53:12Z" end-time="2026-12-18 02:53:13Z" duration="1.257738" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3016" name="NumberKeys_SelectTheWeaponInThatSlotDirectly" fullname="Shards.Tests.WeaponSwitchingTests.NumberKeys_SelectTheWeaponInThatSlotDirectly" methodname="NumberKeys_SelectTheWeaponInThatSlotDirectly" classname="Shards.Tests.WeaponSwitchingTests" runstate="Runnable" seed="1880488788" result="Passed" start-time="2026-12-18 02:53:13Z" end-time="2026-12-18 02:53:14Z" duration="1.232705" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3015" name="ScrollWheel_SwitchesToTheNextCarriedWeapon_AfterTheSwapDuration" fullname="Shards.Tests.WeaponSwitchingTests.ScrollWheel_SwitchesToTheNextCarriedWeapon_AfterTheSwapDuration" methodname="ScrollWheel_SwitchesToTheNextCarriedWeapon_AfterTheSwapDuration" classname="Shards.Tests.WeaponSwitchingTests" runstate="Runnable" seed="416923869" result="Passed" start-time="2026-12-18 02:53:14Z" end-time="2026-12-18 02:53:15Z" duration="1.278650" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3018" name="TheGame_NeverSwitchesWeaponsOnItsOwn" fullname="Shards.Tests.WeaponSwitchingTests.TheGame_NeverSwitchesWeaponsOnItsOwn" methodname="TheGame_NeverSwitchesWeaponsOnItsOwn" classname="Shards.Tests.WeaponSwitchingTests" runstate="Runnable" seed="1203393250" result="Passed" start-time="2026-12-18 02:53:15Z" end-time="2026-12-18 02:53:17Z" duration="1.365990" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="3019" name="TheSameSpecialKey_GuardsWithASword_AndAimsWithAGun" fullname="Shards.Tests.WeaponSwitchingTests.TheSameSpecialKey_GuardsWithASword_AndAimsWithAGun" methodname="TheSameSpecialKey_GuardsWithASword_AndAimsWithAGun" classname="Shards.Tests.WeaponSwitchingTests" runstate="Runnable" seed="2098156874" result="Passed" start-time="2026-12-18 02:53:17Z" end-time="2026-12-18 02:53:18Z" duration="1.277234" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

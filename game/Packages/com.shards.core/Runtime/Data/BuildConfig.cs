@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using Shards.Core.Build;
+using Shards.Core.Localization;
 
 namespace Shards.Core.Data
 {
@@ -43,6 +44,19 @@ namespace Shards.Core.Data
             keys.Add(WeaponTypes.NameKey(WeaponType.Sword), "weapon.type");
             keys.Add(WeaponTypes.NameKey(WeaponType.Gun), "weapon.type");
             keys.Add(WeaponTypes.NameKey(WeaponType.Staff), "weapon.type");
+            keys.Add(WeaponTypes.NameKey(WeaponType.Club), "weapon.type");
+            if (Weapons != null && Weapons.Qualities != null)
+            {
+                Rarity[] order = { Rarity.Common, Rarity.Rare, Rarity.Epic, Rarity.Legendary };
+                for (int i = 0; i < order.Length; i++)
+                {
+                    WeaponQualityDef quality = Weapons.Qualities.Get(order[i]);
+                    if (quality != null && quality.Intrinsic != null)
+                    {
+                        quality.Intrinsic.CollectLocalizationKeys(keys);
+                    }
+                }
+            }
             keys.Add(WeaponTypes.CategoryNameKey(WeaponCategory.Melee), "weapon.category");
             keys.Add(WeaponTypes.CategoryNameKey(WeaponCategory.Ranged), "weapon.category");
             keys.Add(WeaponTypes.CategoryNameKey(WeaponCategory.Casting), "weapon.category");
@@ -55,6 +69,8 @@ namespace Shards.Core.Data
             {
                 keys.Add(AttackActionKeys.All[i], "weapon.action");
             }
+
+            keys.Add(WeaponIntrinsicKeys.Label, "weapon.intrinsic");
 
             for (int i = 0; i < ItemKinds.All.Length; i++)
             {
@@ -123,6 +139,111 @@ namespace Shards.Core.Data
         /// <summary>基础数值倍率,乘在武器的基础伤害上。</summary>
         [JsonProperty(Required = Required.Always)]
         public float DamageScale { get; set; }
+
+        /// <summary>固有效果(传说品质等):随这把武器实例生效,实例离开构筑即撤销。没有时为空。</summary>
+        public WeaponIntrinsicDef Intrinsic { get; set; }
+
+        public void Validate(ContentIssueReporter issues, string prefix)
+        {
+            if (Intrinsic != null)
+            {
+                Intrinsic.Validate(issues, prefix + ".intrinsic");
+            }
+        }
+    }
+
+    /// <summary>
+    /// 一档品质自带的固有效果。行为由 build.json 指定,由对应的行为类装在这一把武器的效果域上;
+    /// 武器实例离开构筑(被替换、丢弃)时效果随 <see cref="ItemEffects"/> 一起撤销,不残留在角色或别的武器上。
+    /// </summary>
+    public sealed class WeaponIntrinsicDef
+    {
+        /// <summary>行为标识,对应行为注册表里注册的一个武器固有效果行为。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string Behavior { get; set; }
+
+        /// <summary>固有效果名称的本地化键。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public string NameKey { get; set; }
+
+        /// <summary>固有效果说明的本地化键。</summary>
+        public string DescKey { get; set; }
+
+        /// <summary>数值字段,键由行为类按名字读取。</summary>
+        public System.Collections.Generic.Dictionary<string, float> Values { get; set; } = new System.Collections.Generic.Dictionary<string, float>();
+
+        public bool HasValue(string key)
+        {
+            return Values != null && Values.ContainsKey(key);
+        }
+
+        public float GetValue(string key)
+        {
+            float value;
+            if (Values == null || !Values.TryGetValue(key, out value))
+            {
+                throw new System.Collections.Generic.KeyNotFoundException("固有效果缺少数值字段 " + key);
+            }
+
+            return value;
+        }
+
+        public float GetValue(string key, float fallback)
+        {
+            float value;
+            return Values != null && Values.TryGetValue(key, out value) ? value : fallback;
+        }
+
+        public LocArgs CreateLocArgs()
+        {
+            var args = new LocArgs();
+            if (Values != null)
+            {
+                foreach (System.Collections.Generic.KeyValuePair<string, float> pair in Values)
+                {
+                    args[pair.Key] = pair.Value;
+                }
+            }
+
+            return args;
+        }
+
+        public void CollectLocalizationKeys(LocalizationKeyCollector keys)
+        {
+            keys.Add(NameKey, "intrinsic.nameKey");
+            keys.Add(DescKey, "intrinsic.descKey");
+        }
+
+        public void Validate(ContentIssueReporter issues, string prefix)
+        {
+            if (string.IsNullOrEmpty(Behavior))
+            {
+                issues.Invalid(prefix + ".behavior", "固有效果必须有行为标识");
+            }
+
+            if (string.IsNullOrEmpty(NameKey))
+            {
+                issues.Invalid(prefix + ".nameKey", "固有效果必须有名称");
+            }
+
+            if (string.IsNullOrEmpty(DescKey))
+            {
+                issues.Invalid(prefix + ".descKey", "固有效果必须有说明");
+            }
+
+            if (string.Equals(Behavior, "weapon.legendary", System.StringComparison.Ordinal))
+            {
+                if (!HasValue("damageBonus") || !(GetValue("damageBonus") > 0f))
+                {
+                    issues.Invalid(prefix + ".values.damageBonus", "传说固有效果需要大于 0 的伤害加成 damageBonus");
+                }
+
+                if (!HasValue("skillCooldownReduction") || !(GetValue("skillCooldownReduction") > 0f && GetValue("skillCooldownReduction") < 1f))
+                {
+                    issues.Invalid(prefix + ".values.skillCooldownReduction", "传说固有效果需要 0 到 1 之间的武器技能冷却缩短 skillCooldownReduction");
+                }
+            }
+        }
     }
 
     /// <summary>各品质的参数。第一阶段只有普通、稀有、史诗;传说留给后续阶段,可以不填。</summary>
@@ -171,6 +292,8 @@ namespace Shards.Core.Data
                 }
 
                 issues.RequirePositive(name + ".damageScale", current.DamageScale);
+
+                current.Validate(issues, name);
 
                 // 品质越高,基础数值越高、模组槽不减少。
                 if (previous != null)

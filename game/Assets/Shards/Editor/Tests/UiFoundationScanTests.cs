@@ -47,10 +47,15 @@ namespace Shards.Editor.Tests
 
             var tablePath = Path.Combine(Application.streamingAssetsPath, "Data", LocalizationTable.FilePath(LocalizationTable.SimplifiedChinese));
             var table = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, File.ReadAllText(tablePath));
-            // 与运行期 ContentLoader.MergeAppendix 一致：工作包新键放在附录 meta.zh-Hans.json，主表同名键优先。
-            var appendixPath = Path.Combine(Application.streamingAssetsPath, "Data", "localization", "meta.zh-Hans.json");
-            if (File.Exists(appendixPath))
+            // 与运行期 ContentLoader.MergeAppendix 一致：工作包新键放在各自的附录文件，主表同名键优先。
+            foreach (var name in new[] { "meta.zh-Hans.json", "wp07.zh-Hans.json" })
             {
+                var appendixPath = Path.Combine(Application.streamingAssetsPath, "Data", "localization", name);
+                if (!File.Exists(appendixPath))
+                {
+                    continue;
+                }
+
                 var appendix = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, File.ReadAllText(appendixPath));
                 foreach (string key in appendix.Keys)
                 {

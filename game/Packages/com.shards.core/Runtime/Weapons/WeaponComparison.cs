@@ -317,7 +317,8 @@ namespace Shards.Core.Weapons
                 info.Add(WeaponStatKeys.MagazineCapacity, def.Magazine.Capacity, false);
             }
 
-            info.Add(WeaponStatKeys.SkillDamage, damage * def.Skill.Timeline.DamageScale, false);
+            float skillScale = def.Skill.Rune != null ? def.Skill.Rune.DamageScale : def.Skill.Timeline.DamageScale;
+            info.Add(WeaponStatKeys.SkillDamage, damage * skillScale, false);
             info.Add(WeaponStatKeys.SkillCooldown, def.Skill.Cooldown, true);
             info.Add(WeaponStatKeys.ModSlots, weapon.ModSlotCount, false);
             return info;

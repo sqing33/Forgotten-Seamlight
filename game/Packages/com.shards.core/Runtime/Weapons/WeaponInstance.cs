@@ -16,8 +16,13 @@ namespace Shards.Core.Weapons
     public sealed class WeaponInstance
     {
         private readonly ModInstance[] _slots;
+        private readonly List<RuneField> _runeFields = new List<RuneField>();
         private EffectScope _carriedScope;
         private EffectScope _aimScope;
+        private EffectScope _specialScope;
+        private ItemEffects _intrinsicEffects;
+        private bool _specialCharging;
+        private float _chargeTime;
 
         internal WeaponInstance(PlayerBuild build, string instanceId, WeaponDef def, Rarity quality)
         {
@@ -45,7 +50,7 @@ namespace Shards.Core.Weapons
             Stats.SetBase(BuildStatIds.SpellRange, 1f);
 
             SkillRunner = new AttackRunner(player);
-            if (def.Type == WeaponType.Sword)
+            if (def.Category == WeaponCategory.Melee)
             {
                 Combo = new ComboController(player, def.Combo);
             }
@@ -120,6 +125,44 @@ namespace Shards.Core.Weapons
 
         /// <summary>是否处于瞄准状态(枪)。</summary>
         public bool IsAiming { get; private set; }
+
+        /// <summary>蓄力型专属动作的参数(棍棒砸地、法杖落点法术);没有时为 null。</summary>
+        public ChargedSpecialDef Special
+        {
+            get { return Def.Special; }
+        }
+
+        /// <summary>是否正在蓄力专属动作(棍棒/法杖)。</summary>
+        public bool IsChargingSpecial
+        {
+            get { return _specialCharging; }
+        }
+
+        /// <summary>当前蓄力比例(0 到 1);没有蓄力时为 0。</summary>
+        public float ChargeFraction
+        {
+            get
+            {
+                if (!_specialCharging || Def.Special == null || !(Def.Special.MaxCharge > 0f))
+                {
+                    return 0f;
+                }
+
+                return Math.Max(0f, Math.Min(1f, _chargeTime / Def.Special.MaxCharge));
+            }
+        }
+
+        /// <summary>法阵是否正在持续。</summary>
+        public bool HasActiveRune
+        {
+            get { return _runeFields.Count > 0; }
+        }
+
+        /// <summary>当前持续中的法阵个数。</summary>
+        public int ActiveRuneCount
+        {
+            get { return _runeFields.Count; }
+        }
 
         /// <summary>当前的基础伤害(已含品质倍率和修正器)。</summary>
         public float Damage
@@ -351,6 +394,95 @@ namespace Shards.Core.Weapons
             return true;
         }
 
+        /// <summary>
+        /// 开始蓄力专属动作(棍棒/法杖):按住期间按 special.moveSpeedScale 减速(棍棒为 1,可自由移动和转向),
+        /// 松开时释放。没有蓄力参数或此刻不能行动时返回 false。
+        /// </summary>
+        internal bool BeginChargedSpecial()
+        {
+            if (Def.Special == null || _specialCharging || !IsHeld || !Build.Player.CanAct)
+            {
+                return false;
+            }
+
+            _specialCharging = true;
+            _chargeTime = 0f;
+            if (Def.Special.MoveSpeedScale < 1f)
+            {
+                _specialScope = new EffectScope(this, Build.Context.Bus);
+                _specialScope.AddModifier(Build.Player.Stats, StatIds.MoveSpeed, ModifierKind.Multiply, Def.Special.MoveSpeedScale);
+            }
+
+            Build.Context.Bus.Publish(new WeaponSpecialChargeStartedEvent(this));
+            return true;
+        }
+
+        /// <summary>
+        /// 松开专属动作键:按蓄力比例释放。棍棒在自身周围砸地(范围更大),法杖落在瞄准处;
+        /// 伤害与范围都从最小值按蓄力比例升到最大值。没有在蓄力时返回 false。
+        /// </summary>
+        internal bool EndChargedSpecial()
+        {
+            if (!_specialCharging || Def.Special == null)
+            {
+                return false;
+            }
+
+            float fraction = ChargeFraction;
+            ChargedSpecialDef special = Def.Special;
+            CancelSpecialScope();
+            _specialCharging = false;
+            _chargeTime = 0f;
+
+            float radius = special.MinRadius + (special.MaxRadius - special.MinRadius) * fraction;
+            float scale = special.MinDamageScale + (special.MaxDamageScale - special.MinDamageScale) * fraction;
+            float damage = Damage * scale;
+
+            if (special.PlaceAtAim)
+            {
+                Build.Context.Bus.Publish(new PointAreaRequest(Build.Player, radius)
+                {
+                    Visual = special.Visual,
+                    BaseDamage = damage,
+                    Kind = AttackKind.Ranged,
+                    Action = AttackAction.Special,
+                    Stagger = special.Stagger,
+                    Knockback = special.Knockback,
+                    CanCrit = true,
+                    AttackerStats = Stats,
+                    Weapon = this,
+                });
+            }
+            else
+            {
+                Build.Context.Bus.Publish(new AreaEffectRequest(Build.Player, radius)
+                {
+                    Anchor = EffectAnchor.Owner,
+                    Visual = special.Visual,
+                    BaseDamage = damage,
+                    Kind = AttackKind.Melee,
+                    Action = AttackAction.Special,
+                    Stagger = special.Stagger,
+                    Knockback = special.Knockback,
+                    CanCrit = true,
+                    AttackerStats = Stats,
+                    Weapon = this,
+                });
+            }
+
+            Build.Context.Bus.Publish(new WeaponSpecialChargeReleasedEvent(this, fraction, radius, damage));
+            return true;
+        }
+
+        private void CancelSpecialScope()
+        {
+            if (_specialScope != null)
+            {
+                _specialScope.Revoke();
+                _specialScope = null;
+            }
+        }
+
         /// <summary>把收招时长、换弹速度这些由属性决定的参数同步到状态机上。</summary>
         internal void SyncDerived()
         {
@@ -382,12 +514,55 @@ namespace Shards.Core.Weapons
             {
                 Gun.Tick(dt, triggerHeld);
             }
+
+            if (_specialCharging && Def.Special != null)
+            {
+                _chargeTime = Math.Min(Def.Special.MaxCharge, _chargeTime + dt);
+            }
+
+            TickRuneFields(dt);
+        }
+
+        private void TickRuneFields(float dt)
+        {
+            for (int i = _runeFields.Count - 1; i >= 0; i--)
+            {
+                RuneField field = _runeFields[i];
+                field.Remaining -= dt;
+                field.TickTimer += dt;
+                while (field.TickTimer + 1e-5f >= field.Def.TickInterval)
+                {
+                    field.TickTimer -= field.Def.TickInterval;
+                    PublishRuneTick(field);
+                }
+
+                if (field.Remaining <= 1e-4f)
+                {
+                    _runeFields.RemoveAt(i);
+                    Build.Context.Bus.Publish(new AreaFieldEndedEvent(field.FieldId, Build.Player));
+                }
+            }
+        }
+
+        private void PublishRuneTick(RuneField field)
+        {
+            Build.Context.Bus.Publish(new AreaFieldTickRequest(
+                field.FieldId, Build.Player, Build.Context.NextAttackId(), field.Def.Radius,
+                Damage * field.Def.DamageScale, field.Def.Stagger, field.Def.Knockback)
+            {
+                Visual = field.Def.Visual,
+                AttackerStats = Stats,
+                Weapon = this,
+                Kind = AttackKind.Ranged,
+                Action = AttackAction.WeaponSkill,
+            });
         }
 
         /// <summary>停下这把武器正在做的事(换武、被替换时):退出瞄准、取消进行中的攻击、连击回到第一段。</summary>
         internal void StopActions()
         {
             SetAiming(false);
+            CancelChargedSpecial();
             AttackRunner runner = ActiveRunner;
             if (runner != null)
             {
@@ -397,6 +572,56 @@ namespace Shards.Core.Weapons
             if (Combo != null)
             {
                 Combo.Reset();
+            }
+        }
+
+        /// <summary>取消蓄力(换武、被替换、松开前失去行动能力):不释放,只撤销减速。</summary>
+        internal void CancelChargedSpecial()
+        {
+            if (!_specialCharging)
+            {
+                CancelSpecialScope();
+                return;
+            }
+
+            _specialCharging = false;
+            _chargeTime = 0f;
+            CancelSpecialScope();
+            Build.Context.Bus.Publish(new WeaponSpecialChargeCancelledEvent(this));
+        }
+
+        private void EndRuneFields()
+        {
+            for (int i = 0; i < _runeFields.Count; i++)
+            {
+                Build.Context.Bus.Publish(new AreaFieldEndedEvent(_runeFields[i].FieldId, Build.Player));
+            }
+
+            _runeFields.Clear();
+        }
+
+        private void InstallIntrinsic()
+        {
+            WeaponIntrinsicDef intrinsic = QualityDef != null ? QualityDef.Intrinsic : null;
+            if (intrinsic == null || _intrinsicEffects != null)
+            {
+                return;
+            }
+
+            _intrinsicEffects = new ItemEffects(this, Build.Context.Bus);
+            IWeaponIntrinsicBehavior behavior = Build.Context.Behaviors.Create<IWeaponIntrinsicBehavior>(intrinsic.Behavior);
+            if (behavior != null)
+            {
+                behavior.Install(new WeaponIntrinsicContext(Build, this, intrinsic, _intrinsicEffects));
+            }
+        }
+
+        private void RevokeIntrinsic()
+        {
+            if (_intrinsicEffects != null)
+            {
+                _intrinsicEffects.Revoke();
+                _intrinsicEffects = null;
             }
         }
 
@@ -423,11 +648,13 @@ namespace Shards.Core.Weapons
                     _carriedScope.Subscribe<DamageStageEvent>(OnDamageStage);
                 }
 
-                if (Def.Skill.Projectile != null)
+                if (Def.Skill.Projectile != null || Def.Skill.Rune != null)
                 {
                     _carriedScope.Subscribe<AttackPhaseChangedEvent>(OnPhaseChanged);
                 }
             }
+
+            InstallIntrinsic();
         }
 
         /// <summary>换到另一个栏位(携带上限变化时)。</summary>
@@ -440,6 +667,8 @@ namespace Shards.Core.Weapons
         internal void OnDropped()
         {
             StopActions();
+            EndRuneFields();
+            RevokeIntrinsic();
             SlotIndex = -1;
             if (_carriedScope != null)
             {
@@ -451,6 +680,9 @@ namespace Shards.Core.Weapons
         /// <summary>彻底失去这把武器(离开房间后掉落的武器不再保留)。</summary>
         internal void OnDiscarded()
         {
+            CancelChargedSpecial();
+            EndRuneFields();
+            RevokeIntrinsic();
             Build.Cooldowns.Remove(SkillCooldownKey);
         }
 
@@ -488,10 +720,26 @@ namespace Shards.Core.Weapons
             }
 
             AttackTimelineDef timeline = Def.Skill.Timeline;
-            ProjectileState projectile = CreateProjectile(SkillRunner.AttackId, timeline.DamageScale, AttackAction.WeaponSkill);
-            projectile.Stagger = timeline.Stagger;
-            projectile.Knockback = timeline.Knockback;
-            Publish(projectile, Def.Skill.Projectile);
+            if (Def.Skill.Projectile != null)
+            {
+                ProjectileState projectile = CreateProjectile(SkillRunner.AttackId, timeline.DamageScale, AttackAction.WeaponSkill);
+                projectile.Stagger = timeline.Stagger;
+                projectile.Knockback = timeline.Knockback;
+                Publish(projectile, Def.Skill.Projectile);
+            }
+
+            if (Def.Skill.Rune != null)
+            {
+                StartRuneField(Def.Skill.Rune);
+            }
+        }
+
+        private void StartRuneField(AreaFieldDef def)
+        {
+            long fieldId = Build.Context.NextAttackId();
+            var field = new RuneField { FieldId = fieldId, Def = def, Remaining = def.Duration, TickTimer = 0f };
+            _runeFields.Add(field);
+            Build.Context.Bus.Publish(new AreaFieldStartedEvent(fieldId, Build.Player, this, def.Radius, def.Duration, def.TickInterval, def.Visual, def.PlaceAtAim));
         }
 
         private void Publish(ProjectileState projectile, ProjectileDef def)
@@ -510,6 +758,56 @@ namespace Shards.Core.Weapons
             };
             Build.Context.Bus.Publish(request);
         }
+
+        private sealed class RuneField
+        {
+            public long FieldId;
+            public AreaFieldDef Def;
+            public float Remaining;
+            public float TickTimer;
+        }
+    }
+
+    /// <summary>开始蓄力专属动作(棍棒/法杖)。</summary>
+    public sealed class WeaponSpecialChargeStartedEvent
+    {
+        public WeaponSpecialChargeStartedEvent(WeaponInstance weapon)
+        {
+            Weapon = weapon;
+        }
+
+        public WeaponInstance Weapon { get; }
+    }
+
+    /// <summary>松开蓄力并释放专属动作。ChargeFraction 为 0 到 1,Radius 为实际半径,Damage 为实际基础伤害。</summary>
+    public sealed class WeaponSpecialChargeReleasedEvent
+    {
+        public WeaponSpecialChargeReleasedEvent(WeaponInstance weapon, float chargeFraction, float radius, float damage)
+        {
+            Weapon = weapon;
+            ChargeFraction = chargeFraction;
+            Radius = radius;
+            Damage = damage;
+        }
+
+        public WeaponInstance Weapon { get; }
+
+        public float ChargeFraction { get; }
+
+        public float Radius { get; }
+
+        public float Damage { get; }
+    }
+
+    /// <summary>蓄力被打断或取消,没有释放。</summary>
+    public sealed class WeaponSpecialChargeCancelledEvent
+    {
+        public WeaponSpecialChargeCancelledEvent(WeaponInstance weapon)
+        {
+            Weapon = weapon;
+        }
+
+        public WeaponInstance Weapon { get; }
     }
 
     /// <summary>进入或退出瞄准。</summary>

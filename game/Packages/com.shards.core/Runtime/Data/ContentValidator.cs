@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Shards.Core.Build;
 using Shards.Core.Combat;
 using Shards.Core.Difficulty;
 using Shards.Core.Localization;
@@ -56,6 +57,7 @@ namespace Shards.Core.Data
 
             // 武器与构筑(任务组 3)
             CheckConfig(database, localization, BuildConfig.FileName, database.Build, issues);
+            CheckIntrinsicBehaviors(database, behaviors, issues);
 
             // 指定组合引用的模组/遗物必须存在
             CombinationDataRules.Validate(database, issues);
@@ -66,6 +68,38 @@ namespace Shards.Core.Data
             // 局编排(任务组 4)
             CheckConfig(database, localization, RunConfig.FileName, database.Run, issues);
             RunDataRules.Validate(database, issues);
+        }
+
+        private static void CheckIntrinsicBehaviors(ContentDatabase database, BehaviorRegistry behaviors, List<ContentIssue> issues)
+        {
+            if (database.Build == null || database.Build.Weapons == null || database.Build.Weapons.Qualities == null)
+            {
+                return;
+            }
+
+            Rarity[] order = { Rarity.Common, Rarity.Rare, Rarity.Epic, Rarity.Legendary };
+            for (int i = 0; i < order.Length; i++)
+            {
+                WeaponQualityDef quality = database.Build.Weapons.Qualities.Get(order[i]);
+                WeaponIntrinsicDef intrinsic = quality != null ? quality.Intrinsic : null;
+                if (intrinsic == null || string.IsNullOrEmpty(intrinsic.Behavior))
+                {
+                    continue;
+                }
+
+                if (!behaviors.Contains(intrinsic.Behavior))
+                {
+                    issues.Add(new ContentIssue(ContentIssueCode.UnknownBehavior, BuildConfig.FileName, null,
+                        "weapons.qualities." + order[i].ToString().ToLowerInvariant() + ".intrinsic.behavior",
+                        "固有效果 behavior " + intrinsic.Behavior + " 没有在规则核心里注册"));
+                }
+                else if (behaviors.GetContract(intrinsic.Behavior) != typeof(IWeaponIntrinsicBehavior))
+                {
+                    issues.Add(new ContentIssue(ContentIssueCode.UnknownBehavior, BuildConfig.FileName, null,
+                        "weapons.qualities." + order[i].ToString().ToLowerInvariant() + ".intrinsic.behavior",
+                        "固有效果 behavior " + intrinsic.Behavior + " 的种类不是武器固有行为"));
+                }
+            }
         }
 
         private static void CheckConfig(ContentDatabase database, LocalizationTable localization, string fileName, IContentConfig config, List<ContentIssue> issues)

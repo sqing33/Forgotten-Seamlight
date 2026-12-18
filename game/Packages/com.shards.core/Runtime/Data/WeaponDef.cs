@@ -12,6 +12,9 @@ namespace Shards.Core.Data
 
         /// <summary>法杖:施法类别;具体武器内容由武器扩容另加,这里先给出类别映射供模组按施法载体验证。</summary>
         Staff = 2,
+
+        /// <summary>棍棒:近战类别;横扫击退强于剑,专属动作是蓄力砸地。</summary>
+        Club = 3,
     }
 
     /// <summary>武器类别。模组按它选用近战、远程或施法的实现;第一阶段只有近战和远程。</summary>
@@ -33,6 +36,7 @@ namespace Shards.Core.Data
             {
                 case WeaponType.Gun: return WeaponCategory.Ranged;
                 case WeaponType.Staff: return WeaponCategory.Casting;
+                case WeaponType.Club: return WeaponCategory.Melee;
                 default: return WeaponCategory.Melee;
             }
         }
@@ -44,6 +48,7 @@ namespace Shards.Core.Data
             {
                 case WeaponType.Gun: return "weapon.type.gun";
                 case WeaponType.Staff: return "weapon.type.staff";
+                case WeaponType.Club: return "weapon.type.club";
                 default: return "weapon.type.sword";
             }
         }
@@ -82,11 +87,15 @@ namespace Shards.Core.Data
         /// <summary>命中第一个目标之后还能再穿过几个目标。0 表示命中即消失。</summary>
         public int Pierce { get; set; }
 
+        /// <summary>轻追踪的转向速度(度/秒)。0 表示不追踪,直线飞行。</summary>
+        public float HomingTurnRate { get; set; }
+
         public void Validate(ContentIssueReporter issues, string prefix)
         {
             issues.RequirePositive(prefix + ".speed", Speed);
             issues.RequirePositive(prefix + ".range", Range);
             issues.RequireNonNegative(prefix + ".radius", Radius);
+            issues.RequireNonNegative(prefix + ".homingTurnRate", HomingTurnRate);
             if (Pierce < 0)
             {
                 issues.Invalid(prefix + ".pierce", "穿透数不能为负,当前为 " + Pierce);
@@ -128,7 +137,121 @@ namespace Shards.Core.Data
         }
     }
 
-    /// <summary>武器技能:有冷却的强力招式。剑是带位移的突进斩,枪是可穿透的蓄能弹。</summary>
+    /// <summary>
+    /// 蓄力型专属动作的参数(棍棒的长蓄砸地、法杖的蓄力落点法术)。按住专属动作键蓄力,松开时释放;
+    /// 蓄力过程中按 moveSpeedScale 减速(棍棒为 1,可自由移动和转向),伤害与范围随蓄力比例从最小值升到最大值。
+    /// </summary>
+    public sealed class ChargedSpecialDef
+    {
+        /// <summary>蓄满所需的时间(秒)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float MaxCharge { get; set; }
+
+        /// <summary>蓄力期间移动速度的倍率。1 表示不减速(棍棒可以自由移动和旋转)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float MoveSpeedScale { get; set; }
+
+        /// <summary>未蓄力时的范围半径(米)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float MinRadius { get; set; }
+
+        /// <summary>蓄满时的范围半径(米)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float MaxRadius { get; set; }
+
+        /// <summary>未蓄力时的伤害系数。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float MinDamageScale { get; set; }
+
+        /// <summary>蓄满时的伤害系数。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float MaxDamageScale { get; set; }
+
+        /// <summary>硬直值。</summary>
+        public float Stagger { get; set; }
+
+        /// <summary>击退值(米)。</summary>
+        public float Knockback { get; set; }
+
+        /// <summary>表现标识,游戏层按它选用外观。</summary>
+        public string Visual { get; set; }
+
+        /// <summary>true 表示落在瞄准处(法杖);false 表示落在自身周围(棍棒砸地)。</summary>
+        public bool PlaceAtAim { get; set; }
+
+        public void Validate(ContentIssueReporter issues, string prefix)
+        {
+            issues.RequirePositive(prefix + ".maxCharge", MaxCharge);
+            if (!(MoveSpeedScale > 0f && MoveSpeedScale <= 1f))
+            {
+                issues.Invalid(prefix + ".moveSpeedScale", "蓄力时的移动速度倍率必须大于 0 且不超过 1,当前为 " + MoveSpeedScale);
+            }
+
+            issues.RequirePositive(prefix + ".minRadius", MinRadius);
+            issues.RequirePositive(prefix + ".maxRadius", MaxRadius);
+            if (MaxRadius < MinRadius)
+            {
+                issues.Invalid(prefix + ".maxRadius", "蓄满时的范围不能小于未蓄力时的范围");
+            }
+
+            issues.RequirePositive(prefix + ".minDamageScale", MinDamageScale);
+            issues.RequirePositive(prefix + ".maxDamageScale", MaxDamageScale);
+            if (MaxDamageScale < MinDamageScale)
+            {
+                issues.Invalid(prefix + ".maxDamageScale", "蓄满时的伤害系数不能小于未蓄力时的系数");
+            }
+
+            issues.RequireNonNegative(prefix + ".stagger", Stagger);
+            issues.RequireNonNegative(prefix + ".knockback", Knockback);
+        }
+    }
+
+    /// <summary>
+    /// 持续范围法阵(法杖武器技能)的参数:在施放位置持续一段时间,每隔 tickInterval 秒对半径内的目标结算一次伤害,
+    /// 范围外不受影响。法阵不占额外资源条,冷却由武器技能冷却管理。
+    /// </summary>
+    public sealed class AreaFieldDef
+    {
+        /// <summary>持续时间(秒)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float Duration { get; set; }
+
+        /// <summary>每次结算的间隔(秒)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float TickInterval { get; set; }
+
+        /// <summary>法阵半径(米)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float Radius { get; set; }
+
+        /// <summary>每次结算的伤害系数(乘在武器基础伤害上)。</summary>
+        [JsonProperty(Required = Required.Always)]
+        public float DamageScale { get; set; }
+
+        /// <summary>每次结算的硬直值。</summary>
+        public float Stagger { get; set; }
+
+        /// <summary>每次结算的击退值(米)。</summary>
+        public float Knockback { get; set; }
+
+        /// <summary>表现标识,游戏层按它选用外观。</summary>
+        public string Visual { get; set; }
+
+        /// <summary>法阵是否落在施放时的瞄准处(false 表示以施放者脚下为圆心)。</summary>
+        public bool PlaceAtAim { get; set; } = true;
+
+        public void Validate(ContentIssueReporter issues, string prefix)
+        {
+            issues.RequirePositive(prefix + ".duration", Duration);
+            issues.RequirePositive(prefix + ".tickInterval", TickInterval);
+            issues.RequirePositive(prefix + ".radius", Radius);
+            issues.RequirePositive(prefix + ".damageScale", DamageScale);
+            issues.RequireNonNegative(prefix + ".stagger", Stagger);
+            issues.RequireNonNegative(prefix + ".knockback", Knockback);
+        }
+    }
+
+    /// <summary>武器技能:有冷却的强力招式。剑是带位移的突进斩,枪是可穿透的蓄能弹,法杖是持续范围法阵。</summary>
     public sealed class WeaponSkillDef
     {
         /// <summary>冷却时长(秒)。</summary>
@@ -142,6 +265,9 @@ namespace Shards.Core.Data
         /// <summary>这一招发出的投射物(枪的蓄能弹);近战招式不填。</summary>
         public ProjectileDef Projectile { get; set; }
 
+        /// <summary>持续范围法阵(法杖武器技能);其他武器不填。</summary>
+        public AreaFieldDef Rune { get; set; }
+
         public void Validate(ContentIssueReporter issues, string prefix)
         {
             issues.RequirePositive(prefix + ".cooldown", Cooldown);
@@ -153,6 +279,11 @@ namespace Shards.Core.Data
             if (Projectile != null)
             {
                 Projectile.Validate(issues, prefix + ".projectile");
+            }
+
+            if (Rune != null)
+            {
+                Rune.Validate(issues, prefix + ".rune");
             }
         }
     }
@@ -199,6 +330,9 @@ namespace Shards.Core.Data
 
         /// <summary>枪的瞄准参数。</summary>
         public AimDef Aim { get; set; }
+
+        /// <summary>蓄力型专属动作的参数(棍棒砸地、法杖落点法术)。</summary>
+        public ChargedSpecialDef Special { get; set; }
 
         /// <summary>武器技能。</summary>
         [JsonProperty(Required = Required.Always)]
@@ -250,27 +384,37 @@ namespace Shards.Core.Data
                 Skill.Validate(issues, "skill");
             }
 
-            if (Type == WeaponType.Sword)
+            if (Special != null)
+            {
+                Special.Validate(issues, "special");
+            }
+
+            if (Type == WeaponType.Sword || Type == WeaponType.Club)
             {
                 if (Combo == null)
                 {
-                    issues.Invalid("combo", "剑必须有普攻连击");
+                    issues.Invalid("combo", Type == WeaponType.Sword ? "剑必须有普攻连击" : "棍棒必须有普攻连击");
                 }
                 else
                 {
                     Combo.Validate(issues, "combo");
                 }
 
-                if (Skill != null && Skill.Timeline != null && !(Skill.Timeline.Lunge > 0f))
+                if (Type == WeaponType.Sword && Skill != null && Skill.Timeline != null && !(Skill.Timeline.Lunge > 0f))
                 {
                     issues.Invalid("skill.timeline.lunge", "剑的武器技能是带位移的突进斩,突进距离必须大于 0");
+                }
+
+                if (Type == WeaponType.Club && Special == null)
+                {
+                    issues.Invalid("special", "棍棒必须有蓄力砸地的专属动作参数");
                 }
             }
             else
             {
                 if (Shot == null)
                 {
-                    issues.Invalid("shot", "枪必须有普攻的时间轴");
+                    issues.Invalid("shot", "枪与法杖必须有普攻的时间轴");
                 }
                 else
                 {
@@ -279,7 +423,7 @@ namespace Shards.Core.Data
 
                 if (Magazine == null)
                 {
-                    issues.Invalid("magazine", "枪必须有弹匣参数");
+                    issues.Invalid("magazine", "枪与法杖必须有弹匣参数");
                 }
                 else
                 {
@@ -288,7 +432,7 @@ namespace Shards.Core.Data
 
                 if (Projectile == null)
                 {
-                    issues.Invalid("projectile", "枪必须有普攻子弹的参数");
+                    issues.Invalid("projectile", "枪与法杖必须有普攻弹的参数");
                 }
                 else
                 {
@@ -297,20 +441,27 @@ namespace Shards.Core.Data
 
                 if (Aim == null)
                 {
-                    issues.Invalid("aim", "枪必须有瞄准参数");
+                    issues.Invalid("aim", "枪与法杖必须填瞄准参数");
                 }
                 else
                 {
                     Aim.Validate(issues, "aim");
                 }
 
-                if (Skill != null && Skill.Projectile == null)
+                if (Type == WeaponType.Gun)
                 {
-                    issues.Invalid("skill.projectile", "枪的武器技能是蓄能弹,必须有投射物参数");
+                    if (Skill != null && Skill.Projectile == null)
+                    {
+                        issues.Invalid("skill.projectile", "枪的武器技能是蓄能弹,必须有投射物参数");
+                    }
+                    else if (Skill != null && Skill.Projectile.Pierce < 1)
+                    {
+                        issues.Invalid("skill.projectile.pierce", "蓄能弹必须能穿透(穿透数至少为 1)");
+                    }
                 }
-                else if (Skill != null && Skill.Projectile.Pierce < 1)
+                else if (Type == WeaponType.Staff && Skill != null && Skill.Projectile != null && Skill.Projectile.Pierce < 0)
                 {
-                    issues.Invalid("skill.projectile.pierce", "蓄能弹必须能穿透(穿透数至少为 1)");
+                    issues.Invalid("skill.projectile.pierce", "穿透数不能为负");
                 }
             }
         }
@@ -365,6 +516,29 @@ namespace Shards.Core.Data
             {
                 args["aimWeakPointMultiplier"] = Aim.WeakPointDamageMultiplier;
                 args["aimMoveSpeedScale"] = Aim.MoveSpeedScale;
+            }
+
+            if (Projectile != null)
+            {
+                args["homingTurnRate"] = Projectile.HomingTurnRate;
+            }
+
+            if (Special != null)
+            {
+                args["specialMaxCharge"] = Special.MaxCharge;
+                args["specialMoveSpeedScale"] = Special.MoveSpeedScale;
+                args["specialMinRadius"] = Special.MinRadius;
+                args["specialMaxRadius"] = Special.MaxRadius;
+                args["specialMinDamageScale"] = Special.MinDamageScale;
+                args["specialMaxDamageScale"] = Special.MaxDamageScale;
+            }
+
+            if (Skill != null && Skill.Rune != null)
+            {
+                args["runeDuration"] = Skill.Rune.Duration;
+                args["runeTickInterval"] = Skill.Rune.TickInterval;
+                args["runeRadius"] = Skill.Rune.Radius;
+                args["runeDamageScale"] = Skill.Rune.DamageScale;
             }
 
             return args;

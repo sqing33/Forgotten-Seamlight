@@ -180,22 +180,31 @@ namespace Shards.Game.Weapons
             }
         }
 
-        /// <summary>地上武器的样子:握柄加一段刃/枪管,按品质上色。只是占位外观(design.md D4)。</summary>
+        /// <summary>地上武器的样子:按类型做握柄加刃/枪管/棍头/杖头,按品质上色。只是占位外观(design.md D4)。</summary>
         private void BuildModel()
         {
             _modelRoot = new GameObject("Model").transform;
             _modelRoot.SetParent(transform, false);
 
-            var materialized = Weapon.Def.Type == WeaponType.Sword;
+            Color head = QualityColor(Weapon.Quality);
             PrimitiveKit.Create(PrimitiveType.Cube, "Grip", _modelRoot, new Vector3(0f, 0f, -0.12f), new Vector3(0.06f, 0.06f, 0.24f), GripColor, solid: false);
-            PrimitiveKit.Create(
-                PrimitiveType.Cube,
-                materialized ? "Blade" : "Barrel",
-                _modelRoot,
-                new Vector3(0f, 0f, 0.3f),
-                materialized ? new Vector3(0.08f, 0.04f, 0.7f) : new Vector3(0.1f, 0.1f, 0.6f),
-                QualityColor(Weapon.Quality),
-                solid: false);
+            switch (Weapon.Def.Type)
+            {
+                case WeaponType.Club:
+                    PrimitiveKit.Create(PrimitiveType.Cube, "Haft", _modelRoot, new Vector3(0f, 0f, 0.22f), new Vector3(0.05f, 0.05f, 0.5f), GripColor, solid: false);
+                    PrimitiveKit.Create(PrimitiveType.Cube, "ClubHead", _modelRoot, new Vector3(0f, 0f, 0.56f), new Vector3(0.18f, 0.18f, 0.34f), head, solid: false);
+                    break;
+                case WeaponType.Staff:
+                    PrimitiveKit.Create(PrimitiveType.Cube, "Rod", _modelRoot, new Vector3(0f, 0f, 0.3f), new Vector3(0.04f, 0.04f, 0.86f), GripColor, solid: false);
+                    PrimitiveKit.Create(PrimitiveType.Sphere, "Orb", _modelRoot, new Vector3(0f, 0f, 0.76f), new Vector3(0.17f, 0.17f, 0.17f), head, solid: false);
+                    break;
+                case WeaponType.Gun:
+                    PrimitiveKit.Create(PrimitiveType.Cube, "Barrel", _modelRoot, new Vector3(0f, 0f, 0.3f), new Vector3(0.1f, 0.1f, 0.6f), head, solid: false);
+                    break;
+                default:
+                    PrimitiveKit.Create(PrimitiveType.Cube, "Blade", _modelRoot, new Vector3(0f, 0f, 0.3f), new Vector3(0.08f, 0.04f, 0.7f), head, solid: false);
+                    break;
+            }
 
             transform.rotation = Quaternion.Euler(0f, 20f, 0f);
         }

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 02:51:07Z" end-time="2026-12-18 02:51:17Z" duration="10.5970314">
+  <test-suite type="TestSuite" id="2021" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="851" result="Passed" start-time="2026-12-18 02:51:07Z" end-time="2026-12-18 02:51:17Z" duration="10.597031" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="2022" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="851" result="Passed" start-time="2026-12-18 02:51:07Z" end-time="2026-12-18 02:51:17Z" duration="10.586441" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34704" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3037" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="851" result="Passed" start-time="2026-12-18 02:51:07Z" end-time="2026-12-18 02:51:17Z" duration="10.573650" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3038" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="851" result="Passed" start-time="2026-12-18 02:51:07Z" end-time="2026-12-18 02:51:17Z" duration="10.567199" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2991" name="WeaponExpansionPlayModeTests" fullname="Shards.Tests.WeaponExpansionPlayModeTests" classname="Shards.Tests.WeaponExpansionPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-18 02:51:07Z" end-time="2026-12-18 02:51:17Z" duration="10.557794" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2994" name="ChargeRuneAndCooldown_FreezeWhilePaused_AndCooldownContinuesInBackground" fullname="Shards.Tests.WeaponExpansionPlayModeTests.ChargeRuneAndCooldown_FreezeWhilePaused_AndCooldownContinuesInBackground" methodname="ChargeRuneAndCooldown_FreezeWhilePaused_AndCooldownContinuesInBackground" classname="Shards.Tests.WeaponExpansionPlayModeTests" runstate="Runnable" seed="1000454132" result="Passed" start-time="2026-12-18 02:51:07Z" end-time="2026-12-18 02:51:09Z" duration="2.230951" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 表现标识 "rune_ember" 还没有绑定外观,先用占位表现。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2992" name="Club_NormalSpecialHoldReleaseAndSkill_BehaveConsistently_InAllSixViewModes" fullname="Shards.Tests.WeaponExpansionPlayModeTests.Club_NormalSpecialHoldReleaseAndSkill_BehaveConsistently_InAllSixViewModes" methodname="Club_NormalSpecialHoldReleaseAndSkill_BehaveConsistently_InAllSixViewModes" classname="Shards.Tests.WeaponExpansionPlayModeTests" runstate="Runnable" seed="1488290849" result="Passed" start-time="2026-12-18 02:51:09Z" end-time="2026-12-18 02:51:12Z" duration="2.847807" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 表现标识 "club_slam" 还没有绑定外观,先用占位表现。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2996" name="HudWeaponIcons_DistinguishClubAndStaff" fullname="Shards.Tests.WeaponExpansionPlayModeTests.HudWeaponIcons_DistinguishClubAndStaff" methodname="HudWeaponIcons_DistinguishClubAndStaff" classname="Shards.Tests.WeaponExpansionPlayModeTests" runstate="Runnable" seed="653047596" result="Passed" start-time="2026-12-18 02:51:12Z" end-time="2026-12-18 02:51:13Z" duration="1.215957" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2995" name="NewWeapons_PlayTheirOwnAudioClips" fullname="Shards.Tests.WeaponExpansionPlayModeTests.NewWeapons_PlayTheirOwnAudioClips" methodname="NewWeapons_PlayTheirOwnAudioClips" classname="Shards.Tests.WeaponExpansionPlayModeTests" runstate="Runnable" seed="2117188273" result="Passed" start-time="2026-12-18 02:51:13Z" end-time="2026-12-18 02:51:14Z" duration="1.432124" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 表现标识 "club_slam" 还没有绑定外观,先用占位表现。
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2993" name="Staff_NormalSpecialHoldReleaseAndRune_BehaveConsistently_InAllSixViewModes" fullname="Shards.Tests.WeaponExpansionPlayModeTests.Staff_NormalSpecialHoldReleaseAndRune_BehaveConsistently_InAllSixViewModes" methodname="Staff_NormalSpecialHoldReleaseAndRune_BehaveConsistently_InAllSixViewModes" classname="Shards.Tests.WeaponExpansionPlayModeTests" runstate="Runnable" seed="380590069" result="Passed" start-time="2026-12-18 02:51:14Z" end-time="2026-12-18 02:51:17Z" duration="2.821050" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] 表现标识 "rune_ember" 还没有绑定外观,先用占位表现。
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Shards.Core.Build;
 using Shards.Core.Combat;
+using Shards.Core.Data;
 using Shards.Core.Events;
 using Shards.Core.Run;
 using Shards.Core.Weapons;
@@ -54,6 +55,9 @@ namespace Shards.Game.Audio
             _bus.Subscribe<AfterHitEvent>(OnHit, this);
             _bus.Subscribe<ActiveSkillUsedEvent>(_ => PlayEvent(JourneyEventKind.Skill, 0.65f), this);
             _bus.Subscribe<WeaponSkillUsedEvent>(_ => PlayEvent(JourneyEventKind.Skill, 0.65f), this);
+            _bus.Subscribe<AttackStartedEvent>(OnWeaponAttackStarted, this);
+            _bus.Subscribe<ShotFiredEvent>(OnWeaponShot, this);
+            _bus.Subscribe<WeaponSpecialChargeReleasedEvent>(OnWeaponSpecialReleased, this);
             _bus.Subscribe<RoomClearedEvent>(_ => PlayEvent(JourneyEventKind.Clear, 0.55f), this);
             _warnings.AudioCueRaised += OnWarning;
 
@@ -151,6 +155,59 @@ namespace Shards.Game.Audio
         private void OnFlowStateChanged(FlowStateId previous, FlowStateId current)
         {
             if (current == FlowStateId.Results || current == FlowStateId.MainMenu) StopWorldAudio();
+        }
+
+        /// <summary>WP-07 新武器音效:棍棒挥砍。法杖的普攻在开枪事件里播,蓄力松开在释放事件里播。</summary>
+        private void OnWeaponAttackStarted(AttackStartedEvent evt)
+        {
+            var build = _boot.Combat != null ? _boot.Combat.Build : _boot.Journey?.Run?.Build;
+            if (build == null || !ReferenceEquals(evt.Attack.Owner, build.Player))
+            {
+                return;
+            }
+
+            var weapon = build.Weapons.FindByRunner(evt.Attack);
+            if (weapon == null)
+            {
+                return;
+            }
+
+            if (weapon.Type == WeaponType.Club)
+            {
+                PlayClip(WorldAudioCatalog.ClubSwingClip, 0.45f, 1.05f);
+            }
+        }
+
+        private void OnWeaponShot(ShotFiredEvent evt)
+        {
+            var build = _boot.Combat != null ? _boot.Combat.Build : _boot.Journey?.Run?.Build;
+            if (build == null || !ReferenceEquals(evt.Gun.Owner, build.Player))
+            {
+                return;
+            }
+
+            var weapon = build.Weapons.Held;
+            if (weapon != null && ReferenceEquals(weapon.Gun, evt.Gun) && weapon.Type == WeaponType.Staff)
+            {
+                PlayClip(WorldAudioCatalog.StaffCastClip, 0.32f, 1f);
+            }
+        }
+
+        private void OnWeaponSpecialReleased(WeaponSpecialChargeReleasedEvent evt)
+        {
+            if (evt.Weapon == null)
+            {
+                return;
+            }
+
+            if (evt.Weapon.Type == WeaponType.Club)
+            {
+                PlayClip(WorldAudioCatalog.ClubSlamClip, 0.6f, 0.85f);
+            }
+            else if (evt.Weapon.Type == WeaponType.Staff)
+            {
+                PlayClip(WorldAudioCatalog.StaffBurstClip, 0.55f, 0.85f);
+            }
         }
 
         private void OnHit(AfterHitEvent evt)

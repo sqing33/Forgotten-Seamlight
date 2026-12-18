@@ -356,9 +356,19 @@ namespace Shards.Core.Weapons
                 return false;
             }
 
-            if (Held.Type == WeaponType.Sword)
+            if (Held.Type == WeaponType.Sword || Held.Type == WeaponType.Club)
             {
+                if (Held.Type == WeaponType.Club)
+                {
+                    return Held.BeginChargedSpecial();
+                }
+
                 return _build.Player.Guard != null && _build.Player.Guard.TryPress();
+            }
+
+            if (Held.Type == WeaponType.Staff && Held.Special != null)
+            {
+                return Held.BeginChargedSpecial();
             }
 
             return Held.SetAiming(true);
@@ -380,6 +390,12 @@ namespace Shards.Core.Weapons
                     _build.Player.Guard.Release();
                 }
 
+                return;
+            }
+
+            if ((held.Type == WeaponType.Club || held.Type == WeaponType.Staff) && held.Special != null)
+            {
+                held.EndChargedSpecial();
                 return;
             }
 

@@ -116,23 +116,42 @@ namespace Shards.Core.Data
             }
         }
 
-        /// <summary>可选附录文本表:主表 zh-Hans.json 不改，新工作包把新键写进 localization/meta.zh-Hans.json，加载时并入主表(主表同名键优先)。</summary>
+        /// <summary>各工作包自己的附录文本表；主表 zh-Hans.json 不改，加载时并入主表(主表同名键优先)。</summary>
+        private static readonly string[] AppendixPaths =
+        {
+            "localization/meta.zh-Hans.json",
+            "localization/wp07.zh-Hans.json",
+        };
+
+        /// <summary>可选附录文本表:主表 zh-Hans.json 不改，各工作包把新键写进自己的附录文件，加载时并入主表(主表同名键优先)。</summary>
         private static void MergeAppendix(IContentSource source, LocalizationTable table, List<ContentIssue> issues)
         {
-            const string path = "localization/meta.zh-Hans.json";
-            if (table == null || !source.Exists(path)) return;
-            try
+            if (table == null)
             {
-                LocalizationTable appendix = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, source.ReadText(path));
-                foreach (string key in appendix.Keys)
-                {
-                    appendix.TryGet(key, out string text);
-                    table.Add(key, text);
-                }
+                return;
             }
-            catch (ContentFormatException e)
+
+            for (int i = 0; i < AppendixPaths.Length; i++)
             {
-                issues.Add(new ContentIssue(ContentIssueCode.ParseError, path, null, null, e.Message));
+                string path = AppendixPaths[i];
+                if (!source.Exists(path))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    LocalizationTable appendix = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, source.ReadText(path));
+                    foreach (string key in appendix.Keys)
+                    {
+                        appendix.TryGet(key, out string text);
+                        table.Add(key, text);
+                    }
+                }
+                catch (ContentFormatException e)
+                {
+                    issues.Add(new ContentIssue(ContentIssueCode.ParseError, path, null, null, e.Message));
+                }
             }
         }
 

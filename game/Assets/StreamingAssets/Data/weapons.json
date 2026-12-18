@@ -148,5 +148,177 @@
       },
       "projectile": { "visual": "charged_heavy", "speed": 40, "range": 35, "radius": 0.5, "pierce": 4 }
     }
+  },
+  {
+    "id": "weapon.oak_club",
+    "nameKey": "weapon.oak_club.name",
+    "descKey": "weapon.oak_club.desc",
+    "type": "club",
+    "baseDamage": 24,
+    "normalDescKey": "weapon.club.normal",
+    "specialDescKey": "weapon.club.special",
+    "skillDescKey": "weapon.club.skill",
+    "combo": {
+      "resetInterval": 0.85,
+      "inputBuffer": 0.3,
+      "stages": [
+        {
+          "id": "oak_club.sweep1", "windup": 0.14, "active": 0.14, "recovery": 0.34, "chainFrom": 0.14,
+          "damageScale": 1.0, "stagger": 14, "knockback": 0.8, "moveSpeedScale": 0.5,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 2.5, "angle": 130 }
+        },
+        {
+          "id": "oak_club.sweep2", "windup": 0.14, "active": 0.14, "recovery": 0.34, "chainFrom": 0.14,
+          "damageScale": 1.1, "stagger": 16, "knockback": 0.9, "moveSpeedScale": 0.5,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 2.5, "angle": 140 }
+        },
+        {
+          "id": "oak_club.finisher", "windup": 0.2, "active": 0.18, "recovery": 0.46,
+          "damageScale": 1.7, "stagger": 30, "knockback": 1.6, "moveSpeedScale": 0.35,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 3.0, "angle": 200 }
+        }
+      ]
+    },
+    "special": {
+      "maxCharge": 1.0, "moveSpeedScale": 1.0,
+      "minRadius": 2.2, "maxRadius": 4.0,
+      "minDamageScale": 1.2, "maxDamageScale": 2.4,
+      "stagger": 35, "knockback": 2.0,
+      "visual": "club_slam", "placeAtAim": false
+    },
+    "skill": {
+      "cooldown": 7,
+      "timeline": {
+        "id": "oak_club.whirl", "windup": 0.12, "active": 0.3, "recovery": 0.4,
+        "damageScale": 2.0, "stagger": 25, "knockback": 1.2, "moveSpeedScale": 0.3,
+        "dodgeCancel": ["recovery"],
+        "shape": { "kind": "sector", "radius": 3.2, "angle": 360 }
+      }
+    }
+  },
+  {
+    "id": "weapon.iron_mace",
+    "nameKey": "weapon.iron_mace.name",
+    "descKey": "weapon.iron_mace.desc",
+    "type": "club",
+    "baseDamage": 34,
+    "normalDescKey": "weapon.club.normal",
+    "specialDescKey": "weapon.club.special",
+    "skillDescKey": "weapon.club.skill",
+    "combo": {
+      "resetInterval": 1.0,
+      "inputBuffer": 0.3,
+      "stages": [
+        {
+          "id": "iron_mace.sweep1", "windup": 0.22, "active": 0.16, "recovery": 0.42, "chainFrom": 0.2,
+          "damageScale": 1.0, "stagger": 18, "knockback": 1.0, "moveSpeedScale": 0.4,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 2.6, "angle": 120 }
+        },
+        {
+          "id": "iron_mace.finisher", "windup": 0.28, "active": 0.2, "recovery": 0.55,
+          "damageScale": 1.9, "stagger": 38, "knockback": 2.2, "moveSpeedScale": 0.25,
+          "dodgeCancel": ["recovery"],
+          "shape": { "kind": "sector", "radius": 3.2, "angle": 190 }
+        }
+      ]
+    },
+    "special": {
+      "maxCharge": 1.4, "moveSpeedScale": 1.0,
+      "minRadius": 2.4, "maxRadius": 4.8,
+      "minDamageScale": 1.4, "maxDamageScale": 2.8,
+      "stagger": 45, "knockback": 2.5,
+      "visual": "club_slam_heavy", "placeAtAim": false
+    },
+    "skill": {
+      "cooldown": 9,
+      "timeline": {
+        "id": "iron_mace.charge_smash", "windup": 0.25, "active": 0.2, "recovery": 0.5,
+        "damageScale": 2.8, "stagger": 40, "knockback": 1.8, "moveSpeedScale": 0.2, "lunge": 3,
+        "dodgeCancel": ["recovery"],
+        "shape": { "kind": "box", "length": 4.5, "width": 2.2 }
+      }
+    }
+  },
+  {
+    "id": "weapon.ember_staff",
+    "nameKey": "weapon.ember_staff.name",
+    "descKey": "weapon.ember_staff.desc",
+    "type": "staff",
+    "baseDamage": 14,
+    "normalDescKey": "weapon.staff.normal",
+    "specialDescKey": "weapon.staff.special",
+    "skillDescKey": "weapon.staff.skill",
+    "shot": {
+      "id": "ember_staff.shot", "windup": 0, "active": 0, "recovery": 0.35,
+      "damageScale": 1.0, "stagger": 4, "moveSpeedScale": 0.8,
+      "dodgeCancel": ["recovery"],
+      "shape": { "kind": "line", "length": 20, "radius": 0.1 }
+    },
+    "magazine": { "capacity": 8, "reloadDuration": 2.0 },
+    "projectile": { "visual": "arcane_bolt", "speed": 28, "range": 18, "radius": 0.25, "homingTurnRate": 90 },
+    "spread": 1.5,
+    "aim": { "weakPointDamageMultiplier": 1.5, "moveSpeedScale": 0.5, "spreadScale": 0.5 },
+    "special": {
+      "maxCharge": 1.2, "moveSpeedScale": 0.45,
+      "minRadius": 2.0, "maxRadius": 3.6,
+      "minDamageScale": 0.8, "maxDamageScale": 1.8,
+      "stagger": 20, "knockback": 0.6,
+      "visual": "arcane_burst", "placeAtAim": true
+    },
+    "skill": {
+      "cooldown": 10,
+      "timeline": {
+        "id": "ember_staff.cast", "windup": 0.2, "active": 0, "recovery": 0.35,
+        "damageScale": 0.5, "stagger": 0, "knockback": 0, "moveSpeedScale": 0.5,
+        "shape": { "kind": "line", "length": 10, "radius": 0.2 }
+      },
+      "rune": {
+        "duration": 5, "tickInterval": 0.5, "radius": 2.6, "damageScale": 0.45,
+        "stagger": 6, "knockback": 0.15, "visual": "rune_ember", "placeAtAim": true
+      }
+    }
+  },
+  {
+    "id": "weapon.frost_staff",
+    "nameKey": "weapon.frost_staff.name",
+    "descKey": "weapon.frost_staff.desc",
+    "type": "staff",
+    "baseDamage": 10,
+    "normalDescKey": "weapon.staff.normal",
+    "specialDescKey": "weapon.staff.special",
+    "skillDescKey": "weapon.staff.skill",
+    "shot": {
+      "id": "frost_staff.shot", "windup": 0, "active": 0, "recovery": 0.28,
+      "damageScale": 1.0, "stagger": 3, "moveSpeedScale": 0.85,
+      "dodgeCancel": ["recovery"],
+      "shape": { "kind": "line", "length": 20, "radius": 0.1 }
+    },
+    "magazine": { "capacity": 12, "reloadDuration": 1.6 },
+    "projectile": { "visual": "arcane_bolt_frost", "speed": 34, "range": 18, "radius": 0.2, "homingTurnRate": 140 },
+    "spread": 1.2,
+    "aim": { "weakPointDamageMultiplier": 1.5, "moveSpeedScale": 0.55, "spreadScale": 0.5 },
+    "special": {
+      "maxCharge": 1.0, "moveSpeedScale": 0.55,
+      "minRadius": 1.8, "maxRadius": 3.2,
+      "minDamageScale": 0.7, "maxDamageScale": 1.6,
+      "stagger": 15, "knockback": 0.4,
+      "visual": "arcane_burst_frost", "placeAtAim": true
+    },
+    "skill": {
+      "cooldown": 8,
+      "timeline": {
+        "id": "frost_staff.cast", "windup": 0.16, "active": 0, "recovery": 0.3,
+        "damageScale": 0.4, "stagger": 0, "knockback": 0, "moveSpeedScale": 0.55,
+        "shape": { "kind": "line", "length": 10, "radius": 0.2 }
+      },
+      "rune": {
+        "duration": 6, "tickInterval": 0.4, "radius": 2.0, "damageScale": 0.35,
+        "stagger": 4, "knockback": 0.1, "visual": "rune_frost", "placeAtAim": true
+      }
+    }
   }
 ]

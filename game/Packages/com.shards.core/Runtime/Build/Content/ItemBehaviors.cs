@@ -916,11 +916,41 @@ namespace Shards.Core.Build
         public ContentDef Source { get; }
     }
 
-    /// <summary>武器与构筑的行为注册:模组、遗物、标签共鸣、加成、主动技能。</summary>
+    /// <summary>
+    /// 传说品质固有效果:这把武器的基础伤害与武器技能冷却获得固有加成。
+    /// 效果加在这一把武器的属性表上,随武器实例进入构筑生效、离开构筑撤销(不换色、不常驻)。
+    /// 数值:damageBonus(基础伤害提高的比例)、skillCooldownReduction(武器技能冷却缩短的比例)。
+    /// </summary>
+    public sealed class LegendaryWeaponIntrinsicBehavior : IWeaponIntrinsicBehavior
+    {
+        public const string BehaviorId = "weapon.legendary";
+
+        public void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+        }
+
+        public void Install(WeaponIntrinsicContext context)
+        {
+            if (context.Intrinsic.HasValue("damageBonus"))
+            {
+                context.Effects.AddModifier(context.Weapon.Stats, BuildStatIds.WeaponDamage, ModifierKind.Multiply,
+                    1f + context.Intrinsic.GetValue("damageBonus"));
+            }
+
+            if (context.Intrinsic.HasValue("skillCooldownReduction"))
+            {
+                context.Effects.AddModifier(context.Weapon.Stats, StatIds.WeaponSkillCooldown, ModifierKind.Multiply,
+                    1f - context.Intrinsic.GetValue("skillCooldownReduction"));
+            }
+        }
+    }
+
+    /// <summary>武器与构筑的行为注册:模组、遗物、标签共鸣、加成、主动技能、武器固有品质效果。</summary>
     public static class BuildBehaviors
     {
         public static void Register(BehaviorRegistry registry)
         {
+            registry.Register<IWeaponIntrinsicBehavior>(LegendaryWeaponIntrinsicBehavior.BehaviorId, () => new LegendaryWeaponIntrinsicBehavior());
             registry.Register<IModBehavior>(SplitModBehavior.BehaviorId, () => new SplitModBehavior());
             registry.Register<IModBehavior>(PierceModBehavior.BehaviorId, () => new PierceModBehavior());
             registry.Register<IModBehavior>(EmberCoreModBehavior.BehaviorId, () => new EmberCoreModBehavior());
