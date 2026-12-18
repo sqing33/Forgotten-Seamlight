@@ -28,7 +28,7 @@ namespace Shards.Tests
             var data = new ContentDatabase();
             data.Enemies.Load(ContentJson.Parse(File.ReadAllText(path)), ContentJson.CreateSerializer(), issues);
             Assert.That(issues, Is.Empty);
-            Assert.That(data.Enemies.Count, Is.EqualTo(2));
+            Assert.That(data.Enemies.Count, Is.EqualTo(3), "crossing/enemies.json 现有墨影、墨潮、留白（WP-12a 新增）");
             foreach (var def in data.Enemies.Items)
             {
                 def.Validate(new ContentIssueReporter(issues, "enemies", def.Id));

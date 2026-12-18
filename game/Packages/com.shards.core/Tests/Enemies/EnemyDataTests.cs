@@ -23,6 +23,7 @@ namespace Shards.Core.Tests.Enemies
         private const string Charger = "enemy.charger";
         private const string Fluff = "enemy.fluff";
         private const string Scarecrow = "enemy.boss.scarecrow";
+        private const string MuZhong = "enemy.boss.mu_zhong";
 
         private static ContentDatabase Db()
         {
@@ -70,7 +71,7 @@ namespace Shards.Core.Tests.Enemies
                 "enemy.dunhuang_ribbon",
                 "enemy.shield_guard", "enemy.bomber", "enemy.supporter", "enemy.flyer",
             }, regular);
-            CollectionAssert.AreEquivalent(new[] { Scarecrow }, bosses);
+            CollectionAssert.AreEquivalent(new[] { Scarecrow, MuZhong }, bosses);
 
             var affixes = new List<string>();
             foreach (AffixDef def in Db().Affixes.Items)
@@ -121,8 +122,9 @@ namespace Shards.Core.Tests.Enemies
                 }
             }
 
-            // 基础 4 种各 1 种攻击,纸梭 2、格跳虫 1、过载蜂 2、浮世绘 3、美漫 3、黏土 2、敦煌飘带灵 2,盾卫 1、投弹手 2、支援者 1、飞行者 1,Boss 4 种攻击加两个阶段的 3 + 4 次引用,爆裂的爆炸。
-            Assert.AreEqual(4 + 2 + 1 + 2 + 3 + 3 + 2 + 2 + 1 + 2 + 1 + 1 + 4 + 7 + 1, checkedAttacks);
+            // 基础 4 种各 1 种攻击,纸梭 2、格跳虫 1、过载蜂 2、浮世绘 3、美漫 3、黏土 2、敦煌飘带灵 2,盾卫 1、投弹手 2、支援者 1、飞行者 1,
+            // 两位 Boss 各 4 种攻击并各有两个阶段的 3 + 4 次引用,爆裂的爆炸。
+            Assert.AreEqual(4 + 2 + 1 + 2 + 3 + 3 + 2 + 2 + 1 + 2 + 1 + 1 + 4 + 7 + 4 + 7 + 1, checkedAttacks);
         }
 
         [Test]
@@ -276,7 +278,7 @@ namespace Shards.Core.Tests.Enemies
                 Assert.IsFalse(Enemy(id).AppearsIn(EncounterTestData.Pastoral, ViewMode.SideScroll2D), id);
             }
 
-            CollectionAssert.AreEqual(new[] { Scarecrow }, Ids(EnemyPool.BossesFor(Db(), EncounterTestData.Pastoral, ViewMode.OverShoulder)));
+            CollectionAssert.AreEqual(new[] { Scarecrow, MuZhong }, Ids(EnemyPool.BossesFor(Db(), EncounterTestData.Pastoral, ViewMode.OverShoulder)));
             Assert.AreEqual(0, EnemyPool.BossesFor(Db(), EncounterTestData.Pastoral, ViewMode.TopDown2D).Count);
             Assert.AreEqual(0, EnemyPool.BossesFor(Db(), EncounterTestData.OtherWorld, ViewMode.OverShoulder).Count);
 

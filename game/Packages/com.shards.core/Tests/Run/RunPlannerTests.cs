@@ -435,7 +435,8 @@ namespace Shards.Core.Tests.Run
                 Assert.AreEqual(DifficultyTier.Normal, boss.Tier);
                 Assert.AreEqual("room.pastoral.boss", boss.TemplateId);
                 Assert.AreEqual(1, boss.Encounter.EnemyCount);
-                Assert.AreEqual("enemy.boss.scarecrow", boss.Encounter.Waves[0].Enemies[0].EnemyId);
+                Assert.That(Db().Run.Layers[0].BossCandidates.Select(c => c.Enemy),
+                    Does.Contain(boss.Encounter.Waves[0].Enemies[0].EnemyId), "Boss 房的首领应来自第 1 层首领候选");
                 Assert.AreEqual(Db().Difficulty.FindLayer(1).Boss.ExpectedPower, boss.ExpectedPower, 0f);
             }
         }
@@ -946,6 +947,7 @@ namespace Shards.Core.Tests.Run
                         Function = door.Function,
                         WorldId = door.WorldId,
                         ViewMode = door.ViewMode,
+                        BossId = door.Function == RoomFunction.Boss ? door.Encounter.Waves[0].Enemies[0].EnemyId : null,
                     };
                     EncounterPlan expected = EncounterPlanner.Plan(Db(), request, run.Random.CreateStream(SeedPurposes.Enemies, door.RoomIndex, door.DoorIndex));
                     Assert.AreEqual(expected.ToString(), door.Encounter.ToString());

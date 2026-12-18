@@ -1,0 +1,64 @@
+{
+  "package": "WP-12a",
+  "note": "WP-12a 首领池独立数据（待 WP-23 串行登记）。本文件不参与 ContentLoader 加载，不是共享表条目。",
+  "bossCandidates": {
+    "layer1": [
+      {
+        "world": "world.pastoral",
+        "viewMode": "overShoulder",
+        "enemy": "enemy.boss.scarecrow",
+        "status": "existing"
+      },
+      {
+        "world": "world.pastoral",
+        "viewMode": "overShoulder",
+        "enemy": "enemy.boss.mu_zhong",
+        "status": "new"
+      }
+    ],
+    "layer2": [
+      {
+        "world": "world.ink",
+        "viewMode": "firstPerson",
+        "enemy": "enemy.boss.ink_tide",
+        "status": "existing"
+      },
+      {
+        "world": "world.ink",
+        "viewMode": "firstPerson",
+        "enemy": "enemy.boss.liu_bai",
+        "status": "new"
+      }
+    ]
+  },
+  "roomTemplatesToAdd": [
+    {
+      "id": "room.pastoral.boss.bell-meadow",
+      "nameKey": "room.pastoral.boss.bell-meadow.name",
+      "world": "world.pastoral",
+      "viewMode": "overShoulder",
+      "functions": [
+        "boss"
+      ]
+    },
+    {
+      "id": "room.ink.boss.blank-sheet",
+      "nameKey": "room.ink.boss.blank-sheet.name",
+      "world": "world.ink",
+      "viewMode": "firstPerson",
+      "functions": [
+        "boss"
+      ]
+    }
+  ],
+  "roomsIndexToAdd": [
+    "pastoral.ots.boss.bell-meadow",
+    "ink.fp.boss.blank-sheet"
+  ],
+  "planLayoutsBindingsToAdd": {
+    "room.pastoral.boss.bell-meadow": "pastoral.ots.boss.bell-meadow",
+    "room.ink.boss.blank-sheet": "ink.fp.boss.blank-sheet"
+  },
+  "prerequisite": "world.ink 目前只在 Data/crossing/worlds.json；要写 layer2 的水墨 F 候选进 run.json，须先由 WP-15/WP-23 把 world.ink 登进主 worlds.json（viewModes 含 firstPerson）并补齐 shared 房间模板。",
+  "localizationAppendix": "game/Assets/StreamingAssets/Data/localization/wp12a.zh-Hans.json"
+}

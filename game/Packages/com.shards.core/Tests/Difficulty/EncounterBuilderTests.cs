@@ -74,6 +74,7 @@ namespace Shards.Core.Tests.Difficulty
                 Function = RoomFunction.Boss,
                 WorldId = EncounterTestData.Pastoral,
                 ViewMode = ViewMode.OverShoulder,
+                BossId = Scarecrow,
             };
             return EncounterPlanner.Plan(Db(), request, new Rng(1));
         }
