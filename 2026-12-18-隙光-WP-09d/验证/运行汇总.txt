@@ -1,0 +1,38 @@
+WP-09d 主动技能扩池 4→15 · 验证运行汇总（2026-12-18）
+
+工作树：C:/Codes/roguelike-game/.worktrees/feat-auto-20261218-23694998
+分支：feat/auto-20261218-23694998
+基线：main f8fb8ea2d9ff59c4dbba6e1b74e40d9f17ad93d7
+
+[1] dotnet 核心全量（Shards.Core.Tests）
+- 命令：dotnet test tools/core-dotnet/Shards.Core.Tests/Shards.Core.Tests.csproj --no-build --nologo --logger "trx;LogFileName=dotnet-core-full.trx" --results-directory 2026-12-18-隙光-WP-09d/验证
+- 结果：共 683，通过 683，失败 0，跳过 0（19 秒）
+- 基线（本包开工前同命令）：667，通过 667；本包新增 16 个用例（SkillExpansionTests），667 + 16 = 683
+- 证据：dotnet-core-full.trx、dotnet-core-full.log
+
+[2] Unity EditMode 定向（-nographics 默认）
+- 起前负载：list-unity.ps1 输出 FreeMB=6419/15636、UnityLikeProcs=0（无 Unity 进程）
+- 命令：pwsh -NoProfile -File tools/unity.ps1 editmode -TestFilter "SkillExpansionTests;BoonAndSkillDataTests;BoonAndSkillBehaviorTests;ContentDataTests;ModBehaviorTests;WardAndDashSkillTests;RelicBoonSkillTests;ContentValidationTests;RarityWeightTests;PowerScoreTests;RewardTests;RunPlannerTests;RunStateTests;UiFoundationScanTests;MetaProgressTests;ModTests;ModCastingTests;RelicAndResonanceBehaviorTests;ResonanceTests;ResonanceTierAndCombinationTests" -TimeoutSeconds 1800
+- 结果：共 324，通过 324，失败 0，跳过 0（Unity 退出码 0，用时 36 秒）
+  Shards.Core.Tests.dll 294；Shards.Editor.Tests.dll 30
+  其中 SkillExpansionTests 16 / UiFoundationScanTests 18 / MetaProgressTests 12 均通过
+- 证据：editmode-wp09d-results.xml、editmode-wp09d-unity.log
+
+[3] 受保护文件哈希（sha256，改前/改后一致）
+- build.json       a2bc295f465ade912ca3e90fb19495ce455bd9808455f6f88026eb2965323841
+- difficulty.json  4aa8ccd3c5982bc54a62a13d2c330e6df9d7cec6c9ad56cbeaf24fec24c66d54
+- mods.json        456139e1a67bdb7fc0193196ad227a9d27d7a7e33d7da5f890e7e00146d11d7e
+- relics.json      93ba8b606501900ff77c103110aead5da401cb5aa313eaf175ca677a1da833a6
+- boons.json       36b2ac7157ea8c2a9490a0e632a7e0ec308515df46234b8cea13b87ddd28befe
+- localization/zh-Hans.json 80ee8223fb19641b9b281c16058ea2fabbc8293e711f28207f0fd9459a36107d
+- skills.json（改前）70b6b209f407357de6de5cc89e42ab264f37fa6263ff19b00b7bb90cfe04de96
+- skills.json（改后）39d29b0531c906e68e1f3f040697563d7c91492d6b3daae52a5865985e0098ab
+
+[4] 数量核对（改后）
+- content.Skills.Count: 15（改前 4）
+- content.Mods.Count: 6；content.Relics.Count: 8；content.Boons.Count: 9（均未改）
+- 新增 11 件稀有度：common 4 / rare 5 / epic 2；全池 common 5 / rare 7 / epic 3
+- 本包新增本地化附录 wp09d.zh-Hans.json 22 键（11 name + 11 desc）
+- MetaRules.UnlockCosts 新增 4 条 unlock.skill.*（本类别）；其它 unlock 未改
+
+备注：未跑全量 Unity EditMode/PlayMode 回归、未构建独立包（留给 WP-23）；未做 PlayMode 实拍（本包纯数据+核心行为，无 UI/场景改动）。
