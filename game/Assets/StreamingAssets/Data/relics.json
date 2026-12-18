@@ -4,71 +4,797 @@
     "nameKey": "relic.ember_charm.name",
     "descKey": "relic.ember_charm.desc",
     "rarity": "rare",
-    "tags": ["tag.fire"],
+    "tags": [
+      "tag.fire"
+    ],
     "behavior": "relic.ember_charm",
-    "values": { "radius": 3, "damage": 25 }
+    "values": {
+      "radius": 3,
+      "damage": 25
+    }
   },
   {
     "id": "relic.frost_heart",
     "nameKey": "relic.frost_heart.name",
     "descKey": "relic.frost_heart.desc",
     "rarity": "rare",
-    "tags": ["tag.frost"],
+    "tags": [
+      "tag.frost"
+    ],
     "behavior": "relic.frost_heart",
-    "values": { "damageBonus": 0.2 }
+    "values": {
+      "damageBonus": 0.2
+    }
   },
   {
     "id": "relic.tailwind_charm",
     "nameKey": "relic.tailwind_charm.name",
     "descKey": "relic.tailwind_charm.desc",
     "rarity": "common",
-    "tags": ["tag.wind"],
+    "tags": [
+      "tag.wind"
+    ],
     "behavior": "relic.tailwind_charm",
-    "values": { "speedBonus": 0.25, "duration": 3 }
+    "values": {
+      "speedBonus": 0.25,
+      "duration": 3
+    }
   },
   {
     "id": "relic.sewing_kit",
     "nameKey": "relic.sewing_kit.name",
     "descKey": "relic.sewing_kit.desc",
     "rarity": "common",
-    "tags": ["tag.wind"],
+    "tags": [
+      "tag.wind"
+    ],
     "behavior": "relic.sewing_kit",
-    "values": { "heal": 8 }
+    "values": {
+      "heal": 8
+    }
   },
   {
     "id": "relic.riposte_badge",
     "nameKey": "relic.riposte_badge.name",
     "descKey": "relic.riposte_badge.desc",
     "rarity": "epic",
-    "tags": ["tag.fire"],
+    "tags": [
+      "tag.fire"
+    ],
     "behavior": "relic.riposte_badge",
-    "values": { "parryBonusScale": 2 }
+    "values": {
+      "parryBonusScale": 2
+    }
   },
   {
     "id": "relic.rime_cloak",
     "nameKey": "relic.rime_cloak.name",
     "descKey": "relic.rime_cloak.desc",
     "rarity": "epic",
-    "tags": ["tag.frost"],
+    "tags": [
+      "tag.frost"
+    ],
     "behavior": "relic.rime_cloak",
-    "values": { "radius": 4, "freezeStacks": 2 }
+    "values": {
+      "radius": 4,
+      "freezeStacks": 2
+    }
   },
   {
     "id": "relic.last_stand",
     "nameKey": "relic.last_stand.name",
     "descKey": "relic.last_stand.desc",
     "rarity": "rare",
-    "tags": ["tag.fire"],
+    "tags": [
+      "tag.fire"
+    ],
     "behavior": "relic.last_stand",
-    "values": { "healthThreshold": 0.4, "damageBonus": 0.3 }
+    "values": {
+      "healthThreshold": 0.4,
+      "damageBonus": 0.3
+    }
   },
   {
     "id": "relic.frost_shield",
     "nameKey": "relic.frost_shield.name",
     "descKey": "relic.frost_shield.desc",
     "rarity": "rare",
-    "tags": ["tag.frost"],
+    "tags": [
+      "tag.frost"
+    ],
     "behavior": "relic.frost_shield",
-    "values": { "damageReduction": 0.15 }
+    "values": {
+      "damageReduction": 0.15
+    }
+  },
+  {
+    "id": "relic.finisher_echo",
+    "nameKey": "relic.finisher_echo.name",
+    "descKey": "relic.finisher_echo.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.finisher_echo",
+    "values": {
+      "radius": 2.5,
+      "damageScale": 0.4
+    }
+  },
+  {
+    "id": "relic.finisher_weight",
+    "nameKey": "relic.finisher_weight.name",
+    "descKey": "relic.finisher_weight.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.finisher_weight",
+    "values": {
+      "staggerBonus": 15
+    }
+  },
+  {
+    "id": "relic.finisher_ember",
+    "nameKey": "relic.finisher_ember.name",
+    "descKey": "relic.finisher_ember.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.finisher_ember",
+    "values": {
+      "burnStacks": 2
+    }
+  },
+  {
+    "id": "relic.finisher_mend",
+    "nameKey": "relic.finisher_mend.name",
+    "descKey": "relic.finisher_mend.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.finisher_mend",
+    "values": {
+      "heal": 3
+    }
+  },
+  {
+    "id": "relic.finisher_stride",
+    "nameKey": "relic.finisher_stride.name",
+    "descKey": "relic.finisher_stride.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.finisher_stride",
+    "values": {
+      "speedBonus": 0.2,
+      "duration": 2
+    }
+  },
+  {
+    "id": "relic.finisher_rime",
+    "nameKey": "relic.finisher_rime.name",
+    "descKey": "relic.finisher_rime.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.finisher_rime",
+    "values": {
+      "freezeStacks": 1
+    }
+  },
+  {
+    "id": "relic.finisher_breaker",
+    "nameKey": "relic.finisher_breaker.name",
+    "descKey": "relic.finisher_breaker.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.finisher_breaker",
+    "values": {
+      "damageBonus": 0.25
+    }
+  },
+  {
+    "id": "relic.quick_reload",
+    "nameKey": "relic.quick_reload.name",
+    "descKey": "relic.quick_reload.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.quick_reload",
+    "values": {
+      "reloadBonus": 0.25
+    }
+  },
+  {
+    "id": "relic.steady_aim",
+    "nameKey": "relic.steady_aim.name",
+    "descKey": "relic.steady_aim.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.steady_aim",
+    "values": {
+      "damageBonus": 0.2
+    }
+  },
+  {
+    "id": "relic.weakpoint_hunter",
+    "nameKey": "relic.weakpoint_hunter.name",
+    "descKey": "relic.weakpoint_hunter.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.weakpoint_hunter",
+    "values": {
+      "damageBonus": 0.3
+    }
+  },
+  {
+    "id": "relic.weakpoint_break",
+    "nameKey": "relic.weakpoint_break.name",
+    "descKey": "relic.weakpoint_break.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.weakpoint_break",
+    "values": {
+      "stacks": 1
+    }
+  },
+  {
+    "id": "relic.aim_guard",
+    "nameKey": "relic.aim_guard.name",
+    "descKey": "relic.aim_guard.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.aim_guard",
+    "values": {
+      "damageReduction": 0.15
+    }
+  },
+  {
+    "id": "relic.last_round",
+    "nameKey": "relic.last_round.name",
+    "descKey": "relic.last_round.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.last_round",
+    "values": {
+      "damageBonus": 0.4
+    }
+  },
+  {
+    "id": "relic.first_shot",
+    "nameKey": "relic.first_shot.name",
+    "descKey": "relic.first_shot.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.first_shot",
+    "values": {
+      "damageBonus": 0.3
+    }
+  },
+  {
+    "id": "relic.ember_spread",
+    "nameKey": "relic.ember_spread.name",
+    "descKey": "relic.ember_spread.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.ember_spread",
+    "values": {
+      "radius": 4,
+      "stacks": 2
+    }
+  },
+  {
+    "id": "relic.frost_burst",
+    "nameKey": "relic.frost_burst.name",
+    "descKey": "relic.frost_burst.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.frost_burst",
+    "values": {
+      "radius": 3,
+      "damage": 18
+    }
+  },
+  {
+    "id": "relic.shock_conduit",
+    "nameKey": "relic.shock_conduit.name",
+    "descKey": "relic.shock_conduit.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.shock_conduit",
+    "values": {
+      "extraStacks": 1
+    }
+  },
+  {
+    "id": "relic.poison_mastery",
+    "nameKey": "relic.poison_mastery.name",
+    "descKey": "relic.poison_mastery.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.poison_mastery",
+    "values": {
+      "damageBonus": 0.25
+    }
+  },
+  {
+    "id": "relic.offbalance_punish",
+    "nameKey": "relic.offbalance_punish.name",
+    "descKey": "relic.offbalance_punish.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.offbalance_punish",
+    "values": {
+      "damageBonus": 0.2
+    }
+  },
+  {
+    "id": "relic.frozen_feast",
+    "nameKey": "relic.frozen_feast.name",
+    "descKey": "relic.frozen_feast.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.frozen_feast",
+    "values": {
+      "heal": 4
+    }
+  },
+  {
+    "id": "relic.status_overflow",
+    "nameKey": "relic.status_overflow.name",
+    "descKey": "relic.status_overflow.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.status_overflow",
+    "values": {
+      "statusDamageBonus": 0.25
+    }
+  },
+  {
+    "id": "relic.deep_freeze",
+    "nameKey": "relic.deep_freeze.name",
+    "descKey": "relic.deep_freeze.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.deep_freeze",
+    "values": {
+      "freezeDurationBonus": 0.3
+    }
+  },
+  {
+    "id": "relic.iron_hide",
+    "nameKey": "relic.iron_hide.name",
+    "descKey": "relic.iron_hide.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.iron_hide",
+    "values": {
+      "damageReduction": 0.08
+    }
+  },
+  {
+    "id": "relic.thorn_shell",
+    "nameKey": "relic.thorn_shell.name",
+    "descKey": "relic.thorn_shell.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.thorn_shell",
+    "values": {
+      "radius": 2.5,
+      "damage": 12
+    }
+  },
+  {
+    "id": "relic.vital_root",
+    "nameKey": "relic.vital_root.name",
+    "descKey": "relic.vital_root.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.vital_root",
+    "values": {
+      "maxHealth": 30
+    }
+  },
+  {
+    "id": "relic.scab_moss",
+    "nameKey": "relic.scab_moss.name",
+    "descKey": "relic.scab_moss.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.scab_moss",
+    "values": {
+      "heal": 5
+    }
+  },
+  {
+    "id": "relic.dodge_ward",
+    "nameKey": "relic.dodge_ward.name",
+    "descKey": "relic.dodge_ward.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.dodge_ward",
+    "values": {
+      "damageReduction": 0.3,
+      "duration": 1.5
+    }
+  },
+  {
+    "id": "relic.parry_mend",
+    "nameKey": "relic.parry_mend.name",
+    "descKey": "relic.parry_mend.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.parry_mend",
+    "values": {
+      "heal": 3
+    }
+  },
+  {
+    "id": "relic.guard_plate",
+    "nameKey": "relic.guard_plate.name",
+    "descKey": "relic.guard_plate.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.guard_plate",
+    "values": {
+      "blockBonus": 0.1
+    }
+  },
+  {
+    "id": "relic.last_breath",
+    "nameKey": "relic.last_breath.name",
+    "descKey": "relic.last_breath.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.last_breath",
+    "values": {
+      "threshold": 0.3,
+      "damageReduction": 0.3
+    }
+  },
+  {
+    "id": "relic.kill_heal",
+    "nameKey": "relic.kill_heal.name",
+    "descKey": "relic.kill_heal.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.kill_heal",
+    "values": {
+      "heal": 2
+    }
+  },
+  {
+    "id": "relic.kill_blast",
+    "nameKey": "relic.kill_blast.name",
+    "descKey": "relic.kill_blast.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.kill_blast",
+    "values": {
+      "radius": 3,
+      "damage": 20
+    }
+  },
+  {
+    "id": "relic.kill_crit",
+    "nameKey": "relic.kill_crit.name",
+    "descKey": "relic.kill_crit.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.kill_crit",
+    "values": {
+      "critBonus": 0.2,
+      "duration": 3
+    }
+  },
+  {
+    "id": "relic.kill_ward",
+    "nameKey": "relic.kill_ward.name",
+    "descKey": "relic.kill_ward.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.kill_ward",
+    "values": {
+      "damageReduction": 0.25,
+      "duration": 2
+    }
+  },
+  {
+    "id": "relic.kill_regen",
+    "nameKey": "relic.kill_regen.name",
+    "descKey": "relic.kill_regen.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.kill_regen",
+    "values": {
+      "healFraction": 0.05
+    }
+  },
+  {
+    "id": "relic.feather_boots",
+    "nameKey": "relic.feather_boots.name",
+    "descKey": "relic.feather_boots.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.feather_boots",
+    "values": {
+      "speedBonus": 0.12
+    }
+  },
+  {
+    "id": "relic.light_step",
+    "nameKey": "relic.light_step.name",
+    "descKey": "relic.light_step.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.light_step",
+    "values": {
+      "recoveryReduction": 0.2
+    }
+  },
+  {
+    "id": "relic.dodge_haste",
+    "nameKey": "relic.dodge_haste.name",
+    "descKey": "relic.dodge_haste.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.dodge_haste",
+    "values": {
+      "speedBonus": 0.25,
+      "duration": 2
+    }
+  },
+  {
+    "id": "relic.evade_blast",
+    "nameKey": "relic.evade_blast.name",
+    "descKey": "relic.evade_blast.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.evade_blast",
+    "values": {
+      "radius": 2,
+      "damage": 15
+    }
+  },
+  {
+    "id": "relic.dodge_crit",
+    "nameKey": "relic.dodge_crit.name",
+    "descKey": "relic.dodge_crit.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.dodge_crit",
+    "values": {
+      "critBonus": 0.2,
+      "duration": 2
+    }
+  },
+  {
+    "id": "relic.dodge_heal",
+    "nameKey": "relic.dodge_heal.name",
+    "descKey": "relic.dodge_heal.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.dodge_heal",
+    "values": {
+      "heal": 2
+    }
+  },
+  {
+    "id": "relic.keen_eye",
+    "nameKey": "relic.keen_eye.name",
+    "descKey": "relic.keen_eye.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.keen_eye",
+    "values": {
+      "critBonus": 0.08
+    }
+  },
+  {
+    "id": "relic.cruel_edge",
+    "nameKey": "relic.cruel_edge.name",
+    "descKey": "relic.cruel_edge.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.cruel_edge",
+    "values": {
+      "critMultiplier": 0.3
+    }
+  },
+  {
+    "id": "relic.crit_mend",
+    "nameKey": "relic.crit_mend.name",
+    "descKey": "relic.crit_mend.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.crit_mend",
+    "values": {
+      "heal": 2
+    }
+  },
+  {
+    "id": "relic.crit_ember",
+    "nameKey": "relic.crit_ember.name",
+    "descKey": "relic.crit_ember.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.crit_ember",
+    "values": {
+      "stacks": 1
+    }
+  },
+  {
+    "id": "relic.crit_offbalance",
+    "nameKey": "relic.crit_offbalance.name",
+    "descKey": "relic.crit_offbalance.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.crit_offbalance",
+    "values": {
+      "stacks": 1
+    }
+  },
+  {
+    "id": "relic.crit_blast",
+    "nameKey": "relic.crit_blast.name",
+    "descKey": "relic.crit_blast.desc",
+    "rarity": "epic",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.crit_blast",
+    "values": {
+      "radius": 2.5,
+      "damageScale": 0.5
+    }
+  },
+  {
+    "id": "relic.weapon_skill_power",
+    "nameKey": "relic.weapon_skill_power.name",
+    "descKey": "relic.weapon_skill_power.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.weapon_skill_power",
+    "values": {
+      "damageBonus": 0.25
+    }
+  },
+  {
+    "id": "relic.special_power",
+    "nameKey": "relic.special_power.name",
+    "descKey": "relic.special_power.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.fire"
+    ],
+    "behavior": "relic.special_power",
+    "values": {
+      "damageBonus": 0.25
+    }
+  },
+  {
+    "id": "relic.normal_power",
+    "nameKey": "relic.normal_power.name",
+    "descKey": "relic.normal_power.desc",
+    "rarity": "common",
+    "tags": [
+      "tag.wind"
+    ],
+    "behavior": "relic.normal_power",
+    "values": {
+      "damageBonus": 0.1
+    }
+  },
+  {
+    "id": "relic.weapon_skill_flow",
+    "nameKey": "relic.weapon_skill_flow.name",
+    "descKey": "relic.weapon_skill_flow.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.weapon_skill_flow",
+    "values": {
+      "cooldownReduction": 0.2
+    }
+  },
+  {
+    "id": "relic.skill_flow",
+    "nameKey": "relic.skill_flow.name",
+    "descKey": "relic.skill_flow.desc",
+    "rarity": "rare",
+    "tags": [
+      "tag.frost"
+    ],
+    "behavior": "relic.skill_flow",
+    "values": {
+      "cooldownReduction": 0.15
+    }
   }
 ]

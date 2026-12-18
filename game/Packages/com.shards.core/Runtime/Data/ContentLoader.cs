@@ -118,7 +118,7 @@ namespace Shards.Core.Data
 
         /// <summary>
         /// 可选附录文本表:主表 zh-Hans.json 不改，新工作包把新键写进 localization/ 下自己的附录
-        /// (WP-03 起 meta.zh-Hans.json，WP-04 起 story.zh-Hans.json，WP-07 起 wp07.zh-Hans.json，WP-05 起 wp05.zh-Hans.json，WP-11 起 wp11.zh-Hans.json)，
+        /// (WP-03 起 meta.zh-Hans.json，WP-04 起 story.zh-Hans.json，WP-07 起 wp07.zh-Hans.json，WP-05 起 wp05.zh-Hans.json，WP-11 起 wp11.zh-Hans.json，WP-09b 起 wp09b.zh-Hans.json)，
         /// 加载时并入主表(主表同名键优先)。
         /// </summary>
         private static readonly string[] AppendixPaths =
@@ -128,6 +128,7 @@ namespace Shards.Core.Data
             "localization/wp07.zh-Hans.json",
             "localization/wp05.zh-Hans.json",
             "localization/wp11.zh-Hans.json",
+            "localization/wp09b.zh-Hans.json",
         };
 
         private static void MergeAppendix(IContentSource source, LocalizationTable table, List<ContentIssue> issues)
