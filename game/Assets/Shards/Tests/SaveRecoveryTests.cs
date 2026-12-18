@@ -605,7 +605,7 @@ namespace Shards.Tests
         {
             string dir = SubDir("future-schema");
             Directory.CreateDirectory(dir);
-            string payload = "{\"schema\":2,\"profile\":{\"settledRuns\":[\"cx-future-schema\"],\"lastOutcome\":\"Victory\",\"storyState\":null},\"checkpoint\":null}";
+            string payload = "{\"schema\":3,\"profile\":{\"settledRuns\":[\"cx-future-schema\"],\"lastOutcome\":\"Victory\",\"storyState\":null},\"checkpoint\":null}";
             byte[] future = Utf8.GetBytes(Envelope(payload));
             File.WriteAllBytes(ProgressPath(dir), future);
 

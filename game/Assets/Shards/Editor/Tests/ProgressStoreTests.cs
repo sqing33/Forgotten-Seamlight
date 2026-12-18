@@ -586,7 +586,7 @@ namespace Shards.Editor.Tests
         [Test]
         public void FutureBusinessSchemaEnvelope_IsIncompatibleAndNeverOverwritten()
         {
-            var futurePayload = "{\"schema\":2,\"profile\":{\"settledRuns\":[\"cx-future\"],\"lastOutcome\":\"Victory\",\"storyState\":null},\"checkpoint\":null}";
+            var futurePayload = "{\"schema\":3,\"profile\":{\"settledRuns\":[\"cx-future\"],\"lastOutcome\":\"Victory\",\"storyState\":null},\"checkpoint\":null}";
             var knownPayload = "{\"schema\":1,\"profile\":{\"settledRuns\":[\"cx-known\"],\"lastOutcome\":\"Victory\",\"storyState\":null},\"checkpoint\":null}";
             var futureMain = Utf8Bytes(Envelope(futurePayload));
             var knownBackup = Utf8Bytes(Envelope(knownPayload));

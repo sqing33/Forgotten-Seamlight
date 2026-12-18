@@ -70,19 +70,31 @@ namespace Shards.Core.Trading
             return true;
         }
 
+        /// <summary>永久天赋的额外重掷:按来源幂等,同一局断点恢复不会重复发放。</summary>
+        public bool CreditRerolls(string sourceId, int count)
+        {
+            if (Ended || _busy || string.IsNullOrWhiteSpace(sourceId) || count <= 0 || count > int.MaxValue - Rerolls
+                || _book.Income.Contains(sourceId)) return false;
+            _book.Income.Add(sourceId);
+            _book.Rerolls += count;
+            return true;
+        }
+
         private List<ContentDef> EligibleMods() => RewardGenerator.Eligible(Build, RewardCategory.Mod)
             .Where(d => _unlocked(d)).ToList();
 
         public bool CanOfferInkStall => !Ended && _hasFutureChoice() && Rerolls < int.MaxValue
             && EligibleMods().Count >= 2 * Build.Content.Run.Rewards.Choices;
 
-        public TradeVisit Open(string roomId, TradeSite site)
+        public TradeVisit Open(string roomId, TradeSite site) => Open(roomId, site, 1);
+
+        public TradeVisit Open(string roomId, TradeSite site, int layer)
         {
             if (Ended || _busy || Build.Player.IsDead || Build.EnemiesAlive || string.IsNullOrWhiteSpace(roomId)) return null;
             if (_active != null && _active.RoomId == roomId && _active.Site == site) return _active;
             if (site == TradeSite.InkStall && !Resolved(roomId) && !CanOfferInkStall) return null;
             _active?.Close();
-            return _active = new TradeVisit(this, roomId, site);
+            return _active = new TradeVisit(this, roomId, site, layer);
         }
 
         public void EndRun()

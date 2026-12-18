@@ -88,6 +88,15 @@ namespace Shards.Core.Build
         /// <summary>指定组合(两到三件模组或遗物)。</summary>
         public CombinationTracker Combinations { get; }
 
+        /// <summary>局外解锁过滤:返回 false 的物品不会进入奖励池与交易候选;为空表示全部可用(旧样局/测试默认)。</summary>
+        public Func<ContentDef, bool> UnlockedFilter { get; set; }
+
+        /// <summary>这件内容是否已被本局的局外解锁集开放。</summary>
+        public bool IsUnlocked(ContentDef def)
+        {
+            return def == null || UnlockedFilter == null || UnlockedFilter(def);
+        }
+
         /// <summary>
         /// 当前房间里是否还有存活的敌人。由游戏层在敌人出现和清房时设置;为 true 时不能拆装模组。
         /// </summary>

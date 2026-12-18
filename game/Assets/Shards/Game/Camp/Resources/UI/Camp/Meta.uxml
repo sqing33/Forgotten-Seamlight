@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Camp.uss" />
+    <ui:VisualElement class="shards-screen shards-scrim">
+        <ui:VisualElement class="shards-panel camp-panel meta-panel">
+            <ui:Label name="meta-title" class="shards-title" />
+            <ui:Label name="meta-coins" class="shards-text shards-text--dim camp-line" />
+            <ui:Label name="meta-summary" class="shards-text shards-text--dim camp-line" />
+            <ui:Label name="meta-notice" class="shards-text shards-text--warning camp-line" />
+            <ui:ScrollView name="meta-body" class="meta-body" />
+            <ui:VisualElement class="camp-buttons">
+                <ui:Button name="meta-close" text="loc:meta.close" class="shards-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using Shards.Core.Build;
 using Shards.Core.Combat;
 using Shards.Core.Data;
+using Shards.Core.Localization;
 using Shards.Core.Narrative;
 using Shards.Core.Run;
 using Shards.Core.Trading;
@@ -74,6 +77,11 @@ namespace Shards.Game.Flow
         CampText _campText;
         CampScreen _camp;
         CampScene _campScene;
+        MetaScreen _metaPanel;
+        MetaPanelKind _metaKind;
+        object _metaTalentSource;
+        SettlementBreakdown _lastSettlement;
+        bool _metaSubscribed;
         CampLoadout _loadout;
         PracticeSession _practice;
         bool _inPractice, _campOpen, _practiceSeen;
@@ -231,7 +239,8 @@ namespace Shards.Game.Flow
             }
             _menus.ShowMain(() => Start(false), newRun && _boot.CrossingAvailable ? () => Start(true) : null,
                 resume, notice, resumeKey, newRun, _story != null ? (Action)ShowStoryArchive : null,
-                CanUseCamp() ? () => EnterCamp() : null);
+                CanUseCamp() ? () => EnterCamp() : null,
+                newRun ? (Action)(() => StartFullJourney(false, LockedWorlds())) : null);
         }
 
         // ---- 营地:两局之间的入口、练习与出发 ----
@@ -263,8 +272,12 @@ namespace Shards.Game.Flow
                     ShowMainMenu();
                 },
                 Toggle = CampToggle,
+                Character = CampCharacter,
+                Claim = () => ClaimUkiyo(),
+                OpenPanel = OpenMeta,
             };
-            var content = _boot.CrossingContent ?? _boot.Combat.Content;
+            // 营地出发走五层完整旅程,使用主内容库(不再依赖两层样局内容)。
+            var content = _boot.Combat.Content;
             _loadout = CampLoadout.Create(content);
             _camp.SetCapacity(content.Build.Weapons.CarryLimit, content.Build.Mods.ReserveLimit,
                 content.Build.Relics.CarryLimit, content.Build.Skills.Slots);
@@ -277,6 +290,7 @@ namespace Shards.Game.Flow
 
         void CloseCamp()
         {
+            _metaPanel?.Close();
             _campOpen = false;
             _camp?.Close();
             _campScene?.Hide();
@@ -286,34 +300,57 @@ namespace Shards.Game.Flow
         bool SaveUsable() => _save.Read != null && !_save.LegacyUpgradeFailed
             && (_save.Read.Status == ProgressStatus.Ready || _save.Read.Status == ProgressStatus.Missing);
 
-        /// <summary>当前能不能进营地:需要样局内容,以及一份可以读写的存档(或还没有存档)。</summary>
-        bool CanUseCamp() => _boot.CrossingAvailable && SaveUsable();
+        /// <summary>当前能不能进营地:需要主内容库(五层完整旅程),以及一份可以读写的存档(或还没有存档)。</summary>
+        bool CanUseCamp() => _boot.Combat?.Content?.Run != null && SaveUsable();
 
-        /// <summary>当前不能出发的理由键;可以出发时为空。</summary>
+        /// <summary>当前不能出发的理由键;可以出发时为空。存在未完成局时允许另开(另开前需二次确认)。</summary>
         string DepartBlock()
         {
-            if (!_boot.CrossingAvailable) return "camp.block.content";
+            if (_boot.Combat?.Content?.Run == null) return "camp.block.content";
             if (!SaveUsable()) return "camp.block.save";
-            if (_save.Document?.Checkpoint != null) return "camp.block.checkpoint";
             if (_loadout == null || !_loadout.IsComplete) return "camp.block.loadout";
             return null;
         }
 
         bool CanDepartFromCamp() => DepartBlock() == null;
 
+        /// <summary>本局应锁定的世界集合:来自局外解锁状态(run.json worldEligibility.unlockKey)。</summary>
+        public IReadOnlyList<string> LockedWorlds()
+        {
+            var content = _boot.Combat?.Content ?? _boot.ContentDatabase;
+            return MetaRules.LockedWorlds(content, _save.Document?.Profile);
+        }
+
+        string CurrentVersion() => string.IsNullOrEmpty(Application.version) ? MetaRules.DefaultVersion : Application.version;
+
         void RefreshCamp(string notice = null, string feedbackKey = null)
         {
             if (_camp == null || !_campOpen) return;
             var checkpoint = _save.Document?.Checkpoint;
+            var profile = _save.Document?.Profile;
             var block = DepartBlock();
             string message = feedbackKey != null ? _campText.Format(feedbackKey)
                 : notice ?? (block != null ? _campText.Format(block) : null);
+            var characters = new List<CampCharacterOption>();
+            foreach (var character in PlayableCharacters.All)
+            {
+                characters.Add(new CampCharacterOption
+                {
+                    Id = character.Id, NameKey = character.NameKey,
+                    Authorized = MetaRules.IsUnlocked(profile, MetaRules.UnlockIdForCharacter(character.Id)),
+                    Selected = string.Equals(PlayableCharacters.Selected.Id, character.Id, StringComparison.Ordinal),
+                });
+            }
             _camp.Present(_campText, new CampView
             {
                 Loadout = _loadout,
-                Last = CampLastRun.From(_save.Document?.Profile, _save.Document?.Profile?.StoryState),
+                Last = CampLastRun.From(profile, profile?.StoryState),
+                Coins = profile?.GrowthCoins ?? 0,
+                ClaimableUkiyo = !MetaRules.IsUnlocked(profile, MetaRules.UkiyoUnlockId)
+                    && MetaRules.IsConditionMet(profile, MetaRules.UkiyoUnlockId),
+                Characters = characters,
                 CanDepart = block == null,
-                CanResume = checkpoint != null && _boot.CrossingAvailable && SaveUsable() && CanResumeCheckpoint(checkpoint),
+                CanResume = checkpoint != null && SaveUsable() && CanResumeCheckpoint(checkpoint),
                 Notice = message,
                 PracticeSeen = _practiceSeen,
             });
@@ -324,6 +361,20 @@ namespace Shards.Game.Flow
             if (!_campOpen || _loadout == null) return;
             var result = _loadout.Toggle(id);
             RefreshCamp(null, result == LoadoutToggle.Locked ? "camp.loadout.locked" : null);
+        }
+
+        void CampCharacter(string id)
+        {
+            if (!_campOpen || _loadout == null) return;
+            var option = PlayableCharacters.Find(id);
+            if (option == null) return;
+            if (!MetaRules.IsUnlocked(_save.Document?.Profile, MetaRules.UnlockIdForCharacter(id)))
+            {
+                RefreshCamp(null, "camp.character.locked");
+                return;
+            }
+            PlayableCharacters.Select(id);
+            RefreshCamp();
         }
 
         void CampPractice()
@@ -342,8 +393,256 @@ namespace Shards.Game.Flow
                 return;
             }
 
+            if (_save.Document?.Checkpoint != null)
+            {
+                _menus.ConfirmNewRun(ConfirmNewRunDepart);
+                return;
+            }
+
+            DepartFullJourney();
+        }
+
+        void ConfirmNewRunDepart()
+        {
+            if (!_campOpen || Run != null) return;
+            var abandoned = _save.AbandonCheckpoint(PlayableCharacters.SelectedId, CurrentVersion(), _story?.ExportState());
+            if (!abandoned.Completed)
+            {
+                RefreshCamp(null, "camp.meta.saveFailed");
+                return;
+            }
+            DepartFullJourney();
+        }
+
+        void DepartFullJourney()
+        {
             CloseCamp();
-            Start(true);
+            StartFullJourney(false, LockedWorlds());
+        }
+
+        // ---- 局外解锁、永久天赋与图鉴/历史面板 ----
+
+        /// <summary>购买或领取一项局外解锁;返回结果并刷新界面。</summary>
+        public UnlockPurchase PurchaseUnlock(string unlockId)
+        {
+            var result = _save.TryUnlock(unlockId, out _);
+            string notice = result == UnlockPurchase.Bought ? "meta.notice.unlockBought"
+                : result == UnlockPurchase.AlreadyOwned ? "meta.notice.unlockOwned"
+                : result == UnlockPurchase.Short ? "meta.notice.short"
+                : result == UnlockPurchase.Locked ? "meta.notice.unlockLocked"
+                : "meta.notice.saveFailed";
+            LastMetaNotice = notice;
+            if (_campOpen) RefreshCamp();
+            if (_metaPanel != null && _metaPanel.IsOpen) RefreshMeta();
+            return result;
+        }
+
+        /// <summary>领取浮世绘入门资格(首次抵达第 2 层后可免费领取一次,仅对新局生效)。</summary>
+        public UnlockPurchase ClaimUkiyo() => PurchaseUnlock(MetaRules.UkiyoUnlockId);
+
+        /// <summary>升级一项永久天赋(从新局生效;有未完成局时拒绝)。</summary>
+        public TalentPurchase UpgradeTalent(string talentId)
+        {
+            var result = _save.TryUpgradeTalent(talentId, out _);
+            LastMetaNotice = result == TalentPurchase.Bought ? "meta.notice.talentBought"
+                : result == TalentPurchase.Maxed ? "meta.notice.talentMaxed"
+                : result == TalentPurchase.Short ? "meta.notice.short"
+                : result == TalentPurchase.Blocked ? "meta.notice.activeRun"
+                : "meta.notice.saveFailed";
+            if (_campOpen) RefreshCamp();
+            if (_metaPanel != null && _metaPanel.IsOpen) RefreshMeta();
+            return result;
+        }
+
+        /// <summary>最近一次局外操作的结果提示键(供界面/测试查看)。</summary>
+        public string LastMetaNotice { get; private set; }
+
+        void OpenMeta(MetaPanelKind kind)
+        {
+            if (!_campOpen) return;
+            _metaKind = kind;
+            _metaPanel ??= new MetaScreen();
+            _boot.Ui.PushModal(_metaPanel);
+            RefreshMeta();
+        }
+
+        void RefreshMeta()
+        {
+            if (_metaPanel == null || !_metaPanel.IsOpen) return;
+            _metaPanel.Present(BuildMetaView(_metaKind), OnMetaPicked);
+        }
+
+        MetaView BuildMetaView(MetaPanelKind kind)
+        {
+            var profile = _save.Document?.Profile ?? new ProgressProfile();
+            var content = _boot.Combat?.Content;
+            var view = new MetaView
+            {
+                TitleKey = kind == MetaPanelKind.Unlocks ? "meta.title.unlocks"
+                    : kind == MetaPanelKind.Talents ? "meta.title.talents"
+                    : kind == MetaPanelKind.Codex ? "meta.title.codex" : "meta.title.history",
+                Coins = profile.GrowthCoins,
+                Notice = string.IsNullOrEmpty(LastMetaNotice) ? null : _boot.Localizer.Get(LastMetaNotice),
+            };
+            if (kind == MetaPanelKind.Unlocks)
+            {
+                foreach (var def in MetaRules.UnlockCatalog(content))
+                {
+                    bool owned = MetaRules.IsUnlocked(profile, def.Id);
+                    bool condition = MetaRules.IsConditionMet(profile, def.Id);
+                    string detail = owned ? _boot.Localizer.Get("meta.unlock.owned")
+                        : !condition ? _boot.Localizer.Get("meta.unlock.condition.layer2")
+                        : _boot.Localizer.Get(def.Cost > 0 ? "meta.unlock.cost" : "meta.unlock.free");
+                    if (!owned && condition && def.Cost > 0 && profile.GrowthCoins < def.Cost)
+                        detail += "\n" + _boot.Localizer.Get("meta.unlock.short");
+                    view.Rows.Add(new MetaRow
+                    {
+                        Id = def.Id,
+                        Title = _boot.Localizer.Get(def.NameKey),
+                        Detail = detail,
+                        ActionKind = "unlock",
+                        ActionLabelKey = owned ? null : def.Cost == 0 ? "meta.action.claim" : "meta.action.buy",
+                        Enabled = !owned && condition,
+                    });
+                }
+            }
+            else if (kind == MetaPanelKind.Talents)
+            {
+                foreach (var def in MetaRules.Talents)
+                {
+                    int level = MetaRules.TalentLevel(profile, def.Id);
+                    int next = MetaRules.TalentNextCost(profile, def.Id);
+                    string detail = _boot.Localizer.Get("meta.talent.level", new LocArgs { { "level", level }, { "max", def.MaxLevel } });
+                    if (next >= 0)
+                        detail += "\n" + _boot.Localizer.Get("meta.talent.next", new LocArgs { { "coins", next } });
+                    view.Rows.Add(new MetaRow
+                    {
+                        Id = def.Id,
+                        Title = _boot.Localizer.Get(def.NameKey) + " · " + _boot.Localizer.Get(def.DescKey),
+                        Detail = detail,
+                        ActionKind = "talent",
+                        ActionLabelKey = next >= 0 ? "meta.action.upgrade" : null,
+                        Enabled = next >= 0,
+                    });
+                }
+                var effects = MetaRules.TalentEffectsFor(profile);
+                view.Summary = _boot.Localizer.Get("meta.talent.summary", new LocArgs
+                {
+                    { "damage", effects.DirectDamagePercent }, { "health", effects.MaxHealthPercent },
+                    { "total", effects.TotalDirectPercent }, { "cap", MetaRules.MaxDirectAmplificationPercent },
+                });
+            }
+            else if (kind == MetaPanelKind.Codex)
+            {
+                var codex = MetaRules.BuildCodex(_boot.CrossingContent ?? content, profile);
+                view.Summary = _boot.Localizer.Get("meta.codex.summary", new LocArgs
+                {
+                    { "discovered", codex.DiscoveredCount }, { "seen", codex.SeenCount }, { "total", codex.Total },
+                });
+                if (_save.Document?.Checkpoint != null) view.Notice = _boot.Localizer.Get("meta.notice.activeRun");
+                foreach (var category in codex.Categories)
+                {
+                    view.Rows.Add(new MetaRow
+                    {
+                        Id = category.Key,
+                        Title = _boot.Localizer.Get(category.TitleKey),
+                        Detail = _boot.Localizer.Get("meta.codex.category", new LocArgs
+                        {
+                            { "discovered", category.DiscoveredCount }, { "seen", category.SeenCount }, { "total", category.Total },
+                        }),
+                    });
+                    foreach (var entry in category.Entries)
+                    {
+                        string state = entry.State == CodexState.Discovered ? _boot.Localizer.Get("meta.codex.discovered")
+                            : entry.State == CodexState.Seen ? _boot.Localizer.Get("meta.codex.seen") : _boot.Localizer.Get("meta.codex.unknown");
+                        view.Rows.Add(new MetaRow
+                        {
+                            Id = entry.Id,
+                            Title = entry.State == CodexState.Unknown ? _boot.Localizer.Get("meta.codex.unknownName") : _boot.Localizer.Get(entry.NameKey),
+                            Detail = state,
+                        });
+                    }
+                }
+            }
+            else
+            {
+                view.Summary = _boot.Localizer.Get("meta.history.summary", new LocArgs
+                {
+                    { "count", profile.History?.Count ?? 0 }, { "capacity", MetaRules.HistoryCapacity },
+                });
+                if (_save.Document?.Checkpoint != null) view.Notice = _boot.Localizer.Get("meta.notice.activeRun");
+                var history = profile.History ?? new List<RunHistoryEntry>();
+                for (int i = 0; i < history.Count; i++)
+                {
+                    var entry = history[i];
+                    var characterDef = PlayableCharacters.Find(entry.CharacterId);
+                    string character = characterDef != null ? _boot.Localizer.Get(characterDef.NameKey) : entry.CharacterId;
+                    string title = _boot.Localizer.Get("meta.history.row", new LocArgs
+                    {
+                        { "outcome", _boot.Localizer.Get("camp.outcome." + entry.Outcome) }, { "character", character },
+                        { "layer", entry.Layer }, { "rooms", entry.RoomsReached },
+                    });
+                    string detail = _boot.Localizer.Get("meta.history.detail", new LocArgs
+                    {
+                        { "time", entry.ElapsedSeconds.ToString("0") }, { "version", entry.Version },
+                        { "difficulty", _boot.Localizer.Get(entry.FixedDifficulty ? "meta.history.fixed" : "meta.history.dynamic") },
+                        { "kills", entry.Kills },
+                    }) + "\n" + _boot.Localizer.Get("journey.results.seed", new LocArgs { { "seed", entry.SeedText } });
+                    string buildText = HistoryBuildText(entry.Build);
+                    if (!string.IsNullOrEmpty(buildText))
+                        detail += "\n" + _boot.Localizer.Get("meta.history.build", new LocArgs { { "build", buildText } });
+                    view.Rows.Add(new MetaRow
+                    {
+                        Id = i.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                        Title = title, Detail = detail,
+                        ActionKind = "replay", ActionLabelKey = "meta.action.replay", Enabled = true,
+                    });
+                }
+            }
+
+            return view;
+        }
+
+        string HistoryBuildText(HistoryBuild build)
+        {
+            if (build == null) return string.Empty;
+            var content = _boot.Combat?.Content;
+            var names = new List<string>();
+            if (build.Weapons != null)
+                foreach (var weapon in build.Weapons)
+                {
+                    if (weapon == null || string.IsNullOrEmpty(weapon.Id)) continue;
+                    names.Add(content != null && content.Weapons.TryGet(weapon.Id, out var def) ? _boot.Localizer.Get(def.NameKey) : weapon.Id);
+                }
+            if (build.Relics != null)
+                foreach (var relic in build.Relics)
+                {
+                    if (string.IsNullOrEmpty(relic)) continue;
+                    names.Add(content != null && content.Relics.TryGet(relic, out var def) ? _boot.Localizer.Get(def.NameKey) : relic);
+                }
+            if (build.Skills != null)
+                foreach (var skill in build.Skills)
+                {
+                    if (string.IsNullOrEmpty(skill)) continue;
+                    names.Add(content != null && content.Skills.TryGet(skill, out var def) ? _boot.Localizer.Get(def.NameKey) : skill);
+                }
+            return string.Join(" / ", names);
+        }
+
+        void OnMetaPicked(MetaRow row)
+        {
+            if (row == null) return;
+            if (row.ActionKind == "unlock") PurchaseUnlock(row.Id);
+            else if (row.ActionKind == "talent") UpgradeTalent(row.Id);
+            else if (row.ActionKind == "replay")
+            {
+                var history = _save.Document?.Profile?.History;
+                if (history == null || !int.TryParse(row.Id, out int index) || index < 0 || index >= history.Count) return;
+                var entry = history[index];
+                _metaPanel?.Close();
+                CloseCamp();
+                StartFullJourneyFromSeed(entry.Seed, entry.FixedDifficulty);
+            }
         }
 
         void CampResume()
@@ -496,10 +795,21 @@ namespace Shards.Game.Flow
             StartRun(false, true, fixedDifficulty);
         }
 
+        /// <summary>按历史记录里的种子重开一局五层旅程(J06):不覆盖原历史,重新分配局号与局内状态。</summary>
+        public void StartFullJourneyFromSeed(ulong seed, bool fixedDifficulty = false, string characterId = null)
+        {
+            if (!string.IsNullOrEmpty(characterId) && PlayableCharacters.Find(characterId) != null
+                && MetaRules.IsUnlocked(_save.Document?.Profile, MetaRules.UnlockIdForCharacter(characterId)))
+                PlayableCharacters.Select(characterId);
+            _menus.CloseMain();
+            _lockedWorlds = LockedWorlds();
+            StartRun(false, true, fixedDifficulty, seed);
+        }
+
         /// <summary>保留 main 原有的单参私有开局入口签名(既有世界 PlayMode 用例经反射调用它)。</summary>
         void Start(bool crossing) => StartRun(crossing, false, false);
 
-        void StartRun(bool crossing, bool fullJourney, bool fixedDifficulty)
+        void StartRun(bool crossing, bool fullJourney, bool fixedDifficulty, ulong? seedOverride = null)
         {
             if (_disposed || !_boot.Flow.CanTransition(FlowStateId.RunIntro)) return;
             _boot.Flow.TransitionTo(FlowStateId.RunIntro);
@@ -512,8 +822,8 @@ namespace Shards.Game.Flow
                 // 完整旅程使用主内容库(crossing=false);两层样局使用样局内容库。
                 if (_started || crossing || fullJourney) _boot.RenewCombat(crossing);
                 // 练习不占用启动种子:第一次正式局仍然用 -shardsSeed 指定的种子。
-                var seed = !_formalStarted && _boot.Options.Seed.HasValue ? unchecked((ulong)_boot.Options.Seed.Value)
-                    : unchecked((ulong)(Guid.NewGuid().GetHashCode() & int.MaxValue));
+                var seed = seedOverride ?? (!_formalStarted && _boot.Options.Seed.HasValue ? unchecked((ulong)_boot.Options.Seed.Value)
+                    : unchecked((ulong)(Guid.NewGuid().GetHashCode() & int.MaxValue)));
                 _started = true;
                 _formalStarted = true;
                 _boot.Transitions.BeginRun();
@@ -539,6 +849,7 @@ namespace Shards.Game.Flow
                     }
                     catch (Exception error) { Debug.LogWarning($"[Shards] 叙事开局失败: {error.Message}"); }
                 }
+                ApplyMetaToRun();
                 AttachRun(crossing);
                 if (Run.UsesCheckpoint) SaveCheckpoint();
                 else PersistStory();
@@ -597,6 +908,7 @@ namespace Shards.Game.Flow
                 _lockedWorlds = checkpoint.LockedWorlds;
                 _savedState = null;
                 _pendingSettlement = false;
+                ApplyMetaToRun();
                 if (_story != null && !_story.HasActiveRun && !string.IsNullOrEmpty(checkpoint.StoryState))
                 {
                     try { _story.ImportState(checkpoint.StoryState); }
@@ -630,11 +942,36 @@ namespace Shards.Game.Flow
             _menuAudio = null;
             _audio = new JourneyAudio(_boot);
             _hud = new FieldHud(_boot);
-            _market = new RunMarket(Run.Build, HasFutureModChoice, _ => true, restored);
+            var profile = _save.Document?.Profile;
+            Predicate<ContentDef> unlocked = Run.IsFullJourney ? (def => MetaRules.IsItemUnlocked(profile, def)) : (Predicate<ContentDef>)(_ => true);
+            _market = new RunMarket(Run.Build, HasFutureModChoice, unlocked, restored);
+            var effects = MetaRules.TalentEffectsFor(profile);
+            if (effects.StartingCoins > 0) _market.Credit("meta.talent.purse", effects.StartingCoins);
+            if (effects.StartingRerolls > 0) _market.CreditRerolls("meta.talent.reroll", effects.StartingRerolls);
             _loot = new LootPanels(_boot, Run, CanRedraw, TryRedraw, () => _market?.Rerolls ?? 0);
             _loot.RewardClosed += OnRewardClosed;
+            Run.Build.Context.Bus.Subscribe<CombinationRegisteredEvent>(OnCombinationRegistered, this);
+            Run.Build.Context.Bus.Subscribe<BuildChangedEvent>(OnBuildChanged, this);
+            _metaSubscribed = true;
             _shownCueId = null;
             _doorTime = Time.realtimeSinceStartupAsDouble;
+        }
+
+        /// <summary>把局外解锁、永久天赋与图鉴里的组合登记应用到本局(新局/续玩都可调用;实践局不走这里)。</summary>
+        void ApplyMetaToRun()
+        {
+            if (Run == null) return;
+            var profile = _save.Document?.Profile;
+            Run.Build.UnlockedFilter = Run.IsFullJourney ? new Func<ContentDef, bool>(def => MetaRules.IsItemUnlocked(profile, def)) : null;
+            var effects = MetaRules.TalentEffectsFor(profile);
+            _metaTalentSource ??= new object();
+            if (Run.Build.Player != null && Run.Build.Player.Stats != null)
+            {
+                float healed = MetaRules.ApplyTalentModifiers(Run.Build.Player, effects, _metaTalentSource);
+                if (healed > 0f) Run.Build.Player.Heal(healed);
+            }
+            if (Run.Build.Combinations != null && profile?.CodexCombinations != null)
+                Run.Build.Combinations.RestoreRegistered(profile.CodexCombinations);
         }
 
         bool HasFutureModChoice()
@@ -682,9 +1019,10 @@ namespace Shards.Game.Flow
 
         void ObserveStory()
         {
-            // 练习与正式进度隔离:练习里的任何观察都不进叙事记录。
-            if (_inPractice || _story == null) return;
-            if (Run != null)
+            // 练习与正式进度隔离:练习里的任何观察都不进叙事/图鉴记录。
+            if (_inPractice) return;
+            ObserveMeta();
+            if (_story != null && Run != null)
             {
                 try { _story.Observe(StorySnapshotMapper.FromRun(Run)); }
                 catch (Exception error) { Debug.LogWarning($"[Shards] 叙事观察失败: {error.Message}"); }
@@ -692,11 +1030,76 @@ namespace Shards.Game.Flow
             PersistStory();
         }
 
+        /// <summary>记录本局的图鉴初见/发现与抵达第 2 层的里程碑(不立即写盘,随断点或结算一并持久化)。</summary>
+        void ObserveMeta()
+        {
+            if (_inPractice || Run == null) return;
+            if (_save.Document == null && !SaveUsable()) return;
+            ProgressProfile profile = _save.EnsureProfile();
+            MetaRules.RecordDiscovered(profile, "character." + PlayableCharacters.SelectedId);
+            var room = Run.CurrentRoom;
+            if (room != null)
+            {
+                if (!string.IsNullOrEmpty(room.WorldId)) MetaRules.RecordDiscovered(profile, room.WorldId);
+                MetaRules.RecordReachedLayer(profile, room.Layer);
+                var encounter = room.Encounter;
+                if (encounter?.Waves != null)
+                {
+                    for (int w = 0; w < encounter.Waves.Count; w++)
+                    {
+                        var enemies = encounter.Waves[w]?.Enemies;
+                        if (enemies == null) continue;
+                        for (int e = 0; e < enemies.Count; e++)
+                            if (!string.IsNullOrEmpty(enemies[e]?.EnemyId)) MetaRules.RecordDiscovered(profile, enemies[e].EnemyId);
+                    }
+                }
+            }
+            RecordBuildCodex(profile);
+        }
+
+        void RecordBuildCodex(ProgressProfile profile)
+        {
+            if (profile == null || Run == null) return;
+            var build = Run.Build;
+            if (build.Weapons != null)
+                foreach (var weapon in build.Weapons.GetCarried())
+                {
+                    MetaRules.RecordDiscovered(profile, weapon.Def.Id);
+                    for (int slot = 0; slot < weapon.ModSlotCount; slot++)
+                    {
+                        var mod = weapon.GetMod(slot);
+                        if (mod != null) MetaRules.RecordDiscovered(profile, mod.Def.Id);
+                    }
+                }
+            if (build.Mods != null)
+                foreach (var mod in build.Mods.GetAll()) MetaRules.RecordDiscovered(profile, mod.Def.Id);
+            if (build.Relics != null)
+                foreach (var relic in build.Relics.Items) MetaRules.RecordDiscovered(profile, relic.Def.Id);
+            if (build.Boons != null)
+                foreach (var boon in build.Boons.Items) MetaRules.RecordDiscovered(profile, boon.Def.Id);
+            if (build.Skills != null)
+                foreach (var skill in build.Skills.GetEquipped()) MetaRules.RecordDiscovered(profile, skill.Def.Id);
+        }
+
+        void OnCombinationRegistered(CombinationRegisteredEvent evt)
+        {
+            if (_inPractice || Run == null || evt?.Status?.Def == null) return;
+            if (_save.Document == null && !SaveUsable()) return;
+            MetaRules.RecordCombination(_save.EnsureProfile(), evt.Status.Def.Id);
+        }
+
+        void OnBuildChanged(BuildChangedEvent evt)
+        {
+            if (_inPractice || Run == null) return;
+            if (_save.Document == null && !SaveUsable()) return;
+            RecordBuildCodex(_save.EnsureProfile());
+        }
+
         void PersistStory()
         {
             // 练习与正式进度隔离:练习期间不写存档。
-            if (_inPractice || _story == null) return;
-            string state = _story.ExportState();
+            if (_inPractice) return;
+            string state = _story?.ExportState();
             try
             {
                 if (Run == null)
@@ -706,8 +1109,7 @@ namespace Shards.Game.Flow
                 }
                 if (Run.IsEnded)
                 {
-                    var settled = _save.SaveSettled(_runId, Run.Outcome, state);
-                    _pendingSettlement = settled != ProgressWrite.Saved;
+                    SettleRun();
                     return;
                 }
                 if (!Run.UsesCheckpoint)
@@ -1477,6 +1879,11 @@ namespace Shards.Game.Flow
             }
             ReleaseRoom();
             WeaponPickup.ClearRoom();
+            if (_metaSubscribed && Run?.Build?.Context?.Bus != null)
+            {
+                Run.Build.Context.Bus.UnsubscribeSource(this);
+                _metaSubscribed = false;
+            }
             Run?.Build.LeaveRoom();
             _hud?.Dispose();
             _hud = null;
@@ -1503,20 +1910,9 @@ namespace Shards.Game.Flow
             }
 
             Timing.Finish(Run);
+            // ObserveStory 会记录图鉴/里程碑并在局结束时调用 SettleRun。
             ObserveStory();
-            if (_runId != null)
-            {
-                try
-                {
-                    var settled = _save.SaveSettled(_runId, Run.Outcome, _story?.ExportState());
-                    _pendingSettlement = settled != ProgressWrite.Saved;
-                }
-                catch (Exception error)
-                {
-                    _pendingSettlement = true;
-                    Debug.LogWarning($"[Shards] 结算保存失败: {error.Message}");
-                }
-            }
+            if (_pendingSettlement) RetrySettlement();
             _savedState = null;
             var result = Run.Result;
             Debug.Log($"[Shards] Result {Run.Outcome} seed={Run.Seed} rooms={Run.RoomsReached} kills={Run.Kills} elapsed={Run.ElapsedSeconds:0.0}");
@@ -1525,25 +1921,37 @@ namespace Shards.Game.Flow
             bool crossingMode = Run.IsCrossing;
             bool fullJourney = Run.IsFullJourney;
             bool fixedDifficulty = Run.FixedDifficulty;
+            var settlement = _lastSettlement ?? MetaRules.EvaluateSettlement(result);
+            int balance = _save.Document?.Profile?.GrowthCoins ?? 0;
             _menus.ShowResult(result, () => { if (fullJourney) StartFullJourney(fixedDifficulty, _lockedWorlds); else Start(crossingMode); }, Menu, crossingMode,
-                crossingMode && CanUseCamp() ? ToCamp : null);
+                CanUseCamp() ? ToCamp : null, settlement, balance);
             ResultShown?.Invoke(result);
             PresentStoryCues();
         }
 
-        void RetrySettlement()
+        /// <summary>把本局结算写入局外档案(幂等:同一局号只入账一次);写盘失败保留待处理标记供重试。</summary>
+        void SettleRun()
         {
-            if (!_pendingSettlement || Run == null) return;
+            if (Run == null || _runId == null) return;
+            _lastSettlement = MetaRules.EvaluateSettlement(Run.Result);
             try
             {
-                var settled = _save.SaveSettled(_runId, Run.Outcome, _story?.ExportState());
-                _pendingSettlement = settled != ProgressWrite.Saved;
+                var settled = _save.Settle(_runId, Run.Result, PlayableCharacters.SelectedId, CurrentVersion(), _story?.ExportState());
+                _pendingSettlement = !settled.Completed;
+                if (_pendingSettlement) Debug.LogWarning($"[Shards] 结算待完成: {settled.Write}");
             }
             catch (Exception error)
             {
                 _pendingSettlement = true;
-                Debug.LogWarning($"[Shards] 结算重试失败: {error.Message}");
+                Debug.LogWarning($"[Shards] 结算保存失败: {error.Message}");
             }
+        }
+
+        void RetrySettlement()
+        {
+            if (Run == null) return;
+            if (!_pendingSettlement) return;
+            SettleRun();
         }
 
         void GreetCamp()

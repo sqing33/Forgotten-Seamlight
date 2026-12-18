@@ -3,6 +3,7 @@ using System.Linq;
 using Shards.Core.Data;
 using Shards.Core.Localization;
 using Shards.Core.Run;
+using Shards.Game.Progress;
 using UnityEngine.UIElements;
 
 namespace Shards.Game.UI.Screens
@@ -10,7 +11,8 @@ namespace Shards.Game.UI.Screens
     /// <summary>只读结束时的快照。固定区展示种子和统计，长构筑在独立区域滚动。</summary>
     internal static class JourneyResults
     {
-        public static void Populate(VisualElement root, UiText text, RunResult result, bool crossing = false)
+        public static void Populate(VisualElement root, UiText text, RunResult result, bool crossing = false,
+            SettlementBreakdown settlement = null, int balance = 0)
         {
             var title = result.IsVictory ? (crossing ? "crossing.victory" : "journey.results.victory")
                 : result.Outcome == RunOutcome.Abandoned ? "journey.results.abandoned" : "journey.results.death";
@@ -26,8 +28,42 @@ namespace Shards.Game.UI.Screens
             root.Q<Label>("results-time").text = $"{seconds / 60:00}:{seconds % 60:00}";
             text.Set(root.Q<Label>("results-seed"), "journey.results.seed", new LocArgs { { "seed", result.SeedText } });
 
-            var list = root.Q<ScrollView>("results-build");
             var loc = text.Localizer;
+            var growth = root.Q<Label>("results-growth");
+            var sources = root.Q<Label>("results-sources");
+            if (growth != null)
+            {
+                if (settlement != null)
+                {
+                    growth.SetEnabled(true);
+                    growth.style.display = DisplayStyle.Flex;
+                    text.Set(growth, "journey.results.growth", new LocArgs { { "total", settlement.Total }, { "balance", balance } });
+                }
+                else growth.style.display = DisplayStyle.None;
+            }
+            if (sources != null)
+            {
+                if (settlement == null) sources.style.display = DisplayStyle.None;
+                else if (settlement.Abandoned)
+                {
+                    sources.style.display = DisplayStyle.Flex;
+                    sources.text = loc.Get("journey.results.abandonedPolicy");
+                }
+                else
+                {
+                    sources.style.display = DisplayStyle.Flex;
+                    sources.text = string.Join("\n", new[]
+                    {
+                        loc.Get("journey.results.source.layer", new LocArgs { { "count", settlement.Layer }, { "coins", settlement.LayerCoins } }),
+                        loc.Get("journey.results.source.room", new LocArgs { { "count", settlement.RoomsReached }, { "coins", settlement.RoomCoins } }),
+                        loc.Get("journey.results.source.elite", new LocArgs { { "count", settlement.ElitesCleared }, { "coins", settlement.EliteCoins } }),
+                        loc.Get("journey.results.source.boss", new LocArgs { { "count", settlement.BossesCleared }, { "coins", settlement.BossCoins } }),
+                        loc.Get("journey.results.source.hard", new LocArgs { { "count", settlement.HardRoomsEntered }, { "coins", settlement.HardCoins } }),
+                    });
+                }
+            }
+
+            var list = root.Q<ScrollView>("results-build");
             var separator = loc.Get("journey.separator");
             string Names(IEnumerable<ContentDef> items) => string.Join(separator, items.Select(item => loc.Get(item.NameKey)));
 
