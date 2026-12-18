@@ -142,6 +142,7 @@ namespace Shards.Game.Characters
             _bus.Subscribe<UnitStaggeredEvent>(OnStaggered, this);
             _bus.Subscribe<UnitRecoveredEvent>(OnRecovered, this);
             _bus.Subscribe<UnitKilledEvent>(OnKilled, this);
+            _bus.Subscribe<UnitRevivedEvent>(OnRevived, this);
             _bus.Subscribe<AfterHitEvent>(OnAfterHit, this);
             _bus.Subscribe<GuardBlockedEvent>(OnGuardBlocked, this);
             _bus.Subscribe<ParrySucceededEvent>(OnParrySucceeded, this);
@@ -679,6 +680,14 @@ namespace Shards.Game.Characters
             _dodging = false;
             _attack = null;
             _oneShot = CharacterMotion.None;
+        }
+
+        /// <summary>消耗复活次数后站起来:退出死亡姿态,继续受控(WP-05)。</summary>
+        private void OnRevived(UnitRevivedEvent evt)
+        {
+            if (!ReferenceEquals(evt.Unit, _unit)) return;
+            _dead = false;
+            _deathTime = 0f;
         }
 
         private void OnAfterHit(AfterHitEvent evt)

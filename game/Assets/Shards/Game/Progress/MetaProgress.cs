@@ -48,6 +48,7 @@ namespace Shards.Game.Progress
         DamageTakenReduction = 3,
         StartingRerolls = 4,
         StartingCoins = 5,
+        Revive = 6,
     }
 
     /// <summary>图鉴条目的三种状态:未知 → 初见 → 发现。</summary>
@@ -92,6 +93,7 @@ namespace Shards.Game.Progress
         public int DamageTakenReductionPercent;
         public int StartingRerolls;
         public int StartingCoins;
+        public int ReviveCharges;
 
         /// <summary>直接伤害与生命增幅合计(百分比),规格上限 20。</summary>
         public int TotalDirectPercent => DirectDamagePercent + MaxHealthPercent;

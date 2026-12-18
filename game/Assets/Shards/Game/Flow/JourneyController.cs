@@ -881,6 +881,9 @@ namespace Shards.Game.Flow
                     catch (Exception error) { Debug.LogWarning($"[Shards] 叙事开局失败: {error.Message}"); }
                 }
                 ApplyMetaToRun();
+                // 永久天赋「回光」等来源授予的复活次数:每局新开时发一次,续玩按断点里的已扣次数恢复。
+                var reviveCharges = MetaRules.TalentEffectsFor(_save.Document?.Profile).ReviveCharges;
+                if (reviveCharges > 0) Run.GrantRevive(reviveCharges);
                 AttachRun(crossing);
                 if (Run.UsesCheckpoint) SaveCheckpoint();
                 else PersistStory();
@@ -984,6 +987,8 @@ namespace Shards.Game.Flow
             Run.Build.Context.Bus.Subscribe<CombinationRegisteredEvent>(OnCombinationRegistered, this);
             Run.Build.Context.Bus.Subscribe<BuildChangedEvent>(OnBuildChanged, this);
             Run.Build.Context.Bus.Subscribe<UnitKilledEvent>(OnUnitKilled, this);
+            Run.Revived -= OnRevived;
+            Run.Revived += OnRevived;
             _metaSubscribed = true;
             _shownCueId = null;
             _doorTime = Time.realtimeSinceStartupAsDouble;
@@ -1106,6 +1111,14 @@ namespace Shards.Game.Flow
             RecordBuildCodex(profile);
         }
 
+        /// <summary>消耗一次复活后:显示提示并把已扣的复活次数随断点保存(不改变房初快照的其他部分)。</summary>
+        void OnRevived(RunState run)
+        {
+            if (_inPractice || !ReferenceEquals(Run, run)) return;
+            _menus.Banner(T("journey.revive.banner"), 3f);
+            PersistStory();
+        }
+
         /// <summary>实际击杀敌人记「已发现」(召唤物等不在房间编组里的敌人在此补齐)。</summary>
         void OnUnitKilled(UnitKilledEvent evt)
         {
@@ -1184,7 +1197,7 @@ namespace Shards.Game.Flow
                 }
                 TradeLedger trade = CaptureTrade();
                 CrossingCheckpoint checkpoint = _checkpoint != null && _checkpoint.RoomIndex == Run.CurrentRoom.RoomIndex
-                    ? _checkpoint.WithStoryState(state, trade)
+                    ? _checkpoint.WithStoryState(state, trade, Run.RevivesLeft, Run.RevivesUsed)
                     : CrossingCheckpoint.Capture(Run, _runId, state, trade);
                 var write = _save.Save(checkpoint, state);
                 if (write == ProgressWrite.Saved) _checkpoint = checkpoint;
@@ -1739,7 +1752,7 @@ namespace Shards.Game.Flow
                 TradeLedger trade = CaptureTrade();
                 CrossingCheckpoint checkpoint;
                 if (Run.Phase == RunPhase.InRoom && _checkpoint != null && _checkpoint.RoomIndex == Run.CurrentRoom.RoomIndex)
-                    checkpoint = _checkpoint.WithStoryState(story, trade);
+                    checkpoint = _checkpoint.WithStoryState(story, trade, Run.RevivesLeft, Run.RevivesUsed);
                 else
                     checkpoint = CrossingCheckpoint.Capture(Run, _runId, story, trade);
                 var write = _save.Save(checkpoint, story);
@@ -1950,6 +1963,7 @@ namespace Shards.Game.Flow
                 Run.Build.Context.Bus.UnsubscribeSource(this);
                 _metaSubscribed = false;
             }
+            if (Run != null) Run.Revived -= OnRevived;
             Run?.Build.LeaveRoom();
             _hud?.Dispose();
             _hud = null;

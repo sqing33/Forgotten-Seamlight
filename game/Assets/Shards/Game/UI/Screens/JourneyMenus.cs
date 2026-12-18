@@ -314,6 +314,7 @@ namespace Shards.Game.UI.Screens
             var page = Push(new Page("JourneyDialog"));
             Ui.Text.Set(page.Root.Q<Label>("dialog-title"), "journey.newrun.title");
             page.Line(Ui.Text.Format("journey.newrun.body"));
+            page.Line(Ui.Text.Format("journey.results.abandonedPolicy"), UiTheme.TextDimClass);
             var back = page.Root.Q<Button>("back");
             back.name = "newrun-cancel";
             Ui.Text.Set(back, "ui.common.cancel");
@@ -329,6 +330,8 @@ namespace Shards.Game.UI.Screens
         {
             var page = Dialog("journey." + kind + ".title");
             page.Line(Ui.Text.Format("journey." + kind + ".body"));
+            // D06:主动放弃的二次确认必须显示收益政策(不发局外成长币、已见图鉴与里程碑不回退)。
+            if (kind == "abandon") page.Line(Ui.Text.Format("journey.results.abandonedPolicy"), UiTheme.TextDimClass);
             var back = page.Root.Q<Button>("back");
             back.name = kind + "-cancel";
             Ui.Text.Set(back, "ui.common.cancel");
