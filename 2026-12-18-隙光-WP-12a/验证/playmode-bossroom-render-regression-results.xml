@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 07:09:15Z" end-time="2026-12-18 07:09:25Z" duration="10.5576986">
+  <test-suite type="TestSuite" id="2049" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="873" result="Passed" start-time="2026-12-18 07:09:15Z" end-time="2026-12-18 07:09:25Z" duration="10.557699" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="2050" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="873" result="Passed" start-time="2026-12-18 07:09:15Z" end-time="2026-12-18 07:09:25Z" duration="10.552840" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="40112" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3093" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="873" result="Passed" start-time="2026-12-18 07:09:15Z" end-time="2026-12-18 07:09:25Z" duration="10.545533" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3094" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="873" result="Passed" start-time="2026-12-18 07:09:15Z" end-time="2026-12-18 07:09:25Z" duration="10.545153" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2073" name="BossRoomRenderTests" fullname="Shards.Tests.BossRoomRenderTests" classname="Shards.Tests.BossRoomRenderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-18 07:09:15Z" end-time="2026-12-18 07:09:25Z" duration="10.534834" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2075" name="Ink_FirstPerson_StrokeAndRetrace" fullname="Shards.Tests.BossRoomRenderTests.Ink_FirstPerson_StrokeAndRetrace" methodname="Ink_FirstPerson_StrokeAndRetrace" classname="Shards.Tests.BossRoomRenderTests" runstate="Runnable" seed="2023151981" result="Passed" start-time="2026-12-18 07:09:15Z" end-time="2026-12-18 07:09:21Z" duration="6.364357" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Boss] boss-ink-fp-phase1-stroke 首领 visible=90327
+[Boss] boss-ink-fp-phase1-stroke 玩家或手持 visible=99921
+[Boss] boss-ink-fp-phase1-stroke 地面预警 visible=132724
+[Boss] boss-ink-fp-phase1-stroke 实体半径 visible=1196
+[Boss] boss-ink-fp-phase1-stroke 不可弹反标记 visible=3229
+[Boss] boss-ink-fp-phase1-stroke 笔划边线0 visible=6011
+[Boss] boss-ink-fp-phase1-stroke 笔划边线1 visible=8061
+[Boss] boss-ink-fp-phase1-stroke 受击闪白 visible=62613
+[Boss] boss-ink-fp-phase2-retrace 首领 visible=88554
+[Boss] boss-ink-fp-phase2-retrace 阶段展开件 visible=12555
+[Boss] boss-ink-fp-phase2-retrace 玩家或手持 visible=99929
+[Boss] boss-ink-fp-phase2-retrace 地面预警 visible=135800
+[Boss] boss-ink-fp-phase2-retrace 实体半径 visible=1013
+[Boss] boss-ink-fp-phase2-retrace 不可弹反标记 visible=2679
+[Boss] boss-ink-fp-phase2-retrace 笔划边线0 visible=6189
+[Boss] boss-ink-fp-phase2-retrace 笔划边线1 visible=8246
+[Boss] boss-ink-fp-phase2-retrace-dark 首领 visible=54069
+[Boss] boss-ink-fp-phase2-retrace-dark 阶段展开件 visible=10196
+[Boss] boss-ink-fp-phase2-retrace-dark 玩家或手持 visible=79369
+[Boss] boss-ink-fp-phase2-retrace-dark 地面预警 visible=148530
+[Boss] boss-ink-fp-phase2-retrace-dark 实体半径 visible=1093
+[Boss] boss-ink-fp-phase2-retrace-dark 不可弹反标记 visible=2679
+[Boss] boss-ink-fp-phase2-retrace-dark 笔划边线0 visible=6827
+[Boss] boss-ink-fp-phase2-retrace-dark 笔划边线1 visible=8946
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2074" name="Pastoral_OverShoulder_BarrageAndGust" fullname="Shards.Tests.BossRoomRenderTests.Pastoral_OverShoulder_BarrageAndGust" methodname="Pastoral_OverShoulder_BarrageAndGust" classname="Shards.Tests.BossRoomRenderTests" runstate="Runnable" seed="45725964" result="Passed" start-time="2026-12-18 07:09:21Z" end-time="2026-12-18 07:09:25Z" duration="4.161921" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Boss] boss-pastoral-ots-phase1-seedBarrage 首领 visible=37744
+[Boss] boss-pastoral-ots-phase1-seedBarrage 玩家或手持 visible=51412
+[Boss] boss-pastoral-ots-phase1-seedBarrage 地面预警 visible=314622
+[Boss] boss-pastoral-ots-phase1-seedBarrage 实体半径 visible=1099
+[Boss] boss-pastoral-ots-phase1-seedBarrage 受击闪白 visible=25582
+[Boss] boss-pastoral-ots-phase2-gust 首领 visible=35824
+[Boss] boss-pastoral-ots-phase2-gust 阶段展开件 visible=4708
+[Boss] boss-pastoral-ots-phase2-gust 玩家或手持 visible=103079
+[Boss] boss-pastoral-ots-phase2-gust 地面预警 visible=287898
+[Boss] boss-pastoral-ots-phase2-gust 实体半径 visible=1301
+[Boss] boss-pastoral-ots-phase2-gust 不可弹反标记 visible=1560
+[Boss] boss-pastoral-ots-phase2-gust-dark 首领 visible=28519
+[Boss] boss-pastoral-ots-phase2-gust-dark 阶段展开件 visible=6498
+[Boss] boss-pastoral-ots-phase2-gust-dark 玩家或手持 visible=88799
+[Boss] boss-pastoral-ots-phase2-gust-dark 地面预警 visible=278187
+[Boss] boss-pastoral-ots-phase2-gust-dark 实体半径 visible=1301
+[Boss] boss-pastoral-ots-phase2-gust-dark 不可弹反标记 visible=1560
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

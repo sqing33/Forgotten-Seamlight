@@ -66,3 +66,12 @@ Kenney 音效原样提取，未转码。背景乐用 FFmpeg `-c:a libvorbis -q:a
 - 七类事件音映射(代码 `WorldAudioCatalog`):命中 `chop`、受击 `impactMetal_004`、技能 `knifeSlice2`、预警 `error_002`(不可弹反 `error_003`)、清房 `confirmation_002`、界面 `click_004`、世界预告 `world_preview`；七类片段互不相同，预警与不可弹反走预留预警声道。
 - 混音:总音量 × 音乐音量作用于音乐与环境声，总音量 × 音效音量作用于音效与预警；所有音源 `bypassReverbZones = true`、`reverbZoneMix = 0`，换世界/离房/结算/暂停不留残响。
 - 资产清单与位置:`game/Assets/Authored/Resources/JourneyAudio/` 下的 13 个 `world_*.wav` 文件与 `ProceduralAudio-README.txt`；生成脚本 `tools/audio/generate-journey-audio.mjs`。
+
+## 完整版首领模型（WP-12a）
+
+两位第 1–2 层新首领的模型与贴图由本仓库 Blender 5.2.2 LTS 脚本程序化生成，**不是第三方素材**，无外部许可依赖，版权归本项目：
+
+| 首领 | 文件 | 生成脚本 | 拆件/许可记录 |
+|---|---|---|---|
+| 牧钟 `enemy.boss.mu_zhong`（第 1 层 田园 S） | `game/Assets/Authored/Resources/Bosses/MuZhong.fbx`、`MuZhong_Pigment.png` | `2026-12-18-隙光-WP-12a/_work/build_boss_muzhong.py` | `2026-12-18-隙光-WP-12a/拆件表.json`（12 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |
+| 留白 `enemy.boss.liu_bai`（第 2 层 水墨 F） | `game/Assets/Authored/Resources/Bosses/LiuBai.fbx`、`LiuBai_Pigment.png` | `2026-12-18-隙光-WP-12a/_work/build_boss_liubai.py` | `2026-12-18-隙光-WP-12a/拆件表.json`（9 个刚性分件、Armature Rig、单段 89 帧动作、1024 图集） |

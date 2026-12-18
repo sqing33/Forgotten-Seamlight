@@ -1,0 +1,249 @@
+{
+  "id": "ink.fp.boss.blank-sheet",
+  "description": "留白庭:给留白用的扇面留缝场。南口对准首领,四角砚柱把扇面切成可绕的缺口;两翼绕行坡南北都可上下,坡顶可望见场心。",
+  "world": "world.ink",
+  "viewMode": "firstPerson",
+  "function": "boss",
+  "arena": {
+    "size": [
+      40,
+      40
+    ],
+    "wallHeight": 6
+  },
+  "cover": [
+    {
+      "center": [
+        -8,
+        -7
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        -8,
+        8
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        8,
+        -7
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        8,
+        8
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "height": 2.6
+    },
+    {
+      "center": [
+        0,
+        -10
+      ],
+      "size": [
+        3,
+        1
+      ],
+      "height": 1.2
+    },
+    {
+      "center": [
+        0,
+        10
+      ],
+      "size": [
+        3,
+        1
+      ],
+      "height": 1.2
+    }
+  ],
+  "platforms": [
+    {
+      "center": [
+        -13.5,
+        0
+      ],
+      "size": [
+        6,
+        10
+      ],
+      "height": 1.5
+    },
+    {
+      "center": [
+        13.5,
+        0
+      ],
+      "size": [
+        6,
+        10
+      ],
+      "height": 1.5
+    }
+  ],
+  "ramps": [
+    {
+      "center": [
+        -13.5,
+        -8
+      ],
+      "size": [
+        5,
+        6
+      ],
+      "rise": 1.5,
+      "yaw": 0
+    },
+    {
+      "center": [
+        -13.5,
+        8
+      ],
+      "size": [
+        5,
+        6
+      ],
+      "rise": 1.5,
+      "yaw": 180
+    },
+    {
+      "center": [
+        13.5,
+        -8
+      ],
+      "size": [
+        5,
+        6
+      ],
+      "rise": 1.5,
+      "yaw": 0
+    },
+    {
+      "center": [
+        13.5,
+        8
+      ],
+      "size": [
+        5,
+        6
+      ],
+      "rise": 1.5,
+      "yaw": 180
+    }
+  ],
+  "playerSpawn": {
+    "position": [
+      0,
+      0,
+      -16
+    ],
+    "yaw": 0
+  },
+  "enemySpawns": [
+    {
+      "position": [
+        0,
+        0,
+        3
+      ],
+      "tags": [
+        "ground",
+        "boss"
+      ]
+    },
+    {
+      "position": [
+        -13.5,
+        1.5,
+        0
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        13.5,
+        1.5,
+        0
+      ],
+      "tags": [
+        "elevated"
+      ]
+    },
+    {
+      "position": [
+        -9,
+        0,
+        14
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        9,
+        0,
+        14
+      ],
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "position": [
+        0,
+        0,
+        15
+      ],
+      "tags": [
+        "ground"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "role": "entry",
+      "position": [
+        0,
+        -20
+      ]
+    },
+    {
+      "role": "exit",
+      "position": [
+        0,
+        20
+      ]
+    }
+  ],
+  "props": {},
+  "rewardSpot": [
+    0,
+    0,
+    -4
+  ]
+}
