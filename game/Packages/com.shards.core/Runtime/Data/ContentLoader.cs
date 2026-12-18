@@ -65,6 +65,7 @@ namespace Shards.Core.Data
             database.Run = ReadConfig<RunConfig>(source, RunConfig.FileName, serializer, issues);
 
             LocalizationTable localization = LoadFallbackLocalization(source, issues);
+            MergeAppendix(source, localization, issues);
             ContentValidator.Validate(database, localization, behaviors, issues);
             return new ContentLoadResult(database, localization, issues);
         }
@@ -112,6 +113,26 @@ namespace Shards.Core.Data
             {
                 issues.Add(new ContentIssue(ContentIssueCode.ParseError, fileName, null, null, "解析失败:" + e.Message));
                 return null;
+            }
+        }
+
+        /// <summary>可选附录文本表:主表 zh-Hans.json 不改，新工作包把新键写进 localization/meta.zh-Hans.json，加载时并入主表(主表同名键优先)。</summary>
+        private static void MergeAppendix(IContentSource source, LocalizationTable table, List<ContentIssue> issues)
+        {
+            const string path = "localization/meta.zh-Hans.json";
+            if (table == null || !source.Exists(path)) return;
+            try
+            {
+                LocalizationTable appendix = LocalizationTable.Parse(LocalizationTable.SimplifiedChinese, source.ReadText(path));
+                foreach (string key in appendix.Keys)
+                {
+                    appendix.TryGet(key, out string text);
+                    table.Add(key, text);
+                }
+            }
+            catch (ContentFormatException e)
+            {
+                issues.Add(new ContentIssue(ContentIssueCode.ParseError, path, null, null, e.Message));
             }
         }
 

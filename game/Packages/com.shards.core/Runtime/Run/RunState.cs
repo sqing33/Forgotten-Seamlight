@@ -614,6 +614,8 @@ namespace Shards.Core.Run
 
         private void End(RunOutcome outcome)
         {
+            // 结算前记下当前房是否已清空:死亡/战斗中放弃的当前房不计精英、首领已击败。
+            bool lastRoomCleared = Phase == RunPhase.RoomCleared;
             Outcome = outcome;
             Phase = RunPhase.Ended;
             _doors = NoDoors;
@@ -623,7 +625,7 @@ namespace Shards.Core.Run
             }
 
             Build.Context.Bus.UnsubscribeSource(this);
-            Result = RunResult.Capture(this);
+            Result = RunResult.Capture(this, lastRoomCleared);
         }
     }
 }

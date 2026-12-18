@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 01:05:58Z" end-time="2026-12-18 01:06:22Z" duration="24.5405071">
+  <test-suite type="TestSuite" id="1995" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="829" result="Passed" start-time="2026-12-18 01:05:58Z" end-time="2026-12-18 01:06:22Z" duration="24.540507" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1996" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="829" result="Passed" start-time="2026-12-18 01:05:58Z" end-time="2026-12-18 01:06:22Z" duration="24.534074" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12872" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="2985" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="829" result="Passed" start-time="2026-12-18 01:05:58Z" end-time="2026-12-18 01:06:22Z" duration="24.521071" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="2986" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="829" result="Passed" start-time="2026-12-18 01:05:58Z" end-time="2026-12-18 01:06:22Z" duration="24.515128" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2448" name="MetaProgressTests" fullname="Shards.Tests.MetaProgressTests" classname="Shards.Tests.MetaProgressTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-18 01:05:58Z" end-time="2026-12-18 01:06:22Z" duration="24.506353" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2450" name="CampDepart_StartsFullJourney_AndConfirmNewRunAbandonsOldRunWithoutCoins" fullname="Shards.Tests.MetaProgressTests.CampDepart_StartsFullJourney_AndConfirmNewRunAbandonsOldRunWithoutCoins" methodname="CampDepart_StartsFullJourney_AndConfirmNewRunAbandonsOldRunWithoutCoins" classname="Shards.Tests.MetaProgressTests" runstate="Runnable" seed="1367916532" result="Passed" start-time="2026-12-18 01:05:58Z" end-time="2026-12-18 01:06:02Z" duration="3.894669" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Camp open settled=0 checkpoint=False depart=True
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1931170838 input=manual god=False
+[Shards] Run seed=1931170838
+[Shards] Save run=fj-adc2e0c604f44933a45a3330542747ab room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-adc2e0c604f44933a45a3330542747ab room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=143FEA1340857F15 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-adc2e0c604f44933a45a3330542747ab room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Skill power=100 seed=D7CA7A4966E5E6CF [Combat budget=224 cost=220 hp×1.018182 dmg×1.009091 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.shooter, enemy.chaser, enemy.chaser, enemy.charger, enemy.charger, enemy.chaser | enemy.shooter, enemy.chaser, enemy.shooter, enemy.charger, enemy.chaser, enemy.charger | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser, enemy.chaser, enemy.charger]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=349.9
+[Shards] SaveExit run=fj-adc2e0c604f44933a45a3330542747ab room=0 phase=RoomCleared
+[Shards] Flow: DoorChoice -> MainMenu
+[Shards] Camp open settled=0 checkpoint=True depart=True
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1842487395 input=manual god=False
+[Shards] Run seed=1842487395
+[Shards] Save run=fj-eb13e433e93e4f26a5ea0d7925d8d2fd room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-eb13e433e93e4f26a5ea0d7925d8d2fd room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=B3C0BDD458404C6A layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-eb13e433e93e4f26a5ea0d7925d8d2fd room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Boon power=100 seed=1A577FBE6C994624 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.chaser, enemy.shooter, enemy.charger, enemy.chaser, enemy.charger, enemy.chaser | enemy.shooter, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.charger, enemy.charger | enemy.chaser, enemy.shooter, enemy.shooter, enemy.shooter, enemy.chaser, enemy.chaser | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.charger]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=98.3
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2454" name="Codex_SeenThenDiscovered_ThreeStatesReachableInRealRun" fullname="Shards.Tests.MetaProgressTests.Codex_SeenThenDiscovered_ThreeStatesReachableInRealRun" methodname="Codex_SeenThenDiscovered_ThreeStatesReachableInRealRun" classname="Shards.Tests.MetaProgressTests" runstate="Runnable" seed="1252993029" result="Passed" start-time="2026-12-18 01:06:02Z" end-time="2026-12-18 01:06:05Z" duration="3.044217" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1545394580 input=manual god=False
+[Shards] Run seed=1545394580
+[Shards] Save run=fj-e752c30adb8f43fc995c9af94c62014d room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-e752c30adb8f43fc995c9af94c62014d room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=9437757D48D0AAEB layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-e752c30adb8f43fc995c9af94c62014d room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Boon power=100 seed=217B80F4A7096090 [Combat budget=224 cost=222 hp×1.009009 dmg×1.004504 | enemy.chaser, enemy.charger, enemy.charger, enemy.chaser, enemy.shooter, enemy.chaser | enemy.chaser, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser, enemy.charger | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.chaser, enemy.charger, enemy.shooter, enemy.shooter, enemy.shooter, enemy.charger]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=104.2
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2455 pause=0.0000 travel=0.0195 wall=0.2650
+[Shards] Flow: DoorChoice -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Boon power=100 seed=217B80F4A7096090 [Combat budget=224 cost=222 hp×1.009009 dmg×1.004504 | enemy.chaser, enemy.charger, enemy.charger, enemy.chaser, enemy.shooter, enemy.chaser | enemy.chaser, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser, enemy.charger | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.chaser, enemy.charger, enemy.shooter, enemy.shooter, enemy.shooter, enemy.charger] layout=pastoral.ots.combat.orchard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Flow: RoomSealEntrance -> RoomWaves
+[Shards] Control room=1 mode=OverTheShoulder hp=100 door_ms=125.1
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=217B80F4A7096090 wave=1/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60.54054 hpScale=1.009009 dmgScale=1.00450444 at=(-4.17, 0.00, -33.62) | enemy.charger pack=-1 elite=False affixes=[] hp=90.8108139 hpScale=1.009009 dmgScale=1.00450444 at=(3.32, 0.00, -33.97) | enemy.charger pack=-1 elite=False affixes=[] hp=90.8108139 hpScale=1.009009 dmgScale=1.00450444 at=(8.87, 0.00, -28.92) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.54054 hpScale=1.009009 dmgScale=1.00450444 at=(-17.72, 0.00, -28.91) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.36036 hpScale=1.009009 dmgScale=1.00450444 at=(17.72, 0.00, -20.59) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.54054 hpScale=1.009009 dmgScale=1.00450444 at=(17.42, 0.00, -30.01)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=217B80F4A7096090 wave=2/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60.54054 hpScale=1.009009 dmgScale=1.00450444 at=(3.32, 0.00, -33.97) | enemy.fluff pack=1 elite=False affixes=[] hp=12.1081085 hpScale=1.009009 dmgScale=1.00450444 at=(8.87, 0.00, -28.92) | enemy.fluff pack=1 elite=False affixes=[] hp=12.1081085 hpScale=1.009009 dmgScale=1.00450444 at=(10.17, 0.00, -28.92) | enemy.fluff pack=1 elite=False affixes=[] hp=12.1081085 hpScale=1.009009 dmgScale=1.00450444 at=(7.57, 0.00, -28.92) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.54054 hpScale=1.009009 dmgScale=1.00450444 at=(-17.72, 0.00, -28.91) | enemy.charger pack=-1 elite=False affixes=[] hp=90.8108139 hpScale=1.009009 dmgScale=1.00450444 at=(17.72, 0.00, -20.59)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=217B80F4A7096090 wave=3/4 | enemy.fluff pack=0 elite=False affixes=[] hp=12.1081085 hpScale=1.009009 dmgScale=1.00450444 at=(8.87, 0.00, -28.92) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1081085 hpScale=1.009009 dmgScale=1.00450444 at=(10.17, 0.00, -28.92) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1081085 hpScale=1.009009 dmgScale=1.00450444 at=(7.57, 0.00, -28.92) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1081085 hpScale=1.009009 dmgScale=1.00450444 at=(8.87, 0.00, -27.62) | enemy.fluff pack=0 elite=False affixes=[] hp=12.1081085 hpScale=1.009009 dmgScale=1.00450444 at=(8.87, 0.00, -30.22) | enemy.chaser pack=-1 elite=False affixes=[] hp=60.54054 hpScale=1.009009 dmgScale=1.00450444 at=(-17.72, 0.00, -28.91)
+[Shards] Encounter room.pastoral.shoulder.b -> pastoral.ots.combat.orchard seed=217B80F4A7096090 wave=4/4 | enemy.chaser pack=-1 elite=False affixes=[] hp=60.54054 hpScale=1.009009 dmgScale=1.00450444 at=(-17.72, 0.00, -28.91) | enemy.charger pack=-1 elite=False affixes=[] hp=90.8108139 hpScale=1.009009 dmgScale=1.00450444 at=(17.72, 0.00, -20.59) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.36036 hpScale=1.009009 dmgScale=1.00450444 at=(17.42, 0.00, -30.01) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.36036 hpScale=1.009009 dmgScale=1.00450444 at=(12.46, 0.00, -38.02) | enemy.shooter pack=-1 elite=False affixes=[] hp=40.36036 hpScale=1.009009 dmgScale=1.00450444 at=(4.16, 0.00, -42.47) | enemy.charger pack=-1 elite=False affixes=[] hp=90.8108139 hpScale=1.009009 dmgScale=1.00450444 at=(-70.00, 0.00, 50.00)
+[Shards] Save run=fj-e752c30adb8f43fc995c9af94c62014d room=1 phase=RoomCleared picks=0
+[Shards] Flow: RoomWaves -> RoomCleared
+[Shards] Flow: RoomCleared -> RoomReward
+[Shards] Reward Boon picks=1 candidates=boon.max_health:Common,boon.special_mastery:Common,boon.normal_damage:Common
+[Shards] Flow: RoomReward -> DoorChoice
+[Shards] Door 0: #2/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Mod power=100 seed=2C977EA743A85972 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.shooter, enemy.charger, enemy.shooter, enemy.shooter, enemy.shooter | enemy.charger, enemy.shooter, enemy.charger, enemy.chaser, enemy.chaser | enemy.charger, enemy.charger, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1 | enemy.chaser, enemy.shooter, enemy.shooter, enemy.chaser, enemy.charger]
+[Shards] Door 1: #2/1 L1 Elite world.pastoral×TopDown2D room.pastoral.top2d.a reward=Skill power=100 seed=4E2BCDD488CA7787 [Elite budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.shooter, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser | enemy.shooter[elite affix.explosive], enemy.chaser, enemy.shooter, enemy.chaser, enemy.charger | enemy.chaser, enemy.shooter, enemy.chaser, enemy.chaser, enemy.charger | enemy.chaser, enemy.chaser, enemy.charger, enemy.chaser, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0]
+[Shards] Door 2: #2/2 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.b reward=Boon power=100 seed=BDC2AAF4F3A73C26 [Combat budget=245.0824 cost=244 hp×1.004436 dmg×1.002218 | enemy.chaser, enemy.charger, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1 | enemy.charger, enemy.chaser, enemy.chaser, enemy.chaser, enemy.shooter | enemy.chaser, enemy.charger, enemy.charger, enemy.chaser, enemy.chaser | enemy.charger, enemy.chaser, enemy.shooter, enemy.charger, enemy.chaser | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser]
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2456" name="Crossing_ReachingLayerTwo_DoesNotGrantFullJourneyMilestone" fullname="Shards.Tests.MetaProgressTests.Crossing_ReachingLayerTwo_DoesNotGrantFullJourneyMilestone" methodname="Crossing_ReachingLayerTwo_DoesNotGrantFullJourneyMilestone" classname="Shards.Tests.MetaProgressTests" runstate="Runnable" seed="1592046368" result="Passed" start-time="2026-12-18 01:06:05Z" end-time="2026-12-18 01:06:08Z" duration="2.878261" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="240000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=cx-layer2 seed=11 room=#9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=100 seed=A159A19F40DCB967 phase=RoomCleared
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=11 input=manual god=False
+[Shards] Run seed=11
+[Shards] 叙事观察失败: 尚未开始或接续一局。
+[Shards] Save run=cx-layer2 room=9 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #9/0 L2 Start world.pastoral×TopDown2D pastoral.td2d.start.yard reward=None power=100 seed=A159A19F40DCB967 layout=pastoral.td2d.start.yard
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] 叙事观察失败: 尚未开始或接续一局。
+[Shards] Save run=cx-layer2 room=9 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #10/0 L2 Combat world.ink×OverShoulder ink.ots.combat.bay reward=Mod power=100 seed=CE44216A3F3EE028 [Combat budget=15 cost=20 hp×0.75 dmg×0.875 | enemy.ink_shadow | enemy.chaser]
+[Shards] Control room=9 mode=TopDown2D hp=100 door_ms=116.8
+[Shards] SaveExit run=cx-layer2 room=9 phase=RoomCleared
+[Shards] Flow: DoorChoice -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2449" name="MainMenu_FullJourneyEntry_StartsFiveLayers_WithUkiyoLockedByDefault" fullname="Shards.Tests.MetaProgressTests.MainMenu_FullJourneyEntry_StartsFiveLayers_WithUkiyoLockedByDefault" methodname="MainMenu_FullJourneyEntry_StartsFiveLayers_WithUkiyoLockedByDefault" classname="Shards.Tests.MetaProgressTests" runstate="Runnable" seed="1509783117" result="Passed" start-time="2026-12-18 01:06:08Z" end-time="2026-12-18 01:06:10Z" duration="2.755026" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="240000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=2096222368 input=manual god=False
+[Shards] Run seed=2096222368
+[Shards] Save run=fj-dd6366b5ae3b4157a455cfcc22909cf9 room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-dd6366b5ae3b4157a455cfcc22909cf9 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=901BA0BE7137FA27 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-dd6366b5ae3b4157a455cfcc22909cf9 room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Mod power=100 seed=1298B63FC6FC4FFE [Combat budget=224 cost=226 hp×0.99115 dmg×0.995575 | enemy.charger, enemy.shooter, enemy.shooter, enemy.chaser, enemy.charger, enemy.chaser | enemy.shooter, enemy.shooter, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.charger | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.charger | enemy.chaser, enemy.shooter, enemy.chaser, enemy.charger, enemy.shooter, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=104.0
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2455" name="Results_Again_RecomputesLockedWorlds_AfterPostRunUnlock" fullname="Shards.Tests.MetaProgressTests.Results_Again_RecomputesLockedWorlds_AfterPostRunUnlock" methodname="Results_Again_RecomputesLockedWorlds_AfterPostRunUnlock" classname="Shards.Tests.MetaProgressTests" runstate="Runnable" seed="1783524102" result="Passed" start-time="2026-12-18 01:06:10Z" end-time="2026-12-18 01:06:13Z" duration="3.011675" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="240000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1563247572 input=manual god=False
+[Shards] Run seed=1563247572
+[Shards] Save run=fj-8638381d13af48958515ab8c03a5a86a room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-8638381d13af48958515ab8c03a5a86a room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=499B8B2AA9E8446A layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-8638381d13af48958515ab8c03a5a86a room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Relic power=100 seed=94549C7AFA434670 [Combat budget=224 cost=222 hp×1.009009 dmg×1.004504 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.charger, enemy.shooter, enemy.chaser, enemy.shooter, enemy.shooter, enemy.chaser | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter, enemy.chaser, enemy.charger | enemy.shooter, enemy.shooter, enemy.chaser, enemy.charger, enemy.charger, enemy.shooter]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=103.3
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2440 pause=0.0000 travel=0.0000 wall=0.2440
+[Shards] Timing outcome=Death seed=1563247572 game=1.0000 wall=0.2440 hp=100.00
+[Shards] Result Death seed=1563247572 rooms=0 kills=0 elapsed=1.0
+[Shards] Flow: DoorChoice -> Results
+[Shards] Flow: Results -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=30731305 input=manual god=False
+[Shards] Run seed=30731305
+[Shards] Save run=fj-821a478529cc4344b45754566c379d4d room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-821a478529cc4344b45754566c379d4d room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=EE41BC8E31AB4D2E layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-821a478529cc4344b45754566c379d4d room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.b reward=Weapon power=100 seed=98DF1EFAC8B83150 [Combat budget=224 cost=222 hp×1.009009 dmg×1.004504 | enemy.charger, enemy.chaser, enemy.charger, enemy.chaser, enemy.shooter | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.shooter, enemy.shooter, enemy.chaser, enemy.shooter, enemy.charger | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=93.1
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2453" name="Results_ShowGrowthSources_AndHistorySeedReplayKeepsOriginal" fullname="Shards.Tests.MetaProgressTests.Results_ShowGrowthSources_AndHistorySeedReplayKeepsOriginal" methodname="Results_ShowGrowthSources_AndHistorySeedReplayKeepsOriginal" classname="Shards.Tests.MetaProgressTests" runstate="Runnable" seed="1641709325" result="Passed" start-time="2026-12-18 01:06:13Z" end-time="2026-12-18 01:06:16Z" duration="2.892617" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="360000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1834066551 input=manual god=False
+[Shards] Run seed=1834066551
+[Shards] Save run=fj-2a1a7bb2080b479fa0cdfe6dd647c5aa room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-2a1a7bb2080b479fa0cdfe6dd647c5aa room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=97ADD8D507B489AE layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-2a1a7bb2080b479fa0cdfe6dd647c5aa room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=100 seed=88788824C921F702 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.shooter, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.shooter, enemy.shooter, enemy.chaser, enemy.shooter | enemy.shooter, enemy.shooter, enemy.shooter, enemy.chaser, enemy.shooter]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=105.9
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.2394 pause=0.0000 travel=0.0000 wall=0.2394
+[Shards] Timing outcome=Death seed=1834066551 game=1.0000 wall=0.2394 hp=100.00
+[Shards] Result Death seed=1834066551 rooms=0 kills=0 elapsed=1.0
+[Shards] Flow: DoorChoice -> Results
+[Shards] Flow: Results -> MainMenu
+[Shards] Camp open settled=1 checkpoint=False depart=True
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1834066551 input=manual god=False
+[Shards] Run seed=1834066551
+[Shards] Save run=fj-819637f1c66f47768954ba0465d4fb2c room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-819637f1c66f47768954ba0465d4fb2c room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=97ADD8D507B489AE layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-819637f1c66f47768954ba0465d4fb2c room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×OverShoulder room.pastoral.shoulder.a reward=Boon power=100 seed=88788824C921F702 [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.shooter, enemy.fluff#1, enemy.fluff#1, enemy.fluff#1 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.chaser | enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser | enemy.shooter, enemy.shooter, enemy.shooter, enemy.chaser, enemy.shooter | enemy.shooter, enemy.shooter, enemy.shooter, enemy.chaser, enemy.shooter]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=95.6
+[Shards] Timing room=0 layout=room.pastoral.start fight=0.0000 choice=0.0000 transition=0.0971 pause=0.0000 travel=0.0000 wall=0.0971
+[Shards] Timing outcome=Death seed=1834066551 game=1.0000 wall=0.0971 hp=100.00
+[Shards] Result Death seed=1834066551 rooms=0 kills=0 elapsed=1.0
+[Shards] Flow: DoorChoice -> Results
+[Shards] Flow: Results -> None
+]]></output>
+            </test-case>
+            <test-case id="2451" name="Talents_StartingCoinsAndRerolls_ApplyOnNewRun_AndNotDoubledOnResume" fullname="Shards.Tests.MetaProgressTests.Talents_StartingCoinsAndRerolls_ApplyOnNewRun_AndNotDoubledOnResume" methodname="Talents_StartingCoinsAndRerolls_ApplyOnNewRun_AndNotDoubledOnResume" classname="Shards.Tests.MetaProgressTests" runstate="Runnable" seed="1499194000" result="Passed" start-time="2026-12-18 01:06:16Z" end-time="2026-12-18 01:06:19Z" duration="2.897334" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="240000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1077238201 input=manual god=False
+[Shards] Run seed=1077238201
+[Shards] Save run=fj-d810cc80e2fe4d0a936cbd038d49daaa room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-d810cc80e2fe4d0a936cbd038d49daaa room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=50B60EF36F0AB9C0 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-d810cc80e2fe4d0a936cbd038d49daaa room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Mod power=100 seed=EA39F53BC8CACB1E [Combat budget=224 cost=218 hp×1.027523 dmg×1.013762 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter, enemy.shooter | enemy.charger, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.shooter, enemy.shooter, enemy.shooter | enemy.charger, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=106.2
+[Shards] SaveExit run=fj-d810cc80e2fe4d0a936cbd038d49daaa room=0 phase=RoomCleared
+[Shards] Flow: DoorChoice -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=fj-d810cc80e2fe4d0a936cbd038d49daaa seed=1077238201 room=#0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=50B60EF36F0AB9C0 phase=RoomCleared
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=1077238201 input=manual god=False
+[Shards] Run seed=1077238201
+[Shards] Save run=fj-d810cc80e2fe4d0a936cbd038d49daaa room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=50B60EF36F0AB9C0 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-d810cc80e2fe4d0a936cbd038d49daaa room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Mod power=100 seed=EA39F53BC8CACB1E [Combat budget=224 cost=218 hp×1.027523 dmg×1.013762 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.shooter, enemy.shooter | enemy.charger, enemy.shooter, enemy.chaser, enemy.chaser, enemy.chaser | enemy.chaser, enemy.chaser, enemy.shooter, enemy.shooter, enemy.shooter | enemy.charger, enemy.chaser, enemy.chaser, enemy.chaser, enemy.chaser]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=89.8
+[Shards] Flow: DoorChoice -> None
+]]></output>
+            </test-case>
+            <test-case id="2452" name="Ukiyo_ReachLayerTwoStart_ClaimInCampFree_OnlyAffectsNewRuns" fullname="Shards.Tests.MetaProgressTests.Ukiyo_ReachLayerTwoStart_ClaimInCampFree_OnlyAffectsNewRuns" methodname="Ukiyo_ReachLayerTwoStart_ClaimInCampFree_OnlyAffectsNewRuns" classname="Shards.Tests.MetaProgressTests" runstate="Runnable" seed="1563373898" result="Passed" start-time="2026-12-18 01:06:19Z" end-time="2026-12-18 01:06:22Z" duration="3.122218" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="420000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Resume run=fj-layer2 seed=7 room=#9/0 L2 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=5642AED732A25BED phase=RoomCleared
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=7 input=manual god=False
+[Shards] Run seed=7
+[Shards] 叙事观察失败: 尚未开始或接续一局。
+[Shards] Save run=fj-layer2 room=9 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #9/0 L2 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=5642AED732A25BED layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] 叙事观察失败: 尚未开始或接续一局。
+[Shards] Save run=fj-layer2 room=9 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #10/0 L2 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Skill power=100 seed=7928920F2B2074E2 [Combat budget=70.5 cost=68 hp×1.036765 dmg×1.018382 | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0 | enemy.shooter, enemy.chaser, enemy.shooter | enemy.shooter, enemy.chaser]
+[Shards] Control room=9 mode=OverTheShoulder hp=100 door_ms=130.1
+[Shards] SaveExit run=fj-layer2 room=9 phase=RoomCleared
+[Shards] Flow: DoorChoice -> MainMenu
+[Shards] Camp open settled=0 checkpoint=True depart=True
+[Shards] Flow: MainMenu -> RunIntro
+[Shards] Timing version=0.1.0 build=00000000000000000000000000000000 seed=569096159 input=manual god=False
+[Shards] Run seed=569096159
+[Shards] Save run=fj-202469db6fe54f998b1c74c949b2376c room=0 phase=RoomCleared picks=-1
+[Shards] Save run=fj-202469db6fe54f998b1c74c949b2376c room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RunIntro -> RoomEnter
+[Shards] Flow: RoomEnter -> RoomTransition
+[Shards] Enter #0/0 L1 Start world.pastoral×OverShoulder room.pastoral.start reward=None power=100 seed=43164DBCBA6FA956 layout=pastoral.ots.start.meadow
+[Shards] Flow: RoomTransition -> RoomRulePrompt
+[Shards] Flow: RoomRulePrompt -> RoomSealEntrance
+[Shards] Save run=fj-202469db6fe54f998b1c74c949b2376c room=0 phase=RoomCleared picks=-1
+[Shards] Flow: RoomSealEntrance -> DoorChoice
+[Shards] Door 0: #1/0 L1 Combat world.pastoral×TopDown2D room.pastoral.top2d.a reward=Boon power=100 seed=98EA5F214ED51A7C [Combat budget=224 cost=224 hp×1 dmg×1 | enemy.shooter, enemy.shooter, enemy.shooter, enemy.charger, enemy.charger, enemy.charger | enemy.fluff#1, enemy.fluff#1, enemy.fluff#1, enemy.chaser, enemy.chaser, enemy.shooter | enemy.chaser, enemy.shooter, enemy.shooter, enemy.chaser, enemy.charger, enemy.shooter | enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.fluff#0, enemy.shooter]
+[Shards] Control room=0 mode=OverTheShoulder hp=100 door_ms=91.0
+[Shards] Flow: DoorChoice -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

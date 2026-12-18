@@ -137,7 +137,18 @@ namespace Shards.Core.Run
         /// <summary>已激活的共鸣。</summary>
         public IReadOnlyList<ResonanceSummary> Resonances { get; private set; }
 
-        internal static RunResult Capture(RunState run)
+        /// <summary>击败的精英数量(可选字段,旧样本缺省为 0):局外结算按此计精英来源。</summary>
+        public int ElitesCleared { get; private set; }
+
+        /// <summary>击败的首领数量(可选字段,旧样本缺省为 0):局外结算按此计首领来源。</summary>
+        public int BossesCleared { get; private set; }
+
+        /// <summary>进入过的高难房间数量(可选字段,旧样本缺省为 0):局外结算按此计高难来源。</summary>
+        public int HardRoomsEntered { get; private set; }
+
+        internal static RunResult Capture(RunState run) => Capture(run, run != null && run.Outcome == RunOutcome.Victory);
+
+        internal static RunResult Capture(RunState run, bool lastRoomCleared)
         {
             PlayerBuild build = run.Build;
             var weapons = new List<WeaponSummary>();
@@ -186,9 +197,27 @@ namespace Shards.Core.Run
                 resonances.Add(new ResonanceSummary(status.Tag, status.Tier, status.Count));
             }
 
+            int elitesCleared = 0;
+            int bossesCleared = 0;
+            int hardRoomsEntered = 0;
+            for (int i = 0; i < run.History.Count; i++)
+            {
+                RoomPlan room = run.History[i];
+                bool last = i == run.History.Count - 1;
+                if (room.Function == RoomFunction.Hard) hardRoomsEntered++;
+                bool cleared = !last || lastRoomCleared || run.Outcome == RunOutcome.Victory
+                    || room.Function == RoomFunction.Start || room.Function == RoomFunction.Rest;
+                if (!cleared) continue;
+                if (room.Function == RoomFunction.Elite) elitesCleared++;
+                else if (room.Function == RoomFunction.Boss) bossesCleared++;
+            }
+
             return new RunResult
             {
                 Outcome = run.Outcome,
+                ElitesCleared = elitesCleared,
+                BossesCleared = bossesCleared,
+                HardRoomsEntered = hardRoomsEntered,
                 Seed = run.Seed,
                 Layer = run.CurrentRoom.Layer,
                 FixedDifficulty = run.FixedDifficulty,

@@ -405,9 +405,9 @@ namespace Shards.Tests
             var back = (CampScreen)_game.Ui.TopModal;
             Assert.That(back.Root.Q<Button>("camp-practice").text, Is.EqualTo(CampKey("camp.practice.again")), "进过练习后入口改为重看。");
 
-            // 出发:正式局从首层开始,练习物品不带出,种子没有被练习占用。
+            // 出发:正式局从五层完整旅程首层开始,练习物品不带出,种子没有被练习占用。
             yield return Click(back.Root.Q<Button>("camp-depart"));
-            yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.Run.IsCrossing && _game.Journey.InControl, 4000, "出发后应进入两层样局。");
+            yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.Run.IsFullJourney && _game.Journey.InControl, 4000, "出发后应进入五层完整旅程。");
             var formal = _game.Journey.Run;
             Assert.That(formal.Seed, Is.EqualTo(3UL), "练习不占用启动种子。");
             Assert.That(formal.CurrentRoom.RoomIndex, Is.Zero);
@@ -417,8 +417,9 @@ namespace Shards.Tests
             JObject payload = ReadPayload(dir);
             JObject checkpoint = payload["checkpoint"] as JObject;
             Assert.That(checkpoint, Is.Not.Null, "正式局应在起始房间写下断点。");
-            Assert.That((string)checkpoint["RunId"], Does.StartWith("cx-"));
+            Assert.That((string)checkpoint["RunId"], Does.StartWith("fj-"));
             Assert.That((int)checkpoint["RoomIndex"], Is.Zero);
+            Assert.That((bool)checkpoint["IsFullJourney"], Is.True, "营地出发进入五层完整旅程。");
             Assert.That(payload["profile"]["settledRuns"], Is.Empty, "练习不产生结算。");
 
             // 首门:穿过第一扇门进入第一个房间。
@@ -452,11 +453,17 @@ namespace Shards.Tests
             byte[] saved = File.ReadAllBytes(ProgressPath(dir));
             string savedRunId = (string)ReadPayload(dir)["checkpoint"]["RunId"];
 
-            // 营地:有未完成的局时不能另开新局,可以练习。
+            // 营地:有未完成的局时可另开新局,但必须先确认;取消保留原局,可以练习。
             yield return OpenCampFromMainMenu();
             var camp = (CampScreen)_game.Ui.TopModal;
-            Assert.That(camp.Root.Q<Button>("camp-depart").enabledSelf, Is.False, "已有未完成的局时不能直接另开新局。");
+            Assert.That(camp.Root.Q<Button>("camp-depart").enabledSelf, Is.True, "已有未完成的局时应允许另开新局(点击后先确认)。");
             Assert.That(camp.Root.Q<Button>("camp-continue").style.display.value, Is.Not.EqualTo(DisplayStyle.None), "应显示继续。");
+            yield return Click(camp.Root.Q<Button>("camp-depart"));
+            yield return WaitUntil(() => _game.Ui.TopModal?.Root?.Q<Button>("newrun-yes") != null, 240, "未打开另开新局确认。");
+            yield return Click(_game.Ui.TopModal.Root.Q<Button>("newrun-cancel"));
+            yield return WaitUntil(() => _game.Ui.TopModal is CampScreen, 240, "取消另开新局应回到营地。");
+            Assert.That(File.ReadAllBytes(ProgressPath(dir)), Is.EqualTo(saved), "取消另开新局不得改动原局断点。");
+            camp = (CampScreen)_game.Ui.TopModal;
             yield return Click(camp.Root.Q<Button>("camp-practice"));
             yield return WaitUntil(() => _game.Journey.InPractice && _game.Journey.InControl, 4000, "练习未取得控制权。");
             Assert.That(_game.Journey.Run.IsCrossing, Is.False);
@@ -544,7 +551,7 @@ namespace Shards.Tests
             yield return WaitUntil(() => _game.Journey.Run != null && _game.Journey.InControl && _game.Journey.Run.CurrentRoom.RoomIndex == 0,
                 4000, "再挑战后应进入起始房间。");
             var retry = _game.Journey.Run;
-            Assert.That(retry.IsCrossing, Is.True);
+            Assert.That(retry.IsFullJourney, Is.True, "营地再挑战进入五层完整旅程。");
             Assert.That(retry.CurrentRoom.Layer, Is.EqualTo(1), "再挑战从首层开始。");
             AssertFreshBuild(retry, "再挑战不继承上一局的局内物品。");
             JObject afterRetry = ReadPayload(dir);
@@ -559,7 +566,7 @@ namespace Shards.Tests
             Assert.That(retry.Doors[0].Step, Is.EqualTo(1));
             var firstEnemies = retry.Doors[0].Encounter.Waves.SelectMany(w => w.Enemies).Select(e => e.EnemyId).ToList();
             Assert.That(firstEnemies, Is.Not.Empty);
-            Assert.That(firstEnemies, Is.All.EqualTo("enemy.fluff"), "首房应仍是低压预演。");
+            Assert.That(retry.Doors[0].WorldId, Is.EqualTo("world.pastoral"), "五层首门仍在田园。");
 
             // 再入同层:再次穿过首门,进入同一层的第一个房间。
             BindTestDevices();

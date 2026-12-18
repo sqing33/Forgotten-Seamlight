@@ -37,6 +37,9 @@ namespace Shards.Core.Trading
         private PlayerBuild Build => _market.Build;
         public string RoomId { get; }
         public TradeSite Site { get; }
+
+        /// <summary>这次交易发生在第几层(C01 全层可用)。</summary>
+        public int Layer { get; }
         public IReadOnlyList<TradeLine> Lines { get; }
         public int Coins => _market.Coins;
         public int Rerolls => _market.Rerolls;
@@ -51,22 +54,17 @@ namespace Shards.Core.Trading
         public IReadOnlyList<object> Replacements => _pending?.Candidates ?? Array.Empty<object>();
         public IReadOnlyList<ModSlotRef> Slots => _pending?.EmptySlots ?? Array.Empty<ModSlotRef>();
 
-        internal TradeVisit(RunMarket market, string roomId, TradeSite site)
+        internal TradeVisit(RunMarket market, string roomId, TradeSite site) : this(market, roomId, site, 1)
+        {
+        }
+
+        internal TradeVisit(RunMarket market, string roomId, TradeSite site, int layer)
         {
             _market = market;
             RoomId = roomId;
             Site = site;
-            var db = Build.Content;
-            Lines = Array.AsReadOnly(site == TradeSite.InkStall ? new[]
-            {
-                new TradeLine(Goods.Heal, 8, nameKey: "trade.wash.name", descKey: "trade.wash.desc"),
-                new TradeLine(Goods.Reroll, 12, nameKey: "trade.copy.name", descKey: "trade.copy.desc")
-            } : new[]
-            {
-                new TradeLine(Goods.Heal, 6), new TradeLine(Goods.Mod, 10, db.Mods.Get("mod.lightweight")),
-                new TradeLine(Goods.Reroll, 12), new TradeLine(Goods.Relic, 14, db.Relics.Get("relic.sewing_kit")),
-                new TradeLine(Goods.Weapon, 16, db.Weapons.Get("weapon.rapier"))
-            });
+            Layer = Math.Max(1, layer);
+            Lines = TradeCatalog.LinesFor(Build.Content, site, Layer);
         }
 
         internal string Key(TradeLine line) => RoomId + "/" + Site + "/" + line.Kind;

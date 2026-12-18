@@ -7,11 +7,29 @@ using UnityEngine.UIElements;
 
 namespace Shards.Game.Camp
 {
+    /// <summary>营地里一个可选角色(已解锁可选,锁定项给出条件)。</summary>
+    public sealed class CampCharacterOption
+    {
+        public string Id { get; internal set; }
+        public string NameKey { get; internal set; }
+        public bool Authorized { get; internal set; }
+        public bool Selected { get; internal set; }
+    }
+
     /// <summary>营地界面当前要显示的内容;只读快照,由流程在每次刷新时给出。</summary>
     public sealed class CampView
     {
         public CampLoadout Loadout { get; set; }
         public CampLastRun Last { get; set; }
+
+        /// <summary>当前局外成长币余额。</summary>
+        public int Coins { get; set; }
+
+        /// <summary>浮世绘资格可领取(已抵达第 2 层且未领取)。</summary>
+        public bool ClaimableUkiyo { get; set; }
+
+        /// <summary>角色选择项。</summary>
+        public List<CampCharacterOption> Characters { get; set; } = new List<CampCharacterOption>();
 
         /// <summary>能不能出发;不能出发的理由由 <see cref="Notice"/> 给出。</summary>
         public bool CanDepart { get; set; }
@@ -35,10 +53,12 @@ namespace Shards.Game.Camp
     {
         private CampText _text;
         private CampView _view;
-        private VisualElement _prepare, _loadout;
-        private Label _notice, _loadoutStatus, _last, _lastRetry;
+        private VisualElement _prepare, _loadout, _characters;
+        private Label _notice, _loadoutStatus, _last, _lastRetry, _coins;
+        private Button _claim;
         private readonly List<Button> _weaponButtons = new List<Button>();
         private readonly List<Label> _weaponNotes = new List<Label>();
+        private readonly List<Button> _characterButtons = new List<Button>();
 
         public override string TreePath => "UI/Camp/Camp";
 
@@ -60,19 +80,36 @@ namespace Shards.Game.Camp
         /// <summary>点了一件初始武器。</summary>
         public Action<string> Toggle { get; set; }
 
+        /// <summary>点了一个角色。</summary>
+        public Action<string> Character { get; set; }
+
+        /// <summary>领取浮世绘入门资格。</summary>
+        public Action Claim { get; set; }
+
+        /// <summary>打开局外面板(解锁/天赋/图鉴/历史)。</summary>
+        public Action<MetaPanelKind> OpenPanel { get; set; }
+
         protected override void OnCreate()
         {
             _prepare = Require<VisualElement>("camp-prepare");
             _loadout = Require<VisualElement>("camp-loadout");
+            _characters = Require<VisualElement>("camp-characters");
             _notice = Require<Label>("camp-notice");
+            _coins = Require<Label>("camp-coins");
             _loadoutStatus = Require<Label>("camp-loadout-status");
             _last = Require<Label>("camp-last");
             _lastRetry = Require<Label>("camp-last-retry");
+            _claim = Require<Button>("camp-claim");
             Click("camp-practice", () => Practice?.Invoke());
             Click("camp-depart", () => Depart?.Invoke());
             Click("camp-continue", () => Resume?.Invoke());
             Click("camp-settings", () => Settings?.Invoke());
             Click("camp-back", () => Back?.Invoke());
+            Click("camp-claim", () => Claim?.Invoke());
+            Click("camp-unlocks", () => OpenPanel?.Invoke(MetaPanelKind.Unlocks));
+            Click("camp-talents", () => OpenPanel?.Invoke(MetaPanelKind.Talents));
+            Click("camp-codex", () => OpenPanel?.Invoke(MetaPanelKind.Codex));
+            Click("camp-history", () => OpenPanel?.Invoke(MetaPanelKind.History));
         }
 
         private void Click(string name, Action action)
@@ -104,6 +141,34 @@ namespace Shards.Game.Camp
 
             _notice.text = view.Notice ?? string.Empty;
             _notice.style.display = string.IsNullOrEmpty(view.Notice) ? DisplayStyle.None : DisplayStyle.Flex;
+            text.Set(_coins, "camp.coins.value", new LocArgs { { "coins", view.Coins } });
+            text.Set(_claim, "camp.claim.ukiyo");
+            _claim.style.display = view.ClaimableUkiyo ? DisplayStyle.Flex : DisplayStyle.None;
+            text.Set(Require<Button>("camp-unlocks"), "camp.unlocks");
+            text.Set(Require<Button>("camp-talents"), "camp.talents");
+            text.Set(Require<Button>("camp-codex"), "camp.codex");
+            text.Set(Require<Button>("camp-history"), "camp.history");
+
+            _characters.Clear();
+            _characterButtons.Clear();
+            if (view.Characters != null)
+            {
+                for (int i = 0; i < view.Characters.Count; i++)
+                {
+                    var option = view.Characters[i];
+                    var button = new Button { name = "camp-character-" + i };
+                    button.AddToClassList(UiTheme.ButtonClass);
+                    button.AddToClassList("camp-weapon-button");
+                    button.AddToClassList(option.Selected ? UiTheme.ButtonSelectedClass : option.Authorized ? UiTheme.ButtonPrimaryClass : "camp-weapon-locked");
+                    text.Set(button, option.NameKey);
+                    button.clicked += () =>
+                    {
+                        if (IsOpen && Ui.TopModal == this) Character?.Invoke(option.Id);
+                    };
+                    _characters.Add(button);
+                    _characterButtons.Add(button);
+                }
+            }
 
             _prepare.Clear();
             Row("camp.prepare.character", PlayableCharacters.Selected.NameKey);

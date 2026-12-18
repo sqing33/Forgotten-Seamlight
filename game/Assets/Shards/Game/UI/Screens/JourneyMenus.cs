@@ -48,7 +48,7 @@ namespace Shards.Game.UI.Screens
         public void CloseMain() => _main?.Close();
 
         public void ShowMain(Action start, Action crossing = null, Action resume = null, string notice = null,
-            string resumeKey = null, bool newRunEnabled = true, Action archive = null, Action camp = null)
+            string resumeKey = null, bool newRunEnabled = true, Action archive = null, Action camp = null, Action journey = null)
         {
             ClearPages();
             if (_boot.Input.Mode != InputMode.Ui)
@@ -95,6 +95,16 @@ namespace Shards.Game.UI.Screens
             {
                 if (archive == null) storyButton.style.display = DisplayStyle.None;
                 else _main.Click("main-story", archive);
+            }
+            var journeyButton = _main.Root.Q<Button>("main-journey");
+            if (journeyButton != null)
+            {
+                if (journey == null) journeyButton.style.display = DisplayStyle.None;
+                else
+                {
+                    _main.Click("main-journey", journey, close: true);
+                    journeyButton.SetEnabled(newRunEnabled);
+                }
             }
             var campButton = _main.Root.Q<Button>("main-camp");
             if (campButton != null)
@@ -264,6 +274,23 @@ namespace Shards.Game.UI.Screens
             }
         }
 
+        /// <summary>已存在未完成局时选择另开新局:取消保留原局,确认才放弃并重新出发(J01)。</summary>
+        public void ConfirmNewRun(Action yes, Action cancel = null)
+        {
+            var page = Push(new Page("JourneyDialog"));
+            Ui.Text.Set(page.Root.Q<Label>("dialog-title"), "journey.newrun.title");
+            page.Line(Ui.Text.Format("journey.newrun.body"));
+            var back = page.Root.Q<Button>("back");
+            back.name = "newrun-cancel";
+            Ui.Text.Set(back, "ui.common.cancel");
+            page.Click("newrun-cancel", cancel ?? (() => { }), close: true);
+            var confirm = page.Root.Q<Button>("confirm");
+            confirm.name = "newrun-yes";
+            confirm.style.display = DisplayStyle.Flex;
+            Ui.Text.Set(confirm, "journey.newrun.yes");
+            page.Click("newrun-yes", yes, close: true);
+        }
+
         private Page Confirm(string kind, Action yes)
         {
             var page = Dialog("journey." + kind + ".title");
@@ -361,11 +388,12 @@ namespace Shards.Game.UI.Screens
             }));
         }
 
-        public void ShowResult(RunResult result, Action restart, Action menu, bool crossing = false, Action camp = null)
+        public void ShowResult(RunResult result, Action restart, Action menu, bool crossing = false, Action camp = null,
+            SettlementBreakdown settlement = null, int balance = 0)
         {
             ClearPages();
             var page = Push(new Page("JourneyResults", cancelable: false));
-            JourneyResults.Populate(page.Root, Ui.Text, result, crossing);
+            JourneyResults.Populate(page.Root, Ui.Text, result, crossing, settlement, balance);
             page.Click("results-again", restart, close: true);
             page.Click("results-menu", menu, close: true);
             var campButton = page.Root.Q<Button>("results-camp");

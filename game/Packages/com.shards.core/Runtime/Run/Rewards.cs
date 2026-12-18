@@ -596,7 +596,7 @@ namespace Shards.Core.Run
                 case RewardCategory.Weapon:
                     foreach (WeaponDef weapon in content.Weapons.Items)
                     {
-                        if (AllowedQualities(build, weapon).Count > 0)
+                        if (build.IsUnlocked(weapon) && AllowedQualities(build, weapon).Count > 0)
                         {
                             eligible.Add(weapon);
                         }
@@ -668,7 +668,7 @@ namespace Shards.Core.Run
         {
             for (int i = 0; i < defs.Count; i++)
             {
-                if (build.CanAcquire(defs[i]))
+                if (build.IsUnlocked(defs[i]) && build.CanAcquire(defs[i]))
                 {
                     eligible.Add(defs[i]);
                 }

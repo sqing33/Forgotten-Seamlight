@@ -282,7 +282,7 @@ namespace Shards.Tests
             AssertMain(false, true, false, Loc("journey.main.continue"));
 
             JObject payload = ReadPayload(_userData);
-            Assert.That((int)payload["schema"], Is.EqualTo(1));
+            Assert.That((int)payload["schema"], Is.EqualTo(2), "WP-03 起局外资产业务 schema=2。");
             JObject checkpoint = payload["checkpoint"] as JObject;
             Assert.That(checkpoint, Is.Not.Null, "保存退出应写入断点。");
             string savedRunId = (string)checkpoint["RunId"];
