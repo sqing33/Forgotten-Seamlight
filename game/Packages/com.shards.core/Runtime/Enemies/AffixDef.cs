@@ -82,6 +82,10 @@ namespace Shards.Core.Enemies
             registry.Register<IAffixBehavior>(ShieldAffix.BehaviorId, () => new ShieldAffix());
             registry.Register<IAffixBehavior>(SplitAffix.BehaviorId, () => new SplitAffix());
             registry.Register<IAffixBehavior>(ExplosiveAffix.BehaviorId, () => new ExplosiveAffix());
+            registry.Register<IAffixBehavior>(SwiftAffix.BehaviorId, () => new SwiftAffix());
+            registry.Register<IAffixBehavior>(LeechAffix.BehaviorId, () => new LeechAffix());
+            registry.Register<IAffixBehavior>(ElementalAffix.BehaviorId, () => new ElementalAffix());
+            registry.Register<IAffixBehavior>(SummonAffix.BehaviorId, () => new SummonAffix());
         }
 
         internal static void RequirePositiveValue(ContentDef def, ContentIssueReporter issues, string key)
@@ -253,6 +257,95 @@ namespace Shards.Core.Enemies
         public static float Delay(AffixDef def)
         {
             return def.Attack.Timeline.Windup;
+        }
+    }
+
+    /// <summary>迅捷:移动和出招更快。预警会缩短,但实际起手仍被抬到系统预警下限。</summary>
+    public sealed class SwiftAffix : IAffixBehavior
+    {
+        public const string BehaviorId = "affix.swift";
+        public const string SpeedScale = "speedScale";
+        public const string GapScale = "gapScale";
+        public const string WindupScale = "windupScale";
+
+        public void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            AffixBehaviors.RequirePositiveValue(def, issues, SpeedScale);
+            AffixBehaviors.RequireFraction(def, issues, GapScale, true);
+            AffixBehaviors.RequireFraction(def, issues, WindupScale, true);
+        }
+    }
+
+    /// <summary>吸血:命中玩家并造成伤害后,按伤害的比例回复生命。</summary>
+    public sealed class LeechAffix : IAffixBehavior
+    {
+        public const string BehaviorId = "affix.leech";
+        public const string HealFraction = "healFraction";
+
+        public void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            AffixBehaviors.RequireFraction(def, issues, HealFraction, true);
+        }
+
+        public static float HealAmount(AffixDef def, float damageDealt)
+        {
+            return damageDealt * def.GetValue(HealFraction);
+        }
+    }
+
+    /// <summary>元素:攻击命中玩家时附带燃烧(数值沿用 statuses.json 的 status.burn 定义)。</summary>
+    public sealed class ElementalAffix : IAffixBehavior
+    {
+        public const string BehaviorId = "affix.elemental";
+        public const string StatusStacks = "statusStacks";
+        public const string StatusId = "status.burn";
+
+        public void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            if (!def.HasValue(StatusStacks))
+            {
+                issues.Invalid("values." + StatusStacks, "缺少数值字段 " + StatusStacks);
+            }
+            else if (def.GetValue(StatusStacks) < 1f || def.GetValue(StatusStacks) != (float)Math.Floor(def.GetValue(StatusStacks)))
+            {
+                issues.Invalid("values." + StatusStacks, "必须是大于等于 1 的整数");
+            }
+        }
+
+        public static int Stacks(AffixDef def)
+        {
+            return (int)def.GetValue(StatusStacks);
+        }
+    }
+
+    /// <summary>召援:生命降到阈值以下时呼叫若干个同类增援(走编组器的待生效队列,未落地前不能清房)。</summary>
+    public sealed class SummonAffix : IAffixBehavior
+    {
+        public const string BehaviorId = "affix.summon";
+        public const string HealthThreshold = "healthThreshold";
+        public const string Count = "count";
+
+        public void ValidateDef(ContentDef def, ContentIssueReporter issues)
+        {
+            AffixBehaviors.RequireFraction(def, issues, HealthThreshold, true);
+            if (!def.HasValue(Count))
+            {
+                issues.Invalid("values." + Count, "缺少数值字段 " + Count);
+            }
+            else if (def.GetValue(Count) < 1f || def.GetValue(Count) != (float)Math.Floor(def.GetValue(Count)))
+            {
+                issues.Invalid("values." + Count, "必须是大于等于 1 的整数");
+            }
+        }
+
+        public static float Threshold(AffixDef def)
+        {
+            return def.GetValue(HealthThreshold);
+        }
+
+        public static int CountOf(AffixDef def)
+        {
+            return (int)def.GetValue(Count);
         }
     }
 }

@@ -44,7 +44,7 @@ namespace Shards.Game.Enemies
             var silhouette = EnemySilhouettes.Build(def, root.transform, stats.IsElite);
             var unit = EnemyRules.CreateUnit(context.World.Context, $"{enemyId}#{++_nextId}", def, stats);
             var actor = context.World.Attach(root, unit, silhouette.Center);
-            var navigator = new EnemyNavigator(root.transform, context.Displacement, def.Movement.Speed, agentTypeId);
+            var navigator = new EnemyNavigator(root.transform, context.Displacement, def.Movement.Speed, agentTypeId, def.Movement.Flying);
             var enemy = root.AddComponent<EnemyActor>();
             enemy.Initialize(context, def, actor, silhouette, navigator, stats, packId, summoner);
 

@@ -91,6 +91,18 @@ namespace Shards.Game.Combat
             return collider != null ? collider.GetComponentInParent<CombatActor>() : null;
         }
 
+        /// <summary>攻击沿 <paramref name="attackDirection"/> 打来时,与这个单位正面朝向的夹角(度)。</summary>
+        public float AngleFromFacing(Vector3 attackDirection)
+        {
+            attackDirection.y = 0f;
+            if (attackDirection.sqrMagnitude < 1e-6f)
+            {
+                return 0f;
+            }
+
+            return Vector3.Angle(Facing, -attackDirection.normalized);
+        }
+
         /// <summary>攻击沿 <paramref name="attackDirection"/> 打来时,是否来自这个单位的正面。</summary>
         public bool IsFromFront(Vector3 attackDirection)
         {

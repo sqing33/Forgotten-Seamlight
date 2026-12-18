@@ -128,6 +128,9 @@ namespace Shards.Core.Combat
         /// <summary>攻击是否来自目标的正面(相对目标的朝向,由游戏层判断)。普通格挡只减少正面的伤害。</summary>
         public bool FromFront { get; set; } = true;
 
+        /// <summary>攻击来自的方向与目标正面朝向的夹角(度):0 是正前方,180 是正后方。由游戏层填写。</summary>
+        public float HitAngleFromFacing { get; set; }
+
         /// <summary>能否被弹反。不可弹反的攻击在预警上带专门的标识,按格挡不会触发弹反。</summary>
         public bool Parryable { get; set; } = true;
 

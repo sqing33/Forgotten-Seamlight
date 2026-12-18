@@ -209,6 +209,7 @@ namespace Shards.Game.Combat
             if (target != null)
             {
                 request.FromFront = target.IsFromFront(direction);
+                request.HitAngleFromFacing = target.AngleFromFacing(direction);
                 if (target.WeakPointTest != null)
                 {
                     request.HitWeakPoint = target.WeakPointTest(point, direction);

@@ -1,0 +1,26 @@
+WP-11 通用敌人补位与词缀 — 验证运行汇总
+生成时间: 2026-12-18 (CST)
+工作树: C:\Codes\roguelike-game\.worktrees\feat-auto-20261218-c81212ed
+分支: feat/auto-20261218-c81212ed
+基线: main ce7299e65c120836da6ab7a911c11f02af23e9fd (已 ff 到 main)
+
+1. Unity compile (pwsh tools/unity.ps1 compile): 退出码 0，编译检查通过，用时 7 秒。
+2. Unity EditMode 定向 (WP11EnemyAffixExpansionTests|EnemyDataTests|EncounterBuilderTests|ContentValidationTests|UiFoundationScanTests|MetaProgressTests):
+   共 102，通过 102，失败 0，跳过 0（Shards.Core.Tests.dll 72/72；Shards.Editor.Tests.dll 30/30）
+   结果: 2026-12-18-隙光-WP-11/验证/editmode-targeted-results.xml
+3. Unity PlayMode 定向 (WP11EnemyAffixPlayModeTests + 既有敌人/武器/界面回归):
+   共 95，通过 94，失败 0，跳过 1。跳过项 = P1EnemyTests.TopDown_WeakPointAndEliteCrestChangeActualRenderedPixels
+   (RenderProbe.RequireGraphics: 无图形设备时 Assert.Ignore，非失败；未带 -Graphics 运行)。
+   结果: 2026-12-18-隙光-WP-11/验证/playmode-targeted-results.xml
+   其中 WP11EnemyAffixPlayModeTests 单独跑: 9/9 通过（见原本次级运行 playmode-wp11-only-results.xml）。
+4. Unity EditMode 既有武器回归 (WeaponExpansionTests|WeaponQualityAndComparisonTests|RarityWeightTests|RewardTests|RunPlannerTests|PowerScoreTests):
+   共 137，通过 137，失败 0，跳过 0
+   结果: 2026-12-18-隙光-WP-11/验证/editmode-weapon-regression-results.xml
+5. dotnet 核心全量 (tools/core-dotnet, Shards.Core.Tests): 663/663 通过，0 失败，0 跳过
+   结果: 2026-12-18-隙光-WP-11/验证/dotnet-core-full.txt
+6. WP-07 数据未改: git diff main -- game/Assets/StreamingAssets/Data/build.json game/Assets/StreamingAssets/Data/difficulty.json 为空
+   build.json sha256: a2bc295f465ade912ca3e90fb19495ce455bd9808455f6f88026eb2965323841 (与 main 相同)
+   difficulty.json sha256: 4aa8ccd3c5982bc54a62a13d2c330e6df9d7cec6c9ad56cbeaf24fec24c66d54 (与 main 相同)
+   rarityWeights: base common60 rare30 epic5 legendary1; perFloor -6/3/2/1（与 main 一致）
+   powerScore.weapon.legendary = 120（与 main 一致）
+7. 未跑: 全量回归、独立包构建（按任务留给 WP-23）；未做真实 Journey 对局验证。

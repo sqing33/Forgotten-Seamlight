@@ -46,7 +46,7 @@ namespace Shards.Game.Enemies
             // 在非法位置等待重放时不允许直线降级移动穿墙,也不允许从墙内攻击。
             // 导航与碰撞检查用脚下支撑面的位置：悬浮敌人（如敦煌飘带灵）的视觉高度高于网格，不能因此被误判为孤立。
             var grounded = GroundPoint(room, position);
-            _isolated = Blocked(grounded) || !room.IsReachable(anchor, grounded);
+            _isolated = !_enemy.Def.Movement.Flying && (Blocked(grounded) || !room.IsReachable(anchor, grounded));
             var invalid = outside || stuck || _isolated;
             _failed = invalid ? _failed + _elapsed : 0f;
             _elapsed = 0f;

@@ -19,6 +19,13 @@ namespace Shards.Game.Enemies
         private float _chargeDistance;
         private readonly HitShapeDef _sweep = new HitShapeDef { Kind = HitShapeKind.Box };
         private EnemyWatchdog _watchdog;
+        private AffixDef _swiftDef;
+        private AffixDef _leechDef;
+        private AffixDef _elementalDef;
+        private AffixDef _summonDef;
+        private bool _summonCalled;
+        private EnemySupportDef _supportDef;
+        private float _supportTimer;
 
         public EnemyStats Stats { get; private set; }
         public bool IsElite => Stats.IsElite;
@@ -43,15 +50,36 @@ namespace Shards.Game.Enemies
             _flash.SetColor("_BaseColor", Color.white);
             _flash.SetColor("_Color", Color.white);
             if (Def.WeakPoint != null) Actor.WeakPointTest = IsWeakPoint;
+            _supportDef = Def.Support;
+            if (_supportDef != null) _supportTimer = _supportDef.Interval;
+            if (Def.Guard != null) _subscriptions.Subscribe<DamageStageEvent>(AbsorbGuard, int.MaxValue);
             foreach (var id in Affixes)
             {
                 var affix = _context.World.Content.Affixes.Get(id);
-                if (affix.Behavior != ShieldAffix.BehaviorId) continue;
-                _shieldDef = affix;
-                _shieldTimer = affix.GetValue(ShieldAffix.FirstDelay);
-                _shieldVisual = EnemySilhouettes.CreateShield(transform);
-                _subscriptions.Subscribe<DamageStageEvent>(AbsorbDamage, int.MaxValue);
+                switch (affix.Behavior)
+                {
+                    case ShieldAffix.BehaviorId:
+                        _shieldDef = affix;
+                        _shieldTimer = affix.GetValue(ShieldAffix.FirstDelay);
+                        _shieldVisual = EnemySilhouettes.CreateShield(transform);
+                        _subscriptions.Subscribe<DamageStageEvent>(AbsorbDamage, int.MaxValue);
+                        break;
+                    case SwiftAffix.BehaviorId:
+                        _swiftDef = affix;
+                        if (_navigator != null) _navigator.SpeedScale = affix.GetValue(SwiftAffix.SpeedScale);
+                        break;
+                    case LeechAffix.BehaviorId:
+                        _leechDef = affix;
+                        break;
+                    case ElementalAffix.BehaviorId:
+                        _elementalDef = affix;
+                        break;
+                    case SummonAffix.BehaviorId:
+                        _summonDef = affix;
+                        break;
+                }
             }
+            if (_leechDef != null || _elementalDef != null) _subscriptions.Subscribe<AfterHitEvent>(OnAfterHitAffix);
             if (_context.Director != null && _context.Director.Room != null)
                 _watchdog = new EnemyWatchdog(_context, this);
         }
@@ -84,6 +112,45 @@ namespace Shards.Game.Enemies
             ShieldChanged?.Invoke(this, value);
         }
 
+        /// <summary>盾卫的正面格挡:来自正面夹角内的命中把伤害降为 0,绕到背后才伤得到。</summary>
+        private void AbsorbGuard(DamageStageEvent evt)
+        {
+            var damage = evt.Context;
+            if (evt.Stage != DamageStage.World || damage.Target != Unit || damage.Amount <= 0f) return;
+            if (Def.Guard == null || !Def.Guard.Covers(damage.Hit.HitAngleFromFacing)) return;
+            damage.Amount = 0f;
+        }
+
+        /// <summary>吸血与元素:只在敌人自己的直接命中(非状态伤害)结算之后触发。</summary>
+        private void OnAfterHitAffix(AfterHitEvent evt)
+        {
+            if (evt == null || evt.Hit == null || evt.Result == null || !ReferenceEquals(evt.Hit.Attacker, Unit)) return;
+            if (evt.Hit.Kind == AttackKind.Status) return;
+            if (evt.Result.Outcome != HitOutcome.Damaged || !(evt.Result.HealthLost > 0f)) return;
+            if (_leechDef != null) Unit.Heal(LeechAffix.HealAmount(_leechDef, evt.Result.HealthLost));
+            if (_elementalDef != null && evt.Hit.Target != null && !evt.Hit.Target.IsDead)
+                evt.Hit.Target.Statuses.Apply(ElementalAffix.StatusId, ElementalAffix.Stacks(_elementalDef), Unit);
+        }
+
+        /// <summary>支援者:治疗半径内的其他敌人。</summary>
+        private void SupportAllies()
+        {
+            if (_supportDef == null) return;
+            var radius = _supportDef.Radius * _supportDef.Radius;
+            foreach (var other in _context.Director.Enemies)
+            {
+                if (other == null || other.IsDead || ReferenceEquals(other, this)) continue;
+                if ((other.Position - Position).sqrMagnitude > radius) continue;
+                other.Unit.Heal(other.Unit.MaxHealth * _supportDef.HealFraction);
+            }
+        }
+
+        public float SwiftSpeedScale => _swiftDef != null ? _swiftDef.GetValue(SwiftAffix.SpeedScale) : 1f;
+        public float SwiftGapScale => _swiftDef != null ? _swiftDef.GetValue(SwiftAffix.GapScale) : 1f;
+        public float SwiftWindupScale => _swiftDef != null ? _swiftDef.GetValue(SwiftAffix.WindupScale) : 1f;
+        public bool HasSummonAffix => _summonDef != null;
+        public bool SummonCalled => _summonCalled;
+
         private bool TickTraits(float dt)
         {
             if (_watchdog != null && _watchdog.Tick(dt))
@@ -103,6 +170,22 @@ namespace Shards.Game.Enemies
             {
                 _shieldTimer = _shieldDef.GetValue(ShieldAffix.Interval);
                 SetShield(ShieldAffix.ShieldAmount(_shieldDef, Unit.MaxHealth));
+            }
+            if (_supportDef != null && Unit.CanAct && (_supportTimer -= dt) <= 0f)
+            {
+                _supportTimer = _supportDef.Interval;
+                SupportAllies();
+            }
+            if (_summonDef != null && !_summonCalled && HealthFraction <= SummonAffix.Threshold(_summonDef))
+            {
+                _summonCalled = true;
+                _context.Director.QueueSummons(this, new BossSummonDef
+                {
+                    Enemy = Def.Id,
+                    Count = SummonAffix.CountOf(_summonDef),
+                    Interval = 1f,
+                    MaxAlive = SummonAffix.CountOf(_summonDef),
+                });
             }
             if (!IsBoss) return false;
             CheckPhase();
