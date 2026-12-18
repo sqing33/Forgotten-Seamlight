@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 07:03:18Z" end-time="2026-12-18 07:03:26Z" duration="7.9597991">
+  <test-suite type="TestSuite" id="2046" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="872" result="Passed" start-time="2026-12-18 07:03:18Z" end-time="2026-12-18 07:03:26Z" duration="7.959799" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="2047" name="Shards.Tests.dll" fullname="TestUserDataFixture" classname="TestUserDataFixture" runstate="Runnable" testcasecount="872" result="Passed" start-time="2026-12-18 07:03:18Z" end-time="2026-12-18 07:03:26Z" duration="7.953395" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18512" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3087" name="Shards" fullname="Shards" runstate="Runnable" testcasecount="872" result="Passed" start-time="2026-12-18 07:03:18Z" end-time="2026-12-18 07:03:26Z" duration="7.945835" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3088" name="Tests" fullname="Shards.Tests" runstate="Runnable" testcasecount="872" result="Passed" start-time="2026-12-18 07:03:18Z" end-time="2026-12-18 07:03:26Z" duration="7.945236" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2119" name="CharacterRosterPlayModeTests" fullname="Shards.Tests.CharacterRosterPlayModeTests" classname="Shards.Tests.CharacterRosterPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-18 07:03:18Z" end-time="2026-12-18 07:03:26Z" duration="7.934380" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="2122" name="AllThreeCharacters_AcrossSixViewModes_ComboReloadAndHurt" fullname="Shards.Tests.CharacterRosterPlayModeTests.AllThreeCharacters_AcrossSixViewModes_ComboReloadAndHurt" methodname="AllThreeCharacters_AcrossSixViewModes_ComboReloadAndHurt" classname="Shards.Tests.CharacterRosterPlayModeTests" runstate="Runnable" seed="900427573" result="Passed" start-time="2026-12-18 07:03:18Z" end-time="2026-12-18 07:03:22Z" duration="3.795971" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="600000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2121" name="AllThreeCharacters_AcrossSixViewModes_KeepAttachPoints" fullname="Shards.Tests.CharacterRosterPlayModeTests.AllThreeCharacters_AcrossSixViewModes_KeepAttachPoints" methodname="AllThreeCharacters_AcrossSixViewModes_KeepAttachPoints" classname="Shards.Tests.CharacterRosterPlayModeTests" runstate="Runnable" seed="653263941" result="Passed" start-time="2026-12-18 07:03:22Z" end-time="2026-12-18 07:03:23Z" duration="1.494852" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2120" name="BaseStats_StartingSkill_AndPassive_ArePerCharacter" fullname="Shards.Tests.CharacterRosterPlayModeTests.BaseStats_StartingSkill_AndPassive_ArePerCharacter" methodname="BaseStats_StartingSkill_AndPassive_ArePerCharacter" classname="Shards.Tests.CharacterRosterPlayModeTests" runstate="Runnable" seed="1759554864" result="Passed" start-time="2026-12-18 07:03:23Z" end-time="2026-12-18 07:03:24Z" duration="1.358251" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="240000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards] Flow: MainMenu -> None
+]]></output>
+            </test-case>
+            <test-case id="2123" name="CloakWoman_Rig_CoversAllClipsAndMotions" fullname="Shards.Tests.CharacterRosterPlayModeTests.CloakWoman_Rig_CoversAllClipsAndMotions" methodname="CloakWoman_Rig_CoversAllClipsAndMotions" classname="Shards.Tests.CharacterRosterPlayModeTests" runstate="Runnable" seed="1503606249" result="Passed" start-time="2026-12-18 07:03:24Z" end-time="2026-12-18 07:03:26Z" duration="1.274147" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Shards] Flow: None -> MainMenu
+[Shards][Test] 披风女子绑定数据覆盖 28 个动作 / 27 个剪辑。
+[Shards] Flow: MainMenu -> None
+Saving results to: C:/Users/13952/AppData/LocalLow/Shards/Shards\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
