@@ -263,3 +263,12 @@ pwsh tools/unity.ps1 playmode -TestFilter SettingsTests
   - 普通断点/解锁/天赋写入仍是单次原子替换（`.lock` → `.tmp` → `File.Replace`），只得到完整旧状态或完整新状态。
   - 结算为先写 `pendingSettlement`（同时清 `checkpoint`）再入账；两步各自原子，打开时自动完成待处理结算，`settledRuns` 同局号去重。
 - 样本与测试：`Shards.Editor.Tests.MetaProgressTests` 覆盖 v1/v2 迁移、未来 schema 拒读、待处理结算恢复与幂等；`Shards.Tests.SaveRecoveryTests` 13 项覆盖六类存档异常（其中未来业务 schema 样本由 2 更新为 3，因为 schema 2 现为当前版本）。
+
+
+## 7. WP-05 复活次数可选字段
+
+- `CrossingCheckpoint` 自 WP-05 起带可选 `RevivesLeft` / `RevivesUsed`（两个 int，可缺省）。
+- 旧断点缺这两个字段按 0 读，不拒载；读取不改写原档，下一次保存写回当前值。
+- 负数视为无效断点：`CrossingCheckpoint.ValidateEnvelope` 抛 `InvalidOperationException`，`CrossingProgress.StructurallyValid` 判 `Invalid`。
+- 业务 `schema` 仍为 2、外层 `storageVersion` 仍为 2，不新增迁移分支；未改 `ProgressStore` 存储层。
+- 覆盖：`Shards.Core.Tests.Run.RunReviveTests`（旧断点 0 读、负值拒读、已扣次数恢复）；`Shards.Tests.SaveRecoveryTests` 13/13、`ProgressStoreTests` 30/30 保持通过。
