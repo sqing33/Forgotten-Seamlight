@@ -18,6 +18,12 @@ namespace Shards.Game.Views
 
         public TopDown2DConfig TopDown2D { get; set; } = new TopDown2DConfig();
 
+        public TopDown3DConfig TopDown3D { get; set; } = new TopDown3DConfig();
+
+        public SideScroll25DConfig SideScroll25D { get; set; } = new SideScroll25DConfig();
+
+        public SideScroll2DConfig SideScroll2D { get; set; } = new SideScroll2DConfig();
+
         public ViewTransitionConfig Transition { get; set; } = new ViewTransitionConfig();
     }
 
@@ -187,6 +193,69 @@ namespace Shards.Game.Views
         public float OrthographicSizeFor(float roomScale) => OrthographicSize;
 
         public float CameraHeightFor(float roomScale) => CameraHeight * ViewModeConfig.ScaleOrOne(roomScale);
+
+        public float FarClipFor(float roomScale) => FarClip * ViewModeConfig.ScaleOrOne(roomScale);
+    }
+
+    /// <summary>俯视 3D 的固定高位透视镜头参数。</summary>
+    public sealed class TopDown3DConfig
+    {
+        public float FieldOfView = 55f;
+
+        /// <summary>镜头俯角(度,正值向下看):固定角度,不随鼠标转动。</summary>
+        public float Pitch = 55f;
+
+        /// <summary>镜头离角色的距离(米)。与角色尺度绑定,不随房间水平放大,保证轮廓可读。</summary>
+        public float Distance = 22f;
+
+        /// <summary>镜头注视点离角色脚底的高度(米)。</summary>
+        public float FocusHeight = 1.1f;
+
+        public float NearClip = 0.3f;
+
+        /// <summary>远景裁剪面(米)；房间缩放时乘以同一比例。</summary>
+        public float FarClip = 300f;
+
+        public float FarClipFor(float roomScale) => FarClip * ViewModeConfig.ScaleOrOne(roomScale);
+    }
+
+    /// <summary>2.5D 横版的侧向透视镜头参数。</summary>
+    public sealed class SideScroll25DConfig
+    {
+        public float FieldOfView = 55f;
+
+        /// <summary>镜头离角色所在平面的距离(米)。与角色尺度绑定,不随房间水平放大。</summary>
+        public float Distance = 16f;
+
+        /// <summary>镜头注视点离脚底/地面的高度(米)。</summary>
+        public float FocusHeight = 1.1f;
+
+        public float NearClip = 0.1f;
+
+        /// <summary>远景裁剪面(米)；房间缩放时乘以同一比例。</summary>
+        public float FarClip = 300f;
+
+        public float FarClipFor(float roomScale) => FarClip * ViewModeConfig.ScaleOrOne(roomScale);
+    }
+
+    /// <summary>2D 横版的侧向正交镜头参数。</summary>
+    public sealed class SideScroll2DConfig
+    {
+        /// <summary>正交镜头的半高(米):与 2D 俯视一样保持固定,不随房间水平放大。</summary>
+        public float OrthographicSize = 6f;
+
+        /// <summary>镜头中心离地面的高度(米)。</summary>
+        public float CameraHeight = 3f;
+
+        /// <summary>镜头在活动平面前方的距离(米)。正交镜头下只影响裁剪与排序。</summary>
+        public float CameraDistance = 30f;
+
+        public float NearClip = 0.3f;
+
+        /// <summary>远景裁剪面(米)；房间缩放时乘以同一比例。</summary>
+        public float FarClip = 100f;
+
+        public float OrthographicSizeFor(float roomScale) => OrthographicSize;
 
         public float FarClipFor(float roomScale) => FarClip * ViewModeConfig.ScaleOrOne(roomScale);
     }

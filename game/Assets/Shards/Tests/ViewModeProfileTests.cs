@@ -11,14 +11,15 @@ using UnityEngine.TestTools;
 namespace Shards.Tests
 {
     /// <summary>
-    /// 任务 7.1:D6 的 <see cref="ViewModeProfile"/>(镜头装置、活动空间约束、瞄准解算三个部件)与切换接口;
-    /// 档位清单声明全部六个档位,只有三个带实现。对应 view-modes 规格"六个视角档位"。
+    /// 任务 7.1 + WP-06:D6 的 <see cref="ViewModeProfile"/>(镜头装置、活动空间约束、瞄准解算三个部件)与切换接口;
+    /// 六档全部带实现。对应 view-modes 规格"六个视角档位"与 W02"六档共用操作"。
     /// </summary>
     public sealed class ViewModeProfileTests : GameplayTestBase
     {
-        private static readonly ViewModeId[] PhaseOneModes =
+        private static readonly ViewModeId[] AllModes =
         {
-            ViewModeId.OverTheShoulder, ViewModeId.FirstPerson, ViewModeId.TopDown2D,
+            ViewModeId.FirstPerson, ViewModeId.OverTheShoulder, ViewModeId.TopDown3D,
+            ViewModeId.SideScroll25D, ViewModeId.SideScroll2D, ViewModeId.TopDown2D,
         };
 
         /// <summary>view-modes"六个视角档位"/场景"档位清单完整":存在且仅存在六个档位,各有确定的镜头类型、活动空间和瞄准方式。</summary>
@@ -44,49 +45,32 @@ namespace Shards.Tests
                 Assert.That(profile.Space, Is.EqualTo(space), $"{profile.Id} 的活动空间");
                 Assert.That(profile.Aim, Is.EqualTo(aim), $"{profile.Id} 的瞄准方式");
                 Assert.That(profile.NameKey, Is.Not.Empty);
+                Assert.That(profile.IsImplemented, Is.True, $"{profile.Id} 在 WP-06 后应该带完整实现。");
                 Assert.That(ViewModeCatalog.Get(profile.Id), Is.SameAs(profile));
             }
         }
 
-        /// <summary>
-        /// 任务 7.1 的验收 / view-modes 场景"第一阶段可用档位":遍历可用档位只得到越肩、第一人称、2D 俯视;
-        /// 其余三个只有声明,进不去,也不会动到当前档位。
-        /// </summary>
+        /// <summary>WP-06:六档都可用、都能进入,进入后当前档位就是目标档案。</summary>
         [UnityTest]
-        public IEnumerator ViewModes_AvailableInPhaseOne_AreOnlyOverTheShoulderFirstPersonAndTopDown2D()
+        public IEnumerator ViewModes_AllSixModesAreAvailableAndEnterable()
         {
-            Assert.That(ViewModeCatalog.Available.Select(profile => profile.Id), Is.EquivalentTo(PhaseOneModes));
+            Assert.That(ViewModeCatalog.Available.Select(profile => profile.Id), Is.EquivalentTo(AllModes));
 
             SpawnPlayer(Views);
             yield return WaitUntilGrounded();
 
-            var entered = new List<ViewModeId>();
             foreach (var profile in ViewModeCatalog.All)
             {
-                var before = Views.Current;
-                var spaceBefore = Bootstrap.Displacement.Space;
-                try
-                {
-                    Views.Enter(profile.Id, ArenaContext());
-                    entered.Add(profile.Id);
-                }
-                catch (NotSupportedException)
-                {
-                    Assert.That(profile.IsImplemented, Is.False);
-                    Assert.That(Views.Current, Is.SameAs(before), "进不去的档位不应该改变当前档位。");
-                    Assert.That(Bootstrap.Displacement.Space, Is.SameAs(spaceBefore));
-                    continue;
-                }
-
+                Views.Enter(profile.Id, ArenaContext());
                 yield return null;
                 Assert.That(Views.Current, Is.SameAs(profile));
                 Assert.That(Views.IsActive, Is.True);
             }
 
-            Assert.That(entered, Is.EquivalentTo(PhaseOneModes), "能进入的档位应该只有越肩、第一人称、2D 俯视。");
+            Views.Exit();
         }
 
-        /// <summary>D6:每个可用档位都由三个部件组成,切换档位就是换这三个部件。</summary>
+        /// <summary>D6 + WP-06:每个可用档位都由三个部件组成,切换档位就是换这三个部件。</summary>
         [UnityTest]
         public IEnumerator ViewModes_EnteringAMode_InstallsItsThreeParts()
         {
@@ -106,6 +90,40 @@ namespace Shards.Tests
             Assert.That(Bootstrap.MainCamera.orthographic, Is.False);
             Assert.That(Views.MoveBasis.IsValid, Is.True);
             Assert.That(Views.Aim.IsValid, Is.True);
+
+            Views.Enter(ViewModeId.TopDown3D, ArenaContext());
+            yield return WaitFrames(3);
+            Assert.That(Views.Rig, Is.InstanceOf<TopDown3DRig>());
+            Assert.That(Views.AimSolver, Is.InstanceOf<PointerOnGroundAimSolver>());
+            Assert.That(Bootstrap.Displacement.Space, Is.SameAs(FreeMovementSpace.Instance), "俯视 3D 保留完整三维活动空间。");
+            Assert.That(Bootstrap.Displacement.AllowsVerticalMotion, Is.True);
+            Assert.That(Bootstrap.MainCamera.orthographic, Is.False);
+            Assert.That(Views.MoveBasis.IsValid, Is.True);
+            Assert.That(Views.Aim.IsValid, Is.True);
+            Assert.That(Views.PointerMode, Is.EqualTo(AimPointerMode.FreePointer));
+
+            Views.Enter(ViewModeId.SideScroll25D, ArenaContext());
+            yield return WaitFrames(3);
+            Assert.That(Views.Rig, Is.InstanceOf<SideScroll25DRig>());
+            Assert.That(Views.AimSolver, Is.InstanceOf<PointerOnScreenAimSolver>());
+            Assert.That(Bootstrap.Displacement.Space, Is.InstanceOf<DepthBandMovementSpace>());
+            Assert.That(Views.MovementSpace, Is.SameAs(Bootstrap.Displacement.Space));
+            Assert.That(Bootstrap.Displacement.AllowsVerticalMotion, Is.True);
+            Assert.That(Bootstrap.MainCamera.orthographic, Is.False);
+            Assert.That(Views.MoveBasis.IsValid, Is.True);
+            Assert.That(Views.Aim.IsValid, Is.True);
+            Assert.That(Views.PointerMode, Is.EqualTo(AimPointerMode.FreePointer));
+
+            Views.Enter(ViewModeId.SideScroll2D, ArenaContext());
+            yield return WaitFrames(3);
+            Assert.That(Views.Rig, Is.InstanceOf<SideScroll2DRig>());
+            Assert.That(Views.AimSolver, Is.InstanceOf<PointerOnScreenAimSolver>());
+            Assert.That(Bootstrap.Displacement.Space, Is.InstanceOf<VerticalPlaneMovementSpace>());
+            Assert.That(Bootstrap.Displacement.AllowsVerticalMotion, Is.True, "2D 横版能跳。");
+            Assert.That(Bootstrap.MainCamera.orthographic, Is.True);
+            Assert.That(Views.MoveBasis.IsValid, Is.True);
+            Assert.That(Views.Aim.IsValid, Is.True);
+            Assert.That(Views.PointerMode, Is.EqualTo(AimPointerMode.FreePointer));
 
             Views.Enter(ViewModeId.TopDown2D, ArenaContext());
             yield return WaitFrames(3);
@@ -129,8 +147,38 @@ namespace Shards.Tests
 
             Assert.That(changes.Select(profile => profile?.Id), Is.EqualTo(new ViewModeId?[]
             {
-                ViewModeId.OverTheShoulder, ViewModeId.TopDown2D, ViewModeId.FirstPerson, null,
+                ViewModeId.OverTheShoulder, ViewModeId.TopDown3D, ViewModeId.SideScroll25D,
+                ViewModeId.SideScroll2D, ViewModeId.TopDown2D, ViewModeId.FirstPerson, null,
             }));
+        }
+
+        /// <summary>
+        /// 空档案(三个部件全空、只有声明)进不去:抛 <see cref="NotSupportedException"/>,当前档位、镜头装置与活动空间都不变。
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ViewMode_EnteringAnUnimplementedProfile_LeavesCurrentModeAndSpaceUnchanged()
+        {
+            SpawnPlayer(Views);
+            yield return WaitUntilGrounded();
+
+            Views.Enter(ViewModeId.TopDown2D, ArenaContext());
+            yield return WaitFrames(3);
+            var before = Views.Current;
+            var rig = Views.Rig;
+            var space = Bootstrap.Displacement.Space;
+            Assert.That(before.Id, Is.EqualTo(ViewModeId.TopDown2D));
+            Assert.That(space, Is.InstanceOf<PlanarMovementSpace>());
+
+            var unimplemented = new ViewModeProfile(
+                ViewModeId.SideScroll25D, "viewmode.test_unimplemented",
+                CameraKind.SidePerspective, MovementSpaceKind.DepthBand, AimKind.PointerOnScreen);
+            Assert.That(unimplemented.IsImplemented, Is.False);
+            Assert.Throws<NotSupportedException>(() => Views.Enter(unimplemented, ArenaContext()));
+
+            Assert.That(Views.Current, Is.SameAs(before), "进不去的档案不应该改变当前档位。");
+            Assert.That(Views.Rig, Is.SameAs(rig), "进不去的档案不应该换掉镜头装置。");
+            Assert.That(Bootstrap.Displacement.Space, Is.SameAs(space), "进不去的档案不应该改变活动空间。");
+            Assert.That(Bootstrap.MainCamera.orthographic, Is.True, "投影方式保持 2D 俯视的正交镜头。");
         }
 
         /// <summary>
@@ -171,7 +219,7 @@ namespace Shards.Tests
             Assert.That(Player.Position.y, Is.EqualTo(height).Within(1e-4f));
         }
 
-        /// <summary>三个部件必须成套:只给一部分是配置错误。</summary>
+        /// <summary>三个部件必须成套:只给一部分是配置错误。全为空表示只有声明,不能创建部件。</summary>
         [Test]
         public void ViewModeProfile_RequiresAllThreePartsOrNone()
         {
@@ -180,7 +228,9 @@ namespace Shards.Tests
                 CameraKind.FixedHighAngle, MovementSpaceKind.Full3D, AimKind.PointerOnGround,
                 () => new FirstPersonRig()));
 
-            var declared = ViewModeCatalog.Get(ViewModeId.SideScroll2D);
+            var declared = new ViewModeProfile(
+                ViewModeId.SideScroll2D, "viewmode.test_unimplemented",
+                CameraKind.SideOrthographic, MovementSpaceKind.VerticalPlane, AimKind.PointerOnScreen);
             Assert.That(declared.IsImplemented, Is.False);
             Assert.Throws<NotSupportedException>(() => declared.CreateCameraRig());
             Assert.Throws<NotSupportedException>(() => declared.CreateAimSolver());

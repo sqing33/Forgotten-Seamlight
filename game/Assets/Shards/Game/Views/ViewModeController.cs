@@ -220,7 +220,8 @@ namespace Shards.Game.Views
                 fallback,
                 subject.Root,
                 _config.Aim,
-                _context.RoomScale));
+                _context.RoomScale,
+                _context.FloorHeight));
         }
 
         private bool SubjectAlive()
