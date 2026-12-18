@@ -26,7 +26,8 @@ namespace Shards.Game.Enemies
             Vector3 basePosition,
             Vector3 planarDirection,
             float aimHeight,
-            float duration)
+            float duration,
+            Vector3? groundTarget = null)
         {
             var shape = attack.Timeline.Shape;
             var direction = new Vector3(planarDirection.x, 0f, planarDirection.z);
@@ -46,6 +47,18 @@ namespace Shards.Game.Enemies
                 Source = source,
                 Position = basePosition,
             };
+
+            if (attack.Aim == EnemyAttackAim.Ground && groundTarget.HasValue)
+            {
+                // 抛射范围攻击:预警落在起手时玩家所在地面点,不是跟着敌人走。
+                var point = groundTarget.Value;
+                point.y = basePosition.y;
+                request.Shape = EnemyWarningShape.Circle;
+                request.Position = point;
+                request.Radius = shape.Radius;
+                request.MarkerPosition = basePosition + Vector3.up * (aimHeight + 0.55f);
+                return request;
+            }
 
             switch (shape.Kind)
             {

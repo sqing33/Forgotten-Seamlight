@@ -70,6 +70,7 @@ namespace Shards.Game.Enemies
         private BossVisual _bossVisual;
         private Vector3 _attackPlanarDirection;
         private Vector3 _attackAimDirection;
+        private Vector3 _groundTarget;
         private float _gapRemaining;
         private float _flashUntil;
         private float _deathTimer;
@@ -357,6 +358,14 @@ namespace Shards.Game.Enemies
                 aimDirection = planar;
             }
 
+            Vector3? groundTarget = null;
+            if (attack.Aim == EnemyAttackAim.Ground)
+            {
+                // 抛射范围攻击落在起手时玩家所在的地面点,玩家走开就能躲开。
+                var foot = player.Position;
+                groundTarget = new Vector3(foot.x, Position.y, foot.z);
+            }
+
             // 越肩与第一人称下,画面外的近战敌人用更小的令牌池。
             var offscreenMelee = EnemyAttackGeometry.DeliveryOf(attack) != EnemyWarningDelivery.Ranged
                                  && _context.Warnings.IsOffscreen(Actor.Center);
@@ -369,8 +378,8 @@ namespace Shards.Game.Enemies
             transform.rotation = Quaternion.LookRotation(planar, Vector3.up);
 
             // 起手时长抬到系统的预警下限;预警显示的时长与实际起手是同一个值。
-            var windup = Mathf.Max(attack.Timeline.Windup * (Phase?.WindupScale ?? 1f), _context.Warnings.MinimumDuration);
-            var request = EnemyAttackGeometry.BuildWarning(attack, Actor, Position, planar, _context.Config.AimHeight, windup);
+            var windup = Mathf.Max(attack.Timeline.Windup * (Phase?.WindupScale ?? 1f) * SwiftWindupScale, _context.Warnings.MinimumDuration);
+            var request = EnemyAttackGeometry.BuildWarning(attack, Actor, Position, planar, _context.Config.AimHeight, windup, groundTarget);
             if (IsBoss) request.MarkerPosition = Position + Vector3.up * 4.15f;
             var timeline = EnemyAttackGeometry.WithWindup(attack.Timeline, windup);
             if (_ink != null) PrepareInk(attack, timeline, aimDirection, ref request);
@@ -390,6 +399,7 @@ namespace Shards.Game.Enemies
             if (IsBoss) _nextAttack = (Phase.Attacks.IndexOf(attack.Id) + 1) % Phase.Attacks.Count;
             _attackPlanarDirection = planar;
             _attackAimDirection = aimDirection;
+            if (groundTarget.HasValue) _groundTarget = groundTarget.Value;
             _fired = false;
             _activeEntered = false;
             State = EnemyState.Windup;
@@ -408,7 +418,7 @@ namespace Shards.Game.Enemies
             }
 
             _context.Tokens.Release(this);
-            _gapRemaining = attack != null ? Mathf.Max(0f, attack.Gap * (Phase?.GapScale ?? 1f)) : 0f;
+            _gapRemaining = attack != null ? Mathf.Max(0f, attack.Gap * (Phase?.GapScale ?? 1f) * SwiftGapScale) : 0f;
             State = EnemyState.Gap;
             if (attack != null)
             {
@@ -443,7 +453,9 @@ namespace Shards.Game.Enemies
         private void QueryMeleeHits(HitShapeDef swept = null, Vector3? from = null)
         {
             var shape = swept ?? (_ink != null ? _attack.Def.Shape : _currentAttack.Timeline.Shape);
-            var pose = new AttackPose(from ?? Position, AimOrigin, _attackAimDirection, _attackPlanarDirection);
+            var pose = _currentAttack.Aim == EnemyAttackAim.Ground
+                ? new AttackPose(_groundTarget, _groundTarget + Vector3.up * 0.1f, Vector3.forward, Vector3.forward)
+                : new AttackPose(from ?? Position, AimOrigin, _attackAimDirection, _attackPlanarDirection);
             _context.World.HitQuery.Collect(shape, pose, Actor, _candidates);
             for (var i = 0; i < _candidates.Count; i++)
             {

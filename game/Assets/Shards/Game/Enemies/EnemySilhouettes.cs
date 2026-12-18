@@ -75,6 +75,11 @@ namespace Shards.Game.Enemies
                 case "enemy.shooter":
                     return BuildShooter(parent);
 
+                case "enemy.shield_guard": return BuildShieldGuard(parent);
+                case "enemy.bomber": return BuildBomber(parent);
+                case "enemy.supporter": return BuildSupporter(parent);
+                case "enemy.flyer": return BuildFlyer(parent);
+
                 default:
                     return BuildGeneric(parent, def);
             }
@@ -124,6 +129,57 @@ namespace Shards.Game.Enemies
                 new Vector3(0.42f, 0.72f, 0.30f), ShooterDark, solid: false);
 
             return new EnemySilhouette(body.GetComponent<Collider>(), body.GetComponent<Renderer>(), ShooterBody, new Vector3(0f, height * 0.5f, 0f));
+        }
+
+        /// <summary>盾卫:厚实的身板、举在身前的盾牌与背后的晶核弱点。</summary>
+        private static EnemySilhouette BuildShieldGuard(Transform parent)
+        {
+            const float height = 1.9f;
+            var body = Part(PrimitiveType.Capsule, "Body", parent, new Vector3(0f, height * 0.5f, 0f),
+                new Vector3(0.96f, height * 0.5f, 0.96f), GenericBody, solid: true);
+            Styled(parent, PrimitiveType.Cube, "Shield", new Vector3(0f, 1.05f, 0.66f),
+                new Vector3(0.98f, 1.18f, 0.14f), StyleSlot.EnemyAccent);
+            Styled(parent, PrimitiveType.Cube, "Helmet", new Vector3(0f, height + 0.02f, 0.04f),
+                new Vector3(0.5f, 0.3f, 0.5f), StyleSlot.EnemyBody);
+            Styled(parent, PrimitiveType.Cube, "Back weak point", new Vector3(0f, 1.3f, -0.64f),
+                new Vector3(0.5f, 0.5f, 0.24f), StyleSlot.EnemyAccent).transform.localRotation = Quaternion.Euler(40f, 0f, 45f);
+            return new EnemySilhouette(body.GetComponent<Collider>(), body.GetComponent<Renderer>(), GenericBody, new Vector3(0f, height * 0.5f, 0f));
+        }
+
+        /// <summary>投弹手:鼓起的圆身、背囊与举起的投弹臂。</summary>
+        private static EnemySilhouette BuildBomber(Transform parent)
+        {
+            var body = Body(parent, PrimitiveType.Sphere, new Vector3(0f, 0.8f, 0f), new Vector3(1.1f, 1.1f, 1.1f));
+            Styled(parent, PrimitiveType.Cube, "Satchel", new Vector3(0f, 1.2f, -0.5f),
+                new Vector3(0.62f, 0.62f, 0.42f), StyleSlot.EnemyAccent);
+            Styled(parent, PrimitiveType.Cube, "Lob arm", new Vector3(0.52f, 1.28f, 0.22f),
+                new Vector3(0.2f, 0.2f, 0.8f), StyleSlot.EnemyBody).transform.localRotation = Quaternion.Euler(-30f, 0f, 0f);
+            return body;
+        }
+
+        /// <summary>支援者:细高的身形、头顶的光环与手持的杖。</summary>
+        private static EnemySilhouette BuildSupporter(Transform parent)
+        {
+            const float height = 1.8f;
+            var body = Part(PrimitiveType.Capsule, "Body", parent, new Vector3(0f, height * 0.5f, 0f),
+                new Vector3(0.62f, height * 0.5f, 0.62f), GenericBody, solid: true);
+            Styled(parent, PrimitiveType.Cube, "Halo", new Vector3(0f, height + 0.26f, 0f),
+                new Vector3(0.72f, 0.1f, 0.72f), StyleSlot.EnemyAccent);
+            Styled(parent, PrimitiveType.Cube, "Staff", new Vector3(0.32f, 0.95f, 0.18f),
+                new Vector3(0.1f, 1.5f, 0.1f), StyleSlot.EnemyAccent);
+            return new EnemySilhouette(body.GetComponent<Collider>(), body.GetComponent<Renderer>(), GenericBody, new Vector3(0f, height * 0.5f, 0f));
+        }
+
+        /// <summary>飞行者:悬在空中的小身体与两片展开的翼。</summary>
+        private static EnemySilhouette BuildFlyer(Transform parent)
+        {
+            var body = Body(parent, PrimitiveType.Sphere, new Vector3(0f, 1.1f, 0f), new Vector3(0.84f, 0.84f, 0.84f));
+            for (var side = -1; side <= 1; side += 2)
+                Styled(parent, PrimitiveType.Cube, side < 0 ? "Wing L" : "Wing R", new Vector3(0.62f * side, 1.16f, 0f),
+                    new Vector3(0.86f, 0.08f, 0.42f), StyleSlot.EnemyAccent).transform.localRotation = Quaternion.Euler(0f, 0f, 18f * side);
+            Styled(parent, PrimitiveType.Cube, "Beak", new Vector3(0f, 1.1f, 0.42f),
+                new Vector3(0.14f, 0.12f, 0.26f), StyleSlot.EnemyAccent);
+            return body;
         }
 
         private static EnemySilhouette BuildGeneric(Transform parent, EnemyDef def)

@@ -78,7 +78,7 @@ namespace Shards.Tests
             {
                 Attacker = Combat.Player.Unit, Target = actor.Unit, BaseDamage = actor.Unit.MaxHealth * 3f,
                 Kind = AttackKind.Melee, AttackId = Combat.Context.NextAttackId(),
-            }, actor.Center, -actor.Actor.Facing);
+            }, actor.Center, actor.Actor.Facing);
             Assert.That(actor.IsDead, Is.True);
         }
 

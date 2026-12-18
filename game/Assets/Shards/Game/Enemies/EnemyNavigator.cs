@@ -19,21 +19,26 @@ namespace Shards.Game.Enemies
         private readonly DisplacementEntry _entry;
         private readonly float _speed;
         private readonly int _agentTypeId;
+        private readonly bool _flying;
         private NavMeshAgent _agent;
         private Vector3 _destination;
         private bool _hasDestination;
 
-        public EnemyNavigator(Transform root, DisplacementEntry entry, float speed, int agentTypeId = 0)
+        public EnemyNavigator(Transform root, DisplacementEntry entry, float speed, int agentTypeId = 0, bool flying = false)
         {
             _root = root != null ? root : throw new System.ArgumentNullException(nameof(root));
             _entry = entry ?? throw new System.ArgumentNullException(nameof(entry));
             _speed = Mathf.Max(0.01f, speed);
             _agentTypeId = agentTypeId;
+            _flying = flying;
             TryCreateAgent();
         }
 
         /// <summary>移动速度(米/秒),来自敌人的数据。</summary>
         public float Speed => _speed;
+
+        /// <summary>速度倍率(迅捷词缀);1 表示按数据速度。</summary>
+        public float SpeedScale { get; set; } = 1f;
 
         /// <summary>是否真的挂在导航网格上(没有烘焙导航网格时为假)。</summary>
         public bool UsesNavMesh => _agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh;
@@ -60,6 +65,7 @@ namespace Shards.Game.Enemies
             Vector3 desired;
             if (UsesNavMesh)
             {
+                _agent.speed = _speed * SpeedScale;
                 if (!_hasDestination || Vector3.Distance(_destination, target) > 0.2f)
                 {
                     _destination = target;
@@ -72,7 +78,7 @@ namespace Shards.Game.Enemies
             {
                 var toTarget = target - _root.position;
                 toTarget.y = 0f;
-                desired = toTarget.sqrMagnitude > 1e-4f ? toTarget.normalized * _speed : Vector3.zero;
+                desired = toTarget.sqrMagnitude > 1e-4f ? toTarget.normalized * (_speed * SpeedScale) : Vector3.zero;
             }
 
             Step(desired, deltaTime);
@@ -82,7 +88,7 @@ namespace Shards.Game.Enemies
         public void MoveInDirection(Vector3 direction, float deltaTime)
         {
             var planar = new Vector3(direction.x, 0f, direction.z);
-            var desired = planar.sqrMagnitude > 1e-6f ? planar.normalized * _speed : Vector3.zero;
+            var desired = planar.sqrMagnitude > 1e-6f ? planar.normalized * (_speed * SpeedScale) : Vector3.zero;
             Step(desired, deltaTime);
         }
 
@@ -143,6 +149,8 @@ namespace Shards.Game.Enemies
 
         private void TryCreateAgent()
         {
+            // 飞行者不挂导航代理:它不受地面连通性限制,可以越过地面障碍走直线。
+            if (_flying) return;
             var filter = new NavMeshQueryFilter { agentTypeID = _agentTypeId, areaMask = NavMesh.AllAreas };
             if (!NavMesh.SamplePosition(_root.position, out _, 1.5f, filter))
             {

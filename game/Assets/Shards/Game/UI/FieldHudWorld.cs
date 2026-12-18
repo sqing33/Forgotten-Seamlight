@@ -164,6 +164,10 @@ namespace Shards.Game.UI
                     {
                         ShieldAffix.BehaviorId => FieldSymbol.Shield,
                         SplitAffix.BehaviorId => FieldSymbol.Split,
+                        SwiftAffix.BehaviorId => FieldSymbol.Swift,
+                        LeechAffix.BehaviorId => FieldSymbol.Leech,
+                        ElementalAffix.BehaviorId => FieldSymbol.Elemental,
+                        SummonAffix.BehaviorId => FieldSymbol.Summon,
                         _ => FieldSymbol.Blast,
                     });
                     _ui.Text.Set(Caption(badge, UiTheme.TextClass, UiTheme.TextSmallClass), def.NameKey);
