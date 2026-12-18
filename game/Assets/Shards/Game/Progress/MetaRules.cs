@@ -61,6 +61,10 @@ namespace Shards.Game.Progress
             { "unlock.relic.frost_shield", 50 },
             { "unlock.boon.skill_cooldown", 40 },
             { "unlock.skill.ward", 50 },
+            { "unlock.skill.flame_wave", 40 },
+            { "unlock.skill.frost_nova", 50 },
+            { "unlock.skill.arcane_orb", 60 },
+            { "unlock.skill.thunderbolt", 70 },
             { "unlock.character.cloak-woman", 80 },
             { UkiyoUnlockId, 0 },
         };

@@ -34,5 +34,104 @@
     "cooldown": 5,
     "behavior": "skill.dash",
     "values": { "distance": 4 }
+  },
+  {
+    "id": "skill.flame_wave",
+    "nameKey": "skill.flame_wave.name",
+    "descKey": "skill.flame_wave.desc",
+    "rarity": "rare",
+    "cooldown": 9,
+    "behavior": "skill.flame_wave",
+    "values": { "radius": 3.2, "damage": 24, "burnStacks": 1 }
+  },
+  {
+    "id": "skill.frost_nova",
+    "nameKey": "skill.frost_nova.name",
+    "descKey": "skill.frost_nova.desc",
+    "rarity": "rare",
+    "cooldown": 11,
+    "behavior": "skill.frost_nova",
+    "values": { "radius": 4.2, "damage": 12, "freezeStacks": 2, "stagger": 30 }
+  },
+  {
+    "id": "skill.thunderbolt",
+    "nameKey": "skill.thunderbolt.name",
+    "descKey": "skill.thunderbolt.desc",
+    "rarity": "epic",
+    "cooldown": 14,
+    "behavior": "skill.thunderbolt",
+    "values": { "radius": 2.6, "damage": 32, "shockStacks": 2 }
+  },
+  {
+    "id": "skill.venom_cloud",
+    "nameKey": "skill.venom_cloud.name",
+    "descKey": "skill.venom_cloud.desc",
+    "rarity": "common",
+    "cooldown": 7,
+    "behavior": "skill.venom_cloud",
+    "values": { "radius": 3.2, "damage": 4, "poisonStacks": 3 }
+  },
+  {
+    "id": "skill.arcane_orb",
+    "nameKey": "skill.arcane_orb.name",
+    "descKey": "skill.arcane_orb.desc",
+    "rarity": "rare",
+    "cooldown": 6,
+    "behavior": "skill.arcane_orb",
+    "values": { "damage": 26, "range": 16, "speed": 16, "radius": 0.5, "homingTurnRate": 240, "pierce": 1 }
+  },
+  {
+    "id": "skill.blade_fan",
+    "nameKey": "skill.blade_fan.name",
+    "descKey": "skill.blade_fan.desc",
+    "rarity": "rare",
+    "cooldown": 10,
+    "behavior": "skill.blade_fan",
+    "values": { "count": 5, "damage": 12, "fanAngle": 60, "speed": 24, "range": 10, "radius": 0.4 }
+  },
+  {
+    "id": "skill.blink_step",
+    "nameKey": "skill.blink_step.name",
+    "descKey": "skill.blink_step.desc",
+    "rarity": "common",
+    "cooldown": 6,
+    "behavior": "skill.blink_step",
+    "values": { "distance": 5, "nextAttackMultiplier": 1.6, "nextAttackDuration": 2 }
+  },
+  {
+    "id": "skill.power_charge",
+    "nameKey": "skill.power_charge.name",
+    "descKey": "skill.power_charge.desc",
+    "rarity": "common",
+    "cooldown": 12,
+    "behavior": "skill.power_charge",
+    "values": { "nextAttackMultiplier": 2.0, "nextAttackDuration": 4 }
+  },
+  {
+    "id": "skill.mend",
+    "nameKey": "skill.mend.name",
+    "descKey": "skill.mend.desc",
+    "rarity": "common",
+    "cooldown": 16,
+    "behavior": "skill.mend",
+    "values": { "heal": 22 }
+  },
+  {
+    "id": "skill.weapon_surge",
+    "nameKey": "skill.weapon_surge.name",
+    "descKey": "skill.weapon_surge.desc",
+    "rarity": "rare",
+    "cooldown": 12,
+    "behavior": "skill.weapon_surge",
+    "values": {}
+  },
+  {
+    "id": "skill.earthshaker",
+    "nameKey": "skill.earthshaker.name",
+    "descKey": "skill.earthshaker.desc",
+    "rarity": "epic",
+    "cooldown": 15,
+    "behavior": "skill.earthshaker",
+    "values": { "radius": 4.5, "damage": 28, "stagger": 80, "knockback": 5 }
   }
 ]

@@ -91,9 +91,9 @@ namespace Shards.Core.Tests.Run
         /// <summary>
         /// 直接向编排器要"离开第 step 个位置时"的门,战力由调用方给定(不必真的攒出那么多物品)。
         /// </summary>
-        private static List<RoomPlan> PlanAt(ulong seed, int step, float power, Action<DoorContext> edit)
+        private static List<RoomPlan> PlanAt(ulong seed, int step, float power, Action<DoorContext> edit, ContentDatabase content = null)
         {
-            RunSim sim = RunSim.Start(seed);
+            RunSim sim = content == null ? RunSim.Start(seed) : RunSim.Start(content, seed, seed ^ 0x5EEDUL);
             while (sim.Run.CurrentRoom.Step < step)
             {
                 sim.Step(DoorPolicy.First);
@@ -111,7 +111,7 @@ namespace Shards.Core.Tests.Run
                 edit(context);
             }
 
-            return RunPlanner.PlanDoors(Db(), sim.Run.Random, sim.Build, context);
+            return RunPlanner.PlanDoors(content ?? Db(), sim.Run.Random, sim.Build, context);
         }
 
         private static int countDistinctModes(List<RoomCategory> categories)
@@ -863,7 +863,7 @@ namespace Shards.Core.Tests.Run
                 PendingReward = RewardCategory.Skill, PendingPicks = 2 };
             Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
             Assert.IsTrue(harness.Acquire("skill.shockwave").Succeeded);
-            Assert.AreEqual(3, RewardGenerator.CountEligible(harness.Build, RewardCategory.Skill));
+            Assert.AreEqual(14, RewardGenerator.CountEligible(harness.Build, RewardCategory.Skill));
             Assert.IsTrue(RunPlanner.IsOfferable(Db(), harness.Build, context, RewardCategory.Skill));
 
             // 遗物全部带上之后,遗物也不再出现在门上。
@@ -1320,8 +1320,16 @@ namespace Shards.Core.Tests.Run
         [Test]
         public void 高难技能门待领后只剩三个候选时兑现多取()
         {
+            // 主动技能池扩到 15 件后，原「4 件技能池待领 1 个后只剩 3 个候选」的前提不再成立；
+            // 这里把技能表裁回扩池前的 4 件来复现这个边界（只改本类别的夹具，语义不变）。
+            ContentLoadResult trimmed = LoadWithTable("skills.json", skills =>
+            {
+                while (skills.Count > 4) skills.RemoveAt(skills.Count - 1);
+            });
+            Assert.IsTrue(trimmed.Ok, RunFixtures.Describe(trimmed));
+
             float power = Expected(2) * 2f;
-            List<RoomPlan> doors = PlanAt(3UL, 1, power, null);
+            List<RoomPlan> doors = PlanAt(3UL, 1, power, null, trimmed.Database);
             Assert.AreEqual(RewardCategory.Skill, doors[2].Reward);
             Assert.AreEqual(RoomFunction.Hard, doors[2].Function);
             Assert.AreNotEqual(HardRewardBonus.None, doors[2].Bonus);
@@ -1330,7 +1338,7 @@ namespace Shards.Core.Tests.Run
             {
                 c.PendingReward = RewardCategory.Skill;
                 c.PendingPicks = 1;
-            });
+            }, trimmed.Database);
             Assert.AreEqual(RewardCategory.Skill, pending[2].Reward);
             Assert.AreEqual(RoomFunction.Hard, pending[2].Function);
             Assert.AreEqual(HardRewardBonus.ExtraPick, pending[2].Bonus);
