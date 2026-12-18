@@ -579,6 +579,7 @@ namespace Shards.Game.Save
             if (checkpoint.IsCrossing == checkpoint.IsFullJourney || string.IsNullOrWhiteSpace(checkpoint.RunId)) return false;
             int maxRooms = checkpoint.IsCrossing ? 18 : CrossingCheckpoint.MaxFullJourneyRooms;
             if (checkpoint.RoomIndex < 0 || checkpoint.RoomIndex >= maxRooms || checkpoint.Phase == RunPhase.Ended) return false;
+            if (checkpoint.RevivesLeft < 0 || checkpoint.RevivesUsed < 0) return false;
             if (checkpoint.History == null || checkpoint.History.Count == 0 || checkpoint.History.Count > maxRooms) return false;
             if (checkpoint.History[checkpoint.History.Count - 1].RoomIndex != checkpoint.RoomIndex) return false;
             if (checkpoint.Doors == null || checkpoint.DoorHistory == null || checkpoint.Build == null) return false;

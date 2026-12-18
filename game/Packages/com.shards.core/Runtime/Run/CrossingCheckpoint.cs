@@ -42,6 +42,9 @@ namespace Shards.Core.Run
         // 以下两项为可选扩展：旧断点缺少时保持默认，不拒载。
         [JsonProperty] public string StoryState { get; private set; }
         [JsonProperty] public TradeLedger Trade { get; private set; }
+        // WP-05 可选扩展：旧断点缺少时按 0 读取，不拒载。
+        [JsonProperty] public int RevivesLeft { get; private set; }
+        [JsonProperty] public int RevivesUsed { get; private set; }
 
         public static CrossingCheckpoint Capture(RunState run, string runId, string storyState = null, TradeLedger trade = null)
         {
@@ -77,12 +80,14 @@ namespace Shards.Core.Run
                 CombatRandom = run.Random.Combat.State,
                 StoryState = storyState,
                 Trade = trade,
+                RevivesLeft = run.RevivesLeft,
+                RevivesUsed = run.RevivesUsed,
             };
             return checkpoint;
         }
 
-        /// <summary>保持房间、构筑与奖励快照不变，只刷新随断点一起保存的叙事字符串。</summary>
-        public CrossingCheckpoint WithStoryState(string storyState, TradeLedger trade = null)
+        /// <summary>保持房间、构筑与奖励快照不变，只刷新随断点一起保存的叙事字符串与已扣复活次数。</summary>
+        public CrossingCheckpoint WithStoryState(string storyState, TradeLedger trade = null, int? revivesLeft = null, int? revivesUsed = null)
         {
             return new CrossingCheckpoint
             {
@@ -108,6 +113,8 @@ namespace Shards.Core.Run
                 CombatRandom = CombatRandom,
                 StoryState = storyState,
                 Trade = trade ?? Trade,
+                RevivesLeft = revivesLeft ?? RevivesLeft,
+                RevivesUsed = revivesUsed ?? RevivesUsed,
             };
         }
 
@@ -128,7 +135,8 @@ namespace Shards.Core.Run
             if (RoomIndex != history[history.Count - 1].RoomIndex)
                 throw new InvalidOperationException("快照的当前房间索引与历史不一致。");
             run.RestoreCheckpointState(history, doorHistory, doors, reward, Phase, Outcome, RoomsCleared,
-                ElapsedSeconds, Kills, EliteDoorOffered, RestPointUsed, Build.EnemiesAlive, CombatRandom);
+                ElapsedSeconds, Kills, EliteDoorOffered, RestPointUsed, Build.EnemiesAlive, CombatRandom,
+                RevivesLeft, RevivesUsed);
 
             if (Reward != null && Reward.PendingCandidateIndex >= 0)
             {
@@ -147,6 +155,7 @@ namespace Shards.Core.Run
             if (freshBuild == null) throw new ArgumentNullException(nameof(freshBuild));
             if (IsCrossing == IsFullJourney) throw new InvalidOperationException("快照必须且只能是两层样局或五层完整旅程。");
             if (Phase == RunPhase.Ended) throw new InvalidOperationException("已结束的局没有可恢复的战斗断点。");
+            if (RevivesLeft < 0 || RevivesUsed < 0) throw new InvalidOperationException("快照的复活次数无效。");
             if (string.IsNullOrEmpty(RunId)) throw new InvalidOperationException("快照缺少局号。");
             if (Doors == null || DoorHistory == null) throw new InvalidOperationException("快照路线不完整。");
             if (Build == null) throw new InvalidOperationException("快照缺少构筑。");

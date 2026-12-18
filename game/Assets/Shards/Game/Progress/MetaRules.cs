@@ -83,6 +83,8 @@ namespace Shards.Game.Progress
                 MaxLevel = 1, Costs = new[] { 35 }, Effect = TalentEffect.StartingRerolls, PerLevel = 1 },
             new TalentDef { Id = "talent.purse", NameKey = "meta.talent.purse.name", DescKey = "meta.talent.purse.desc",
                 MaxLevel = 2, Costs = new[] { 15, 25 }, Effect = TalentEffect.StartingCoins, PerLevel = 8 },
+            new TalentDef { Id = "talent.revive", NameKey = "meta.talent.revive.name", DescKey = "meta.talent.revive.desc",
+                MaxLevel = 1, Costs = new[] { 40 }, Effect = TalentEffect.Revive, PerLevel = 1 },
         };
 
         public static TalentDef FindTalent(string id)
@@ -286,6 +288,7 @@ namespace Shards.Game.Progress
                     case TalentEffect.DamageTakenReduction: effects.DamageTakenReductionPercent += amount; break;
                     case TalentEffect.StartingRerolls: effects.StartingRerolls += amount; break;
                     case TalentEffect.StartingCoins: effects.StartingCoins += amount; break;
+                    case TalentEffect.Revive: effects.ReviveCharges += amount; break;
                 }
             }
 
