@@ -459,7 +459,7 @@ namespace Shards.Tests
                 enemy.Unit.HurtProtectionDuration = 0f;
                 var actor = CombatWorld.ActorOf(enemy.Unit);
                 var point = actor != null ? actor.Center : Vector3.zero;
-                var direction = actor != null ? -actor.Facing : Vector3.forward;
+                var direction = actor != null ? actor.Facing : Vector3.forward;
                 Bootstrap.Combat.ResolveHit(new HitRequest
                 {
                     Attacker = Bootstrap.Combat.Player.Unit,

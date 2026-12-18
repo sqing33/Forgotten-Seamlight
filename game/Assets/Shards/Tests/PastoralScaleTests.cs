@@ -269,7 +269,7 @@ namespace Shards.Tests
         {
             var actor = CombatWorld.ActorOf(target);
             var point = actor != null ? actor.Center : Vector3.zero;
-            var direction = actor != null ? -actor.Facing : Vector3.forward;
+            var direction = actor != null ? actor.Facing : Vector3.forward;
             return Bootstrap.Combat.ResolveHit(new HitRequest
             {
                 Attacker = Bootstrap.Combat.Player.Unit,

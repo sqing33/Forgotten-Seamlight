@@ -33,6 +33,13 @@ namespace Shards.Game.Boot
             var two = _options.Mode == "two" && Step == 2;
             var awaitingDeath = _options.Mode == "death" || (_options.Mode == "crossing-death" && _run.CurrentRoom.Layer >= 2);
             LookAt(enemy.Center);
+            var guard = enemy.Def.Guard;
+            if (guard != null && enemy.Actor != null && guard.Covers(enemy.Actor.AngleFromFacing(enemy.Center - Player.AimOrigin)))
+            {
+                // 盾卫的正面格挡：绕到背后再打。
+                WalkTo(enemy.Position - enemy.Actor.Facing * 3.2f);
+                return;
+            }
             if (awaitingDeath || (two && !_hurt))
             {
                 // 先接近到敌人自己的攻击范围,站定等待真实攻击命中。远程敌人有最小射程。
