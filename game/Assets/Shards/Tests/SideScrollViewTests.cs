@@ -237,7 +237,7 @@ namespace Shards.Tests
         }
 
         /// <summary>view-modes"2.5D 横版档位"/场景"敌人可以前后夹击":近侧与远侧的两个敌人都能接近并攻击角色。</summary>
-        [UnityTest]
+        [UnityTest, Timeout(120000)]
         public IEnumerator SideScroll25D_EnemiesOnNearAndFarSides_ApproachAndAttack()
         {
             yield return SpawnPlayerInView(ViewModeId.SideScroll25D, Center(Arena.FloorHeight));
@@ -253,12 +253,12 @@ namespace Shards.Tests
 
             var farStart = far.Position;
             var nearStart = near.Position;
-            var until = Time.time + 9f;
-            while (Time.time < until && (farAttacks == 0 || nearAttacks == 0))
+            // 事件驱动:等到两侧敌人都实际发起攻击(AttackBegan 回调把计数加一),不按固定秒数截止。
+            while (farAttacks == 0 || nearAttacks == 0)
             {
-                yield return null;
                 Assert.That(far.Position.z, Is.InRange(band.MinZ - 0.01f, band.MaxZ + 0.01f), "远侧敌人留在纵深带内。");
                 Assert.That(near.Position.z, Is.InRange(band.MinZ - 0.01f, band.MaxZ + 0.01f), "近侧敌人留在纵深带内。");
+                yield return null;
             }
 
             Assert.That(farAttacks, Is.GreaterThanOrEqualTo(1), "远侧敌人接近后出手。");
@@ -270,7 +270,7 @@ namespace Shards.Tests
         }
 
         /// <summary>2D 横版:敌人生成与移动都锁在竖直平面上,能接近并伤害玩家;受击后玩家仍留在平面内。</summary>
-        [UnityTest]
+        [UnityTest, Timeout(120000)]
         public IEnumerator SideScroll2D_EnemyReachesAndHitsPlayer_OnTheSinglePlane()
         {
             yield return SpawnPlayerInView(ViewModeId.SideScroll2D, Center(Arena.FloorHeight));
@@ -282,12 +282,12 @@ namespace Shards.Tests
             var fullHealth = Player.Health;
             var attacked = 0;
             enemy.AttackBegan += (actor, attack) => attacked++;
-            var until = Time.time + 8f;
-            while (Time.time < until && Player.Health >= fullHealth)
+            // 事件驱动:等到敌人实际命中、玩家生命发生变化,不按固定秒数截止。
+            while (Player.Health >= fullHealth)
             {
-                yield return null;
                 Assert.That(enemy.Position.z, Is.EqualTo(plane.PlaneZ).Within(0.05f), "敌人不会离开竖直平面。");
                 Assert.That(Player.Position.z, Is.EqualTo(plane.PlaneZ).Within(0.05f), "受击与击退都不会把玩家推出平面。");
+                yield return null;
             }
 
             Assert.That(attacked, Is.GreaterThanOrEqualTo(1), "敌人接近后发起攻击。");

@@ -153,6 +153,35 @@ namespace Shards.Tests
         }
 
         /// <summary>
+        /// 空档案(三个部件全空、只有声明)进不去:抛 <see cref="NotSupportedException"/>,当前档位、镜头装置与活动空间都不变。
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ViewMode_EnteringAnUnimplementedProfile_LeavesCurrentModeAndSpaceUnchanged()
+        {
+            SpawnPlayer(Views);
+            yield return WaitUntilGrounded();
+
+            Views.Enter(ViewModeId.TopDown2D, ArenaContext());
+            yield return WaitFrames(3);
+            var before = Views.Current;
+            var rig = Views.Rig;
+            var space = Bootstrap.Displacement.Space;
+            Assert.That(before.Id, Is.EqualTo(ViewModeId.TopDown2D));
+            Assert.That(space, Is.InstanceOf<PlanarMovementSpace>());
+
+            var unimplemented = new ViewModeProfile(
+                ViewModeId.SideScroll25D, "viewmode.test_unimplemented",
+                CameraKind.SidePerspective, MovementSpaceKind.DepthBand, AimKind.PointerOnScreen);
+            Assert.That(unimplemented.IsImplemented, Is.False);
+            Assert.Throws<NotSupportedException>(() => Views.Enter(unimplemented, ArenaContext()));
+
+            Assert.That(Views.Current, Is.SameAs(before), "进不去的档案不应该改变当前档位。");
+            Assert.That(Views.Rig, Is.SameAs(rig), "进不去的档案不应该换掉镜头装置。");
+            Assert.That(Bootstrap.Displacement.Space, Is.SameAs(space), "进不去的档案不应该改变活动空间。");
+            Assert.That(Bootstrap.MainCamera.orthographic, Is.True, "投影方式保持 2D 俯视的正交镜头。");
+        }
+
+        /// <summary>
         /// D6 的检验:加一个新档位只需要加一份档案。这里现场拼一份清单之外的档案
         /// (越肩的镜头 + 水平面约束 + 鼠标落点瞄准),不改任何玩家代码,角色照样能用它移动和瞄准。
         /// </summary>

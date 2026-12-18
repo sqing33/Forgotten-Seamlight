@@ -339,9 +339,14 @@ namespace Shards.Tests
             yield return SpawnPlayerInView(ViewModeId.OverTheShoulder);
             Transitions.BeginRun();
             var config = Bootstrap.Tuning.Views.Transition;
+            var coverSeconds = config.CoverSeconds;
+            var holdSeconds = config.HoldSeconds;
+            var settleSeconds = config.SettleSeconds;
             config.CoverSeconds = 0.05f;
             config.HoldSeconds = 0f;
             config.SettleSeconds = 0.05f;
+            try
+            {
 
             var modes = ViewModeCatalog.All.Select(profile => profile.Id).ToArray();
             Assert.That(modes, Has.Length.EqualTo(6));
@@ -404,6 +409,17 @@ namespace Shards.Tests
             }
 
             Debug.Log($"[Shards][Test] 六档有向过渡矩阵覆盖 {modes.Length * modes.Length} 条边。");
+            }
+            finally
+            {
+                config.CoverSeconds = coverSeconds;
+                config.HoldSeconds = holdSeconds;
+                config.SettleSeconds = settleSeconds;
+            }
+
+            Assert.That(config.CoverSeconds, Is.EqualTo(coverSeconds), "用例结束后应还原过渡配置,避免影响同夹具里的其他用例。");
+            Assert.That(config.HoldSeconds, Is.EqualTo(holdSeconds));
+            Assert.That(config.SettleSeconds, Is.EqualTo(settleSeconds));
         }
 
         /// <summary>档位名称与可用档位的操作提示都有简体中文文本。</summary>

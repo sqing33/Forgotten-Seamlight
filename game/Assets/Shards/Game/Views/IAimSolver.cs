@@ -1,3 +1,4 @@
+using Shards.Game.Combat;
 using UnityEngine;
 
 namespace Shards.Game.Views
@@ -178,7 +179,10 @@ namespace Shards.Game.Views
                     }
 
                     nearest = hit.distance;
-                    target = hit.point;
+                    // 鼠标指在敌我单位上时瞄准其身体中心,而不是俯视斜线先碰到的表面边缘:
+                    // 这样准星落在目标轮廓内时子弹会真正打向目标,不会被俯视视差带偏。
+                    var actor = hit.collider.GetComponentInParent<CombatActor>();
+                    target = actor != null ? actor.Center : hit.point;
                     found = true;
                 }
 
