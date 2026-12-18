@@ -17,6 +17,9 @@ namespace Shards.Core.Combat
 
         /// <summary>Boss 转阶段演出。</summary>
         public const string PhaseChange = "phaseChange";
+
+        /// <summary>复活后的短暂无敌(WP-05)。</summary>
+        public const string Revive = "revive";
     }
 
     /// <summary>

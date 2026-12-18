@@ -26,4 +26,19 @@ namespace Shards.Core.Combat
         /// <summary>来源(物品的定义等);没有时为 null。</summary>
         public object Source { get; }
     }
+
+    /// <summary>单位消耗一次复活,在原地以部分生命站起来(WP-05)。</summary>
+    public sealed class UnitRevivedEvent
+    {
+        public UnitRevivedEvent(CombatUnit unit, int revivesLeft)
+        {
+            Unit = unit;
+            RevivesLeft = revivesLeft;
+        }
+
+        public CombatUnit Unit { get; }
+
+        /// <summary>复活后还剩的复活次数。</summary>
+        public int RevivesLeft { get; }
+    }
 }

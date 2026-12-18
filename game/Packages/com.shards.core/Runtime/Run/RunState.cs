@@ -126,6 +126,21 @@ namespace Shards.Core.Run
         /// <summary>这一局的结局;还没结束时为 None。</summary>
         public RunOutcome Outcome { get; private set; }
 
+        /// <summary>复活后恢复的生命比例(原地、部分生命)。</summary>
+        public const float ReviveHealthFraction = 0.5f;
+
+        /// <summary>复活后的短暂无敌时长(秒)。</summary>
+        public const float ReviveInvincibilitySeconds = 2f;
+
+        /// <summary>本局还剩几次复活(WP-05)。由特定遗物或天赋授予;0 表示没有复活。</summary>
+        public int RevivesLeft { get; private set; }
+
+        /// <summary>本局已经消耗的复活次数。</summary>
+        public int RevivesUsed { get; private set; }
+
+        /// <summary>消耗了一次复活、原地站起来时触发(游戏层显示提示、刷新断点里的已扣次数)。</summary>
+        public event Action<RunState> Revived;
+
         public bool IsEnded
         {
             get { return Phase == RunPhase.Ended; }
@@ -466,16 +481,44 @@ namespace Shards.Core.Run
             return healed;
         }
 
+        /// <summary>授予复活次数(特定遗物或天赋的来源;测试可直接调用)。已结束的局不改变任何状态。</summary>
+        public void GrantRevive(int count = 1)
+        {
+            if (IsEnded || count <= 0) return;
+            RevivesLeft += count;
+        }
+
         /// <summary>
-        /// 玩家死亡:这一局以死亡结束。玩家被击杀时会从战斗事件总线上自动得知;
+        /// 玩家死亡:先判可用复活(WP-05)。还有复活次数时消耗一次,原地以部分生命复活并短暂无敌,
+        /// 本局继续;没有复活次数才以死亡结束。玩家被击杀时会从战斗事件总线上自动得知;
         /// 生命因为别的原因归零时由游戏层调用。已经结束的局不受影响。
         /// </summary>
         public void PlayerDied()
         {
-            if (!IsEnded)
-            {
-                End(RunOutcome.Death);
-            }
+            if (IsEnded) return;
+            if (TryRevive()) return;
+            // 复活后的短暂无敌里,同一帧重复上报的死亡不再把这一局结束(同帧多击只耗一次)。
+            if (Build.Player != null && Build.Player.Invincibility.Has(InvincibilitySources.Revive)) return;
+            End(RunOutcome.Death);
+        }
+
+        /// <summary>
+        /// 有复活次数时消耗一次:原地以生命上限的 <see cref="ReviveHealthFraction"/> 复活,
+        /// 并获得 <see cref="ReviveInvincibilitySeconds"/> 秒的短暂无敌。同帧连击由这次无敌挡住,
+        /// 一次死亡只耗一次复活。返回是否发生了复活。
+        /// </summary>
+        public bool TryRevive()
+        {
+            if (IsEnded || RevivesLeft <= 0) return false;
+            CombatUnit player = Build.Player;
+            if (player == null || !player.IsDead) return false;
+            RevivesLeft--;
+            RevivesUsed++;
+            player.SetHealth(Math.Max(1f, player.MaxHealth * ReviveHealthFraction));
+            player.Invincibility.Add(InvincibilitySources.Revive, ReviveInvincibilitySeconds);
+            Build.Context.Bus.Publish(new UnitRevivedEvent(player, RevivesLeft));
+            Revived?.Invoke(this);
+            return true;
         }
 
         /// <summary>玩家放弃本局(第一阶段:从暂停界面退出)。已经结束的局不受影响。</summary>
@@ -579,12 +622,16 @@ namespace Shards.Core.Run
             bool eliteDoorOffered,
             bool restPointUsed,
             bool enemiesAlive,
-            RngState combatState)
+            RngState combatState,
+            int revivesLeft = 0,
+            int revivesUsed = 0)
         {
             if (history == null || history.Count == 0 || doors == null || doorHistory == null)
             {
                 throw new ArgumentException("恢复快照缺少路线状态。");
             }
+
+            if (revivesLeft < 0 || revivesUsed < 0) throw new ArgumentException("恢复快照的复活次数无效。");
 
             if (roomsCleared < 0 || elapsedSeconds < 0f || kills < 0 ||
                 phase == RunPhase.RoomCleared && doors.Count == 0 ||
@@ -608,6 +655,8 @@ namespace Shards.Core.Run
             Kills = kills;
             EliteDoorOffered = eliteDoorOffered;
             _restPointUsed = restPointUsed;
+            RevivesLeft = revivesLeft;
+            RevivesUsed = revivesUsed;
             Build.EnemiesAlive = enemiesAlive;
             Random.Combat.Restore(combatState);
         }

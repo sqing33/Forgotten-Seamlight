@@ -146,6 +146,9 @@ namespace Shards.Core.Run
         /// <summary>进入过的高难房间数量(可选字段,旧样本缺省为 0):局外结算按此计高难来源。</summary>
         public int HardRoomsEntered { get; private set; }
 
+        /// <summary>本局消耗的复活次数(可选字段,旧样本缺省为 0):WP-05 结算/历史按此核对复活后死亡。</summary>
+        public int RevivesUsed { get; private set; }
+
         internal static RunResult Capture(RunState run) => Capture(run, run != null && run.Outcome == RunOutcome.Victory);
 
         internal static RunResult Capture(RunState run, bool lastRoomCleared)
@@ -218,6 +221,7 @@ namespace Shards.Core.Run
                 ElitesCleared = elitesCleared,
                 BossesCleared = bossesCleared,
                 HardRoomsEntered = hardRoomsEntered,
+                RevivesUsed = run.RevivesUsed,
                 Seed = run.Seed,
                 Layer = run.CurrentRoom.Layer,
                 FixedDifficulty = run.FixedDifficulty,
