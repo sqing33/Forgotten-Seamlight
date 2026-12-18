@@ -18,6 +18,7 @@ namespace Shards.Game.UI
         {
             ViewMode.FirstPerson => FieldSymbol.Eye,
             ViewMode.TopDown2D => FieldSymbol.Map,
+            ViewMode.TopDown3D => FieldSymbol.Map,
             _ => FieldSymbol.Shoulder,
         };
 

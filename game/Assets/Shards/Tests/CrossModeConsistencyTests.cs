@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using Shards.Game.Input;
+using Shards.Game.Movement;
+using Shards.Game.TestFixtures;
 using Shards.Game.Views;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,27 +14,30 @@ using UnityEngine.TestTools;
 namespace Shards.Tests
 {
     /// <summary>
-    /// 任务 7.7:跨档位一致性——同一组语义输入在三个档位下触发相同的动作,前进输入总是远离镜头,
-    /// 2D 俯视下的跳跃输入不产生任何动作。对应 view-modes 规格"统一的操作语义""视角由房间决定"。
+    /// 任务 7.7 + WP-06:跨档位一致性——同一组语义输入在六个档位下触发相同的动作,前进输入总是远离镜头
+    /// (没有对应活动方向的 2D 横版纵深输入不产生位移),2D 俯视下的跳跃输入不产生任何动作。
+    /// 对应 view-modes 规格"统一的操作语义""视角由房间决定"与 W02。
     /// </summary>
     public sealed class CrossModeConsistencyTests : GameplayTestBase
     {
-        /// <summary>第一阶段的三个档位,按"从越肩房间走进 2D 俯视房间,再进第一人称房间"的顺序。</summary>
         private static readonly ViewModeId[] Modes =
         {
-            ViewModeId.OverTheShoulder, ViewModeId.TopDown2D, ViewModeId.FirstPerson,
+            ViewModeId.OverTheShoulder, ViewModeId.FirstPerson, ViewModeId.TopDown3D,
+            ViewModeId.SideScroll25D, ViewModeId.SideScroll2D, ViewModeId.TopDown2D,
         };
 
         private readonly List<string> _performed = new List<string>();
 
         private Camera Camera => Bootstrap.MainCamera;
 
+        private static bool IsSideScroll(ViewModeId mode) => mode == ViewModeId.SideScroll25D || mode == ViewModeId.SideScroll2D;
+
         /// <summary>
-        /// view-modes"统一的操作语义"/场景"攻击键跨档位一致":从越肩第三人称房间进入 2D 俯视房间(再进第一人称房间),
+        /// view-modes"统一的操作语义"/场景"攻击键跨档位一致":从越肩房间依次走进其余档位,
         /// 普攻、专属动作、武器技能和闪避仍由原来的按键触发;其余语义动作的按键同样不随档位改变。
         /// </summary>
         [UnityTest]
-        public IEnumerator SameKeys_TriggerTheSameActions_AfterWalkingFromAnOverShoulderRoomIntoATopDown2DRoom()
+        public IEnumerator SameKeys_TriggerTheSameActions_AcrossAllSixViewModes()
         {
             Assert.That(ViewModeCatalog.Available.Select(profile => profile.Id), Is.EquivalentTo(Modes), "前提:这里走遍全部可用档位。");
             SpawnPlayer(Views);
@@ -58,12 +63,17 @@ namespace Shards.Tests
                 (Keyboard.fKey, InputNames.Gameplay.Interact),
             };
 
+            // 2D 横版与 2.5D 横版的可交互物必须放在角色活动平面/纵深带里。
+            var plane2D = TestInteractable.Create(Bootstrap.Interactions, Arena.Root, "Plane Interactable 2D",
+                new Vector3(6f, Arena.FloorHeight, Arena.Bounds.center.z));
+            var plane25D = TestInteractable.Create(Bootstrap.Interactions, Arena.Root, "Plane Interactable 25D",
+                new Vector3(6f, Arena.FloorHeight, Arena.PlayerSpawn.z));
+
             var dodgeDistances = new List<float>();
             var dodges = 0;
             Player.Controller.Dodged += _ => dodges++;
             var interactions = 0;
             Player.Interactor.Interacted += _ => interactions++;
-            var interactable = Arena.Interactables[2];
 
             foreach (var mode in Modes)
             {
@@ -80,12 +90,10 @@ namespace Shards.Tests
                 }
 
                 // 闪避键在每个档位都让角色做同一件事:闪避,走出同样的距离。
-                // (回到场地中间、面朝北再闪:上面逐个按键时已经闪过一次,不回去会撞上围墙;
-                // 用鼠标瞄准的档位把鼠标指到角色北边,否则角色面朝别处、背后是平台。)
-                Player.Teleport(Vector3.up * Arena.FloorHeight);
+                // 把角色放回活动空间中央、让瞄准与朝向指向屏幕右侧,再闪。
+                Player.Teleport(CenterOfMovementSpace());
                 yield return WaitFrames(3);
-                Set(Mouse.position, (Vector2)Camera.WorldToScreenPoint(Player.AimOrigin + Vector3.forward * 3f));
-                yield return WaitFrames(20);
+                yield return AimRight(mode);
                 yield return WaitUntilGrounded();
                 var before = Player.Position;
                 var dodgesBefore = dodges;
@@ -95,14 +103,27 @@ namespace Shards.Tests
                 dodgeDistances.Add(Planar(Player.Position - before).magnitude);
 
                 // 交互键在每个档位都与面前的可交互物互动。
-                Player.Teleport(interactable.InteractionPoint + Vector3.back * 1.2f);
-                yield return WaitFrames(20);
+                var interactable = mode == ViewModeId.SideScroll2D ? plane2D
+                    : mode == ViewModeId.SideScroll25D ? plane25D
+                    : Arena.Interactables[2];
+                if (IsSideScroll(mode))
+                {
+                    Player.Teleport(interactable.InteractionPoint + Vector3.left * 1.2f);
+                    yield return WaitFrames(5);
+                    yield return AimRight(mode);
+                }
+                else
+                {
+                    Player.Teleport(interactable.InteractionPoint + Vector3.back * 1.2f);
+                    yield return WaitFrames(20);
+                }
+
                 var interactionsBefore = interactions;
                 yield return Tap(Keyboard.fKey);
                 Assert.That(interactions, Is.EqualTo(interactionsBefore + 1), $"{mode}:交互键应该与附近的可交互物互动。");
             }
 
-            Debug.Log($"[Shards][Test] 三个档位下一次闪避的位移:{string.Join("、", dodgeDistances.Select(d => d.ToString("F3")))} 米。");
+            Debug.Log($"[Shards][Test] 六个档位下一次闪避的位移:{string.Join("、", dodgeDistances.Select(d => d.ToString("F3")))} 米。");
             foreach (var distance in dodgeDistances)
             {
                 Assert.That(distance, Is.EqualTo(Player.Config.Dodge.Distance).Within(0.02f), "同一个闪避键在每个档位走出同样的距离。");
@@ -110,10 +131,11 @@ namespace Shards.Tests
         }
 
         /// <summary>
-        /// view-modes"统一的操作语义"/场景"前进键远离镜头":在任一有对应活动方向的档位下按前进键,角色朝远离镜头的方向移动。
+        /// view-modes"统一的操作语义"/场景"前进键远离镜头":在任一有对应活动方向的档位下按前进键,角色朝远离镜头的方向移动;
+        /// 2D 横版没有纵深,按前进/后退键不产生纵深位移,左右键仍与屏幕方向一致。
         /// </summary>
         [UnityTest]
-        public IEnumerator ForwardKey_MovesTheCharacterAwayFromTheCamera_InAllThreeViewModes()
+        public IEnumerator ForwardKey_MovesTheCharacterAwayFromTheCamera_InAllSixViewModes()
         {
             SpawnPlayer(Views);
             yield return null;
@@ -131,6 +153,29 @@ namespace Shards.Tests
                 }
 
                 away.Normalize();
+
+                if (mode == ViewModeId.SideScroll2D)
+                {
+                    var space = (VerticalPlaneMovementSpace)Bootstrap.Displacement.Space;
+                    var start2D = Player.Position;
+                    Press(Keyboard.wKey);
+                    yield return WaitGameSeconds(0.4f);
+                    Release(Keyboard.wKey);
+                    yield return WaitFrames(10);
+                    Assert.That(Vector3.Distance(Player.Position, start2D), Is.LessThan(1e-3f), "2D 横版的前进键是纵深方向,没有对应活动方向时不应该产生位移。");
+                    Assert.That(Player.Position.z, Is.EqualTo(space.PlaneZ).Within(1e-4f), "角色留在竖直平面内。");
+
+                    var screenRight = Planar(Camera.transform.right).normalized;
+                    var startRight = Player.Position;
+                    Press(Keyboard.dKey);
+                    yield return WaitGameSeconds(0.4f);
+                    Release(Keyboard.dKey);
+                    yield return WaitFrames(10);
+                    var rightMove = Planar(Player.Position - startRight);
+                    Assert.That(rightMove.magnitude, Is.GreaterThan(1f), "2D 横版的右方向键应该让角色移动。");
+                    Assert.That(Vector3.Angle(rightMove, screenRight), Is.LessThan(1f), "2D 横版的移动方向与屏幕右方一致。");
+                    continue;
+                }
 
                 var start = Player.Position;
                 Press(Keyboard.wKey);
@@ -159,7 +204,7 @@ namespace Shards.Tests
         /// 这个输入不产生位移,也不产生任何别的动作。
         /// </summary>
         [UnityTest]
-        public IEnumerator JumpKey_JumpsInThe3DModes_AndProducesNoActionAtAllInTopDown2D()
+        public IEnumerator JumpKey_JumpsInFiveModes_AndProducesNoActionAtAllInTopDown2D()
         {
             SpawnPlayer(Views);
             yield return null;
@@ -178,6 +223,8 @@ namespace Shards.Tests
             foreach (var mode in Modes)
             {
                 yield return EnterRoom(mode);
+                yield return WaitUntilGrounded();
+                Player.Teleport(CenterOfMovementSpace());
                 yield return WaitUntilGrounded();
                 var before = Player.Position;
                 var healthBefore = Player.Health;
@@ -228,7 +275,10 @@ namespace Shards.Tests
             yield return null;
             var changes = 0;
             Views.ModeChanged += _ => changes++;
-            var interactable = Arena.Interactables[2];
+            var plane2D = TestInteractable.Create(Bootstrap.Interactions, Arena.Root, "Stay Plane Interactable 2D",
+                new Vector3(-9f, Arena.FloorHeight, Arena.Bounds.center.z));
+            var plane25D = TestInteractable.Create(Bootstrap.Interactions, Arena.Root, "Stay Plane Interactable 25D",
+                new Vector3(-9f, Arena.FloorHeight, Arena.PlayerSpawn.z));
 
             foreach (var mode in Modes)
             {
@@ -270,8 +320,21 @@ namespace Shards.Tests
 
                 // 拾取物品(与可交互物互动)。
                 yield return WaitGameSeconds(Combat.Config.Dodge.TotalDuration + FrameSeconds * 2f);
-                Player.Teleport(interactable.InteractionPoint + Vector3.back * 1.2f);
-                yield return WaitFrames(20);
+                var interactable = mode == ViewModeId.SideScroll2D ? plane2D
+                    : mode == ViewModeId.SideScroll25D ? plane25D
+                    : Arena.Interactables[2];
+                if (IsSideScroll(mode))
+                {
+                    Player.Teleport(interactable.InteractionPoint + Vector3.left * 1.2f);
+                    yield return WaitFrames(5);
+                    yield return AimRight(mode);
+                }
+                else
+                {
+                    Player.Teleport(interactable.InteractionPoint + Vector3.back * 1.2f);
+                    yield return WaitFrames(20);
+                }
+
                 var interactedBefore = interactable.InteractCount;
                 yield return Tap(Keyboard.fKey);
                 Assert.That(interactable.InteractCount, Is.GreaterThan(interactedBefore));
@@ -314,12 +377,49 @@ namespace Shards.Tests
             Assert.That(GameInput.UiMap.actions.Select(action => action.name), Is.EquivalentTo(InputNames.Ui.All));
         }
 
-        private void AssertSameView(ViewModeId mode, ViewModeProfile profile, ICameraRig rig, Shards.Game.Movement.IMovementSpace space, bool orthographic, string when)
+        private void AssertSameView(ViewModeId mode, ViewModeProfile profile, ICameraRig rig, IMovementSpace space, bool orthographic, string when)
         {
             Assert.That(Views.Current, Is.SameAs(profile), $"{mode}:{when},档位变了。");
             Assert.That(Views.Rig, Is.SameAs(rig), $"{mode}:{when},镜头装置变了。");
             Assert.That(Bootstrap.Displacement.Space, Is.SameAs(space), $"{mode}:{when},活动空间变了。");
             Assert.That(Camera.orthographic, Is.EqualTo(orthographic), $"{mode}:{when},投影方式变了。");
+        }
+
+        /// <summary>把瞄准与角色朝向指向屏幕右侧(+X),各档用各自的瞄准方式。</summary>
+        private IEnumerator AimRight(ViewModeId mode)
+        {
+            if (Views.PointerMode == AimPointerMode.ScreenCenter)
+            {
+                Views.SetLook(90f, 0f);
+            }
+            else
+            {
+                // 俯视 3D 的瞄准点是地面落点:把屏幕点取在地面上的角色右侧,而不是抬高的出手高度。
+                var target = mode == ViewModeId.TopDown3D
+                    ? new Vector3(Player.AimOrigin.x + 3f, Arena.FloorHeight, Player.AimOrigin.z)
+                    : Player.AimOrigin + Vector3.right * 3f;
+                Set(Mouse.position, (Vector2)Camera.WorldToScreenPoint(target));
+            }
+
+            yield return WaitFrames(20);
+            Assert.That(Vector3.Angle(Player.Facing, Vector3.right), Is.LessThan(3f), $"{mode}:朝向应该转到屏幕右侧。");
+        }
+
+        /// <summary>当前活动空间的中央位置(角色脚底)。</summary>
+        private Vector3 CenterOfMovementSpace()
+        {
+            var space = Bootstrap.Displacement.Space;
+            if (space is VerticalPlaneMovementSpace plane)
+            {
+                return new Vector3(0f, Arena.FloorHeight, plane.PlaneZ);
+            }
+
+            if (space is DepthBandMovementSpace band)
+            {
+                return new Vector3(0f, Arena.FloorHeight, (band.MinZ + band.MaxZ) * 0.5f);
+            }
+
+            return new Vector3(0f, Arena.FloorHeight, 0f);
         }
 
         /// <summary>像走进一个新房间那样进入档位:角色回到出生点,等它站稳、镜头稳定。</summary>

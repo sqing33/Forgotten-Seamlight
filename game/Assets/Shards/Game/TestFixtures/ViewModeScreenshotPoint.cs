@@ -66,6 +66,27 @@ namespace Shards.Game.TestFixtures
                 ViewModeId.TopDown2D,
                 (arena, player) => new Pose(arena.PlayerSpawn, Quaternion.Euler(0f, 25f, 0f)),
                 0f));
+
+            ScreenshotPoints.Register(new ViewModeScreenshotPoint(
+                "view-topdown-3d",
+                "俯视 3D:固定角度的高位透视镜头。",
+                ViewModeId.TopDown3D,
+                (arena, player) => new Pose(arena.PlayerSpawn, Quaternion.Euler(0f, 25f, 0f)),
+                0f));
+
+            ScreenshotPoints.Register(new ViewModeScreenshotPoint(
+                "view-side-scroll-25d",
+                "2.5D 横版:侧向透视镜头,有限纵深带。",
+                ViewModeId.SideScroll25D,
+                (arena, player) => new Pose(new Vector3(0f, arena.FloorHeight, arena.Bounds.center.z), Quaternion.identity),
+                0f));
+
+            ScreenshotPoints.Register(new ViewModeScreenshotPoint(
+                "view-side-scroll-2d",
+                "2D 横版:侧向正交镜头,单一竖直平面。",
+                ViewModeId.SideScroll2D,
+                (arena, player) => new Pose(new Vector3(0f, arena.FloorHeight, arena.Bounds.center.z), Quaternion.identity),
+                0f));
         }
 
         public IEnumerator Setup(ScreenshotContext context)

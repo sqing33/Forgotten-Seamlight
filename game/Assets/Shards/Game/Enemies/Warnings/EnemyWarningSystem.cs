@@ -50,6 +50,13 @@ namespace Shards.Game.Enemies.Warnings
         /// <summary>档位里有没有"视野外"这回事:越肩与第一人称有,2D 俯视没有。</summary>
         private bool HasOffscreenConcept => _viewMode?.Invoke() != ViewModeId.TopDown2D;
 
+        /// <summary>当前是不是横版档位:预警要贴到竖直平面而不是地面。</summary>
+        private bool IsSideView()
+        {
+            var mode = _viewMode?.Invoke();
+            return mode == ViewModeId.SideScroll25D || mode == ViewModeId.SideScroll2D;
+        }
+
         /// <summary>预警时长下限(秒):数据里的 enemyRules.minWarning。</summary>
         public float MinimumDuration { get; }
 
@@ -72,17 +79,41 @@ namespace Shards.Game.Enemies.Warnings
         public EnemyWarning Show(EnemyWarningRequest request)
         {
             var duration = Mathf.Max(request.Duration, MinimumDuration);
-            var position = new Vector3(request.Position.x, request.Position.y + ReadabilityKit.GroundLift, request.Position.z);
-            var facing = Planar(request.Direction);
-            var mark = _kit.CreateGroundMark($"Warning {request.Shape}", ReadabilityRole.HostileDanger, _parent);
-            mark.transform.position = position;
-            // 扇形朝 +Z 张开、矩形与线形的长边沿物体 Z:三者都要按攻击方向摆放,只有圆不需要。
-            if (request.Shape == EnemyWarningShape.Sector
-                || request.Shape == EnemyWarningShape.Box
-                || request.Shape == EnemyWarningShape.Line)
+            var side = IsSideView();
+            Vector3 position;
+            Vector3 facing;
+            Quaternion rotation;
+            if (side)
             {
-                mark.transform.rotation = Quaternion.LookRotation(facing, Vector3.up);
+                // 2D 横版与 2.5D 横版:预警贴在角色活动的竖直平面上,面朝侧向镜头。
+                var cameraRotation = _camera != null ? _camera.transform.rotation : Quaternion.identity;
+                var cameraForward = cameraRotation * Vector3.forward;
+                var normal = -cameraForward;
+                position = request.Position - cameraForward * ReadabilityKit.GroundLift;
+                var projected = Vector3.ProjectOnPlane(request.Direction, cameraForward);
+                if (projected.sqrMagnitude < 1e-6f)
+                {
+                    projected = cameraRotation * Vector3.up;
+                }
+
+                facing = projected.normalized;
+                // 方片的局部 +Z 是形状正面方向、局部 +Y 是法线:把正面转到平面内的攻击方向,法线朝镜头。
+                rotation = Quaternion.LookRotation(facing, normal);
             }
+            else
+            {
+                position = new Vector3(request.Position.x, request.Position.y + ReadabilityKit.GroundLift, request.Position.z);
+                facing = Planar(request.Direction);
+                // 扇形朝 +Z 张开、矩形与线形的长边沿物体 Z:三者都要按攻击方向摆放,只有圆不需要。
+                rotation = request.Shape == EnemyWarningShape.Sector
+                           || request.Shape == EnemyWarningShape.Box
+                           || request.Shape == EnemyWarningShape.Line
+                    ? Quaternion.LookRotation(facing, Vector3.up)
+                    : Quaternion.identity;
+            }
+
+            var mark = _kit.CreateGroundMark($"Warning {request.Shape}", ReadabilityRole.HostileDanger, _parent);
+            mark.transform.SetPositionAndRotation(position, rotation);
 
             switch (request.Shape)
             {

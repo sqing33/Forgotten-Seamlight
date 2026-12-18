@@ -161,6 +161,9 @@ namespace Shards.Game.UI
             {
                 ViewModeId.FirstPerson => ViewMode.FirstPerson,
                 ViewModeId.OverTheShoulder => ViewMode.OverShoulder,
+                ViewModeId.TopDown3D => ViewMode.TopDown3D,
+                ViewModeId.SideScroll25D => ViewMode.SideScroll25D,
+                ViewModeId.SideScroll2D => ViewMode.SideScroll2D,
                 ViewModeId.TopDown2D => ViewMode.TopDown2D,
                 _ => room.ViewMode,
             };

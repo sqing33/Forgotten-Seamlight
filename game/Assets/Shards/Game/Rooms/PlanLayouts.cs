@@ -128,6 +128,9 @@ namespace Shards.Game.Rooms
         {
             ViewMode.OverShoulder => ViewModeId.OverTheShoulder,
             ViewMode.FirstPerson => ViewModeId.FirstPerson,
+            ViewMode.TopDown3D => ViewModeId.TopDown3D,
+            ViewMode.SideScroll25D => ViewModeId.SideScroll25D,
+            ViewMode.SideScroll2D => ViewModeId.SideScroll2D,
             ViewMode.TopDown2D => ViewModeId.TopDown2D,
             _ => null,
         };

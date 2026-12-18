@@ -304,13 +304,21 @@ namespace Shards.Tests
             RoomTestSupport.AssertIssue(issues, "props.grassPatches");
         }
 
+        /// <summary>
+        /// WP-06 补齐 TopDown3D / SideScroll25D / SideScroll2D 后,六个正式档位都有实现:
+        /// 原来用 SideScroll2D 验证"未实现档位被拒"的断言失效了(它现在合法);这里改验它也通过实现检查,
+        /// 不再报 "viewMode" 问题。未实现档案的拒绝路径改由 ViewModeProfileTests / ViewTransitionTests 用空档案覆盖。
+        /// </summary>
         [Test]
-        public void Validation_ViewModeWithoutAnImplementation_IsRejected()
+        public void Validation_SideScroll2DMode_IsImplementedAndNoLongerRejectedAsUnimplemented()
         {
             var layout = RoomTestSupport.LoadLayout();
             layout.ViewMode = ViewModeId.SideScroll2D;
-
-            RoomTestSupport.AssertIssue(RoomTestSupport.ValidateLayout(layout, _config), "viewMode");
+            var issues = RoomTestSupport.ValidateLayout(layout, _config);
+            foreach (var issue in issues)
+            {
+                Assert.That(issue.Field, Is.Not.EqualTo("viewMode"), "六个正式档位都已实现,不应再因未实现被拒绝:" + issue);
+            }
         }
 
         /// <summary>样例去掉一切高低差之后的样子:一份合法的 2D 俯视布局。</summary>

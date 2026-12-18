@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using Shards.Core.Combat;
+using Shards.Game.Movement;
 using Shards.Game.Views;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -243,6 +244,15 @@ namespace Shards.Tests
             Assert.That(Camera.orthographicSize, Is.EqualTo(config.TopDown2D.OrthographicSize).Within(1e-4f));
             yield return RunTransition(ViewModeId.OverTheShoulder);
             Assert.That(((OverShoulderRig)Views.Rig).Follow.CameraDistance, Is.EqualTo(config.OverShoulder.CameraDistance).Within(1e-4f));
+            yield return RunTransition(ViewModeId.TopDown3D);
+            Assert.That(Camera.orthographic, Is.False);
+            Assert.That(Camera.fieldOfView, Is.EqualTo(config.TopDown3D.FieldOfView).Within(1e-3f));
+            yield return RunTransition(ViewModeId.SideScroll25D);
+            Assert.That(Camera.orthographic, Is.False);
+            Assert.That(Camera.fieldOfView, Is.EqualTo(config.SideScroll25D.FieldOfView).Within(1e-3f));
+            yield return RunTransition(ViewModeId.SideScroll2D);
+            Assert.That(Camera.orthographic, Is.True);
+            Assert.That(Camera.orthographicSize, Is.EqualTo(config.SideScroll2D.OrthographicSize).Within(1e-4f));
         }
 
         /// <summary>view-modes"换房间时的视角过渡":上限是硬约束——配置的三段加起来超过 1.5 秒时按比例压缩。</summary>
@@ -298,12 +308,16 @@ namespace Shards.Tests
             Assert.That(Player.Unit.IsInvincible, Is.False);
         }
 
-        /// <summary>过渡不能重入;只有声明、没有实现的档位进不去,当前档位保持不变。</summary>
+        /// <summary>过渡不能重入;只有声明、没有实现的档案进不去,当前档位保持不变。</summary>
         [UnityTest]
         public IEnumerator Transition_RejectsReentryAndUnimplementedModes()
         {
             yield return SpawnPlayerInView(ViewModeId.OverTheShoulder);
-            Assert.Throws<NotSupportedException>(() => Transitions.Begin(ViewModeId.SideScroll2D, ArenaContext()));
+            // WP-06 后六个正式档位都带实现;这里用一个只有声明、三个部件全空的档案验证拒绝路径。
+            var unimplemented = new ViewModeProfile(
+                ViewModeId.SideScroll2D, "viewmode.test_unimplemented",
+                CameraKind.SideOrthographic, MovementSpaceKind.VerticalPlane, AimKind.PointerOnScreen);
+            Assert.Throws<NotSupportedException>(() => Transitions.Begin(unimplemented, ArenaContext()));
             Assert.That(Transitions.IsRunning, Is.False);
             Assert.That(Player.Unit.IsInvincible, Is.False);
             Assert.That(Views.Current.Id, Is.EqualTo(ViewModeId.OverTheShoulder));
@@ -312,6 +326,84 @@ namespace Shards.Tests
             Assert.Throws<InvalidOperationException>(() => Transitions.Begin(ViewModeId.FirstPerson, ArenaContext()));
             yield return WaitGameSeconds(SpecLimitSeconds);
             Assert.That(Views.Current.Id, Is.EqualTo(ViewModeId.TopDown2D));
+        }
+
+        /// <summary>
+        /// 任务 3.9 / WP-06:六档有向过渡覆盖——从每一个档位进入每一个档位(含同档重复进入),
+        /// 镜头都在上限内切到目标档案,投影、活动空间与切换前的档位信息都对得上;档位变化时请求新档位提示。
+        /// 这里把三段时长压短以在合理时间内走完 36 条有向边,时长上限仍按配置的 1.5 秒校验。
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Transitions_EveryDirectedModePair_ReachesTheTargetModeWithinTheLimit()
+        {
+            yield return SpawnPlayerInView(ViewModeId.OverTheShoulder);
+            Transitions.BeginRun();
+            var config = Bootstrap.Tuning.Views.Transition;
+            config.CoverSeconds = 0.05f;
+            config.HoldSeconds = 0f;
+            config.SettleSeconds = 0.05f;
+
+            var modes = ViewModeCatalog.All.Select(profile => profile.Id).ToArray();
+            Assert.That(modes, Has.Length.EqualTo(6));
+            var hints = new List<ViewModeEntry>();
+            Transitions.ControlHintRequested += hints.Add;
+
+            foreach (var from in modes)
+            {
+                foreach (var to in modes)
+                {
+                    Views.Enter(from, ArenaContext());
+                    yield return WaitFrames(2);
+                    Assert.That(Views.Current.Id, Is.EqualTo(from), "前提:已直接进入出发档位。");
+
+                    ViewModeEntry? switched = null;
+                    Action<ViewModeEntry> onSwitched = entry => switched = entry;
+                    Transitions.Switched += onSwitched;
+                    var hintsBefore = hints.Count;
+                    var startedAt = Time.time;
+                    Transitions.Begin(to, ArenaContext());
+                    Assert.That(Transitions.Duration, Is.LessThanOrEqualTo(SpecLimitSeconds));
+                    while (Transitions.IsRunning)
+                    {
+                        Assert.That(Time.time - startedAt, Is.LessThanOrEqualTo(SpecLimitSeconds + 1e-3f));
+                        yield return null;
+                    }
+
+                    Transitions.Switched -= onSwitched;
+
+                    Assert.That(switched.HasValue, Is.True, $"{from} → {to}:应该触发切换。");
+                    Assert.That(switched.Value.Profile.Id, Is.EqualTo(to), $"{from} → {to}:切到目标档位。");
+                    Assert.That(switched.Value.Previous?.Id, Is.EqualTo(from), $"{from} → {to}:记录上一个档位。");
+                    Assert.That(switched.Value.ModeChanged, Is.EqualTo(from != to));
+                    Assert.That(Views.Current.Id, Is.EqualTo(to));
+                    Assert.That(Views.EntrySettle, Is.Zero);
+                    Assert.That(Transitions.Coverage, Is.Zero);
+
+                    var orthographic = to == ViewModeId.TopDown2D || to == ViewModeId.SideScroll2D;
+                    Assert.That(Camera.orthographic, Is.EqualTo(orthographic), $"{from} → {to}:投影方式。");
+                    var profile = ViewModeCatalog.Get(to);
+                    switch (profile.Space)
+                    {
+                        case MovementSpaceKind.HorizontalPlane:
+                            Assert.That(Bootstrap.Displacement.Space, Is.InstanceOf<PlanarMovementSpace>(), $"{from} → {to}");
+                            break;
+                        case MovementSpaceKind.VerticalPlane:
+                            Assert.That(Bootstrap.Displacement.Space, Is.InstanceOf<VerticalPlaneMovementSpace>(), $"{from} → {to}");
+                            break;
+                        case MovementSpaceKind.DepthBand:
+                            Assert.That(Bootstrap.Displacement.Space, Is.InstanceOf<DepthBandMovementSpace>(), $"{from} → {to}");
+                            break;
+                        default:
+                            Assert.That(Bootstrap.Displacement.Space, Is.SameAs(FreeMovementSpace.Instance), $"{from} → {to}");
+                            break;
+                    }
+
+                    var expectedHints = hintsBefore + (from != to ? 1 : 0);
+                    Assert.That(hints.Count, Is.EqualTo(expectedHints), $"{from} → {to}:只有档位变化时请求操作提示。");
+                }
+            }
+
+            Debug.Log($"[Shards][Test] 六档有向过渡矩阵覆盖 {modes.Length * modes.Length} 条边。");
         }
 
         /// <summary>档位名称与可用档位的操作提示都有简体中文文本。</summary>

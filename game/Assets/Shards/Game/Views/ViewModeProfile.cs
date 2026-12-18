@@ -117,7 +117,7 @@ namespace Shards.Game.Views
 
         public AimKind Aim { get; }
 
-        /// <summary>三个部件是否都有实现。第一阶段只有越肩、第一人称、2D 俯视。</summary>
+        /// <summary>三个部件是否都有实现。</summary>
         public bool IsImplemented => _createRig != null;
 
         public ICameraRig CreateCameraRig() => Require(_createRig)();
@@ -134,8 +134,7 @@ namespace Shards.Game.Views
     }
 
     /// <summary>
-    /// 档位清单:声明全部六个档位(view-modes 规格"六个视角档位")。
-    /// 第一阶段只有越肩第三人称、第一人称、2D 俯视带实现,其余三个以后各补一份带部件的档案。
+    /// 档位清单:声明全部六个档位(view-modes 规格"六个视角档位"),六档都带完整的三件套实现。
     /// </summary>
     public static class ViewModeCatalog
     {
@@ -155,13 +154,22 @@ namespace Shards.Game.Views
                 () => new ScreenCenterAimSolver()),
             new ViewModeProfile(
                 ViewModeId.TopDown3D, "viewmode.top_down_3d",
-                CameraKind.FixedHighAngle, MovementSpaceKind.Full3D, AimKind.PointerOnGround),
+                CameraKind.FixedHighAngle, MovementSpaceKind.Full3D, AimKind.PointerOnGround,
+                () => new TopDown3DRig(),
+                _ => FreeMovementSpace.Instance,
+                () => new PointerOnGroundAimSolver()),
             new ViewModeProfile(
                 ViewModeId.SideScroll25D, "viewmode.side_scroll_25d",
-                CameraKind.SidePerspective, MovementSpaceKind.DepthBand, AimKind.PointerOnScreen),
+                CameraKind.SidePerspective, MovementSpaceKind.DepthBand, AimKind.PointerOnScreen,
+                () => new SideScroll25DRig(),
+                context => DepthBandMovementSpace.ForContext(context),
+                () => new PointerOnScreenAimSolver()),
             new ViewModeProfile(
                 ViewModeId.SideScroll2D, "viewmode.side_scroll_2d",
-                CameraKind.SideOrthographic, MovementSpaceKind.VerticalPlane, AimKind.PointerOnScreen),
+                CameraKind.SideOrthographic, MovementSpaceKind.VerticalPlane, AimKind.PointerOnScreen,
+                () => new SideScroll2DRig(),
+                context => VerticalPlaneMovementSpace.ForContext(context),
+                () => new PointerOnScreenAimSolver()),
             new ViewModeProfile(
                 ViewModeId.TopDown2D, "viewmode.top_down_2d",
                 CameraKind.OverheadOrthographic, MovementSpaceKind.HorizontalPlane, AimKind.PointerOnScreen,
