@@ -39,9 +39,11 @@ namespace Shards.Tests
 
         protected override IEnumerator OnSceneReady()
         {
+            yield return base.OnSceneReady();
             Bootstrap.MainCamera.aspect = 16f / 9f;
             GameInput.SetMode(InputMode.Gameplay);
-            yield return base.OnSceneReady();
+            SpawnPlayer(Views, Vector3.zero, 0f);
+            yield return null;
         }
 
         [UnityTest]

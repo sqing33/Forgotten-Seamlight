@@ -71,7 +71,11 @@ namespace Shards.Tests
             var folded = crest.localScale.magnitude;
             Assert.That(folded, Is.LessThan(0.5f), spec.Id + " 阶段展开件初始收起");
 
-            var toPlayer = Planar(Player.Position - boss.Position).normalized;
+            // 横版档位的预警铺在竖直平面，偏轴看屏面内投影（x/y）；其他档位看水平面（x/z）。
+            var delta = Player.Position - boss.Position;
+            var toPlayer = (spec.Mode == ViewModeId.SideScroll25D || spec.Mode == ViewModeId.SideScroll2D)
+                ? new Vector3(delta.x, delta.y, 0f).normalized
+                : Planar(delta).normalized;
             Assert.That(Mathf.Abs(toPlayer.x), Is.GreaterThan(0.5f), "前提：偏轴超过 30°");
 
             var guard = 0;
