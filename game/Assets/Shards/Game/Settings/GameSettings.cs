@@ -15,6 +15,22 @@ namespace Shards.Game.Settings
         Windowed = 2,
     }
 
+    /// <summary>色觉辅助方案(WP-21):默认配色之外的三套替代配色。</summary>
+    public enum ColorVisionMode
+    {
+        /// <summary>默认配色:敌方红橙、己方白蓝。</summary>
+        Off = 0,
+
+        /// <summary>色觉方案一(红色弱):暖色改为亮黄橙,己方改为蓝。</summary>
+        Protanopia = 1,
+
+        /// <summary>色觉方案二(绿色弱):敌我改用同一套蓝黄对比。</summary>
+        Deuteranopia = 2,
+
+        /// <summary>色觉方案三(蓝黄色弱):敌我改用红橙与青绿。</summary>
+        Tritanopia = 3,
+    }
+
     /// <summary>设置项的取值范围与默认值。</summary>
     public sealed class SettingsConfig
     {
@@ -38,6 +54,18 @@ namespace Shards.Game.Settings
         public float CameraShakeDefault = 1f;
 
         public bool DamageNumbersDefault = true;
+
+        /// <summary>闪烁强度的默认值(0 关闭,1 原始强度)。</summary>
+        public float FlashStrengthDefault = 1f;
+
+        /// <summary>画面后处理强度的默认值(0 关闭,1 原始强度)。</summary>
+        public float PostProcessStrengthDefault = 1f;
+
+        /// <summary>色觉辅助的默认方案。</summary>
+        public ColorVisionMode ColorVisionDefault = ColorVisionMode.Off;
+
+        /// <summary>按住类操作是否改为切换的默认值(默认按住)。</summary>
+        public bool HoldToToggleDefault;
 
         /// <summary>默认无边框窗口:与工程设置里播放器的默认全屏方式一致,第一次启动不会切换显示模式。</summary>
         public DisplayMode DisplayModeDefault = DisplayMode.Borderless;
@@ -65,6 +93,10 @@ namespace Shards.Game.Settings
         public bool InvertY;
         public DisplayMode DisplayMode;
         public bool VSync;
+        public float FlashStrength;
+        public float PostProcessStrength;
+        public ColorVisionMode ColorVision;
+        public bool HoldToToggle;
 
         public static SettingsData Defaults(SettingsConfig config)
         {
@@ -79,6 +111,10 @@ namespace Shards.Game.Settings
                 InvertY = config.InvertYDefault,
                 DisplayMode = config.DisplayModeDefault,
                 VSync = config.VSyncDefault,
+                FlashStrength = config.FlashStrengthDefault,
+                PostProcessStrength = config.PostProcessStrengthDefault,
+                ColorVision = config.ColorVisionDefault,
+                HoldToToggle = config.HoldToToggleDefault,
             };
         }
     }
@@ -170,6 +206,34 @@ namespace Shards.Game.Settings
             set => Set(ref _data.VSync, value);
         }
 
+        /// <summary>闪烁强度,0 到 1:受击屏幕边缘等闪烁的强度,0 就是完全不闪。</summary>
+        public float FlashStrength
+        {
+            get => _data.FlashStrength;
+            set => Set(ref _data.FlashStrength, Clamp01(value, _config.FlashStrengthDefault));
+        }
+
+        /// <summary>画面后处理强度,0 到 1:0 就是关掉画面后处理。</summary>
+        public float PostProcessStrength
+        {
+            get => _data.PostProcessStrength;
+            set => Set(ref _data.PostProcessStrength, Clamp01(value, _config.PostProcessStrengthDefault));
+        }
+
+        /// <summary>色觉辅助方案:默认配色或三套替代配色。</summary>
+        public ColorVisionMode ColorVision
+        {
+            get => _data.ColorVision;
+            set => Set(ref _data.ColorVision, Enum.IsDefined(typeof(ColorVisionMode), value) ? value : _config.ColorVisionDefault);
+        }
+
+        /// <summary>按住类操作改为切换(开启后格挡、瞄准、蓄力等按住动作按一下切换)。</summary>
+        public bool HoldToToggle
+        {
+            get => _data.HoldToToggle;
+            set => Set(ref _data.HoldToToggle, value);
+        }
+
         /// <summary>全部设置项当前值的快照。</summary>
         public SettingsData Snapshot() => _data;
 
@@ -201,6 +265,13 @@ namespace Shards.Game.Settings
                 data.DisplayMode = _config.DisplayModeDefault;
             }
 
+            data.FlashStrength = Clamp01(data.FlashStrength, _config.FlashStrengthDefault);
+            data.PostProcessStrength = Clamp01(data.PostProcessStrength, _config.PostProcessStrengthDefault);
+            if (!Enum.IsDefined(typeof(ColorVisionMode), data.ColorVision))
+            {
+                data.ColorVision = _config.ColorVisionDefault;
+            }
+
             return data;
         }
 
@@ -216,6 +287,17 @@ namespace Shards.Game.Settings
         }
 
         private void Set(ref DisplayMode field, DisplayMode value)
+        {
+            if (field == value)
+            {
+                return;
+            }
+
+            field = value;
+            Changed?.Invoke();
+        }
+
+        private void Set(ref ColorVisionMode field, ColorVisionMode value)
         {
             if (field == value)
             {

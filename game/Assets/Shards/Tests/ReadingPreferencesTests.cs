@@ -102,8 +102,8 @@ namespace Shards.Tests
             Assert.That(settings.InvertY, Is.True);
         }
 
-        [TestCase("2")]
-        [TestCase("\"2\"")]
+        [TestCase("3")]
+        [TestCase("\"3\"")]
         [TestCase("null")]
         [TestCase("999999999999999999999999")]
         public void FutureVersion_PreservesOriginals_EvenAfterChangesAndReset(string version)
